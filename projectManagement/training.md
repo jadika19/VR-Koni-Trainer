@@ -1,11 +1,13 @@
 # Einarbeitung - Sprint 0
 
-Damit alle gut zusammen Gas geben können, ist eine gute und solide Einarbeitung notwendig. Gemäß den 7,5 ECTS und einer 42-Zeitstunden-Beamtenwoche stehen Ihnen somit ca. 10,5 Zeitstunden pro Woche für das Projekt zur Verfügung -- für durchschnittlich begabte Studierende mit einer gemäß Bachelorabschluss soliden Programmierausbildung. Die Einarbeitung erfolgt in 3 Wochen, d.h. hierfür stehen Ihnen ca. 32 Zeitstunden zur Verfügung. Erstellen Sie ich ein Issue, assignen Sie sich und bearbeiten Sie die folgenden Tutorials/Schritte. Für die Einarbeitung veranschlagen wir ca. 28h und für die Vorbereitung der Präsentation ca. 4h.
+Damit alle gut zusammen Gas geben können, ist eine gute und solide Einarbeitung notwendig. Gemäß den 7,5 ECTS und einer 42-Zeitstunden-Beamtenwoche stehen Ihnen somit ca. 10,5 Zeitstunden pro Woche für das Projekt zur Verfügung -- für durchschnittlich begabte Studierende mit einer gemäß Bachelorabschluss soliden Programmierausbildung. Die Einarbeitung erfolgt in 3 Wochen, d.h. hierfür stehen Ihnen ca. 32 Zeitstunden zur Verfügung. Erstellen Sie sich ein Issue, assignen Sie sich und bearbeiten Sie die folgenden Tutorials/Schritte. Für die Einarbeitung veranschlagen wir ca. 28h und für die Vorbereitung der Präsentation ca. 4h.
 
 - Installation (1h)
 - [ ] [Rider](https://www.jetbrains.com/rider/) von Jetbrains (Studierende der hda bekommen eine kostenfreie Version)
 - [ ] [Unity](https://unity.com/download), aktuelle LTE-Version, Entwicklung mit C#
 - [ ] [Rider - Unity](https://unity.com/how-to/tips-optimize-jetbrains-rider-cross-platform-c-script-editor-game-developers)
+  - [ ] Alternativ [VS Code](https://code.visualstudio.com/download)
+  - Tutorial: https://www.youtube.com/watch?v=ihVAKiJdd40
 - [ ] [Blender](https://www.blender.org/download/), aktuelle Version
 - Einarbeitung C# (ca. 3h)
   - [Allgemein zum Nachschlagen](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/)
@@ -33,6 +35,8 @@ Damit alle gut zusammen Gas geben können, ist eine gute und solide Einarbeitung
   - [ ] [Unity scripting C#](https://dev.to/codemaker2015/unity-3d-c-scripting-cheatsheet-for-beginners-34f8)
 - Einarbeitung in Unity-VR (ca. 3h)
   - [ ] [create with vr](https://learn.unity.com/course/create-with-vr)
+  - [ ] [Unity Manual] (https://docs.unity3d.com/Manual/VROverview.html)
+  - [ ] [Valve Index in Unity](https://valvesoftware.github.io/steamvr_unity_plugin/)
 - Eigenes VR-Projekt (ca. 16h)
   - erstellen Sie eine eigene VR-Anwendung im Kontext mit folgenden Anforderungen
     - [ ] Verwendung eines in Blender erstellten Assets
