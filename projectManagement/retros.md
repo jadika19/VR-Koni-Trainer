@@ -1,11 +1,11 @@
 # Retros
-Halten Sie hier die wesentlichen Punkte Ihrer Retros fest.
+Record the key points of your retros here.
 
-## **Beispieleintrag** 30.11.22
-- Teilnehmende: alle
-- Probleme
-  1. Merge mündete in einer Nachtschicht
+## **Example entry** 30.11.22
+- Participants: all
+- Problems
+  1. merge resulted in a night shift
   2. ...
 - Action-Items (Problem - Action-Item)
- - zu 1.: Alle müssen ihre MRs bis Sonntag 18:00 Uhr gestellt haben und wirklich vorher ein Codereview, den Master gemerged haben.
- - zu 1.: Am Daily am Freitag davor werden die großen Änderungen bereits gemerged, d.h. am Mittwoch davor wird festgelegt, was bis dahin schon fertig sein muss.
+ - to 1.: Everyone has to make their MRs until Sunday 18:00 clock 
+ - to 1.: On the Daily on Friday before, the big changes are already merged, i.e. on Wednesday before it is determined what  must be completed by then.
