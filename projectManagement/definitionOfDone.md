@@ -1,22 +1,21 @@
 # Definition of Done
 
-1. Akzeptanzkriterien erfüllt
-2. Code läuft fehlerfrei
-3. Tests implementiert
-4. Code-Inspection zeigt keine relevanten Warnings
-5. Code-Review durchgeführt (vgl. 6., unten bei gitlab - Workflow)
-6. Vor dem Merge-Request den master-Branch gemerged
-7. Merge Request gestellt & angenommen vom Git-Head, Kommentare umgesetzt
-8. CI läuft ohne Warnings durch
-9. ReadMe ergänzt
+1. Acceptance criteria met
+2. Code runs without errors
+3. Tests implemented
+4. Code inspection shows no relevant warnings
+5. Code review performed (see 6., below at gitlab - workflow)
+6. Before the merge request the master branch was merged
+7. Merge request made & accepted by git head, comments implemented
+8. CI runs without warnings
+9. Readme added
 
-## Ziele eines Codereviews
+## Goals of a code review
 
-- Code verbessern
-- voneinander lernen
-- best practices umsetzen
-- Fehler vermeiden
-- Konsistenz im gesamten Projekt
-- Merge Requests möglichst ohne Probleme durchführen -- wer den MR durchführt, hofft auf ein zuvor
-  gut durchgeführtes Code Review, schaut sich den Code aber nochmal an, d.h. wird nicht einfach
-  darauf vertrauen, dass im Code Review schon alles aufgeräumt/verbessert wurde ...
+- Improve code
+- Learn from each other
+- Implement best practices
+- Avoid errors
+- Consistency in the whole project
+- Perform merge requests without problems if possible -- whoever performs the MR hopes for a previously
+  well done code review, but will look at the code again, i.e. will not simply trust that everything has already been cleaned up/improved in the code review ...
