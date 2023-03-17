@@ -1,6 +1,6 @@
 # Learning
 
-Sammeln Sie hier Beispielcode zur Einarbeitung oder zum Ausprobieren von einzelnen Technologien/Bibliotheken. Ergänzen Sie dieses Dokument um hilfreiche Tutorials, Snippets etc.
+Collect sample code here to familiarize yourself with or try out individual technologies/libraries. Add helpful tutorials, snippets, etc. to this document.
 
 ## Tutorials
 
