@@ -1,6 +1,6 @@
-# VR-Koni-Trainer
+# VR-Coni-Trainer
 
-- [Rider](https://www.jetbrains.com/rider/) von Jetbrains (Studierende der hda bekommen eine kostenfreie Version)
-- [Unity](https://unity.com/download), aktuelle LTE-Version, Entwicklung mit C#
+- [Rider](https://www.jetbrains.com/rider/) by Jetbrains (students of the hda get a free version)
+- [Unity](https://unity.com/download), current LTE version, development with C#
 
-## Bibliotheken
+## Libraries
