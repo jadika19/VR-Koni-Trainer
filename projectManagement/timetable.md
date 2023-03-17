@@ -1,90 +1,90 @@
-# 📆 Zeitplan SoSe 23 (13.4.23 - 7.7.23)
+# 📆 Schedule SoSe 23 (13.4.23 - 7.7.23)
 
-Das Team trifft sich jede Woche donnerstags vor Ort gemäß OBS.
+The team will meet on site every week on Thursdays (see OBS).
 
-- Ersatztermine für Feiertage
-  - Ersatz für 18.5.:
-  - Ersatz für 8.6.:
-- Termin Zwischenpräsentation mit Stakeholdern (abends)
-- Termin Abschlusspräsentation mit Stakeholdern (abends)
+- Substitute dates for holidays
+  - Substitute for 18.5.: tbd
+  - Substitute for 8.6.: tbd
+- Date for interim presentation with stakeholders (evening): tbd
+- Date for final presentation with stakeholders (evening): tbd
 
 ## Sprints
 
-Wir planen mit dreiwöchigen Sprints mit einem Sprint 0 zur Einarbeitung und einem sehr verkürzten Sprint am Ende zum Projektabschluss.
+We plan with three-week sprints with a Sprint 0 for familiarization and a very shortened sprint at the end for project completion.
 
-### Sprint 0 (13.4. - 26.4.): Einarbeitung
+### Sprint 0 (13.4. - 26.4.): Familiarization
 
-- alle haben sich gemäß [training](training.md) eingearbeitet
-- Präsentationen gemäß [training](training.md) wurden gehalten
-- Product Owner und Scrum Master haben die Issues für Sprint 1 schätzbar formuliert und mit Stakeholdern abgestimmt
-- Issues für die weiteren Sprints sind grob formuliert
-- Termine für Zwischen- und Abschlusspräsentation sind mit Stakeholdern und Team abgestimmt
-- Fester Termin für ein weiteres Weekly ist mit dem Team vereinbart
-- Ersatztermine für die Feiertage sind mit Dozent:innen und Team abgestimmt
+- Everyone is familiar with Unity, Blender, VR and the project goal according to [training](training.md)
+- Presentations according to [training](training.md) were held
+- Product Owner and Scrum Master have formulated the issues for Sprint 1 and discussed with stakeholders
+- Issues for the further sprints are roughly formulated
+- Dates for interim and final presentation have been set in consultation with stakeholders and team
+- Team agreed on a fixed date for another weekly 
+- Alternative dates for the holidays have been coordinated with lecturers and the team.
 
-### Sprint 1 (27.4. - 17.5., 18.5. ist Feiertag!): Architektur/Assets/erste Features/CI
+### Sprint 1 (27.4. - 17.5., 18.5. is a holiday!): Architecture/assets/first features/CI
 
-- Die Grundarchitektur steht und wird von allen verstanden
-- Wesentliche Assets wurden gefunden/erstellt und dem Projekt hinzugefügt
-- Die ersten relevanten Features wurden implementiert
-- Spikes für Sprint 2 bearbeitet
-- CI-Pipeline aufgesetzt
+- The basic architecture is in place and understood by everyone
+- Essential assets have been found/created and added to the project
+- The first relevant features have been implemented
+- Spikes for Sprint 2 edited
+- CI pipeline set up
 
-### Sprint 2 (18.5. - 7.6., 18.5. und 8.6. sind Feiertage!): MVP
+### Sprint 2 (15.8. - 7.6., 18.5. and 8.6. are holidays!): MVP
 
-- Ein erstes Inkrement mit den wesentlichen Features ist lauffähig und kann in der Zwischenpräsentation gezeigt und den Stakeholdern zum Ausprobieren zur Verfügung gestellt werden.
+- A first increment with the main features is executable and can be shown in the interim presentation and made available to stakeholders to try out.
 
-### Sprint 3 (8.6. - 28.6., 8.6. ist Feiertag!): Fine Tuning
+### Sprint 3 (8.6. - 28.6., 8.6. is a holiday!): Fine Tuning
 
-- Feedback der Stakeholder ist eingearbeitet
-- Aufräumarbeiten/Refactoring
-- Bugs gefixt
-- Fine Tuning, Beta-Version steht
+- Stakeholder feedback is incorporated
+- Cleanup/Refactoring
+- Bugs fixed
+- Fine Tuning, beta version is ready
 
-### Sprint 4 (29.6. - 6.7.): Übergabe/Dokumentation
+### Sprint 4 (29.6. - 7.6.): Handover/Documentation
 
-- Workflow, Architektur, wesentliche Komponenten sind dokumentiert
+- Workflow, architecture, major components are documented
 
-## Einzeltermine
+## Individual appointments
 
-Zu Beginn sind alle Dozent:innen dabei (Weekly), danach jeweils eine:r. Scrum Master bereitet alle Treffen vor -- mit Ausnahme des 13.4. ;) Die Retrospektive wird mit Ute Trapp vorbesprochen.
+At the beginning, all lecturers are present (weekly), thereafter one each. Scrum Master prepares all meetings -- except for 13.4 ;) The retrospective will be discussed in advance with Ute Trapp.
 
 ### 13.4.23
 
-- 10:15: Kurzvorstellung des Projekts und des begleitenden Teams; Klären von Fragen (Ute)
-- 10:45: Spielregeln, Rahmenbedingungen (Ute)
-- 11:15: Challenge/Teambuilding (Michael?)
-- 11:45: Pause
-- 12:00: Kurzeinführung Unity, erste Schritte (Benjamin?)
-- 12:30: gitlab-Nutzung (Ute)
-- 13:00: Klärung der Aufgaben bis nächste Woche (Michael?)
-- 14:00: Ende
+- 10:15: Short introduction of the project and the accompanying team; clarification of questions (Ute).
+- 10:45: Rules of the game, general conditions (Ute)
+- 11:15: Challenge/team building (Michael?)
+- 11:45: Break
+- 12:00: Short introduction to Unity, first steps (Benjamin)
+- 12:30: gitlab usage (Ute)
+- 13:00: Clarification of tasks until next week (Michael)
+- 13:30: end
 
 ### 20.4.23
 
-- Klären von Fragen
-- Präsentationen
+- Clarification of questions
+- Presentations
 - ???
 
 ### 27.4.23
 
-- Klären von Fragen
-- Präsentationen
-- Sprint-Planning
+- Clarifying questions
+- Presentations
+- Sprint planning
 
 ### 4.5.23
 
-- Weekly mit allen Dozent:innen
-- Klären von Fragen
+- Weekly with all instructors
+- Clarification of questions
 
-### 18.5. - Ersatztag
+### 18.5.23 - substitute day
 
-- Sprint-Review
-- Retrospektive
-- Sprint-Planning
+- Sprint Review
+- Retrospective
+- Sprint planning
 
-### 8.6. - Ersatztag
+### 8.6.23 - substitute day
 
-- Sprint-Review
-- Retrospektive
-- Sprint-Planning
+- Sprint review
+- Retrospective
+- Sprint Planning
