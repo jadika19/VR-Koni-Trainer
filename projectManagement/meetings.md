@@ -1,13 +1,13 @@
 # Meetings
 
-Halten Sie hier die wesentlichen Punkte Ihrer Meetings fest, hier ein Beispieleintrag
+Record the key points of your meetings here.
 
-## **Beispieleintrag** 17.10.22: Weekly
+## **Example entry** 17.10.22: Weekly
 
 - ToDos
-  - Jonas implementiert die Tests bis Montag
-  - Alex merged alle offenen MR bis Montag
-  - alle erstellen bis Mo 8:00 Uhr mögliche MRs
-- Offene Probleme
-  - Kamera bewegt sich ruckelig
-- Themen: Probleme mit Kamera, Vorbereitung Sprint Review
+  - Jonas implements the tests until Monday
+  - Alex merges all open MRs until Monday
+  - Everyone creates possible MRs until Mo 8:00
+- Open problems
+  - camera moves jerkily
+- Topics: Problems with camera, preparation sprint review
