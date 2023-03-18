@@ -1,14 +1,13 @@
 # ☯ Teamwork
 
-- We don't know the solution either, but we surely have an idea. Use our experience and discuss with us alternatives, ...
-- Team != Great someone else does it (literally 'Toll Ein Anderer Machts')
-  - 'I have done my job' is not enough !
+- We don't know the solution either, but we surely have an idea. Use our experience and discuss alternatives with us, ...
+- Team != Great, someone else does it (literally 'Toll Ein Anderer Machts')
+  - 'I have done my job' is not enough!
 - Use the time on site effectively
-- Work effectively -- you will be more effective if you do not spend hours with trial and error, but e.g. ask for help after 30 min. At night and on weekends
-  it is more difficult ...
+- Work effectively -- you will be more effective if you do not spend hours with trial and error, but e.g. ask for help after 30 min. At night and on weekends it is more difficult ...
 - Keep commitments and communicate delays/problems/obstacles as early as possible.
-- [Tuckman Phase Model](https://teamentwicklung-lab.de/tuckman-phasenmodell/)
-- [Belbin team roles: diversity not diversity](https://karrierebibel.de/belbin-teamrollen/)
+- [Tuckman Phase Model](https://teamentwicklung-lab.de/tuckman-phasenmodell/) (in German)
+- [Belbin team roles: diversity not diversity](https://karrierebibel.de/belbin-teamrollen/) (in German)
 
 ## Communication
 
@@ -21,10 +20,10 @@ Discord:
 
 ### Sources for better communication
 
-- [Systemic Questions](https://www.business-wissen.de/hb/beispiele-fuer-systemische-fragen/)
-- [Feedforward](https://arras-consulting.de/feedback-oder-feedforward/)
-- [Transactional Analysis](https://karrierebibel.de/transaktionsanalyse/)
-- [Communication Square](https://www.schulz-von-thun.de/die-modelle/das-kommunikationsquadrat)
+- [Systemic Questions](https://www.business-wissen.de/hb/beispiele-fuer-systemische-fragen/) (in German)
+- [Feedforward](https://arras-consulting.de/feedback-oder-feedforward/) (in German)
+- [Transactional Analysis](https://karrierebibel.de/transaktionsanalyse/) (in German)
+- [Communication Square](https://www.schulz-von-thun.de/die-modelle/das-kommunikationsquadrat) (in German)
 
 ## Stakeholders
 
