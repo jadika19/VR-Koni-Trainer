@@ -6,7 +6,7 @@
   consider the commit comments)
 - Language
   - gitlab comments, program code completely in English
-  - issues, comments in English or German
+  - issues, comments in English
 
 ## Workflow
 
