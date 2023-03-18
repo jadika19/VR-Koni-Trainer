@@ -1,6 +1,6 @@
 # VR-Coni-Trainer
 
-Our vision is to develop a high-quality, low-cost, resource-saving and easy-to-use simulator for training the basic diagnostic and surgical skills of a [dysplasia](https://de.wikipedia.org/wiki/Dysplasie) consultation. The project was initiated by Anne Cathrine Quenzer and Matthias Kiesel of the [University Women's Hospital](https://www.ukw.de/startseite/) in Würzburg , Germany.
+Our vision is to develop a high-quality, low-cost, resource-saving and easy-to-use simulator for training the basic diagnostic and surgical skills of a [dysplasia](https://en.wikipedia.org/wiki/Dysplasia) consultation. The project was initiated by Anne Cathrine Quenzer and Matthias Kiesel of the [University Women's Hospital](https://www.ukw.de/startseite/) in Würzburg , Germany.
 
 **For prospective gynecologists who want to practice [conization](https://www.konisation.at/), VR-Coni-Trainer is a virtual training opportunity with gamification elements.
 
@@ -8,9 +8,9 @@ Currently, trainee medical assistants watch the surgery several times and then p
 
 ## Requirements
 
-A good overview can be found in the initial [concept](ux/Concept_KoniTrainerVR.pdf).
-In the simulation we aim for a depth of the cone (i.e. the tissue removed by electric snare) of 8-10mm. This is a scientifically confirmed depth, even for women who still wish to have children.
-The snare in the [video of the operation](https://www.youtube-nocookie.com/embed/8xSp0QuC7XU?start=128) is passed through the tissue of the cervix too slowly overall. The electric current changes the tissue if it is in contact with it for too long, making it more difficult to examine the tissue in the pathology department. Mistakes like this have to be detected and displayed.
+A good overview can be found in the initial [concept](ux/Konzept_KoniTrainerVR.pdf) (in German).
+In the simulation we aim for a depth of the cone (i.e. the tissue removed by electric wire loop) of 8-10mm. This is a scientifically confirmed depth, even for women who still wish to have children.
+The wire loop in the [video of the operation](https://www.youtube-nocookie.com/embed/8xSp0QuC7XU?start=128) is passed through the tissue of the cervix too slowly overall. The electric current changes the tissue if it is in contact with it for too long, making it more difficult to examine the tissue in the pathology department. Mistakes like this have to be detected and displayed.
 
 In any case, the depth of the cone should be displayed after the surgery has been performed (see below for more details).
 
@@ -18,13 +18,13 @@ Training should be able to be done multiple times and gamification elements like
 
 Game-over criteria:
 
-- Touching the speculum or vagina with the activated (i.e., energized) snare.
-- Activated snare remains in the tissue of the cervix for longer than 8 seconds (this way we want to avoid that participants guide the snare too slowly and thus cause the above mentioned problem).
-- Activated snare is deactivated while it is still in the tissue of the cervix.
-  (The snare is activated by pressing and holding a yellow button on the snare's holding handle; if the button is released, the current flow is interrupted. This could be mimicked with one of the buttons on the joystick/controller of the VR goggles).
+- Touching the speculum or vagina with the activated (i.e., energized) wire loop.
+- Activated wire loop remains in the tissue of the cervix for longer than 8 seconds (this way we want to avoid that participants guide the wire loop too slowly and thus cause the beforementioned problem).
+- Activated wire loop is deactivated while it is still in the tissue of the cervix.
+  (The wire loop is activated by pressing and holding a button on the loop's holding handle; if the button is released, the current flow is interrupted. This could be mimicked with one of the buttons on the joystick/controller of the VR goggles).
 - Opening of the cervical canal is not part of the removed cone (the opening of the cervical canal always has to be removed as well).
 
-It would be desirable if the reason for game over to be displayed directly in the field of vision so that the participant knows immediately why game over has occurred.
+It would be desirable to display the reason for a game over directly in the field of vision so that the participant knows immediately why game over has occurred.
 
 In addition, the results should be displayed after the operation and also be saved and analyzed later. This way, one could visualize one's own learning success.
 The following should be displayed:
