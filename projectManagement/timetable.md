@@ -41,7 +41,7 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 - Bugs fixed
 - Fine Tuning, beta version is ready
 
-### Sprint 4 (29.6. - 7.6.): Handover/Documentation
+### Sprint 4 (29.6. - 6.7.): Handover/Documentation
 
 - Workflow, architecture, major components are documented
 
