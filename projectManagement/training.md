@@ -8,9 +8,9 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 - Installation (1h)
 - [ ] [Rider](https://www.jetbrains.com/rider/) from Jetbrains (students of the hda get a free version)
 - [ ] [Unity](https://unity.com/download), current LTE version, development with C#
-- [ ] [Rider - Unity](https://unity.com/how-to/tips-optimize-jetbrains-rider-cross-platform-c-script-editor-game-developers)
+- [ ] [Rider - Unity](https://www.jetbrains.com/help/rider/Unity.html) and [tips](https://unity.com/how-to/tips-optimize-jetbrains-rider-cross-platform-c-script-editor-game-developers)
   - [ ] Alternatively [VS Code](https://code.visualstudio.com/download)
-  - Tutorial: https://www.youtube.com/watch?v=ihVAKiJdd40
+    - [Video-Tutorial](https://www.youtube.com/watch?v=ihVAKiJdd40)
 - [ ] [Blender](https://www.blender.org/download/), current version
 - Tutorial C# (approx. 3h)
   - [general for reference](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/)
@@ -27,6 +27,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
     - state
     - observer
     - MVP
+  - [ ] [Head First C# - Unity Labs, Rider Edition](https://github.com/head-first-csharp/fourth-edition/blob/master/Unity_Labs/Unity_Labs_Rider_Edition.pdf)
 - [ ] Familiarization with Blender (approx. 2h)
 
   - https://www.youtube.com/watch?v=nIoXOplUvAw
@@ -36,6 +37,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
   - [ ] [Unity book](https://resources.unity.com/games/unity-game-dev-field-guide?ungated=true), just read across for orientation
   - [ ] [Unity Essentials](https://learn.unity.com/pathway/unity-essentials)
   - [ ] [Unity scripting C#](https://dev.to/codemaker2015/unity-3d-c-scripting-cheatsheet-for-beginners-34f8)
+  - [ ] pick one of the lessons of [Creative tools for artists and designers](https://unity.com/solutions/artist-designers)
 - Introduction to Unity-VR (approx. 3h)
   - [ ] [create with vr](https://learn.unity.com/course/create-with-vr)
   - [ ] [Unity Manual](https://docs.unity3d.com/Manual/VROverview.html)
