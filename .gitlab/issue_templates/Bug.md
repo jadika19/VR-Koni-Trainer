@@ -2,15 +2,15 @@
 
 _Summarize the bug encountered concisely._
 
-## Schritte zur Reproduktion
+## Steps to reproduce
 
-_Describe how one can reproduce the issue - this is very important. Please use an ordered list._ -->\*
+_Describe how one can reproduce the issue - this is very important. Please use an ordered list._ 
 
-## Aktuelles _fehlerhaftes_ Verhalten
+## Current _faulty_ behavior
 
 _Describe what actually happens._
 
-## Erwartetes _korrektes_ Verhalten
+## Expected _correct_ behavior
 
 _Describe what you should see instead._
 
@@ -19,8 +19,8 @@ _Describe what you should see instead._
 _Paste any relevant logs - please use code blocks (```) to format console output, logs, and code
 as it's tough to read otherwise._
 
-## Lösungsideen
+## Ideas for solutions
 
-_If you can, link to the line of code that might be responsible for the problem._
+_If you can, link to the line of code that might be responsible for the problem. Any hints, how this could be solved are welcome_
 
 /label ~bug

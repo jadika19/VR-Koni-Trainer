@@ -1,17 +1,18 @@
-# 📗 Dokumentation
+# 📗 Documentation
 
-## Zusammenfassung
+## Summary
 
-_Kurze Zusammenfassung, was dokumentiert werden soll_
+_Short summary of what should be documented_.
 
-## Verbesserung
+## Improvement
 
-_Was wird damit klarer? Wer braucht es?_
+_What does it make clearer? Who needs it?_
 
-## Module/Komponenten
+## Modules/components
 
-_ggf. welche Module/Komponenten_
+_if applicable, which modules/components_
 
 ## :link: Links
 
-## :white_check_mark: Akzeptanzkriterien
+## :white_check_mark: Acceptance criteria
+

@@ -1,40 +1,46 @@
-_Titel analog zu Commits, also [feat/fix/docs/style/refactor/learn/orga/test]: Summary, z.B. feat: Add search endpoint to server_
+_Title analogous to commits, [feat/fix/docs/style/refactor/learn/orga/test]: Summary, eg feat: Add search endpoint to server_
 
-## Was bewirkt dieser MR?
+## What does this MR do?
 
 _Briefly describe what this MR is about._
 
-## Issues
+## Related issues
 
 _Link related issues below. Insert the issue link or reference after the word "Closes" if merging this should automatically close it._
 
-## Checkliste des Erstellers des MRs
+## Author's checklist
 
-- [ ] Akzeptanzkriterien erfüllt
-- [ ] sinnvolle Tests implementiert
-- [ ] best practices beachtet
-  - [ ] Logging statt print
-  - [ ] auskommentierter Code gelöscht etc.
-  - [ ] aussagekräftige Bezeichner
-  - [ ] Design Patterns, wo sinnvoll, keine Blob-Klasse,
-  - [ ] eine Methode macht eine Sache
+- [ ] Only one specific issue is fixed or one specific feature is implemented. Do not combine things; send separate merge requests for each issue or feature.
+- [ ] Changelog entry added, if necessary.
+- [ ] Acceptance criteria as described in the related issue are fulfilled.
+- [ ] meaningful tests implemented
+- [ ] best practices considered
+  - [ ] logging instead of print
+  - [ ] commented code deleted etc.
+  - [ ] meaningful identifiers
+  - [ ] design patterns where useful, no blob class,
+  - [ ] one method does one thing
   - [ ] DRY
-  - [ ] Code mit /\*\* kommentiert, wo sinnvoll
-- [ ] master-Branch gemerged
-- [ ] alles läuft in fehlerfrei
-- [ ] Code-Inspection zeigt keine relevanten Warnings
-- [ ] Code-Review mit einer anderen Person durchgeführt
-- [ ] ReadMe ggf. ergänzt
+  - [ ] code commented with /// where useful
+- [ ] main branch merged
+- [ ] everything runs without errors
+- [ ] code inspection shows no relevant warnings
+- [ ] Code review carried out with another person
+- [ ] ReadMe updated
 
-## Review checklist
+## Reviewer's checklist
 
-- [ ] Code inspection durchgeführt
-- [ ] Änderungen angeschaut und Verbesserungen mit todo notiert, ggf. Pair-Programming mit Autor:in, Fokus auf
-  - [ ] allg. Architektur
-  - [ ] Lesbarkeit
+- [ ] Ensure docs are present and up-to-date.
+- [ ] Ensure the appropriate labels are added to this MR.
+- [ ] You have tested this MR properly (functionality, side effects).
+- [ ] You run the tests, all passed and logical parts are tested reasonably.
+- [ ] You have carried out the code inspection and did not see any relevant warnings.
+- [ ] You have looked at all changes properly, if necessary you improved the code with the author (pair programming), with focus on
+  - [ ] general architecture
+  - [ ] readability
   - [ ] DRY
   - [ ] separation of concerns
-  - [ ] Konsistenz auch im Vergleich zu bisher existierendem Code
-- [ ] Funktionalität getestet
+  - [ ] Consistency also in comparison to existing code
+
 
 Thanks for your MR, you're awesome! :+1:

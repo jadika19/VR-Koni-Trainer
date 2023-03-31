@@ -1,27 +1,25 @@
 # 🔬 Spike
 
-_Kurze Beschreibung, was warum ausprobiert werden_
+_Short description of what will be tried and why_
 
-## Hypothesen
+## Hypotheses
 
 _We believe that... {describe your hypothesis in one sentence}_
 
-## Alternativen
+## Alternatives
 
-_Welche Alternativen sollen ausprobiert werden?_
+_Which alternatives should be tried?_
 
-## Kriterien/Metriken
+## Criteria/metrics
 
-_Welche Kriterien/Metriken sind entscheidungsrelevant? Performanz...?_
+_Which criteria/metrics are relevant to the decision? Performance...?_
 
-## Module/Komponenten
+## Modules/Components
 
-_Welche Module/Komponenten sind vermutlich betroffen?_
+_Which modules/components are likely to be affected?_
 
 ## :link: Links
 
-_bereits recherchierte Quellen/Alternativen/Blogartikel..._
+_already researched sources/alternatives/blog articles..._
 
-## :white_check_mark: Akzeptanzkriterien
-
-_Link this issue to the corresponding Feature-Issue_
+## :white_check_mark: Acceptance criteria

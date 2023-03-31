@@ -1,13 +1,13 @@
-# 🤖 Infrastruktur
+# 🤖 Infrastructure
 
-_Kurze Beschreibung, was warum zu tun ist, z.B. Pipeline, Docker, ..._
+_Short description of what needs to be done and why, e.g. pipeline, docker, ..._
 
-## Technologien/Tools
+## Technologies/Tools
 
 ## :link: Links
 
-_bereits recherchierte Blogartikel..._
+_already researched blog articles..._
 
-## :white_check_mark: Akzeptanzkriterien
+## :white_check_mark: Acceptance criteria
 
-_was soll funktionieren_
+_what should work_
