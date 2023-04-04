@@ -42,6 +42,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
   - [ ] [create with vr](https://learn.unity.com/course/create-with-vr)
   - [ ] [Unity Manual](https://docs.unity3d.com/Manual/VROverview.html)
   - [ ] [Valve Index in Unity](https://valvesoftware.github.io/steamvr_unity_plugin/)
+  - [ ] [VR Interactables](https://www.youtube.com/watch?v=furfe8E7SOA&list=PLwz27aQG0IIK88An7Gd16An9RrdCXKBAB&index=11)
 - Create your own VR project (approx. 16h) with the following requirements
   - [ ] Use of an asset created in Blender
   - [ ] Control of a tool
