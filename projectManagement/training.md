@@ -28,7 +28,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
     - observer
     - MVP
   - [ ] [Head First C# - Unity Labs, Rider Edition](https://github.com/head-first-csharp/fourth-edition/blob/master/Unity_Labs/Unity_Labs_Rider_Edition.pdf)
-- [ ] Familiarization with Blender (approx. 2h)
+- [ ] Familiarization with Blender (approx. 2h), optional!
 
   - https://www.youtube.com/watch?v=nIoXOplUvAw
   - https://www.youtube.com/watch?v=imdYIdv8F4w
@@ -54,6 +54,3 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 
 Divide the [Best Pratices](https://docs.unity3d.com/2019.3/Documentation/Manual/BestPracticeGuides.html) between each other and prepare short presentations, distributed on the two dates. Create and assign an issue for this as well. Alternatively, you can work on one of the prepared issues with presentation.
 
-## Scrum Master and Product Owner
-
-You can leave out Blender and the presentation, instead you deal with your role and more intensively with the domain and prepare the meetings and sprints according to the [schedule](timetable.md). Both jobs are not full time jobs.

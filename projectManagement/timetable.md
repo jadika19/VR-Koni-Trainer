@@ -16,11 +16,11 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 
 - Everyone is familiar with Unity, Blender, VR and the project goal according to [training](training.md)
 - Presentations according to [training](training.md) were held
-- Product Owner and Scrum Master have formulated the issues for Sprint 1 and discussed with stakeholders
-- Issues for the further sprints are roughly formulated
 - Dates for interim and final presentation have been set in consultation with stakeholders and team
 - Team agreed on a fixed date for another weekly 
 - Alternative dates for the holidays have been coordinated with lecturers and the team.
+- the issues for Sprint 1 are formulated and discussed with stakeholders
+- Issues for the further sprints are roughly formulated
 
 ### Sprint 1 (27.4. - 17.5., 18.5. is a holiday!): Architecture/assets/first features/CI
 
@@ -28,7 +28,7 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 - Essential assets have been found/created and added to the project
 - The first relevant features have been implemented
 - Spikes for Sprint 2 edited
-- CI pipeline set up
+- CI pipeline set up (nice to have)
 
 ### Sprint 2 (15.8. - 7.6., 18.5. and 8.6. are holidays!): MVP
 
@@ -47,18 +47,16 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 
 ## Individual appointments
 
-At the beginning, all lecturers are present (weekly), thereafter one each. Scrum Master prepares all meetings -- except for 13.4 ;) The retrospective will be discussed in advance with Ute Trapp.
+At the beginning, all lecturers are present (weekly), thereafter one each. 
 
 ### 13.4.23
 
 - 10:15: Short introduction of the project and the accompanying team; clarification of questions (Ute).
-- 10:45: Rules of the game, general conditions (Ute)
-- 11:15: Challenge/team building (Michael?)
-- 11:45: Break
-- 12:00: Short introduction to Unity, first steps (Benjamin)
-- 12:30: gitlab usage (Ute)
-- 13:00: Clarification of tasks until next week (Michael)
-- 13:30: end
+- 10:30: Rules of the game, general conditions (Ute)
+- 10:45: gitlab usage (Ute)
+- 11:00: short break
+- 11:15: Clarification of tasks until next week (Michael)
+- 11:45: end
 
 ### 20.4.23
 
@@ -77,13 +75,13 @@ At the beginning, all lecturers are present (weekly), thereafter one each. Scrum
 - Weekly with all instructors
 - Clarification of questions
 
-### 18.5.23 - substitute day
+### 18.5.23 - substitute day ???
 
 - Sprint Review
 - Retrospective
 - Sprint planning
 
-### 8.6.23 - substitute day
+### 8.6.23 - substitute day ???
 
 - Sprint review
 - Retrospective
