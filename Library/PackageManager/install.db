@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "packages": {
+    "com.valvesoftware.unity.openvr": {
+      "tarball": {
+        "hash": "3ee6c452bc34",
+        "mtime": 1614121125000,
+        "size": 16210619,
+        "localPath": "D:\\denni\\Documents\\Uni\\Master\\SS2023_9\\F&E_Stuie_VR_Koni_Trainer\\Project\\Projects\\VR_Koni_Training_Simulation\\Assets\\SteamVR\\OpenVRUnityXRPackage\\Editor\\com.valvesoftware.unity.openvr-1.1.4.tgz"
+      }
+    }
+  }
+}

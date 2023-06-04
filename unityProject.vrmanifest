@@ -1,0 +1,16 @@
+{
+  "source": "Unity",
+  "applications": [
+    {
+      "app_key": "application.generated.unity.vr_lab1.exe",
+      "launch_type": "url",
+      "url": "steam://launch/",
+      "action_manifest_path": "D:\\denni\\Documents\\Uni\\Master\\SS2023_9\\F&E_Stuie_VR_Koni_Trainer\\Project\\Projects\\VR_Lab1\\Assets\\StreamingAssets\\SteamVR\\actions.json",
+      "strings": {
+        "en_us": {
+          "name": "VR_Lab1 [Testing]"
+        }
+      }
+    }
+  ]
+}
