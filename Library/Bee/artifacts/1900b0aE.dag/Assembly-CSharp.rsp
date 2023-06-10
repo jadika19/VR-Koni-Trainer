@@ -415,6 +415,7 @@
 "Assets/TextMesh Pro/Examples & Extras/Scripts/VertexShakeB.cs"
 "Assets/TextMesh Pro/Examples & Extras/Scripts/VertexZoom.cs"
 "Assets/TextMesh Pro/Examples & Extras/Scripts/WarpTextExample.cs"
+"Assets/VR_Koni/Scripts/AccuracyTest.cs"
 "Assets/VR_Koni/Scripts/Canvas_ContactTime_EventHandler.cs"
 "Assets/VR_Koni/Scripts/Canvas_CuttingState_EventHandler.cs"
 "Assets/VR_Koni/Scripts/Canvas_Gamestate_EventHandler.cs"
