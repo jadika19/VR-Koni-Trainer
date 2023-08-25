@@ -14,7 +14,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 - [ ] [Blender](https://www.blender.org/download/), current version
 - Tutorial C# (approx. 3h)
   - [general for reference](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/)
-  - [coding conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/)
+  - [coding conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
   - [ ] delegates
     - [delegates in C# in general](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/)
     - [Delegates in a Unity example](https://gamedevbeginner.com/events-and-delegates-in-unity/)
