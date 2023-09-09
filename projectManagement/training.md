@@ -14,6 +14,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 - [ ] [Blender](https://www.blender.org/download/), current version
 - Tutorial C# (approx. 3h)
   - [general for reference](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/)
+  - [Basic Tutorial with exercises](https://www.w3schools.com/cs/index.php)
   - [coding conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
   - [ ] delegates
     - [delegates in C# in general](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/)
@@ -41,8 +42,17 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 - Introduction to Unity-VR (approx. 3h)
   - [ ] [create with vr](https://learn.unity.com/course/create-with-vr)
   - [ ] [Unity Manual](https://docs.unity3d.com/Manual/VROverview.html)
-  - [ ] [Valve Index in Unity](https://valvesoftware.github.io/steamvr_unity_plugin/)
-  - [ ] [VR Interactables](https://www.youtube.com/watch?v=furfe8E7SOA&list=PLwz27aQG0IIK88An7Gd16An9RrdCXKBAB&index=11)
+
+  - Setup VR with OpenXR
+    - [ ] [VR Setup](https://www.youtube.com/watch?v=F4gDjCLYX88&list=PLwz27aQG0IIK88An7Gd16An9RrdCXKBAB&index=13)
+    - [ ] [VR Interactables](https://www.youtube.com/watch?v=furfe8E7SOA&list=PLwz27aQG0IIK88An7Gd16An9RrdCXKBAB&index=11)
+    - [ ] [Playlist VR Basics](https://www.youtube.com/playlist?list=PLX8u1QKl_yPD4IQhcPlkqxMt35X2COvm0)
+
+  - Setup VR with SteamVR
+    - [ ] [Valve Index in Unity](https://valvesoftware.github.io/steamvr_unity_plugin/)
+    - [ ] [Quickstart / Download](https://valvesoftware.github.io/steamvr_unity_plugin/articles/Quickstart.html)
+    - [ ] [First Steps / Getting Started](https://valvesoftware.github.io/steamvr_unity_plugin/articles/Interaction-System.html)
+
 - Create your own VR project (approx. 16h) with the following requirements
   - [ ] Use of an asset created in Blender
   - [ ] Control of a tool
@@ -50,7 +60,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
   - [ ] Integration of useful freely available assets
   - [ ] Implementation of a functionality we will need later on
 
-## Presentations on 20.4. and 27.4.
+## Presentations on 26.10. and 02.11.
 
 Divide the [Best Pratices](https://docs.unity3d.com/2019.3/Documentation/Manual/BestPracticeGuides.html) between each other and prepare short presentations, distributed on the two dates. Create and assign an issue for this as well. Alternatively, you can work on one of the prepared issues with presentation.
 
