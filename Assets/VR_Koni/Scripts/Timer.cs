@@ -33,13 +33,13 @@ public class Timer : MonoBehaviour
     void SetTimer(Elektroschlinge_VR.CuttingState cuttingState)
     {
         // fist time cutting => start timer
-        if (cuttingState == Elektroschlinge_VR.CuttingState.CancerTissue)
+        if (cuttingState == Elektroschlinge_VR.CuttingState.HealthyTissue)
         {
             timerRunning = true;
         }
         
         // else possible but in case of the need of differentiation we leave it as if
-        if (cuttingState != Elektroschlinge_VR.CuttingState.CancerTissue)
+        if (cuttingState != Elektroschlinge_VR.CuttingState.HealthyTissue)
         {
             timerRunning = false;
         }

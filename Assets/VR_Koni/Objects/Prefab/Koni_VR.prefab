@@ -95,7 +95,6 @@ GameObject:
   - component: {fileID: 484958547744764907}
   - component: {fileID: 4510423286763513284}
   - component: {fileID: 1050309316047676898}
-  - component: {fileID: 1865561013631819850}
   - component: {fileID: 863441305356748674}
   m_Layer: 0
   m_Name: Portio_CIN_I_Essig_VorGeburt
@@ -170,18 +169,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1865561013631819850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3473249913410659954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aee8390a55e8fcb4f95006250119ec66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!64 &863441305356748674
 MeshCollider:
   m_ObjectHideFlags: 0

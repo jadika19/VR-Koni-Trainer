@@ -78,7 +78,9 @@ public class Elektroschlinge_VR : MonoBehaviour
     
     // ===== ===== =====
     
-    
+    // Define the color thresholds for Area1 and Area2
+    public Color cancerTissue = new Color(240 / 255f, 180 / 255f, 230 / 255f);
+    public Color healthyTissue = new Color(200 / 255f, 130 / 255f, 180 / 255f);
     
     // ===== References to Components =====
     
@@ -92,10 +94,22 @@ public class Elektroschlinge_VR : MonoBehaviour
     private Transform leftRayCast;
     private Transform rightRayCast;
     
+    // ref to lower left and righ raycast positions
+    private Transform leftRayCast_1;
+    private Transform rightRayCast_1;
+    private Transform leftRayCast_2;
+    private Transform rightRayCast_2;
+    private Transform leftRayCast_3;
+    private Transform rightRayCast_3;
+    
     // ref to wire top position
     private Transform wireTop;
     
-    // ref to interactable
+    // arrays to hold all raycasts. used to iterate through all raycasts for each side
+    private List<Transform> leftRayCastList;
+    private List<Transform> rightRayCastList;
+
+    // ref to interactable script component (SteamVR origin)
     private Interactable interactable;
     
     // ===== ===== =====
@@ -110,6 +124,23 @@ public class Elektroschlinge_VR : MonoBehaviour
         HealthyTissue,
         CancerTissue
     };
+    
+    // struct to store CutInfo
+    public struct CutInfo
+    {
+        public float wireDepth;
+        public Vector3 wireTip;
+
+        public CutInfo(float wireDepth, Vector3 wireTip)
+        {
+            this.wireDepth = wireDepth;
+            this.wireTip = wireTip;
+        }
+        
+        // set default values
+        public static CutInfo Default => new CutInfo(0.0f, new Vector3(0.0f,0.0f,0.0f));
+    }
+    
     
     // struct to store a pixelpair. Used to store lines
     public struct PixelPair
@@ -130,13 +161,13 @@ public class Elektroschlinge_VR : MonoBehaviour
     // struct to store V3 Positions
     public struct PositionPair
     {
-        public Vector3 hitPos;
-        public Vector3 wireTopPos;
+        public Vector3 pos1;
+        public Vector3 pos2;
 
         public PositionPair(Vector3 aPos1, Vector3 aPos2)
         {
-            hitPos = aPos1;
-            wireTopPos = aPos2;
+            pos1 = aPos1;
+            pos2 = aPos2;
         }
         
         // set default values
@@ -186,7 +217,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     private const float raylength = 0.0186f;
     
     // minimumCutLength
-    private const float minCutLength = 0.01f;
+    //private const float minCutLength = 0.01f;
 
     // variable to store current wireDepth
     private float wireDepth;
@@ -207,17 +238,21 @@ public class Elektroschlinge_VR : MonoBehaviour
 
     // variable to store Texture to color - should be the texture of the Koni Object
     private Texture2D textureToColor = null;
+    private Texture2D textureToRead = null;
 
     // structs and bool to store position Vectors for area calculations
     private bool storeFirstPosPair = true;
-    private PositionPair posPair1;
-    private PositionPair posPair2;
+    private CutInfo cutInfo1;
+    private CutInfo cutInfo2;
+    
+    
     private double completeVolume = 0;  // this is used
-    private RayCastPair firstVolumeCut;
-    private RayCastPair secondVolumeCut;
+    
+    //private RayCastPair firstVolumeCut;
+    //private RayCastPair secondVolumeCut;
 
     // list to store wiretop positions
-    private List<float> wireDepthList = new List<float>();
+    //private List<float> wireDepthList = new List<float>();
     
     // ===== ===== =====
     
@@ -233,14 +268,10 @@ public class Elektroschlinge_VR : MonoBehaviour
         
         // Find raycast origin component to use its position later
         mainRayCast = transform.Find("RayCastOrigin");
+
+        // init raycasts and fill lists
+        InitRayCasts();
         
-        // Find left and right raycast positions for "line drawing" of the cut
-        leftRayCast = transform.Find("RayCastLineLeft");
-        rightRayCast = transform.Find("RayCastLineRight");
-
-        // Find wireTop transform
-        wireTop = transform.Find("WireTop");
-
         // Fetch Interactable Component. Used to manage button inputs
         interactable = GetComponent<Interactable>();
     }
@@ -311,7 +342,6 @@ public class Elektroschlinge_VR : MonoBehaviour
             return;
         }
         
-        // https://docs.unity3d.com/ScriptReference/Physics.Raycast.html
         // get raycast hit of middle point of the instrument. 
         RaycastHit hit;
         if (Physics.Raycast(mainRayCast.position, mainRayCast.TransformDirection(Vector3.forward), out hit, raylength))
@@ -319,20 +349,31 @@ public class Elektroschlinge_VR : MonoBehaviour
             // check if hit object is from type kubus
             if (hit.collider.gameObject.name == ObjectToHit)
             {
+                // set textureToColor and textureToRead
+                if (textureToColor == null || textureToRead == null)
+                    SetTextures(hit);
+                
                 // get wire depth
                 wireDepth = CalculateWireDepth(hit);
             
                 // ivoke events to notify UI/GameManager
                 onCuttingLengthChange?.Invoke(wireDepth);
             
+                // fire all raycasts and fill the two lists of hits
+                RayCastPair rayCastPair = FireRayCasts();
+
+                // define color from the two hits from the side of the wire. only returns healthy when both sides 
+                // are in the health zone
+                Color color = RecognizeColorHitsDebug(rayCastPair);
+                
                 // recognizes the color that the raycast is hitting. If no collision occures, it returns the defaultnohitcolor
                 // method to check for debug textures (clear white)
-                Color color = RecognizeColorHit(ref hit);
+                //Color color = RecognizeColorHit(ref hit);
                 // method to check for realistic textures
                 //Color color = RecognizeColorHitArea(ref hit, 2);
             
                 // setting the state
-                SetCuttingStateByColor(color);
+                SetCuttingStateByColorDebugging(color);
                    
                 // Calculate Area. To do this we do the following:
                 // Every X Seconds, the points of the middle RayCastHit and the WireTip are Stored in a List
@@ -340,31 +381,21 @@ public class Elektroschlinge_VR : MonoBehaviour
                 // multiply it with the area of the wire. To calculate the area of the wire, we take the middle value of the
                 // two hits from the mainraycast as m of a straight line and intersect it with the static wire parabole
 
-                if (cuttingState == CuttingState.CancerTissue)
+                if (cuttingState == CuttingState.HealthyTissue)
                 {
-                    SetPositionPairs(hit.transform.position, wireTop.transform.position);
-
-                    double tempVolume = CalcVolume();
+                    // calc volume between between two "hits" and add it to the sum
+                    double tempVolume = CalcCorrectVolume(wireDepth, wireTop);
                     completeVolume += tempVolume;
-                
-                    // send event TODO: delta
-                    //onVolumeChange?.Invoke(completeVolume);
+                    
+                    // fire volume change event for UI
+                    onVolumeChange?.Invoke(completeVolume);
 
-                    // get textur  to color
-                    if (textureToColor == null)
-                    {
-                        Renderer rend = hit.collider.GetComponent<MeshRenderer>();
-                        textureToColor = rend.sharedMaterial.mainTexture as Texture2D;
-                    }
-                    else
-                    {
-                        // Draw the cuts on the side. NOTE: Only draws if the left and right raycast hit the object. 
-                        // The Wire must be deep enough for it to hit
-                        DrawCuts();
+                    // Draw the cuts on the second drawing texture
+                    DrawHits(rayCastPair);    
                         
-                        // apply changes to texture Use this as sparingly as possible and at the end of all pixel-changes
-                        textureToColor.Apply();
-                    }
+                    // apply changes to texture Use this as sparingly as possible and at the end of all pixel-changes
+                    textureToColor.Apply();
+
                 }
             }
         }
@@ -430,7 +461,6 @@ public class Elektroschlinge_VR : MonoBehaviour
         
         // check the previous state
         ManageStateChange();
-       
     }
     
     /// <summary>
@@ -444,11 +474,6 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <returns></returns>
     private void SetCuttingStateByColor(Color raycastHitColor)
     {
-        
-        // Define the color thresholds for Area1 and Area2
-        Color cancerTissue = new Color(240 / 255f, 180 / 255f, 230 / 255f);
-        Color healthyTissue = new Color(200 / 255f, 130 / 255f, 180 / 255f);
-        
         // Calculate the color difference between the given color and the thresholds
         float cancerTissueDifference = ColorDifference(raycastHitColor, cancerTissue);
         float healthyTissueDifference = ColorDifference(raycastHitColor, healthyTissue);
@@ -484,15 +509,15 @@ public class Elektroschlinge_VR : MonoBehaviour
     private void ManageStateChange()
     {
         // first time switching to cutting cancer
-        if ( ((previousCuttingState == CuttingState.NonCutting) | (previousCuttingState == CuttingState.HealthyTissue)) 
-             && cuttingState == CuttingState.CancerTissue)
+        if ( ((previousCuttingState == CuttingState.NonCutting) ) 
+             && cuttingState == CuttingState.HealthyTissue)
         {
             // send events
             onFirstTimeCutChanges?.Invoke(cuttingState);
         }
 
         // first time leaving the CancerTissue Cutting State
-        if (previousCuttingState == CuttingState.CancerTissue && cuttingState != CuttingState.CancerTissue)
+        if (previousCuttingState == CuttingState.HealthyTissue && cuttingState != CuttingState.HealthyTissue)
         {
             // send event
             onFirstTimeCutChanges?.Invoke(cuttingState);
@@ -503,10 +528,163 @@ public class Elektroschlinge_VR : MonoBehaviour
     }
     
     // ===== ===== =====
+
     
+    
+    // ===== RayCasts =====
+
+    private void InitRayCasts()
+    {
+        // Find left and right raycast positions for "line drawing" of the cut
+        leftRayCast = transform.Find("RayCastLineLeft");
+        rightRayCast = transform.Find("RayCastLineRight");
+
+        // Find additional raycasts
+        leftRayCast_1 = transform.Find("RayCastLineLeft_1");
+        rightRayCast_1 = transform.Find("RayCastLineRight_1");
+        
+        leftRayCast_2= transform.Find("RayCastLineLeft_2");
+        rightRayCast_2= transform.Find("RayCastLineRight_2");
+        
+        leftRayCast_3= transform.Find("RayCastLineLeft_3");
+        rightRayCast_3= transform.Find("RayCastLineRight_3");
+        
+        // Find wireTop transform
+        wireTop = transform.Find("WireTop");
+        
+        // init lists
+        leftRayCastList = new List<Transform>();
+        rightRayCastList = new List<Transform>();
+        
+        // fill lists
+        leftRayCastList.Add(leftRayCast);
+        leftRayCastList.Add(leftRayCast_1);
+        leftRayCastList.Add(leftRayCast_2);
+        leftRayCastList.Add(leftRayCast_3);
+        leftRayCastList.Add(wireTop);
+        
+        rightRayCastList.Add(rightRayCast);
+        rightRayCastList.Add(rightRayCast_1);
+        rightRayCastList.Add(rightRayCast_2);
+        rightRayCastList.Add(rightRayCast_3);
+        rightRayCastList.Add(wireTop);
+    }
+
+    /// <summary>
+    /// small method to set the texture to color. this should be the main texture of the koni object
+    /// </summary>
+    /// <param name="hit"></param>
+    private void SetTextures(RaycastHit hit)
+    {
+        Renderer rend = hit.collider.GetComponent<MeshRenderer>();
+        //Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
+        Texture2D tex = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
+        
+        Texture2D tex2 = rend.sharedMaterial.GetTexture("_SecondTex") as Texture2D;
+        
+        textureToRead = tex;
+        textureToColor = tex2;
+    }
+    
+    
+    
+    /// <summary>
+    /// Method to fire all raycasts from the side of the wire.
+    /// Returns one hit for the right side and one hit for the left side
+    /// </summary>
+    private RayCastPair FireRayCasts()
+    {
+        RayCastPair rayCastPair = new RayCastPair();
+        
+        // Left raycasts
+        for (int i = 0; i < leftRayCastList.Count - 1; i++)
+        {
+            Transform currentRayCast = leftRayCastList[i];
+            Transform nextRayCast = leftRayCastList[i + 1];
+
+            var currentPos = currentRayCast.position;
+            var nextPos = nextRayCast.position;
+            
+            Vector3 direction = (nextPos - currentPos).normalized;
+            float distance = Vector3.Distance(currentPos, nextPos);
+
+            RaycastHit hit;
+            if (Physics.Raycast(currentPos, direction, out hit, distance))
+            {
+                rayCastPair._leftHit = hit;
+            }
+        }
+
+        // Right raycasts
+        for (int i = 0; i < rightRayCastList.Count - 1; i++)
+        {
+            Transform currentRayCast = rightRayCastList[i];
+            Transform nextRayCast = rightRayCastList[i + 1];
+
+            var currentPos = currentRayCast.position;
+            var nextPos = nextRayCast.position;
+            
+            Vector3 direction = (nextPos - currentPos).normalized;
+            float distance = Vector3.Distance(currentPos, nextPos);
+
+            RaycastHit hit;
+            if (Physics.Raycast(currentPos, direction, out hit, distance))
+            {
+                rayCastPair._rightHit = hit;
+            }
+        }
+
+        return rayCastPair;
+    }
+    
+    // ===== ===== =====
+
     
     
     // ===== Color Detection, Drawing of Cuts, Pixeloperations =====
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    private Color RecognizeColorHitsDebug(RayCastPair raycastPair)
+    {
+        // test left hit:
+        Vector2 leftpixelUV = raycastPair._leftHit.textureCoord;
+        Color leftColor = textureToRead.GetPixel(Mathf.FloorToInt(leftpixelUV.x * textureToRead.width), Mathf.FloorToInt(leftpixelUV.y * textureToRead.height));
+        
+        // test right hit:
+        Vector2 rightpixelUV = raycastPair._rightHit.textureCoord;
+        Color rightColor = textureToRead.GetPixel(Mathf.FloorToInt(rightpixelUV.x * textureToRead.width), Mathf.FloorToInt(rightpixelUV.y * textureToRead.height));
+
+        // recognise color.
+        if (leftColor == rightColor)
+            return leftColor;
+
+        if (leftColor == cuttingColor || rightColor == cuttingColor)
+            return cuttingColor;
+
+        if ((leftColor.r >= CancerTissueThresholdColor.r) &&
+            (leftColor.g >= CancerTissueThresholdColor.g) &&
+            (leftColor.b >= CancerTissueThresholdColor.b) ||
+            (rightColor.r >= CancerTissueThresholdColor.r) &&
+            (rightColor.g >= CancerTissueThresholdColor.g) &&
+            (rightColor.b >= CancerTissueThresholdColor.b)
+           )
+        {
+            return CancerTissueThresholdColor;
+        }
+        
+        if (leftColor == DefaultNoHitColor || rightColor == DefaultNoHitColor)
+            return DefaultNoHitColor;
+        
+        return DefaultNoHitColor;
+    }
+
+    
+    
+    
+    
     
     /// <summary>
     /// returns color based on texel color of raycasthit
@@ -535,7 +713,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <summary>
     /// This Method estimates the average color around a RayCast Hit. This is used to estimate if the hit is
     /// in the cancer are or the healthy tissue.
-    /// This creates Perfomance Problems
+    /// This creates Perfomance Problems and is currently not used
     /// </summary>
     /// <param name="hit"></param>
     /// <param name="radius"></param>
@@ -591,101 +769,23 @@ public class Elektroschlinge_VR : MonoBehaviour
 
         return averageColor;
     }
-    
+
     /// <summary>
-    /// Method to draw the cuts of the wire. It utilizes two raycasts on the left and right side of the wire
-    /// Limitation: Since Raycasts are straight and the wire is not, the raycasts only detect a hit if the wire
-    /// is a specific depth into the Collider.
+    /// 
     /// </summary>
-    private void DrawCuts()
+    /// <param name="rayCastPair"></param>
+    private void DrawHits(RayCastPair rayCastPair)
     {
-        int deepcutting = 0;
-            
-        // Raycasts to draw the cut
-        RaycastHit leftHit;
-        if (Physics.Raycast(leftRayCast.position, leftRayCast.TransformDirection(Vector3.forward), out leftHit, minCutLength))
-        {
-            DrawSingleCut(ref leftHit);
-            deepcutting++;
-        }
-        else
-        {
-            deepcutting = 0;
-        }
-    
-        // Raycasts to draw the cut
-        RaycastHit rightHit;
-        if (Physics.Raycast(rightRayCast.position, rightRayCast.TransformDirection(Vector3.forward), out rightHit, minCutLength))
-        {
-            DrawSingleCut(ref rightHit);
-            deepcutting++;
-        }
-        else
-        {
-            deepcutting = 0;
-        }
-
-        // check if both rays hit. if they hit both the first time together, draw a line between the two pixels
-        if (deepcutting == 2)
-        {
-            // add wiredepth to average
-            wireDepthList.Add(wireDepth);
-
-            // rayPair has its default values
-            if (EqualityComparer<RayCastPair>.Default.Equals(rayPair, default(RayCastPair)))
-            {
-                GetPixelLineFromRayCasts(ref leftHit, ref rightHit);
-                
-                // first cut
-                firstVolumeCut = new RayCastPair(leftHit, rightHit);
-            }
-
-            rayPair = new RayCastPair(leftHit, rightHit);
-        }
-        else
-        {
-            if (!EqualityComparer<RayCastPair>.Default.Equals(rayPair, default(RayCastPair)))
-            {
-                
-                // last cut, calc volume:
-                secondVolumeCut = new RayCastPair(rayPair._leftHit, rayPair._rightHit);
-
-                double volumeV = calcVolumeCuts();
-                
-                // send event
-                onVolumeChange?.Invoke(volumeV);
-                
-                // clear list
-                wireDepthList.Clear();
-                
-                
-                // rayPair has been modified and is not in its default state
-                DrawPixelLine(new PixelPair(rayPair._leftHit.textureCoord, rayPair._rightHit.textureCoord), ref textureToColor );
-                
-                // set pair back to default
-                rayPair = default(RayCastPair);
-            }
-        }
+        DrawHit(rayCastPair._leftHit);
+        DrawHit(rayCastPair._rightHit);
     }
 
-    /// <summary>
-    /// Draw the "cut" of the wire on the surface of the texture
-    /// Texture must be read/writeabe and have the TextureFormat.RGBA32 or TextureFormat.ARGB32 format
-    /// </summary>
-    /// <param name="hit"></param>
-    private bool DrawSingleCut(ref RaycastHit hit)
+    private void DrawHit(RaycastHit hit)
     {
-        MeshCollider meshCollider = hit.collider as MeshCollider;
-        Renderer rend = hit.collider.GetComponent<MeshRenderer>();
-            
-        if (rend == null || rend.sharedMaterial == null || rend.sharedMaterial.mainTexture == null || meshCollider == null)
-            return false;
-
-        Texture2D tex = textureToColor; //rend.sharedMaterial.mainTexture as Texture2D;
         Vector2 pixelUV = hit.textureCoord;
-
-        pixelUV.x *= tex.width;
-        pixelUV.y *= tex.height;
+        
+        pixelUV.x *= textureToColor.width;
+        pixelUV.y *= textureToColor.height;
         
         // iterate over square region centered around the pixel coordinate
         int halfBrushSize = brushSize;
@@ -694,56 +794,15 @@ public class Elektroschlinge_VR : MonoBehaviour
             for (int y = (int)pixelUV.y - halfBrushSize; y < (int)pixelUV.y + halfBrushSize; y++)
             {
                 // Ensure the pixel is within the texture bounds
-                if (x >= 0 && x < tex.width && y >= 0 && y < tex.height)
+                if (x >= 0 && x < textureToColor.width && y >= 0 && y < textureToColor.height)
                 {
-                    tex.SetPixel(x, y, cuttingColor);
+                    textureToColor.SetPixel(x, y, cuttingColor);
                 }
             }
         }
-
-        return true;
     }
     
-    /// <summary>
-    /// Creates and Draws a Pixellien between two raycast hits
-    /// </summary>
-    /// <param name="left"></param>
-    /// <param name="right"></param>
-    private void GetPixelLineFromRayCasts(ref RaycastHit left, ref RaycastHit right)
-    {
-        // get coordinates from left hit
-        MeshCollider left_meshCollider = left.collider as MeshCollider;
-        Renderer left_rend = left.collider.GetComponent<MeshRenderer>();
-            
-        if (left_rend == null || left_rend.sharedMaterial == null || left_rend.sharedMaterial.mainTexture == null || left_meshCollider == null)
-            return;
-
-        Texture2D left_tex = textureToColor;//left_rend.sharedMaterial.mainTexture as Texture2D;
-        Vector2 left_pixelUV = left.textureCoord;
-
-        left_pixelUV.x *= left_tex.width;
-        left_pixelUV.y *= left_tex.height;
-
-        // get coordinates from right hit
-        MeshCollider right_meshCollider = right.collider as MeshCollider;
-        Renderer right_rend = right.collider.GetComponent<MeshRenderer>();
-            
-        if (right_rend == null || right_rend.sharedMaterial == null || right_rend.sharedMaterial.mainTexture == null || right_meshCollider == null)
-            return;
-
-        Texture2D right_tex = textureToColor;//right_rend.sharedMaterial.mainTexture as Texture2D;
-        Vector2 right_pixelUV = right.textureCoord;
-
-        right_pixelUV.x *= right_tex.width;
-        right_pixelUV.y *= right_tex.height;
-
-        // draw line
-        PixelPair pixelPair = new PixelPair(left_pixelUV, right_pixelUV);
-        
-        DrawPixelLine(pixelPair, ref textureToColor);
-
-        return;
-    }
+    
     
     /// <summary>
     /// Method to differentiate between two colors and get the difference
@@ -762,66 +821,12 @@ public class Elektroschlinge_VR : MonoBehaviour
 
         return difference;
     }
-
-    /// <summary>
-    /// Draws line on texture between two pixels on the provided texture
-    /// </summary>
-    /// <param name="pixelPair"></param>
-    /// <param name="texture2D"></param>
-    private void DrawPixelLine(PixelPair pixelPair, ref Texture2D texture2D)
-    {
-        Vector2 pixel1 = pixelPair._pixelUV_1;
-        Vector2 pixel2 = pixelPair._pixelUV_2;
-
-        float distance = Vector2.Distance(pixel1, pixel2);
-        
-        for (float t = 0f; t <= 1f; t += 1f / distance)
-        {
-            Vector2 pixel = Vector2.LerpUnclamped(pixel1, pixel2, t);
-
-            int halfBrushSize = brushSize / 2;
-            for (int x = Mathf.RoundToInt(pixel.x) - halfBrushSize; x <= Mathf.RoundToInt(pixel.x) + halfBrushSize; x++)
-            {
-                for (int y = Mathf.RoundToInt(pixel.y) - halfBrushSize; y <= Mathf.RoundToInt(pixel.y) + halfBrushSize; y++)
-                {
-                    if (x >= 0 && x < texture2D.width && y >= 0 && y < texture2D.height)
-                    {
-                        texture2D.SetPixel(x, y, cuttingColor);
-                    }
-                }
-            }
-        }
-    }
     
     // ===== ===== =====
     
     
     
-    // ===== Stat Calculations =====
-    
-    /// <summary>
-    /// Calculates the area between 4 Vector2 in the same plane
-    /// </summary>
-    /// <param name="point1"></param>
-    /// <param name="point2"></param>
-    /// <param name="point3"></param>
-    /// <param name="point4"></param>
-    /// <returns></returns>
-    private float CalculateArea(Vector2 point1, Vector2 point2, Vector2 point3, Vector2 point4)
-    {
-        // Calculate the cross products (2D cross product)
-        float crossProduct1 = (point2.x - point1.x) * (point3.y - point1.y) - (point2.y - point1.y) * (point3.x - point1.x);
-        float crossProduct2 = (point3.x - point1.x) * (point4.y - point1.y) - (point3.y - point1.y) * (point4.x - point1.x);
-
-        // Calculate the areas of the triangles
-        float triangleArea1 = 0.5f * Mathf.Abs(crossProduct1);
-        float triangleArea2 = 0.5f * Mathf.Abs(crossProduct2);
-
-        // Calculate the total area
-        float totalArea = triangleArea1 + triangleArea2;
-
-        return totalArea;
-    }
+    // ===== Statistical Calculations =====
     
     /// <summary>
     /// Calulates the cutting length of the wire after a hit
@@ -845,23 +850,7 @@ public class Elektroschlinge_VR : MonoBehaviour
         return wireDepth;
     }
     
-    /// <summary>
-    /// Calculates Volume utilizing the two side rays
-    /// </summary>
-    /// <returns></returns>
-    private double calcVolumeCuts()
-    {
-        // calc area of firstVolumeCut and secondVolumeCut
-        double area = CalculateArea(firstVolumeCut._leftHit.textureCoord,
-            firstVolumeCut._rightHit.textureCoord,
-            secondVolumeCut._rightHit.textureCoord,
-            secondVolumeCut._leftHit.textureCoord);
-        
-        double average = wireDepthList.Average();
-        double vol = ((area/2)*100) * (average*100);
-        
-        return vol;
-    }
+    
     
     /// <summary>
     /// This calculates the integral limites (intersecions) of a parabola and a line
@@ -920,9 +909,9 @@ public class Elektroschlinge_VR : MonoBehaviour
     public double CalculateArea(Polynom parabola, double integrationLimit1, double integrationLimit2)
     {
         // Extract coefficients of the quadratic equation
-        float a = parabola.coefficients[0];
-        float b = parabola.coefficients[1];
-        float c = parabola.coefficients[2];
+        double a = parabola.coefficients[0];
+        double b = parabola.coefficients[1];
+        double c = parabola.coefficients[2];
 
         // Calculate the definite integral of the quadratic equation
         double area = (a / 3.0) * (Math.Pow(integrationLimit2, 3) - Math.Pow(integrationLimit1, 3))
@@ -932,135 +921,97 @@ public class Elektroschlinge_VR : MonoBehaviour
         return Math.Abs(area);
     }
     
-    /// <summary>
-    /// Method to set the global position pairs
-    /// </summary>
-    /// <param name="hitPosition"></param>
-    /// <param name="wireTopPosition"></param>
-    private void SetPositionPairs(Vector3 hitPosition, Vector3 wireTopPosition)
+    
+
+    private void SetCutInfo(float wireDeph, Vector3 wireTopPos)
     {
         if (storeFirstPosPair)
         {
-            posPair1.hitPos = hitPosition;
-            posPair1.wireTopPos = wireTopPosition;
+            cutInfo1.wireDepth = wireDepth;
+            cutInfo1.wireTip = wireTopPos;
             
             storeFirstPosPair = false;
         }
         else
         {
-            posPair2.hitPos = hitPosition;
-            posPair2.wireTopPos = wireTopPosition;
+            cutInfo2.wireDepth = wireDepth;
+            cutInfo2.wireTip = wireTopPos;
             
             storeFirstPosPair = true;
         }
     }
 
+
+
     /// <summary>
-    /// Calculates the Distance from the mainRayCast and The HitPosition. 
+    /// Parabola: -1.5x^2 + 0x + 2
+    /// Line: mx + n: we consider a straight line,
+    /// 
     /// </summary>
-    /// <param name="hitPosition"></param>
     /// <returns></returns>
-    float CalcDistanceToHitPoint(Vector3 hitPosition)
+    private double CalcCorrectArea(float wireDepth)
     {
-        float distance = Vector3.Distance(mainRayCast.position, hitPosition);
-        return distance;
+        // get wireDepth in mm
+        float lineHeight = wireDepth * 100;
+
+        // build line.
+        Polynom line = new Polynom(new List<float>{Math.Abs(lineHeight)});
+
+        // calc area of wire
+        double integrationLimit1 = 0;
+        double integrationLimit2 = 0;
+        
+        CalculateIntegralRangeQuadraticParabola(WireParabola, line, ref integrationLimit1, ref integrationLimit2);
+        
+        // before calculating the area, "move" the parabola down to only calc the area between the line, not to the
+        // x axis
+        
+        //calc new c value:
+        float newC = lineHeight;
+        
+        // create adaptedParabola
+        Polynom adaptedParabola = new Polynom(new List<float> { WireParabola.GetCoefficient(0), WireParabola.GetCoefficient(1), newC });
+        
+        double wireArea = CalculateArea(adaptedParabola, integrationLimit1, integrationLimit2);
+        
+        //Debug.Log("Limits: " + integrationLimit1.ToString() + ", " + integrationLimit2.ToString());
+        //Debug.Log("Area: " + wireArea.ToString("F8"));
+        
+        return wireArea;
     }
-    
-    // Calculate Area. To do this we do the following:
-    // Every X Seconds, the points of the middle RayCastHit and the WireTip are Stored in a List
-    // When enough points are in the List to from a Trapez, we can calculate the area of the trapez and 
-    // multiply it with the area of the wire. To calculate the area of the wire, we take the middle value of the
-    // two hits from the mainraycast as m of a straight line and intersect it with the static wire parabole
-    public double CalcVolume()
-    {
-        // check if the points for a trapez are avaiable
-        if (!EqualityComparer<PositionPair>.Default.Equals(posPair1, default(PositionPair)) &&
-            !EqualityComparer<PositionPair>.Default.Equals(posPair2, default(PositionPair)))
-        {
-            // both pairs are not default
-            
-            // calc height of y. Get difference from hitposition to raycastPosition from both, add them up and divide by 
-            // 2
-            float distance1 = CalcDistanceToHitPoint(posPair1.hitPos);
-            float distance2 = CalcDistanceToHitPoint(posPair2.hitPos);
 
-            float heightOfY = (distance1 + distance2) / 2;
-            
-            
-            // build line. times 100 to adjust the scale
-            Polynom line = new Polynom(new List<float>{Math.Abs(heightOfY * 100)});
-
-            // calc area of wire
-            double integrationLimit1 = 0;
-            double integrationLimit2 = 0;
-
-            CalculateIntegralRangeQuadraticParabola(WireParabola, line, ref integrationLimit1, ref integrationLimit2);
-            double wireArea = CalculateArea(WireParabola, integrationLimit1, integrationLimit2);
-
-            //Debug.Log("wire Area:" + wireArea);
-            
-            // now calc area of quadtrilateral. since they are from the wire, i can garantue that they are in a plane
-            Vector3 side1 = posPair1.wireTopPos - posPair1.hitPos;
-            Vector3 side2 = posPair2.wireTopPos - posPair1.wireTopPos;
-            
-            //Debug.Log("BA: " + side1.ToString());
-            //Debug.Log("CB: " + side2.ToString());
-            
-            
-            // adjust positions
-                //Vector3 adjSide1 = side1 * 100;
-                //Vector3 adjSide2 = side2 * 100;
-
-            // Cacl cross product
-            Vector3 crossProduct = Vector3.Cross(side1, side2);
-            crossProduct *= 100;
-            
-            //Debug.Log("Cross: " + crossProduct);
-            
-            // Calc magnitude to get area
-            double parallelogramArea = Math.Abs(crossProduct.magnitude);
-            
-            //Debug.Log("area /2: " + parallelogramArea);
-            
-            // Divide by 2
-            double quadrilateralArea = parallelogramArea / 2; 
-            
-            // now calc volume
-            double volume = wireArea * (quadrilateralArea );
-
-            return volume;
-
-        }
-        else
-        {
-            return 0;
-        }
-    }
-    
-    // ===== ===== =====
-    
-    
-    
-    // ===== Debug Methods =====
-    
     /// <summary>
-    /// Places a single sphere at a specific point in space, and sets it to auto-destroy
-    /// Only used for debugging purposes
+    /// Get two points from wire tip, calc area for each position, get middle value of both, multiply with distance between p1 and p2
     /// </summary>
-    /// <param name="point">The world point at which to spawn the sphere</param>
-    /// <param name="scale">The local scale of the sphere</param>
-    /// <param name="material">The material to apply to the sphere</param>
-    private void LeaveTrail(Vector3 point, float scale)//, Material material)
+    /// <returns></returns>
+    public double CalcCorrectVolume(float wireDepth, Transform hitPos)
     {
-        GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        sphere.transform.localScale = Vector3.one * scale;
-        sphere.transform.position = point;
-        sphere.transform.parent = transform.parent;
-        sphere.GetComponent<Collider>().enabled = false;
-        sphere.GetComponent<Renderer>().material.SetColor("_Color", Color.red);
-        //sphere.GetComponent<Renderer>().material = material;
-        Destroy(sphere, 3f);
+        // set cutting info for current cut
+        SetCutInfo(wireDepth, hitPos.position);
+        
+        // check if both cuttingInfo structs are not default
+        if (!EqualityComparer<CutInfo>.Default.Equals(cutInfo1, default(CutInfo)) &&
+            !EqualityComparer<CutInfo>.Default.Equals(cutInfo2, default(CutInfo)))
+        {
+            // calc area for each position
+            double area1 = CalcCorrectArea(cutInfo1.wireDepth);
+            double area2 = CalcCorrectArea(cutInfo2.wireDepth);
+            
+            // calc average
+            double averageArea = (area1 + area2) / 2;
+
+            // calc distance between the two tips
+            double distance = Vector3.Distance(cutInfo1.wireTip, cutInfo2.wireTip);
+
+            // distance to mm
+            distance *= 100;
+            
+            // cacl volume with area x length
+            double volume = averageArea * distance;
+            
+            // return volume as mm^3
+            return volume;
+        }
+        return 0;
     }
-    
-    // ===== ===== =====
 }

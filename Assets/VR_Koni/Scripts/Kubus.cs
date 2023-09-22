@@ -11,6 +11,7 @@ using UnityEngine;
 public class Kubus : MonoBehaviour
 {
     private Texture2D mTexture;
+    private Texture2D mCanvas;
     
     // backup texture data
     private Color[] originalPixels;
@@ -22,12 +23,34 @@ public class Kubus : MonoBehaviour
         Renderer rend = GetComponent<Renderer>();
         if (rend != null && rend.sharedMaterial != null)
         {
-            Texture tex = rend.sharedMaterial.mainTexture;
-    
-            // Check if the main texture is a Texture2D
-            if (tex is Texture2D)
+            mTexture = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
+
+            // create the empty texture
+            //mCanvas = new Texture2D(mTexture.width, mTexture.height, TextureFormat.RGBA32, false);
+            
+            // create the empty texture
+            mCanvas = new Texture2D(mTexture.width, mTexture.height, TextureFormat.RGBA32, false);
+            Color32[] transparentPixels = new Color32[mTexture.width * mTexture.height];
+            for (int i = 0; i < transparentPixels.Length; i++)
             {
-                mTexture = (Texture2D)tex;
+                transparentPixels[i] = new Color32(0, 0, 0, 0);
+            }
+            mCanvas.SetPixels32(transparentPixels);
+            mCanvas.Apply();
+            //rend.sharedMaterial.SetTexture("_SecondTex", mCanvas);
+            
+            rend.sharedMaterial.SetTexture("_SecondTex", mCanvas);
+            
+            //mCanvas = rend.sharedMaterial.GetTexture("_SecondTex") as Texture2D;
+            
+            //if (mCanvas != null)
+            //   ClearCanvas();
+            
+            // Check if the main texture is a Texture2D
+            /*
+            if (mTexture is Texture2D)
+            {
+                //mTexture = (Texture2D)tex;
         
                 // Backup Texture
                 BackupTexure(mTexture);
@@ -36,6 +59,7 @@ public class Kubus : MonoBehaviour
             {
                 Debug.LogWarning("Main texture is not a Texture2D");
             }
+            */
         }
     }
 
@@ -48,7 +72,8 @@ public class Kubus : MonoBehaviour
     private void OnDisable()
     {
         // restore Texture
-        RestoreTexture(mTexture);
+        ClearCanvas();
+        //RestoreTexture(mTexture);
     }
     
     private void OnCollisionEnter2D(Collision2D other)
@@ -70,4 +95,17 @@ public class Kubus : MonoBehaviour
             tex.Apply();
         } 
     }
+    
+    
+    private void ClearCanvas()
+    {
+        Color[] clearColor = new Color[mCanvas.width * mCanvas.height];
+        for (int i = 0; i < clearColor.Length; i++)
+        {
+            clearColor[i] = Color.clear;
+        }
+        mCanvas.SetPixels(clearColor);
+        mCanvas.Apply();
+    }
+    
 }

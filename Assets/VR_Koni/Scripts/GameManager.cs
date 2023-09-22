@@ -82,7 +82,7 @@ public class GameManager : MonoBehaviour
     /// <param name="cuttingState"></param>
     void ReceiveCuttingCondition(Elektroschlinge_VR.CuttingState cuttingState)
     {
-        if (cuttingState == Elektroschlinge_VR.CuttingState.HealthyTissue)
+        if (cuttingState == Elektroschlinge_VR.CuttingState.CancerTissue)
         {
             UpdateGameState(GameState.Lose);
         }
