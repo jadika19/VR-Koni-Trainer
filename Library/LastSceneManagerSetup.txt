@@ -1,5 +1,5 @@
 sceneSetups:
-- path: Assets/VR_Koni/Scenes/VR_Accuracy_TestLab.unity
+- path: Assets/VR_Koni/Scenes/VR_KONI_Demo.unity
   isLoaded: 1
   isActive: 1
   isSubScene: 0

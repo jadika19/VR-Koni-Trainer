@@ -74,6 +74,7 @@
      <Compile Include="Assets\VR_Koni\Scripts\Canvas_Volume_Eventhandler.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Elektroschlinge_VR.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+     <Compile Include="Assets\MagnifierBehaviour.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Canvas_Gamestate_EventHandler.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Elektroschlinge_KeyboardDebug.cs" />
@@ -87,7 +88,6 @@
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Canvas_ContactTime_EventHandler.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
-     <Compile Include="Assets\MagnifierBehaviour.cs" />
      <Folder Include="Assets" />
      <None Include="Assets\StreamingAssets\SteamVR\binding_vive_tracker_camera.json" />
      <Folder Include="Assets\VR_Koni\Objects\Materials\Materials" />
