@@ -87,7 +87,7 @@
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Canvas_ContactTime_EventHandler.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
-     <Compile Include="Assets\VR_Koni\Scripts\AccuracyTest.cs" />
+     <Compile Include="Assets\MagnifierBehaviour.cs" />
      <Folder Include="Assets" />
      <None Include="Assets\StreamingAssets\SteamVR\binding_vive_tracker_camera.json" />
      <Folder Include="Assets\VR_Koni\Objects\Materials\Materials" />
@@ -96,6 +96,7 @@
      <Folder Include="Assets\TextMesh Pro\Examples &amp; Extras\Sprites" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
      <Folder Include="Assets\TextMesh Pro\Sprites" />
+     <None Include="Assets\VR_Koni\Objects\Shader\DoubleTexture.shader" />
      <None Include="Assets\StreamingAssets\SteamVR\binding_holographic_hmd.json" />
      <Folder Include="Assets\TextMesh Pro\Resources\Sprite Assets" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
@@ -107,6 +108,7 @@
      <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Anton OFL.txt" />
      <Folder Include="Assets\TextMesh Pro\Resources\Fonts &amp; Materials" />
      <Folder Include="Assets\ExampleAssets" />
+     <Folder Include="Assets\VR_Koni\Objects\Shader" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
      <Folder Include="Assets\VR_Koni\Materials" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
@@ -114,6 +116,7 @@
      <None Include="Assets\StreamingAssets\SteamVR\bindings_vive_cosmos_controller.json" />
      <Folder Include="Assets\XR\Settings" />
      <Folder Include="Assets\VR_Koni\SteamVR" />
+     <Folder Include="Assets\VR_Koni\Objects\Materials\Magnifier\Materials" />
      <Folder Include="Assets\VR_Koni\Objects\Testing\Materials 1" />
      <Folder Include="Assets\VR_Koni\Objects\Testing" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
@@ -127,6 +130,7 @@
      <Folder Include="Assets\TextMesh Pro\Examples &amp; Extras\Resources" />
      <None Include="Assets\StreamingAssets\SteamVR\binding_vive_pro.json" />
      <Folder Include="Assets\VR_Koni\Objects\Manipulation_Tests" />
+     <Folder Include="Assets\VR_Koni\Objects\Materials\Magnifier" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
      <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
      <None Include="Assets\StreamingAssets\SteamVR\binding_vive_cosmos.json" />
