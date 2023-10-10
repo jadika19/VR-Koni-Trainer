@@ -6,6 +6,9 @@ Our vision is to develop a high-quality, low-cost, resource-saving and easy-to-u
 
 Currently, trainee medical assistants watch the surgery several times and then perform it on the patient under supervision. However, both watching and supervision are limited because the observation window is very narrow. Conization is a simple operation in itself. However, possible risks are considerable (infertility, injuries to the intestine, ...).
 
+Example-Video: 
+https://www.medical-videos.com/de/leep-conization-with-monopolar-electrodes/
+
 ## Requirements
 
 A good overview can be found in the initial [concept](ux/Konzept_KoniTrainerVR.pdf) (in German).
