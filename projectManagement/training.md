@@ -60,7 +60,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
   - [ ] Integration of useful freely available assets
   - [ ] Implementation of a functionality we will need later on
 
-## Presentations on 26.10. and 02.11.
+## Presentations on 25.10. and 01.11.
 
 Divide the [Best Pratices](https://docs.unity3d.com/2019.3/Documentation/Manual/BestPracticeGuides.html) between each other and prepare short presentations, distributed on the two dates. Create and assign an issue for this as well. Alternatively, you can work on one of the prepared issues with presentation.
 
