@@ -1,18 +1,12 @@
-# 📆 Schedule SoSe 23 (13.4.23 - 7.7.23)
+# 📆 Schedule WiSe 23/24 (16.10.23 - 9.2.24)
 
-The team will meet on site every week on Thursdays (see OBS).
-
-- Substitute dates for holidays
-  - Substitute for 18.5.: tbd
-  - Substitute for 8.6.: tbd
-- Date for interim presentation with stakeholders (evening): tbd
-- Date for final presentation with stakeholders (evening): tbd
+The team will meet on site every week on Wednesdays (see OBS).
 
 ## Sprints
 
 We plan with three-week sprints with a Sprint 0 for familiarization and a very shortened sprint at the end for project completion.
 
-### Sprint 0 (13.4. - 26.4.): Familiarization
+### Sprint 0 (16.10. - 03.11.): Familiarization
 
 - Everyone is familiar with Unity, Blender, VR and the project goal according to [training](training.md)
 - Presentations according to [training](training.md) were held
@@ -22,7 +16,7 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 - the issues for Sprint 1 are formulated and discussed with stakeholders
 - Issues for the further sprints are roughly formulated
 
-### Sprint 1 (27.4. - 17.5., 18.5. is a holiday!): Architecture/assets/first features/CI
+### Sprint 1 (06.11. - 24.11.): Architecture/assets/first features/CI
 
 - The basic architecture is in place and understood by everyone
 - Essential assets have been found/created and added to the project
@@ -30,18 +24,18 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 - Spikes for Sprint 2 edited
 - CI pipeline set up (nice to have)
 
-### Sprint 2 (15.8. - 7.6., 18.5. and 8.6. are holidays!): MVP
+### Sprint 2 (27.11. - 15.12.): MVP
 
 - A first increment with the main features is executable and can be shown in the interim presentation and made available to stakeholders to try out.
 
-### Sprint 3 (8.6. - 28.6., 8.6. is a holiday!): Fine Tuning
+### Sprint 3 (18.12.23 - 26.1.24): Fine Tuning
 
 - Stakeholder feedback is incorporated
 - Cleanup/Refactoring
 - Bugs fixed
 - Fine Tuning, beta version is ready
 
-### Sprint 4 (29.6. - 6.7.): Handover/Documentation
+### Sprint 4 (29.1.24 - 9.2.24): Handover/Documentation
 
 - Workflow, architecture, major components are documented
 
@@ -49,7 +43,7 @@ We plan with three-week sprints with a Sprint 0 for familiarization and a very s
 
 At the beginning, all lecturers are present (weekly), thereafter one each. 
 
-### 13.4.23
+### 18.10.23
 
 - 10:15: Short introduction of the project and the accompanying team; clarification of questions (Ute).
 - 10:30: Rules of the game, general conditions (Ute)
@@ -58,30 +52,36 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 11:15: Clarification of tasks until next week (Michael)
 - 11:45: end
 
-### 20.4.23
+### 25.10.23
 
 - Clarification of questions
 - Presentations
 - ???
 
-### 27.4.23
+### 01.11.23
 
 - Clarifying questions
 - Presentations
 - Sprint planning
 
-### 4.5.23
+### 8.11.23
 
 - Weekly with all instructors
 - Clarification of questions
 
-### 18.5.23 - substitute day ???
+### 29.11.23 
 
 - Sprint Review
 - Retrospective
 - Sprint planning
 
-### 8.6.23 - substitute day ???
+### 20.12.23 
+
+- Sprint review
+- Retrospective
+- Sprint Planning
+
+### 31.01.24 
 
 - Sprint review
 - Retrospective
