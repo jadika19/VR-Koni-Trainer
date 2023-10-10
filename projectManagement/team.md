@@ -31,7 +31,6 @@ Discord:
 - Blender expert: Adam Kalisz
 - Graphics/Unity: Benjamin Meyer
 - C#/application context/coaching Scrum Master: Ute Trapp
-- VR/Unity: Michael Roth
 
 ## Scrum Team
 
