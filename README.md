@@ -1,8 +1,8 @@
 # VR-Coni-Trainer
 
-Our vision is to develop a high-quality, low-cost, resource-saving and easy-to-use simulator for training the basic diagnostic and surgical skills of a [dysplasia](https://en.wikipedia.org/wiki/Dysplasia) consultation. The project was initiated by Anne Cathrine Quenzer and Matthias Kiesel of the [University Women's Hospital](https://www.ukw.de/startseite/) in Würzburg , Germany.
+Our vision is to develop a high-quality, low-cost, resource-saving and easy-to-use simulator for training the basic surgical skills of a [dysplasia](https://en.wikipedia.org/wiki/Dysplasia) consultation. The project was initiated by Anne Cathrine Quenzer and Matthias Kiesel of the [University Women's Hospital](https://www.ukw.de/startseite/) in Würzburg , Germany.
 
-**For prospective gynecologists who want to practice [conization](https://www.konisation.at/), VR-Coni-Trainer is a virtual training opportunity with gamification elements.
+**For prospective gynecologists who want to practice [conization](https://www.konisation.at/), VR-Coni-Trainer is a virtual training opportunity with gamification elements.**
 
 Currently, trainee medical assistants watch the surgery several times and then perform it on the patient under supervision. However, both watching and supervision are limited because the observation window is very narrow. Conization is a simple operation in itself. However, possible risks are considerable (infertility, injuries to the intestine, ...).
 
@@ -13,13 +13,13 @@ https://www.medical-videos.com/de/leep-conization-with-monopolar-electrodes/
 
 A good overview can be found in the initial [concept](ux/Konzept_KoniTrainerVR.pdf) (in German).
 In the simulation we aim for a depth of the cone (i.e. the tissue removed by electric wire loop) of 8-10mm. This is a scientifically confirmed depth, even for women who still wish to have children.
-The wire loop in the [video of the operation](https://www.youtube-nocookie.com/embed/8xSp0QuC7XU?start=128) is passed through the tissue of the cervix too slowly overall. The electric current changes the tissue if it is in contact with it for too long, making it more difficult to examine the tissue in the pathology department. Mistakes like this have to be detected and displayed.
+The wire loop in the [video of the operation](https://www.youtube-nocookie.com/embed/8xSp0QuC7XU?start=128) is passed through the tissue of the cervix too slowly overall. The electric current changes the tissue if it is in contact with it for too long, making it more difficult to examine the tissue in the pathology department. It is important to detect mistakes like this and bring them to the trainees' attention.
 
 In any case, the depth of the cone should be displayed after the surgery has been performed (see below for more details).
 
 Training should be able to be done multiple times and gamification elements like scores should be used to increase the UX.
 
-Game-over criteria:
+### Game-over criteria
 
 - Touching the speculum or vagina with the activated (i.e., energized) wire loop.
 - Activated wire loop remains in the tissue of the cervix for longer than 8 seconds (this way we want to avoid that participants guide the wire loop too slowly and thus cause the beforementioned problem).
