@@ -47,15 +47,20 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 
 - 10:15: Short introduction of the project and the accompanying team; clarification of questions (Ute).
 - 10:30: Rules of the game, general conditions (Ute)
-- 10:45: gitlab usage (Ute)
-- 11:00: short break
-- 11:15: Clarification of tasks until next week (Michael)
-- 11:45: end
+- 10:45: Team building
+- 11:15: short break
+- 11:30: master students describe their focus and needs
+- 12:00: gitlab usage (Ute)
+- 12:10: short break
+- 12:20: basics Unity (Benjamin)
+- 13:10: Clarification of tasks until next week, see [training.md](training.md) (Ute)
+- 13:20: organize access to Valve Index
+- 13:30: end
 
 ### 25.10.23
 
 - Clarification of questions
-- Presentations
+- **Presentations**
 - ???
 
 ### 01.11.23
