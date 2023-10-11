@@ -11,7 +11,7 @@
 
 ## Communication
 
-The team meets on Thursdays at the h_da and an additional day during the week without the lecturers (Fri if possible). Communication with the physicians will only occur after consultation with the lecturers.
+The team meets on Wednesday at the h_da and an additional day during the week without the lecturers (Fri if possible). Communication with the physicians will only occur after consultation with the lecturers.
 
 Discord:
 
@@ -46,7 +46,7 @@ You work as a cross-functional team.
 
 - Communication skills
 - Team ability
-- Qualitative processing of story points
+- Qualitative processing of story points, use weight in issues and planing poker to determine the weight
 - Active advancement of the project
 - Ability to learn and critical faculties
 - Concentrated effective way of working
