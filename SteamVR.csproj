@@ -12,7 +12,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{95c6b661-1754-be54-79f1-83c7f010e969}</ProjectGuid>
+    <ProjectGuid>{c5e1b383-5a48-0e74-a77e-b4eee4eb1d20}</ProjectGuid>
     <ProjectTypeGuids>{E097FAD1-6243-4DAD-9C02-E9B9EFC3FFC1};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
@@ -582,34 +582,34 @@
      <HintPath>E:\Programs\Unity Hub\2021.3.23f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\UnityEditor.WindowsStandalone.Extensions.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.IonicZip">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
      </Reference>
      <Reference Include="log4netPlastic">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\log4netPlastic.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\log4netPlastic.dll</HintPath>
      </Reference>
      <Reference Include="Valve.Newtonsoft.Json">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Assets\SteamVR\Input\Plugins\JSON.NET\Valve.Newtonsoft.Json.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Assets\SteamVR\Input\Plugins\JSON.NET\Valve.Newtonsoft.Json.dll</HintPath>
      </Reference>
      <Reference Include="ReportGeneratorMerged">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.testtools.codecoverage@1.2.2\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.testtools.codecoverage@1.2.2\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Plastic.Newtonsoft.Json">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Plastic.Antlr3.Runtime">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Antlr3.Runtime.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Antlr3.Runtime.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.YamlDotNet">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.TextureAssets">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
      </Reference>
      <Reference Include="unityplastic">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
      </Reference>
      <Reference Include="netstandard">
      <HintPath>E:\Programs\Unity Hub\2021.3.23f1\Editor\Data\NetStandard\ref\2.1.0\netstandard.dll</HintPath>
@@ -978,21 +978,21 @@
      <HintPath>E:\Programs\Unity Hub\2021.3.23f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.Xml.Serialization.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenVR">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenVR.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenVR.dll</HintPath>
      </Reference>
      <Reference Include="UnityEngine.SpatialTracking">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEngine.SpatialTracking.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEngine.SpatialTracking.dll</HintPath>
      </Reference>
      <Reference Include="UnityEditor.UI">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEditor.UI.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEditor.UI.dll</HintPath>
      </Reference>
      <Reference Include="UnityEngine.UI">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
      </Reference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="SteamVR_Windows_EditorHelper.csproj">
-      <Project>{68bfa0f1-6066-68a3-d332-04aa01f196ff}</Project>
+      <Project>{331bceb7-1722-55dc-2326-1915fcc1bdd5}</Project>
       <Name>SteamVR_Windows_EditorHelper</Name>
     </ProjectReference>
   </ItemGroup>

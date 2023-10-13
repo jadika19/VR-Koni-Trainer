@@ -229,6 +229,11 @@ PrefabInstance:
       propertyPath: activateActionSetOnAttach.actionSetPath
       value: /actions/Elektroschlinge
       objectReference: {fileID: 0}
+    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      propertyPath: computeShader
+      value: 
+      objectReference: {fileID: 7200000, guid: c15e95e78260dde4ab438ee0e30d1c89, type: 3}
     - target: {fileID: 3001440982184757374, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
       propertyPath: m_CollisionDetection
@@ -332,3 +337,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   time: 0
   timerRunning: 0
+--- !u!114 &3173967770704126274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8937701036132833969}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68514050dd03ff245852a41a002e48a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elektroschlingeVR: {fileID: 0}
+  dilationShader: {fileID: 7200000, guid: 3e1c41cadf4ca7143b0c0785598be01f, type: 3}
+  erosionShader: {fileID: 7200000, guid: fa2162abe45aaa34e9191a1b5aa2f916, type: 3}
+  splittingShader: {fileID: 7200000, guid: cbada30c2edaafb48b040fe7404a30d9, type: 3}
+  drawLines: {fileID: 7200000, guid: 4703871175c00a3489e29941daedab19, type: 3}
+  countingPixels: {fileID: 7200000, guid: de155bd9f3a3cf0458eca9b4290d5ff9, type: 3}
+  separatedMeshPrefab: {fileID: 327568412721507260, guid: 05e6ad4a260949d46885715a4212d132,
+    type: 3}
+  cancerCellsObject: {fileID: 0}
+  koniObject: {fileID: 0}

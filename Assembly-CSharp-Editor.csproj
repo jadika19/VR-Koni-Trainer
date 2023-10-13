@@ -12,7 +12,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{dfa06b1b-bad3-0546-3045-5c18a6209cb6}</ProjectGuid>
+    <ProjectGuid>{ebf81b68-eba6-efbe-c0a3-f3d323ac56e7}</ProjectGuid>
     <ProjectTypeGuids>{E097FAD1-6243-4DAD-9C02-E9B9EFC3FFC1};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
@@ -300,37 +300,37 @@
      <HintPath>E:\Programs\Unity Hub\2021.3.23f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\UnityEditor.WindowsStandalone.Extensions.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.IonicZip">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\DotNetZip\Unity.VisualScripting.IonicZip.dll</HintPath>
      </Reference>
      <Reference Include="log4netPlastic">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\log4netPlastic.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\log4netPlastic.dll</HintPath>
      </Reference>
      <Reference Include="Valve.Newtonsoft.Json">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Assets\SteamVR\Input\Plugins\JSON.NET\Valve.Newtonsoft.Json.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Assets\SteamVR\Input\Plugins\JSON.NET\Valve.Newtonsoft.Json.dll</HintPath>
      </Reference>
      <Reference Include="ReportGeneratorMerged">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.testtools.codecoverage@1.2.2\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.testtools.codecoverage@1.2.2\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Plastic.Newtonsoft.Json">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Plastic.Antlr3.Runtime">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Antlr3.Runtime.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\Unity.Plastic.Antlr3.Runtime.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.YamlDotNet">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\Dependencies\YamlDotNet\Unity.VisualScripting.YamlDotNet.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.TextureAssets">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
      </Reference>
      <Reference Include="unityplastic">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.collab-proxy@2.0.3\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.visualscripting@1.8.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.visualscripting@1.8.0\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
      </Reference>
      <Reference Include="nunit.framework">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\PackageCache\com.unity.ext.nunit@1.0.6\net35\unity-custom\nunit.framework.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\PackageCache\com.unity.ext.nunit@1.0.6\net35\unity-custom\nunit.framework.dll</HintPath>
      </Reference>
      <Reference Include="mscorlib">
      <HintPath>E:\Programs\Unity Hub\2021.3.23f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\mscorlib.dll</HintPath>
@@ -708,191 +708,191 @@
      <HintPath>E:\Programs\Unity Hub\2021.3.23f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.XPath.XDocument.dll</HintPath>
      </Reference>
      <Reference Include="UnityEditor.TestRunner">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEditor.TestRunner.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEditor.TestRunner.dll</HintPath>
      </Reference>
      <Reference Include="UnityEngine.TestRunner">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEngine.TestRunner.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEngine.TestRunner.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VSCode.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VSCode.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VSCode.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenVR">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenVR.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenVR.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TextMeshPro.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.TextMeshPro.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.TextMeshPro.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Performance.Profile-Analyzer.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Performance.Profile-Analyzer.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Performance.Profile-Analyzer.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.InternalAPIEngineBridge.007">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.InternalAPIEngineBridge.007.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.InternalAPIEngineBridge.007.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Model">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.State.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.SettingsProvider.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.SettingsProvider.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.SettingsProvider.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll</HintPath>
      </Reference>
      <Reference Include="UnityEditor.UI">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEditor.UI.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEditor.UI.dll</HintPath>
      </Reference>
      <Reference Include="Unity.InputSystem">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.InputSystem.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.InputSystem.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Rider.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Rider.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Rider.Editor.dll</HintPath>
      </Reference>
      <Reference Include="UnityEngine.UI">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
      </Reference>
      <Reference Include="UnityEngine.SpatialTracking">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEngine.SpatialTracking.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEngine.SpatialTracking.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Features.MetaQuestSupport">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.MetaQuestSupport.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.MetaQuestSupport.dll</HintPath>
      </Reference>
      <Reference Include="Unity.EditorCoroutines.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.EditorCoroutines.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.EditorCoroutines.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.CoreUtils.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.CoreUtils.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.CoreUtils.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Features.MetaQuestSupport.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.MetaQuestSupport.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.Management">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.Management.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.Management.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Mathematics.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Mathematics.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Mathematics.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.Oculus.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.Oculus.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.Oculus.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Tutorials.Core">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Tutorials.Core.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Tutorials.Core.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Flow.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.Flow.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.Flow.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.InternalAPIEditorBridge.007">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.InternalAPIEditorBridge.007.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.InternalAPIEditorBridge.007.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualStudio.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualStudio.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualStudio.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Features.OculusQuestSupport.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.OculusQuestSupport.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.Management.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.Management.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.Management.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Timeline">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Timeline.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Timeline.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Core.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.Core.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.Core.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TextMeshPro">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.TextMeshPro.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.TextMeshPro.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.Interaction.Toolkit">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.Interaction.Toolkit.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.Interaction.Toolkit.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Flow">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.Flow.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.Flow.dll</HintPath>
      </Reference>
      <Reference Include="Unity.PlasticSCM.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.PlasticSCM.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.PlasticSCM.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Features.OculusQuestSupport">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.OculusQuestSupport.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.OculusQuestSupport.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Tutorials.Core.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Tutorials.Core.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Tutorials.Core.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenVR.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenVR.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenVR.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Core">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.Core.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.Core.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Mathematics">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Mathematics.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Mathematics.dll</HintPath>
      </Reference>
      <Reference Include="UnityEngine.XR.LegacyInputHelpers">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEngine.XR.LegacyInputHelpers.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEngine.XR.LegacyInputHelpers.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.Shared.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.Shared.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.Shared.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.Timeline.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.Timeline.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.Timeline.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.CoreUtils">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.CoreUtils.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.CoreUtils.dll</HintPath>
      </Reference>
      <Reference Include="UnityEditor.XR.LegacyInputHelpers">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEditor.XR.LegacyInputHelpers.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEditor.XR.LegacyInputHelpers.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.Interaction.Toolkit.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.Interaction.Toolkit.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.Interaction.Toolkit.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.Oculus">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.Oculus.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.Oculus.dll</HintPath>
      </Reference>
      <Reference Include="UnityEditor.SpatialTracking">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\UnityEditor.SpatialTracking.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\UnityEditor.SpatialTracking.dll</HintPath>
      </Reference>
      <Reference Include="Unity.TestTools.CodeCoverage.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Features.ConformanceAutomation">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.ConformanceAutomation.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.ConformanceAutomation.dll</HintPath>
      </Reference>
      <Reference Include="Unity.XR.OpenXR.Features.RuntimeDebugger.Editor">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.XR.OpenXR.Features.RuntimeDebugger.Editor.dll</HintPath>
      </Reference>
      <Reference Include="Unity.VisualScripting.State">
-     <HintPath>D:\denni\Documents\Uni\Master\SS2023_9\FuE_Stuie_VR_Koni_Trainer\Project\Projects\VR_Koni_Training_Simulation\Library\ScriptAssemblies\Unity.VisualScripting.State.dll</HintPath>
+     <HintPath>D:\denni\Documents\Uni\Masterthesis\Project\Current\vr-koni-trainer\Library\ScriptAssemblies\Unity.VisualScripting.State.dll</HintPath>
      </Reference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="Assembly-CSharp.csproj">
-      <Project>{904d3e15-7934-2024-9edf-08c3ed5fd68f}</Project>
+      <Project>{5d67dbc4-267c-5e76-9da8-56c487d15063}</Project>
       <Name>Assembly-CSharp</Name>
     </ProjectReference>
     <ProjectReference Include="SteamVR_Input_Editor.csproj">
-      <Project>{b34e5746-d225-a8f3-2799-5675413e5c89}</Project>
+      <Project>{c3553675-38a4-f928-85d9-fa16956b11d4}</Project>
       <Name>SteamVR_Input_Editor</Name>
     </ProjectReference>
     <ProjectReference Include="SteamVR_Windows_EditorHelper.csproj">
-      <Project>{68bfa0f1-6066-68a3-d332-04aa01f196ff}</Project>
+      <Project>{331bceb7-1722-55dc-2326-1915fcc1bdd5}</Project>
       <Name>SteamVR_Windows_EditorHelper</Name>
     </ProjectReference>
     <ProjectReference Include="SteamVR_Editor.csproj">
-      <Project>{5ba519df-226c-8b9d-26f9-6e2169b0424b}</Project>
+      <Project>{1774cddb-eacf-541f-0ae4-9b082221d944}</Project>
       <Name>SteamVR_Editor</Name>
     </ProjectReference>
     <ProjectReference Include="SteamVR.csproj">
-      <Project>{95c6b661-1754-be54-79f1-83c7f010e969}</Project>
+      <Project>{c5e1b383-5a48-0e74-a77e-b4eee4eb1d20}</Project>
       <Name>SteamVR</Name>
     </ProjectReference>
     <ProjectReference Include="SteamVR_Actions.csproj">
-      <Project>{360f2a5c-d2ba-ff88-c5dd-888e4d12a550}</Project>
+      <Project>{2b61fbd8-aac3-192a-3a30-9b89b867245a}</Project>
       <Name>SteamVR_Actions</Name>
     </ProjectReference>
   </ItemGroup>

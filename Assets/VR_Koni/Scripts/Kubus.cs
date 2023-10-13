@@ -16,6 +16,10 @@ public class Kubus : MonoBehaviour
     // backup texture data
     private Color[] originalPixels;
     
+    public int textureWidth = 2048;
+    public int textureHeight = 2048;
+    public RenderTextureFormat textureFormat = RenderTextureFormat.RGB565; //RenderTextureFormat.ARGB32;
+    private RenderTexture renderTexture;
     
     // Start is called before the first frame update
     void Start()
@@ -25,10 +29,18 @@ public class Kubus : MonoBehaviour
         {
             mTexture = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
 
+            renderTexture = new RenderTexture(textureWidth, textureHeight, 0, textureFormat, RenderTextureReadWrite.Linear);
+            renderTexture.enableRandomWrite = true; // Enable the UAV flag
+            //renderTexture.name = "CanvasRenderTexture";
+            
+            rend.sharedMaterial.SetTexture("_SecondTex", renderTexture);
+            
             // create the empty texture
             //mCanvas = new Texture2D(mTexture.width, mTexture.height, TextureFormat.RGBA32, false);
             
             // create the empty texture
+            
+            /*
             mCanvas = new Texture2D(mTexture.width, mTexture.height, TextureFormat.RGBA32, false);
             Color32[] transparentPixels = new Color32[mTexture.width * mTexture.height];
             for (int i = 0; i < transparentPixels.Length; i++)
@@ -40,6 +52,7 @@ public class Kubus : MonoBehaviour
             //rend.sharedMaterial.SetTexture("_SecondTex", mCanvas);
             
             rend.sharedMaterial.SetTexture("_SecondTex", mCanvas);
+            */
             
             //mCanvas = rend.sharedMaterial.GetTexture("_SecondTex") as Texture2D;
             
@@ -71,8 +84,13 @@ public class Kubus : MonoBehaviour
 
     private void OnDisable()
     {
+        renderTexture.Release();
+        
+        
         // restore Texture
-        ClearCanvas();
+        
+        //ClearCanvas();
+        
         //RestoreTexture(mTexture);
     }
     

@@ -1,0 +1,84 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+RWTexture2D<float4> Result;
+
+uint pixelBufferLength;
+RWStructuredBuffer<float2> PixelBuffer;
+
+void DrawLine(float2 start, float2 end)
+{
+    // Calculate the differences between start and end points
+    float2 delta = end - start;
+    int2 step = int2(sign(delta));
+
+    // Ensure deltas are positive
+    delta = abs(delta);
+
+    int2 position = int2(start);
+
+    if (delta.x > delta.y)
+    {
+        float slope = delta.y / delta.x;
+        float error = 0.0;
+
+        for (int i = 0; i <= int(delta.x); i++)
+        {
+            // Set a color or value in the Result texture at the calculated position
+            uint2 texCoord = uint2(position.x, position.y);
+            Result[texCoord] = float4(1.0, 0.0, 0.0, 1.0);
+
+            position.x += step.x;
+            error += slope;
+
+            if (error >= 0.5)
+            {
+                position.y += step.y;
+                error -= 1.0;
+            }
+        }
+    }
+    else
+    {
+        float slope = delta.x / delta.y;
+        float error = 0.0;
+
+        for (int i = 0; i <= int(delta.y); i++)
+        {
+            // Set a color or value in the Result texture at the calculated position
+            uint2 texCoord = uint2(position.x, position.y);
+            Result[texCoord] = float4(1.0, 0.0, 0.0, 1.0); 
+
+            position.y += step.y;
+            error += slope;
+
+            if (error >= 0.5)
+            {
+                position.x += step.x;
+                error -= 1.0;
+            }
+        }
+    }
+}
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    for (uint i = 0; i < pixelBufferLength; i++)
+    {
+        // Connect the current point to the next point in the hull
+        float2 startPoint = PixelBuffer[i];
+        float2 endPoint = PixelBuffer[(i + 1) % pixelBufferLength]; // Wrap around to the first point
+
+        uint2 texCoordS = uint2(startPoint.x, startPoint.y);
+        Result[texCoordS] = float4(1.0, 0.0, 0.0, 1.0);
+        uint2 texCoordE = uint2(endPoint.x, endPoint.y);
+        Result[texCoordE] = float4(1.0, 0.0, 0.0, 1.0); 
+        
+        // Draw the line between the points
+        DrawLine(startPoint, endPoint);
+    }
+}
+

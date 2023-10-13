@@ -5,6 +5,7 @@ using UnityEngine.Events;
 using System;
 using System.Drawing;
 using System.Linq;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using Color = UnityEngine.Color;
 
@@ -27,6 +28,10 @@ public class Elektroschlinge_VR : MonoBehaviour
 
     public static event Action<bool> onWireStateChange; 
     
+    
+    // event for cutting
+    public static event Action<bool> onRayCastFire; 
+
     // ===== ===== =====
 
     
@@ -66,7 +71,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     [Header("Brush Size")] 
     [Tooltip("Use this to adjust the Brush size for the cut drawing")]
     [SerializeField]
-    public int brushSize = 3;
+    public int brushSize = 1;
     
     // Parabola function: -1.5x^2 + 0x + 2
     [Header("Approximate Parabola of Wire")]
@@ -106,11 +111,13 @@ public class Elektroschlinge_VR : MonoBehaviour
     private Transform wireTop;
     
     // arrays to hold all raycasts. used to iterate through all raycasts for each side
-    private List<Transform> leftRayCastList;
-    private List<Transform> rightRayCastList;
+    public List<Transform> leftRayCastList;
+    public List<Transform> rightRayCastList;
 
     // ref to interactable script component (SteamVR origin)
     private Interactable interactable;
+
+    
     
     // ===== ===== =====
     
@@ -237,8 +244,27 @@ public class Elektroschlinge_VR : MonoBehaviour
     private RayCastPair rayPair;
 
     // variable to store Texture to color - should be the texture of the Koni Object
-    private Texture2D textureToColor = null;
+    //private Texture2D textureToColor = null;
+    
+    // TODO: public is not pretty, should be private. But other script nees it and access it again is more performant
+    public RenderTexture textureToColor = null;
     private Texture2D textureToRead = null;
+
+    // 
+    public Material canvasMaterial;
+
+    public Mesh canvasMesh;
+    
+    private Renderer canvasMeshRenderer;
+
+    private Renderer koniRenderer;
+
+    public ComputeShader computeShader;
+    
+    private int kernelID;
+
+    public List<Vector2> allDrawnPixel;
+
 
     // structs and bool to store position Vectors for area calculations
     private bool storeFirstPosPair = true;
@@ -257,6 +283,13 @@ public class Elektroschlinge_VR : MonoBehaviour
     // ===== ===== =====
     
     
+    // Needed for cutting
+    public int rightHitIndex = -1;
+    public int leftHitIndex = -1;
+
+    public RaycastHit currentLeftHit;
+    public RaycastHit currentRightHit;
+    
     
     // ===== Unity Methods =====
     
@@ -274,6 +307,10 @@ public class Elektroschlinge_VR : MonoBehaviour
         
         // Fetch Interactable Component. Used to manage button inputs
         interactable = GetComponent<Interactable>();
+
+        kernelID = computeShader.FindKernel("CSMain");
+
+        allDrawnPixel = new List<Vector2>();
     }
 
     // Update is called once per frame
@@ -281,6 +318,8 @@ public class Elektroschlinge_VR : MonoBehaviour
     {
         // call function to manage the wirestate. This is in Update because it uses SteamVR input system
         ManageWireState();
+        
+        MainActionLoop();
     }
     
     // Executed at a specific rate defined in the editor. Dependent on the Physics Manager
@@ -288,7 +327,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     private void FixedUpdate()
     {
         // Call to the MainActionLoop
-        MainActionLoop();
+        //MainActionLoop();
     }
     
 
@@ -394,7 +433,8 @@ public class Elektroschlinge_VR : MonoBehaviour
                     DrawHits(rayCastPair);    
                         
                     // apply changes to texture Use this as sparingly as possible and at the end of all pixel-changes
-                    textureToColor.Apply();
+                    //TODO:
+                    //textureToColor.Apply();
 
                 }
             }
@@ -403,6 +443,11 @@ public class Elektroschlinge_VR : MonoBehaviour
         {
             // set state to the default when no hit is detected
             SetCuttingStateByColorDebugging(DefaultNoHitColor);
+            
+            wireDepth = 0;
+            
+            // ivoke events to notify UI/GameManager
+            onCuttingLengthChange?.Invoke(wireDepth);
         }
     }
     
@@ -576,14 +621,37 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <param name="hit"></param>
     private void SetTextures(RaycastHit hit)
     {
+        
+        
         Renderer rend = hit.collider.GetComponent<MeshRenderer>();
+        canvasMeshRenderer = rend;
+
+        canvasMesh = hit.collider.GetComponent<MeshFilter>().mesh;
+        canvasMesh.MarkDynamic();
+    
+        //canvasMesh = hit.collider.GetComponent<Mesh>();
+        
+      
+        
+        koniRenderer = hit.collider.GetComponent<Renderer>();
+        
+        canvasMaterial = rend.material;
+        
         //Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
         Texture2D tex = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
         
-        Texture2D tex2 = rend.sharedMaterial.GetTexture("_SecondTex") as Texture2D;
+        RenderTexture tex2 = rend.sharedMaterial.GetTexture("_SecondTex") as RenderTexture;
+        
+        //Texture2D tex2 = rend.sharedMaterial.GetTexture("_SecondTex") as Texture2D;
+        
+        //if (tex2 == null)
+            //Debug.Log("tex2 null");
+            
         
         textureToRead = tex;
         textureToColor = tex2;
+
+        computeShader.SetTexture(kernelID, "InputTexture", tex2);
     }
     
     
@@ -595,12 +663,16 @@ public class Elektroschlinge_VR : MonoBehaviour
     private RayCastPair FireRayCasts()
     {
         RayCastPair rayCastPair = new RayCastPair();
+
+        bool rh = false;
+        bool lh = false;
+        
         
         // Left raycasts
-        for (int i = 0; i < leftRayCastList.Count - 1; i++)
+        for (leftHitIndex = leftRayCastList.Count - 1; leftHitIndex > 0; leftHitIndex--)
         {
-            Transform currentRayCast = leftRayCastList[i];
-            Transform nextRayCast = leftRayCastList[i + 1];
+            Transform currentRayCast = leftRayCastList[leftHitIndex-1];
+            Transform nextRayCast = leftRayCastList[leftHitIndex];
 
             var currentPos = currentRayCast.position;
             var nextPos = nextRayCast.position;
@@ -612,14 +684,43 @@ public class Elektroschlinge_VR : MonoBehaviour
             if (Physics.Raycast(currentPos, direction, out hit, distance))
             {
                 rayCastPair._leftHit = hit;
+                
+                // TODO: cleaner way so send hit to CuttingAndGeneration
+                currentLeftHit = hit;
+                lh = true;
             }
         }
+        
+        /*
+        for (leftHitIndex = 0; leftHitIndex < leftRayCastList.Count - 1; leftHitIndex++)
+        {
+            Transform currentRayCast = leftRayCastList[leftHitIndex];
+            Transform nextRayCast = leftRayCastList[leftHitIndex + 1];
+
+            var currentPos = currentRayCast.position;
+            var nextPos = nextRayCast.position;
+            
+            Vector3 direction = (nextPos - currentPos).normalized;
+            float distance = Vector3.Distance(currentPos, nextPos);
+
+            RaycastHit hit;
+            if (Physics.Raycast(currentPos, direction, out hit, distance))
+            {
+                rayCastPair._leftHit = hit;
+                
+                // TODO: cleaner way so send hit to CuttingAndGeneration
+                currentLeftHit = hit;
+                lh = true;
+            }
+        }
+        */
 
         // Right raycasts
-        for (int i = 0; i < rightRayCastList.Count - 1; i++)
+        //for (rightHitIndex = 0; rightHitIndex < rightRayCastList.Count - 1; rightHitIndex++)
+        for(rightHitIndex = rightRayCastList.Count -1; rightHitIndex > 0; rightHitIndex--)
         {
-            Transform currentRayCast = rightRayCastList[i];
-            Transform nextRayCast = rightRayCastList[i + 1];
+            Transform currentRayCast = rightRayCastList[rightHitIndex-1];
+            Transform nextRayCast = rightRayCastList[rightHitIndex ];
 
             var currentPos = currentRayCast.position;
             var nextPos = nextRayCast.position;
@@ -631,9 +732,17 @@ public class Elektroschlinge_VR : MonoBehaviour
             if (Physics.Raycast(currentPos, direction, out hit, distance))
             {
                 rayCastPair._rightHit = hit;
+                
+                // TODO: cleaner way so send hit to CuttingAndGeneration
+                currentRightHit = hit;
+                rh = true;
             }
         }
 
+        // for cutting
+        if (lh && rh) 
+            onRayCastFire?.Invoke(true);
+        
         return rayCastPair;
     }
     
@@ -778,6 +887,13 @@ public class Elektroschlinge_VR : MonoBehaviour
     {
         DrawHit(rayCastPair._leftHit);
         DrawHit(rayCastPair._rightHit);
+        
+        canvasMaterial.SetTexture("_SecondTex", textureToColor);
+    }
+
+    private void DrawFirstHits()
+    {
+        // determine first hits of the raycasts
     }
 
     private void DrawHit(RaycastHit hit)
@@ -786,7 +902,9 @@ public class Elektroschlinge_VR : MonoBehaviour
         
         pixelUV.x *= textureToColor.width;
         pixelUV.y *= textureToColor.height;
-        
+
+        List<Vector2> uvCoordinates = new List<Vector2>();
+
         // iterate over square region centered around the pixel coordinate
         int halfBrushSize = brushSize;
         for (int x = (int)pixelUV.x - halfBrushSize; x < (int)pixelUV.x + halfBrushSize; x++)
@@ -796,10 +914,42 @@ public class Elektroschlinge_VR : MonoBehaviour
                 // Ensure the pixel is within the texture bounds
                 if (x >= 0 && x < textureToColor.width && y >= 0 && y < textureToColor.height)
                 {
-                    textureToColor.SetPixel(x, y, cuttingColor);
+                    uvCoordinates.Add(new Vector2(x , y ));
+                    // convert to vector2
+                    //Vector2 uvCoords = new Vector2(x, y);
+                    
+                    //MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
+                    //propertyBlock.SetVector("_CustomUVs", uvCoords);
+                    //koniRenderer.SetPropertyBlock(propertyBlock);
+
+                    //Debug.Log("Painting");
+
+                    // Set the pixel color to the cutting color
+                    //textureToColor.SetPixel(x, y, cuttingColor);
                 }
             }
         }
+
+        int numberOfUVs = uvCoordinates.Count;
+        
+        // add uvs to allDrawnPixels for calc GiftWrapping in CuttingAndGenerationClass
+        allDrawnPixel.AddRange(uvCoordinates);
+        
+        uvCoordinates.ToArray();
+        
+        // Set the UV coordinates as a ComputeBuffer
+        ComputeBuffer uvBuffer = new ComputeBuffer(numberOfUVs, sizeof(float) * 2);
+        uvBuffer.SetData(uvCoordinates);
+        computeShader.SetBuffer(kernelID, "UVBuffer", uvBuffer);
+        
+        // Set the dimensions of the texture
+        computeShader.SetInts("textureDimensions", textureToColor.width, textureToColor.height);
+        
+        // Dispatch the compute shader
+        computeShader.Dispatch(kernelID, numberOfUVs, 1, 1);
+        
+        // Release the resources
+        uvBuffer.Release();
     }
     
     
@@ -1013,5 +1163,10 @@ public class Elektroschlinge_VR : MonoBehaviour
             return volume;
         }
         return 0;
+    }
+
+    private void OnDisable()
+    {
+        
     }
 }

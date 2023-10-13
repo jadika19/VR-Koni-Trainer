@@ -4222,6 +4222,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9010807797717957635, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
+      propertyPath: paintComputeShader
+      value: 
+      objectReference: {fileID: 7200000, guid: 3936de445d6b9b0468c84d3f2a7b156d, type: 3}
+    - target: {fileID: 9010807797717957635, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
+      propertyPath: canvasRenderTexture
+      value: 
+      objectReference: {fileID: 8400000, guid: 70ca0bd84b1dd184e8b69d5884f25cbb, type: 2}
+    - target: {fileID: 9010807797717957635, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
       propertyPath: actionWireBoolean.actionPath
       value: /actions/Elektroschlinge/in/ActivateWire
       objectReference: {fileID: 0}
