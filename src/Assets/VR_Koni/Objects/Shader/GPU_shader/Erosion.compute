@@ -1,0 +1,32 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// dimensions of texture
+// uint texWidth;
+// uint texHeight;
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+RWTexture2D<float4> Result;
+
+[numthreads(8, 8, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    float4 minColor = float4(1, 1, 1, 1); // Initialize with maximum color value (white)
+
+    // Iterate over a neighborhood (e.g., a 3x3 or 5x5 region)
+    for (int y = -3; y <= 3; y++)
+    {
+        for (int x = -3; x <= 3; x++)
+        {
+            // Sample the input texture
+            float4 pixelColor = Result.Load(int3(id.xy + int2(x, y), 0));
+
+            // Find the minimum color value
+            minColor = min(minColor, pixelColor);
+        }
+    }
+
+    // Write the minimum color value to the output texture
+    Result[id.xy] = minColor;
+}

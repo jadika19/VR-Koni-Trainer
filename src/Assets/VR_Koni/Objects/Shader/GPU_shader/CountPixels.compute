@@ -1,0 +1,74 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// dimensions of texture
+uint texWidth;
+uint texHeight;
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+RWTexture2D<float4> Result;
+
+struct GreenPixelData
+{
+    float2 position;
+};
+
+RWStructuredBuffer<int> countBuffer : register(u0);
+
+RWStructuredBuffer<float2> PixelBuffer;
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    // Read the color of the current pixel
+    float4 pixelColor = Result[id.xy];
+
+    // Initialize countBuffer[0] to zero
+    // Atomically increment countBuffer[0]
+    countBuffer[0] = 6;
+    //InterlockedAdd(countBuffer[0], 1);
+    
+    // put all green pixels into a buffer
+    if(pixelColor.g > 0)
+    {
+        GreenPixelData data;
+        data.position = float2(id.xy) / float2(2048, 2048);
+        PixelBuffer[id.x + id.y * 2048] = data;
+
+       
+    }
+}
+
+
+/*
+uint counter = 0;
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    // Read the color of the current pixel
+    float4 pixelColor = Result[id.xy];
+
+    // put all green pixels into a buffer
+    if(pixelColor.g > 0)
+    {
+        GreenPixelData data;
+        data.position = float2(id.xy) / float2(2048, 2048);
+
+        // Atomically increment the counter
+        InterlockedAdd(counter, 1);
+
+        // Read the counter value after incrementing
+        int countBufferCounter = counter - 1;
+
+        // Write the GreenPixelData to the PixelBuffer at the specified index
+        int index = countBufferCounter; // Use the counter as an index
+        
+        PixelBuffer[index] = data;
+        
+        //PixelBuffer[id.x + id.y * 2048] = data;
+        countBuffer[0] = countBufferCounter;
+    }
+}
+*/
