@@ -1,0 +1,58 @@
+// Each #kernel tells which function to compile; you can have many kernels
+//#pragma kernel CSMain
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+//RWTexture2D<float4> Result;
+
+/*
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    // TODO: insert actual code here!
+
+    Result[id.xy] = float4(id.x & id.y, (id.x & 15)/15.0, (id.y & 15)/15.0, 0.0);
+}
+*/
+
+#pragma kernel CSMain
+
+// input:
+Texture2D<float4> InputTexture : register(t0); // The texture you want to modify
+RWTexture2D<float4> OutputTexture; // Output texture with modified UVs
+
+// Buffer for the input uvs
+StructuredBuffer<float2> UVBuffer;
+StructuredBuffer<float4> ColorBuffer;
+
+SamplerState linearClampSampler;
+
+// calc numthreads
+[numthreads(8, 8, 1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    uint2 textureDimensions = InputTexture.GetDimensions();
+    
+    
+    // Get the UV coordinates from the buffer
+    float2 pixelUV = UVBuffer[id.x];
+    float4 pixelColor = ColorBuffer[id.x];
+    
+    // Sample the input texture
+    float4 originalColor = InputTexture.SampleLevel(linearClampSampler, id.xy, 0);
+
+    // Calculate UV coordinates based on thread ID or any other method
+    float2 uv = float2(id.x / textureWidth, id.y / textureHeight);
+    
+    // Check if the current pixel's UV matches the special UV
+    if (id.xy == pixelUV) //* float2(InputTexture.GetDimensions(0)))
+    {
+        // Color the special pixel differently (e.g., red)
+        OutputTexture[id.xy] = float4(1.0, 0.0, 0.0, 1.0); // Red color
+    }
+    else
+    {
+        // Keep the original color for other pixels
+        OutputTexture[id.xy] = originalColor;
+    }
+}
