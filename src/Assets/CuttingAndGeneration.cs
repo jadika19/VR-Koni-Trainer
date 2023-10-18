@@ -509,7 +509,7 @@ public class CuttingAndGeneration : MonoBehaviour
             
         }
 
-        Debug.Log("number of intersections: " + tempCounter.ToString());
+        Debug.Log("number of triangle intersected: " + tempCounter.ToString());
         
     }
 
