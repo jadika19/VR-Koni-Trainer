@@ -6,6 +6,9 @@ using Unity.Mathematics;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
+using DelaunatorSharp;
+using DelaunatorSharp.Unity;
+
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
 /// The current procedure works like this:
@@ -42,6 +45,9 @@ public class CuttingAndGeneration : MonoBehaviour
 
     private List<Vector3> newVertices;
 
+    
+    
+    
     private bool endCutting = false;
 
     private int dilationKernelIndex;
@@ -57,17 +63,6 @@ public class CuttingAndGeneration : MonoBehaviour
     // counting pixel
     int texWidth = 2048;
     int texHeight = 2048;
-    
-    // structs for potential use. 
-    struct PixelData
-    {
-        uint2 position;
-    };
-
-    public struct UVCoordinates
-    {
-        public float3 pos;
-    }
     
     private static event Action<bool> onCutting;
     
@@ -134,16 +129,22 @@ public class CuttingAndGeneration : MonoBehaviour
         // From top to bottom -> Left/Right->1->2->3->Top
         // Check wich raycast has a hit, -> sample all positions under this.
         // index +1 because the one that hits is not inside the mesh. Instead we need the hit Transform location 
+
+
+
+
+        Vector3 leftHitVertex = elektroschlingeVR.currentLeftHit.point;
+        Vector3 rightHitVertex = elektroschlingeVR.currentRightHit.point;
         
-        Vector3 leftVertex = elektroschlingeVR.currentLeftHit.transform.position;
-        Vector3 rightVertex = elektroschlingeVR.currentRightHit.transform.position;
+        // add the hit to the list of all new Vertices: 
+        newVertices.Add(leftHitVertex);
+        newVertices.Add(rightHitVertex);
         
-        newVertices.Add(leftVertex);
-        newVertices.Add(rightVertex);
+        // add the hits to the splicingVertices: they define the edge of the cut
+        splicingVertices.Add(leftHitVertex);
+        splicingVertices.Add(rightHitVertex);
         
-        splicingVertices.Add(leftVertex);
-        splicingVertices.Add(rightVertex);
-        
+        // add every raycast position under the mesh (hit position)
         for (int i = elektroschlingeVR.leftHitIndex+1; i < elektroschlingeVR.leftRayCastList.Count; i++)
         {
             Vector3 vertex = elektroschlingeVR.leftRayCastList[i].position;
@@ -156,13 +157,17 @@ public class CuttingAndGeneration : MonoBehaviour
         }
     }
 
+
+   
+    
     private void mainCuttingAndGeneration(bool cutting)
     {
         // reset endCutting
         endCutting = false;
-            
+
+        
         Debug.Log("End of Cutting. Now begins the fun stuff");
-            
+        
         // determine the two sides of the sliced object. 
         // for that, dispatch a compute shader that determines all uv coordinates and their corresponding vertices
         // "inside" the polygon drawn by the raycasts on the renderTexture.
@@ -173,7 +178,6 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // get second tex from koni material. 
         dilationShader.SetTexture(dilationKernelIndex, "Result", elektroschlingeVR.textureToColor);
-        
         
         // dispatch shader
         
@@ -190,7 +194,7 @@ public class CuttingAndGeneration : MonoBehaviour
         int allPixelsDrawn = allThePixel.Count;
         Debug.Log("All Pixels: " + allPixelsDrawn.ToString());
 
-        // apply giftwrapping algorithm
+        // apply giftwrapping algorithm. Returns a list of hull Vectors2s
         List<Vector2> hull = GiftwrappingAlgorithm(allThePixel, allPixelsDrawn);
         int hullSize = hull.Count;
         
@@ -224,9 +228,78 @@ public class CuttingAndGeneration : MonoBehaviour
         
         computeBuffer.Release();
         
-        SeperatingMeshes();
+        SeperatingMeshes(hull);
+        
+        //SeperatingMeshes();
+
     }
+
     
+    /* DEPRECATED
+    /// <summary>
+    /// Insert vertices of splicing Vertices into the mesh of the cervix
+    /// </summary>
+    private void insertVertices()
+    {
+        cancerCellsObject = new GameObject("cancerCells");
+        MeshFilter cancerMeshFilter = cancerCellsObject.AddComponent<MeshFilter>();
+        cancerMeshFilter.mesh = elektroschlingeVR.canvasMesh;
+        
+        insertVerticesSide(elektroschlingeVR.allLeftHits, cancerMeshFilter.mesh);
+        insertVerticesSide(elektroschlingeVR.allRightHits, cancerMeshFilter.mesh);
+        
+    }
+
+    
+    private void insertVerticesSide(List<RaycastHit> hits, Mesh mesh)
+    {
+        foreach (var hit in hits)
+        {
+            // get hit position in 3D World => new Vertex position
+            Vector3 newVertex = hit.point;
+            
+            // get triangle Index of the mesh the raycast hits
+            int triangleIndex = hit.triangleIndex;
+            
+            // get triangle based on index
+            int vertexIndex1 = mesh.triangles[triangleIndex * 3];
+            int vertexIndex2 = mesh.triangles[triangleIndex * 3+1];
+            int vertexIndex3 = mesh.triangles[triangleIndex * 3+2];
+            
+            // Get the actual vertices (counter clock order for rendering)
+            Vector3 vertex1 = mesh.vertices[vertexIndex1];
+            Vector3 vertex2 = mesh.vertices[vertexIndex2];
+            Vector3 vertex3 = mesh.vertices[vertexIndex3];
+            
+            // create new Vertices array
+            Vector3[] newVertices = new Vector3[mesh.vertices.Length + 1];
+            mesh.vertices.CopyTo(newVertices, 0);
+            newVertices[newVertices.Length - 1] = newVertex;
+            
+            // Create new triangles according to CCW
+            int[] newTriangles = new int[mesh.triangles.Length + 3];
+            mesh.triangles.CopyTo(newTriangles, 0);
+            int newVertexIndex = newVertices.Length - 1;
+            newTriangles[newTriangles.Length - 3] = vertexIndex1;
+            newTriangles[newTriangles.Length - 2] = vertexIndex2;
+            newTriangles[newTriangles.Length - 1] = newVertexIndex;
+            newTriangles[newTriangles.Length - 6] = vertexIndex2;
+            newTriangles[newTriangles.Length - 5] = vertexIndex3;
+            newTriangles[newTriangles.Length - 4] = newVertexIndex;
+            newTriangles[newTriangles.Length - 9] = vertexIndex3;
+            newTriangles[newTriangles.Length - 8] = vertexIndex1;
+            newTriangles[newTriangles.Length - 7] = newVertexIndex;
+
+            // Update the mesh with new vertices and triangles
+            elektroschlingeVR.canvasMesh.vertices = newVertices;
+            elektroschlingeVR.canvasMesh.triangles = newTriangles;
+
+            // Recalculate normals and bounds
+            elektroschlingeVR.canvasMesh.RecalculateNormals();
+            elektroschlingeVR.canvasMesh.RecalculateBounds();
+        }
+    }
+    */
     
     private void OnDisable()
     {
@@ -352,50 +425,187 @@ public class CuttingAndGeneration : MonoBehaviour
     }
 
 
-    void SeperatingMeshes()
+    void SeperatingMeshes(List<Vector2> hull)
     {
-
-        cancerCellsObject = new GameObject("cancerCells");
-        MeshFilter cancerMeshFilter = cancerCellsObject.AddComponent<MeshFilter>();
-        cancerMeshFilter.mesh = new Mesh();
+        // copy koni
+        GameObject tempKoni = new GameObject("tempKoni");
+        //tempKoni = GameObject.Find("Portio_CIN_I_Essig_VorGeburt");
+        Mesh tempMesh = elektroschlingeVR.canvasMesh;
         
-        // Ensure the RenderTexture is active
-        RenderTexture.active = elektroschlingeVR.textureToColor;
-
-        // Create a new Texture2D to store the pixels
-        Texture2D texture = new Texture2D(2048, 2048);
-
-        // Read pixels from the RenderTexture into the Texture2D
-        texture.ReadPixels(new Rect(0, 0, 2048, 2048), 0, 0);
-        texture.Apply(); // Apply changes to the Texture2D
-
-        // Reset the active RenderTexture
-        RenderTexture.active = null;
-
-        List<Vector3> cancerVertices = new List<Vector3>();
+        // get intersection points of existing triangles and the edges of the hull. 
+        List<Vector2> intersectionPoints = new List<Vector2>();
         
-
-        int i = 0;
-        List<int> vertexIndicesInOriginalMesh = new List<int>();
-        // Now, 'texture' contains the pixel data from the RenderTexture
-        foreach (var uv in elektroschlingeVR.canvasMesh.uv)
+        int tempCounter = 0;
+        
+        Debug.Log("Number of triangles: " + tempMesh.triangles.Count().ToString());
+        Debug.Log("Number of hulls" + hull.Count().ToString());
+        
+        // iterate through all triangles
+        for (int triangleIndex = 0; triangleIndex < tempMesh.triangles.Length; triangleIndex+=3)
         {
+            // get the Vertices of the current triangle
+            Vector2 v1 =  tempMesh.uv[tempMesh.triangles[triangleIndex]];
+            Vector2 v2 = tempMesh.uv[tempMesh.triangles[triangleIndex + 1]];
+            Vector2 v3 = tempMesh.uv[tempMesh.triangles[triangleIndex + 2]];
             
-            Color pixelColor = texture.GetPixelBilinear(uv.x, uv.y);
-            if (pixelColor == Color.red)
+            int cuttingCase = -1;
+            List<Vector2> intersections = new List<Vector2>();
+            
+            // check if an edge in hull intersects an triangle (should always be two of three sides of the triangle)
+            for (int hullVertexIndex = 0; hullVertexIndex < hull.Count; hullVertexIndex++)
             {
-                // add corresponding vertex to the list
-                cancerVertices.Add(elektroschlingeVR.canvasMesh.vertices[i]);
-                vertexIndicesInOriginalMesh.Add(i);
+                // get edge
+                Vector2 startPoint = hull[hullVertexIndex];
+                Vector2 endPoint = hull[(hullVertexIndex + 1) % hull
+                    .Count];
+                
+                // normalize edge to fit into uv coordinates
+                /*
+                from pixel to uv:
+
+                u = pixel_X / (texWidth -1)
+                v = y = pixel_X / texHeight -1)
+                */
+                startPoint.x = startPoint.x / (2048 - 1);
+                startPoint.y = startPoint.y / (2048 - 1);
+                
+                endPoint.x = endPoint.x / (2048 - 1);
+                endPoint.y = endPoint.y / (2048 - 1);
+                
+
+                // Find intersections between the triangle edges and the cutting edges
+                cuttingCase = -1;
+                intersections = FindNewIntersectingVertexPositions(v1, v2, v1, v3, v2, v3, startPoint, endPoint, ref cuttingCase);
+                
+                // create triangles according to the cuttingCase
+                if (cuttingCase != -1 || (intersections.Count > 0))
+                {
+                    tempCounter++;
+                }
+                
+
             }
-            i++;
+            
+            // check the last edge
+            Vector2 lastStartPoint = hull[hull.Count - 1];
+            Vector2 lastEndPoint = hull[0];
+            
+            lastStartPoint.x = lastStartPoint.x / (2048 - 1);
+            lastStartPoint.y = lastStartPoint.y / (2048 - 1);
+                
+            lastEndPoint.x = lastEndPoint.x / (2048 - 1);
+            lastEndPoint.y = lastEndPoint.y / (2048 - 1);
+            
+            // Find intersections between the triangle edges and the cutting edges
+            cuttingCase = -1;
+            intersections = FindNewIntersectingVertexPositions(v1, v2, v1, v3, v2, v3, lastStartPoint, lastEndPoint, ref cuttingCase);
+                
+            // create triangles according to the cuttingCase
+            if (cuttingCase != -1 || (intersections.Count > 0))
+            {
+                tempCounter++;
+            }
+            
+            
         }
+
+        Debug.Log("number of intersections: " + tempCounter.ToString());
         
+    }
 
-        // Assign the new vertices and triangles to the cancerMeshFilter.mesh
-        cancerMeshFilter.mesh.vertices = cancerVertices.ToArray();
-        //cancerMeshFilter.mesh.triangles = newTriangles.ToArray();
+    /// <summary>
+    /// Checks the intersection points between three triangle lines and one cutting line
+    /// </summary>
+    /// <param name="p1"></param>
+    /// <param name="p2"></param>
+    /// <param name="v1"></param>
+    /// <param name="v2"></param>
+    /// <param name="v3"></param>
+    /// <returns></returns>
+    List<Vector2> FindNewIntersectingVertexPositions(Vector2 ts1, Vector2 te1, Vector2 ts2, Vector2 te2, Vector2 ts3, Vector2 te3, Vector2 edgeS, Vector2 edgeE, ref int cuttingCase)
+    {
+        List<Vector2> intersections = new List<Vector2>();
+        
+        
+        // find intersection points. Should be a max of two
 
-        //TODO: generate triangles and create mesh with same renderer and Texture
+        Vector2 inP1 = CalcIntersectionPoint(ts1, te1, edgeS, edgeE);
+
+        Vector2 inP2 = CalcIntersectionPoint(ts2, te2, edgeS, edgeE);
+
+        Vector2 inP3 = CalcIntersectionPoint(ts3, te3, edgeS, edgeE);
+
+
+        bool intersectionAtE12 = false;
+        bool intersectionAtE13 = false;
+        bool intersectionAtE23 = false;
+
+        if (inP1 != Vector2.zero)
+        {
+            intersectionAtE12 = true;
+            intersections.Add(inP1);
+        }
+
+
+        if (inP2 != Vector2.zero)
+        {
+            intersectionAtE13 = true;
+            intersections.Add(inP2);
+        }
+
+
+        if (inP3 != Vector2.zero)
+        {
+            intersectionAtE23 = true;
+            intersections.Add(inP3);
+        }
+            
+
+        // three cases:
+        // e1 & e2, e1 & e3, e2 & e3
+        if (intersectionAtE12 && intersectionAtE13)
+            cuttingCase = 0;
+        else if (intersectionAtE12 & intersectionAtE23)
+            cuttingCase = 1;
+        else if (intersectionAtE13 && intersectionAtE23)
+            cuttingCase = 2;
+        else
+            cuttingCase = -1;
+        
+        return intersections;
+    }
+    
+
+
+    Vector2 CalcIntersectionPoint(Vector2 s1, Vector2 e1, Vector2 s2, Vector2 e2)
+    {
+        // direction vectors
+        Vector2 dir1 = e1 - s1;
+        Vector2 dir2 = e2 - s2;
+
+        // determinante
+        float det = dir1.x * dir2.y - dir1.y * dir2.x;
+
+        // if lines are parallel (0)
+        if (Mathf.Approximately(det, 0f))
+        {
+            // no intersection
+            return Vector2.zero;
+        }
+
+        // Calculate t values for each line segment
+        float t1 = ((s2.x - s1.x) * dir2.y - (s2.y - s1.y) * dir2.x) / det;
+        float t2 = ((s2.x - s1.x) * dir1.y - (s2.y - s1.y) * dir1.x) / det;
+
+        // Check if the intersection point is within both line segments
+        if (t1 >= 0f && t1 <= 1f && t2 >= 0f && t2 <= 1f)
+        {
+            // Calculate and return the intersection point
+            Vector2 intersection = s1 + t1 * dir1;
+            return intersection;
+        }
+
+        // no intersection
+        return Vector2.zero;
     }
 }

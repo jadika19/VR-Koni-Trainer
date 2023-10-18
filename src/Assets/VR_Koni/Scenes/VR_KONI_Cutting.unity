@@ -4155,6 +4155,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5628211873148191958, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
       propertyPath: snapTo
