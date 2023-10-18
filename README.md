@@ -48,3 +48,6 @@ Carefully read the prepared documents in the projectManagement folder. For famil
 - src: Code of the application.
 - ux: Persona, moodboard, blender models.
 
+## Discord
+
+Discord Server to organize yourselves: https://discord.gg/HtaXhrRf
