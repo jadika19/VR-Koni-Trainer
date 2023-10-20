@@ -71,26 +71,31 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - Clarifying questions
 - Presentations
 - Sprint planning
+- Project architecture 
 
 ### 8.11.23
 
 - Weekly with all instructors
 - Clarification of questions
+- Project architecture review
 
 ### 29.11.23 
 
 - Sprint Review
 - Retrospective
 - Sprint planning
+- Project architecture review
 
 ### 20.12.23 
 
 - Sprint review
 - Retrospective
 - Sprint Planning
+- Project architecture review
 
 ### 31.01.24 
 
 - Sprint review
 - Retrospective
 - Sprint Planning
+- Project architecture review
