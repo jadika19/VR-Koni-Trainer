@@ -59,9 +59,12 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 
 ### 25.10.23
 
-- Clarification of questions
-- **Presentations**
-- ???
+- 10:15: Teambuilding -> in the teams (Ute).
+- 11:00: Current status of prototype, + test of VR glasses (Wilpert)
+- 12:00: Break
+- 12:15: Organization access VR-Goggles
+- 12:30: Current status of requirements (Benjamin)
+- 13:15: Planning next week (presentations, next meetings in the teams)
 
 ### 01.11.23
 
