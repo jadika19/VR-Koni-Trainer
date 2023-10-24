@@ -10,6 +10,9 @@ uint texHeight;
 uint pixelBufferLength;
 RWStructuredBuffer<float2> PixelBuffer;
 
+RWStructuredBuffer<float2> pixelOfCancerMesh;
+RWStructuredBuffer<float2> pixelOfCervixMesh;
+
 bool isInsidePolygon(uint2 current)
 {
     bool inside = false;

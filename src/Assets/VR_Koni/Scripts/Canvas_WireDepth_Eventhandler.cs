@@ -24,13 +24,13 @@ public class Canvas_WireDepth_Eventhandler : MonoBehaviour
         mTextComponent = mText.GetComponent<TextMeshPro>();
         //mText = mCanvas.GetComponent<TextMeshPro>();
 
-        Elektroschlinge_VR.onCuttingLengthChange += UpdateText;
+        ElectroSnareVR.onCuttingLengthChange += UpdateText;
         //Timer.onTimeChange += UpdateText;
     }
 
     private void OnDisable()
     {
-        Elektroschlinge_VR.onCuttingLengthChange -= UpdateText;
+        ElectroSnareVR.onCuttingLengthChange -= UpdateText;
         //Timer.onTimeChange += UpdateText;
     }
 

@@ -19,12 +19,12 @@ public class Canvas_WireState_Eventhandler : MonoBehaviour
         mText = mCanvas.GetChild(0);
         mTextComponent = mText.GetComponent<TextMeshPro>();
 
-        Elektroschlinge_VR.onWireStateChange += UpdateText;
+        ElectroSnareVR.onWireStateChange += UpdateText;
     }
 
     private void OnDestroy()
     {
-        Elektroschlinge_VR.onWireStateChange -= UpdateText;
+        ElectroSnareVR.onWireStateChange -= UpdateText;
     }
 
     // Update is called once per frame

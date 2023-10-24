@@ -18,6 +18,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 995dc63d655f8de43a66a6bcbc52df13, type: 2}
+    - target: {fileID: 3862276355050842436, guid: 4e007c9abdf8cec4495531fc5d45b9ba,
+        type: 3}
+      propertyPath: textureFormat
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8334981621026173365, guid: 4e007c9abdf8cec4495531fc5d45b9ba,
         type: 3}
       propertyPath: m_RootOrder

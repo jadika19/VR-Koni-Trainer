@@ -70,8 +70,9 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     {
         // Connect the current point to the next point in the hull
         float2 startPoint = PixelBuffer[i];
-        float2 endPoint = PixelBuffer[(i + 1) % pixelBufferLength]; // Wrap around to the first point
+        float2 endPoint = PixelBuffer[(i + 1) % pixelBufferLength]; 
 
+        // Wrap around to the first point
         uint2 texCoordS = uint2(startPoint.x, startPoint.y);
         Result[texCoordS] = float4(1.0, 0.0, 0.0, 1.0);
         uint2 texCoordE = uint2(endPoint.x, endPoint.y);

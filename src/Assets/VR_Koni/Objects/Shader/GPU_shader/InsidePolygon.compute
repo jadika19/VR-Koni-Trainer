@@ -12,6 +12,9 @@ uint texHeight;
 uint pixelBufferLength;
 RWStructuredBuffer<float2> PixelBuffer;
 
+
+
+
 bool isInsidePolygon(float2 current)
 {
     bool inside = false;
@@ -33,6 +36,10 @@ bool isInsidePolygon(float2 current)
     return inside;
 }
 
+/**
+ * \brief Paint all pixels inside the polygon red. Also paint the green pixels from the cutting red
+ * \param id 
+ */
 [numthreads(8,8,1)]
 void CSMain (uint3 id : SV_DispatchThreadID)
 {

@@ -19,12 +19,12 @@ public class Canvas_Volume_Eventhandler : MonoBehaviour
         mText = mCanvas.GetChild(0);
         mTextComponent = mText.GetComponent<TextMeshPro>();
         
-        Elektroschlinge_VR.onVolumeChange += UpdateText;
+        ElectroSnareVR.onVolumeChange += UpdateText;
     }
 
     private void OnDisable()
     {
-        Elektroschlinge_VR.onVolumeChange -= UpdateText;
+        ElectroSnareVR.onVolumeChange -= UpdateText;
     }
 
 

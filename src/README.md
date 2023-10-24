@@ -23,7 +23,7 @@
 ## Naming Convention
 - https://resources.unity.com/games/create-code-style-guide-e-book
 
-```
+
 // NAMING/CASING:
 // - Use Pascal case (e.g. ExamplePlayerController, MaxHealth, etc.) unless noted otherwise
 // - Use camel case (e.g. examplePlayerController, maxHealth, etc.) for local/private variables, parameters.
@@ -279,6 +279,3 @@ West,
     }
 
 }
-
-```
-
