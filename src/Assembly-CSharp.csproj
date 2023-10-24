@@ -46,7 +46,6 @@
   </ItemGroup>
   <ItemGroup>
      <Compile Include="Assets\VR_Koni\Scripts\Canvas_WireDepth_Eventhandler.cs" />
-     <Compile Include="Assets\VR_Koni\Scripts\Elektroschlinge_KeyboardDebug.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
@@ -54,6 +53,7 @@
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
+     <Compile Include="Assets\VR_Koni\Scripts\ElectroSnareVR.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Canvas_Gamestate_EventHandler.cs" />
@@ -83,7 +83,6 @@
      <Compile Include="Assets\VR_Koni\Scripts\GameManager.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SkewTextExample.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\CuttingAndGeneration.cs" />
-     <Compile Include="Assets\VR_Koni\Scripts\Elektroschlinge_VR.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
@@ -91,6 +90,7 @@
      <Compile Include="Assets\VR_Koni\Scripts\Timer.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\InputMovement.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+     <Compile Include="Assets\VR_Koni\Scripts\ElectroSnare_KeyboardDebug.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\XRPlatformControllerSetup.cs" />
      <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
      <Compile Include="Assets\VR_Koni\Scripts\Kubus.cs" />
@@ -135,6 +135,7 @@
      <None Include="Assets\StreamingAssets\SteamVR\binding_index_hmd.json" />
      <Folder Include="Assets\TextMesh Pro" />
      <Folder Include="Assets\VR_Koni\Objects" />
+     <Folder Include="Assets\VR_Koni\Scenes\VR_KONI_Cutting" />
      <Folder Include="Assets\VR_Koni\Objects\Basics" />
      <Folder Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts" />
      <None Include="Assets\StreamingAssets\SteamVR\bindings_knuckles.json" />

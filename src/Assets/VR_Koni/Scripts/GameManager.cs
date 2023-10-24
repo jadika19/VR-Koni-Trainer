@@ -8,7 +8,7 @@ public enum GameState
     SelectScreen,
     Operation,
     Victory,
-    Lose
+    Loose
 }
 
 /// <summary>
@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
         // TODO: Change to Select Screen when further in development
         UpdateGameState(GameState.Operation);
         
-        Elektroschlinge_VR.onChangingState += ReceiveCuttingCondition;
+        ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
 
         Timer.onTimeChange += ReceiveCuttingTime;
     }
@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
-        Elektroschlinge_VR.onChangingState += ReceiveCuttingCondition;
+        ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
 
         Timer.onTimeChange -= ReceiveCuttingTime;
     }
@@ -66,7 +66,7 @@ public class GameManager : MonoBehaviour
                 break;
             case GameState.Victory:
                 break;
-            case GameState.Lose:
+            case GameState.Loose:
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(newState), newState, null);
@@ -80,11 +80,11 @@ public class GameManager : MonoBehaviour
     /// Touching the speculum or vagina with the activated (i.e., energized) wire loop.
     /// </summary>
     /// <param name="cuttingState"></param>
-    void ReceiveCuttingCondition(Elektroschlinge_VR.CuttingState cuttingState)
+    void ReceiveCuttingCondition(ElectroSnareVR.CuttingState cuttingState)
     {
-        if (cuttingState == Elektroschlinge_VR.CuttingState.CancerTissue)
+        if (cuttingState == ElectroSnareVR.CuttingState.CancerTissue)
         {
-            UpdateGameState(GameState.Lose);
+            UpdateGameState(GameState.Loose);
         }
     }
 
@@ -97,7 +97,7 @@ public class GameManager : MonoBehaviour
     {
         if (time > 8.0f)
         {
-            UpdateGameState(GameState.Lose);
+            UpdateGameState(GameState.Loose);
         }
     }
 }

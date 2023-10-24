@@ -50,7 +50,7 @@ public class Canvas_Gamestate_EventHandler : MonoBehaviour
             case GameState.Victory:
                 textToDisplay = "Victory";
                 break;
-            case GameState.Lose:
+            case GameState.Loose:
                 textToDisplay = "GAME OVER";
                 mTextComponent.color = Color.red;
                 break;

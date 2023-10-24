@@ -16,12 +16,12 @@ public class Timer : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Elektroschlinge_VR.onFirstTimeCutChanges += SetTimer;
+        ElectroSnareVR.onFirstTimeCutChanges += SetTimer;
     }
     
     private void OnDisable()
     {
-        Elektroschlinge_VR.onFirstTimeCutChanges -= SetTimer;
+        ElectroSnareVR.onFirstTimeCutChanges -= SetTimer;
     }
 
     // Update is called once per frame
@@ -30,16 +30,16 @@ public class Timer : MonoBehaviour
         manageTimer();
     }
 
-    void SetTimer(Elektroschlinge_VR.CuttingState cuttingState)
+    void SetTimer(ElectroSnareVR.CuttingState cuttingState)
     {
         // fist time cutting => start timer
-        if (cuttingState == Elektroschlinge_VR.CuttingState.HealthyTissue)
+        if (cuttingState == ElectroSnareVR.CuttingState.HealthyTissue)
         {
             timerRunning = true;
         }
         
         // else possible but in case of the need of differentiation we leave it as if
-        if (cuttingState != Elektroschlinge_VR.CuttingState.HealthyTissue)
+        if (cuttingState != ElectroSnareVR.CuttingState.HealthyTissue)
         {
             timerRunning = false;
         }

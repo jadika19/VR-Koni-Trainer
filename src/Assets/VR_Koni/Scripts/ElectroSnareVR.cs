@@ -1,19 +1,14 @@
-using System.Collections;
+
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using System;
-using System.Drawing;
-using System.Linq;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using Color = UnityEngine.Color;
 
 using Valve.VR;
 using Valve.VR.InteractionSystem;
 
 
-public class Elektroschlinge_VR : MonoBehaviour
+public class ElectroSnareVR : MonoBehaviour
 {
 
     // ===== Events =====
@@ -49,7 +44,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     [Header("Name of Koni Object")]
     [Tooltip("Use this to decide wich object the Elektroschlinge should interact with")]
     [SerializeField]
-    public String ObjectToHit = "Portio_CIN_I_Essig_VorGeburt";
+    public String ObjectToHit = "koniUVEdited";
     
     // const variables to differentiate the colours.
     [Header("Cancer Tissue Threshold Color")]
@@ -68,6 +63,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     [SerializeField]
     public Color cuttingColor = Color.green;
     
+    //TODO: make const and not serialized
     [Header("Brush Size")] 
     [Tooltip("Use this to adjust the Brush size for the cut drawing")]
     [SerializeField]
@@ -75,7 +71,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     
     // Parabola function: -1.5x^2 + 0x + 2
     [Header("Approximate Parabola of Wire")]
-    public static readonly Polynom WireParabola = new Polynom(new List<float> { -1.5f, 0f, 2.0f });
+    public static readonly Polynomial WireParabola = new Polynomial(new List<float> { -1.5f, 0f, 2.0f });
     
     // Integral 0.1x^3 + 0x^2 -9x + 0
     // currently not used
@@ -154,7 +150,7 @@ public class Elektroschlinge_VR : MonoBehaviour
         public RaycastHit _leftHit;
         public RaycastHit _rightHit;
 
-        public RayCastPair(RaycastHit left, RaycastHit right)
+        private RayCastPair(RaycastHit left, RaycastHit right)
         {
             _leftHit = left;
             _rightHit = right;
@@ -164,12 +160,12 @@ public class Elektroschlinge_VR : MonoBehaviour
     }
     
     // struct to store Polynoms
-    public struct Polynom
+    public struct Polynomial
     {
         public List<float> coefficients;
         public float power;
 
-        public Polynom(List<float> coefficientsArgs)
+        public Polynomial(List<float> coefficientsArgs)
         {
             coefficients = new List<float>(coefficientsArgs);
             power = coefficients.Count;
@@ -219,10 +215,11 @@ public class Elektroschlinge_VR : MonoBehaviour
 
     // 
     public Material canvasMaterial;
-
+    public Transform cervixTransform;
+    
     public Mesh canvasMesh;
     
-    private Renderer canvasMeshRenderer;
+    public MeshRenderer canvasMeshRenderer;
 
     private Renderer koniRenderer;
 
@@ -233,7 +230,8 @@ public class Elektroschlinge_VR : MonoBehaviour
     public List<Vector2> allDrawnPixel;
     public List<RaycastHit> allLeftHits;
     public List<RaycastHit> allRightHits;
-
+    public Dictionary<Vector2, RaycastHit> hullRaycastHits;
+    
 
     // structs and bool to store position Vectors for area calculations
     private bool storeFirstPosPair = true;
@@ -259,7 +257,9 @@ public class Elektroschlinge_VR : MonoBehaviour
     public RaycastHit currentLeftHit;
     public RaycastHit currentRightHit;
     
+
     
+
     // ===== Unity Methods =====
 
     private void Awake()
@@ -267,6 +267,7 @@ public class Elektroschlinge_VR : MonoBehaviour
         allDrawnPixel = new List<Vector2>();
         allLeftHits = new List<RaycastHit>();
         allRightHits = new List<RaycastHit>();
+        hullRaycastHits = new Dictionary<Vector2, RaycastHit>();
     }
 
     // Start is called before the first frame update
@@ -290,18 +291,17 @@ public class Elektroschlinge_VR : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // call function to manage the wirestate. This is in Update because it uses SteamVR input system
+        // call function to manage the wire state. This is in Update because it uses SteamVR input system
         ManageWireState();
         
         MainActionLoop();
     }
     
     // Executed at a specific rate defined in the editor. Dependent on the Physics Manager
-    // WARNING: DO NOT TRY TO CHANGE THE PHYSICS SPEED! IT WILL NEED TO NOTHING!
+    // WARNING: DO NOT TRY TO CHANGE THE PHYSICS SPEED! IT WILL LAED TO NOTHING BUT PAIN!!!
     private void FixedUpdate()
     {
-        // Call to the MainActionLoop
-        //MainActionLoop();
+       
     }
     
 
@@ -369,7 +369,7 @@ public class Elektroschlinge_VR : MonoBehaviour
                 // get wire depth
                 wireDepth = CalculateWireDepth(hit);
             
-                // ivoke events to notify UI/GameManager
+                // invoke events to notify UI/GameManager
                 onCuttingLengthChange?.Invoke(wireDepth);
             
                 // fire all raycasts and fill the two lists of hits
@@ -379,7 +379,7 @@ public class Elektroschlinge_VR : MonoBehaviour
                 // are in the health zone
                 Color color = RecognizeColorHitsDebug(rayCastPair);
                 
-                // recognizes the color that the raycast is hitting. If no collision occures, it returns the defaultnohitcolor
+                // recognizes the color that the raycast is hitting. If no collision occurs, it returns the defaultnohitcolor
                 // method to check for debug textures (clear white)
                 //Color color = RecognizeColorHit(ref hit);
                 // method to check for realistic textures
@@ -425,13 +425,12 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// </summary>
     private void ManageWireState()
     {
-        bool b_wireActivation = false;
-
         if (interactable.attachedToHand)
         {
+            var bWireActivation = false;
             SteamVR_Input_Sources hand = interactable.attachedToHand.handType;
-            b_wireActivation = actionWireBoolean.GetState(hand);
-            isWireActive = b_wireActivation;
+            bWireActivation = actionWireBoolean.GetState(hand);
+            isWireActive = bWireActivation;
             
             if (isWireActive != previousWireState)
             {
@@ -456,9 +455,9 @@ public class Elektroschlinge_VR : MonoBehaviour
         {
             cuttingState = CuttingState.NonCutting;
         }
-        else if ((raycastHitColor.r >= CancerTissueThresholdColor.r) &&
-                 (raycastHitColor.g >= CancerTissueThresholdColor.g) &&
-                 (raycastHitColor.b >= CancerTissueThresholdColor.b))
+        else if (raycastHitColor.r >= CancerTissueThresholdColor.r &&
+                 raycastHitColor.g >= CancerTissueThresholdColor.g &&
+                 raycastHitColor.b >= CancerTissueThresholdColor.b)
         {
             cuttingState = CuttingState.CancerTissue;
         }
@@ -480,17 +479,17 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <summary>
     /// STATE MACHINE Cutting State
     /// Set the cutting state by comparing input color to CancerTissueThresholdColor
-    /// uses realistic textures. The thresholdes were chosen by taking color samples from cancer tissue and the
+    /// uses realistic textures. The thresholds were chosen by taking color samples from cancer tissue and the
     /// healthy tissue
-    /// NOTE: creates perfomance problems
+    /// NOTE: creates performance problems
     /// </summary>
     /// <param name="raycastHitColor"></param>
     /// <returns></returns>
     private void SetCuttingStateByColor(Color raycastHitColor)
     {
         // Calculate the color difference between the given color and the thresholds
-        float cancerTissueDifference = ColorDifference(raycastHitColor, cancerTissue);
-        float healthyTissueDifference = ColorDifference(raycastHitColor, healthyTissue);
+        var cancerTissueDifference = ColorDifference(raycastHitColor, cancerTissue);
+        var healthyTissueDifference = ColorDifference(raycastHitColor, healthyTissue);
         
         // set current(new) CuttingState
         if (raycastHitColor == DefaultNoHitColor)
@@ -523,7 +522,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     private void ManageStateChange()
     {
         // first time switching to cutting cancer
-        if ( ((previousCuttingState == CuttingState.NonCutting) ) 
+        if ( previousCuttingState == CuttingState.NonCutting
              && cuttingState == CuttingState.HealthyTissue)
         {
             // send events
@@ -590,7 +589,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <param name="hit"></param>
     private void SetTextures(RaycastHit hit)
     {
-        Renderer rend = hit.collider.GetComponent<MeshRenderer>();
+        MeshRenderer rend = hit.collider.GetComponent<MeshRenderer>();
         canvasMeshRenderer = rend;
 
         canvasMesh = hit.collider.GetComponent<MeshFilter>().mesh;
@@ -598,7 +597,9 @@ public class Elektroschlinge_VR : MonoBehaviour
         
         koniRenderer = hit.collider.GetComponent<Renderer>();
         canvasMaterial = rend.material;
-        
+
+        cervixTransform = hit.collider.gameObject.transform;
+
         //Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
         Texture2D tex = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
         
@@ -744,8 +745,8 @@ public class Elektroschlinge_VR : MonoBehaviour
         Vector2 pixelUV = hit.textureCoord;
             
         // tiling and color
-        Vector2 tiling = rend.sharedMaterial.mainTextureScale;
-        //Color color = tex.GetPixel(Mathf.FloorToInt(pixelUV.x * tiling.x), Mathf.FloorToInt(pixelUV.y * tiling.y));
+        //Vector2 tiling = rend.sharedMaterial.mainTextureScale;
+        
         Color color = tex.GetPixel(Mathf.FloorToInt(pixelUV.x * tex.width), Mathf.FloorToInt(pixelUV.y * tex.height));
         
         return color;
@@ -836,7 +837,11 @@ public class Elektroschlinge_VR : MonoBehaviour
 
         List<Vector2> uvCoordinates = new List<Vector2>();
 
+        // TODO: make it only one pixel wide. No need to send list.
         // iterate over square region centered around the pixel coordinate
+        uvCoordinates.Add(pixelUV);
+
+        /*
         int halfBrushSize = brushSize;
         for (int x = (int)pixelUV.x - halfBrushSize; x < (int)pixelUV.x + halfBrushSize; x++)
         {
@@ -850,12 +855,18 @@ public class Elektroschlinge_VR : MonoBehaviour
                 }
             }
         }
+        */
 
         // determine size for creating the Compute Buffer
         int numberOfUVs = uvCoordinates.Count;
         
         // add uvs to allDrawnPixels for calc GiftWrapping in CuttingAndGenerationClass
         allDrawnPixel.AddRange(uvCoordinates);
+        
+        // also put into dict for later usage
+        hullRaycastHits.Add(pixelUV, hit);
+        
+        
     
         uvCoordinates.ToArray();
         
@@ -885,11 +896,11 @@ public class Elektroschlinge_VR : MonoBehaviour
     private float ColorDifference(Color color1, Color color2)
     {
         // Calculate the color difference as the Euclidean distance between the colors in RGB space
-        float rDifference = color1.r - color2.r;
-        float gDifference = color1.g - color2.g;
-        float bDifference = color1.b - color2.b;
+        var rDifference = color1.r - color2.r;
+        var gDifference = color1.g - color2.g;
+        var bDifference = color1.b - color2.b;
 
-        float difference = Mathf.Sqrt(rDifference * rDifference + gDifference * gDifference + bDifference * bDifference);
+        var difference = Mathf.Sqrt(rDifference * rDifference + gDifference * gDifference + bDifference * bDifference);
 
         return difference;
     }
@@ -901,7 +912,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     // ===== Statistical Calculations =====
     
     /// <summary>
-    /// Calulates the cutting length of the wire after a hit
+    /// Calculates the cutting length of the wire after a hit
     /// </summary>
     /// <param name="hit"></param>
     /// <returns></returns>
@@ -911,15 +922,15 @@ public class Elektroschlinge_VR : MonoBehaviour
         Vector3 hitNormal = hit.normal;
             
         // get angle between vectors
-        float angle = Vector3.Angle((transform.forward * -1), hitNormal);
+        float angle = Vector3.Angle(transform.forward * -1, hitNormal);
             
         // get distance of hitpoint
         float hitpointDistance = hit.distance;
             
         // calc actual depth of wire
-        float wireDepth = raylength - hitpointDistance;
+        float currentWireDepth = raylength - hitpointDistance;
 
-        return wireDepth;
+        return currentWireDepth;
     }
     
     
@@ -932,7 +943,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <param name="line"></param>
     /// <param name="integrationLimit1"></param>
     /// <param name="integrationLimit2"></param>
-    public void CalculateIntegralRangeQuadraticParabola(Polynom parabola, Polynom line, ref double integrationLimit1, ref double integrationLimit2)
+    public void CalculateIntegralRangeQuadraticParabola(Polynomial parabola, Polynomial line, ref double integrationLimit1, ref double integrationLimit2)
     {
         // quadratic function: ax^2 + bx +c = 0
         float a = parabola.GetCoefficient(0);
@@ -978,7 +989,7 @@ public class Elektroschlinge_VR : MonoBehaviour
     /// <param name="integrationLimit1"></param>
     /// <param name="integrationLimit2"></param>
     /// <returns></returns>
-    public double CalculateArea(Polynom parabola, double integrationLimit1, double integrationLimit2)
+    public double CalculateArea(Polynomial parabola, double integrationLimit1, double integrationLimit2)
     {
         // Extract coefficients of the quadratic equation
         double a = parabola.coefficients[0];
@@ -1027,7 +1038,7 @@ public class Elektroschlinge_VR : MonoBehaviour
         float lineHeight = wireDepth * 100;
 
         // build line.
-        Polynom line = new Polynom(new List<float>{Math.Abs(lineHeight)});
+        Polynomial line = new Polynomial(new List<float>{Math.Abs(lineHeight)});
 
         // calc area of wire
         double integrationLimit1 = 0;
@@ -1042,7 +1053,7 @@ public class Elektroschlinge_VR : MonoBehaviour
         float newC = lineHeight;
         
         // create adaptedParabola
-        Polynom adaptedParabola = new Polynom(new List<float> { WireParabola.GetCoefficient(0), WireParabola.GetCoefficient(1), newC });
+        Polynomial adaptedParabola = new Polynomial(new List<float> { WireParabola.GetCoefficient(0), WireParabola.GetCoefficient(1), newC });
         
         double wireArea = CalculateArea(adaptedParabola, integrationLimit1, integrationLimit2);
         

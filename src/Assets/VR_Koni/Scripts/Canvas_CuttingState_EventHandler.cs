@@ -19,12 +19,12 @@ public class Canvas_CuttingState_EventHandler : MonoBehaviour
         mText = mCanvas.GetChild(0);
         mTextComponent = mText.GetComponent<TextMeshPro>();
 
-        Elektroschlinge_VR.onChangingState += UpdateText;
+        ElectroSnareVR.onChangingState += UpdateText;
     }
     
     private void OnDisable()
     {
-        Elektroschlinge_VR.onChangingState -= UpdateText;
+        ElectroSnareVR.onChangingState -= UpdateText;
     }
 
     // Update is called once per frame
@@ -33,22 +33,22 @@ public class Canvas_CuttingState_EventHandler : MonoBehaviour
         
     }
     
-    void UpdateText(Elektroschlinge_VR.CuttingState cuttingState)
+    void UpdateText(ElectroSnareVR.CuttingState cuttingState)
     {
 
         string textToDisplay = "";
 
         switch (cuttingState)
         {
-            case Elektroschlinge_VR.CuttingState.NonCutting:
+            case ElectroSnareVR.CuttingState.NonCutting:
                 mTextComponent.color = Color.blue;
                 textToDisplay = "NonCutting";
                 break;
-            case Elektroschlinge_VR.CuttingState.HealthyTissue:
+            case ElectroSnareVR.CuttingState.HealthyTissue:
                 mTextComponent.color = Color.green;
                 textToDisplay = "Healthy";
                 break;
-            case Elektroschlinge_VR.CuttingState.CancerTissue:
+            case ElectroSnareVR.CuttingState.CancerTissue:
                 mTextComponent.color = Color.red;
                 textToDisplay = "Cancer";
                 break;

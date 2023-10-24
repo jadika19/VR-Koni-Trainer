@@ -13,7 +13,7 @@ namespace Valve.VR
             Chrome,
             Opera,
             Safari,
-            Edge,
+            Edge
         }
 
         public static BrowserApplication GetDefaultBrowser()
