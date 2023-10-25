@@ -860,14 +860,16 @@ public class ElectroSnareVR : MonoBehaviour
         // determine size for creating the Compute Buffer
         int numberOfUVs = uvCoordinates.Count;
         
-        // add uvs to allDrawnPixels for calc GiftWrapping in CuttingAndGenerationClass
-        allDrawnPixel.AddRange(uvCoordinates);
         
-        // also put into dict for later usage
-        hullRaycastHits.Add(pixelUV, hit);
+        // put into dict for later usage
+        if (!hullRaycastHits.ContainsKey(pixelUV))
+        {
+            hullRaycastHits.Add(pixelUV, hit);
+            
+            // add uvs to allDrawnPixels for calc GiftWrapping in CuttingAndGenerationClass
+            allDrawnPixel.AddRange(uvCoordinates);
+        }
         
-        
-    
         uvCoordinates.ToArray();
         
         // Set the UV coordinates as a ComputeBuffer
