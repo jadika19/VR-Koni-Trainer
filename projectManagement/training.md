@@ -63,4 +63,8 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 ## Presentations on 01.11. and 08.11.
 
 Divide the [Best Pratices](https://docs.unity3d.com/2019.3/Documentation/Manual/BestPracticeGuides.html) between each other and prepare short presentations, distributed on the two dates. Create and assign an issue for this as well. Alternatively, you can work on one of the prepared issues with presentation.
-
+Special topics of interest
+- [UI](https://resources.unity.com/games/user-interface-design-and-implementation-in-unity?ungated=true)
+- [Scriptable Objects](https://resources.unity.com/games/create-modular-game-architecture-with-scriptable-objects-ebook?ungated=true)
+- [Automatic Tests](https://unity.com/how-to/automated-tests-unity-test-framework)
+- [Tips](https://learn.unity.com/tutorial/unity-tips#64622ce0edbc2a32a219b25b)
