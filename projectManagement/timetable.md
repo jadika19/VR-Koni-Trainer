@@ -71,7 +71,7 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 10:15 Ankommen und alle schauen sich die aktuellen Projekte der anderen an
 - 10:45 Input Scrum Master
 - 11:00 in einzelnen Teams: Aktivität
-- 11:15 Schaib zu CI/CD
+- 11:15 Scheib zu CI/CD
 - 11:30 UI-Thema
 - 11:45 Pause
 - 12:00 Präsi Team 1
