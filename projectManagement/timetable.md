@@ -72,11 +72,13 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 10:45 Input Scrum Master
 - 11:00 in einzelnen Teams: Aktivität
 - 11:15 Scheib zu CI/CD
-- 11:30 UI-Thema
+- 11:30 Annika zu Designing with Unity UI
 - 11:45 Pause
-- 12:00 Präsi Team 1
-- 12:15 Präsi Team 2
-- 12:30 Pair-Programming an den individuellen Projekten oder konkrete Projekte genauer ansehen, teamübergreifend; parallel: Vorbereitung Treffen Würzburg: POs, Trapp, Abu Elnaser, Kemmerer,???
+- 12:00 Philipp zu besonderen Aspekten in der Entwicklung mit Unity
+- 12:15 Besprechung in der Gruppe bzgl. Orga
+- 12:30
+    - Pair-Programming an den individuellen Projekten oder konkrete Projekte genauer ansehen, teamübergreifend;
+    - parallel: Vorbereitung Treffen Würzburg: POs, Trapp, Abu Elnaser, Kemmerer, ???
 - 13:00 Priorisierung Etherpad/Architektur
 - 13:30 Ende
 
