@@ -13,6 +13,6 @@ There are two ways of representing how "rough/shiny" a surface should look.
 One can easily **convert** them into the other by **inverting the brightness** of the texture/value. 
 
 ## Here are some great websites for Textures with licences we could use
-- [Texture Haven](polyhaven.com/textures), a lot of PBR textures
-- [HDRI Haven](hdri-haven.com), HDRI environment textures
-- [Free PBR](freepbr.com/about-free-pbr), even more PBR textures
+- [Texture Haven](https://polyhaven.com/textures), a lot of PBR textures
+- [HDRI Haven](https://hdri-haven.com/), HDRI environment textures
+- [Free PBR](https://freepbr.com/about-free-pbr/), even more PBR textures
