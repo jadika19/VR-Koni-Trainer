@@ -27,7 +27,7 @@ Discord:
 
 ## Stakeholders
 
-- Technical expertise: Anne Cathrine Quenzer and Matthias Kiesel
+- Medical expertise: Anne Cathrine Quenzer and Matthias Kiesel
 - Blender expert: Adam Kalisz
 - Graphics/Unity: Benjamin Meyer
 - C#/application context/coaching Scrum Master: Ute Trapp
