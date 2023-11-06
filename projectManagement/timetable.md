@@ -93,8 +93,8 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 11:30 Shawkat zu Unity UI Layout
 - 11:45 Pause (15 min)
 - 12:00 Jonas zu Zusammenstellung kleiner NiceToKnow / BestPractices
-- 12:15 Pierre zu Optimizazion for unity ui
-- 12:30 Husey zu ???
+- 12:15 Pierre zu Figma for Unity UI
+- 12:30 Husey zu Delegates und Events in Unity
 - 12:45 Cagdas zu Design Patterns
 - 13:00 je nach Möglichkeit einer der folgenden Punkte:
     - *Vorstellung der Ergebnisse Expertengruppe Unity des Architektur Teams*
