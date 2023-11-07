@@ -85,20 +85,14 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 ### 08.11.23
 
 - 10:15 Ankommen und vorbereiten der ersten Präsentation
-- 10:20 Anne und Emil zu den Ergebnissen des Würzburgtermins
-- 10:35 Duc zu Nützliche Tools für Entwicklung in Unity
-- 10:50 Kay zu Best Practice für Memory Management
-- 11:05 Energizer / Pause (10 min)
-- 11:15 Marc zu Unity UI Toolkit
-- 11:30 Shawkat zu Unity UI Layout
+- 10:25 Duc zu Nützliche Tools für Entwicklung in Unity
+- 10:40 Husey zu Delegates und Events in Unity
+- 10:55 Pierre zu Figma for Unity UI
+- 11:10 Cagdas zu Design Patterns
+- 11:25 Anne und Emil zu den Ergebnissen des Würzburgtermins
 - 11:45 Pause (15 min)
-- 12:00 Jonas zu Zusammenstellung kleiner NiceToKnow / BestPractices
-- 12:15 Pierre zu Figma for Unity UI
-- 12:30 Husey zu Delegates und Events in Unity
-- 12:45 Cagdas zu Design Patterns
-- 13:00 je nach Möglichkeit einer der folgenden Punkte:
-    - *Vorstellung der Ergebnisse Expertengruppe Unity des Architektur Teams*
-    - Sprintplanung
+- 12:00 Sprintplanung
+- 13:10 Zusammenkommen und Besprechung im Plenum
 - 13:30 Ende
 
 ### 29.11.23 
