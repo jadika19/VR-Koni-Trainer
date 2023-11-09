@@ -95,6 +95,20 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 13:10 Zusammenkommen und Besprechung im Plenum
 - 13:30 Ende
 
+### 15.11.23
+
+- 10:15 Ankommen und vorbereiten der ersten Präsentation
+- 10:20 Cagdas zu Design Patterns
+- 10:35 Jonas zu Zusammenstellung kleiner NiceToKnow/BestPractices
+- 10:50 Marc zu Unity UI Toolkit
+- 11:05 10 Min Pause
+- 11:15 Kay zu Best Practice für Memory Management
+- 11:30 Shawkat zu Unity UI Layout
+- 11:45 Pierre zu Figma for Unity UI
+- 12:00 10 Min Pause
+- 12:10 Sprintplanung (Issue Formulierung + Gewichtung)
+- 13:30 Ende
+
 ### 29.11.23 
 
 - Sprint Review
