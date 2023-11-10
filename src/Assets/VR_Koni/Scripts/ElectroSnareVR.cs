@@ -251,11 +251,11 @@ public class ElectroSnareVR : MonoBehaviour
     
     
     // Needed for cutting
-    public int rightHitIndex = -1;
-    public int leftHitIndex = -1;
-
     public RaycastHit currentLeftHit;
     public RaycastHit currentRightHit;
+
+    public int currentLeftHitIndex = -1;
+    public int currentRightHitIndex = -1;
     
 
     
@@ -627,7 +627,7 @@ public class ElectroSnareVR : MonoBehaviour
         bool lh = false;
         
         // Left raycasts
-        for (leftHitIndex = leftRayCastList.Count - 1; leftHitIndex > 0; leftHitIndex--)
+        for ( int leftHitIndex = leftRayCastList.Count - 1; leftHitIndex > 0; leftHitIndex--)
         {
             Transform currentRayCast = leftRayCastList[leftHitIndex-1];
             Transform nextRayCast = leftRayCastList[leftHitIndex];
@@ -645,12 +645,14 @@ public class ElectroSnareVR : MonoBehaviour
                 
                 // TODO: cleaner way to send hit to CuttingAndGeneration
                 currentLeftHit = hit;
+                currentLeftHitIndex = leftHitIndex;
+                
                 lh = true;
             }
         }
 
         // Right raycasts
-        for(rightHitIndex = rightRayCastList.Count -1; rightHitIndex > 0; rightHitIndex--)
+        for(int rightHitIndex = rightRayCastList.Count -1; rightHitIndex > 0; rightHitIndex--)
         {
             Transform currentRayCast = rightRayCastList[rightHitIndex-1];
             Transform nextRayCast = rightRayCastList[rightHitIndex ];
@@ -668,6 +670,8 @@ public class ElectroSnareVR : MonoBehaviour
                 
                 // TODO: cleaner way to send hit to CuttingAndGeneration
                 currentRightHit = hit;
+                currentRightHitIndex = rightHitIndex;
+                
                 rh = true;
             }
         }
