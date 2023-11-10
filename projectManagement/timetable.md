@@ -82,11 +82,32 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 13:00 Priorisierung Etherpad/Architektur
 - 13:30 Ende
 
-### 8.11.23
+### 08.11.23
 
-- Weekly with all instructors
-- Clarification of questions
-- Project architecture review
+- 10:15 Ankommen und vorbereiten der ersten Präsentation
+- 10:25 Duc zu Nützliche Tools für Entwicklung in Unity
+- 10:40 Husey zu Delegates und Events in Unity
+- 10:55 Pierre zu Figma for Unity UI
+- 11:10 Cagdas zu Design Patterns
+- 11:25 Anne und Emil zu den Ergebnissen des Würzburgtermins
+- 11:45 Pause (15 min)
+- 12:00 Sprintplanung
+- 13:10 Zusammenkommen und Besprechung im Plenum
+- 13:30 Ende
+
+### 15.11.23
+
+- 10:15 Ankommen und vorbereiten der ersten Präsentation
+- 10:20 Cagdas zu Design Patterns
+- 10:35 Jonas zu Zusammenstellung kleiner NiceToKnow/BestPractices
+- 10:50 Marc zu Unity UI Toolkit
+- 11:05 10 Min Pause
+- 11:15 Kay zu Best Practice für Memory Management
+- 11:30 Shawkat zu Unity UI Layout
+- 11:45 Pierre zu Figma for Unity UI
+- 12:00 10 Min Pause
+- 12:10 Sprintplanung (Issue Formulierung + Gewichtung)
+- 13:30 Ende
 
 ### 29.11.23 
 
