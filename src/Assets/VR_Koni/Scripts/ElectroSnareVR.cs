@@ -427,10 +427,8 @@ public class ElectroSnareVR : MonoBehaviour
     {
         if (interactable.attachedToHand)
         {
-            var bWireActivation = false;
             SteamVR_Input_Sources hand = interactable.attachedToHand.handType;
-            bWireActivation = actionWireBoolean.GetState(hand);
-            isWireActive = bWireActivation;
+            isWireActive = Input.GetKey(KeyCode.Space) ? true : actionWireBoolean.GetState(hand);
             
             if (isWireActive != previousWireState)
             {
