@@ -5,8 +5,8 @@ using System.Linq;
 using Unity.Mathematics;
 using UnityEngine;
 using Game.Utils.Math;
+using Game.Utils.Triangulation;
 using UnityEngine.Serialization;
-using VR_Koni.Scripts.ConstrainedDelaunay;
 
 
 /// <summary>
