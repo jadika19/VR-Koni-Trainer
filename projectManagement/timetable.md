@@ -106,7 +106,8 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 11:30 Shawkat zu Unity UI Layout
 - 11:45 Pierre zu Figma for Unity UI
 - 12:00 10 Min Pause
-- 12:10 Sprintplanung (Issue Formulierung + Gewichtung)
+- 12:10 Besprechung UI Toolkit
+- 12:25 Sprintplanung (Issue Formulierung + Gewichtung)
 - 13:30 Ende
 
 ### 29.11.23 
