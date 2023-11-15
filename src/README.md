@@ -16,6 +16,7 @@
 
 ---
 
+
 ## Code and Project Conventions
 
 ### Folder Structure
@@ -44,14 +45,16 @@
 
 ### Naming
 
-PublicFields: PascalCase `public int MyField;`
-PrivateFields: camelCase `private int myField;`
-Const: ALL_UPPER `public const string USER_ID;`
+PublicFields: PascalCase `public int MyField;`\
+PrivateFields: camelCase `private int myField;`\
+Const: ALL_UPPER `public const string USER_ID;`\
 LocalFields (inside a method): camelCase `int myField;`
+
+---
 
 Namespaces: Plain PascalCase
 
-```Csharp
+```csharp
 using System;
 
 namespace MyNamespace.SubNamespace
@@ -66,9 +69,11 @@ namespace MyNamespace.SubNamespace
 }
 ```
 
+---
+
 Enums: PascalCase
 
-```Csharp
+```csharp
 # Normal Singular
 enum Color
 {
@@ -94,9 +99,11 @@ enum Days
 }
 ```
 
+---
+
 Classes/Structs: PascalCase
 
-```Csharp
+```csharp
 public class ProgramManagerFactory
 {
     public struct ManagerItems
@@ -106,9 +113,11 @@ public class ProgramManagerFactory
 }
 ```
 
+---
+
 Interfaces: Prefix with "I"
 
-```Csharp
+```csharp
 interface ISampleInterface
 {
     void SampleMethod();
@@ -124,10 +133,12 @@ public class ImplementationClass : ISampleInterface
 }
 ```
 
-Methods: PascalCase
+---
+
+Methods: PascalCase\
 Parameters: camelCase
 
-```Csharp
+```csharp
 public class Program
 {
   public void MyMethod(int myMethodInteger) 
@@ -137,9 +148,12 @@ public class Program
 }
 ```
 
-Event-Field: Prefix with "On" (OnClicked). Time is important: OnSpacePressed != OnSpacePressing != OnSpacePress
+---
 
-```Csharp
+Event-Field: Prefix with "On" (OnClicked).\
+Time is important: OnSpacePressed != OnSpacePressing != OnSpacePress
+
+```csharp
 public class EventManager : MonoBehaviour 
 {
     public delegate void ClickAction();
@@ -155,18 +169,22 @@ public class EventManager : MonoBehaviour
 }
 ```
 
+---
+
 ### Coding Styles
 
 LINQ: method/lamdas
 
-```Csharp
+```csharp
 IEnumerable<int> highScoresQuery = scores.Where(score => score > 80)
                                          .OrderByDescending(score => score);
 ```
 
+---
+
 Use ClassName.Method() every time for static methods
 
-```Csharp
+```csharp
 private class MyClass
 {
   public void main()
@@ -182,9 +200,11 @@ private class MyClass
 }
 ```
 
+---
+
 Usage of Var: **Never use var**. Types can be omitted on object creation if it's clear from the same line
 
-```Csharp
+```csharp
 ExampleClass instance = new ("MyString", 10.0f);
 ExampleClass instance2 = new ChildExampleClass(11.0f, "MyString2");
 
@@ -193,9 +213,11 @@ ExampleClass instance2 = new ChildExampleClass(11.0f, "MyString2");
 instance = new ExampleClass("MyString2", 20.0f);
 ```
 
+---
+
 No single line if-Statements
 
-```Csharp
+```csharp
 private class MyClass
 {
   public static void Main()
