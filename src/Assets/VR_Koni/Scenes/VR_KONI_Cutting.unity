@@ -1334,6 +1334,18 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &633699443 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9010807797717957635, guid: 0501105b53f7bee4695912dca32a8fa0,
+    type: 3}
+  m_PrefabInstance: {fileID: 2064165552}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7f8045c2c5dc204dbdb61984cdfa2a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &652238877
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4503,6 +4515,22 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
+      propertyPath: cutAccuracy
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
+      propertyPath: electroSnareVR
+      value: 
+      objectReference: {fileID: 633699443}
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
+      propertyPath: separatedMeshPrefab
+      value: 
+      objectReference: {fileID: 7250697494626995539, guid: 8d9a7eb22e3050644a4684b2e41d241d,
+        type: 3}
     - target: {fileID: 5628211873148191958, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
       propertyPath: snapTo
