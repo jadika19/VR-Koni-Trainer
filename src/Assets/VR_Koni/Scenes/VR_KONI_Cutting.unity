@@ -4513,12 +4513,12 @@ PrefabInstance:
     - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
       propertyPath: cutAccuracy
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}

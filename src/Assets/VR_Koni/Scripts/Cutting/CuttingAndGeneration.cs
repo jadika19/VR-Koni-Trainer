@@ -156,14 +156,15 @@ public class CuttingAndGeneration : MonoBehaviour
         Vector3 leftHitVertex = electroSnareVR.currentLeftHit.point;
         Vector3 rightHitVertex = electroSnareVR.currentRightHit.point;
 
-
+    
+        
         CutoutSegment cutoutSegment = new CutoutSegment();
         cutoutSegment.leftSegmentedVertices = new List<Vector3>();
         cutoutSegment.rightSegmentedVertices = new List<Vector3>();
         
         cutoutSegment.leftSegmentedVertices.Add(leftHitVertex);
         cutoutSegment.leftUV = electroSnareVR.currentLeftHit.textureCoord;
-        
+
         cutoutSegment.rightSegmentedVertices.Add(rightHitVertex);
         cutoutSegment.rightUV = electroSnareVR.currentRightHit.textureCoord;
         
@@ -664,8 +665,34 @@ public class CuttingAndGeneration : MonoBehaviour
         int allPixelsDrawn = allThePixel.Count;
       
         // apply giftwrapping algorithm. Returns a list of hull Vectors2s
-        List<Vector2> hull = GiftwrappingAlgorithm(allThePixel, allPixelsDrawn);
+        //List<Vector2> hull = GiftwrappingAlgorithm(allThePixel, allPixelsDrawn);
 
+        // create sorted segments
+        List<CutoutSegment> cutoutSegments = createSortedSegments();
+        
+        // get "hull" with getting the uvleft and right of the segments
+        List<Vector2> hullT = GiftwrappingAlgorithm(allThePixel, allPixelsDrawn);
+        
+        List<Vector2> hull = new List<Vector2>();
+        
+        // leftUV forward, rightUV backward
+        foreach (var segment in cutoutSegments)
+        {
+            Vector2 pixelCoords = UVToPixel(segment.leftUV, texWidth, texHeight);
+            hull.Add(pixelCoords );
+        }
+        
+        // rightUV backward
+        for (int i = cutoutSegments.Count - 1; i >= 0; i--)
+        {
+            var segment = cutoutSegments[i];
+            Vector2 pixelCoords = UVToPixel(segment.rightUV, texWidth, texHeight);
+            hull.Add(pixelCoords);
+        }
+        
+        
+        
+        
         // draw lines of created convex hull
         
         // transform vector2 to float2
@@ -688,7 +715,7 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // initialize the two gameobjects. At this point, they are empty but with a meshfilter and empty mesh
         InitNewGameObjects();
-        
+
         // list with all affected "edge triangles" with the corresponding vertex indices
         List<(int, int)> edgeTriangleVertexIndicesPairList = new List<(int, int)>();
         
@@ -719,9 +746,9 @@ public class CuttingAndGeneration : MonoBehaviour
         // TODO: calc middlepoint of cancer mesh vertices
         // temp point:
         Vector3 tempMiddlePoint = new Vector3(0.8598f, 1.2258f, 0.036f);
+
+        GenerateCutout(tempMiddlePoint, cutoutSegments);
         
-        
-        GenerateCutout(tempMiddlePoint);
     }
     
     private void OnDisable()
@@ -761,6 +788,15 @@ public class CuttingAndGeneration : MonoBehaviour
             return 0;
     }
 
+    
+    Vector2 UVToPixel(Vector2 uv, int textureWidth, int textureHeight)
+    {
+        float pixelX = Mathf.Clamp01(uv.x) * (textureWidth - 1);
+        float pixelY = Mathf.Clamp01(uv.y) * (textureHeight - 1);
+
+        return new Vector2(pixelX, pixelY);
+    }
+    
     /// <summary>
     /// Initialize p as leftmost point.
     /// Do following while we don’t come back to the first (or leftmost) point.
@@ -830,21 +866,8 @@ public class CuttingAndGeneration : MonoBehaviour
         return (val > 0)? 1: 2; 
     }
 
-
-    void GenerateCutout(Vector3 middlePoint)
+    private List<CutoutSegment> createSortedSegments()
     {
-        List<Vector3> vertices = new List<Vector3>();
-        List<Vector3> normals = new List<Vector3>();
-        List<Vector2> uvs = new List<Vector2>();
-        List<int> triangles = new List<int>();
-        
-        //DebugVertices(newVertices, Color.yellow);
-        
-        //CutAccuracy
-        
-        // to generate the cutout, take the first and last element and iterate all CutAccuracy
-        // number of segments.
-        // build triangle segment with segment+1
         int counter = cutAccuracy;
 
         List<CutoutSegment> hullSegments = new List<CutoutSegment>();
@@ -895,14 +918,34 @@ public class CuttingAndGeneration : MonoBehaviour
             return distance1.CompareTo(distance2);
         });
 
+        return hullSegments;
+    }
+    
+    
+    void GenerateCutout(Vector3 middlePoint, List<CutoutSegment> cutoutSegments)
+    {
+        List<Vector3> vertices = new List<Vector3>();
+        List<Vector3> normals = new List<Vector3>();
+        List<Vector2> uvs = new List<Vector2>();
+        List<int> triangles = new List<int>();
+        
+        //DebugVertices(newVertices, Color.yellow);
+        
+        //CutAccuracy
+        
+        // to generate the cutout, take the first and last element and iterate all CutAccuracy
+        // number of segments.
+        // build triangle segment with segment+1
+        
+
 
         // create normals and uvs
         int currentSegment = 0;
 
        
-        float uSegmentationStep = 1.0f / hullSegments.Count;
+        float uSegmentationStep = 1.0f / cutoutSegments.Count;
         
-        foreach (var segment in hullSegments)
+        foreach (var segment in cutoutSegments)
         {
             // add vertices
             float vertexStepSize = 1.0f / (segment.leftSegmentedVertices.Count + segment.rightSegmentedVertices.Count);
@@ -969,10 +1012,10 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // create triangles for every two segment
         
-        for (int i = 0; i < hullSegments.Count - 1; i++)
+        for (int i = 0; i < cutoutSegments.Count - 1; i++)
         {
-            CutoutSegment current = hullSegments[i];
-            CutoutSegment next = hullSegments[i+1];
+            CutoutSegment current = cutoutSegments[i];
+            CutoutSegment next = cutoutSegments[i+1];
 
             // find all uvs 
             List<Vector2> leftUVList = new List<Vector2>();
@@ -1034,8 +1077,7 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // make triangles cw of certixCutout
         List<int> cervixTriangles = ConvertToCwOrder(triangles);
-
-
+        
         GameObject cervixCutout = new GameObject("cervixCutout");
         MeshFilter cervicCutoutMeshFilter = cervixCutout.AddComponent<MeshFilter>();
         cervicCutoutMeshFilter.mesh = new Mesh();
@@ -2039,7 +2081,8 @@ public class CuttingAndGeneration : MonoBehaviour
         foreach (var hullPixel in hull)
         {
             // ===== generate information out of hit utilizing a dictionary =====
-            if (electroSnareVR.hullRaycastHits.TryGetValue(hullPixel, out RaycastHit hit))
+            //if (electroSnareVR.hullRaycastHits.TryGetValue(hullPixel, out RaycastHit hit))
+            if (TryGetVertexFromDictionary(hullPixel, electroSnareVR.hullRaycastHits, out RaycastHit hit))    
             {
                 // generate vertex at correct position
                 Vector3 vertex = electroSnareVR.cervixTransform.InverseTransformPoint(hit.point);
@@ -2073,9 +2116,33 @@ public class CuttingAndGeneration : MonoBehaviour
                     vertexSet.Add(vertex);
                 }
             }
+            else
+            {
+                Debug.LogError("hullPixel not found!!!");
+                Debug.Log("hullpixel: " + hullPixel.ToString("F8"));
+                //Debug.Log();
+            }
         }
     }
 
+    
+    bool TryGetVertexFromDictionary(Vector2 vertex, Dictionary<Vector2, RaycastHit> vertexDictionary, out RaycastHit hit)
+    {
+        var vector2EqualityComparer = new Vector2EqualityComparer();
+
+        foreach (var kvp in vertexDictionary)
+        {
+            if (vector2EqualityComparer.Equals(vertex, kvp.Key))
+            {
+                hit = kvp.Value;
+                return true;
+            }
+        }
+
+        hit = default(RaycastHit); // or null if RaycastHit is a reference type
+        return false;
+    }
+    
     bool IsVertexInHashSet(Vector2 vertex, HashSet<Vector2> vertexSet)
     {
         var vector2EqualityComparer = new Vector2EqualityComparer();
