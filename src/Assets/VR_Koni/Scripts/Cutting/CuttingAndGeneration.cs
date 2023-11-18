@@ -43,6 +43,9 @@ public class CuttingAndGeneration : MonoBehaviour
     {
         public Vector2 leftUV;
         public Vector2 rightUV;
+
+        public RaycastHit leftHit;
+        public RaycastHit rightHit;
         
         public Vector2 MiddlePoint()
         {
@@ -167,6 +170,9 @@ public class CuttingAndGeneration : MonoBehaviour
 
         cutoutSegment.rightSegmentedVertices.Add(rightHitVertex);
         cutoutSegment.rightUV = electroSnareVR.currentRightHit.textureCoord;
+
+        cutoutSegment.leftHit = electroSnareVR.currentLeftHit;
+        cutoutSegment.rightHit = electroSnareVR.currentRightHit;
         
         
         // add the hit to the list of all new Vertices: 
@@ -671,7 +677,7 @@ public class CuttingAndGeneration : MonoBehaviour
         List<CutoutSegment> cutoutSegments = createSortedSegments();
         
         // get "hull" with getting the uvleft and right of the segments
-        List<Vector2> hullT = GiftwrappingAlgorithm(allThePixel, allPixelsDrawn);
+        //List<Vector2> hullT = GiftwrappingAlgorithm(allThePixel, allPixelsDrawn);
         
         List<Vector2> hull = new List<Vector2>();
         
@@ -720,7 +726,7 @@ public class CuttingAndGeneration : MonoBehaviour
         List<(int, int)> edgeTriangleVertexIndicesPairList = new List<(int, int)>();
         
         // 
-        BuildMeshes(hull, out List<Vector3> vertices, out List<Vector3> normals, out List<Vector2> uvs, out List<int> triangles, out List<Vector3> additionalVertices, edgeTriangleVertexIndicesPairList);
+        BuildMeshes(hull, cutoutSegments, out List<Vector3> vertices, out List<Vector3> normals, out List<Vector2> uvs, out List<int> triangles, out List<Vector3> additionalVertices, edgeTriangleVertexIndicesPairList);
 
         // Insert before coloring?
         
@@ -741,7 +747,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // go through the affected triangles, apply delauny triangluation with every vertex inside or intersecting the edge of this triangle.
         
         
-        GenerateMeshes(hull, vertices, normals, uvs, triangles, additionalVertices, edgeTriangleVertexIndicesPairList);
+        GenerateMeshes(hull, cutoutSegments, vertices, normals, uvs, triangles, additionalVertices, edgeTriangleVertexIndicesPairList);
 
         // TODO: calc middlepoint of cancer mesh vertices
         // temp point:
@@ -865,16 +871,38 @@ public class CuttingAndGeneration : MonoBehaviour
         // clock or counterclock wise 
         return (val > 0)? 1: 2; 
     }
-
+    
+    
     private List<CutoutSegment> createSortedSegments()
     {
         int counter = cutAccuracy;
 
+        // Dictionary to store original UVs and converted texture coordinates
+        Dictionary<Vector2, Vector2> uvDictionary = new Dictionary<Vector2, Vector2>(new Vector2EqualityComparer());
+        
         List<CutoutSegment> hullSegments = new List<CutoutSegment>();
 
         for (int i = 0; i < cutoutSegments.Count-(1 + counter); i+= counter)
         {
-            hullSegments.Add(cutoutSegments[i]);
+            // before adding, check for dublicates. Check via uvs and texture coordinates
+            
+            var leftUV = cutoutSegments[i].leftUV;
+            var rightUV = cutoutSegments[i].rightUV;
+
+            // Convert UVs to pixel coordinates
+            Vector2 leftPixelCoords = UVToPixel(leftUV, texWidth, texHeight);
+            Vector2 rightPixelCoords = UVToPixel(rightUV, texWidth, texHeight);
+            
+            // Check if the vertices are already in the dictionary
+            if (!uvDictionary.ContainsKey(leftUV) && !uvDictionary.ContainsValue(leftPixelCoords) &&
+                !uvDictionary.ContainsKey(rightUV) && !uvDictionary.ContainsValue(rightPixelCoords))
+            {
+                // Add original UVs and converted texture coordinates to the dictionary
+                uvDictionary.Add(leftUV, leftPixelCoords);
+                uvDictionary.Add(rightUV, rightPixelCoords);
+
+                hullSegments.Add(cutoutSegments[i]);
+            }
         }
         
         hullSegments.Add(cutoutSegments[cutoutSegments.Count -1]);
@@ -1008,7 +1036,7 @@ public class CuttingAndGeneration : MonoBehaviour
            currentSegment++;
         }
 
-        DebugVertices(vertices, Color.magenta);
+        //DebugVertices(vertices, Color.magenta);
         
         // create triangles for every two segment
         
@@ -1056,13 +1084,58 @@ public class CuttingAndGeneration : MonoBehaviour
             
         }
         
+        // create triangles for the first and last segment to "close" the hull
         
-        // normals for the cancerMesh must be reversed
-        List<Vector3> cutoutMeshCancerNormals = new List<Vector3>();
-        foreach (var normal in normals)
+        // first:
+        
+        List<Vector2> firstUVList = new List<Vector2>();
+        List<Vector3> firstVList = new List<Vector3>();
+        foreach (var vertex in cutoutSegments[0].leftSegmentedVertices)
         {
-            cutoutMeshCancerNormals.Add(normal * (-1));
+            firstVList.Add(vertex);
+            Vector2 uv = uvs[vertices.IndexOf(vertex)];
+            firstUVList.Add(uv);
         }
+        foreach (var vertex in cutoutSegments[0].rightSegmentedVertices)
+        {
+            firstVList.Add(vertex);
+            Vector2 uv = uvs[vertices.IndexOf(vertex)];
+            firstUVList.Add(uv);
+        }
+
+        List<Vector2> testV = new List<Vector2>();
+        foreach (var v in firstVList)
+        {
+            Vector2 uv = new Vector2(v.x, v.y);
+            testV.Add(uv);
+        }
+
+        List<Vector2> t =  SortCCW(testV);
+
+        Debug.Log("Testing:");
+        foreach (var uv in t)
+        {
+            Debug.Log("uv:" + uv.ToString("F6"));
+        }
+        
+        CreateSingleDelaunayTriangleUVCutout(uvs, t, out List<int> firstTrianglesToAdd);
+        triangles.AddRange(firstTrianglesToAdd);
+        /*
+        // last
+        List<Vector2> lastUVList = new List<Vector2>();
+        foreach (var vertex in cutoutSegments[cutoutSegments.Count-1].leftSegmentedVertices)
+        {
+            Vector2 uv = uvs[vertices.IndexOf(vertex)];
+            lastUVList.Add(uv);
+        }
+        foreach (var vertex in cutoutSegments[cutoutSegments.Count-1].rightSegmentedVertices)
+        {
+            Vector2 uv = uvs[vertices.IndexOf(vertex)];
+            lastUVList.Add(uv);
+        }
+        CreateSingleDelaunayTriangleUVCutout(uvs, lastUVList, out List<int> lastTrianglesToAdd);
+        triangles.AddRange(lastTrianglesToAdd);
+        */
         
         // create two gameobjects
         GameObject cancerCutout = new GameObject("cancerCutout");
@@ -1070,7 +1143,7 @@ public class CuttingAndGeneration : MonoBehaviour
         cancerCutoutMeshFilter.mesh = new Mesh();
 
         cancerCutoutMeshFilter.mesh.SetVertices(vertices);
-        cancerCutoutMeshFilter.mesh.SetNormals(cutoutMeshCancerNormals);
+        cancerCutoutMeshFilter.mesh.SetNormals(normals);
         cancerCutoutMeshFilter.mesh.uv = uvs.ToArray();
         cancerCutoutMeshFilter.mesh.triangles = triangles.ToArray();
         
@@ -1082,8 +1155,15 @@ public class CuttingAndGeneration : MonoBehaviour
         MeshFilter cervicCutoutMeshFilter = cervixCutout.AddComponent<MeshFilter>();
         cervicCutoutMeshFilter.mesh = new Mesh();
         
+        // normals for the cancerMesh must be reversed
+        List<Vector3> cutoutMeshCervixNormals = new List<Vector3>();
+        foreach (var normal in normals)
+        {
+            cutoutMeshCervixNormals.Add(normal * (-1));
+        }
+        
         cervicCutoutMeshFilter.mesh.SetVertices(vertices);
-        cervicCutoutMeshFilter.mesh.SetNormals(normals);
+        cervicCutoutMeshFilter.mesh.SetNormals(cutoutMeshCervixNormals);
         cervicCutoutMeshFilter.mesh.uv = uvs.ToArray();
         cervicCutoutMeshFilter.mesh.triangles = cervixTriangles.ToArray();
 
@@ -1117,7 +1197,7 @@ public class CuttingAndGeneration : MonoBehaviour
         return cwTriangles;
     }
 
-    void BuildMeshes(List<Vector2> hull, out List<Vector3> vertices, out List<Vector3> normals, out List<Vector2> uvs, out List<int> triangles, out List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList  )
+    void BuildMeshes(List<Vector2> hull, List<CutoutSegment> cutoutSegments, out List<Vector3> vertices, out List<Vector3> normals, out List<Vector2> uvs, out List<int> triangles, out List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList  )
     {
         // copy information to not modify the orignial
         vertices = electroSnareVR.canvasMesh.vertices.ToList();
@@ -1129,12 +1209,12 @@ public class CuttingAndGeneration : MonoBehaviour
         additionalVertices = new List<Vector3>();
         
         // Inserts all new mesh information into the "original" mesh
-        InsertNewMeshInformation(hull, vertices, normals, uvs, triangles, additionalVertices, edgeTriangleVertexIndicesPairList);
+        InsertNewMeshInformation(hull, cutoutSegments, vertices, normals, uvs, triangles, additionalVertices, edgeTriangleVertexIndicesPairList);
     }
 
     
 
-    void GenerateMeshes(List<Vector2> hull, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<int> triangles, List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
+    void GenerateMeshes(List<Vector2> hull, List<CutoutSegment> cutoutSegments, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<int> triangles, List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
     {
         List<Vector3> cancerVertices = new List<Vector3>();
         List<Vector3> cancerNormals = new List<Vector3>();
@@ -1216,7 +1296,17 @@ public class CuttingAndGeneration : MonoBehaviour
             i++;
         }
 
+
+        List<int> hitTriangles = new List<int>();
+        foreach (var segment in cutoutSegments)
+        {
+            hitTriangles.Add(segment.leftHit.triangleIndex);
+            hitTriangles.Add(segment.rightHit.triangleIndex);
+        }
+        
+        
         // Go over the orginal triangles. Those that are intact wont get destroyed -> no need for costly retriangulation
+        // Addition: dont include those triangles, that are intact but have been hit by a raycast -> 
         for (int j = 0; j < triangles.Count; j += 3)
         {
             int vertexIndex0 = triangles[j];
@@ -1226,15 +1316,23 @@ public class CuttingAndGeneration : MonoBehaviour
             // Check if all three vertices of the triangle belong to the cancer or cervix mesh
             if (vertexIndicesCancerMesh.Contains(vertexIndex0) && vertexIndicesCancerMesh.Contains(vertexIndex1) && vertexIndicesCancerMesh.Contains(vertexIndex2))
             {
-                cancerTriangles.Add(vertexIndicesCancerMesh.IndexOf(vertexIndex0));
-                cancerTriangles.Add(vertexIndicesCancerMesh.IndexOf(vertexIndex1));
-                cancerTriangles.Add(vertexIndicesCancerMesh.IndexOf(vertexIndex2));
+                // check if triangle is in the hit triangles
+                //if (!hitTriangles.Contains(j))
+                //{
+                    cancerTriangles.Add(vertexIndicesCancerMesh.IndexOf(vertexIndex0));
+                    cancerTriangles.Add(vertexIndicesCancerMesh.IndexOf(vertexIndex1));
+                    cancerTriangles.Add(vertexIndicesCancerMesh.IndexOf(vertexIndex2));
+                //}
             }
             else if (vertexIndicesCervixMesh.Contains(vertexIndex0) && vertexIndicesCervixMesh.Contains(vertexIndex1) && vertexIndicesCervixMesh.Contains(vertexIndex2))
             {
-                cervixTriangles.Add(vertexIndicesCervixMesh.IndexOf(vertexIndex0));
-                cervixTriangles.Add(vertexIndicesCervixMesh.IndexOf(vertexIndex1));
-                cervixTriangles.Add(vertexIndicesCervixMesh.IndexOf(vertexIndex2));
+                // check if triangle is in the hit triangles
+                //if (!hitTriangles.Contains(j))
+                //{
+                    cervixTriangles.Add(vertexIndicesCervixMesh.IndexOf(vertexIndex0));
+                    cervixTriangles.Add(vertexIndicesCervixMesh.IndexOf(vertexIndex1));
+                    cervixTriangles.Add(vertexIndicesCervixMesh.IndexOf(vertexIndex2));
+                //}
             }
         }
         
@@ -2040,17 +2138,17 @@ public class CuttingAndGeneration : MonoBehaviour
     /// 3: The new vertices generated by the 3d nature of the cut, where the vertices are generated by the position of
     /// the raycast origins of the electrosnare
     /// </summary>
-    void InsertNewMeshInformation(List<Vector2> hull, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<int> triangles, List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
+    void InsertNewMeshInformation(List<Vector2> hull, List<CutoutSegment> cutoutSegments, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<int> triangles, List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
     {
         // insert the mesh information created by the seam
-        InsertHullInformation(hull, vertices, normals, uvs, additionalVertices, edgeTriangleVertexIndicesPairList);
+        InsertHullInformation(hull, cutoutSegments, vertices, normals, uvs, additionalVertices, edgeTriangleVertexIndicesPairList);
         
         List<Vector3> Tvertices = new List<Vector3>();
         List<Vector3> Tnormals = new List<Vector3>();
         List<Vector2> Tuvs = new List<Vector2>();
 
         // insert the mesh information created by the intersections
-        InsertIntersectionInformationV2(hull, vertices, normals, uvs, triangles, Tvertices, Tnormals, Tuvs, additionalVertices, edgeTriangleVertexIndicesPairList);
+        InsertIntersectionInformationV2(hull, cutoutSegments, vertices, normals, uvs, triangles, Tvertices, Tnormals, Tuvs, additionalVertices, edgeTriangleVertexIndicesPairList);
         
         vertices.AddRange(Tvertices);
         normals.AddRange(Tnormals);
@@ -2067,7 +2165,7 @@ public class CuttingAndGeneration : MonoBehaviour
     /// <param name="uvs"></param>
     /// <param name="triangles"></param>
     /// <param name="additionalVertices"></param>
-    void InsertHullInformation(List<Vector2> hull, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
+    void InsertHullInformation(List<Vector2> hull, List<CutoutSegment> cutoutSegments, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
     {
         // create temp triangleList for safe deletion
         List<(int, Vector3)> trianglesToInsertTo = new List<(int, Vector3)>();
@@ -2078,6 +2176,14 @@ public class CuttingAndGeneration : MonoBehaviour
         // iterate through every Edge point. Currently this is the result of the Giftwrapping Algorithm but it could 
         // later be every point forming a line of every drawn pixel in the correct order for more accurate results
 
+        // generate two per segment (left and right)
+        foreach (var segment in cutoutSegments)
+        {
+            InsertSingleSegmentInfo(segment.leftHit, vertexSet, trianglesToInsertTo, edgeTriangleVertexIndicesPairList, vertices, normals, uvs, additionalVertices);
+            InsertSingleSegmentInfo(segment.rightHit, vertexSet, trianglesToInsertTo, edgeTriangleVertexIndicesPairList, vertices, normals, uvs, additionalVertices);
+        }
+        
+        /*
         foreach (var hullPixel in hull)
         {
             // ===== generate information out of hit utilizing a dictionary =====
@@ -2123,8 +2229,46 @@ public class CuttingAndGeneration : MonoBehaviour
                 //Debug.Log();
             }
         }
+        */
     }
 
+
+    void InsertSingleSegmentInfo(RaycastHit hit, HashSet<Vector3> vertexSet, List<(int, Vector3)> trianglesToInsertTo, List<(int, int)> edgeTriangleVertexIndicesPairList, List<Vector3> vertices, List<Vector3> normals, List<Vector2> uvs, List<Vector3> additionalVertices)
+    {
+        // generate vertex at correct position
+        Vector3 vertex = electroSnareVR.cervixTransform.InverseTransformPoint(hit.point);
+                
+        // copy normal (could potentially not be perfectly accurate but good enough. For maybe better results triangulate with other normals )
+        Vector3 normal = hit.normal;
+                
+        // get UV coordinate of hullPixel
+
+        Vector2 hullUV = hit.textureCoord; //new Vector2(hullPixel.x / (2048 - 1), hullPixel.y / (2048 - 1));
+
+        // get triangle index
+        int triangleIndex = hit.triangleIndex;
+                
+        // Check if the vertex is already in the vertices
+        if (!IsVertexInHashSet(vertex, vertexSet))
+        {
+            // Add the original triangle index to the list of triangles to delete
+            trianglesToInsertTo.Add((triangleIndex, vertex));
+                
+            int newIndex = vertices.Count;
+            edgeTriangleVertexIndicesPairList.Add((triangleIndex, newIndex));
+                
+            vertices.Add(vertex);
+            normals.Add(normal);
+            uvs.Add(hullUV);
+
+            // list for checking which vertices are new
+            additionalVertices.Add(vertex);
+                    
+            // Add the vertex to the HashSet
+            vertexSet.Add(vertex);
+        }
+    }
+    
     
     bool TryGetVertexFromDictionary(Vector2 vertex, Dictionary<Vector2, RaycastHit> vertexDictionary, out RaycastHit hit)
     {
@@ -2314,9 +2458,20 @@ public class CuttingAndGeneration : MonoBehaviour
     /// <param name="Ttriangles"></param>
     /// <param name="additionalVertices"></param>
     /// <param name="edgeTriangleVertexIndicesPairList"></param>
-    void InsertIntersectionInformationV2(List<Vector2> hull, List<Vector3> vertices, List<Vector3> normals,
-        List<Vector2> uvs, List<int> triangles, List<Vector3> Tvertices, List<Vector3> Tnormals, List<Vector2> Tuvs,
-        List<Vector3> additionalVertices, List<(int, int)> edgeTriangleVertexIndicesPairList)
+    void InsertIntersectionInformationV2
+    (
+        List<Vector2> hull, 
+        List<CutoutSegment> cutoutSegments, 
+        List<Vector3> vertices, 
+        List<Vector3> normals,
+        List<Vector2> uvs, 
+        List<int> triangles, 
+        List<Vector3> Tvertices, 
+        List<Vector3> Tnormals, 
+        List<Vector2> Tuvs,
+        List<Vector3> additionalVertices, 
+        List<(int, int)> edgeTriangleVertexIndicesPairList
+    )
     {
         // keep track of intended indices
         int currentNewVertexIndex = vertices.Count;
