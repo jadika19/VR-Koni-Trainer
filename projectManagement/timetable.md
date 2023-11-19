@@ -110,6 +110,18 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 12:25 Sprintplanung (Issue Formulierung + Gewichtung)
 - 13:30 Ende
 
+### 22.11.23
+
+- 10:15 Ankommen
+- 10:20 Daily Scrum (max. 1 min pro Person)
+- 10:35 Besprechung Termin Würzburg (20.12.23)
+- 10:45 Schnittstellen-Besprechung zwischen den Teams
+- 11:15 Besprechung des GitLab workflows
+- 11:30 Pause [1111]$_2$ min <!-- 1111_2 min = 15_10 min -->
+- 11:45 teaminterne Angelegenheiten
+- 13:20 _falls nötig: Zusammentreffen der beiden Gruppen_
+- 13:30 Ende
+
 ### 29.11.23 
 
 - Sprint Review
