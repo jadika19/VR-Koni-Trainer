@@ -5,7 +5,7 @@ This document defines how to use GitLab and will ensure, that the style used by 
 ### General Rules for the Project
 
 - Keep the boards up to date
-- Pushing to the directory with the actual program code (src) only with PRs, 
+- Push to the directory with the actual program code (src) with Pull Reqeusts (PR) only, 
   - simple doc changes, presentations, schedules etc. can be pushed directly to the main (please
   consider the commit messages)
 - Language
@@ -16,7 +16,7 @@ This document defines how to use GitLab and will ensure, that the style used by 
 
 - Every Feature should be developed in a single Branch (="Feature-Branches")
 - Every Branch (that's used for development) should be updated frequently via `git merge main`
-- Before PR make sure, that the code fulfills the requirements of the **Definition of Done**
+- Before a Pull Request make sure, that the code fulfills the requirements of the **Definition of Done**
 
 ### Known Limitations
 
