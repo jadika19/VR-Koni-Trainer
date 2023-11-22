@@ -137,22 +137,15 @@ For each Task there should be an issue. As this project uses "Feature-Branches",
 
 If there's more than one Developer working on an issue, assign one of them and add all Developers as **label** and inside the issue's text!
 
-For each issue the following template should be used!
+For each issue an [issue-template](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/tree/main/.gitlab/issue_templates) should be used. Use the issue-template that fits the best.
 
-### Title of the Issue
-```md
-### Assignees:
-Assignee 1 and Assignee 2
-
-### Description:
-Describe the Issues as precise as possible without being verbose.
-
-### Acceptance Criteria:
-- [ ] Need
-- [ ] to
-- [ ] be
-- [ ] satisfied
-```
+When defining the issue, use the following points as guidelines:
+- be always as precise as possible
+- don't be verbose!
+- use tools **markdown** provide to create visual appealing issues
+  - `commands`: use backticks \` \` to highlight single commands inside the text
+  - `acceptance criteria`: use \- \[ ] to create checkboxes for the acceptance criteria
+  - `code-snippets`: use six \`\`\`csharp \`\`\` backticks to embrace the code-snippet. 
 
 ## Helpful links
 
