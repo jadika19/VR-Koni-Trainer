@@ -124,10 +124,22 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 
 ### 29.11.23 
 
-- Sprint Review
+<!-- - Sprint Review
 - Retrospective
 - Sprint planning
-- Project architecture review
+- Project architecture review -->
+
+- 10:15 Ankommen
+- 10:20 Besprechung Trip nach Würzburg
+- 10:35 gitlab Wiki
+- 10:45 Daily Scrum (max. 1 min pro Person)
+- 11:00 Team Design : Präsentation 🍞otyp
+- 11:30 Pause (0xF)
+- 11:45 Retro
+- 12:45 Pause (0xF - 0xA)
+- 12:50 Meilenstein / Sprintplanung in einzelnen Teams
+- 13:30 Ende
+
 
 ### 20.12.23 
 
