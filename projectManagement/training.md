@@ -11,7 +11,7 @@ For the training we estimate approx. 28h and for the preparation of the presenta
 - [ ] [Rider - Unity](https://www.jetbrains.com/help/rider/Unity.html) and [tips](https://unity.com/how-to/tips-optimize-jetbrains-rider-cross-platform-c-script-editor-game-developers)
   - [ ] Alternatively [VS Code](https://code.visualstudio.com/download)
     - [Video-Tutorial](https://www.youtube.com/watch?v=ihVAKiJdd40)
-- [ ] [Git](https://git-scm.com/) and [Git-LFS](https://git-lfs.com/) (Git-LFS is mandatory!!!)  
+- [ ] [Git](https://git-scm.com/), ensure that [Git-LFS](https://git-lfs.com/) is available on the system (check with `git lfs --version`)!  
 - [ ] [Blender](https://www.blender.org/download/), [LTS Version 3.6.4](https://www.blender.org/download/lts/3-6/)
 - Tutorial C# (approx. 3h)
   - [general for reference](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/)
