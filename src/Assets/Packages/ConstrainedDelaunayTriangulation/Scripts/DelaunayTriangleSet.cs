@@ -462,6 +462,12 @@ namespace Game.Utils.Triangulation
             if(checkedTriangles >= TriangleCount && TriangleCount > 1)
             {
                 Debug.LogError("Unable to find a triangle that contains the point (" + point.ToString("F6") + "), starting at triangle " + startTriangle + ". Are you generating very small triangles?");
+                
+                
+               //Debug.LogError("v0: " + m_points[m_triangleVertices[triangleIndex * 3 ]].ToString("F8")); 
+               //Debug.LogError("v1: " + m_points[m_triangleVertices[triangleIndex * 3 +1]].ToString("F8")); 
+               //Debug.LogError("v2: " + m_points[m_triangleVertices[triangleIndex * 3 +2]].ToString("F8")); 
+              
             }
 
             return triangleIndex;

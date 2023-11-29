@@ -37,7 +37,7 @@ namespace Game.Utils.Math
 			Vector2 aToP = (point - edgeEndpointA).normalized;
 			Vector3 ab_x_p = Vector3.Cross(aToB, aToP);
 			return ab_x_p.z < -0.0001f; // Note: Due to extremely small negative values were causing wrong results, a tolerance is used instead of zero
-		}
+        }
 
 		/// <summary>
 		/// Checks whether a point is contained in a triangle. The vertices of the triangle must be sorted counter-clockwise.
