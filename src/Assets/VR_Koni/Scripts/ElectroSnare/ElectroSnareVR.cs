@@ -298,7 +298,7 @@ public class ElectroSnareVR : MonoBehaviour
     }
     
     // Executed at a specific rate defined in the editor. Dependent on the Physics Manager
-    // WARNING: DO NOT TRY TO CHANGE THE PHYSICS SPEED! IT WILL LAED TO NOTHING BUT PAIN!!!
+    // WARNING: DO NOT TRY TO CHANGE THE PHYSICS SPEED! IT WILL LEAD TO NOTHING BUT PAIN!!!
     private void FixedUpdate()
     {
        
