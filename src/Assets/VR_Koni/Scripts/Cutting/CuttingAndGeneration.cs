@@ -6,9 +6,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using Game.Utils.Math;
 using Game.Utils.Triangulation;
-using Unity.VisualScripting;
 using UnityEngine.Serialization;
-
 
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
@@ -4435,35 +4433,7 @@ public class CuttingAndGeneration : MonoBehaviour
             indexEdges.Add(indexForTriangle);
             
         }
-
-        /*
-        List<Vector3> verticesToDebugL = new List<Vector3>();
-
-
-        int f;
-        int l;
-
-        f = indexEdges[0][0];
-        l = indexEdges[^1][^1];
         
-        if(f == l)
-            Debug.Log("first and last same");
-        else
-        {
-            Debug.Log("f: " + f + " l: " + l);
-        }
-        
-        foreach (var indexEdge in indexEdges)
-        {
-            foreach (var ie in indexEdge)
-            {
-                verticesToDebugL.Add(vertices[ie]);
-            }
-        }
-        */
-        
-        //DebugVertices(verticesToDebugL, Color.black);
-
         // make copy to sort
         List<List<int>> indexEdgesCopy = indexEdges;
 
@@ -4472,26 +4442,23 @@ public class CuttingAndGeneration : MonoBehaviour
         List<Vector2> uvsC = uvs;
 
 
-        List<List<int>> orderedIndices = new List<List<int>>();
+        //List<List<int>> orderedIndices = new List<List<int>>();
 
         foreach (var indexEdge in indexEdgesCopy)
         {
             // get uvs
+            /*
             List<Vector2> uvsToSort = new List<Vector2>();
 
             foreach (var index in indexEdge)
             {
                 uvsToSort.Add(uvsC[index]);
             }
-            
-            
-            
+            */
+            List<Vector2> uvsToSort = indexEdge.Select(index => uvsC[index]).ToList();
             
             // sort uvs
-            // Assuming uvsToSort is List<Vector2>
-            int firstIndex = 0; // or the index of the first element you want to use as a reference
-            
-            
+            int firstIndex = 0;
 
             // Get the sorting order based on the distance to the first element
             List<int> sortingOrder = Enumerable.Range(0, uvsToSort.Count)
@@ -4501,17 +4468,10 @@ public class CuttingAndGeneration : MonoBehaviour
             // Apply the sorting order to uvsToSort
             uvsToSort = sortingOrder.Select(index => uvsToSort[index]).ToList();
             
-            
             // Apply the same sorting order to indexEdge
-            
             List<int> indexEdgeC = sortingOrder.Select(index => indexEdge[index]).ToList();
-            
-            
-            
-            
-            
-            orderedIndices.Add(indexEdgeC);
 
+            //orderedIndices.Add(indexEdgeC);
 
             List<int> indexList;
             int startEdgeIndex = indexEdgeC[0];
@@ -4526,26 +4486,30 @@ public class CuttingAndGeneration : MonoBehaviour
             
             
             
+            List<Vector3> tempVertices = indexEdgeC.Select(index => verticesC[index]).ToList();
+            List<Vector3> tempNormals = indexEdgeC.Select(index => normalsC[index]).ToList();
+            List<Vector2> tempUvs = indexEdgeC.Select(index => uvsC[index]).ToList();
+            
+            /*
             List<Vector3> tempVertices = new List<Vector3>();
+            List<Vector3> tempNormals = new List<Vector3>();
+            List<Vector2> tempUvs = new List<Vector2>();
+            
             foreach (var index in indexEdgeC)
             {
                 tempVertices.Add(verticesC[index]);
             }
             
-            //DebugVertices(tempVertices, Color.yellow);
-            
-            List<Vector3> tempNormals = new List<Vector3>();
             foreach (var index in indexEdgeC)
             {
                 tempNormals.Add(normalsC[index]);
             }
-            
-            List<Vector2> tempUvs = new List<Vector2>();
+
             foreach (var index in indexEdgeC)
             {
                 tempUvs.Add(uvsC[index]);
             }
-            
+            */
             // in indexEdgeC: forming a line
             /*
             Index : Value 
@@ -4593,54 +4557,15 @@ public class CuttingAndGeneration : MonoBehaviour
                 uvs[indexList[i]] = tempUvs[i];
             }
             
-            
-            /*
-            for (int i = 0; i < indexEdgeC.Count; i++)
+            // Update edgeTriangleVertexIndicesPairList
+            for (int i = 0; i < edgeTriangleVertexIndicesPairList.Count; i++)
             {
-                vertices[indexEdgeC[i]] = tempVertices[i];
-                
-                normals[indexEdgeC[i]] = tempNormals[i];
-                uvs[indexEdgeC[i]] = tempUvs[i];
+                int originalVertexIndex = edgeTriangleVertexIndicesPairList[i].Item2;
+                int updatedVertexIndex = indexList[indexEdge.IndexOf(originalVertexIndex)];
+                edgeTriangleVertexIndicesPairList[i] = (edgeTriangleVertexIndicesPairList[i].Item1, updatedVertexIndex);
             }
-            */
-            
-            /*
-            // need the values in the order of indexEdgeC but in the original places of indexEdge
-            List<Vector3> verticesToShow = new List<Vector3>();
-            
-            foreach (var index in indexEdgeC)
-            {
-                verticesToShow.Add(vertices[index]);
-            }
-            DebugVertices(verticesToShow, Color.magenta);
-            */
             
         }
-        
-        //DebugVertices(vertices, Color.blue);
-        
-        /*
-        // at the index of orig place the value of sorted
-        foreach (var orderedIndicesList in orderedIndices)
-        {
-            List<Vector3> verticesToShow = new List<Vector3>();
-
-            for (int i = 0; i < orderedIndicesList.Count; i++)
-            {
-                vertices[orderedIndicesList[i]] = 
-            }
-            
-            foreach (var index in orderedIndicesList)
-            {
-                verticesToShow.Add(vertices[index]);
-                //vertices[index] = verticesC[index];
-                //normals[index] = normalsC[index];
-                //uvs[index] = uvsC[index];
-            }
-            DebugVertices(verticesToShow, Color.blue);
-        }
-        */
-        
     }
 
     private int FindSharedTriangle(int existingTriangleIndex, int via, int vib, List<int> triangles)
