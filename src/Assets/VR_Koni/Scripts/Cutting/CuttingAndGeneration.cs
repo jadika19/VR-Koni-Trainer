@@ -1432,7 +1432,6 @@ public class CuttingAndGeneration : MonoBehaviour
    {
        constraints = new List<List<Vector2>>();
        
-       
        // init current Constraints and prev Vertex
        List<Vector2> currentConstraintList = new List<Vector2>();
         
@@ -1443,13 +1442,8 @@ public class CuttingAndGeneration : MonoBehaviour
        {
            Vector2 currentVertex = orderedEdgeAndIntersectionVertices[iteratorCounter];
 
-           Debug.Log(iteratorCounter + "curr vert: " + currentVertex.ToString());
-           
            if (!convexGiftWrappingHull.Contains(currentVertex))
            {
-               Debug.Log(iteratorCounter + "curr vert not in hull: ");
-               
-               
                // vertex not in hull but until now no constraint found
                if (!constraintFound)
                {
@@ -1466,8 +1460,6 @@ public class CuttingAndGeneration : MonoBehaviour
            }
            else
            {
-               Debug.Log(iteratorCounter + "curr vert is in hull: ");
-               
                // vertex in hull but constraint found
                if (constraintFound)
                {
@@ -2335,7 +2327,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // temp point:
         Vector3 tempMiddlePoint = new Vector3(0.8598f, 1.2258f, 0.036f);
 
-        GenerateCutout(tempMiddlePoint, adaptedSegments);
+        //GenerateCutout(tempMiddlePoint, adaptedSegments);
         
         
         
@@ -3009,6 +3001,9 @@ public class CuttingAndGeneration : MonoBehaviour
         HashSet<Vector2> intersectionVerticesHashSet
     )
     {
+        DebugVertices(vertices, Color.green);
+        
+        
         List<Vector3> cancerVertices = new List<Vector3>();
         List<Vector3> cancerNormals = new List<Vector3>();
         List<Vector2> cancerUVs = new List<Vector2>();
@@ -3123,7 +3118,6 @@ public class CuttingAndGeneration : MonoBehaviour
         //DebugVertices(additionalVertices, Color.blue);
         
         // Triangulation of new triangles
-        
         CircleTriangleCreationUV(ref edgeTriangleVertexIndicesPairList, ref vertices, ref uvs, triangles, ref cancerUVs, cancerTriangles, cervixUVs, cervixTriangles, hullVerticesHashSet, intersectionVerticesHashSet);
 
         // Set components
@@ -3190,12 +3184,10 @@ public class CuttingAndGeneration : MonoBehaviour
     {
         
         //DebugVertices(vertices, Color.yellow );
-        
+        int counter = 0;
         // Group the items by triangleIndex
         var groupedPairs = edgeTriangleVertexIndicesPairList.GroupBy(pair => pair.Item1);
 
-        int counter = 0;
-        
         // iterate through every triangle index in edgeTriangleVertexIndicesPairList (combination of new and destroyed triangles)
         foreach (var group in groupedPairs)
         {
@@ -3320,35 +3312,13 @@ public class CuttingAndGeneration : MonoBehaviour
                 }
             }
 
+            // TODO: sort edge case
+            
             cancerPolygonIndices.Sort();
             cancerPolygonEdgeIndices.Sort();
 
-            
-            
-            //DebugVertices(vertices, Color.black);
-            
-            /*
-            List<Vector3> t = new List<Vector3>();
-            foreach (var index in cancerPolygonIndices)
-            {
-                t.Add(vertices[index]);
-            }
-            DebugVertices(t, Color.magenta);
-            */
-            
-            /*
-            List<Vector3> ts = new List<Vector3>();
-            foreach (var index in cervixPolygonIndices)
-            {
-                ts.Add(vertices[index]);
-            }
-            DebugVertices(ts, Color.green);
-            */
-            
-            //DebugVertices(vertices, Color.black);
-
-            
             CreateSingleDelaunayTriangleUV(
+                true,
                 ref cancerPolygonIndices, 
                 ref cancerPolygonEdgeIndices, 
                 ref vertices , 
@@ -3363,12 +3333,10 @@ public class CuttingAndGeneration : MonoBehaviour
             
             cervixPolygonIndices.Sort();
             cervixPolygonEdgeIndices.Sort();
-
-            cervixPolygonIndices.Reverse();
-            cervixPolygonEdgeIndices.Reverse();
-
+            
             //isCancer = true;
             CreateSingleDelaunayTriangleUV(
+                false,
                 ref cervixPolygonIndices, 
                 ref cervixPolygonEdgeIndices, 
                 ref vertices , 
@@ -3637,6 +3605,7 @@ public class CuttingAndGeneration : MonoBehaviour
     
     private void CreateSingleDelaunayTriangleUV
     (
+        bool isCancer,
         ref List<int> polygonIndices,
         ref List<int> PolygonEdgeIndices,
         ref List<Vector3> vertices,
@@ -3699,14 +3668,54 @@ public class CuttingAndGeneration : MonoBehaviour
             polygonEdgeUVs.Add(uvs[index]);
         }
 
-        
-        List<Vector2> sortedPolygon = SortCCW(polygonUVs);
-        
+        List<Vector2> sortedPolygonForConvexDetection = SortCCW(polygonUVs);
+
+        List<Vector2> sortedPolygon;
+
+        if (isCancer)
+        {
+            sortedPolygon = new List<Vector2>(sortedPolygonForConvexDetection);
+            
+            List<Vector3> t  = new List<Vector3>();
+            foreach (var index in polygonIndices)
+            {
+                t.Add(vertices[index]);
+            }
+            DebugVertices(t, Color.blue);
+        }
+            
+        else
+        {
+            polygonIndices.Reverse();
+            PolygonEdgeIndices.Reverse();
+            
+            polygonUVs = new List<Vector2>();
+            foreach (var index in polygonIndices)
+            {
+                polygonUVs.Add(uvs[index]);
+            }
+
+            polygonEdgeUVs = new List<Vector2>();
+            foreach (var index in PolygonEdgeIndices)
+            {
+                polygonEdgeUVs.Add(uvs[index]);
+            }
+            
+            List<Vector3> t  = new List<Vector3>();
+            foreach (var index in polygonIndices)
+            {
+                t.Add(vertices[index]);
+            }
+            DebugVertices(t, Color.red);
+            
+            sortedPolygon = SortCCW(polygonUVs);
+        }
+
         // Delaunay
         List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
         DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
         
-        if (!IsConvex(sortedPolygon))
+        if (!IsConvex(sortedPolygonForConvexDetection))
         {
             List<Vector2> sortedPolygonCopy = sortedPolygon;
             sortedPolygonCopy.Sort(CompareByYCoordinate);
