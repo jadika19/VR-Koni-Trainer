@@ -3,228 +3,181 @@
 ## Task 1 - Register
 
 **Research question**
-
-- Gibt es irgendwelche Probleme beim Registrierungsprozess?
+- Wo terten Probleme beim Registrierungsprozess auf?
 
 **Scenario**
-- Stellen Sie sich vor, Sie möchten ein Konto erstellen. Wie gehen Sie dabei vor?
+- Stellen Sie sich vor, Sie sind angehende Fachärztin und wollen sich auf die Konisation vorbereiten. Sie nutzen die Anmeldung zum ersten Mal, wie gehen Sie vor?
 
 **Task**
-- Wechseln Sie Zum Registrierungsfenster
-- Füllen Sie die leeren Felder aus
-- Klicken Sie auf "Register"
+- Sie haben noch kein Login. Melden Sie sich an.
 
 **Inputs**
-- Username
-- Password x2
-
-**Steps**
-- Zum Registrierungsfenster wechseln
-- Die leeren Felder mit den benötigten ausfüllen
-- "Register" klicken
-
-**Success Criteria**
-- Der User braucht nicht lange, um auf den Tab "Registrieren" zu wechseln.
-- die erforderlichen Angaben korrekt ausfüllen und die Taste " Register " finden und drücken
+- Kein eintippen möglich in diesem Prototypen
+- Sind die geforderten Eingaben für Sie klar?
+- Nun würden wir Sie bitten sich wieder auszuloggen
 
 
 
-## Task 2 - Guide
+## Task 2 - Gast Login
 
 **Research question**
-
-- Ist die Steuerung klar und leicht zu erreichen?
-- Sind weitere Guide Komponenten erwünscht?
+- Wo treten Probleme beim Gast Login auf?
 
 **Scenario**
-- Stellen Sie sich vor Sie benutzen das Programm zum ersten mal und wissen nicht wie die Steuerung funktioniert 
+- Stellen Sie sich vor, Sie wollen die Anwendung kurz testen ohne sich einen Account anzulegen, wie gehen Sie vor?
 
 **Task**
-- Starten Sie vom Home-Screen aus und navigieren Sie zur Steuerung 
+- Benutzen Sie die Anwendung ohne sich einen Account anzulegen.
 
-**Steps**
-- In das Menü navigieren und Guide anklicken
-
-**Success Criteria**
-- Schnelle navigation in den Guide
-- Guide gut verständlich
+**Inputs**
+- Hebt sich der Button Ihrer Meinung nach genug von den anderen Buttons ab?
 
 
 
-
-## Task 3 - Settings
+## Task 3 - Login
 
 **Research question**
-- Ist die Einstellungsseite leicht zu finden? 
-- Sind die Einstellungsoptionen verständlich und intuitiv? 
-- Sind die Schriften lesbar und ist es einfach, mit den Einstellungen zu interagieren?
+- Wo treten Probleme beim Login auf?
 
 **Scenario**
-- Stellen Sie sich vor, Sie möchten die Sprache des Programms auf Deutsch ändern. Wie gehen Sie dabei vor?
+- Stellen Sie sich vor, Sie sind angehende Fachärztin und wollen sich auf die Konisation vorbereiten. Sie wollen sich jetzt mit Ihrem vorher erstellten Account anmelden.
 
 **Task**
-- Die Sprache des Programms auf Deutsch ändern
+- Benutzen Sie die Anwendung ohne sich einen Account anzulegen.
 
-**Steps**
-- Suchen Sie den Button “Settings” und klicken Sie darauf
-- Ändern Sie die Sprache auf Deutsch
-
-**Success Criteria**
-- Der User braucht nicht lange, um die “Settings” Taste im Main Menu zu finden und zu klicken
-- Der User kann die Sprache schnell und problemlos wechseln
+**Inputs**
+- Kein eintippen möglich in diesem Prototypen
+- Sind auch hier auf dem Bildschirm alle geforderten Eingaben klar?
 
 
 
 
-## Task 4 - Training Starten
+## Task 4 - Guide
 
 **Research question**
-- Ist der Weg von den Einstellungen hin zum Training zu starten intuitiv? 
-- Ist es intuitiv, dass man dafür erst wieder auf den Home-Screen muss? 
-- Sollte es eventuell von überall aus möglich sein, ein Training zu starten?
+- Treten Probleme beim ereichen des Guides auf?
 
 **Scenario**
-- Sie wollen nun ein Training starten und haben gerade was in den Einstellungen verändert
+- Sie sind angehende Fachärztin und möchten sich auf eine Konisation vorbereiten. Sie benutzen das Programm zum ersten mal und wissen nicht wie die Steuerung funktioniert. Was machen Sie? 
+
+**Task**
+- Starten Sie die Anmeldung und versuchen Sie Informationen zur Steuerung zu finden.
+
+**Inputs**
+- Ist die Anleitung der Steurung für Sie gut verständlich?
+- Wünschen Sie sich ggf. weitere Erklärungen?
+
+
+
+
+## Task 5 - Training Starten
+
+**Research question**
+- Treten Probleme bei dem Versuch ein Training zu starten auf?
+
+**Scenario**
+- Sie sind angehende Fachärztin und möchten sich auf eine Konisation vorbereiten. Sie wollen nun ihr erstes Training starten. Wie gehen Sie hierbei vor?
 
 **Task**
 - Starten Sie ein Training
 
-**Steps**
-- Zum Home Screen navigieren
-- ‘Start Training’’ Button drücken
+**Inputs**
+- Wurde Ihnen klar, dass Sie jetzt in der VR Welt sind?
+- Training können wir hier nicht simulieren, aber mit einem weiteren Klick auf den bildschirm tun wir so als hätten Sie die OP abgeschlossen
 
-**Success Criteria**
-- Es ist für den Nutzer klar das er erst zum Home-Screen muss um das Training zu starten
-
-
-
-## Task 5 - Training Beenden
-
-**Research question**
-- Ist der Exit Button gut zu finden?
-
-**Scenario**
-- Sie wollen nun ein gestartetes Training beenden
-
-**Task**
-- Beenden Sie das laufende Training
-
-**Steps**
-- ‘End Training’ Button drücken
-
-**Success Criteria**
-- Dem Nutzer ist klar wie er den Versuch beendet
-- Nutzer kann den Button leicht erreichen
-- Button ist intuitiv positioniert
 
 
 
 ## Task 6 - Statistik ansehen
 
 **Research question**
-- Ist der Aufbau der Statistik-Seite gut gegliedert? Sind alle Informationen vorhanden? 
-- Werden alle Informationen ansprechend angezeigt?
+- Gibt es Probleme beim Aufrufen der Statistiken
 
 **Scenario**
-- Sie wollen sich nun die Ergebnisse dieses Versuches anschauen
+- Sie sind angehende Fachärztin und wollen sich nun alle verfügbaren Ergebnisse ihres letzten Versuches ansehen.
 
 **Task**
-- Lesen Sie sich die Statistiken durch
+- Schauen Sie sich die Ergebnisse des letzten Versuches an
 
-**Steps**
-- Auf dem Statistik Screen bleiben
-- Statistiken anschauen
-
-**Success Criteria**
-- Alle Informationen sind vorhanden und werden ansprechend angezeigt
-
+**Inputs**
+- Sind alle dargestellten Werte für Sie klar?
+- Fehlen Werte?
+- Sind die angegebenen Werte für Sie angenehm dargestellt?
+- Bitte kehren Sie zurück zum Home-Screen
 
 
-## Task 7 - Ausschnitt ansehen
+
+
+## Task 7 - Zwei Versuche hintereinander
 
 **Research question**
-- Ist der Aufbau der Statistik-Seite gut gegliedert? 
-- Sind alle Informationen vorhanden? 
-- Werden alle Informationen ansprechend angezeigt?
+- Treten Probleme auf, wenn der nutzer einen zweiten Versuch direkt nach dem ersten machen will?
 
 **Scenario**
-- Sie wollen sich nun den ausgeschnittenen Bereich ansehen
+- Sie sind angehende Fachärztin und möchten sich auf eine Konisation vorbereiten. Sie wollen weiter Trainieren und dieses mal direkt mehrere Versuche hintereinander machen.
 
 **Task**
-- Sehen Sie sich den eben ausgeschnittenen Bereich an
+- Starten Sie nach Beenden des ersten Trainings direkt einen zweiten Versuch.
 
-**Steps**
-- Anklicken der Ausschnitt Vorschau
+**Inputs**
+- Ist der Restart-Button für Sie gut zu finden?
 
-**Success Criteria**
-- Dem Nutzer ist klar das man das Vorschaubild des Ausschnittes anklicken kann 
 
 
 
 ## Task 8 - Ältere Statistiken
 
 **Research question**
-- Ist die Navigation zu den älteren Statistiken klar?
-- Ist dem Nutzer klar, dass man einen Tabelleneintrag anklicken kann 
-- Sind die Ergebnisse der Statistiken verständlich und intuitiv?
+- Treten Probleme auf, wenn der Nutzer sich ältere Statistiken ansehen will?
 
 **Scenario**
-- Sie haben das Training gerade beendet, bekommen Ihr Ergebnis angezeigt und möchten es mit einem vorherigen Versuch vergleichen
+- Sie sind angehende Fachärztin und möchten sich gerne einen Überblick über ihre Performance der letzten Versuche machen.
 
 **Task**
-- Schauen Sie sich die Statistik des letzten Versuchs an
+- Schauen Sie sich die Statistiken älterer Versuche an und bringen sie die Entwicklung ihres LLETZ-Score in Erfahrung.
 
-**Steps**
-- Navigieren Sie zum Menüpunkt ‘All Statistics’
-- Klicken Sie auf einen Eintrag in der Tabelle
-- Sehen Sie sich die Statistik an
-
-**Success Criteria**
-- Es ist für den User klar, wie er nach dem Ende des Trainings zu den älteren Statistiken navigieren kann.
-- Das klicken auf einen Eintrag in der Tabelle ist intuitiv
+**Inputs**
+- Sind die gegebenen Daten in der Tabelle 'All Statistics' für sie passend?
+- Was halten Sie von der Aufteilung der Statistik in (Last Attempt, All Statistics und LLEtz-Chart)
+- Fänden Sie neben der allgemeinen Entwicklung des LEETZ-Score noch andere Statistiken interessant, die über die Zeit gemessen werden? (Wie z.B die Dauer einer OP)
+- Loggen Sie sich bitte aus
 
 
 
-## Task 9 - Entwicklung ansehen
+
+## Task 9 - Administrator Login und Datenexport
 
 **Research question**
-- Ist dem Nutzer klar, wie er zum ‘Development-Screen’ gelangt?
-- Sind alle gewünschten Statistiken zur Entwicklung vorhanden?
-- Sind die Statistiken klar?
+- Gibt es Probleme beim exportieren der Daten?
 
 **Scenario**
-- Sie wollen nun, nachdem Sie sich ihre Statistiken zu einzelnen Spielen angesehen haben, herausfinden wie sich ihr Training über die Zeit entwickelt hat
+- Sie sind Oberarzt und wollen sich nun die Ergebnisse und Leistungen der angehenden Ärzte ansehen und diese Daten als Excel Datei exportieren
 
 **Task**
-- Sehen Sie sich ihre Entwicklung an
+- Exportieren Sie alle Ergebnisdaten der angehenden Ärzte
 
-**Steps**
-- Navigieren Sie in das Menü und klicken Sie den ‘Development’ Button
+**Inputs**
+- Bedenken Sie dass die Funktion nur für Administratoren zu Verfügung steht.
 
-**Success Criteria**
-- Dem Nutzer ist klar wo man seine persönliche Entwicklung ansehen kann
-- Die Statistiken sind gut verständlich und passend
 
 
 
 ## Task 10 - Programm beenden
 
 **Research question**
-- Ist dem Nutzer klar, wie er das Spiel verlassen kann? 
-- Ist es klar, dass man ausgeloggt wird, wenn man den Exit-Button drückt?
-- Ist dem Nutzer klar, dass der Exit Button das Spiel beendet?
+- Gint es Probleme beim Beendes des Programmes?
 
 **Scenario**
-- Sie haben nun alles erledigt und wollen das Programm beenden
+- Sie haben nun alles erledigt und wollen das komplette Programm beenden
 
 **Task**
 - Beenden Sie das Programm
 
-**Steps**
-- Drücken Sie den Exit-Button auf der Seite die Sie gerade sehen
+**Inputs**
+- War die Formulierung Close Simulator für sie klar?
+- Hat der Button das gemacht, was sie erwartet haben?
 
-**Success Criteria**
-- Dem Nutzer ist die Funktionalität des Exit-Buttons bewusst
-- Es ist klar, dass man nicht zum Home Menü gelangt, sondern das Spiel beendet
+
+
 
  
