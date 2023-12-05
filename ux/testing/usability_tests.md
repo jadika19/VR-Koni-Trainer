@@ -12,7 +12,7 @@
 - Sie haben noch kein Login. Melden Sie sich an.
 
 **Inputs**
-- Kein eintippen möglich in diesem Prototypen
+- Eingabe per Leertaste
 - Sind die geforderten Eingaben für Sie klar?
 - Nun würden wir Sie bitten sich wieder auszuloggen
 
@@ -30,7 +30,8 @@
 - Benutzen Sie die Anwendung ohne sich einen Account anzulegen.
 
 **Inputs**
-- Hebt sich der Button Ihrer Meinung nach genug von den anderen Buttons ab?
+- Ist der Gast-Login Button ihrer Meinung nach gut zu finden? Sollte er sich eventuel mehr abheben?
+- Bitte wieder ausloggen
 
 
 
@@ -43,10 +44,11 @@
 - Stellen Sie sich vor, Sie sind angehende Fachärztin und wollen sich auf die Konisation vorbereiten. Sie wollen sich jetzt mit Ihrem vorher erstellten Account anmelden.
 
 **Task**
-- Benutzen Sie die Anwendung ohne sich einen Account anzulegen.
+- Loggen Sie sich mit Ihrem erstellten Account ein.
 
 **Inputs**
 - Kein eintippen möglich in diesem Prototypen
+- Finden Sie der Login Bereich ist gut strukturiert? Bzw. übersichtlich?
 - Sind auch hier auf dem Bildschirm alle geforderten Eingaben klar?
 
 
@@ -101,6 +103,7 @@
 
 **Inputs**
 - Sind alle dargestellten Werte für Sie klar?
+- Wie finden Sie die Navigation zwischen den Bildschirmen?
 - Fehlen Werte?
 - Sind die angegebenen Werte für Sie angenehm dargestellt?
 - Bitte kehren Sie zurück zum Home-Screen
@@ -120,7 +123,8 @@
 - Starten Sie nach Beenden des ersten Trainings direkt einen zweiten Versuch.
 
 **Inputs**
-- Ist der Restart-Button für Sie gut zu finden?
+- Ist der Repeat-Button für Sie gut zu finden?
+- Bitte wieder in das Menü zurückkehren
 
 
 
@@ -131,19 +135,22 @@
 - Treten Probleme auf, wenn der Nutzer sich ältere Statistiken ansehen will?
 
 **Scenario**
-- Sie sind angehende Fachärztin und möchten sich gerne einen Überblick über ihre Performance der letzten Versuche machen.
+- Sie sind angehende Fachärztin und möchten sich gerne einen Überblick über ihre allgePerformance d letzten Versuche machen.
 
 **Task**
 - Schauen Sie sich die Statistiken älterer Versuche an und bringen sie die Entwicklung ihres LLETZ-Score in Erfahrung.
 
 **Inputs**
 - Sind die gegebenen Daten in der Tabelle 'All Statistics' für sie passend?
-- Was halten Sie von der Aufteilung der Statistik in (Last Attempt, All Statistics und LLEtz-Chart)
+- Wie würden Sie vorgehen, wenn Sie sich einen Versuch aus der Tabelle genauer ansehen wollen?
+- Wie würden Sie vorgehen, wenn Sie sich den ausgeschnittenen Bereich genauer ansehen würden?
+- Was halten Sie von der Aufteilung der Statistik in (Last Attempt, All Statistics und LLETZ-Chart)
 - Fänden Sie neben der allgemeinen Entwicklung des LEETZ-Score noch andere Statistiken interessant, die über die Zeit gemessen werden? (Wie z.B die Dauer einer OP)
 - Loggen Sie sich bitte aus
 
 
 
+Admin: 
 
 ## Task 9 - Administrator Login und Datenexport
 
@@ -158,6 +165,8 @@
 
 **Inputs**
 - Bedenken Sie dass die Funktion nur für Administratoren zu Verfügung steht.
+- War die Funktion für Sie gut zu finden?
+- Würden Sie sich noch andere Admin Funktionen wünschen?
 
 
 
@@ -165,10 +174,10 @@
 ## Task 10 - Programm beenden
 
 **Research question**
-- Gint es Probleme beim Beendes des Programmes?
+- Gibt es Probleme beim Beendes des Programmes?
 
 **Scenario**
-- Sie haben nun alles erledigt und wollen das komplette Programm beenden
+- Sie haben nun alles erledigt und wollen das komplette Programm beenden. Wie gehen Sie dabei vor
 
 **Task**
 - Beenden Sie das Programm
