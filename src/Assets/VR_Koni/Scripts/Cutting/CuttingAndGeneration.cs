@@ -9,6 +9,7 @@ using Game.Utils.Math;
 using Game.Utils.Triangulation;
 using UnityEditorInternal;
 using UnityEngine.Serialization;
+using Valve.Newtonsoft.Json.Utilities;
 
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
@@ -59,6 +60,12 @@ public class CuttingAndGeneration : MonoBehaviour
         public float timestamp;
     }
 
+    private struct UVCutoutSegment
+    {
+        public List<Vector2> leftSegmentedVertices;
+        public List<Vector2> rightSegmentedVertices;
+    }
+    
     private List<CutoutSegment> cutoutSegments;
 
     [FormerlySerializedAs("CutAccuracy")]
@@ -135,7 +142,7 @@ public class CuttingAndGeneration : MonoBehaviour
         //EighthTest();
         //NinethTest();
         //TenthTest();
-        EleventhTest();
+        //EleventhTest();
     }
 
     // Update is called once per frame
@@ -2560,9 +2567,17 @@ public class CuttingAndGeneration : MonoBehaviour
 
        
         float uSegmentationStep = 1.0f / cutoutSegmentsInput.Count;
+
+
+        List<UVCutoutSegment> uvSegments = new List<UVCutoutSegment>();
         
+
         foreach (var segment in cutoutSegmentsInput)
         {
+            UVCutoutSegment uvS = new UVCutoutSegment();
+            uvS.leftSegmentedVertices = new List<Vector2>();
+            uvS.rightSegmentedVertices = new List<Vector2>();
+
             // add vertices
             float vertexStepSize = 1.0f / (segment.leftSegmentedVertices.Count + segment.rightSegmentedVertices.Count);
 
@@ -2587,9 +2602,13 @@ public class CuttingAndGeneration : MonoBehaviour
                
                // v = vertexStepSize * currentVertex
                float v = vertexStepSize * currentLeftVertex;
-               
-               uvs.Add(new Vector2(u, v));
 
+               Vector2 newUV = new Vector2(u, v);
+
+               uvs.Add(newUV);
+               
+               uvS.leftSegmentedVertices.Add(newUV);
+               
                currentLeftVertex++;
             }
             
@@ -2616,12 +2635,17 @@ public class CuttingAndGeneration : MonoBehaviour
                 // v = vertexStepSize * currentVertex
                 float v = vertexStepSize * currentRightVertex;
                
-                uvs.Add(new Vector2(u, v));
+                Vector2 newUV = new Vector2(u, v);
+               
+                uvs.Add(newUV);
 
+                uvS.rightSegmentedVertices.Add(newUV);
+                
                 currentRightVertex--;
             }
 
            currentSegment++;
+           uvSegments.Add(uvS);
         }
 
         //DebugVertices(vertices, Color.magenta);
@@ -2688,9 +2712,13 @@ public class CuttingAndGeneration : MonoBehaviour
         
         
         // create triangles for the first and last segment to "close" the hull
-        //CreateSideHullTriangles(cutoutSegmentsInput, vertices, uvs, out List<int> firstTrianglesToAdd);
-        //triangles.AddRange(firstTrianglesToAdd);
         
+        CreateSideHullTrianglesV2(uvSegments, uvs, out List<int> firstTrianglesToAdd);
+        triangles.AddRange(firstTrianglesToAdd);
+        /*
+        CreateSideHullTriangles(cutoutSegmentsInput, uvs, out List<int> firstTrianglesToAdd);
+        triangles.AddRange(firstTrianglesToAdd);
+        */
 
         
         // create two gameobjects
@@ -2736,59 +2764,115 @@ public class CuttingAndGeneration : MonoBehaviour
         cancerCutout.transform.SetParent(cancerCellsObject.transform);
         cervixCutout.transform.SetParent(cervixObject.transform);
     }
-
-    /*
-        List<Vector2> firstUVList = new List<Vector2>();
-        List<Vector3> firstVList = new List<Vector3>();
-        foreach (var vertex in cutoutSegments[0].leftSegmentedVertices)
-        {
-            firstVList.Add(vertex);
-            Vector2 uv = uvs[vertices.IndexOf(vertex)];
-            firstUVList.Add(uv);
-        }
-        foreach (var vertex in cutoutSegments[0].rightSegmentedVertices)
-        {
-            firstVList.Add(vertex);
-            Vector2 uv = uvs[vertices.IndexOf(vertex)];
-            firstUVList.Add(uv);
-        }
-
-        List<Vector2> testV = new List<Vector2>();
-        foreach (var v in firstVList)
-        {
-            Vector2 uv = new Vector2(v.x, v.y);
-            testV.Add(uv);
-        }
-
-        List<Vector2> t =  SortCCW(testV);
-
-        Debug.Log("Testing:");
-        foreach (var uv in t)
-        {
-            Debug.Log("uv:" + uv.ToString("F6"));
-        }
-        
-        CreateSingleDelaunayTriangleUVCutout(uvs, t, out List<int> firstTrianglesToAdd);
-        triangles.AddRange(firstTrianglesToAdd);
-        
-        */
     
-    /*
-        // last
-        List<Vector2> lastUVList = new List<Vector2>();
-        foreach (var vertex in cutoutSegments[cutoutSegments.Count-1].leftSegmentedVertices)
+
+    private void CreateSideHullTrianglesV2(List<UVCutoutSegment> uvSegments, List<Vector2> uvs,
+        out List<int> firstTrianglesToAdd)
+    {
+        
+        firstTrianglesToAdd = new List<int>();
+        List<Vector2> leftToTriangulate = new List<Vector2>();
+        
+        // for the "front" of the cutout
+        foreach (var segment in uvSegments)
         {
-            Vector2 uv = uvs[vertices.IndexOf(vertex)];
-            lastUVList.Add(uv);
+            // Check if there are at least 3 UV points forming a triangle with an area larger than 0
+            if (!CouldFormTriangle(leftToTriangulate))
+            {
+                // add to vertices to Triangulate
+                foreach (var vertex in segment.leftSegmentedVertices)
+                {
+                    leftToTriangulate.Add(vertex);
+                }
+                foreach (var vertex in segment.rightSegmentedVertices)
+                {
+                    leftToTriangulate.Add(vertex);
+                }
+            }
+            else
+            {
+                break;
+            }
         }
-        foreach (var vertex in cutoutSegments[cutoutSegments.Count-1].rightSegmentedVertices)
+        
+        // triangulate over uvs
+        CreateSingleDelaunayTriangleUVCutoutV2(leftToTriangulate, uvs, out List<int> leftTrianglesToAdd);
+        List<int> tl = new List<int>(leftTrianglesToAdd);
+        
+        firstTrianglesToAdd.AddRange(tl);
+        tl.Reverse();
+        firstTrianglesToAdd.AddRange(tl);
+        
+        
+        
+        
+        // for the "back" of the hull
+        List<Vector2> rightToTriangulate = new List<Vector2>();
+        
+        for (int i = uvSegments.Count-1; i >= 0; i--)
         {
-            Vector2 uv = uvs[vertices.IndexOf(vertex)];
-            lastUVList.Add(uv);
+            var segment = uvSegments[i];
+            
+            // Check if there are at least 3 UV points forming a triangle with an area larger than 0
+            if (!CouldFormTriangle(rightToTriangulate))
+            {
+                // add to vertices to Triangulate
+                foreach (var vertex in segment.leftSegmentedVertices)
+                {
+                    rightToTriangulate.Add(vertex);
+                }
+                foreach (var vertex in segment.rightSegmentedVertices)
+                {
+                    rightToTriangulate.Add(vertex);
+                }
+            }
+            else
+            {
+                break;
+            }
         }
-        CreateSingleDelaunayTriangleUVCutout(uvs, lastUVList, out List<int> lastTrianglesToAdd);
-        triangles.AddRange(lastTrianglesToAdd);
-        */
+
+        // triangulate over uvs
+        CreateSingleDelaunayTriangleUVCutoutV2(rightToTriangulate, uvs, out List<int> rightTrianglesToAdd);
+        List<int> tr = new List<int>(rightTrianglesToAdd);
+        
+        firstTrianglesToAdd.AddRange(tr);
+        tr.Reverse();
+        firstTrianglesToAdd.AddRange(tr);
+        
+    }
+
+
+    private bool CouldFormTriangle(List<Vector2> ToTriangulate)
+    {
+        if (ToTriangulate.Count < 3)
+            return false;
+        
+        // check if any vector combination could form a triangle with an areo < 0
+        int count = ToTriangulate.Count;
+
+        for (int i = 0; i < count - 2; i++)
+        {
+            for (int j = i + 1; j < count - 1; j++)
+            {
+                for (int k = j + 1; k < count; k++)
+                {
+                    float area = TriangleArea(ToTriangulate[i], ToTriangulate[j], ToTriangulate[k]);
+
+                    if (area > 0)
+                        return true;  // At least one combination forms a triangle with an area larger than 0
+                }
+            }
+        }
+
+        return false;  // No combination forms a triangle with an area larger than 0
+    }
+    
+    private float TriangleArea(Vector2 p1, Vector2 p2, Vector2 p3)
+    {
+        // Calculate the area of the triangle formed by three points
+        return Mathf.Abs((p1.x * (p2.y - p3.y) + p2.x * (p3.y - p1.y) + p3.x * (p1.y - p2.y)) / 2f);
+    }
     
     
     /// <summary>
@@ -3706,6 +3790,58 @@ public class CuttingAndGeneration : MonoBehaviour
     
     // TODO: better naming!
 
+
+    private void CreateSingleDelaunayTriangleUVCutoutV2(List<Vector2> polygonUVs, List<Vector2> allUVs,
+        out List<int> trianglesToAdd)
+    {
+        // sort
+        List<Vector2> sortedUVs = SortCCW(polygonUVs);
+        
+        
+        Debug.Log("uvs: ");
+        foreach (var ub in sortedUVs)
+        {
+            Debug.Log("uv: " + ub.ToString("F6"));
+        }
+
+        //sortedUVs.Sort(CompareByYCoordinate);
+            
+        //List<Vector2> h = GiftwrappingAlgorithm(sortedUVs, sortedUVs.Count);
+        
+
+        List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
+        DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
+        
+        tm_triangulation.Triangulate(sortedUVs);
+        tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        
+        Mesh mesh = CreateMeshFromTriangles(tm_outputTriangles);
+        
+        List<Vector3> delaunayVertices= mesh.vertices.ToList();
+        List<int> delaunayIndices = mesh.triangles.ToList();
+
+        // reduce duplicates and get unique lists
+        ConvertDelaunayResult(delaunayIndices, delaunayVertices, out List<Vector3> convertedVertices, out List<int> convertedIndices);
+        
+        // remap indices to input. Now, projectedIndices has the indices mapped to the unique UV input.
+        MapDelaunayIndices(convertedVertices, convertedIndices,
+            sortedUVs, out List<int> uniqueIndices);
+        
+        // last step: map unique UV input to original indices, access the corresponding vertices
+        trianglesToAdd = new List<int>();
+        
+        // iterate over indices
+        foreach (var uniqueIndex in uniqueIndices)
+        {
+            Vector2 uv = polygonUVs[uniqueIndex];
+
+            int index = allUVs.IndexOf(uv);
+            if(index != -1)
+                trianglesToAdd.Add(allUVs.IndexOf(uv));
+        }
+    }
+    
+    
     private void CreateSingleDelaunayTriangleUVCutout(List<Vector2> allUVs,List<Vector2> origUVs, out List<int> trianglesToAdd)
     {
         // filter out dublicates of origUVs, only triangulate with uniques
