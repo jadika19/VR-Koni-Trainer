@@ -1,56 +1,43 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class Timer : MonoBehaviour
+namespace VR_Koni.ElectroSnare
 {
-    // ===== public varaibles
-    public float time = 0.0f;
-    public bool timerRunning = false;
-    
-    public static event Action<float> onTimeChange;
-    // ===== ===== =====
-    
-    
-    // Start is called before the first frame update
-    void Start()
+    public class Timer : MonoBehaviour
     {
-        ElectroSnareVR.onFirstTimeCutChanges += SetTimer;
-    }
-    
-    private void OnDisable()
-    {
-        ElectroSnareVR.onFirstTimeCutChanges -= SetTimer;
-    }
+        private float time;
+        private bool timerRunning;
 
-    // Update is called once per frame
-    void Update()
-    {
-        manageTimer();
-    }
+        public static event Action<float> OnTimeChange;
 
-    void SetTimer(ElectroSnareVR.CuttingState cuttingState)
-    {
-        // fist time cutting => start timer
-        if (cuttingState == ElectroSnareVR.CuttingState.HealthyTissue)
+        private void Start()
         {
-            timerRunning = true;
+            ElectroSnareVR.onFirstTimeCutChanges += SetTimer;
         }
-        
-        // else possible but in case of the need of differentiation we leave it as if
-        if (cuttingState != ElectroSnareVR.CuttingState.HealthyTissue)
+
+        private void OnDisable()
         {
-            timerRunning = false;
+            ElectroSnareVR.onFirstTimeCutChanges -= SetTimer;
         }
-    }
-    
-    void manageTimer()
-    {
-        if (timerRunning)
+
+        private void Update()
         {
-            time += Time.deltaTime;
-            onTimeChange?.Invoke(time);
+            if (timerRunning)
+            {
+                time += Time.deltaTime;
+                OnTimeChange?.Invoke(time);
+            }
+        }
+
+        private void SetTimer(ElectroSnareVR.CuttingState cuttingState)
+        {
+            // fist time cutting => start timer
+            if (cuttingState == ElectroSnareVR.CuttingState.HealthyTissue)
+                timerRunning = true;
+
+            // else possible but in case of the need of differentiation we leave it as if
+            if (cuttingState != ElectroSnareVR.CuttingState.HealthyTissue)
+                timerRunning = false;
         }
     }
 }
