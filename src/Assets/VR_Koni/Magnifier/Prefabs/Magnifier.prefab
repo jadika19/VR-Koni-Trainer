@@ -207,7 +207,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8853759321182631165}
-  - component: {fileID: 8886629395265266153}
   m_Layer: 0
   m_Name: Magnifier
   m_TagString: Untagged
@@ -232,15 +231,3 @@ Transform:
   - {fileID: 1626456347385596159}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -29.672}
---- !u!114 &8886629395265266153
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8588839016311424942}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63deec3a83e662e4e8f76f07af92f8c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

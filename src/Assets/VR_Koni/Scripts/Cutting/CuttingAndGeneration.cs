@@ -9,6 +9,7 @@ using Game.Utils.Math;
 using Game.Utils.Triangulation;
 using UnityEditorInternal;
 using UnityEngine.Serialization;
+using VR_Koni.ElectroSnare;
 
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
