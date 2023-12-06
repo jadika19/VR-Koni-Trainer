@@ -56,7 +56,7 @@ public class CuttingAndGeneration : MonoBehaviour
         public List<Vector3> leftSegmentedVertices;
         public List<Vector3> rightSegmentedVertices;
         
-        //TODO: Add time stamp
+        public float timestamp;
     }
 
     private List<CutoutSegment> cutoutSegments;
@@ -179,6 +179,10 @@ public class CuttingAndGeneration : MonoBehaviour
     
         
         CutoutSegment cutoutSegment = new CutoutSegment();
+        
+        // create Timestamp
+        cutoutSegment.timestamp = Time.realtimeSinceStartup;
+        
         cutoutSegment.leftSegmentedVertices = new List<Vector3>();
         cutoutSegment.rightSegmentedVertices = new List<Vector3>();
         
@@ -274,9 +278,6 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
-
-        //TODO: Resize vertices
-        
         
         List<Vector2> sortedVertices = SortCCW(projectedVertices);
 
@@ -357,9 +358,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
-        
-        
+
         List<Vector2> sortedVertices = SortCCW(projectedVertices);
 
         // Delaunay
@@ -443,8 +442,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
-        
+
         
         //List<Vector2> sortedVertices = SortCCW(projectedVertices);
 
@@ -554,7 +552,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
+
         
         
         //List<Vector2> sortedVertices = SortCCW(projectedVertices);
@@ -677,7 +675,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
+
         
         
         //List<Vector2> sortedVertices = SortCCW(projectedVertices);
@@ -790,7 +788,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
+
         
         
         //List<Vector2> sortedVertices = SortCCW(projectedVertices);
@@ -904,7 +902,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
+
         
         
         //List<Vector2> sortedVertices = SortCCW(projectedVertices);
@@ -1049,7 +1047,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
+
         
         
         List<Vector2> sortedVertices = SortCCW(projectedVertices);
@@ -1186,8 +1184,6 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
-        
         
         List<Vector2> sortedVertices = SortCCW(projectedVertices);
 
@@ -1315,7 +1311,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // convert vector3d to vector2d without changing ordering!
         ProjectPointsOntoPlaneDebug(vectorPointList, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
 
-        //TODO: Resize vertices
+
         
         
         //List<Vector2> sortedVertices = SortCCW(projectedVertices);
@@ -2851,7 +2847,6 @@ public class CuttingAndGeneration : MonoBehaviour
         //DebugVertices(leftVerticesToTriangulate, Color.cyan);
         
         
-        //TODO: remap vertices to orig 
         // Create HashSet for efficient duplicate checking
         /*
         List<Vector3> uniques = new List<Vector3>();
@@ -2917,7 +2912,6 @@ public class CuttingAndGeneration : MonoBehaviour
         //DebugVertices(rightVerticesToTriangulate, Color.cyan);
         
         
-        //TODO: remap vertices to orig 
         // Create HashSet for efficient duplicate checking
         /*
         List<Vector3> uniques = new List<Vector3>();
