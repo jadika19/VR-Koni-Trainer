@@ -3243,6 +3243,10 @@ public class CuttingAndGeneration : MonoBehaviour
             List<int> cancerPolygonIndices = new List<int>();
             List<int> cancerPolygonEdgeIndices = new List<int>();
 
+            List<int> origCancerPolygonIndices = new List<int>();
+
+
+
             List<int> cervixPolygonIndices = new List<int>();
             List<int> cervixPolygonEdgeIndices = new List<int>();
 
@@ -3273,6 +3277,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 
                 //onlyVerticesInCancer.Add(vertices[vertexIndex0]);
                 cancerPolygonIndices.Add(vertexIndex0);
+                origCancerPolygonIndices.Add(vertexIndex0);
             }
             
             if (cervixUVs.Contains(v0))
@@ -3290,6 +3295,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 
                 //onlyVerticesInCancer.Add(vertices[vertexIndex1]);
                 cancerPolygonIndices.Add(vertexIndex1);
+                origCancerPolygonIndices.Add(vertexIndex1);
             }
             
             if(cervixUVs.Contains(v1))
@@ -3307,6 +3313,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 
                 //onlyVerticesInCancer.Add(vertices[vertexIndex2]);
                 cancerPolygonIndices.Add(vertexIndex2);
+                origCancerPolygonIndices.Add(vertexIndex2);
             }
             
             if(cervixUVs.Contains(v2))
@@ -3354,27 +3361,33 @@ public class CuttingAndGeneration : MonoBehaviour
             }
 
 
-            //cancerPolygonIndices.Sort();
-            //cancerPolygonEdgeIndices.Sort();
             
-            SortPolygonIndices(ref cancerPolygonIndices, sortedEdges, additionalVerticesIndices[0], additionalVerticesIndices[^1], counter);
-            SortPolygonIndices(ref cancerPolygonEdgeIndices, sortedEdges, additionalVerticesIndices[0], additionalVerticesIndices[^1], counter);
+            
+            
+            
+            if (cancerPolygonIndices.Count >= 3)
+            {
+                List<int> completePolygon = SortPolygonIndices(ref origCancerPolygonIndices, ref cancerPolygonEdgeIndices, sortedEdges,uvs);
 
+                CreateSingleDelaunayTriangleUV(
+                    true,
+                    ref completePolygon, 
+                    ref cancerPolygonEdgeIndices, 
+                    ref vertices , 
+                    ref uvs,
+                    ref cancerUVs, 
+                    counter, 
+                    out List<int> cancerTrianglesToAdd, 
+                    ref hullVerticesHashSet, 
+                    ref intersectionVerticesHashSet);
+                cancerTriangles.AddRange(cancerTrianglesToAdd);
+            }
             
-            Debug.Log("size of p: " + "C: " + counter + ": " + cancerPolygonEdgeIndices.Count);
             
-            CreateSingleDelaunayTriangleUV(
-                true,
-                ref cancerPolygonIndices, 
-                ref cancerPolygonEdgeIndices, 
-                ref vertices , 
-                ref uvs,
-                ref cancerUVs, 
-                counter, 
-                out List<int> cancerTrianglesToAdd, 
-                ref hullVerticesHashSet, 
-                ref intersectionVerticesHashSet);
-            cancerTriangles.AddRange(cancerTrianglesToAdd);
+            
+            
+            
+            
             
             
             //cervixPolygonIndices.Sort();
@@ -3409,8 +3422,78 @@ public class CuttingAndGeneration : MonoBehaviour
     /// </summary>
     /// <param name="PolygonIndices"></param>
     /// <param name="sortedEdges"></param>
-    void SortPolygonIndices(ref List<int> PolygonIndices, List<List<int>> sortedEdges, int startIndex, int endIndex, int counter)
+    private List<int> SortPolygonIndices(ref List<int> PolygonIndices, ref List<int> PolygonEdges, List<List<int>> sortedEdges, List<Vector2> uvs)
     {
+        // Check if there is at least one value in sortedEdges[0] and another in sortedEdges[^1]
+        bool needsSpecialSorting = PolygonEdges.Any(index => sortedEdges[0].Contains(index)) && 
+                                   PolygonEdges.Any(index => sortedEdges[^1].Contains(index));
+        
+        if ( !needsSpecialSorting)
+        {
+            PolygonEdges.Sort();
+        }
+        else
+        {
+            List<int> sE = new List<int>(sortedEdges[^1]);
+            sE.RemoveAt(sE.Count-1);
+            sE.AddRange(sortedEdges[0]);
+
+            // Filter out indices not present in PolygonIndices
+            sE = sE.Where(PolygonEdges.Contains).ToList();
+
+            // Sort PolygonIndices in the order they appear in the combinedStartEnd list
+            PolygonEdges.Sort((a, b) =>
+            {
+                int indexA = sE.IndexOf(a);
+                int indexB = sE.IndexOf(b);
+                return indexA.CompareTo(indexB);
+            });
+        }
+        
+        // Sort Original dependent on edge
+        if (PolygonIndices.Count > 1)
+        {
+            Vector2 firstVector = uvs[PolygonEdges[0]];
+            Vector2 lastVector = uvs[PolygonEdges[^1]];
+                
+            // direction vector
+            Vector2 directionVector = lastVector - firstVector;
+            directionVector.Normalize();
+                
+            // sort uvs of PolygonOriginalIndices along direction vector
+            PolygonIndices.Sort((index1, index2) =>
+            {
+                Vector2 uv1 = uvs[index1];
+                Vector2 uv2 = uvs[index2];
+
+                // Compare projections onto the direction vector
+                float dotProduct1 = Vector2.Dot(uv1 - firstVector, directionVector);
+                float dotProduct2 = Vector2.Dot(uv2 - firstVector, directionVector);
+
+                return dotProduct1.CompareTo(dotProduct2);
+            });
+                
+            // reverse ordering
+            PolygonIndices.Reverse();
+                    
+            List<int> completePolygon = PolygonIndices;
+            completePolygon.AddRange(PolygonEdges);
+
+            return completePolygon;
+        }
+        else
+        {
+            List<int> completePolygon = PolygonIndices;
+            completePolygon.AddRange(PolygonEdges);
+
+            return completePolygon;
+        }
+        
+        /*
+        
+        
+        
+        
         // Check if there is at least one value in sortedEdges[0] and another in sortedEdges[^1]
         bool needsSpecialSorting = PolygonIndices.Any(index => sortedEdges[0].Contains(index)) && 
                                    PolygonIndices.Any(index => sortedEdges[^1].Contains(index));
@@ -3422,15 +3505,7 @@ public class CuttingAndGeneration : MonoBehaviour
         }
         else
         {
-            // Start and end index found. Special consideration needed
-            /*
-            Debug.Log("special case");
-            foreach (var id in PolygonIndices)
-            {
-                Debug.Log("polygonIndex: " + id);
-            }
-            */
-            
+    
 
             // Create two lists: one with indices not in range and another without those values
             List<int> indicesNotInRange = PolygonIndices.Where(index => index < startIndex || index > endIndex).ToList();
@@ -3468,6 +3543,8 @@ public class CuttingAndGeneration : MonoBehaviour
             
             PolygonIndices = indicesNotInRange;
         }
+    
+    */
     }
     
     
@@ -3786,6 +3863,7 @@ public class CuttingAndGeneration : MonoBehaviour
             polygonEdgeUVs.Add(uvs[index]);
         }
 
+        /*
         List<Vector2> sortedPolygonForConvexDetection = SortCCW(polygonUVs);
 
         List<Vector2> sortedPolygon;
@@ -3835,26 +3913,30 @@ public class CuttingAndGeneration : MonoBehaviour
             
             sortedPolygon = SortCCW(polygonUVs);
         }
+        */
+
 
         // Delaunay
         List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
         DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
         
-        if (!IsConvex(sortedPolygonForConvexDetection))
+        if (!IsConvex(polygonUVs))
         {
-            List<Vector2> sortedPolygonCopy = sortedPolygon;
+            /*
+            List<Vector2> sortedPolygonCopy = polygonUVs;
             sortedPolygonCopy.Sort(CompareByYCoordinate);
             
             List<Vector2> h = GiftwrappingAlgorithm(sortedPolygonCopy, sortedPolygonCopy.Count);
             
             CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
             
-            tm_triangulation.Triangulate(sortedPolygon, 0.0f, constraints);
+            tm_triangulation.Triangulate(polygonUVs, 0.0f, constraints);
             tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+            */
         }
         else
         {
-            tm_triangulation.Triangulate(sortedPolygon);
+            tm_triangulation.Triangulate(polygonUVs);
             tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
         }
 
