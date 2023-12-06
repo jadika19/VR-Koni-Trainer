@@ -124,11 +124,6 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 
 ### 29.11.23 
 
-<!-- - Sprint Review
-- Retrospective
-- Sprint planning
-- Project architecture review -->
-
 - 10:15 Ankommen
 - 10:20 Besprechung Trip nach Würzburg
 - 10:35 gitlab Wiki
@@ -140,6 +135,18 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 12:50 Meilenstein / Sprintplanung in einzelnen Teams
 - 13:30 Ende
 
+### 06.12.23 
+
+- 10:15 Ankommen
+- 10:20 Daily Scrum
+- 10:35 Zeigen des finalen Figma Prototyps
+- 11:00 Kurze Zusammenfassung des Gesprächs mit den Würzburgern vom 04.12.23
+- 11:10 Schnittstellenbesprechungen
+- 11:30 Philipps und Kays UI-Framework Vorstellung
+- 11:50 Pause (XV)
+- 11:05 Besprechung in den Gruppen
+- 13:20 _mgl. Zusammenkommen im Plenum_
+- 13:30 Verabschiedung und Ende
 
 ### 20.12.23 
 
