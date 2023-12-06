@@ -2328,9 +2328,7 @@ public class CuttingAndGeneration : MonoBehaviour
         // temp point:
         Vector3 tempMiddlePoint = new Vector3(0.8598f, 1.2258f, 0.036f);
 
-        //GenerateCutout(tempMiddlePoint, adaptedSegments);
-        
-        
+        GenerateCutout(tempMiddlePoint, adaptedSegments);
         
     }
     
@@ -2690,17 +2688,10 @@ public class CuttingAndGeneration : MonoBehaviour
         
         
         // create triangles for the first and last segment to "close" the hull
+        //CreateSideHullTriangles(cutoutSegmentsInput, vertices, uvs, out List<int> firstTrianglesToAdd);
+        //triangles.AddRange(firstTrianglesToAdd);
         
-        // first:
-        Debug.Log("hullside:");
-        CreateSideHullTriangles(cutoutSegmentsInput, vertices, uvs, out List<int> firstTrianglesToAdd);
-        triangles.AddRange(firstTrianglesToAdd);
-        
-        
-        
-        
-        
-        
+
         
         // create two gameobjects
         GameObject cancerCutout = new GameObject("cancerCutout");
@@ -2807,9 +2798,9 @@ public class CuttingAndGeneration : MonoBehaviour
     /// <param name="cutoutSegments"></param>
     private void CreateSideHullTriangles(List<CutoutSegment> cutoutSegmentsInput, List<Vector3> vertices, List<Vector2> uvs, out List<int> firstTrianglesToAdd)
     {
-        // first
+        /*
+        // Left Side of the hull
         List<Vector3> leftVerticesToTriangulate = new List<Vector3>();
-
         foreach (var segment in cutoutSegmentsInput)
         {
             // calc size
@@ -2843,29 +2834,17 @@ public class CuttingAndGeneration : MonoBehaviour
                 break;
             }
         }
-        
-        //DebugVertices(leftVerticesToTriangulate, Color.cyan);
-        
-        
+
         // Create HashSet for efficient duplicate checking
-        /*
-        List<Vector3> uniques = new List<Vector3>();
-        HashSet<Vector3> TvertexSet = new HashSet<Vector3>(uniques, new Vector3EqualityComparer());
-        List<Vector2> testV = new List<Vector2>();
-        Dictionary<Vector2, Vector3> uvToVerticesDict = new Dictionary<Vector2, Vector3>();
-        */
         List<Vector2> testV = new List<Vector2>();
         foreach (var v in leftVerticesToTriangulate)
         {
             Vector2 uv = new Vector2(v.x, v.y);
             testV.Add(uv);
         }
-
-        //List<Vector2> t =  SortCCW(testV);
-
         CreateSingleDelaunayTriangleUVCutout(testV, testV, out List<int> leftTrianglesToAdd);
         firstTrianglesToAdd = leftTrianglesToAdd;
-        
+        */
         
         
         
@@ -2909,7 +2888,8 @@ public class CuttingAndGeneration : MonoBehaviour
                 break;
             }
         }
-        //DebugVertices(rightVerticesToTriangulate, Color.cyan);
+        
+        DebugVertices(rightVerticesToTriangulate, Color.cyan);
         
         
         // Create HashSet for efficient duplicate checking
@@ -2919,6 +2899,8 @@ public class CuttingAndGeneration : MonoBehaviour
         List<Vector2> testV = new List<Vector2>();
         Dictionary<Vector2, Vector3> uvToVerticesDict = new Dictionary<Vector2, Vector3>();
         */
+        
+        
         List<Vector2> testR = new List<Vector2>();
         foreach (var v in rightVerticesToTriangulate)
         {
@@ -2932,10 +2914,13 @@ public class CuttingAndGeneration : MonoBehaviour
         // TODO: make righ triangles CW
         foreach (var i in RightTrianglesToAdd)
         {
-            
+            Debug.Log("T: " + i);
         }
+
+        RightTrianglesToAdd.Reverse();
+        firstTrianglesToAdd = RightTrianglesToAdd;
+        //firstTrianglesToAdd.AddRange(RightTrianglesToAdd);
         
-        firstTrianglesToAdd.AddRange(RightTrianglesToAdd);
     }
 
 
@@ -5169,11 +5154,11 @@ public class CuttingAndGeneration : MonoBehaviour
         foreach (Vector3 vertexPosition in newVertices)
         {
             // Instantiate a small sphere at the vertex position
-            //GameObject sphere = Instantiate(spherePrefab); //Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);//Instantiate(spherePrefab); //Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);
-            GameObject sphere = Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);
+            GameObject sphere = Instantiate(spherePrefab); //Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);//Instantiate(spherePrefab); //Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);
+            //GameObject sphere = Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);
             
-            sphere.transform.position = electroSnareVR.cervixTransform.TransformPoint(vertexPosition);
-            //sphere.transform.position = vertexPosition;
+            //sphere.transform.position = electroSnareVR.cervixTransform.TransformPoint(vertexPosition);
+            sphere.transform.position = vertexPosition;
             
             // Set the scale of the sphere
             sphere.transform.localScale = new Vector3(sphereScale, sphereScale, sphereScale);
