@@ -3249,6 +3249,8 @@ public class CuttingAndGeneration : MonoBehaviour
 
             List<int> cervixPolygonIndices = new List<int>();
             List<int> cervixPolygonEdgeIndices = new List<int>();
+            
+            List<int> origCervixPolygonIndices = new List<int>();
 
             List<Vector2> newCancer = new List<Vector2>();
             List<Vector2> newCervix = new List<Vector2>();
@@ -3286,6 +3288,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 onlyUVsInTriangleCervix.Add(v0);
                 
                 cervixPolygonIndices.Add(vertexIndex0);
+                origCervixPolygonIndices.Add(vertexIndex0);
             }
             
             if (cancerUVs.Contains(v1))
@@ -3304,6 +3307,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 onlyUVsInTriangleCervix.Add(v1);
                 
                 cervixPolygonIndices.Add(vertexIndex1);
+                origCervixPolygonIndices.Add(vertexIndex1);
             }
             
             if (cancerUVs.Contains(v2))
@@ -3322,6 +3326,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 onlyUVsInTriangleCervix.Add(v2);
                 
                 cervixPolygonIndices.Add(vertexIndex2);
+                origCervixPolygonIndices.Add(vertexIndex2);
             }
             
             // now get the additional vertices for this triangle
@@ -3362,13 +3367,10 @@ public class CuttingAndGeneration : MonoBehaviour
 
 
             
-            
-            
-            
             if (cancerPolygonIndices.Count >= 3)
             {
                 List<int> completePolygon = SortPolygonIndices(ref origCancerPolygonIndices, ref cancerPolygonEdgeIndices, sortedEdges,uvs);
-
+                
                 CreateSingleDelaunayTriangleUV(
                     true,
                     ref completePolygon, 
@@ -3380,7 +3382,27 @@ public class CuttingAndGeneration : MonoBehaviour
                     out List<int> cancerTrianglesToAdd, 
                     ref hullVerticesHashSet, 
                     ref intersectionVerticesHashSet);
+                
                 cancerTriangles.AddRange(cancerTrianglesToAdd);
+            }
+
+            if (cervixPolygonIndices.Count >= 3)
+            {
+                List<int> completePolygon = SortPolygonIndices(ref origCervixPolygonIndices, ref cervixPolygonEdgeIndices, sortedEdges,uvs);
+                
+                CreateSingleDelaunayTriangleUV(
+                    false,
+                    ref completePolygon, 
+                    ref cervixPolygonEdgeIndices, 
+                    ref vertices , 
+                    ref uvs,
+                    ref cervixUVs, 
+                    counter, 
+                    out List<int> cervixTrianglesToAdd,
+                    ref hullVerticesHashSet, 
+                    ref intersectionVerticesHashSet);
+            
+                cervixTriangles.AddRange(cervixTrianglesToAdd);
             }
             
             
@@ -3920,7 +3942,9 @@ public class CuttingAndGeneration : MonoBehaviour
         List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
         DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
         
-        if (!IsConvex(polygonUVs))
+        bool intersecting = IsIntersecting(polygonEdgeUVs);
+        
+        if (!IsConvex(polygonUVs) && !intersecting)
         {
             /*
             List<Vector2> sortedPolygonCopy = polygonUVs;
@@ -3963,6 +3987,58 @@ public class CuttingAndGeneration : MonoBehaviour
             trianglesToAdd.Add(seperatedMeshUvs.IndexOf(uv));
         }
     }
+    
+    bool IsIntersecting(List<Vector2> polygonEdges)
+    {
+        List<(int, int)> vertexPairs = new List<(int, int)>();
+
+        // Iterate over pairs of vertices and store their indices
+        for (int i = 0; i < polygonEdges.Count; i++)
+        {
+            int nextIndex = (i + 1) % polygonEdges.Count; // Circular iteration
+            vertexPairs.Add((i, nextIndex));
+        }
+
+        // Iterate over the stored edge pairs
+        foreach (var edgePair1 in vertexPairs)
+        {
+            int indexA1 = edgePair1.Item1;
+            int indexB1 = edgePair1.Item2;
+   
+            Vector2 startA = polygonEdges[indexA1];
+            Vector2 endA = polygonEdges[indexB1];
+   
+            foreach (var edgePair2 in vertexPairs)
+            {
+                int indexA2 = edgePair2.Item1;
+                int indexB2 = edgePair2.Item2;
+   
+                Vector2 startB = polygonEdges[indexA2];
+                Vector2 endB = polygonEdges[indexB2];
+   
+                // Check for intersection
+               
+                Vector2 intersection = CalcIntersectionPoint(startA, endA, startB, endB);
+
+                if (intersection != Vector2.zero)
+                {
+                    if (
+                        (!(Vector2.Distance(startA, intersection) < 0.001)) &&
+                        (!(Vector2.Distance(endA, intersection) < 0.001)) &&
+                        (!(Vector2.Distance(startB, intersection) < 0.001)) &&
+                        (!(Vector2.Distance(endB, intersection) < 0.001))
+                    )
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+   
+        // No intersections found
+        return false;
+    }
+    
     
     private void CreateSingleDelaunayTriangle(List<Vector3> origVertices, List<Vector3> newTVertices)
     {
@@ -4635,6 +4711,8 @@ public class CuttingAndGeneration : MonoBehaviour
                         
                         indexForTriangle.Add(currentNewVertexIndex);
 
+                        TvertexSet.Add(newVertexToAdd0);
+                        
                         //additionalVertices.Add(currentNewVertexIndex);
                         
                         /*
@@ -4688,6 +4766,8 @@ public class CuttingAndGeneration : MonoBehaviour
                         uvsForTriangles.Add(inP1);
                         indexForTriangle.Add(currentNewVertexIndex);
 
+                        TvertexSet.Add(newVertexToAdd1);
+                        
                         //additionalVertices.Add(currentNewVertexIndex);
                         
                         /*
@@ -4740,6 +4820,8 @@ public class CuttingAndGeneration : MonoBehaviour
                         uvsForTriangles.Add(inP2);
                         indexForTriangle.Add(currentNewVertexIndex);
 
+                        TvertexSet.Add(newVertexToAdd2);
+                        
                         //additionalVertices.Add(currentNewVertexIndex);
 
                         /*
