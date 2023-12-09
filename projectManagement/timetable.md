@@ -144,9 +144,28 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 11:10 Schnittstellenbesprechungen
 - 11:30 Philipps und Kays UI-Framework Vorstellung
 - 11:50 Pause (XV)
-- 11:05 Besprechung in den Gruppen
+- 12:05 Besprechung in den Gruppen
 - 13:20 _mgl. Zusammenkommen im Plenum_
 - 13:30 Verabschiedung und Ende
+
+### 13.12.23
+
+- 10:15 Ankommen
+- 10:20 Daily Scrum
+- 10:35 Feedback an die Profs
+- 10:50 Kurze Bekanntgabe des Würzburger Ablaufplans  
+- 11:00
+    - Merge Mittwoch
+    - Profs geben Feedback
+    - VR Brillen Aufbau
+- 11:30 Pause (十五分)
+- 11:45 VR Durchlauf Trapp
+- 12:15 Feedback Trapp zum Durchlauf
+- 12:30 VR Durchlauf Meyer
+- 13:00 Feedback Meyer zum Durchlauf
+- 13:15 Teambesprechung ggf. im Plenum für nächste Schritte
+- 13:30 Verabschiedung und Ende
+
 
 ### 20.12.23 
 
