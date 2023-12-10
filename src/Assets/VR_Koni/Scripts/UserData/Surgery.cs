@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using JetBrains.Annotations;
 
 namespace UserData
@@ -99,11 +100,41 @@ namespace UserData
         /// If the User doesn't exists at the moment of creation, use the default argument.</param>
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
-        public Surgery(int surgeryId = -1, string username = null, bool needsUpdate = true)
+        public Surgery(int surgeryId = -1, string username = null, bool needsUpdate = true, float depth = 0f, int lletz = 0, float volume = 0f)
         {
             this.surgeryId = surgeryId;
             this.username = username;
             this.needsUpdate = needsUpdate;
+            maxDepth = depth;
+            this.lletz = lletz;
+            this.volume = volume;
+        }
+
+        public Surgery(User user) {
+            surgeryId = -1;
+            username = user.Clearname;
+            needsUpdate = true;
+
+            // debug mode
+            lletz = 0;
+            contactTime = new TimeSpan(2);
+            maxDepth = .8f;
+            volume = 420f;
+        }
+
+        public string ToSQLTuple() {
+            CultureInfo ci = new CultureInfo("en-us");
+            return @$"('{new SecureString(username)}', {maxDepth.ToString("F", ci)},
+                {lletz.ToString("F", ci)},
+                {contactTime.TotalMilliseconds.ToString("F", ci)},
+                {volume.ToString("F", ci)})".Replace("\n","");
+        }
+
+        public string ToCSV(string emoji = null) {
+            CultureInfo ci = new CultureInfo("en-us");
+            return @$"{emoji ?? username}, {maxDepth.ToString("F", ci)}, " + 
+            @$"{lletz.ToString("F", ci)}, {contactTime.TotalMilliseconds.ToString("F", ci)}, " + 
+            @$"{volume.ToString("F", ci)}";
         }
     }
 }

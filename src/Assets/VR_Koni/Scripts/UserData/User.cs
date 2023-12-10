@@ -12,8 +12,8 @@ namespace UserData
     {
         public enum UserPrivileges
         {
-            Participant,
             Guest,
+            Participant,
             Admin,
         }
 
@@ -24,14 +24,20 @@ namespace UserData
             get => privileges;
         }
         
-        private string username;
-        public string Username
+        private string clearname;
+        public string Clearname
+        {
+            get => clearname;
+        }
+
+        private SecureString username;
+        public SecureString Username
         {
             get => username;
         }
         
-        private Password userPassword;
-        public Password UserPassword
+        private SecureString userPassword;
+        public SecureString UserPassword
         {
             get => userPassword;
         }
@@ -60,12 +66,13 @@ namespace UserData
         /// If the Surgeries don't exist at the moment of creation, use the default argument</param>
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
-        public User(string username, Password userPassword, UserPrivileges privileges = UserPrivileges.Guest ,List<Surgery> surgeries = null,
+        public User(string clearname, string clearUserPassword, int privilege, List<Surgery> surgeries = null,
             bool needsUpdate = true)
         {
-            this.privileges = privileges;
-            this.username = username;
-            this.userPassword = userPassword;
+            privileges = (UserPrivileges) privilege;
+            username = new SecureString(clearname);
+            this.clearname = clearname;
+            userPassword = new SecureString(clearUserPassword);
     
             this.surgeries = surgeries ?? new List<Surgery>();  //if surgeries is null instantiate new one
             
@@ -78,7 +85,7 @@ namespace UserData
         /// </summary>
         static public User Guest()
         {
-            return new User("guest", new Password("guest"));
+            return new User("guest", "guest", (int) UserPrivileges.Guest);
         }
        
         /// <summary>
@@ -88,7 +95,7 @@ namespace UserData
         public void AddSurgery(Surgery surgery)
         {
             //TODO: encrypted username
-            surgery.Username = username;
+            surgery.Username = clearname;
             surgeries.Add(surgery);
         }
     }

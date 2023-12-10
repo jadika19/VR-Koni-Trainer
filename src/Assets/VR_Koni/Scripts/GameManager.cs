@@ -40,6 +40,8 @@ namespace VR_Koni
             ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
 
             Timer.OnTimeChange += ReceiveCuttingTime;
+
+            dataManager = DataManager.Instance;
         }
 
         private void OnDisable()

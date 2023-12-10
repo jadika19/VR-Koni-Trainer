@@ -1,0 +1,62 @@
+-- Enable Foreign Key Support
+PRAGMA FOREIGN_KEYS = ON;
+
+-- Drop Tables
+/*
+DROP TABLE IF EXISTS user;
+DROP TABLE IF EXISTS surgery;
+DROP TABLE IF EXISTS mesh;
+*/
+
+-- Create Table User
+CREATE TABLE IF NOT EXISTS user (
+    username    VARCHAR(512)    PRIMARY KEY,
+    password    VARCHAR(512)    NOT NULL,
+    privilege   INTEGER         DEFAULT 0 -- 0: guest / 1: user / 2: admin
+);
+
+CREATE TABLE IF NOT EXISTS surgery (
+    surgeryid   INTEGER         PRIMARY KEY,
+    username    VARCHAR(512)    NOT NULL,
+    depth       REAL            NOT NULL,
+    lletz       INTEGER         NOT NULL,
+    contacttime REAL            NOT NULL,
+    volume      REAL            NOT NULL,
+    CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS mesh (
+    meshid      INTEGER     NOT NULL,
+    surgeryid   INTEGER     NOT NULL,
+    meshdata    BLOB,
+    PRIMARY KEY (meshid, surgeryid),
+    CONSTRAINT fk_user FOREIGN KEY(surgeryid) REFERENCES surgery(surgeryid) ON DELETE CASCADE
+);
+/*
+INSERT INTO user (username, password, privilege)
+VALUES
+    ('qw', 'q', 2),
+    ('qa', 'q', 2),
+    ('qs', 'q', 2),
+    ('qd', 'q', 2);
+
+INSERT INTO surgery (username, depth, lletz, contacttime, volume)
+VALUES
+    ('qw', 1.0, 1, 4.3, 4.4),
+    ('qw', 1.0, 1, 4.3, 4.4),
+    ('qa', 1.0, 1, 4.3, 4.4),
+    ('qd', 1.0, 1, 4.3, 4.4),
+    ('qd', 1.0, 1, 4.3, 4.4),
+    ('qs', 1.0, 1, 4.3, 4.4),
+    ('qd', 1.0, 1, 4.3, 4.4);
+
+
+-- Insert Values
+
+INSERT INTO user (username, password, privilege)
+VALUES
+    ('CAD7C68157A25E8911821279B8E82746D6C0F710B558FCCB826948DC636A40CD', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2),
+    ('E89F13FDD5AFA8692D17214E77976962A5BCAF92610F463DE1500B355ECC1CE2', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2),
+    ('97ED506494EA4AEF7CD748812671F25855454C121CFCC6DA355157AC2ADE98A6', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2),
+    ('FF05AFC78A6CBFDCD8243211E16C56CDC25D53E89745B0A7C55FBBFDFFD161C8', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2);
+*/
