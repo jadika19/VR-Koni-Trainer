@@ -120,7 +120,7 @@ E.g.
 
 Merge-Requests should contain the same prefix as normal commit messages with the action set to `MERGE`. The description should include the branch merged into.
 
-**Commit-message: "MyIssue-#42-AO-MERGE: merged into main"**
+**Merge-message: "MyIssue-#42-AO-MERGE: merged into main"**
 
 When merging make shure to check **delete source branch** and **squash commits**
 
