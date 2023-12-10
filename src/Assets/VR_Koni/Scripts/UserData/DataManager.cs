@@ -8,6 +8,7 @@ using Mono.Data.Sqlite;
 using JetBrains.Annotations;
 using UnityEngine;
 using UserData;
+using UserData.Export;
 
 /// <summary>
 /// Class <c>DataManager</c> acts as an interface between the backend (namespace UserData) and the ui-integration.
@@ -38,14 +39,20 @@ public class DataManager : MonoBehaviour
         get => currentUser;
     }
     
-    //TODO: DataBase
-    //private DataBase dataBase;
+    public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
+    private ExportDelegate exportStrategy;
+
+    public ExportDelegate ExportStrategy
+    {
+        set => exportStrategy = value;
+    }
     
     /// <summary>
     /// Constructor <c>DataManager</c> of DataManager is private to disable instantiating.
     /// </summary>
     private DataManager()
     {
+        exportStrategy = ExportExcel.Export;
         //TODO: DataBase
         //dataBase = new DataBase();
     }
@@ -382,57 +389,24 @@ public class DataManager : MonoBehaviour
     /// </summary>
     /// <param name="path">Path of the desired output-file</param>
     /// <returns>true if the export succeed, false if not</returns>
-    public bool ExportAllStats(string path = "surgeries.csv")
+    public bool ExportAllStats(string path = "surgeries")
     {
         if (currentUser?.Privileges == User.UserPrivileges.Admin)
         {
-            //TODO: export all Surgeries as Excel
+            List<Surgery> surgeries = GetAllSurgeries();
+            
+            /*
+            //Export as Excel
+            exportStrategy = ExportExcel.Export;
+            exportStrategy(surgeries, path);
+            */
+            
+            //Export as .csv
+            exportStrategy = ExportCSV.Export;
+            exportStrategy(surgeries, path);
             
             Debug.Log($"ExportAllStats({path})");
-
-            string[] emojiAnimal = {
-                "🐉", "🐱", "🐳", "🦀", "🦖", "🦋", "🐛", "🐜",
-                "🐝", "🐢", "🐶", "🦎", "🐍", "🦈", "🐚", "🦭",
-                "🦜", "🐧", "🦉", "🐦", "🐙", "🐙", "🦗", "🐞",
-            };
-
-            string[] emojiPlant = {
-                "🌸", "💮", "🪷", "🏵️", "🌵", "🪻", "🌺", "🏝️",
-                "🗻", "🫛", "🍒", "🥥", "🥝", "🫐", "🍈", "🍍",
-                "🍊", "🫑", "🌽", "🥕", "🍏", "🌶️", "🍇", "🥑",
-            };
-
-            List<Surgery> surgeries = GetAllSurgeries();
-            System.Random random = new System.Random();
-            List<int> choices = new ();
-            Dictionary<string, string> nameMap = new Dictionary<string, string>();
-
-            foreach(var n in surgeries.Select(x => x.Username).Distinct().ToList())
-            {
-                int animal, plant;
-                do
-                {
-                    animal = random.Next(0, 24);
-                    plant = random.Next(0, 24);
-                } while (choices.Contains(animal + plant * 2));
-                choices.Add(animal + plant * 2);
-                
-                nameMap.Add(n, emojiPlant[plant] + emojiAnimal[animal]);
-            }
-
-
-            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-
-            string data = "username, depth, lletz, contacttime, volume\n";
-            data += string.Join("\n", surgeries.Select(x => x.ToCSV(nameMap[x.Username])));
-
-            Debug.Log(data);
-
-            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, path)))
-            {
-                outputFile.Write(data);
-            }
-
+            
             return true;
         }
         else
