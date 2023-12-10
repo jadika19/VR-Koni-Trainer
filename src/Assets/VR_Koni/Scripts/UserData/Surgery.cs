@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using DocumentFormat.OpenXml.Spreadsheet;
 using JetBrains.Annotations;
 
 namespace UserData
@@ -135,6 +136,19 @@ namespace UserData
             return @$"{emoji ?? username}, {maxDepth.ToString("F", ci)}, " + 
             @$"{lletz.ToString("F", ci)}, {contactTime.TotalMilliseconds.ToString("F", ci)}, " + 
             @$"{volume.ToString("F", ci)}";
+        }
+
+        public Row ToExcel(string emoji = null)
+        {
+            Row row = new Row();
+            
+            row.AppendChild(ExportExcel.AddCellWithText(emoji ?? username));
+            row.AppendChild(ExportExcel.AddCellWithText(maxDepth.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithNumber(lletz));
+            row.AppendChild(ExportExcel.AddCellWithNumber(contactTime.TotalMilliseconds));
+            row.AppendChild(ExportExcel.AddCellWithText(volume.ToString()));
+            
+            return row;
         }
     }
 }
