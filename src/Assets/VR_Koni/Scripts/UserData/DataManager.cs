@@ -395,11 +395,9 @@ public class DataManager : MonoBehaviour
         {
             List<Surgery> surgeries = GetAllSurgeries();
             
-            /*
             //Export as Excel
             exportStrategy = ExportExcel.Export;
             exportStrategy(surgeries, path);
-            */
             
             //Export as .csv
             exportStrategy = ExportCSV.Export;
