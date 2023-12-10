@@ -154,10 +154,10 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 10:20 Daily Scrum
 - 10:35 Feedback an die Profs
 - 10:50 Kurze Bekanntgabe des Würzburger Ablaufplans  
-- 11:00
-    - Merge Mittwoch
-    - Profs geben Feedback
-    - VR Brillen Aufbau
+- 11:00 (_in parallel_)
+    - _Merge Mittwoch_
+    - _Profs geben Feedback_
+    - _VR Brillen Aufbau_
 - 11:30 Pause (十五分)
 - 11:45 VR Durchlauf Trapp
 - 12:15 Feedback Trapp zum Durchlauf
