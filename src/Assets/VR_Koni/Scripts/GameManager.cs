@@ -24,6 +24,8 @@ namespace VR_Koni
         public GameState State;
 
         public static event Action<GameState> OnGameStateChanged;
+
+        private DataManager dataManager;
     
         private void Awake()
         {
