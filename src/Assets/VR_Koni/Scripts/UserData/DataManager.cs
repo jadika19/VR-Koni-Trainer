@@ -1,5 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using JetBrains.Annotations;
+using Mono.Data.Sqlite;
 using JetBrains.Annotations;
 using UnityEngine;
 using UserData;
@@ -54,7 +59,7 @@ public class DataManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(this.gameObject);
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -73,8 +78,35 @@ public class DataManager : MonoBehaviour
             var gameObj = new GameObject();
             gameObj.name = "DataManager";
             instance = gameObj.AddComponent<DataManager>();
+
+            string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+            Debug.Log(crebas);
+
+            IDbConnection con = instance.OpenConnection();
+            instance.ExecuteQuery(con, crebas);
+            instance.CloseConnection(con);
+
             DontDestroyOnLoad(gameObj);
         }
+    }
+
+    // TODO: think of a better solution for this mess
+    private IDbConnection OpenConnection(string dbUri = "URI=file:koni.sqlite") {
+        IDbConnection dbConnection = new SqliteConnection(dbUri);
+        dbConnection.Open();
+        return dbConnection;
+    }
+
+    private void CloseConnection(IDbConnection con) {
+        con.Close();
+    }
+
+    private IDataReader ExecuteQuery(IDbConnection con, string query) {
+        IDbCommand command = con.CreateCommand();
+        command.CommandText = query;
+        IDataReader dataReader = command.ExecuteReader();
+
+        return dataReader;
     }
 
     /// <summary>
@@ -85,13 +117,27 @@ public class DataManager : MonoBehaviour
     /// <param name="password">Password (not encrypted) of the new User</param>
     /// <returns>If a new User is created, true is returned. If the new User can't be created,
     /// either due to a DataBase failure or an invalid input, false is returned</returns>
-    public bool CreateUser(String username, String password)
+    public bool CreateUser(string username, string password)
     {
         //TODO: check if username is valid and currently unused. If success write User in the DataBase and return User as Object
         Debug.Log($"CreateUser({username}, {password})");
+        bool creationSuccess = false;
 
-        currentUser = null;
-        return false;
+        IDbConnection con = OpenConnection();
+
+        try
+        {    
+            ExecuteQuery(con, $@"
+                INSERT INTO user (username, password, privilege)
+                VALUES ('{new SecureString(username)}', '{new SecureString(password)}', 2);
+            ");
+        } catch (SqliteException exp) {
+            Debug.LogWarning(exp.Message);
+        }
+
+        CloseConnection(con);
+
+        return creationSuccess;
     }
     
     /// <summary>
@@ -102,12 +148,81 @@ public class DataManager : MonoBehaviour
     /// <param name="password">Password (not encrypted) of the User</param>
     /// <returns>If the username and password (encrypted) match to a DataBase entry, true is returned.
     /// If the User can't be retrieved from the DataBase, false is returned</returns>
-    public bool LogInUser(String username, String password)
+    public bool LogInUser(string username, string password)
     {
-        //TODO: check if username is in DataBase. If so, check that password is valid. If valid return User, if invalid return null
         Debug.Log($"LogInUser({username}, {password})");
+
         currentUser = null;
-        return false;
+        bool loginSuccess = false;
+
+        IDbConnection con = OpenConnection();
+        IDataReader result = ExecuteQuery(con, $@"
+            SELECT password, privilege
+            FROM user
+            WHERE user.username = '{new SecureString(username)}';
+        ");
+
+        if(result.Read())
+        {
+            SecureString hashedPw = new SecureString(result.GetString(0), true);
+            int privilege = result.GetInt16(1);
+            loginSuccess = hashedPw.CheckString(password);
+            if(loginSuccess)
+            {
+                currentUser = new User(username, password, privilege);
+                FetchUserSurgeries();
+            }
+        } 
+
+        if(loginSuccess)
+        {
+            Debug.Log($"Login of user {username} succeeded");
+        } else {
+            Debug.LogWarning($"Login of user {username} failed");
+        }
+
+        CloseConnection(con);
+        return loginSuccess;
+    }
+
+    private List<Surgery> FetchSurgeries(string query, bool useDBname = false) {
+        List<Surgery> surgeryList = new List<Surgery>();
+
+        IDbConnection con = OpenConnection();
+        IDataReader result = ExecuteQuery(con, query);
+
+        while(result.Read()) {
+            string name = useDBname
+                ? result.GetString(4)
+                : currentUser.Clearname;
+            surgeryList.Add(
+                new Surgery(result.GetInt16(0), name, false, result.GetFloat(1), result.GetInt16(2), result.GetFloat(3))
+            );
+        }
+
+        CloseConnection(con);
+        return surgeryList;
+    }
+
+    private bool FetchUserSurgeries() {
+        bool fetchSuccessfull = false;
+
+        if(currentUser != null) {
+            List<Surgery> surgeries = FetchSurgeries($@"
+                SELECT surgeryid, depth, lletz, volume
+                FROM surgery
+                WHERE surgery.username = '{currentUser.Username}';
+            ");
+
+            foreach (var s in surgeries)
+            {
+                CurrentUser.AddSurgery(s);
+            }
+
+            fetchSuccessfull = true;
+        }
+
+        return fetchSuccessfull;
     }
     
     /// <summary>
@@ -132,8 +247,8 @@ public class DataManager : MonoBehaviour
     }
 
     /// <summary>
-    /// <c>Shutdown</c> is used to graceful shutdown the system.
-    /// The data of the actual data is written into the Database.
+    /// <c>Shutdown</c> is used to gracefully shutdown the system.
+    /// The data of the actual data is datad into the Database.
     /// The data that needs to be written is detected using the "needsUpdate"-flag.
     /// </summary>
     public void Shutdown()
@@ -148,18 +263,31 @@ public class DataManager : MonoBehaviour
     /// <returns>true if update succeed, false if not</returns>
     public bool WriteCurrentUser()
     {
+        Debug.Log($"LogOutUser()");
+        bool writeSuccess = false;
+
         if (currentUser != null && currentUser.Privileges != User.UserPrivileges.Guest)
         {
-            Debug.Log($"LogOutUser()");
-            
             //TODO: write all tagged values into the database (needsUpdate==true)
+            // at the moment, we think that only new surgeries are written to DB
+            string query = $@"INSERT INTO surgery (username, depth, lletz, contacttime, volume) VALUES ";
+            query += string.Join(", ", currentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
+            query += ";";
+
+            // Debug.Log(query);
+
+            try
+            {
+                IDbConnection con = OpenConnection();
+                ExecuteQuery(con, query);
+                CloseConnection(con);
+            }
+            catch (SqliteException) {};
             
-            return false;
+            currentUser = null;
+            writeSuccess =  true;
         }
-        else
-        {
-            return false;
-        }
+        return writeSuccess;
     }
 
     /// <summary>
@@ -175,8 +303,24 @@ public class DataManager : MonoBehaviour
             Debug.Log($"GetAllUsers()");
             
             //TODO: get all Users from the DataBase
+            List<User> userList = new ();
+
+            IDbConnection con = OpenConnection();
             
-            return new List<User>();
+            IDataReader result = ExecuteQuery(con, $@"
+                SELECT username privilage
+                FROM user;
+            ");
+
+            while(result.Read()) {
+                userList.Append(
+                    new User(result.GetString(0), "****", result.GetInt16(0))
+                );
+            }
+
+            CloseConnection(con);
+
+            return userList;
         }
         else
         {
@@ -192,16 +336,12 @@ public class DataManager : MonoBehaviour
     [CanBeNull]
     public List<Surgery> GetAllSurgeries()
     {
-        if (currentUser?.Privileges == User.UserPrivileges.Admin)
-        {
-            //TODO: get all Surgeries from the DataBase
-            
-            return new List<Surgery>();
-        }
-        else
-        {
-            return null;
-        }
+        return currentUser?.Privileges == User.UserPrivileges.Admin
+            ? FetchSurgeries($@"
+                SELECT surgeryid, depth, lletz, volume, username
+                FROM surgery
+                ORDER BY username;", true)
+            : null;
     }
 
     /// <summary>
@@ -212,7 +352,13 @@ public class DataManager : MonoBehaviour
     public List<Surgery> GetBestSurgeries(int amount)
     {
         //TODO: get the Surgeries with the best Score(??) from the DataBase. amount is used to limit the results.
-        return new List<Surgery>();
+        return FetchSurgeries($@"
+            SELECT surgeryid, depth, lletz, volume
+            FROM surgery
+            WHERE surgery.username = '{currentUser.Username}';
+            ORDER BY lletz DESC
+            LIMIT {amount};
+        ");
     }
 
     /// <summary>
@@ -222,10 +368,12 @@ public class DataManager : MonoBehaviour
     /// <param name="user">User that surgeries should be exported</param>
     /// <param name="path">Path of the desired output-file</param>
     /// <returns>true if the export succeed, false if not</returns>
-    public bool ExportUserStats(User user, String path)
+    public bool ExportUserStats(User user, string path)
     {
         //TODO: export all Surgeries as Excel
         Debug.Log($"ExportUserStats({user.Username}, {path})");
+
+        
         return true;
     }
     
@@ -234,13 +382,57 @@ public class DataManager : MonoBehaviour
     /// </summary>
     /// <param name="path">Path of the desired output-file</param>
     /// <returns>true if the export succeed, false if not</returns>
-    public bool ExportAllStats(String path)
+    public bool ExportAllStats(string path = "surgeries.csv")
     {
         if (currentUser?.Privileges == User.UserPrivileges.Admin)
         {
             //TODO: export all Surgeries as Excel
             
             Debug.Log($"ExportAllStats({path})");
+
+            string[] emojiAnimal = {
+                "🐉", "🐱", "🐳", "🦀", "🦖", "🦋", "🐛", "🐜",
+                "🐝", "🐢", "🐶", "🦎", "🐍", "🦈", "🐚", "🦭",
+                "🦜", "🐧", "🦉", "🐦", "🐙", "🐙", "🦗", "🐞",
+            };
+
+            string[] emojiPlant = {
+                "🌸", "💮", "🪷", "🏵️", "🌵", "🪻", "🌺", "🏝️",
+                "🗻", "🫛", "🍒", "🥥", "🥝", "🫐", "🍈", "🍍",
+                "🍊", "🫑", "🌽", "🥕", "🍏", "🌶️", "🍇", "🥑",
+            };
+
+            List<Surgery> surgeries = GetAllSurgeries();
+            System.Random random = new System.Random();
+            List<int> choices = new ();
+            Dictionary<string, string> nameMap = new Dictionary<string, string>();
+
+            foreach(var n in surgeries.Select(x => x.Username).Distinct().ToList())
+            {
+                int animal, plant;
+                do
+                {
+                    animal = random.Next(0, 24);
+                    plant = random.Next(0, 24);
+                } while (choices.Contains(animal + plant * 2));
+                choices.Add(animal + plant * 2);
+                
+                nameMap.Add(n, emojiPlant[plant] + emojiAnimal[animal]);
+            }
+
+
+            string docPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
+            string data = "username, depth, lletz, contacttime, volume\n";
+            data += string.Join("\n", surgeries.Select(x => x.ToCSV(nameMap[x.Username])));
+
+            Debug.Log(data);
+
+            using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, path)))
+            {
+                outputFile.Write(data);
+            }
+
             return true;
         }
         else

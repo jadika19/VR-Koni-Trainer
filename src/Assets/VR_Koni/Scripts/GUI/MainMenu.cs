@@ -11,13 +11,18 @@ namespace VR_Koni
         [SerializeField] private Button buttonLogout;
         [SerializeField] private Button buttonQuitApplication;
 
-        void Start()
+        private void Start()
         {
             buttonNewGame.onClick.AddListener(delegate { GUIPresenter.Instance.LoadGameScene(); });
             buttonAllStatistics.onClick.AddListener(delegate { GUIPresenter.Instance.ShowAllStatisticsMenu(); });
             buttonSettings.onClick.AddListener(delegate { GUIPresenter.Instance.ShowSettingsMenu(); });
-            buttonLogout.onClick.AddListener(delegate { GUIPresenter.Instance.LoadLoginScene(); });
+            buttonLogout.onClick.AddListener(LogoutUser);
             buttonQuitApplication.onClick.AddListener(Application.Quit);
+        }
+
+        private void LogoutUser() {
+            DataManager.Instance.LogOutUser();
+            GUIPresenter.Instance.LoadLoginScene();
         }
     }
 }

@@ -2778,8 +2778,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db93024869be41ea6b559da8908aeeec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inputUsername: {fileID: 2025517320938641313}
-  inputPassword: {fileID: 623213310275984519}
+  inputUsername: {fileID: 2928529999794787698}
+  inputPassword: {fileID: 7007685772277231402}
   buttonLogin: {fileID: 7069828454445136020}
   buttonQuitApplication: {fileID: 4142395951566800332}
 --- !u!1 &3343307239713959911
