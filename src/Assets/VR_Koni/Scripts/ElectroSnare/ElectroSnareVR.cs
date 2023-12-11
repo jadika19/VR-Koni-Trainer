@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Valve.VR;
 using Valve.VR.InteractionSystem;
+using VR_Koni.Helper;
 using Color = UnityEngine.Color;
 
 namespace VR_Koni.ElectroSnare
@@ -11,89 +12,95 @@ namespace VR_Koni.ElectroSnare
     {
 
         // ===== Events =====
-    
+
         public static event Action<float> onCuttingLengthChange;
 
         public static event Action<CuttingState> onChangingState;
 
-        public static event Action<CuttingState> onFirstTimeCutChanges; 
-    
+        public static event Action<CuttingState> onFirstTimeCutChanges;
+
         public static event Action<double> onVolumeChange;
 
-        public static event Action<bool> onWireStateChange; 
-    
-    
+        public static event Action<bool> onWireStateChange;
+
+
         // event for cutting
-        public static event Action<bool> onRayCastFire; 
+        public static event Action<bool> onRayCastFire;
 
         // ===== ===== =====
 
-    
-    
+
+
         // ===== SteamVR Input Actions =====
-    
+
         public SteamVR_Action_Boolean actionWireBoolean = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("elektroschlinge", "ActivateWire");
-    
+
         // ===== ===== =====
-    
-    
-    
+
+
+
         // ===== Serialized Fields =====
-    
+
         [Header("Name of Koni Object")]
         [Tooltip("Use this to decide wich object the Elektroschlinge should interact with")]
         [SerializeField]
         public String ObjectToHit = "koniUVEdited";
-    
+
         // const variables to differentiate the colours.
         [Header("Cancer Tissue Threshold Color")]
         [Tooltip("Use this to adjust the color for the colored cancer tissue")]
         [SerializeField]
-        public Color CancerTissueThresholdColor = new Color(0.95f, 0.95f, 0.95f); 
-    
+        public Color CancerTissueThresholdColor = new Color(0.95f, 0.95f, 0.95f);
+
         // this color is utilized as a default color to use the statemachine with
         [Header("Default no Hit Color")]
         [Tooltip("Use this to adjust the color if nothing is hit.")]
         [SerializeField]
         public Color DefaultNoHitColor = Color.black;
 
-        [Header("Cutting Color")] 
+        [Header("Cutting Color")]
         [Tooltip("Use this to adjust the color for the cuts")]
         [SerializeField]
         public Color cuttingColor = Color.green;
-    
+
         //TODO: make const and not serialized
-        [Header("Brush Size")] 
+        [Header("Brush Size")]
         [Tooltip("Use this to adjust the Brush size for the cut drawing")]
         [SerializeField]
         public int brushSize = 1;
-    
+
         // Parabola function: -1.5x^2 + 0x + 2
         [Header("Approximate Parabola of Wire")]
         public static readonly Polynomial WireParabola = new Polynomial(new List<float> { -1.5f, 0f, 2.0f });
-    
+
         // Integral 0.1x^3 + 0x^2 -9x + 0
         // currently not used
         //public static readonly Polynom WireParabolaIntegral = new Polynom(new List<float>{0.1f, 0f, 9f, 0f});
-    
+
         // ===== ===== =====
-    
+
         // Define the color thresholds for Area1 and Area2
         public Color cancerTissue = new Color(240 / 255f, 180 / 255f, 230 / 255f);
         public Color healthyTissue = new Color(200 / 255f, 130 / 255f, 180 / 255f);
-    
+
+        [SerializeField]
+        private AudioSourceFade contactFizzleSound;
+
+        [SerializeField]
+        private AudioSourceFade activeSlingSound;
+
         // ===== References to Components =====
-    
+
         // ref to own rigidbody
         private Rigidbody mRigidbody;
-    
+
         // ref to raycast position for wire depth detection
         private Transform mainRayCast;
-    
+
         // ref to left and right raycast positions
         private Transform leftRayCast;
         private Transform rightRayCast;
-    
+
         // ref to lower left and righ raycast positions
         private Transform leftRayCast_1;
         private Transform rightRayCast_1;
@@ -101,10 +108,10 @@ namespace VR_Koni.ElectroSnare
         private Transform rightRayCast_2;
         private Transform leftRayCast_3;
         private Transform rightRayCast_3;
-    
+
         // ref to wire top position
         private Transform wireTop;
-    
+
         // arrays to hold all raycasts. used to iterate through all raycasts for each side
         public List<Transform> leftRayCastList;
         public List<Transform> rightRayCastList;
@@ -112,13 +119,11 @@ namespace VR_Koni.ElectroSnare
         // ref to interactable script component (SteamVR origin)
         private Interactable interactable;
 
-    
-    
         // ===== ===== =====
-    
-    
+
+
         // ===== enums and struts =====
-    
+
         // Enum for cutting states
         public enum CuttingState
         {
@@ -126,7 +131,7 @@ namespace VR_Koni.ElectroSnare
             HealthyTissue,
             CancerTissue
         };
-    
+
         // struct to store CutInfo
         public struct CutInfo
         {
@@ -138,7 +143,7 @@ namespace VR_Koni.ElectroSnare
                 this.wireDepth = wireDepth;
                 this.wireTip = wireTip;
             }
-        
+
             // set default values
             public static CutInfo Default => new CutInfo(0.0f, new Vector3(0.0f,0.0f,0.0f));
         }
@@ -154,10 +159,10 @@ namespace VR_Koni.ElectroSnare
                 _leftHit = left;
                 _rightHit = right;
             }
-        
+
             public static RayCastPair Default => new RayCastPair(default, default);
         }
-    
+
         // struct to store Polynoms
         public struct Polynomial
         {
@@ -175,89 +180,89 @@ namespace VR_Koni.ElectroSnare
                 return coefficients[index];
             }
         }
-    
+
         // ===== ===== =====
-    
-    
-    
+
+
+
         // ===== private Variables =====
-    
+
         // CuttingDepth(LengthOfWire)
         private const float raylength = 0.0186f;
-    
+
         // minimumCutLength
         //private const float minCutLength = 0.01f;
 
         // variable to store current wireDepth
         private float wireDepth;
-    
+
         // bool to manage if the wire is activate or not.
         // Could be made into state machine
         private bool previousWireState = false;
         private bool isWireActive = false;
-    
+
         // Value to keep track of the current cutting state
         // previous state to keep track of the change
         // Could be made into state machine
         private CuttingState cuttingState = CuttingState.NonCutting;
         private CuttingState previousCuttingState = CuttingState.NonCutting;
-    
+
         // struct to store a raycast pair. used to determine where the cutting line between the left and right raycast should be
         private RayCastPair rayPair;
 
         // variable to store Texture to color - should be the texture of the Koni Object
         //private Texture2D textureToColor = null;
-    
+
         // TODO: public is not pretty, should be private. But other script nees it and access it again is more performant
         public RenderTexture textureToColor = null;
         private Texture2D textureToRead = null;
 
-        // 
+        //
         public Material canvasMaterial;
         public Transform cervixTransform;
-    
+
         public Mesh canvasMesh;
-    
+
         public MeshRenderer canvasMeshRenderer;
 
         private Renderer koniRenderer;
 
         public ComputeShader computeShader;
-    
+
         private int kernelID;
 
         public List<Vector2> allDrawnPixel;
         public List<RaycastHit> allLeftHits;
         public List<RaycastHit> allRightHits;
         public Dictionary<Vector2, RaycastHit> hullRaycastHits;
-    
+
 
         // structs and bool to store position Vectors for area calculations
         private bool storeFirstPosPair = true;
         private CutInfo cutInfo1;
         private CutInfo cutInfo2;
-    
-    
+
+
         private double completeVolume = 0;  // this is used
-    
+
         //private RayCastPair firstVolumeCut;
         //private RayCastPair secondVolumeCut;
 
         // list to store wiretop positions
         //private List<float> wireDepthList = new List<float>();
-    
+
         // ===== ===== =====
-    
-    
+
+
         // Needed for cutting
         public RaycastHit currentLeftHit;
         public RaycastHit currentRightHit;
 
         public int currentLeftHitIndex = -1;
         public int currentRightHitIndex = -1;
-    
 
-    
+
+
 
         // ===== Unity Methods =====
 
@@ -274,13 +279,13 @@ namespace VR_Koni.ElectroSnare
         {
             //Fetch the Rigidbody from the GameObject with this script attached
             mRigidbody = GetComponent<Rigidbody>();
-        
+
             // Find raycast origin component to use its position later
             mainRayCast = transform.Find("RayCastOrigin");
 
             // init raycasts and fill lists
             InitRayCasts();
-        
+
             // Fetch Interactable Component. Used to manage button inputs
             interactable = GetComponent<Interactable>();
 
@@ -292,17 +297,17 @@ namespace VR_Koni.ElectroSnare
         {
             // call function to manage the wire state. This is in Update because it uses SteamVR input system
             ManageWireState();
-        
+
             MainActionLoop();
         }
-    
+
         // Executed at a specific rate defined in the editor. Dependent on the Physics Manager
         // WARNING: DO NOT TRY TO CHANGE THE PHYSICS SPEED! IT WILL LEAD TO NOTHING BUT PAIN!!!
         private void FixedUpdate()
         {
-       
+
         }
-    
+
 
         /// <summary>
         /// OnCollisionEnter calls when this collider collides with another collider.
@@ -317,7 +322,7 @@ namespace VR_Koni.ElectroSnare
             mRigidbody.MoveRotation(mRigidbody.rotation);
             mRigidbody.isKinematic = true;
         }
-    
+
         /// <summary>
         /// OnCollisionEnter calls when this collider exits the collision with another collider.
         /// The setting of the MovePosition and MoveRotation and isKinematic is done to essentially stop the object from
@@ -326,18 +331,18 @@ namespace VR_Koni.ElectroSnare
         /// </summary>
         /// <param name="other"></param>
         private void OnCollisionExit(Collision other)
-        {   
+        {
             mRigidbody.isKinematic = false;
             mRigidbody.MovePosition(mRigidbody.position);
             mRigidbody.MoveRotation(mRigidbody.rotation);
         }
 
         // ===== ===== =====
-    
-    
-    
+
+
+
         // ===== Main Loops, State Machines =====
-    
+
         /// <summary>
         /// This is the main loop for the whole script.
         /// Essentially, it tries to detect the Koni Object. If this is successful, the wirelength, volume, time and other
@@ -353,8 +358,8 @@ namespace VR_Koni.ElectroSnare
 
                 return;
             }
-        
-            // get raycast hit of middle point of the instrument. 
+
+            // get raycast hit of middle point of the instrument.
             RaycastHit hit;
             if (Physics.Raycast(mainRayCast.position, mainRayCast.TransformDirection(Vector3.forward), out hit, raylength))
             {
@@ -364,32 +369,32 @@ namespace VR_Koni.ElectroSnare
                     // set textureToColor and textureToRead
                     if (textureToColor == null || textureToRead == null)
                         SetTextures(hit);
-                
+
                     // get wire depth
                     wireDepth = CalculateWireDepth(hit);
-            
+
                     // invoke events to notify UI/GameManager
                     onCuttingLengthChange?.Invoke(wireDepth);
-            
+
                     // fire all raycasts and fill the two lists of hits
                     RayCastPair rayCastPair = FireRayCasts();
 
-                    // define color from the two hits from the side of the wire. only returns healthy when both sides 
+                    // define color from the two hits from the side of the wire. only returns healthy when both sides
                     // are in the health zone
                     Color color = RecognizeColorHitsDebug(rayCastPair);
-                
+
                     // recognizes the color that the raycast is hitting. If no collision occurs, it returns the defaultnohitcolor
                     // method to check for debug textures (clear white)
                     //Color color = RecognizeColorHit(ref hit);
                     // method to check for realistic textures
                     //Color color = RecognizeColorHitArea(ref hit, 2);
-            
+
                     // setting the state
                     SetCuttingStateByColorDebugging(color);
-                   
+
                     // Calculate Area. To do this we do the following:
                     // Every X Seconds, the points of the middle RayCastHit and the WireTip are Stored in a List
-                    // When enough points are in the List to from a Trapez, we can calculate the area of the trapez and 
+                    // When enough points are in the List to from a Trapez, we can calculate the area of the trapez and
                     // multiply it with the area of the wire. To calculate the area of the wire, we take the middle value of the
                     // two hits from the mainraycast as m of a straight line and intersect it with the static wire parabole
 
@@ -398,7 +403,7 @@ namespace VR_Koni.ElectroSnare
                         // calc volume between between two "hits" and add it to the sum
                         double tempVolume = CalcCorrectVolume(wireDepth, wireTop);
                         completeVolume += tempVolume;
-                    
+
                         // fire volume change event for UI
                         onVolumeChange?.Invoke(completeVolume);
 
@@ -411,14 +416,14 @@ namespace VR_Koni.ElectroSnare
             {
                 // set state to the default when no hit is detected
                 SetCuttingStateByColorDebugging(DefaultNoHitColor);
-            
+
                 wireDepth = 0;
-            
+
                 // ivoke events to notify UI/GameManager
                 onCuttingLengthChange?.Invoke(wireDepth);
             }
         }
-    
+
         /// <summary>
         /// Method to manage the state of the wire (On or Off) via the SteamVR input System
         /// </summary>
@@ -428,16 +433,26 @@ namespace VR_Koni.ElectroSnare
             {
                 SteamVR_Input_Sources hand = interactable.attachedToHand.handType;
                 isWireActive = Input.GetKey(KeyCode.Space) ? true : actionWireBoolean.GetState(hand);
-            
+
                 if (isWireActive != previousWireState)
                 {
                     // fire event that the wire was activated or not
                     onWireStateChange?.Invoke(isWireActive);
+
+                    if (isWireActive)
+                        activeSlingSound.Play();
+                    else
+                        activeSlingSound.Stop();
                 }
                 previousWireState = isWireActive;
             }
+            else
+            {
+                if (activeSlingSound.IsPlaying)
+                    activeSlingSound.Stop();
+            }
         }
-    
+
         /// <summary>
         /// STATE MACHINE Cutting State
         /// Set the cutting state by comparing input color to CancerTissueThresholdColor
@@ -458,7 +473,7 @@ namespace VR_Koni.ElectroSnare
             {
                 cuttingState = CuttingState.CancerTissue;
             }
-            else if (raycastHitColor == cuttingColor) 
+            else if (raycastHitColor == cuttingColor)
             {
                 cuttingState = CuttingState.CancerTissue;
             }
@@ -468,11 +483,11 @@ namespace VR_Koni.ElectroSnare
             }
 
             onChangingState?.Invoke(cuttingState);
-        
+
             // check the previous state
             ManageStateChange();
         }
-    
+
         /// <summary>
         /// STATE MACHINE Cutting State
         /// Set the cutting state by comparing input color to CancerTissueThresholdColor
@@ -487,7 +502,7 @@ namespace VR_Koni.ElectroSnare
             // Calculate the color difference between the given color and the thresholds
             var cancerTissueDifference = ColorDifference(raycastHitColor, cancerTissue);
             var healthyTissueDifference = ColorDifference(raycastHitColor, healthyTissue);
-        
+
             // set current(new) CuttingState
             if (raycastHitColor == DefaultNoHitColor)
             {
@@ -507,12 +522,12 @@ namespace VR_Koni.ElectroSnare
             }
 
             onChangingState?.Invoke(cuttingState);
-        
+
             // check the previous state
             ManageStateChange();
-       
+
         }
-    
+
         /// <summary>
         /// Method to check the change for the STATE MACHINE Cutting State
         /// </summary>
@@ -532,15 +547,23 @@ namespace VR_Koni.ElectroSnare
                 // send event
                 onFirstTimeCutChanges?.Invoke(cuttingState);
             }
-        
-            // set previousCuttingState to current State for next comparison    
+
+            if (cuttingState != previousCuttingState)
+            {
+                if (cuttingState != CuttingState.NonCutting)
+                    contactFizzleSound.Play();
+                else
+                    contactFizzleSound.Stop();
+            }
+
+            // set previousCuttingState to current State for next comparison
             previousCuttingState = cuttingState;
         }
-    
+
         // ===== ===== =====
 
-    
-    
+
+
         // ===== RayCasts =====
 
         private void InitRayCasts()
@@ -552,27 +575,27 @@ namespace VR_Koni.ElectroSnare
             // Find additional raycasts
             leftRayCast_1 = transform.Find("RayCastLineLeft_1");
             rightRayCast_1 = transform.Find("RayCastLineRight_1");
-        
+
             leftRayCast_2= transform.Find("RayCastLineLeft_2");
             rightRayCast_2= transform.Find("RayCastLineRight_2");
-        
+
             leftRayCast_3= transform.Find("RayCastLineLeft_3");
             rightRayCast_3= transform.Find("RayCastLineRight_3");
-        
+
             // Find wireTop transform
             wireTop = transform.Find("WireTop");
-        
+
             // init lists
             leftRayCastList = new List<Transform>();
             rightRayCastList = new List<Transform>();
-        
+
             // fill lists
             leftRayCastList.Add(leftRayCast);
             leftRayCastList.Add(leftRayCast_1);
             leftRayCastList.Add(leftRayCast_2);
             leftRayCastList.Add(leftRayCast_3);
             leftRayCastList.Add(wireTop);
-        
+
             rightRayCastList.Add(rightRayCast);
             rightRayCastList.Add(rightRayCast_1);
             rightRayCastList.Add(rightRayCast_2);
@@ -591,7 +614,7 @@ namespace VR_Koni.ElectroSnare
 
             canvasMesh = hit.collider.GetComponent<MeshFilter>().mesh;
             canvasMesh.MarkDynamic();
-        
+
             koniRenderer = hit.collider.GetComponent<Renderer>();
             canvasMaterial = rend.material;
 
@@ -599,7 +622,7 @@ namespace VR_Koni.ElectroSnare
 
             //Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
             Texture2D tex = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
-        
+
             RenderTexture tex2 = rend.sharedMaterial.GetTexture("_SecondTex") as RenderTexture;
 
             textureToRead = tex;
@@ -608,9 +631,9 @@ namespace VR_Koni.ElectroSnare
             // setting the input texture for the compute shader coloring the cut itself
             computeShader.SetTexture(kernelID, "InputTexture", tex2);
         }
-    
-    
-    
+
+
+
         /// <summary>
         /// Method to fire all raycasts from the side of the wire.
         /// Returns one hit for the right side and one hit for the left side.
@@ -622,7 +645,7 @@ namespace VR_Koni.ElectroSnare
 
             bool rh = false;
             bool lh = false;
-        
+
             // Left raycasts
             for ( int leftHitIndex = leftRayCastList.Count - 1; leftHitIndex > 0; leftHitIndex--)
             {
@@ -631,7 +654,7 @@ namespace VR_Koni.ElectroSnare
 
                 var currentPos = currentRayCast.position;
                 var nextPos = nextRayCast.position;
-            
+
                 Vector3 direction = (nextPos - currentPos).normalized;
                 float distance = Vector3.Distance(currentPos, nextPos);
 
@@ -639,11 +662,11 @@ namespace VR_Koni.ElectroSnare
                 if (Physics.Raycast(currentPos, direction, out hit, distance))
                 {
                     rayCastPair._leftHit = hit;
-                
+
                     // TODO: cleaner way to send hit to CuttingAndGeneration
                     currentLeftHit = hit;
                     currentLeftHitIndex = leftHitIndex;
-                
+
                     lh = true;
                 }
             }
@@ -656,7 +679,7 @@ namespace VR_Koni.ElectroSnare
 
                 var currentPos = currentRayCast.position;
                 var nextPos = nextRayCast.position;
-            
+
                 Vector3 direction = (nextPos - currentPos).normalized;
                 float distance = Vector3.Distance(currentPos, nextPos);
 
@@ -664,30 +687,30 @@ namespace VR_Koni.ElectroSnare
                 if (Physics.Raycast(currentPos, direction, out hit, distance))
                 {
                     rayCastPair._rightHit = hit;
-                
+
                     // TODO: cleaner way to send hit to CuttingAndGeneration
                     currentRightHit = hit;
                     currentRightHitIndex = rightHitIndex;
-                
+
                     rh = true;
                 }
             }
 
             // for cutting
-            if (lh && rh) 
+            if (lh && rh)
                 onRayCastFire?.Invoke(true);
-        
+
             return rayCastPair;
         }
-    
+
         // ===== ===== =====
 
-    
-    
+
+
         // ===== Color Detection, Drawing of Cuts, Pixeloperations =====
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         private Color RecognizeColorHitsDebug(RayCastPair raycastPair)
@@ -695,7 +718,7 @@ namespace VR_Koni.ElectroSnare
             // test left hit:
             Vector2 leftpixelUV = raycastPair._leftHit.textureCoord;
             Color leftColor = textureToRead.GetPixel(Mathf.FloorToInt(leftpixelUV.x * textureToRead.width), Mathf.FloorToInt(leftpixelUV.y * textureToRead.height));
-        
+
             // test right hit:
             Vector2 rightpixelUV = raycastPair._rightHit.textureCoord;
             Color rightColor = textureToRead.GetPixel(Mathf.FloorToInt(rightpixelUV.x * textureToRead.width), Mathf.FloorToInt(rightpixelUV.y * textureToRead.height));
@@ -717,18 +740,18 @@ namespace VR_Koni.ElectroSnare
             {
                 return CancerTissueThresholdColor;
             }
-        
+
             if (leftColor == DefaultNoHitColor || rightColor == DefaultNoHitColor)
                 return DefaultNoHitColor;
-        
+
             return DefaultNoHitColor;
         }
 
-    
-    
-    
-    
-    
+
+
+
+
+
         /// <summary>
         /// returns color based on texel color of raycasthit
         /// </summary>
@@ -738,21 +761,21 @@ namespace VR_Koni.ElectroSnare
         {
             MeshCollider meshCollider = hit.collider as MeshCollider;
             Renderer rend = hit.collider.GetComponent<MeshRenderer>();
-            
+
             if (rend == null || rend.sharedMaterial == null || rend.sharedMaterial.mainTexture == null || meshCollider == null)
                 return DefaultNoHitColor;
-            
+
             Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
             Vector2 pixelUV = hit.textureCoord;
-            
+
             // tiling and color
             //Vector2 tiling = rend.sharedMaterial.mainTextureScale;
-        
+
             Color color = tex.GetPixel(Mathf.FloorToInt(pixelUV.x * tex.width), Mathf.FloorToInt(pixelUV.y * tex.height));
-        
+
             return color;
         }
-    
+
         /// <summary>
         /// This Method estimates the average color around a RayCast Hit. This is used to estimate if the hit is
         /// in the cancer are or the healthy tissue.
@@ -765,17 +788,17 @@ namespace VR_Koni.ElectroSnare
         {
             MeshCollider meshCollider = hit.collider as MeshCollider;
             Renderer rend = hit.collider.GetComponent<MeshRenderer>();
-            
+
             if (rend == null || rend.sharedMaterial == null || rend.sharedMaterial.mainTexture == null || meshCollider == null)
                 return DefaultNoHitColor;
-            
+
             Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
             Vector2 pixelUV = hit.textureCoord;
-            
+
             // Calculate the texture coordinates within the radius
             float texCoordX = pixelUV.x * tex.width;
             float texCoordY = pixelUV.y * tex.height;
-        
+
             // Calculate the min and max bounds for sampling within the radius
             int startX = Mathf.FloorToInt(texCoordX - radius);
             int endX = Mathf.CeilToInt(texCoordX + radius);
@@ -814,25 +837,25 @@ namespace VR_Koni.ElectroSnare
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="rayCastPair"></param>
         private void DrawHits(RayCastPair rayCastPair)
         {
             DrawHit(rayCastPair._leftHit);
             DrawHit(rayCastPair._rightHit);
-        
+
             // store hit information for adding vertices in CuttingAndGeneration
             allLeftHits.Add(rayCastPair._leftHit);
             allRightHits.Add(rayCastPair._rightHit);
-        
+
             canvasMaterial.SetTexture("_SecondTex", textureToColor);
         }
-    
+
         private void DrawHit(RaycastHit hit)
         {
             Vector2 pixelUV = hit.textureCoord;
-        
+
             pixelUV.x *= textureToColor.width;
             pixelUV.y *= textureToColor.height;
 
@@ -860,37 +883,37 @@ namespace VR_Koni.ElectroSnare
 
             // determine size for creating the Compute Buffer
             int numberOfUVs = uvCoordinates.Count;
-        
+
         /*
             // put into dict for later usage
             if (!hullRaycastHits.ContainsKey(pixelUV))
             {
                 hullRaycastHits.Add(pixelUV, hit);
-            
+
                 // add uvs to allDrawnPixels for calc GiftWrapping in CuttingAndGenerationClass
                 allDrawnPixel.AddRange(uvCoordinates);
             }
         */
-        
+
             uvCoordinates.ToArray();
-        
+
             // Set the UV coordinates as a ComputeBuffer
             ComputeBuffer uvBuffer = new ComputeBuffer(numberOfUVs, sizeof(float) * 2);
             uvBuffer.SetData(uvCoordinates);
             computeShader.SetBuffer(kernelID, "UVBuffer", uvBuffer);
-        
+
             // Set the dimensions of the texture
             computeShader.SetInts("textureDimensions", textureToColor.width, textureToColor.height);
-        
+
             // Dispatch the compute shader
             computeShader.Dispatch(kernelID, numberOfUVs, 1, 1);
-        
+
             // Release the resources
             uvBuffer.Release();
         }
-    
-    
-    
+
+
+
         /// <summary>
         /// Method to differentiate between two colors and get the difference
         /// </summary>
@@ -908,13 +931,13 @@ namespace VR_Koni.ElectroSnare
 
             return difference;
         }
-    
+
         // ===== ===== =====
-    
-    
-    
+
+
+
         // ===== Statistical Calculations =====
-    
+
         /// <summary>
         /// Calculates the cutting length of the wire after a hit
         /// </summary>
@@ -924,21 +947,21 @@ namespace VR_Koni.ElectroSnare
         {
             // get normal of hit
             Vector3 hitNormal = hit.normal;
-            
+
             // get angle between vectors
             float angle = Vector3.Angle(transform.forward * -1, hitNormal);
-            
+
             // get distance of hitpoint
             float hitpointDistance = hit.distance;
-            
+
             // calc actual depth of wire
             float currentWireDepth = raylength - hitpointDistance;
 
             return currentWireDepth;
         }
-    
-    
-    
+
+
+
         /// <summary>
         /// This calculates the integral limites (intersecions) of a parabola and a line
         /// the limits are changed as ref
@@ -963,7 +986,7 @@ namespace VR_Koni.ElectroSnare
 
             if (discriminant > 0f)
             {
-                // two points 
+                // two points
                 // x = (-b +- sqrt(D)) / 2a
                 double x1 = (-b + Math.Sqrt(discriminant)) / (2f * a);
                 double x2 = (-b - Math.Sqrt(discriminant)) / (2f * a);
@@ -1007,8 +1030,8 @@ namespace VR_Koni.ElectroSnare
 
             return Math.Abs(area);
         }
-    
-    
+
+
 
         private void SetCutInfo(float wireDepth, Vector3 wireTopPos)
         {
@@ -1016,14 +1039,14 @@ namespace VR_Koni.ElectroSnare
             {
                 cutInfo1.wireDepth = wireDepth;
                 cutInfo1.wireTip = wireTopPos;
-            
+
                 storeFirstPosPair = false;
             }
             else
             {
                 cutInfo2.wireDepth = wireDepth;
                 cutInfo2.wireTip = wireTopPos;
-            
+
                 storeFirstPosPair = true;
             }
         }
@@ -1033,7 +1056,7 @@ namespace VR_Koni.ElectroSnare
         /// <summary>
         /// Parabola: -1.5x^2 + 0x + 2
         /// Line: mx + n: we consider a straight line,
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         private double CalcCorrectArea(float wireDepth)
@@ -1047,23 +1070,23 @@ namespace VR_Koni.ElectroSnare
             // calc area of wire
             double integrationLimit1 = 0;
             double integrationLimit2 = 0;
-        
+
             CalculateIntegralRangeQuadraticParabola(WireParabola, line, ref integrationLimit1, ref integrationLimit2);
-        
+
             // before calculating the area, "move" the parabola down to only calc the area between the line, not to the
             // x axis
-        
+
             //calc new c value:
             float newC = lineHeight;
-        
+
             // create adaptedParabola
             Polynomial adaptedParabola = new Polynomial(new List<float> { WireParabola.GetCoefficient(0), WireParabola.GetCoefficient(1), newC });
-        
+
             double wireArea = CalculateArea(adaptedParabola, integrationLimit1, integrationLimit2);
-        
+
             //Debug.Log("Limits: " + integrationLimit1.ToString() + ", " + integrationLimit2.ToString());
             //Debug.Log("Area: " + wireArea.ToString("F8"));
-        
+
             return wireArea;
         }
 
@@ -1075,7 +1098,7 @@ namespace VR_Koni.ElectroSnare
         {
             // set cutting info for current cut
             SetCutInfo(wireDepth, hitPos.position);
-        
+
             // check if both cuttingInfo structs are not default
             if (!EqualityComparer<CutInfo>.Default.Equals(cutInfo1, default(CutInfo)) &&
                 !EqualityComparer<CutInfo>.Default.Equals(cutInfo2, default(CutInfo)))
@@ -1083,7 +1106,7 @@ namespace VR_Koni.ElectroSnare
                 // calc area for each position
                 double area1 = CalcCorrectArea(cutInfo1.wireDepth);
                 double area2 = CalcCorrectArea(cutInfo2.wireDepth);
-            
+
                 // calc average
                 double averageArea = (area1 + area2) / 2;
 
@@ -1092,10 +1115,10 @@ namespace VR_Koni.ElectroSnare
 
                 // distance to mm
                 distance *= 100;
-            
+
                 // cacl volume with area x length
                 double volume = averageArea * distance;
-            
+
                 // return volume as mm^3
                 return volume;
             }
@@ -1104,7 +1127,7 @@ namespace VR_Koni.ElectroSnare
 
         private void OnDisable()
         {
-        
+
         }
     }
 }
