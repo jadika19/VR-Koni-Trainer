@@ -196,6 +196,9 @@ namespace Game.Utils.Triangulation
                 {
                     for (int j = 0; j < constrainedEdgeIndices[i].Count - 0; ++j)
                     {
+                        
+                        // this method can produce errors because of constraint points not inside any triangle
+                        
                         AddConstrainedEdgeToTriangulation(constrainedEdgeIndices[i][j], constrainedEdgeIndices[i][(j + 1) % constrainedEdgeIndices[i].Count]);
                     }
                 }
@@ -550,7 +553,12 @@ namespace Game.Utils.Triangulation
 
             // 5.3.1: Search for the triangle that contains the beginning of the new edge
             int triangleContainingA = m_triangleSet.FindTriangleThatContainsLineEndpoint(endpointAIndex, endpointBIndex);
-
+            
+            // Possible error: triangleContainingA can be -1, resulting in later Error in GetIntersectingEdges.
+            // cause of error: Point of constraint is outside of any existing triangle
+            
+            //Debug.Log("TriangleContaining: " + triangleContainingA);
+            
 
             // 5.3.2: Get all the triangle edges intersected by the constrained edge
             List<DelaunayTriangleEdge> intersectedTriangleEdges = new List<DelaunayTriangleEdge>();

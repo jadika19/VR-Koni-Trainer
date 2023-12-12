@@ -235,6 +235,9 @@ namespace Game.Utils.Triangulation
                 // For every edge, it gets the inner triangle that contains such edge
                 DelaunayTriangleEdge triangleEdge = FindTriangleThatContainsEdge(polygonOutline[i], polygonOutline[(i + 1) % polygonOutline.Count]);
 
+                if(triangleEdge.TriangleIndex == -1)
+                    Debug.LogWarning("found triangleIndex == -1");
+                
                 // A triangle may form a corner, with 2 consecutive outline edges. This avoids adding it twice
                 if(outputTrianglesInPolygon.Count > 0 &&
                    (outputTrianglesInPolygon[outputTrianglesInPolygon.Count - 1] == triangleEdge.TriangleIndex || // Is the last added triangle the same as current?
@@ -252,6 +255,9 @@ namespace Game.Utils.Triangulation
 
                 for (int j = 1; j < 3; ++j) // For the 2 adjacent triangles of the other 2 edges
                 {
+                    
+                    Debug.Log("size: " + m_adjacentTriangles.Count + " index: " + (triangleEdge.TriangleIndex * 3 + (triangleEdge.EdgeIndex + j) % 3));
+                    
                     int adjacentTriangle = m_adjacentTriangles[triangleEdge.TriangleIndex * 3 + (triangleEdge.EdgeIndex + j) % 3];
                     bool isAdjacentTriangleInOutline = false;
 
@@ -316,6 +322,8 @@ namespace Game.Utils.Triangulation
             bool isTriangleContainingBFound = false;
             int triangleIndex = startTriangle;
 
+            // possible Error: triangleIndex (thus startTriangle) can be -1. resulting in invalid indices
+            
             while (!isTriangleContainingBFound)
             {
                 //DrawTriangle(triangleIndex, Color.green);

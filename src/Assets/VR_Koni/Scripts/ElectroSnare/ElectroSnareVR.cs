@@ -214,6 +214,7 @@ public class ElectroSnareVR : MonoBehaviour
     private Texture2D textureToRead = null;
 
     // 
+    //public GameObject objectToCut;
     public Material canvasMaterial;
     public Transform cervixTransform;
     
@@ -362,6 +363,8 @@ public class ElectroSnareVR : MonoBehaviour
             // check if hit object is from type kubus
             if (hit.collider.gameObject.name == ObjectToHit)
             {
+                //objectToCut = hit.collider.gameObject;
+                
                 // set textureToColor and textureToRead
                 if (textureToColor == null || textureToRead == null)
                     SetTextures(hit);

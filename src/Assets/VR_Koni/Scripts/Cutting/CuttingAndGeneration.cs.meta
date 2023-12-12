@@ -3,7 +3,17 @@ guid: 68514050dd03ff245852a41a002e48a8
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - electroSnareVR: {instanceID: 0}
+  - dilationShader: {instanceID: 0}
+  - erosionShader: {instanceID: 0}
+  - splittingShader: {instanceID: 0}
+  - drawLines: {instanceID: 0}
+  - countingPixels: {instanceID: 0}
+  - separatedMeshPrefab: {instanceID: 0}
+  - cancerCellsObject: {instanceID: 0}
+  - cervixObject: {instanceID: 0}
+  - cutMaterial: {fileID: 2100000, guid: d114df39e6aa24e4bad08f0b0400ba75, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

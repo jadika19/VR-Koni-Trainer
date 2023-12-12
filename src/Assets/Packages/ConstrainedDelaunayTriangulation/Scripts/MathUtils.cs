@@ -36,7 +36,8 @@ namespace Game.Utils.Math
 			Vector2 aToB = (edgeEndpointB - edgeEndpointA).normalized; // Normalization is quite important to avoid precision loss!
 			Vector2 aToP = (point - edgeEndpointA).normalized;
 			Vector3 ab_x_p = Vector3.Cross(aToB, aToP);
-			return ab_x_p.z < -0.0001f; // Note: Due to extremely small negative values were causing wrong results, a tolerance is used instead of zero
+			//return ab_x_p.z < -0.0001f; // Note: Due to extremely small negative values were causing wrong results, a tolerance is used instead of zero
+			return ab_x_p.z < -0.01f; // custom tolerance
         }
 
 		/// <summary>
