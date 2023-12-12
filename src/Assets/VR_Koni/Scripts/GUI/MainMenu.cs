@@ -14,15 +14,15 @@ namespace VR_Koni
         private void Start()
         {
             buttonNewGame.onClick.AddListener(delegate { GUIPresenter.Instance.LoadGameScene(); });
-            buttonAllStatistics.onClick.AddListener(delegate { GUIPresenter.Instance.ShowAllStatisticsMenu(); });
-            buttonSettings.onClick.AddListener(delegate { GUIPresenter.Instance.ShowSettingsMenu(); });
+            //buttonAllStatistics.onClick.AddListener(delegate { GUIPresenter.Instance.ShowAllStatisticsMenu(); });
+            //buttonSettings.onClick.AddListener(delegate { GUIPresenter.Instance.ShowSettingsMenu(); });
             buttonLogout.onClick.AddListener(LogoutUser);
             buttonQuitApplication.onClick.AddListener(Application.Quit);
         }
 
         private void LogoutUser() {
             DataManager.Instance.LogOutUser();
-            GUIPresenter.Instance.LoadLoginScene();
+            //GUIPresenter.Instance.LoadLoginScene();
         }
     }
 }
