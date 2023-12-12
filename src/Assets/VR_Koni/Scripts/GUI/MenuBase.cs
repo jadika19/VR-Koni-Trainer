@@ -30,7 +30,7 @@ namespace VR_Koni
         {
             gameObject.SetActive(true);
             GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            GetComponent<CanvasScaler>().scaleFactor = 4.0f;
+            GetComponent<CanvasScaler>().scaleFactor = 1.0f;
         }
 
         public void ShowMenuIn3D()

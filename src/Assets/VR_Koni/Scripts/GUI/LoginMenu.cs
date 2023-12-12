@@ -27,7 +27,7 @@ namespace VR_Koni
                 // TODO: remove
                 u.AddSurgery(new Surgery(u));
                 u.AddSurgery(new Surgery(u));
-                GUIPresenter.Instance.ShowMainMenu();
+                //GUIPresenter.Instance.ShowMainMenu();
                 DataManager.Instance.ExportAllStats();
             } else {
                 DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text);
