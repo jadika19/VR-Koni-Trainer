@@ -25,9 +25,9 @@ public class DataManager : MonoBehaviour
             {
                 SetupInstance();
             }
-                
+
             Debug.Log("Instance requested");
-    
+
             return instance;
         }
     }
@@ -40,10 +40,10 @@ public class DataManager : MonoBehaviour
     }
 
     private float operationStartTime = 0f;
-    private float operationEndTime   = 0f;
-    private float contactTime        = 0f;
-    private double volume            = 0f;
-    
+    private float operationEndTime = 0f;
+    private float contactTime = 0f;
+    private double volume = 0f;
+
     public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
     private ExportDelegate exportStrategy;
 
@@ -51,7 +51,7 @@ public class DataManager : MonoBehaviour
     {
         set => exportStrategy = value;
     }
-    
+
     /// <summary>
     /// Constructor <c>DataManager</c> of DataManager is private to disable instantiating.
     /// </summary>
@@ -61,7 +61,7 @@ public class DataManager : MonoBehaviour
         //TODO: DataBase
         //dataBase = new DataBase();
     }
-    
+
     /// <summary>
     /// <c>Awake</c> ensures that there's only one instance of DataManager in the scene.
     /// DontDestroyOnLoad() ensures that the DataManager stays alive even when entering another scene.
@@ -78,7 +78,7 @@ public class DataManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    
+
     /// <summary>
     /// <c>SetupInstance</c> Instantiate a new instance into the scene.
     /// </summary>
@@ -103,17 +103,20 @@ public class DataManager : MonoBehaviour
     }
 
     // TODO: think of a better solution for this mess
-    private IDbConnection OpenConnection(string dbUri = "URI=file:koni.sqlite") {
+    private IDbConnection OpenConnection(string dbUri = "URI=file:koni.sqlite")
+    {
         IDbConnection dbConnection = new SqliteConnection(dbUri);
         dbConnection.Open();
         return dbConnection;
     }
 
-    private void CloseConnection(IDbConnection con) {
+    private void CloseConnection(IDbConnection con)
+    {
         con.Close();
     }
 
-    private IDataReader ExecuteQuery(IDbConnection con, string query) {
+    private IDataReader ExecuteQuery(IDbConnection con, string query)
+    {
         IDbCommand command = con.CreateCommand();
         command.CommandText = query;
         IDataReader dataReader = command.ExecuteReader();
@@ -135,18 +138,20 @@ public class DataManager : MonoBehaviour
         bool creationSuccess = false;
 
         try
-        {    
+        {
             IDbConnection con = OpenConnection();
 
             ExecuteQuery(con, $@"
                 INSERT INTO user (username, password, privilege)
-                VALUES ('{new SecureString(username)}', '{new SecureString(password)}', 2);
+                VALUES ('{new SecureString(username)}', '{new SecureString(password)}', 1);
             ");
 
             CloseConnection(con);
             creationSuccess = true;
 
-        } catch (SqliteException exp) {
+        }
+        catch (SqliteException exp)
+        {
             Debug.LogWarning(exp.Message);
         }
 
@@ -154,7 +159,7 @@ public class DataManager : MonoBehaviour
 
         return creationSuccess;
     }
-    
+
     /// <summary>
     /// <c>LogInUser</c> fetches an existing User from the DataBase.
     /// If the username or the password aren't correct, <c>LogInUser</c> returns false.
@@ -177,22 +182,24 @@ public class DataManager : MonoBehaviour
             WHERE user.username = '{new SecureString(username)}';
         ");
 
-        if(result.Read())
+        if (result.Read())
         {
             SecureString hashedPw = new SecureString(result.GetString(0), true);
             int privilege = result.GetInt16(1);
             loginSuccess = hashedPw.CheckString(password);
-            if(loginSuccess)
+            if (loginSuccess)
             {
                 currentUser = new User(username, password, privilege);
                 FetchUserSurgeries();
             }
-        } 
+        }
 
-        if(loginSuccess)
+        if (loginSuccess)
         {
             Debug.Log($"Login of user {username} succeeded");
-        } else {
+        }
+        else
+        {
             Debug.LogWarning($"Login of user {username} failed");
         }
 
@@ -200,13 +207,15 @@ public class DataManager : MonoBehaviour
         return loginSuccess;
     }
 
-    private List<Surgery> FetchSurgeries(string query, bool useDBname = false) {
+    private List<Surgery> FetchSurgeries(string query, bool useDBname = false)
+    {
         List<Surgery> surgeryList = new List<Surgery>();
 
         IDbConnection con = OpenConnection();
         IDataReader result = ExecuteQuery(con, query);
 
-        while(result.Read()) {
+        while (result.Read())
+        {
             string name = useDBname
                 ? result.GetString(0)
                 : currentUser.Clearname;
@@ -220,10 +229,12 @@ public class DataManager : MonoBehaviour
         return surgeryList;
     }
 
-    private bool FetchUserSurgeries() {
+    private bool FetchUserSurgeries()
+    {
         bool fetchSuccessfull = false;
 
-        if(currentUser != null) {
+        if (currentUser != null)
+        {
             List<Surgery> surgeries = FetchSurgeries($@"
                 SELECT {Surgery.SQLHeader()}
                 FROM surgery
@@ -241,7 +252,7 @@ public class DataManager : MonoBehaviour
 
         return fetchSuccessfull;
     }
-    
+
     /// <summary>
     /// <c>LogInGuest</c> enters the simulator with a guest-User.
     /// </summary>
@@ -299,11 +310,12 @@ public class DataManager : MonoBehaviour
                 ExecuteQuery(con, query);
                 CloseConnection(con);
             }
-            catch (SqliteException e) {
+            catch (SqliteException e)
+            {
                 Debug.LogError(e.Message);
             };
 
-            writeSuccess =  true;
+            writeSuccess = true;
         }
         return writeSuccess;
     }
@@ -319,18 +331,19 @@ public class DataManager : MonoBehaviour
         if (currentUser?.Privileges == User.UserPrivileges.Admin)
         {
             Debug.Log($"GetAllUsers()");
-            
+
             //TODO: get all Users from the DataBase
-            List<User> userList = new ();
+            List<User> userList = new();
 
             IDbConnection con = OpenConnection();
-            
+
             IDataReader result = ExecuteQuery(con, $@"
                 SELECT username privilage
                 FROM user;
             ");
 
-            while(result.Read()) {
+            while (result.Read())
+            {
                 userList.Append(
                     new User(result.GetString(0), "****", result.GetInt16(0))
                 );
@@ -391,10 +404,10 @@ public class DataManager : MonoBehaviour
         //TODO: export all Surgeries as Excel
         Debug.Log($"ExportUserStats({user.Username}, {path})");
 
-        
+
         return true;
     }
-    
+
     /// <summary>
     /// <c>ExportAllStats</c> exports all stats (surgeries) that are stored in the DataBase into a file. This functionality is only available for Users with admin-privileges!
     /// </summary>
@@ -405,17 +418,17 @@ public class DataManager : MonoBehaviour
         if (currentUser?.Privileges == User.UserPrivileges.Admin)
         {
             List<Surgery> surgeries = GetAllSurgeries();
-            
+
             //Export as Excel
             exportStrategy = ExportExcel.Export;
             exportStrategy(surgeries, path);
-            
+
             //Export as .csv
             exportStrategy = ExportCSV.Export;
             exportStrategy(surgeries, path);
-            
+
             Debug.Log($"ExportAllStats({path})");
-            
+
             return true;
         }
         else
@@ -427,14 +440,14 @@ public class DataManager : MonoBehaviour
     public void OperationReset()
     {
         operationStartTime = 0f;
-        operationEndTime   = 0f;
+        operationEndTime = 0f;
         Timer.OnTimeChange -= ReceiveCuttingTime;
         ElectroSnareVR.onVolumeChange -= ReceiveVolume;
     }
 
     public void OperationStart()
     {
-        if(operationStartTime == 0f)
+        if (operationStartTime == 0f)
         {
             operationStartTime = Time.time;
             Debug.Log("Operation Start");

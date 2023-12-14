@@ -12,7 +12,7 @@ public class NewLoginMenu : BaseMenu
     [SerializeField] private Button buttonContinueAsGuest;
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
-    
+
 
     private void Start()
     {
@@ -23,10 +23,12 @@ public class NewLoginMenu : BaseMenu
 
     private void CheckCredentials()
     {
-        if(DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
+        if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
         {
             GUIPresenter.Instance.ShowHomeMenu();
-        } else {
+        }
+        else
+        {
             //TODO: error ui message (design team)
             Debug.LogWarning("User not in DB");
         }

@@ -1,4 +1,3 @@
-using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +6,7 @@ namespace VR_Koni
     public class SideNavbar : BaseMenu
     {
         [SerializeField] private Toggle toggleHome;
-        [SerializeField] private Toggle toggleStatistics; 
+        [SerializeField] private Toggle toggleStatistics;
         [SerializeField] private Toggle toggleGuide;
         [SerializeField] private Toggle toggleSettings;
         // Start is called before the first frame update

@@ -1,5 +1,4 @@
 using TMPro;
-using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,11 +8,16 @@ namespace VR_Koni
     {
         [SerializeField] private Slider sliderVolume;
         [SerializeField] private TMP_Dropdown dropdownLanguage;
-        
-        private void Start()
+
+        void Start()
         {
-            //sliderVolume.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowNewLoginMenu(); });
-            //dropdownLanguage.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+            sliderVolume.onValueChanged.AddListener(SetVolume);
+        }
+
+        void SetVolume(float value)
+        {
+            Debug.Log($"Volume changed {value * 100}%");
+            AudioListener.volume = value;
         }
     }
 }
