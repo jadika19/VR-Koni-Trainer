@@ -26,6 +26,8 @@ namespace VR_Koni
         [SerializeField] private StartVRPopup startVRPopup;
         [SerializeField] private LogoutPopup logoutPopup;
         [SerializeField] private CloseSimulatorPopup closeSimulatorPopup;
+        [SerializeField] private Transform allStatisticsListParent;
+        [SerializeField] private GameObject allStatisticsListPrefab;
 
         public static GUIPresenter Instance;
 
@@ -35,6 +37,14 @@ namespace VR_Koni
         {
             Instance = this;
             ShowNewLoginMenu();
+        }
+
+        public void AddStatisticsItemToLIst()
+        {
+            GameObject newentry = Instantiate(prefab);
+            newentry.transform.SetParent(allStatisticsListParent);
+            StatisticsItem statItem = newentry.GetComponent<StatisticsItem>();
+            // statItem.SetValues();
         }
 
         public void SetAreScreens3D(bool boolAreScreens3D)
