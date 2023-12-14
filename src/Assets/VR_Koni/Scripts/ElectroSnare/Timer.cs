@@ -5,7 +5,11 @@ namespace VR_Koni.ElectroSnare
 {
     public class Timer : MonoBehaviour
     {
-        private float time;
+        private float contactTime;
+        public float ContactTime
+        {
+            get => contactTime;
+        }
         private bool timerRunning;
 
         public static event Action<float> OnTimeChange;
@@ -24,8 +28,8 @@ namespace VR_Koni.ElectroSnare
         {
             if (timerRunning)
             {
-                time += Time.deltaTime;
-                OnTimeChange?.Invoke(time);
+                contactTime += Time.deltaTime;
+                OnTimeChange?.Invoke(contactTime);
             }
         }
 

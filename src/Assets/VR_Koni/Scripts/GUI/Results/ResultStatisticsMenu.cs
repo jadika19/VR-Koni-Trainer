@@ -1,7 +1,10 @@
 using System;
+using System.Linq;
+using DocumentFormat.OpenXml.Drawing.Charts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UserData;
 
 namespace VR_Koni
 {
@@ -29,14 +32,16 @@ namespace VR_Koni
             buttonBackToMenu.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
         }
 
-        public void ShowValues(int lletzscore, float maxDepth, GameState gameState, float timeContact, float volume, float timeOperation)
+        // public void ShowValues(int lletzscore, float maxDepth, GameState gameState, float timeContact, float volume, float timeOperation)
+        public void ShowValues(Surgery s)
         {
-            labelLletzScore.text = lletzscore.ToString();
-            labelMaxDepth.text = maxDepth.ToString()+"mm";
-            labelOperationResult.text = gameState.ToString();
-            labelContactDuration.text = timeContact.ToString()+"s";
-            labelVolume.text = volume.ToString()+"mm³";
-            labelDurationSlingTurnedOn.text = timeOperation.ToString()+"s";
+            labelLletzScore.text = s.LLETZ.ToString();
+            labelMaxDepth.text = s.MaxDepth.ToString()+" mm";
+            // labelOperationResult.text = gameState.ToString();
+            labelOperationResult.text = "win";
+            labelContactDuration.text = s.ContactTime.ToString()+" s";
+            labelVolume.text = s.Volume.ToString()+" mm³";
+            labelDurationSlingTurnedOn.text = s.OperationTime.ToString()+" s";
             labelDateOfOperation.text = DateTime.Now.ToLongDateString();
         }
     }

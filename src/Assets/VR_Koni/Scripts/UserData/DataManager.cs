@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.IO;
 using System.Linq;
 using JetBrains.Annotations;
 using Mono.Data.Sqlite;
-using JetBrains.Annotations;
 using UnityEngine;
 using UserData;
 using UserData.Export;
+using VR_Koni;
+using VR_Koni.ElectroSnare;
 
 /// <summary>
 /// Class <c>DataManager</c> acts as an interface between the backend (namespace UserData) and the ui-integration.
@@ -38,6 +38,11 @@ public class DataManager : MonoBehaviour
     {
         get => currentUser;
     }
+
+    private float operationStartTime = 0f;
+    private float operationEndTime   = 0f;
+    private float contactTime        = 0f;
+    private double volume            = 0f;
     
     public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
     private ExportDelegate exportStrategy;
@@ -127,22 +132,25 @@ public class DataManager : MonoBehaviour
     public bool CreateUser(string username, string password)
     {
         //TODO: check if username is valid and currently unused. If success write User in the DataBase and return User as Object
-        Debug.Log($"CreateUser({username}, {password})");
         bool creationSuccess = false;
-
-        IDbConnection con = OpenConnection();
 
         try
         {    
+            IDbConnection con = OpenConnection();
+
             ExecuteQuery(con, $@"
                 INSERT INTO user (username, password, privilege)
                 VALUES ('{new SecureString(username)}', '{new SecureString(password)}', 2);
             ");
+
+            CloseConnection(con);
+            creationSuccess = true;
+
         } catch (SqliteException exp) {
             Debug.LogWarning(exp.Message);
         }
 
-        CloseConnection(con);
+        Debug.Log($"User {username} has been created");
 
         return creationSuccess;
     }
@@ -200,10 +208,11 @@ public class DataManager : MonoBehaviour
 
         while(result.Read()) {
             string name = useDBname
-                ? result.GetString(4)
+                ? result.GetString(0)
                 : currentUser.Clearname;
             surgeryList.Add(
-                new Surgery(result.GetInt16(0), name, false, result.GetFloat(1), result.GetInt16(2), result.GetFloat(3))
+                new Surgery(name, result.GetFloat(1), result.GetInt16(2),
+                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5), DateTime.Parse(result.GetString(6)))
             );
         }
 
@@ -216,7 +225,7 @@ public class DataManager : MonoBehaviour
 
         if(currentUser != null) {
             List<Surgery> surgeries = FetchSurgeries($@"
-                SELECT surgeryid, depth, lletz, volume
+                SELECT {Surgery.SQLHeader()}
                 FROM surgery
                 WHERE surgery.username = '{currentUser.Username}';
             ");
@@ -226,6 +235,7 @@ public class DataManager : MonoBehaviour
                 CurrentUser.AddSurgery(s);
             }
 
+            Debug.LogWarning($"Loaded {surgeries.Count} surgeries");
             fetchSuccessfull = true;
         }
 
@@ -273,15 +283,15 @@ public class DataManager : MonoBehaviour
         Debug.Log($"LogOutUser()");
         bool writeSuccess = false;
 
-        if (currentUser != null && currentUser.Privileges != User.UserPrivileges.Guest)
+        if (currentUser != null && currentUser.Privileges != User.UserPrivileges.Guest && currentUser.NeedSurgeryUpdate())
         {
             //TODO: write all tagged values into the database (needsUpdate==true)
             // at the moment, we think that only new surgeries are written to DB
-            string query = $@"INSERT INTO surgery (username, depth, lletz, contacttime, volume) VALUES ";
+            string query = $@"INSERT INTO surgery ({Surgery.SQLHeader()}) VALUES ";
             query += string.Join(", ", currentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
             query += ";";
 
-            // Debug.Log(query);
+            Debug.Log(query);
 
             try
             {
@@ -289,9 +299,10 @@ public class DataManager : MonoBehaviour
                 ExecuteQuery(con, query);
                 CloseConnection(con);
             }
-            catch (SqliteException) {};
-            
-            currentUser = null;
+            catch (SqliteException e) {
+                Debug.LogError(e.Message);
+            };
+
             writeSuccess =  true;
         }
         return writeSuccess;
@@ -345,7 +356,7 @@ public class DataManager : MonoBehaviour
     {
         return currentUser?.Privileges == User.UserPrivileges.Admin
             ? FetchSurgeries($@"
-                SELECT surgeryid, depth, lletz, volume, username
+                SELECT {Surgery.SQLHeader()}
                 FROM surgery
                 ORDER BY username;", true)
             : null;
@@ -360,7 +371,7 @@ public class DataManager : MonoBehaviour
     {
         //TODO: get the Surgeries with the best Score(??) from the DataBase. amount is used to limit the results.
         return FetchSurgeries($@"
-            SELECT surgeryid, depth, lletz, volume
+            SELECT {Surgery.SQLHeader()}
             FROM surgery
             WHERE surgery.username = '{currentUser.Username}';
             ORDER BY lletz DESC
@@ -411,5 +422,52 @@ public class DataManager : MonoBehaviour
         {
             return false;
         }
+    }
+
+    public void OperationReset()
+    {
+        operationStartTime = 0f;
+        operationEndTime   = 0f;
+        Timer.OnTimeChange -= ReceiveCuttingTime;
+        ElectroSnareVR.onVolumeChange -= ReceiveVolume;
+    }
+
+    public void OperationStart()
+    {
+        if(operationStartTime == 0f)
+        {
+            operationStartTime = Time.time;
+            Debug.Log("Operation Start");
+            Timer.OnTimeChange += ReceiveCuttingTime;
+            ElectroSnareVR.onVolumeChange += ReceiveVolume;
+        }
+    }
+
+    private void ReceiveCuttingTime(float cuttingTime)
+    {
+        contactTime = cuttingTime;
+    }
+
+    private void ReceiveVolume(double volume)
+    {
+        this.volume = volume;
+    }
+
+    public void OperationEnd()
+    {
+        operationEndTime = Time.time;
+
+        Surgery s = new Surgery(
+            currentUser,
+            operationEndTime - operationStartTime,
+            contactTime,
+            .0f,
+            volume
+        );
+
+        currentUser.AddSurgery(s);
+        WriteCurrentUser();
+
+        OperationReset();
     }
 }

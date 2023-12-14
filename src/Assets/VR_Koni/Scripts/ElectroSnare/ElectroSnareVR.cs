@@ -440,8 +440,10 @@ namespace VR_Koni.ElectroSnare
                     onWireStateChange?.Invoke(isWireActive);
 
                     if (isWireActive)
+                    {
+                        DataManager.Instance.OperationStart();
                         activeSlingSound.Play();
-                    else
+                    } else
                         activeSlingSound.Stop();
                 }
                 previousWireState = isWireActive;

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using UnityEngine;
 using VR_Koni.UserData.Export;
 
 namespace UserData.Export
@@ -14,10 +13,8 @@ namespace UserData.Export
             string docPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
             Dictionary<string, string> nameMap = ExportUtils.CreateEmojis(surgeries);
-            string data = "username, depth, lletz, contacttime, volume\n";
+            string data = Surgery.SQLHeader() + "\n";
             data += string.Join("\n", surgeries.Select(x => x.ToCSV(nameMap[x.Username])));
-
-            Debug.Log(data);
 
             using (StreamWriter outputFile = new StreamWriter(Path.Combine(docPath, filename + ".csv")))
             {

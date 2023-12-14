@@ -23,6 +23,7 @@ namespace VR_Koni
             });
             toggleLogout.onValueChanged.AddListener(delegate
             {
+                DataManager.Instance.LogOutUser();
                 GUIPresenter.Instance.SetAreScreens3D(false);
                 GUIPresenter.Instance.ShowNewLoginMenu();
             });
