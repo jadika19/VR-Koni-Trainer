@@ -16,12 +16,14 @@ CREATE TABLE IF NOT EXISTS user (
 );
 
 CREATE TABLE IF NOT EXISTS surgery (
-    surgeryid   INTEGER         PRIMARY KEY,
-    username    VARCHAR(512)    NOT NULL,
-    depth       REAL            NOT NULL,
-    lletz       INTEGER         NOT NULL,
-    contacttime REAL            NOT NULL,
-    volume      REAL            NOT NULL,
+    surgeryid       INTEGER         PRIMARY KEY,
+    username        VARCHAR(512)    NOT NULL,
+    operationdate   DATETIME        NOT NULL,
+    depth           REAL            NOT NULL,
+    lletz           INTEGER         NOT NULL,
+    contacttime     REAL            NOT NULL,
+    operationtime   REAL            NOT NULL,
+    volume          REAL            NOT NULL,
     CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
@@ -33,24 +35,6 @@ CREATE TABLE IF NOT EXISTS mesh (
     CONSTRAINT fk_user FOREIGN KEY(surgeryid) REFERENCES surgery(surgeryid) ON DELETE CASCADE
 );
 /*
-INSERT INTO user (username, password, privilege)
-VALUES
-    ('qw', 'q', 2),
-    ('qa', 'q', 2),
-    ('qs', 'q', 2),
-    ('qd', 'q', 2);
-
-INSERT INTO surgery (username, depth, lletz, contacttime, volume)
-VALUES
-    ('qw', 1.0, 1, 4.3, 4.4),
-    ('qw', 1.0, 1, 4.3, 4.4),
-    ('qa', 1.0, 1, 4.3, 4.4),
-    ('qd', 1.0, 1, 4.3, 4.4),
-    ('qd', 1.0, 1, 4.3, 4.4),
-    ('qs', 1.0, 1, 4.3, 4.4),
-    ('qd', 1.0, 1, 4.3, 4.4);
-
-
 -- Insert Values
 
 INSERT INTO user (username, password, privilege)

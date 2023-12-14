@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Android;
 using UnityEngine.SceneManagement;
@@ -156,6 +157,8 @@ namespace VR_Koni
             if (newState == GameState.Victory || newState == GameState.Loose)
             {
                 //ShowIngameStatisticsScreen(newState);
+                DataManager.Instance.OperationEnd();
+                GameManager.OnGameStateChanged -= UpdateGameState;
                 ShowResultStatisticsMenu();
             }
         }
@@ -171,11 +174,10 @@ namespace VR_Koni
         
         public void ShowResultStatisticsMenu()
         {
-            
             HideAllMenus();
+            resultStatisticsMenu.ShowValues(DataManager.Instance.CurrentUser.Surgeries.Last()); //TODO: fix this
             resultStatisticsMenu.ShowMenuIn3D();
             //for testing ShowValues
-            resultStatisticsMenu.ShowValues(15, 12.2F, GameState.Loose, 8.34F, 72.5F, 12.22F);
         }
         
         public void ShowResultChartMenu()

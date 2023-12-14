@@ -53,16 +53,16 @@ namespace UserData
             get => lletz;
         }
 
-        private TimeSpan onTime;
+        private float operationTime;
 
-        public TimeSpan OnTime
+        public float OperationTime
         {
-            get => onTime;
+            get => operationTime;
         }
 
-        private TimeSpan contactTime;
+        private float contactTime;
 
-        public TimeSpan ContactTime
+        public float ContactTime
         {
             get => contactTime;
         }
@@ -74,9 +74,9 @@ namespace UserData
             get => maxDepth;
         }
 
-        private float volume;
+        private double volume;
 
-        public float Volume
+        public double Volume
         {
             get => volume;
         }
@@ -101,14 +101,17 @@ namespace UserData
         /// If the User doesn't exists at the moment of creation, use the default argument.</param>
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
-        public Surgery(int surgeryId = -1, string username = null, bool needsUpdate = true, float depth = 0f, int lletz = 0, float volume = 0f)
+        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime, DateTime date)
         {
-            this.surgeryId = surgeryId;
-            this.username = username;
-            this.needsUpdate = needsUpdate;
+            surgeryId = -1; // why???
+            needsUpdate = false;
             maxDepth = depth;
+            this.username = username;
             this.lletz = lletz;
             this.volume = volume;
+            this.contactTime = contactTime;
+            this.operationTime = operationTime;
+            this.date = date;
         }
 
         public Surgery(User user) {
@@ -118,24 +121,50 @@ namespace UserData
 
             // debug mode
             lletz = 0;
-            contactTime = new TimeSpan(2);
+            contactTime = .0f;
             maxDepth = .8f;
             volume = 420f;
         }
 
+        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume) {
+            surgeryId = -1;
+            username = user.Clearname;
+            needsUpdate = true;
+            this.maxDepth = maxDepth;
+            this.operationTime = operationTime;
+            this.volume = volume;
+            this.contactTime = contactTime;
+
+            // debug mode
+            //TODO: calculate lletz score
+            lletz = 0;
+        }
+
         public string ToSQLTuple() {
+            needsUpdate = false;
             CultureInfo ci = new CultureInfo("en-us");
-            return @$"('{new SecureString(username)}', {maxDepth.ToString("F", ci)},
-                {lletz.ToString("F", ci)},
-                {contactTime.TotalMilliseconds.ToString("F", ci)},
-                {volume.ToString("F", ci)})".Replace("\n","");
+            return @$"('{new SecureString(username)}', {maxDepth.ToString("F3", ci)},
+                {lletz.ToString("F3", ci)},
+                {contactTime.ToString("F3", ci)},
+                {volume.ToString("F3", ci)},
+                {operationTime.ToString("F3", ci)},
+                '{DateTime.Now}')".Replace("\n","");
+                
         }
 
         public string ToCSV(string emoji = null) {
             CultureInfo ci = new CultureInfo("en-us");
-            return @$"{emoji ?? username}, {maxDepth.ToString("F", ci)}, " + 
-            @$"{lletz.ToString("F", ci)}, {contactTime.TotalMilliseconds.ToString("F", ci)}, " + 
-            @$"{volume.ToString("F", ci)}";
+            return @$"{emoji ?? username}, {maxDepth.ToString("F3", ci)}, " + 
+            @$"{lletz.ToString("F3", ci)}, {contactTime.ToString("F3", ci)}, " + 
+            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {DateTime.Now}";
+        }
+
+        /// <summary>
+        /// <c>SQLHeader</c> headers the SQL
+        /// </summary>
+        /// <returns>username, depth, lletz, contacttime, volume, operationtime, operationdate</returns>
+        public static string SQLHeader() {
+            return "username, depth, lletz, contacttime, volume, operationtime, operationdate";
         }
 
         public Row ToExcel(string emoji = null)
@@ -145,7 +174,7 @@ namespace UserData
             row.AppendChild(ExportExcel.AddCellWithText(emoji ?? username));
             row.AppendChild(ExportExcel.AddCellWithText(maxDepth.ToString()));
             row.AppendChild(ExportExcel.AddCellWithNumber(lletz));
-            row.AppendChild(ExportExcel.AddCellWithNumber(contactTime.TotalMilliseconds));
+            row.AppendChild(ExportExcel.AddCellWithNumber(contactTime));
             row.AppendChild(ExportExcel.AddCellWithText(volume.ToString()));
             
             return row;

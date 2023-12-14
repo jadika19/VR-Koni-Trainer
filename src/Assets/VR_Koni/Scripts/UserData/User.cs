@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace UserData
 {
@@ -97,6 +98,10 @@ namespace UserData
             //TODO: encrypted username
             surgery.Username = clearname;
             surgeries.Add(surgery);
+        }
+
+        public bool NeedSurgeryUpdate() {
+            return surgeries.Where(x => x.NeedsUpdate).Count() > 0;
         }
     }
 }

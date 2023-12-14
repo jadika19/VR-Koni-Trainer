@@ -17,7 +17,18 @@ public class NewLoginMenu : BaseMenu
     private void Start()
     {
         toggleRegister.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowRegisterMenu(); });
-        buttonLogin.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+        buttonLogin.onClick.AddListener(CheckCredentials);
         buttonContinueAsGuest.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+    }
+
+    private void CheckCredentials()
+    {
+        if(DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
+        {
+            GUIPresenter.Instance.ShowHomeMenu();
+        } else {
+            //TODO: error ui message (design team)
+            Debug.LogWarning("User not in DB");
+        }
     }
 }

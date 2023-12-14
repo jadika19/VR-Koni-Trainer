@@ -16,6 +16,28 @@ public class RegisterMenu : BaseMenu
     private void Start()
     {
         toggleLogin.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowNewLoginMenu(); });
-        buttonRegister.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+        buttonRegister.onClick.AddListener(CreateUser);
+    }
+
+    private void CreateUser()
+    {
+        //TODO: for some reason gets called twice
+
+        Debug.LogError("Hey Listen!");
+
+        if(inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal))
+        {
+            if(DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text))
+            {
+                //TODO: feedback ui user created (design team)
+                GUIPresenter.Instance.ShowNewLoginMenu();
+            } else {
+                //TODO: error ui message (design team)
+                Debug.LogWarning("User already exists");
+            }
+        } else {
+            //TODO: error ui message (design team)
+            Debug.LogWarning("Passwords not equal");
+        }
     }
 }
