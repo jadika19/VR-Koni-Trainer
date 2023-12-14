@@ -41,7 +41,7 @@ namespace VR_Koni
 
         public void AddStatisticsItemToLIst()
         {
-            GameObject newentry = Instantiate(prefab);
+            GameObject newentry = Instantiate(allStatisticsListPrefab);
             newentry.transform.SetParent(allStatisticsListParent);
             StatisticsItem statItem = newentry.GetComponent<StatisticsItem>();
             // statItem.SetValues();
