@@ -10,7 +10,9 @@ using Game.Utils.Triangulation;
 using UnityEditorInternal;
 using UnityEngine.Serialization;
 using Valve.Newtonsoft.Json.Utilities;
+using Valve.VR;
 using Valve.VR.InteractionSystem;
+using Valve.VR.InteractionSystem.Sample;
 
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
@@ -95,16 +97,24 @@ public class CuttingAndGeneration : MonoBehaviour
     
     private static event Action<bool> onCutting;
     
+    
+    
+    
     // ===== Meshes =====
     public GameObject separatedMeshPrefab; // Prefab for the separated meshes
     public GameObject cancerCellsObject;
     public GameObject cervixObject;
 
+    [FormerlySerializedAs("cancerCutoutPreperation")] [SerializeField]
+    public GameObject cancerCutoutPreparation;
+    
     [SerializeField]
     public Material cutMaterial;
 
     [SerializeReference] public GameObject objectToDestroy;
 
+    [SerializeField] public SteamVR_ActionSet actionToSet;
+    
     private void Awake()
     {
         // init lists for storing the raycast positions. splicingVertices takes those generating a hit, newVertices takes all
@@ -178,10 +188,9 @@ public class CuttingAndGeneration : MonoBehaviour
         else if(!hotWire && endCutting) // wire is cold but endCutting was set to true -> user ended cuttign and disabled the wire
         {
             //Debug.Log("fire end event");
-            onCutting?.Invoke(endCutting);// fire event that endCutting is true -> now the splicing can begin
             endCutting = false;
+            onCutting?.Invoke(endCutting);// fire event that endCutting is true -> now the splicing can begin
         }
-        
     }
 
 
@@ -3834,11 +3843,11 @@ public class CuttingAndGeneration : MonoBehaviour
             // Use the 2D representation of the converted vertex to find the corresponding index in projectedVertices
             Vector2 v = new Vector2(convertedVertices[index].x, convertedVertices[index].y);
             
-            Vector2 textureSize = new Vector2(2048f, 2048f);
+            //Vector2 textureSize = new Vector2(2048f, 2048f);
 
-            Vector2 u = v / textureSize;
+            //Vector2 u = v / textureSize;
             
-            if (vertexIndexMapping.TryGetValue(u, out int projectedIndex))
+            if (vertexIndexMapping.TryGetValue(v, out int projectedIndex))
             {
                 projectedIndices.Add(projectedIndex);
             }
@@ -4059,20 +4068,14 @@ public class CuttingAndGeneration : MonoBehaviour
                 intersectionVerticesHashSet,
                 ref sortedEdges
                 );
-        
-        
-        
-        
-        
+
         // TODO: calc middlepoint of cancer mesh vertices
         // temp point:
         Vector3 tempMiddlePoint = new Vector3(0.8598f, 1.2258f, 0.036f);
 
         GenerateCutout(tempMiddlePoint, adaptedSegments);
         
-        
         GameObject.Destroy(objectToDestroy);
-        
     }
     
     private void OnDisable()
@@ -4450,8 +4453,8 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // create triangles for the first and last segment to "close" the hull
         
-        CreateSideHullTrianglesV2(uvSegments, uvs, out List<int> firstTrianglesToAdd);
-        triangles.AddRange(firstTrianglesToAdd);
+        //CreateSideHullTrianglesV2(uvSegments, uvs, out List<int> firstTrianglesToAdd);
+        //triangles.AddRange(firstTrianglesToAdd);
         
         /*
         CreateSideHullTriangles(cutoutSegmentsInput, uvs, out List<int> firstTrianglesToAdd);
@@ -4460,6 +4463,7 @@ public class CuttingAndGeneration : MonoBehaviour
 
         
         // create two gameobjects
+        
         GameObject cancerCutout = new GameObject("cancerCutout");
         MeshFilter cancerCutoutMeshFilter = cancerCutout.AddComponent<MeshFilter>();
         cancerCutoutMeshFilter.mesh = new Mesh();
@@ -5012,11 +5016,14 @@ public class CuttingAndGeneration : MonoBehaviour
         
             
         // set new material
-        MeshRenderer cmR = cancerCellsObject.AddComponent<MeshRenderer>();
+        //MeshRenderer cmR = cancerCellsObject.AddComponent<MeshRenderer>();
         //Material newM = new Material(Shader.Find("Standard"));
         //newM.color = Color.red;
         //cmR.material = newM;//existingMaterial; //newM;
-
+        
+        
+        
+        MeshRenderer cmR = cancerCellsObject.GetComponent<MeshRenderer>();
         cmR.material = new Material(existingMaterial);
         
         // set new material
@@ -5026,6 +5033,62 @@ public class CuttingAndGeneration : MonoBehaviour
         //cxR.material = newCvxM;//existingMaterial;  //newCvxM;
         
         cxR.material = new Material(existingMaterial);
+        
+        
+        
+        
+        // set interactable scripts
+        
+        
+        //cancerCellsObject.AddComponent<Rigidbody>();
+        
+        
+        // Add a BoxCollider component to the GameObject
+        //BoxCollider boxCollider = cancerCellsObject.AddComponent<BoxCollider>();
+        
+        // Set the position of the BoxCollider
+        //boxCollider. center = new Vector3(-8.5e-05f, 0.0f, 0.0f);
+
+        // Set the size of the BoxCollider
+        //boxCollider.size = new Vector3(4e-05f, 4e-05f, 4e-05f);
+        
+        
+        
+        
+        
+        /*
+        LockToPoint lockToPoint = cancerCellsObject.AddComponent<LockToPoint>();
+        lockToPoint.snapTo = cancerCellsObject.transform;
+        
+        // Add a BoxCollider component to the GameObject
+        BoxCollider boxCollider = cancerCellsObject.AddComponent<BoxCollider>();
+        
+        // Set the position of the BoxCollider
+        //boxCollider. center = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        boxCollider. center = new Vector3(-8.5e-05f, 0.0f, 0.0f);
+        
+        
+            
+        // Set the size of the BoxCollider
+        boxCollider.size = new Vector3(4e-05f, 4e-05f, 4e-05f);
+        
+        
+        Interactable interactableScript = cancerCellsObject.AddComponent<Interactable>();
+        if (interactableScript != null)
+        {
+            
+
+            //interactableScript.hideHighlight = 
+            //interactableScript.activateActionSetOnAttach = actionToSet;
+            interactableScript.setRangeOfMotionOnPickup = SkeletalMotionRangeChange.WithController;
+        }
+
+
+        VelocityEstimator velocityEstimator = cancerCellsObject.AddComponent<VelocityEstimator>();
+        
+        
+        Throwable throwable = cancerCellsObject.AddComponent<Throwable>();
+        */
     }
 
 
@@ -5815,7 +5878,7 @@ public class CuttingAndGeneration : MonoBehaviour
         DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
         
         
-        
+        /*
         List<Vector2> edgeUvT = new List<Vector2>();
         foreach (var uvV in polygonEdgeUVs)
         {
@@ -5824,9 +5887,11 @@ public class CuttingAndGeneration : MonoBehaviour
             Vector2 textureCoordinate = uvV * textureSize;
             edgeUvT.Add(textureCoordinate);
         }
+        */
         
-        bool intersecting = IsIntersecting(edgeUvT);
+        bool intersecting = IsIntersecting(polygonEdgeUVs);
         
+        /*
         List<Vector2> uvT = new List<Vector2>();
         foreach (var uvV in polygonUVs)
         {
@@ -5835,6 +5900,7 @@ public class CuttingAndGeneration : MonoBehaviour
             Vector2 textureCoordinate = uvV * textureSize;
             uvT.Add(textureCoordinate);
         }
+        */
         
         /*
          *
@@ -5896,7 +5962,7 @@ public class CuttingAndGeneration : MonoBehaviour
                     convConstraintsList.Add(convList);
                 }
 
-                tm_triangulation.Triangulate(uvT, 0.0f, convConstraintsList);
+                tm_triangulation.Triangulate(polygonUVs, 0.0f, convConstraintsList);
                 tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
             }
             else
@@ -5974,7 +6040,7 @@ public class CuttingAndGeneration : MonoBehaviour
         else
         {
             //tm_triangulation.Triangulate(polygonUVs);
-            tm_triangulation.Triangulate(uvT);
+            tm_triangulation.Triangulate(polygonUVs);
             tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
             
 
@@ -6001,11 +6067,13 @@ public class CuttingAndGeneration : MonoBehaviour
         // iterate over indices
         foreach (var uniqueIndex in uniqueIndices)
         {
-            Vector2 uv = polygonUVs[uniqueIndex];
+            if (uniqueIndex != -1)
+            {
+                Vector2 uv = polygonUVs[uniqueIndex];
 
-            trianglesToAdd.Add(seperatedMeshUvs.IndexOf(uv));
+                trianglesToAdd.Add(seperatedMeshUvs.IndexOf(uv));
+            }
         }
-
     }
     
     bool IsIntersecting(List<Vector2> polygonEdges)
@@ -7094,11 +7162,10 @@ public class CuttingAndGeneration : MonoBehaviour
     
     void InitNewGameObjects()
     {
-        cancerCellsObject = new GameObject("cancerCells");
-        MeshFilter cancerMeshFilter = cancerCellsObject.AddComponent<MeshFilter>();
-        cancerMeshFilter.mesh = new Mesh();
-        cancerCellsObject.AddComponent<Interactable>();
-        //cancerCellsObject.AddComponent<Throwable>();
+        cancerCellsObject = cancerCutoutPreparation; //cancerCutoutPreparation; //new GameObject("cancerCells");
+        //MeshFilter cancerMeshFilter = cancerCellsObject.AddComponent<MeshFilter>();
+        //cancerMeshFilter.mesh = new Mesh();
+
         
         cervixObject = new GameObject("cervixObject");
         MeshFilter cervicMeshFilter = cervixObject.AddComponent<MeshFilter>();

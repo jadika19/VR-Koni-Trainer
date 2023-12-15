@@ -127,6 +127,8 @@ namespace Valve.VR.InteractionSystem
 
         protected virtual bool ShouldIgnore(GameObject check)
         {
+            if(hideHighlight == null) return false;
+            
             for (int ignoreIndex = 0; ignoreIndex < hideHighlight.Length; ignoreIndex++)
             {
                 if (check == hideHighlight[ignoreIndex])
@@ -146,6 +148,9 @@ namespace Valve.VR.InteractionSystem
             {
                 SkinnedMeshRenderer existingSkinned = existingSkinnedRenderers[skinnedIndex];
 
+                if(existingSkinned.gameObject == null)
+                    Debug.LogError("skinnedMeshRenderer = null");
+                
                 if (ShouldIgnoreHighlight(existingSkinned))
                     continue;
 
@@ -176,6 +181,10 @@ namespace Valve.VR.InteractionSystem
                 MeshFilter existingFilter = existingFilters[filterIndex];
                 MeshRenderer existingRenderer = existingFilter.GetComponent<MeshRenderer>();
 
+                if(existingFilter.gameObject == null)
+                    Debug.LogError("!!!!!!");
+                
+                
                 if (existingFilter == null || existingRenderer == null || ShouldIgnoreHighlight(existingFilter))
                     continue;
 

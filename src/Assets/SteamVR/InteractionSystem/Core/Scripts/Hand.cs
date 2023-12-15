@@ -570,9 +570,12 @@ namespace Valve.VR.InteractionSystem
 
             UpdateHovering();
 
+            //if (objectToAttach != null)
+            //{
             if (spewDebugText)
                 HandDebugLog("AttachObject " + objectToAttach);
             objectToAttach.SendMessage("OnAttachedToHand", this, SendMessageOptions.DontRequireReceiver);
+            //}
         }
 
         public bool ObjectIsAttached(GameObject go)
