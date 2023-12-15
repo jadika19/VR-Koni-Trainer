@@ -148,7 +148,7 @@ namespace UserData
                 {contactTime.ToString("F3", ci)},
                 {volume.ToString("F3", ci)},
                 {operationTime.ToString("F3", ci)},
-                '{DateTime.Now}')".Replace("\n","");
+                '{date}')".Replace("\n","");
                 
         }
 
@@ -156,7 +156,7 @@ namespace UserData
             CultureInfo ci = new CultureInfo("en-us");
             return @$"{emoji ?? username}, {maxDepth.ToString("F3", ci)}, " + 
             @$"{lletz.ToString("F3", ci)}, {contactTime.ToString("F3", ci)}, " + 
-            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {DateTime.Now}";
+            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {date}";
         }
 
         /// <summary>
