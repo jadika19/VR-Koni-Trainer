@@ -143,7 +143,7 @@ public class DataManager : MonoBehaviour
 
             ExecuteQuery(con, $@"
                 INSERT INTO user (username, password, privilege)
-                VALUES ('{new SecureString(username)}', '{new SecureString(password)}', 1);
+                VALUES ('{new SecureString(username)}', '{new SecureString(password)}', 2);
             ");
 
             CloseConnection(con);

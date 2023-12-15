@@ -281,12 +281,14 @@ namespace VR_Koni
                 //TODO: actually make the background grey and disable everything behind it
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
+                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
             }
             else
             {
                 //TODO: actually make the background grey and disable everything behind it
                 HideAllMenus();
                 sideNavbar.ShowMenuIn2D();
+                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
             }
 
         }
