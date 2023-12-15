@@ -8,12 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/VR_Koni/Scenes/VR_Koni_Initial_Load.unity
     guid: f39870e1854c1c04387e5394c3af001f
-  - enabled: 0
-    path: Assets/VR_Koni/Scenes/VR_Koni_Main.unity
-    guid: 7f85d61a681c7f04da75801d30e2b44a
   - enabled: 1
     path: Assets/VR_Koni/Scenes/VR_Koni_EmptyRoom.unity
     guid: ac28524a8eafdda4c95461426409311a
+  - enabled: 1
+    path: Assets/VR_Koni/Scenes/VR_Koni_OperationRoom.unity
+    guid: 6ddc624438627bbe487db1fff54ae408
   - enabled: 1
     path: Assets/VR_Koni/Scenes/VR_Koni_UICombined.unity
     guid: 84a1bf78172785f4a81c065d586c102f
