@@ -198,7 +198,6 @@ namespace Game.Utils.Triangulation
                     {
                         
                         // this method can produce errors because of constraint points not inside any triangle
-                        
                         AddConstrainedEdgeToTriangulation(constrainedEdgeIndices[i][j], constrainedEdgeIndices[i][(j + 1) % constrainedEdgeIndices[i].Count]);
                     }
                 }
@@ -545,7 +544,12 @@ namespace Game.Utils.Triangulation
             // Detects if the edge already exists
             if (m_triangleSet.FindTriangleThatContainsEdge(endpointAIndex, endpointBIndex).TriangleIndex != NOT_FOUND)
             {
+                Debug.Log("return");
                 return;
+            }
+            else
+            {
+                Debug.Log("Else:");
             }
 
             Vector2 edgeEndpointA = m_triangleSet.GetPointByIndex(endpointAIndex);
@@ -555,7 +559,7 @@ namespace Game.Utils.Triangulation
             int triangleContainingA = m_triangleSet.FindTriangleThatContainsLineEndpoint(endpointAIndex, endpointBIndex);
             
             // Possible error: triangleContainingA can be -1, resulting in later Error in GetIntersectingEdges.
-            // cause of error: Point of constraint is outside of any existing triangle
+            // cause of error: Point of constraint is outside of any existing triangle. Even Supertriangle?
             
             //Debug.Log("TriangleContaining: " + triangleContainingA);
             

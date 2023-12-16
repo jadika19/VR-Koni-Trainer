@@ -235,8 +235,16 @@ namespace Game.Utils.Triangulation
                 // For every edge, it gets the inner triangle that contains such edge
                 DelaunayTriangleEdge triangleEdge = FindTriangleThatContainsEdge(polygonOutline[i], polygonOutline[(i + 1) % polygonOutline.Count]);
 
+                // Error results if there is no delaunay triangle inside the constraint polygon
+                
+                
+                // TODO:
                 if(triangleEdge.TriangleIndex == -1)
-                    Debug.LogWarning("found triangleIndex == -1");
+                    Debug.LogWarning("found triangleIndex == -1" + "t: " + polygonOutline[i] + "h count: ");
+                else
+                {
+                    Debug.Log("Index: " + triangleEdge.TriangleIndex);
+                }
                 
                 // A triangle may form a corner, with 2 consecutive outline edges. This avoids adding it twice
                 if(outputTrianglesInPolygon.Count > 0 &&
@@ -495,16 +503,25 @@ namespace Game.Utils.Triangulation
             int foundTriangle = NOT_FOUND;
             Vector2 endpointA = m_points[endpointAIndex];
             Vector2 endpointB = m_points[endpointBIndex];
+            
+            Debug.Log("endpoint A: " + endpointA.ToString());
+            Debug.Log("endpoint B: " + endpointB.ToString());
+            Debug.Log("list: " + trianglesWithEndpoint.Count.ToString());
+            
             //Debug.DrawLine(endpointA + Vector2.up * 0.01f, endpointB + Vector2.up * 0.01f, Color.yellow, 10.0f);
 
             for (int i = 0; i < trianglesWithEndpoint.Count; ++i)
             {
-                //DelaunayTriangle triangleDebug = GetTriangle(trianglesWithEndpoint[i]);
-                //List<int> pointsDebug = triangleDebug.DebugP;
+                DelaunayTriangle triangleDebug = GetTriangle(trianglesWithEndpoint[i]);
+                List<int> pointsDebug = triangleDebug.DebugP;
 
                 int vertexPositionInTriangle = m_triangleVertices[trianglesWithEndpoint[i] * 3] == endpointAIndex ? 0 
                                                                                                                   : m_triangleVertices[trianglesWithEndpoint[i] * 3 + 1] == endpointAIndex ? 1 
                                                                                                                                                                                            : 2;
+                
+                if(vertexPositionInTriangle == -1)
+                    Debug.LogWarning("-1 index");
+                
                 Vector2 triangleEdgePoint1 = m_points[m_triangleVertices[trianglesWithEndpoint[i] * 3 + (vertexPositionInTriangle + 1) % 3]];
                 Vector2 triangleEdgePoint2 = m_points[m_triangleVertices[trianglesWithEndpoint[i] * 3 + (vertexPositionInTriangle + 2) % 3]];
 

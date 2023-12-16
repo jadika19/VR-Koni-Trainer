@@ -166,6 +166,12 @@ public class CuttingAndGeneration : MonoBehaviour
         //SeventeenthTest();
         //SixteenthTest();
         //SixteenthV2Test();
+        
+        //directionTest();
+
+
+        //ccWTest();
+        
     }
 
     // Update is called once per frame
@@ -2848,6 +2854,544 @@ public class CuttingAndGeneration : MonoBehaviour
     }
 
 
+   private void directionTest()
+   {
+       List<Vector2> origUVs = new List<Vector2>()
+       {
+           new Vector2(3.0f, 0.0f),
+       };
+       
+       List<Vector2> edgeUVs = new List<Vector2>()
+       {
+           new Vector2(6.0f, 3.0f),
+           
+           new Vector2(4.0f, 3f),
+           new Vector2(3.0f, 2.0f),
+           new Vector2(2.0f, 3.0f),
+           
+           new Vector2(0.0f, 3.0f),
+       };
+
+       /*
+       List<Vector2> allUVs = new List<Vector2>()
+       {
+           new Vector2(3.0f, 0.0f),
+           new Vector2(6.0f, 3.0f),
+           new Vector2(0.0f, 3.0f),
+       };
+
+       List<int> origIndices = new List<int>()
+       {
+           0,
+       };
+
+       List<int> edgeIndices = new List<int>()
+       {
+          1,
+          2
+       };
+
+
+       List<Vector3> origVertices = new List<Vector3>
+        {
+            new Vector3(3.0f, 0.0f, 0.0f),
+        };
+
+       List<Vector3> edgeVertices = new List<Vector3>
+       {
+           new Vector3(6.0f, 3.0f, 0.0f),
+           new Vector3(0.0f, 3.0f, 0.0f),
+       };
+       */
+
+       List<Vector3> allVertices = new List<Vector3>
+       {
+           new Vector3(0.0f, 3.0f, 0.0f),
+           new Vector3(6.0f, 3.0f, 0.0f),
+           
+           new Vector3(4.0f, 3.0f, 0.0f),
+           new Vector3(3.0f, 2.0f, 0.0f),
+           new Vector3(2.0f, 3.0f, 0.0f),
+           
+           new Vector3(3.0f, 0.0f, 0.0f),
+
+           //
+           //
+           //new Vector3(3.0f, 2.5f, 0.0f),
+           //
+       };
+
+
+       // convert vector3d to vector2d without changing ordering!
+        ProjectPointsOntoPlaneDebug(allVertices, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
+        
+
+        // Delaunay
+        List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
+        DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
+
+
+        bool intersecting = IsIntersecting(projectedVertices);
+        
+        //Debug.Log("intersecting: " + intersecting.ToString());
+        
+        
+        if(origUVs.Count == 3)
+        {
+            /*
+            //List<List<Vector2>> constraints = new List<List<Vector2>>();
+            //constraints.Add(outerEdge);
+
+
+            bool t = IsThreePointCase(edgeIndices, origIndices, uvs);
+            
+            Debug.Log("t : " + t.ToString());
+
+            if (t)
+            {
+                HandleThreePointCase(edgeIndices, origIndices, uvs, out List<List<Vector2>> constraintsList);
+                tm_triangulation.Triangulate(projectedVertices2, 0.0f, constraintsList);
+                tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+            }
+            else
+            {
+                if (!IsConvex(projectedVertices2) && !intersecting)
+                {
+                    Debug.Log("concave");
+            
+                    List<Vector2> sortedCopy = projectedVertices2;
+                
+                    sortedCopy.Sort(CompareByYCoordinate);
+
+                    List<Vector2> h = GiftwrappingAlgorithm(sortedCopy, sortedCopy.Count);
+            
+            
+                    Debug.Log("hull: ");
+                    foreach (var vec in h)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+                    
+                    Debug.Log("edge: ");
+                    foreach (var vec in outerEdge)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+                    
+                    // expand hull
+                    ExpandHull(ref h, outerEdge);
+                    
+                    Debug.Log("hull: ");
+                    foreach (var vec in h)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+                    
+                    Debug.Log("edge: ");
+                    foreach (var vec in outerEdge)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+
+                    CompareHullsV2(h, outerEdge, out List<List<Vector2>> constraints);
+                    
+                    Debug.Log("const: ");
+                    foreach (var con in constraints)
+                    {
+                        foreach (var v in con)
+                        {
+                            Debug.Log("vec: " + v.ToString("F6"));
+                        }
+                    }
+                    
+                    
+                    
+                    tm_triangulation.Triangulate(projectedVertices2, 0.0f, constraints);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+                else
+                {
+                    Debug.Log("convex");
+                    tm_triangulation.Triangulate(projectedVertices2);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+            }
+        
+        */
+        }
+        else if (!IsConvex(projectedVertices) && !intersecting)
+        {
+            Debug.Log("concave");
+            
+            List<Vector2> sortedCopy = projectedVertices;
+                
+            sortedCopy.Sort(CompareByYCoordinate);
+
+            List<Vector2> h = GiftwrappingAlgorithm(sortedCopy, sortedCopy.Count);
+
+            //ExpandHull(ref h, edgeUVs);
+            
+            CompareHullsV2(h, edgeUVs, out List<List<Vector2>> constraints);
+            
+            
+            Debug.Log("const: ");
+            foreach (var con in constraints)
+            {
+                foreach (var v in con)
+                {
+                    Debug.Log("vec: " + v.ToString("F6"));
+                }
+            }
+            
+            
+            /*
+            List<List<Vector2>> constraints = new List<List<Vector2>>();
+            List<Vector2> nC = new List<Vector2>();
+            nC.AddRange(edgeUVsA);
+            constraints.Add(nC);
+            */
+            
+
+            tm_triangulation.Triangulate(projectedVertices, 0.0f, constraints);
+            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        }
+        else
+        {
+            Debug.Log("convex");
+            tm_triangulation.Triangulate(projectedVertices);
+            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        }
+
+        List<int> indices = CreateMeshFromTriangles(tm_outputTriangles).triangles.ToList();
+        List<Vector3> verticesO= CreateMeshFromTriangles(tm_outputTriangles).vertices.ToList();
+        
+        
+        // convert lib output to own
+        //ConvertDelaunayResult(indices, verticesO, out List<Vector3> convertedVertices, out List<int> convertedIndices);
+
+        /*
+        projectedVertices.AddRange(outerEdge);
+        
+        MapDelaunayIndices(verticesO, indices,
+            projectedVertices2, out List<int> projectedIndices);
+
+        
+        Debug.Log("i:");
+        foreach (var id in projectedIndices)
+        {
+            Debug.Log("index: " + id);
+        }
+        
+        
+        MapProjectedToOriginal(projectedVertices2, projectedIndices, indexMapping2, out List<int> resultIndices);
+        */
+        /*
+        Debug.Log("res i:");
+        foreach (var id in projectedIndices)
+        {
+            Debug.Log("res index: " + id);
+        }
+        */
+
+        // create gameobject
+        GameObject meshObject = Instantiate(separatedMeshPrefab);
+        
+        // Set a name for the GameObject
+        meshObject.name = "TriangulatedMesh1";
+        
+        // Access the MeshRenderer component of the prefab to set the material
+        MeshFilter cancerMeshFilter = meshObject.AddComponent<MeshFilter>();
+
+        cancerMeshFilter.mesh.vertices = verticesO.ToArray(); //completePL.ToArray(); //completePL.ToArray(); // //vectorPointList.ToArray();
+        cancerMeshFilter.mesh.triangles = indices.ToArray(); //resultIndices.ToArray(); // //resultIndices.ToArray();
+
+        MeshRenderer cmR = meshObject.AddComponent<MeshRenderer>();
+        Material newM = new Material(Shader.Find("Standard"));
+        newM.color = Color.blue;
+        cmR.material = newM;
+        
+        // Set the position
+        meshObject.transform.position = new Vector3(-1, 1, 0);
+        meshObject.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
+   }
+   
+   
+   private void ccWTest()
+   {
+       List<Vector2> origUVs = new List<Vector2>()
+       {
+           new Vector2(5.0f, 0.0f),
+       };
+       
+       List<Vector2> edgeUVs = new List<Vector2>()
+       {
+           new Vector2(3.0f, 0.0f),
+           
+           new Vector2(2.0f, 2.5f),
+           new Vector2(1.5f, 2.0f),
+           new Vector2(2.0f, 0.0f),
+           
+           new Vector2(0.0f, 0.0f),
+           
+           new Vector2(2.0f, 6.0f),
+       };
+
+       /*
+       List<Vector2> allUVs = new List<Vector2>()
+       {
+           new Vector2(3.0f, 0.0f),
+           new Vector2(6.0f, 3.0f),
+           new Vector2(0.0f, 3.0f),
+       };
+
+       List<int> origIndices = new List<int>()
+       {
+           0,
+       };
+
+       List<int> edgeIndices = new List<int>()
+       {
+          1,
+          2
+       };
+
+
+       List<Vector3> origVertices = new List<Vector3>
+        {
+            new Vector3(3.0f, 0.0f, 0.0f),
+        };
+
+       List<Vector3> edgeVertices = new List<Vector3>
+       {
+           new Vector3(6.0f, 3.0f, 0.0f),
+           new Vector3(0.0f, 3.0f, 0.0f),
+       };
+       */
+
+       List<Vector3> allVertices = new List<Vector3>
+       {
+           
+           new Vector3(5.0f, 0.0f, 0.0f), 
+           new Vector3(3.0f, 0.0f, 0.0f),
+           
+           new Vector3(2.0f, 2.5f, 0.0f),
+           new Vector3(1.5f, 2.0f, 0.0f),
+           new Vector3(2.0f, 0.0f, 0.0f),
+           
+           new Vector3(0.0f, 0.0f, 0.0f),
+           
+           new Vector3(2.0f, 6.0f, 0.0f),
+
+           
+
+           //
+           //
+           //new Vector3(3.0f, 2.5f, 0.0f),
+           //
+       };
+
+
+       // convert vector3d to vector2d without changing ordering!
+        ProjectPointsOntoPlaneDebug(allVertices, out Vector3 planeNormal, out List<Vector2> projectedVertices, out List<(Vector2, int)> indexMapping);
+
+       
+        // Delaunay
+        List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
+        DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
+
+
+        bool intersecting = IsIntersecting(projectedVertices);
+        
+        //Debug.Log("intersecting: " + intersecting.ToString());
+        
+        
+        if(origUVs.Count == 3)
+        {
+            /*
+            //List<List<Vector2>> constraints = new List<List<Vector2>>();
+            //constraints.Add(outerEdge);
+
+
+            bool t = IsThreePointCase(edgeIndices, origIndices, uvs);
+            
+            Debug.Log("t : " + t.ToString());
+
+            if (t)
+            {
+                HandleThreePointCase(edgeIndices, origIndices, uvs, out List<List<Vector2>> constraintsList);
+                tm_triangulation.Triangulate(projectedVertices2, 0.0f, constraintsList);
+                tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+            }
+            else
+            {
+                if (!IsConvex(projectedVertices2) && !intersecting)
+                {
+                    Debug.Log("concave");
+            
+                    List<Vector2> sortedCopy = projectedVertices2;
+                
+                    sortedCopy.Sort(CompareByYCoordinate);
+
+                    List<Vector2> h = GiftwrappingAlgorithm(sortedCopy, sortedCopy.Count);
+            
+            
+                    Debug.Log("hull: ");
+                    foreach (var vec in h)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+                    
+                    Debug.Log("edge: ");
+                    foreach (var vec in outerEdge)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+                    
+                    // expand hull
+                    ExpandHull(ref h, outerEdge);
+                    
+                    Debug.Log("hull: ");
+                    foreach (var vec in h)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+                    
+                    Debug.Log("edge: ");
+                    foreach (var vec in outerEdge)
+                    {
+                        Debug.Log("vec: " + vec.ToString("F6"));
+                    }
+
+                    CompareHullsV2(h, outerEdge, out List<List<Vector2>> constraints);
+                    
+                    Debug.Log("const: ");
+                    foreach (var con in constraints)
+                    {
+                        foreach (var v in con)
+                        {
+                            Debug.Log("vec: " + v.ToString("F6"));
+                        }
+                    }
+                    
+                    
+                    
+                    tm_triangulation.Triangulate(projectedVertices2, 0.0f, constraints);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+                else
+                {
+                    Debug.Log("convex");
+                    tm_triangulation.Triangulate(projectedVertices2);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+            }
+        
+        */
+        }
+        else if (!IsConvex(projectedVertices) && !intersecting)
+        {
+            Debug.Log("concave");
+            
+            List<Vector2> sortedCopy = projectedVertices;
+                
+            sortedCopy.Sort(CompareByYCoordinate);
+
+            List<Vector2> h = GiftwrappingAlgorithm(sortedCopy, sortedCopy.Count);
+
+            foreach (var v in h)
+            {
+                Debug.Log("h: " + v.ToString());
+            }
+            
+            
+            ExpandHull(ref h, edgeUVs);
+            
+            CompareHullsV2(h, edgeUVs, out List<List<Vector2>> constraints);
+            
+            
+            Debug.Log("const: ");
+            foreach (var con in constraints)
+            {
+                foreach (var v in con)
+                {
+                    Debug.Log("vec: " + v.ToString("F6"));
+                }
+            }
+            
+            
+            /*
+            List<List<Vector2>> constraints = new List<List<Vector2>>();
+            List<Vector2> nC = new List<Vector2>();
+            nC.AddRange(edgeUVsA);
+            constraints.Add(nC);
+            */
+            
+
+            tm_triangulation.Triangulate(projectedVertices, 0.0f, constraints);
+            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        }
+        else
+        {
+            Debug.Log("convex");
+            tm_triangulation.Triangulate(projectedVertices);
+            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        }
+
+        List<int> indices = CreateMeshFromTriangles(tm_outputTriangles).triangles.ToList();
+        List<Vector3> verticesO= CreateMeshFromTriangles(tm_outputTriangles).vertices.ToList();
+        
+        
+        // convert lib output to own
+        //ConvertDelaunayResult(indices, verticesO, out List<Vector3> convertedVertices, out List<int> convertedIndices);
+
+        /*
+        projectedVertices.AddRange(outerEdge);
+        
+        MapDelaunayIndices(verticesO, indices,
+            projectedVertices2, out List<int> projectedIndices);
+
+        
+        Debug.Log("i:");
+        foreach (var id in projectedIndices)
+        {
+            Debug.Log("index: " + id);
+        }
+        
+        
+        MapProjectedToOriginal(projectedVertices2, projectedIndices, indexMapping2, out List<int> resultIndices);
+        */
+        /*
+        Debug.Log("res i:");
+        foreach (var id in projectedIndices)
+        {
+            Debug.Log("res index: " + id);
+        }
+        */
+
+        // create gameobject
+        GameObject meshObject = Instantiate(separatedMeshPrefab);
+        
+        // Set a name for the GameObject
+        meshObject.name = "TriangulatedMesh1";
+        
+        // Access the MeshRenderer component of the prefab to set the material
+        MeshFilter cancerMeshFilter = meshObject.AddComponent<MeshFilter>();
+
+        cancerMeshFilter.mesh.vertices = verticesO.ToArray(); //completePL.ToArray(); //completePL.ToArray(); // //vectorPointList.ToArray();
+        cancerMeshFilter.mesh.triangles = indices.ToArray(); //resultIndices.ToArray(); // //resultIndices.ToArray();
+
+        MeshRenderer cmR = meshObject.AddComponent<MeshRenderer>();
+        Material newM = new Material(Shader.Find("Standard"));
+        newM.color = Color.blue;
+        cmR.material = newM;
+        
+        // Set the position
+        meshObject.transform.position = new Vector3(-1, 1, 0);
+        meshObject.transform.localScale = new Vector3(0.25f, 0.25f, 0.25f);
+   }
+   
+   
+   
    private bool IsThreePointCase(List<int> EdgeIndices, List<int> OrigIndices, List<Vector2> uvs)
    {
        List<(int, int)> edges = new List<(int, int)>();
@@ -3060,8 +3604,11 @@ public class CuttingAndGeneration : MonoBehaviour
        // iterate over the outer Edge indices and ckeck if any of those that are not 
        // included in h are on an edge in h
        // if so, insert it
-       foreach (var edgeVector in outerEdge)
+
+       for (int k = 0; k < outerEdge.Count; k++)
        {
+           Vector2 edgeVector = outerEdge[k];
+           
            if (!h.Contains(edgeVector))
            {
                // iterate every hull edge
@@ -3073,7 +3620,7 @@ public class CuttingAndGeneration : MonoBehaviour
                    Vector2 currentValue = h[startIndex];
                    Vector2 nextValue = h[endIndex];
                    
-                    // check if edgeVector is on the line of current and next
+                   // check if edgeVector is on the line of current and next
                    if (IsOnLine(currentValue, nextValue, edgeVector))
                    {
                        // if so, insert between them the edgeVector
@@ -3081,28 +3628,6 @@ public class CuttingAndGeneration : MonoBehaviour
                        break;
                    }
                }
-
-
-
-
-
-
-                /*
-               for (int i = h.Count-1; i >= 0; i = (i - 1 + h.Count) % h.Count)
-               {
-                   int nextIndex = (i - 1 + h.Count) % h.Count;
-
-                   Vector2 currentValue = h[i];
-                   Vector2 nextValue = h[nextIndex];
-                   
-                   // check if edgeVector is on the line of current and next
-                   if (IsOnLine(currentValue, nextValue, edgeVector))
-                   {
-                       // if so, insert between them the edgeVector
-                       h.Insert(nextIndex, edgeVector);
-                   }
-               }
-               */
            }
        }
    }
@@ -3345,7 +3870,7 @@ public class CuttingAndGeneration : MonoBehaviour
     
     private bool IsConvex(List<Vector2> polygon)
     {
-        const float epsilon = 1e-6f;
+        const float epsilon = 1e-5f;
         
         int n = polygon.Count;
 
@@ -4425,7 +4950,9 @@ public class CuttingAndGeneration : MonoBehaviour
             }
             
             CreateSingleDelaunayTriangleUVCutout(uvs, leftUVList, out List<int> leftTrianglesToAdd);
-            triangles.AddRange(leftTrianglesToAdd);
+            
+            if(IsMultipleOfThree(leftTrianglesToAdd.Count))
+                triangles.AddRange(leftTrianglesToAdd);
             
             
             
@@ -4442,8 +4969,9 @@ public class CuttingAndGeneration : MonoBehaviour
             }
 
             CreateSingleDelaunayTriangleUVCutout(uvs, rightUVList, out List<int> rightTrianglesToAdd);
-            triangles.AddRange(rightTrianglesToAdd);
             
+            if(IsMultipleOfThree(rightTrianglesToAdd.Count))
+                triangles.AddRange(rightTrianglesToAdd);
         }
         
         
@@ -4517,7 +5045,12 @@ public class CuttingAndGeneration : MonoBehaviour
         cervixCutout.transform.SetParent(cervixObject.transform);
     }
     
-
+    
+    bool IsMultipleOfThree(int count)
+    {
+        return count % 3 == 0;
+    }
+    
     private void CreateSideHullTrianglesV2(List<UVCutoutSegment> uvSegments, List<Vector2> uvs,
         out List<int> firstTrianglesToAdd)
     {
@@ -5297,10 +5830,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 
                 cancerTriangles.AddRange(cancerTrianglesToAdd);
             }
-            
-            
-            
-            
+
             
             
             if (cervixPolygonIndices.Count >= 3) //&& origCervixPolygonIndices.Count < 3)
@@ -5810,14 +6340,18 @@ public class CuttingAndGeneration : MonoBehaviour
         }
 
         /*
+        List<Vector3> r  = new List<Vector3>();
+        foreach (var index in polygonIndices)
+        {
+            r.Add(vertices[index]);
+        }
+        DebugVertices(r, Color.magenta);
+        */
+        
+        /*
         if (isCancer)
         {
-            List<Vector3> t  = new List<Vector3>();
-            foreach (var index in polygonIndices)
-            {
-                t.Add(vertices[index]);
-            }
-            DebugVertices(t, Color.magenta);
+            
         }
         */
         
@@ -5941,6 +6475,15 @@ public class CuttingAndGeneration : MonoBehaviour
             }
             */
             
+            /*
+            List<Vector3> r = new List<Vector3>();
+            foreach (var index in polygonIndices)
+            {
+                r.Add(vertices[index]);
+            }
+            DebugVertices(r, Color.magenta);
+            */
+            
             bool t = IsThreePointCase(PolygonEdgeIndices, origCancerPolygonIndices, uvs);
             
             if (t)
@@ -5967,6 +6510,41 @@ public class CuttingAndGeneration : MonoBehaviour
             }
             else
             {
+                if (!IsConvex(polygonUVs) && !intersecting)
+                {
+            
+                    List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
+                    sortedPolygonCopy.Sort(CompareByYCoordinate);
+            
+                    List<Vector2> h = GiftwrappingAlgorithm(sortedPolygonCopy, sortedPolygonCopy.Count);
+            
+                    ExpandHull(ref h, polygonEdgeUVs);
+                    
+                    CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
+
+                    
+                    
+                    /*
+                    List<Vector3> t = new List<Vector3>();
+                    foreach (var index in polygonIndices)
+                    {
+                        t.Add(vertices[index]);
+                    }
+                    DebugVertices(t, Color.magenta);
+                    */
+            
+                    tm_triangulation.Triangulate(polygonUVs, 0.0f, constraints);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+                else
+                {
+                    tm_triangulation.Triangulate(polygonUVs);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+                
+                
+                
+                
                 /*
                 if (!IsConvex(uvT) && !intersecting)
                 {
@@ -5981,50 +6559,22 @@ public class CuttingAndGeneration : MonoBehaviour
                     tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
                 }
                 */
+                
             }
-            
-            
-            
-            //bool t = IsThreePointCase(edgeIndices, origIndices, uvs);
-            
-            
-            
-            /*
-            List<Vector3> t = new List<Vector3>();
-            foreach (var indx in origCancerPolygonIndices)
-            {
-                t.Add(vertices[indx]);
-            }
-            DebugVertices(t, Color.black);
-
-
-            List<Vector3> tx = new List<Vector3>();
-            foreach (var id in PolygonEdgeIndices)
-            {
-                tx.Add((vertices[id]));
-            }
-            DebugVertices(tx, Color.cyan);
-
-            HandleThreePointCase(PolygonEdgeIndices, origCancerPolygonIndices, uvs, out List<List<Vector2>> constraintsList);
-            
-            
-            
-            tm_triangulation.Triangulate(polygonUVs, 0.0f, constraintsList);
-            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
-            */
-            
         }
         else if (!IsConvex(polygonUVs) && !intersecting)
         {
-            /*
+            
             List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
             sortedPolygonCopy.Sort(CompareByYCoordinate);
             
             List<Vector2> h = GiftwrappingAlgorithm(sortedPolygonCopy, sortedPolygonCopy.Count);
             
+            ExpandHull(ref h, polygonEdgeUVs);
+            
             CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
 
-
+            
             List<Vector3> t = new List<Vector3>();
             foreach (var index in polygonIndices)
             {
@@ -6032,10 +6582,9 @@ public class CuttingAndGeneration : MonoBehaviour
             }
             DebugVertices(t, Color.magenta);
             
+            
             tm_triangulation.Triangulate(polygonUVs, 0.0f, constraints);
             tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
-            */
-            
         }
         else
         {
@@ -6110,15 +6659,17 @@ public class CuttingAndGeneration : MonoBehaviour
 
                 if (intersection != Vector2.zero)
                 {
+                    /*
                     if (
                         (!(Vector2.Distance(startA, intersection) < 0.001)) &&
                         (!(Vector2.Distance(endA, intersection) < 0.001)) &&
                         (!(Vector2.Distance(startB, intersection) < 0.001)) &&
                         (!(Vector2.Distance(endB, intersection) < 0.001))
                     )
-                    {
+                    */
+                    //{
                         return true;
-                    }
+                    //}
                 }
             }
         }
