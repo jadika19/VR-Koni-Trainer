@@ -176,6 +176,8 @@ namespace UserData
             row.AppendChild(ExportExcel.AddCellWithNumber(lletz));
             row.AppendChild(ExportExcel.AddCellWithNumber(contactTime));
             row.AppendChild(ExportExcel.AddCellWithText(volume.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithText(operationTime.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithText(date.ToString()));
             
             return row;
         }

@@ -45,12 +45,14 @@ namespace UserData
                 SheetData sheetData = new SheetData();
             
                 Row row = new Row();
-            
+                
                 row.AppendChild(AddCellWithText("username"));
                 row.AppendChild(AddCellWithText("depth"));
                 row.AppendChild(AddCellWithText("lletz"));
                 row.AppendChild(AddCellWithText("contacttime"));
                 row.AppendChild(AddCellWithText("volume"));
+                row.AppendChild(AddCellWithText("operationtime"));
+                row.AppendChild(AddCellWithText("operationdate"));
             
                 sheetData.AppendChild(row);
             
