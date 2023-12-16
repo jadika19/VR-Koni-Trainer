@@ -238,7 +238,8 @@ public class DataManager : MonoBehaviour
             List<Surgery> surgeries = FetchSurgeries($@"
                 SELECT {Surgery.SQLHeader()}
                 FROM surgery
-                WHERE surgery.username = '{currentUser.Username}';
+                WHERE surgery.username = '{currentUser.Username}'
+                ORDER BY operationdate ASC;
             ");
 
             foreach (var s in surgeries)

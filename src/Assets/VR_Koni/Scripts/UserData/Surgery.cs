@@ -134,6 +134,7 @@ namespace UserData
             this.operationTime = operationTime;
             this.volume = volume;
             this.contactTime = contactTime;
+            date = DateTime.Now;
 
             // debug mode
             //TODO: calculate lletz score

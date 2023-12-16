@@ -548,6 +548,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84c0dce60e8e5a4d983f1d1b5db1ee51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  date: {fileID: 3227612045994670465}
+  time: {fileID: 1949698663022090892}
+  lletz: {fileID: 1674189843056286994}
+  removal: {fileID: 1015978479506703747}
 --- !u!1 &7573005810280597242
 GameObject:
   m_ObjectHideFlags: 0
@@ -724,7 +728,7 @@ PrefabInstance:
     - target: {fileID: 417556008875889180, guid: 46558505482df42e3aa550bf1f2e004a,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 240
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 417556008875889180, guid: 46558505482df42e3aa550bf1f2e004a,
         type: 3}

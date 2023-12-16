@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UserData;
 
 namespace VR_Koni
 {
@@ -26,6 +27,17 @@ namespace VR_Koni
             buttonCharts.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowStatisticsChartsMenu(); });
             //buttonEnlargeExcisedCone.onClick.AddListener(delegate { GUIPresenter.Instance.LoadGameSceneFromResult(); });
             //buttonEnlargeDepthChart.onClick.AddListener(delegate { GUIPresenter.Instance.LoadMainMenuScene(); });
+        }
+
+        public void setSurgery(Surgery s)
+        {
+            labelDateOfOperation.text = s.Date.ToString();
+            labelLletzScore.text = s.LLETZ.ToString() + " turbo lletz";
+            labelMaxDepth.text = s.MaxDepth.ToString("F3") + " mm";
+            labelOperationResult.text = "R2D2"; //TODO: implement correctly
+            labelContactDuration.text = s.ContactTime.ToString("F3") + " s";
+            labelVolume.text = s.Volume.ToString("F3") + " mm³";
+            labelDurationSlingTurnedOn.text = s.OperationTime.ToString("F3") + " s"; //TODO: not correct time
         }
     }
 }
