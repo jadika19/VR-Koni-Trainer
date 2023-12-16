@@ -36,13 +36,13 @@ namespace VR_Koni
         public void ShowValues(Surgery s)
         {
             labelLletzScore.text = s.LLETZ.ToString();
-            labelMaxDepth.text = s.MaxDepth.ToString() + " mm";
+            labelMaxDepth.text = s.MaxDepth.ToString("F3") + " mm";
             // labelOperationResult.text = gameState.ToString();
             labelOperationResult.text = "win";
-            labelContactDuration.text = s.ContactTime.ToString() + " s";
-            labelVolume.text = s.Volume.ToString() + " mm³";
-            labelDurationSlingTurnedOn.text = s.OperationTime.ToString() + " s";
-            labelDateOfOperation.text = DateTime.Now.ToLongDateString();
+            labelContactDuration.text = s.ContactTime.ToString("F3") + " s";
+            labelVolume.text = s.Volume.ToString("F3") + " mm³";
+            labelDurationSlingTurnedOn.text = s.OperationTime.ToString("F3") + " s";
+            labelDateOfOperation.text = s.Date.ToString();
         }
     }
 }

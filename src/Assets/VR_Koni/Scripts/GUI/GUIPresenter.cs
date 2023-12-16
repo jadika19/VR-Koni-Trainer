@@ -26,8 +26,6 @@ namespace VR_Koni
         [SerializeField] private StartVRPopup startVRPopup;
         [SerializeField] private LogoutPopup logoutPopup;
         [SerializeField] private CloseSimulatorPopup closeSimulatorPopup;
-        [SerializeField] private Transform allStatisticsListParent;
-        [SerializeField] private GameObject allStatisticsListPrefab;
 
         public static GUIPresenter Instance;
 
@@ -37,14 +35,6 @@ namespace VR_Koni
         {
             Instance = this;
             ShowNewLoginMenu();
-        }
-
-        public void AddStatisticsItemToLIst()
-        {
-            GameObject newentry = Instantiate(allStatisticsListPrefab);
-            newentry.transform.SetParent(allStatisticsListParent);
-            StatisticsItem statItem = newentry.GetComponent<StatisticsItem>();
-            // statItem.SetValues();
         }
 
         public void SetAreScreens3D(bool boolAreScreens3D)
@@ -142,10 +132,12 @@ namespace VR_Koni
         public void ShowStatisticsLastAttemptMenu()
         {
             HideAllMenus();
+            //TODO: order by date to last
+            statisticsLastAttemptMenu.setSurgery(DataManager.Instance.CurrentUser.Surgeries.Last());
             if (areScreens3D)
             {
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 statisticsLastAttemptMenu.ShowMenuIn3D();
             }
             else
@@ -158,11 +150,12 @@ namespace VR_Koni
 
         public void ShowStatisticsAllStatisticsMenu()
         {
+            statisticsAllStatisticsMenu.loadSurgeries();
             if (areScreens3D)
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 statisticsAllStatisticsMenu.ShowMenuIn3D();
             }
             else
@@ -181,7 +174,7 @@ namespace VR_Koni
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 statisticsChartsMenu.ShowMenuIn3D();
             }
             else
@@ -230,7 +223,7 @@ namespace VR_Koni
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 guideMenu.ShowMenuIn3D();
             }
             else
@@ -249,7 +242,7 @@ namespace VR_Koni
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 newSettingsMenu.ShowMenuIn3D();
             }
             else

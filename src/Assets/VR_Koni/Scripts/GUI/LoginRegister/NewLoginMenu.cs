@@ -19,6 +19,8 @@ public class NewLoginMenu : BaseMenu
         toggleRegister.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowRegisterMenu(); });
         buttonLogin.onClick.AddListener(CheckCredentials);
         buttonContinueAsGuest.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+        inputUsername.Select();
+        inputUsername.ActivateInputField();
     }
 
     private void CheckCredentials()
@@ -31,6 +33,22 @@ public class NewLoginMenu : BaseMenu
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("User not in DB");
+        }
+    }
+
+    private void Update() {
+        if(Input.GetKeyDown(KeyCode.Tab)) {
+            if(inputUsername.isFocused) {
+                inputPassword.Select();
+                inputPassword.ActivateInputField();
+            } else {
+                inputUsername.Select();
+                inputUsername.ActivateInputField();
+            }
+        }
+
+        if(Input.GetKeyDown(KeyCode.Return)) {
+            CheckCredentials();
         }
     }
 }
