@@ -173,10 +173,12 @@ namespace UserData
             Row row = new Row();
             
             row.AppendChild(ExportExcel.AddCellWithText(emoji ?? username));
-            row.AppendChild(ExportExcel.AddCellWithText(maxDepth.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithNumber(maxDepth));
             row.AppendChild(ExportExcel.AddCellWithNumber(lletz));
             row.AppendChild(ExportExcel.AddCellWithNumber(contactTime));
-            row.AppendChild(ExportExcel.AddCellWithText(volume.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithNumber(volume));
+            row.AppendChild(ExportExcel.AddCellWithNumber(operationTime));
+            row.AppendChild(ExportExcel.AddCellWithText(date.ToString()));
             
             return row;
         }
