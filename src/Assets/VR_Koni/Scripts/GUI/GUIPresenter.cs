@@ -118,6 +118,7 @@ namespace VR_Koni
         public void ShowResultStatisticsMenu()
         {
             HideAllMenus();
+            Debug.LogError("Attempt to write User");
             resultStatisticsMenu.ShowValues(DataManager.Instance.CurrentUser.Surgeries.Last()); //TODO: fix this
             resultStatisticsMenu.ShowMenuIn3D();
             //for testing ShowValues
@@ -133,7 +134,11 @@ namespace VR_Koni
         {
             HideAllMenus();
             //TODO: order by date to last
-            statisticsLastAttemptMenu.setSurgery(DataManager.Instance.CurrentUser.Surgeries.Last());
+            var s = DataManager.Instance.CurrentUser.Surgeries;
+            if(s.Any())
+                statisticsLastAttemptMenu.SetSurgery(s.Last());
+            else
+                statisticsLastAttemptMenu.SetNoSurgery();
             if (areScreens3D)
             {
                 sideNavbar.ShowMenuIn3D();

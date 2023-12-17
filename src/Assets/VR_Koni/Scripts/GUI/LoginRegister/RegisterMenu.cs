@@ -23,10 +23,6 @@ public class RegisterMenu : BaseMenu
 
     private void CreateUser()
     {
-        //TODO: for some reason gets called twice
-
-        Debug.LogError("Hey Listen!");
-
         if(inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal))
         {
             if(DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text))

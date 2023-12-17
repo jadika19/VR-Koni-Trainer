@@ -103,5 +103,9 @@ namespace UserData
         public bool NeedSurgeryUpdate() {
             return surgeries.Where(x => x.NeedsUpdate).Count() > 0;
         }
+
+        public bool IsGuest() {
+            return privileges == UserPrivileges.Guest;
+        }
     }
 }

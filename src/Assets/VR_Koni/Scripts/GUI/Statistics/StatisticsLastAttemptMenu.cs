@@ -29,7 +29,7 @@ namespace VR_Koni
             //buttonEnlargeDepthChart.onClick.AddListener(delegate { GUIPresenter.Instance.LoadMainMenuScene(); });
         }
 
-        public void setSurgery(Surgery s)
+        public void SetSurgery(Surgery s)
         {
             labelDateOfOperation.text = s.Date.ToString();
             labelLletzScore.text = s.LLETZ.ToString() + " turbo lletz";
@@ -38,6 +38,12 @@ namespace VR_Koni
             labelContactDuration.text = s.ContactTime.ToString("F3") + " s";
             labelVolume.text = s.Volume.ToString("F3") + " mm³";
             labelDurationSlingTurnedOn.text = s.OperationTime.ToString("F3") + " s"; //TODO: not correct time
+        }
+
+        public void SetNoSurgery()
+        {
+            //TODO: how should no Surgery be displayed?
+            Debug.Log("no Surgery found");
         }
     }
 }
