@@ -18,11 +18,16 @@ public class NewLoginMenu : BaseMenu
     {
         toggleRegister.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowRegisterMenu(); });
         buttonLogin.onClick.AddListener(CheckCredentials);
-        buttonContinueAsGuest.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+        buttonContinueAsGuest.onClick.AddListener(LogInGuest);
         inputUsername.Select();
         inputUsername.ActivateInputField();
     }
 
+    private void LogInGuest()
+    {
+        DataManager.Instance.LogInGuest();
+        GUIPresenter.Instance.ShowHomeMenu();
+    }
     private void CheckCredentials()
     {
         if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
