@@ -272,6 +272,8 @@ public class DataManager : MonoBehaviour
     {
         Debug.Log($"LogOutUser()");
         WriteCurrentUser();
+        if(currentUser.IsGuest())
+            currentUser.Surgeries.Clear();
         currentUser = null;
     }
 
@@ -480,7 +482,7 @@ public class DataManager : MonoBehaviour
         );
 
         currentUser.AddSurgery(s);
-        WriteCurrentUser();
+        if(!currentUser.IsGuest()) WriteCurrentUser();
 
         OperationReset();
     }
