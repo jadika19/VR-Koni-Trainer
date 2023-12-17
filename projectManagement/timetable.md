@@ -167,12 +167,19 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 13:30 Verabschiedung und Ende
 
 
-### 20.12.23 
-
-- Sprint review
-- Retrospective
-- Sprint Planning
-- Project architecture review
+### 20.12.23
+<!-- Flo ist ein Spaßvogel -->
+- 10:15 Ankommen
+- 10:20 Daily Scrum (Falls mgl. : Gruppe in Würzburg schaltet sich per video call dazu)
+- 10:35 Brille aufbauen
+- 10:45 Veranschaulichung des momentanen Projekts (in VR): alle schauen sich das Projekt mal an
+- 11:30 Pause (🖐️➕🖐️➕🖐️)
+- 11:45 Auflistung der “Needs to be Polished” in den jeweiligen Gruppen besprechen und gegebenenfalls Issues erstellen
+- 12:15 (_parallel_)
+    - _Team Design: Retro_
+    - _Team Architektur: weiter Issueformulierung / Probleme beheben / Testen in VR_
+- 13:15 _mgl. Zusammenkommen im Plenum_
+- 13:30 Verabschiedung und Ende
 
 ### 31.01.24 
 
