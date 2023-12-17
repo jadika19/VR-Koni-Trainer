@@ -118,7 +118,6 @@ namespace VR_Koni
         public void ShowResultStatisticsMenu()
         {
             HideAllMenus();
-            Debug.LogError("Attempt to write User");
             resultStatisticsMenu.ShowValues(DataManager.Instance.CurrentUser.Surgeries.Last()); //TODO: fix this
             resultStatisticsMenu.ShowMenuIn3D();
             //for testing ShowValues
