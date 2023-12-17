@@ -22665,9 +22665,6 @@ MonoBehaviour:
   startVRPopup: {fileID: 6885336128994634899}
   logoutPopup: {fileID: 5077980369513393620}
   closeSimulatorPopup: {fileID: 4174320430705929615}
-  allStatisticsListParent: {fileID: 0}
-  allStatisticsListPrefab: {fileID: 7428145399553701691, guid: e445b96452078003695086105be2080d,
-    type: 3}
 --- !u!1 &3357891797100213051
 GameObject:
   m_ObjectHideFlags: 0
@@ -24695,7 +24692,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 25
   m_Viewport: {fileID: 4196314700315084653}
   m_HorizontalScrollbar: {fileID: 4880217325270690550}
   m_VerticalScrollbar: {fileID: 3592343897744400979}
