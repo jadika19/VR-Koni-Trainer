@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,7 +30,7 @@ namespace VR_Koni
             foreach (Transform child in contentParent)
                 child.GetComponent<StatisticsItem>().DestroyItem();
 
-            foreach (Surgery s in DataManager.Instance.CurrentUser.Surgeries)
+            foreach (Surgery s in DataManager.Instance.CurrentUser.Surgeries.OrderByDescending(s => s.Date).ToList())
             {
                 GameObject statitem = Instantiate(statisticsPrefab);
                 StatisticsItem stuff = statitem.GetComponent<StatisticsItem>();

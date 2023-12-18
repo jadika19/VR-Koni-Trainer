@@ -294,7 +294,6 @@ public class DataManager : MonoBehaviour
     /// <returns>true if update succeed, false if not</returns>
     public bool WriteCurrentUser()
     {
-        Debug.Log($"LogOutUser()");
         bool writeSuccess = false;
 
         if (currentUser != null && currentUser.Privileges != User.UserPrivileges.Guest && currentUser.NeedSurgeryUpdate())
