@@ -39,6 +39,9 @@ namespace VR_Koni.ElectroSnare
 
         private void Update()
         {
+            if (!SteamVR.active || !SteamVR.enabled)
+                return;
+
             if (!interactable.attachedToHand)
                 return;
 
@@ -49,7 +52,7 @@ namespace VR_Koni.ElectroSnare
                 currentInputOffset.x += movement.x * rollScale * Time.deltaTime;
             if (Mathf.Abs(movement.y) > 0.4)
                 currentInputOffset.y += movement.y * tiltScale * Time.deltaTime;
-            
+
             snareBase.localRotation = Quaternion.AngleAxis(currentInputOffset.y, Vector3.right) *
                                       Quaternion.AngleAxis(currentInputOffset.x, Vector3.forward);
         }
