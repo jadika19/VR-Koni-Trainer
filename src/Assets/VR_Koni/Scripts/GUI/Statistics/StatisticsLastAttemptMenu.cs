@@ -44,6 +44,13 @@ namespace VR_Koni
         {
             //TODO: how should no Surgery be displayed?
             Debug.Log("no Surgery found");
+            labelDateOfOperation.text = "--.--.----";
+            labelLletzScore.text = "- turbo lletz";
+            labelMaxDepth.text = "- mm";
+            labelOperationResult.text = "--"; //TODO: implement correctly
+            labelContactDuration.text = "--:-- s";
+            labelVolume.text = "-- mm³";
+            labelDurationSlingTurnedOn.text = "--:-- s";
         }
     }
 }
