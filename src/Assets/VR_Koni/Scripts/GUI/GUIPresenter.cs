@@ -23,9 +23,16 @@ namespace VR_Koni
         [SerializeField] private HomeMenu homeMenu;
         [SerializeField] private GuideMenu guideMenu;
         [SerializeField] private NewSettingsMenu newSettingsMenu;
-        [SerializeField] private StartVRPopup startVRPopup;
-        [SerializeField] private LogoutPopup logoutPopup;
-        [SerializeField] private CloseSimulatorPopup closeSimulatorPopup;
+        [SerializeField] private AdminMenu adminMenu;
+        [SerializeField] private StartVRPopup2D startVRPopup2D;
+        [SerializeField] private LogoutPopup2D logoutPopup2D;
+        [SerializeField] private CloseSimulatorPopup2D closeSimulatorPopup2D;        
+        [SerializeField] private ExportStatisticsPopup2D exportStatisticsPopup2D;
+        [SerializeField] private StartOperationPopup3D startOperationPopup3D;
+        [SerializeField] private StartTutorialPopup3D startTutorialPopup3D;
+        [SerializeField] private GoTo2DMenuPopup3D goTo2DMenuPopup3D;
+        [SerializeField] private LogoutPopup3D logoutPopup3D;
+        [SerializeField] private CloseSimulatorPopup3D closeSimulatorPopup3D;
 
         public static GUIPresenter Instance;
 
@@ -65,11 +72,20 @@ namespace VR_Koni
             homeMenu.HideMenu();
             guideMenu.HideMenu();
             newSettingsMenu.HideMenu();
+            adminMenu.HideMenu();
 
             //2D-Popup Screen additions
-            startVRPopup.HideMenu();
-            logoutPopup.HideMenu();
-            closeSimulatorPopup.HideMenu();
+            startVRPopup2D.HideMenu();
+            logoutPopup2D.HideMenu();
+            closeSimulatorPopup2D.HideMenu();
+            exportStatisticsPopup2D.HideMenu();
+
+            //3D-Popup Screen additions
+            startOperationPopup3D.HideMenu();
+            startTutorialPopup3D.HideMenu();
+            goTo2DMenuPopup3D.HideMenu();
+            logoutPopup3D.HideMenu();
+            closeSimulatorPopup3D.HideMenu();
         }
 
         public void LoadGameScene()
@@ -210,6 +226,7 @@ namespace VR_Koni
                 HideAllMenus();
                 homeMenu.ShowMenuIn3D();
                 sideNavbar.ShowMenuIn3D();
+                sideNavbar.UpdateAccountName();
                 bottomActionBar3D.ShowMenuIn3D();
             }
             else
@@ -217,6 +234,7 @@ namespace VR_Koni
                 HideAllMenus();
                 homeMenu.ShowMenuIn2D();
                 sideNavbar.ShowMenuIn2D();
+                sideNavbar.UpdateAccountName();
                 bottomActionBar2D.ShowMenuIn2D();
             }
         }
@@ -237,7 +255,6 @@ namespace VR_Koni
                 bottomActionBar2D.ShowMenuIn2D();
                 guideMenu.ShowMenuIn2D();
             }
-
         }
 
         public void ShowNewSettingsMenu()
@@ -256,7 +273,24 @@ namespace VR_Koni
                 bottomActionBar2D.ShowMenuIn2D();
                 newSettingsMenu.ShowMenuIn2D();
             }
+        }
 
+        public void ShowAdminMenu()
+        {
+            if (areScreens3D)
+            {
+                HideAllMenus();
+                sideNavbar.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
+                adminMenu.ShowMenuIn3D();
+            }
+            else
+            {
+                HideAllMenus();
+                sideNavbar.ShowMenuIn2D();
+                bottomActionBar2D.ShowMenuIn2D();
+                adminMenu.ShowMenuIn2D();
+            }
         }
 
         public void ShowExportMenu()
