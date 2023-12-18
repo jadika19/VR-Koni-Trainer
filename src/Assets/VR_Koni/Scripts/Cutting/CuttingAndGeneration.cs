@@ -169,9 +169,7 @@ public class CuttingAndGeneration : MonoBehaviour
         
         //directionTest();
 
-
         //ccWTest();
-        
     }
 
     // Update is called once per frame
@@ -5542,7 +5540,7 @@ public class CuttingAndGeneration : MonoBehaviour
         
         
         // Load the material from the specified path
-        Material existingMaterial = Resources.Load<Material>("Preset_drawn_ToSet"); //new Material(cutMaterial);//Resources.Load<Material>("Assets/VR_Koni/Kubus/Materials/Preset_drawn_double");
+        Material existingMaterial = Resources.Load<Material>("Preset_drawn_Trible");   //Resources.Load<Material>("Preset_drawn_ToSet"); //new Material(cutMaterial);//Resources.Load<Material>("Assets/VR_Koni/Kubus/Materials/Preset_drawn_double");
         //Material existingMaterial = new Material(Shader.Find("Standard"));
         //existingMaterial.CopyPropertiesFromMaterial(cutMaterial);
         

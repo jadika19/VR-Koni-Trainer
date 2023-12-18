@@ -40,7 +40,6 @@ public class ElectroSnareVR : MonoBehaviour
     
     
     // ===== Serialized Fields =====
-    
     [Header("Name of Koni Object")]
     [Tooltip("Use this to decide wich object the Elektroschlinge should interact with")]
     [SerializeField]
