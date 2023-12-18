@@ -24,5 +24,13 @@ namespace Valve.VR
                 return SteamVR_Actions.elektroschlinge_ActivateWire;
             }
         }
+        
+        public virtual SteamVR_Action_Vector2 SnareMove
+        {
+            get
+            {
+                return SteamVR_Actions.elektroschlinge_SnareMove;
+            }
+        }
     }
 }
