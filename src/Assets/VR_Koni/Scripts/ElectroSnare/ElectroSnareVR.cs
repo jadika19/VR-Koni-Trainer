@@ -95,6 +95,7 @@ namespace VR_Koni.ElectroSnare
         private Rigidbody mRigidbody;
 
         // ref to raycast position for wire depth detection
+        [SerializeField]
         private Transform mainRayCast;
 
         // ref to left and right raycast positions
@@ -279,9 +280,6 @@ namespace VR_Koni.ElectroSnare
         {
             //Fetch the Rigidbody from the GameObject with this script attached
             mRigidbody = GetComponent<Rigidbody>();
-
-            // Find raycast origin component to use its position later
-            mainRayCast = transform.Find("RayCastOrigin");
 
             // init raycasts and fill lists
             InitRayCasts();

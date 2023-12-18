@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.17287374, g: 0.21603799, b: 0.29799727, a: 1}
+  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -671,11 +671,6 @@ PrefabInstance:
       propertyPath: canvasRenderTexture
       value: 
       objectReference: {fileID: 8400000, guid: 70ca0bd84b1dd184e8b69d5884f25cbb, type: 2}
-    - target: {fileID: 9010807797717957635, guid: 0501105b53f7bee4695912dca32a8fa0,
-        type: 3}
-      propertyPath: actionWireBoolean.actionPath
-      value: /actions/Elektroschlinge/in/ActivateWire
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -888,55 +883,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6126285836944591869, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 5568376768442538635, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 2749215131540790816, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 2308161825209706312, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 3860167665388469412, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 2356559828737824489, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 8971418363021544362, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 1611520196515186638, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 5385023031478733255, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 7141764392858909449, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 2805958092201732485, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
-    - targetCorrespondingSourceObject: {fileID: 2290139020579483175, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec5a2fcfb74382143b07c83a8f913d99, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
