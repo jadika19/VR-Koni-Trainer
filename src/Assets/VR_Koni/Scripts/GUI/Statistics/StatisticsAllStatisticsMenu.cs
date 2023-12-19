@@ -41,6 +41,7 @@ namespace VR_Koni
                 statitem.transform.SetParent(contentParent);
 
                 statitem.transform.localScale = Vector3.one;
+                statitem.transform.position = Vector3.zero;
             }
         }
     }
