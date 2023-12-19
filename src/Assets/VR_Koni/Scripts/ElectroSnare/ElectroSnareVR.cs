@@ -155,6 +155,7 @@ public class ElectroSnareVR : MonoBehaviour
             _rightHit = right;
         }
         
+        
         public static RayCastPair Default => new RayCastPair(default, default);
     }
     
@@ -357,8 +358,14 @@ public class ElectroSnareVR : MonoBehaviour
         
         // get raycast hit of middle point of the instrument. 
         RaycastHit hit;
-        if (Physics.Raycast(mainRayCast.position, mainRayCast.TransformDirection(Vector3.forward), out hit, raylength))
+        
+        RayCastPair rayCastPair = FireRayCasts();
+        
+        if (!EqualityComparer<RayCastPair>.Default.Equals(rayCastPair, default))
+            //if (Physics.Raycast(mainRayCast.position, mainRayCast.TransformDirection(Vector3.forward), out hit, raylength))
         {
+            hit = rayCastPair._leftHit;
+            
             // check if hit object is from type kubus
             if (hit.collider.gameObject.name == ObjectToHit)
             {
@@ -375,7 +382,7 @@ public class ElectroSnareVR : MonoBehaviour
                 onCuttingLengthChange?.Invoke(wireDepth);
             
                 // fire all raycasts and fill the two lists of hits
-                RayCastPair rayCastPair = FireRayCasts();
+                //RayCastPair rayCastPair = FireRayCasts();
 
                 // define color from the two hits from the side of the wire. only returns healthy when both sides 
                 // are in the health zone
@@ -421,7 +428,8 @@ public class ElectroSnareVR : MonoBehaviour
             onCuttingLengthChange?.Invoke(wireDepth);
         }
     }
-    
+
+
     /// <summary>
     /// Method to manage the state of the wire (On or Off) via the SteamVR input System
     /// </summary>
@@ -625,7 +633,7 @@ public class ElectroSnareVR : MonoBehaviour
 
         bool rh = false;
         bool lh = false;
-        
+
         // Left raycasts
         for ( int leftHitIndex = leftRayCastList.Count - 1; leftHitIndex > 0; leftHitIndex--)
         {
@@ -677,10 +685,16 @@ public class ElectroSnareVR : MonoBehaviour
         }
 
         // for cutting
-        if (lh && rh) 
+        if (lh && rh)
+        {
             onRayCastFire?.Invoke(true);
-        
-        return rayCastPair;
+            return rayCastPair;
+        }
+        else
+        {
+            rayCastPair = RayCastPair.Default;
+            return rayCastPair;
+        }
     }
     
     // ===== ===== =====

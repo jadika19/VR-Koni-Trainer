@@ -4982,8 +4982,8 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // create triangles for the first and last segment to "close" the hull
         
-        //CreateSideHullTrianglesV2(uvSegments, uvs, out List<int> firstTrianglesToAdd);
-        //triangles.AddRange(firstTrianglesToAdd);
+        CreateSideHullTrianglesV2(uvSegments, uvs, out List<int> firstTrianglesToAdd);
+        triangles.AddRange(firstTrianglesToAdd);
         
         /*
         CreateSideHullTriangles(cutoutSegmentsInput, uvs, out List<int> firstTrianglesToAdd);
@@ -5031,11 +5031,11 @@ public class CuttingAndGeneration : MonoBehaviour
         
         // set new material
         // Load the material from the specified path
-        //Material existingMaterial = Resources.Load<Material>("VR_Koni/Kubus/Materials/Cutout/CutoutMaterial");
+        Material existingMaterial = Resources.Load<Material>("CutoutMaterial");
         
         MeshRenderer mrCa = cancerCutout.AddComponent<MeshRenderer>();
-        Material m = new Material(Shader.Find("Standard"));
-        m.color = Color.grey;
+        Material m = existingMaterial; //new Material(Shader.Find("Standard"));
+        //m.color = Color.grey;
         mrCa.material = m;//existingMaterial; //m;
         
         MeshRenderer mrCe = cervixCutout.AddComponent<MeshRenderer>();
