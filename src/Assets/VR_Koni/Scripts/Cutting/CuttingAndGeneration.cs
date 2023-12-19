@@ -20,7 +20,10 @@ using Valve.VR.InteractionSystem.Sample;
 /// </summary>
 
 
-
+public class ListWrapper<T>
+{
+    public List<T> Value { get; set; }
+}
 
 
 // WORK IN PROGRESS. THIS IS HARD TO READ AND NOT READY FOR THE APPLICATION. DONT BOTHER LOOKING INTO THIS SCRIPT!!!
@@ -5564,64 +5567,12 @@ public class CuttingAndGeneration : MonoBehaviour
         //cxR.material = newCvxM;//existingMaterial;  //newCvxM;
         
         cxR.material = new Material(existingMaterial);
-        
-        
-        
-        
-        // set interactable scripts
-        
-        
-        //cancerCellsObject.AddComponent<Rigidbody>();
-        
-        
-        // Add a BoxCollider component to the GameObject
-        //BoxCollider boxCollider = cancerCellsObject.AddComponent<BoxCollider>();
-        
-        // Set the position of the BoxCollider
-        //boxCollider. center = new Vector3(-8.5e-05f, 0.0f, 0.0f);
 
-        // Set the size of the BoxCollider
-        //boxCollider.size = new Vector3(4e-05f, 4e-05f, 4e-05f);
-        
-        
-        
-        
-        
-        /*
-        LockToPoint lockToPoint = cancerCellsObject.AddComponent<LockToPoint>();
-        lockToPoint.snapTo = cancerCellsObject.transform;
-        
-        // Add a BoxCollider component to the GameObject
-        BoxCollider boxCollider = cancerCellsObject.AddComponent<BoxCollider>();
-        
-        // Set the position of the BoxCollider
-        //boxCollider. center = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        boxCollider. center = new Vector3(-8.5e-05f, 0.0f, 0.0f);
-        
-        
-            
-        // Set the size of the BoxCollider
-        boxCollider.size = new Vector3(4e-05f, 4e-05f, 4e-05f);
-        
-        
-        Interactable interactableScript = cancerCellsObject.AddComponent<Interactable>();
-        if (interactableScript != null)
-        {
-            
-
-            //interactableScript.hideHighlight = 
-            //interactableScript.activateActionSetOnAttach = actionToSet;
-            interactableScript.setRangeOfMotionOnPickup = SkeletalMotionRangeChange.WithController;
-        }
-
-
-        VelocityEstimator velocityEstimator = cancerCellsObject.AddComponent<VelocityEstimator>();
-        
-        
-        Throwable throwable = cancerCellsObject.AddComponent<Throwable>();
-        */
     }
 
+    
+    
+    
 
     void CircleTriangleCreationUV
     (
@@ -5813,6 +5764,7 @@ public class CuttingAndGeneration : MonoBehaviour
             {
                 List<int> completePolygon = SortPolygonIndices(ref origCancerPolygonIndices, ref cancerPolygonEdgeIndices, sortedEdges,uvs);
 
+                /*
                 CreateSingleDelaunayTriangleUV(
                     true,
                     ref completePolygon,
@@ -5825,8 +5777,26 @@ public class CuttingAndGeneration : MonoBehaviour
                     out List<int> cancerTrianglesToAdd, 
                     ref hullVerticesHashSet, 
                     ref intersectionVerticesHashSet);
+                */
+
+                ListWrapper<int> listWrapper = new ListWrapper<int>();
+                listWrapper.Value = new List<int>();
                 
-                cancerTriangles.AddRange(cancerTrianglesToAdd);
+                
+                StartCoroutine(CreateSingleDelaunayTriangleUVCoroutine(true,
+                    completePolygon,
+                    origCancerPolygonIndices,
+                    cancerPolygonEdgeIndices, 
+                    vertices , 
+                    uvs,
+                    cancerUVs, 
+                    counter, 
+                    listWrapper, 
+                    hullVerticesHashSet, 
+                    intersectionVerticesHashSet)
+                        );
+                
+                cancerTriangles.AddRange(listWrapper.Value);
             }
 
             
@@ -5835,6 +5805,7 @@ public class CuttingAndGeneration : MonoBehaviour
             {
                 List<int> completePolygon = SortPolygonIndices(ref origCervixPolygonIndices, ref cervixPolygonEdgeIndices, sortedEdges,uvs);
                 
+                /*
                 CreateSingleDelaunayTriangleUV(
                     false,
                     ref completePolygon,
@@ -5847,8 +5818,28 @@ public class CuttingAndGeneration : MonoBehaviour
                     out List<int> cervixTrianglesToAdd,
                     ref hullVerticesHashSet, 
                     ref intersectionVerticesHashSet);
+                    */
             
-                cervixTriangles.AddRange(cervixTrianglesToAdd);
+                //cervixTriangles.AddRange(cervixTrianglesToAdd);
+                
+                ListWrapper<int> listWrapper = new ListWrapper<int>();
+                listWrapper.Value = new List<int>();
+                
+                
+                StartCoroutine(CreateSingleDelaunayTriangleUVCoroutine(false,
+                    completePolygon,
+                    origCervixPolygonIndices,
+                    cervixPolygonEdgeIndices, 
+                    vertices , 
+                    uvs,
+                    cervixUVs, 
+                    counter, 
+                    listWrapper, 
+                    hullVerticesHashSet, 
+                    intersectionVerticesHashSet)
+                );
+                
+                cervixTriangles.AddRange(listWrapper.Value);
             }
             
             
@@ -6622,6 +6613,177 @@ public class CuttingAndGeneration : MonoBehaviour
             }
         }
     }
+    
+    
+    
+    
+    
+    
+    private IEnumerator  CreateSingleDelaunayTriangleUVCoroutine
+    (
+        bool isCancer,
+        List<int> polygonIndices,
+        List<int> origCancerPolygonIndices,
+        List<int> PolygonEdgeIndices,
+        List<Vector3> vertices,
+        List<Vector2> uvs,
+        List<Vector2> seperatedMeshUvs,
+        int counter,
+        ListWrapper<int> listWrapper,
+        //List<int> trianglesToAdd,
+        HashSet<Vector2> hullVerticesHashSet, 
+        HashSet<Vector2> intersectionVerticesHashSet
+    )
+    {
+        if (!isCancer)
+        {
+            polygonIndices.Reverse();
+            PolygonEdgeIndices.Reverse();
+        }
+
+        List<int> trianglesToAdd = new List<int>();
+
+        // create the polygon and the edge
+        List<Vector2> polygonUVs = new List<Vector2>();
+        foreach (var index in polygonIndices)
+        {
+            polygonUVs.Add(uvs[index]);
+        }
+
+        List<Vector2> polygonEdgeUVs = new List<Vector2>();
+        foreach (var index in PolygonEdgeIndices)
+        {
+            polygonEdgeUVs.Add(uvs[index]);
+        }
+
+        
+
+        // Delaunay
+        List<Triangle2D> tm_outputTriangles = new List<Triangle2D>();
+        DelaunayTriangulation tm_triangulation = new DelaunayTriangulation();
+
+        bool intersecting = IsIntersecting(polygonEdgeUVs);
+        
+        
+
+        trianglesToAdd = new List<int>();
+        
+        if (origCancerPolygonIndices.Count == 3)
+        {
+
+            bool t = IsThreePointCase(PolygonEdgeIndices, origCancerPolygonIndices, uvs);
+            
+            if (t)
+            {
+                HandleThreePointCase(PolygonEdgeIndices, origCancerPolygonIndices, uvs, out List<List<Vector2>> constraintsList);
+
+                List<List<Vector2>> convConstraintsList = new List<List<Vector2>>();
+
+                foreach (var conL in constraintsList)
+                {
+                    List<Vector2> convList = new List<Vector2>();
+                    foreach (var v in conL)
+                    {
+                        Vector2 textureSize = new Vector2(2048f, 2048f);
+
+                        Vector2 textureCoordinate = v * textureSize;
+                        convList.Add(textureCoordinate);
+                    }
+                    convConstraintsList.Add(convList);
+                }
+
+                tm_triangulation.Triangulate(polygonUVs, 0.0f, convConstraintsList);
+                tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+            }
+            else
+            {
+                if (!IsConvex(polygonUVs) && !intersecting)
+                {
+            
+                    List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
+                    sortedPolygonCopy.Sort(CompareByYCoordinate);
+            
+                    List<Vector2> h = GiftwrappingAlgorithm(sortedPolygonCopy, sortedPolygonCopy.Count);
+            
+                    ExpandHull(ref h, polygonEdgeUVs);
+                    
+                    CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
+
+                    tm_triangulation.Triangulate(polygonUVs, 0.0f, constraints);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+                else
+                {
+                    tm_triangulation.Triangulate(polygonUVs);
+                    tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+                }
+            }
+        }
+        else if (!IsConvex(polygonUVs) && !intersecting)
+        {
+            
+            List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
+            sortedPolygonCopy.Sort(CompareByYCoordinate);
+            
+            List<Vector2> h = GiftwrappingAlgorithm(sortedPolygonCopy, sortedPolygonCopy.Count);
+            
+            ExpandHull(ref h, polygonEdgeUVs);
+            
+            CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
+
+            tm_triangulation.Triangulate(polygonUVs, 0.0f, constraints);
+            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        }
+        else
+        {
+            tm_triangulation.Triangulate(polygonUVs);
+            tm_triangulation.GetTrianglesDiscardingHoles(tm_outputTriangles);
+        }
+        
+        Mesh mesh = CreateMeshFromTriangles(tm_outputTriangles);
+        
+        List<Vector3> delaunayVertices= mesh.vertices.ToList();
+        List<int> delaunayIndices = mesh.triangles.ToList();
+        
+        // reduce duplicates and get unique lists
+        ConvertDelaunayResult(delaunayIndices, delaunayVertices, out List<Vector3> convertedVertices, out List<int> convertedIndices);
+       
+        // remap indices to input. Now, projectedIndices has the indices mapped to the unique UV input.
+        MapDelaunayIndicesV2(convertedVertices, convertedIndices,
+            polygonUVs, out List<int> uniqueIndices);
+            
+        //MapDelaunayIndices(convertedVertices, convertedIndices,
+        //polygonUVs, out List<int> uniqueIndices);
+        
+        // last step: map unique UV input to original indices, access the corresponding vertices
+        trianglesToAdd = new List<int>();
+        
+        // iterate over indices
+        foreach (var uniqueIndex in uniqueIndices)
+        {
+            if (uniqueIndex != -1)
+            {
+                Vector2 uv = polygonUVs[uniqueIndex];
+
+                trianglesToAdd.Add(seperatedMeshUvs.IndexOf(uv));
+            }
+        }
+
+        listWrapper.Value = trianglesToAdd;
+        
+        yield return null;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     bool IsIntersecting(List<Vector2> polygonEdges)
     {
