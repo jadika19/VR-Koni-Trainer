@@ -2157,18 +2157,20 @@ public class CuttingAndGeneration : MonoBehaviour
         List<(int, int)> vertexPairs = new List<(int, int)>();
 
         // Iterate over pairs of vertices and store their indices
-        /*
         for (int i = 0; i < polygonEdges.Count; i++)
         {
             int nextIndex = (i + 1) % polygonEdges.Count; // Circular iteration
             vertexPairs.Add((i, nextIndex));
         }
-        */// Iterate over pairs of vertices and store their indices
+        
+        // Iterate over pairs of vertices and store their indices
+        /*
         for (int i = 0; i < polygonEdges.Count - 1; i++)
         {
             int nextIndex = i + 1;
             vertexPairs.Add((i, nextIndex));
         }
+        */
 
         // Iterate over the stored edge pairs
         foreach (var edgePair1 in vertexPairs)
@@ -2193,10 +2195,11 @@ public class CuttingAndGeneration : MonoBehaviour
 
                 if (intersection != Vector2.zero)
                 {
-                    if (((Vector2.Distance(endA, intersection) < 0.0001 ) &&
-                         (Vector2.Distance(startB, intersection) < 0.0001 )))
+                    /*
+                    if (((Vector2.Distance(endA, intersection) < 0.00001 ) &&
+                         (Vector2.Distance(startB, intersection) < 0.00001 )))
                         return false;
-                    
+                    */
                     /*
                     if (
                         (!(Vector2.Distance(startA, intersection) < 0.001)) &&
