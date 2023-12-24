@@ -852,7 +852,7 @@ public class CuttingAndGeneration : MonoBehaviour
 
         GenerateCutout(tempMiddlePoint, adaptedSegments);
         
-        GameObject.Destroy(objectToDestroy);
+        //GameObject.Destroy(objectToDestroy);
 
         yield return null;
     }
@@ -1570,7 +1570,8 @@ public class CuttingAndGeneration : MonoBehaviour
                 cancerTriangles, 
                 cervixUVs, 
                 cervixTriangles,
-                ref sortedEdges
+                ref sortedEdges,
+                vertices
             );
             
 
@@ -1630,7 +1631,8 @@ public class CuttingAndGeneration : MonoBehaviour
         List<int> cancerTriangles, 
         List<Vector2> cervixUVs, 
         List<int> cervixTriangles,
-        ref List<List<int>> sortedEdges
+        ref List<List<int>> sortedEdges,
+        List<Vector3> vertices
     )
     {
         //DebugVertices(vertices, Color.yellow );
@@ -1755,7 +1757,8 @@ public class CuttingAndGeneration : MonoBehaviour
                     cancerPolygonEdgeIndices,
                     uvs,
                     cancerUVs,
-                    listWrapper
+                    listWrapper,
+                    vertices
                     )
                         );
                 
@@ -1763,11 +1766,11 @@ public class CuttingAndGeneration : MonoBehaviour
             }
 
             
-            
+            /*
             if (cervixPolygonIndices.Count >= 3) //&& origCervixPolygonIndices.Count < 3)
             {
                 List<int> completePolygon = SortPolygonIndices(ref origCervixPolygonIndices, ref cervixPolygonEdgeIndices, sortedEdges,uvs);
-                
+                */
                 /*
                 CreateSingleDelaunayTriangleUV(
                     false,
@@ -1784,7 +1787,7 @@ public class CuttingAndGeneration : MonoBehaviour
                     */
             
                 //cervixTriangles.AddRange(cervixTrianglesToAdd);
-                
+               /* 
                 ListWrapper<int> listWrapper = new ListWrapper<int>();
                 listWrapper.value = new List<int>();
                 
@@ -1795,12 +1798,14 @@ public class CuttingAndGeneration : MonoBehaviour
                     cervixPolygonEdgeIndices,
                     uvs,
                     cervixUVs,
-                    listWrapper
+                    listWrapper,
+                    vertices
                     )
                 );
                 
                 cervixTriangles.AddRange(listWrapper.value);
             }
+            */
         }
     }
 
@@ -2013,8 +2018,8 @@ public class CuttingAndGeneration : MonoBehaviour
         List<int> polygonEdgeIndices,
         List<Vector2> uvs,
         List<Vector2> seperatedMeshUvs,
-        ListWrapper<int> listWrapper
-    )
+        ListWrapper<int> listWrapper,
+        List<Vector3> vertices)
     {
         if (!isCancer)
         {
@@ -2043,12 +2048,14 @@ public class CuttingAndGeneration : MonoBehaviour
         List<Triangle2D> tmOutputTriangles = new List<Triangle2D>();
         DelaunayTriangulation tmTriangulation = new DelaunayTriangulation();
 
-        bool intersecting = IsIntersecting(polygonEdgeUVs);
-
+        //bool intersecting = IsIntersecting(polygonEdgeUVs);polygonUVs
+        bool intersecting = IsIntersecting(polygonUVs);
+        
         trianglesToAdd = new List<int>();
         
         if (origCancerPolygonIndices.Count == 3)
         {
+            /*
             bool t = IsThreePointCase(polygonEdgeIndices, origCancerPolygonIndices, uvs);
             
             if (t)
@@ -2096,9 +2103,25 @@ public class CuttingAndGeneration : MonoBehaviour
                     tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
                 }
             }
+            */
         }
         else if (!IsConvex(polygonUVs) && !intersecting)
         {
+            // create the polygon and the edge
+            List<Vector3> t = new List<Vector3>();
+            foreach (var index in polygonIndices)
+            {
+                t.Add(vertices[index]);
+            }
+            DebugVertices(t, Color.magenta);
+            
+            // create the polygon and the edge
+            List<Vector3> s = new List<Vector3>();
+            foreach (var index in polygonEdgeIndices)
+            {
+                s.Add(vertices[index]);
+            }
+            DebugVertices(s, Color.green);
             
             List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
             sortedPolygonCopy.Sort(CompareByYCoordinate);
@@ -2152,42 +2175,45 @@ public class CuttingAndGeneration : MonoBehaviour
         yield return null;
     }
 
-    bool IsIntersecting(List<Vector2> polygonEdges)
+    bool IsIntersecting(List<Vector2> polygon)
     {
         List<(int, int)> vertexPairs = new List<(int, int)>();
 
         // Iterate over pairs of vertices and store their indices
-        for (int i = 0; i < polygonEdges.Count; i++)
+        
+        for (int i = 0; i < polygon.Count; i++)
         {
-            int nextIndex = (i + 1) % polygonEdges.Count; // Circular iteration
+            int nextIndex = (i + 1) % polygon.Count; // Circular iteration
             vertexPairs.Add((i, nextIndex));
         }
         
+        
         // Iterate over pairs of vertices and store their indices
         /*
-        for (int i = 0; i < polygonEdges.Count - 1; i++)
+        for (int i = 0; i < polygon.Count - 1; i++)
         {
             int nextIndex = i + 1;
             vertexPairs.Add((i, nextIndex));
         }
         */
-
+        
+        
         // Iterate over the stored edge pairs
         foreach (var edgePair1 in vertexPairs)
         {
             int indexA1 = edgePair1.Item1;
             int indexB1 = edgePair1.Item2;
    
-            Vector2 startA = polygonEdges[indexA1];
-            Vector2 endA = polygonEdges[indexB1];
+            Vector2 startA = polygon[indexA1];
+            Vector2 endA = polygon[indexB1];
    
             foreach (var edgePair2 in vertexPairs)
             {
                 int indexA2 = edgePair2.Item1;
                 int indexB2 = edgePair2.Item2;
    
-                Vector2 startB = polygonEdges[indexA2];
-                Vector2 endB = polygonEdges[indexB2];
+                Vector2 startB = polygon[indexA2];
+                Vector2 endB = polygon[indexB2];
    
                 // Check for intersection
                
@@ -2195,11 +2221,11 @@ public class CuttingAndGeneration : MonoBehaviour
 
                 if (intersection != Vector2.zero)
                 {
-                    /*
+                    
                     if (((Vector2.Distance(endA, intersection) < 0.00001 ) &&
                          (Vector2.Distance(startB, intersection) < 0.00001 )))
                         return false;
-                    */
+                    
                     /*
                     if (
                         (!(Vector2.Distance(startA, intersection) < 0.001)) &&

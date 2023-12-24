@@ -559,7 +559,7 @@ namespace Game.Utils.Triangulation
             int triangleContainingA = m_triangleSet.FindTriangleThatContainsLineEndpoint(endpointAIndex, endpointBIndex);
             
             // Possible error: triangleContainingA can be -1, resulting in later Error in GetIntersectingEdges.
-            // cause of error: Point of constraint is outside of any existing triangle. Even Supertriangle?
+            // cause of error: Point of constraint is outside of any existing triangle.
             
             //Debug.Log("TriangleContaining: " + triangleContainingA);
             
