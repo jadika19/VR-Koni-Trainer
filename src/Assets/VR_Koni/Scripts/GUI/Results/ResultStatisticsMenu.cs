@@ -1,6 +1,4 @@
-using System;
-using System.Linq;
-using DocumentFormat.OpenXml.Drawing.Charts;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,8 +10,6 @@ namespace VR_Koni
     {
         [SerializeField] private Button buttonSwitchToCone;
         [SerializeField] private Button buttonSwitchToChart;
-        [SerializeField] private Button buttonRepeatOperation;
-        [SerializeField] private Button buttonBackToMenu;
 
         [SerializeField] private TextMeshProUGUI labelLletzScore;
         [SerializeField] private TextMeshProUGUI labelMaxDepth;
@@ -23,16 +19,12 @@ namespace VR_Koni
         [SerializeField] private TextMeshProUGUI labelDurationSlingTurnedOn;
         [SerializeField] private TextMeshProUGUI labelDateOfOperation;
 
-
-        void Start()
+        private void Start()
         {
-            buttonSwitchToCone.onClick.AddListener(delegate { GUIPresenter.Instance.ShowResultConeMenu(); });
-            buttonSwitchToChart.onClick.AddListener(delegate { GUIPresenter.Instance.ShowResultChartMenu(); });
-            buttonRepeatOperation.onClick.AddListener(delegate { GUIPresenter.Instance.RestartGameScene(); });
-            buttonBackToMenu.onClick.AddListener(delegate { GUIPresenter.Instance.LoadMainMenuScene(); });
+            buttonSwitchToCone.onClick.AddListener(delegate { GUIManager.Results.ShowConeMenu(); });
+            buttonSwitchToChart.onClick.AddListener(delegate { GUIManager.Results.ShowChartMenu(); });
         }
 
-        // public void ShowValues(int lletzscore, float maxDepth, GameState gameState, float timeContact, float volume, float timeOperation)
         public void ShowValues(Surgery s)
         {
             labelLletzScore.text = s.LLETZ.ToString();
@@ -42,7 +34,7 @@ namespace VR_Koni
             labelContactDuration.text = s.ContactTime.ToString("F3") + " s";
             labelVolume.text = s.Volume.ToString("F3") + " mm³";
             labelDurationSlingTurnedOn.text = s.OperationTime.ToString("F3") + " s";
-            labelDateOfOperation.text = s.Date.ToString();
+            labelDateOfOperation.text = s.Date.ToString(CultureInfo.CurrentCulture);
         }
     }
 }

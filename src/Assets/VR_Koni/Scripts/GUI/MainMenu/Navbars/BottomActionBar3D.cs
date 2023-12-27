@@ -11,28 +11,25 @@ namespace VR_Koni
         [SerializeField] private Toggle toggleGoTo2DMenu;
         [SerializeField] private Toggle toggleLogout;
         [SerializeField] private Toggle toggleCloseSimulator;
-        // Start is called before the first frame update
+        
         void Start()
         {
-            toggleStartOperation.onValueChanged.AddListener(delegate { GUIPresenter.Instance.LoadGameScene(); });
-            toggleStartTutorial.onValueChanged.AddListener(delegate { GUIPresenter.Instance.LoadGameScene(); });
+            toggleStartOperation.onValueChanged.AddListener(_ => GUIManager.Instance.LoadGameScene());
+            toggleStartTutorial.onValueChanged.AddListener(_ => GUIManager.Instance.LoadGameScene());
             toggleGoTo2DMenu.onValueChanged.AddListener(delegate
             {
-                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
-                GUIPresenter.Instance.SetAreScreens3D(false);
-                GUIPresenter.Instance.ShowHomeMenu();
+                GUIManager.Instance.ShowTakeOffHeadset();
+                GUIManager.MainMenu.ShowHomeMenu();
             });
             toggleLogout.onValueChanged.AddListener(delegate
             {
-                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
                 DataManager.Instance.LogOutUser();
-                GUIPresenter.Instance.SetAreScreens3D(false);
-                GUIPresenter.Instance.ShowNewLoginMenu();
+                GUIManager.Instance.ShowTakeOffHeadset();
+                GUIManager.Login.ShowNewLoginMenu();
             });
             toggleCloseSimulator.onValueChanged.AddListener(delegate
             {
-                GUIPresenter.Instance.SetAreScreens3D(false);
-                GUIPresenter.Instance.ShowCloseSimulatorPopup();
+                GUIManager.Popups2D.ShowCloseApplicationPopup();
             });
         }
     }

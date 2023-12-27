@@ -1,22 +1,17 @@
-using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UserData;
 using VR_Koni;
 
-public class NewLoginMenu : BaseMenu
+public class LoginMenu : BaseMenu
 {
-    [SerializeField] private Toggle toggleRegister;
     [SerializeField] private Button buttonLogin;
     [SerializeField] private Button buttonContinueAsGuest;
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
 
-
     private void Start()
     {
-        toggleRegister.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowRegisterMenu(); });
         buttonLogin.onClick.AddListener(CheckCredentials);
         buttonContinueAsGuest.onClick.AddListener(LogInGuest);
         inputUsername.Select();
@@ -26,13 +21,14 @@ public class NewLoginMenu : BaseMenu
     private void LogInGuest()
     {
         DataManager.Instance.LogInGuest();
-        GUIPresenter.Instance.ShowHomeMenu();
+        GUIManager.MainMenu.ShowHomeMenu();
     }
+
     private void CheckCredentials()
     {
         if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
         {
-            GUIPresenter.Instance.ShowHomeMenu();
+            GUIManager.MainMenu.ShowHomeMenu();
         }
         else
         {
@@ -41,19 +37,26 @@ public class NewLoginMenu : BaseMenu
         }
     }
 
-    private void Update() {
-        if(Input.GetKeyDown(KeyCode.Tab)) {
-            if(inputUsername.isFocused) {
+    private void Update()
+    {
+        if (!canvasGroup.interactable)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            if (inputUsername.isFocused)
+            {
                 inputPassword.Select();
                 inputPassword.ActivateInputField();
-            } else {
+            }
+            else
+            {
                 inputUsername.Select();
                 inputUsername.ActivateInputField();
             }
         }
 
-        if(Input.GetKeyDown(KeyCode.Return)) {
+        if (Input.GetKeyDown(KeyCode.Return))
             CheckCredentials();
-        }
     }
 }

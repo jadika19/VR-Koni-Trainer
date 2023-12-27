@@ -1,18 +1,12 @@
-using System;
-using UnityEngine;
-using UnityEngine.UI;
+using System.Globalization;
 using TMPro;
+using UnityEngine;
 using UserData;
 
 namespace VR_Koni
 {
-    public class StatisticsLastAttemptMenu: BaseMenu
+    public class StatisticsLastAttemptMenu : BaseMenu
     {
-        [SerializeField] private Toggle buttonAllStatistics;
-        [SerializeField] private Toggle buttonCharts;
-        [SerializeField] private Button buttonEnlargeExcisedCone;
-        [SerializeField] private Button buttonEnlargeDepthChart;
-        
         [SerializeField] private TextMeshProUGUI labelLletzScore;
         [SerializeField] private TextMeshProUGUI labelMaxDepth;
         [SerializeField] private TextMeshProUGUI labelOperationResult;
@@ -21,17 +15,9 @@ namespace VR_Koni
         [SerializeField] private TextMeshProUGUI labelDurationSlingTurnedOn;
         [SerializeField] private TextMeshProUGUI labelDateOfOperation;
 
-        void Start()
-        {
-            buttonAllStatistics.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowStatisticsAllStatisticsMenu(); });
-            buttonCharts.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowStatisticsChartsMenu(); });
-            //buttonEnlargeExcisedCone.onClick.AddListener(delegate { GUIPresenter.Instance.LoadGameSceneFromResult(); });
-            //buttonEnlargeDepthChart.onClick.AddListener(delegate { GUIPresenter.Instance.LoadMainMenuScene(); });
-        }
-
         public void SetSurgery(Surgery s)
         {
-            labelDateOfOperation.text = s.Date.ToString();
+            labelDateOfOperation.text = s.Date.ToString(CultureInfo.CurrentCulture);
             labelLletzScore.text = s.LLETZ.ToString() + " turbo lletz";
             labelMaxDepth.text = s.MaxDepth.ToString("F3") + " mm";
             labelOperationResult.text = "R2D2"; //TODO: implement correctly

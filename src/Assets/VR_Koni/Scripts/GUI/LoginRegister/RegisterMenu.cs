@@ -1,13 +1,10 @@
-using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UserData;
 using VR_Koni;
 
 public class RegisterMenu : BaseMenu
 {
-    [SerializeField] private Toggle toggleLogin;
     [SerializeField] private Button buttonRegister;
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
@@ -15,7 +12,6 @@ public class RegisterMenu : BaseMenu
 
     private void Start()
     {
-        toggleLogin.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowNewLoginMenu(); });
         buttonRegister.onClick.AddListener(CreateUser);
         inputUsername.Select();
         inputUsername.ActivateInputField();
@@ -23,37 +19,52 @@ public class RegisterMenu : BaseMenu
 
     private void CreateUser()
     {
-        if(inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal))
+        if (inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal))
         {
-            if(DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text))
+            if (DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text))
             {
                 //TODO: feedback ui user created (design team)
-                GUIPresenter.Instance.ShowNewLoginMenu();
-            } else {
+                GUIManager.Login.ShowNewLoginMenu();
+            }
+            else
+            {
                 //TODO: error ui message (design team)
                 Debug.LogWarning("User already exists");
             }
-        } else {
+        }
+        else
+        {
             //TODO: error ui message (design team)
             Debug.LogWarning("Passwords not equal");
         }
     }
 
-    private void Update() {
-        if(Input.GetKeyDown(KeyCode.Tab)) {
-            if(inputUsername.isFocused) {
+    private void Update()
+    {
+        if (!canvasGroup.interactable)
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            if (inputUsername.isFocused)
+            {
                 inputPassword.Select();
                 inputPassword.ActivateInputField();
-            } else if(inputPassword.isFocused) {
+            }
+            else if (inputPassword.isFocused)
+            {
                 inputRepeatPassword.Select();
                 inputRepeatPassword.ActivateInputField();
-            } else {
+            }
+            else
+            {
                 inputUsername.Select();
                 inputUsername.ActivateInputField();
             }
         }
 
-        if(Input.GetKeyDown(KeyCode.Return)) {
+        if (Input.GetKeyDown(KeyCode.Return))
+        {
             CreateUser();
         }
     }

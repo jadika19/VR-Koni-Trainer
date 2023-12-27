@@ -7,15 +7,11 @@ namespace VR_Koni
     {
         [SerializeField] private Button buttonSwitchToStats;
         [SerializeField] private Button buttonSwitchToCone;
-        [SerializeField] private Button buttonRepeatOperation;
-        [SerializeField] private Button buttonBackToMenu;
 
-        void Start()
+        private void Start()
         {
-            buttonSwitchToStats.onClick.AddListener(delegate { GUIPresenter.Instance.ShowResultStatisticsMenu(); });
-            buttonSwitchToCone.onClick.AddListener(delegate { GUIPresenter.Instance.ShowResultConeMenu(); });
-            buttonRepeatOperation.onClick.AddListener(delegate { GUIPresenter.Instance.RestartGameScene(); });
-            buttonBackToMenu.onClick.AddListener(delegate { GUIPresenter.Instance.LoadMainMenuScene(); });
+            buttonSwitchToStats.onClick.AddListener(delegate { GUIManager.Results.ShowStatisticsMenu(); });
+            buttonSwitchToCone.onClick.AddListener(delegate { GUIManager.Results.ShowConeMenu(); });
         }
     }
 }
