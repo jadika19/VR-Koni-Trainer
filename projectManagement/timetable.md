@@ -181,6 +181,23 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 13:15 _mgl. Zusammenkommen im Plenum_
 - 13:30 Verabschiedung und Ende
 
+
+### 17.01.24
+
+- 10:15 Ankommen
+- 10:20 Daily Scrum
+- 10:35 Planung Würzburg + Aufbau Brille
+- 11:05 (_parallel_)
+    - _Einrichtung GitLab CI (Trapp, Anne, Kay, Felix, Shawkat)_
+    - _Besprechung aktueller Stand und Formulierung neuer Issues_
+- 12:05 Pause(.---- ....)
+- 12:20 (-parallel_)
+    - _Priorisierung der Issues(Meyer, Scrum Master, PO's, Richard, Flo)_
+    - _Ergebnisse: Einrichtung GitLab CI (30 min) / Ergebnisse: Aktueller Stand und Formulierung neuer Issues_
+- 13:20 Ergebnis Priorisierung der Issues
+- 13:30 Verabschiedung und Ende
+
+
 ### 31.01.24 
 
 - Sprint review
