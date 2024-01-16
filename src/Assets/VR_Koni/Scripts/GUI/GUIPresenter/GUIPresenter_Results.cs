@@ -16,6 +16,7 @@ namespace VR_Koni
 
         private void Start()
         {
+            HidePresenter(); // Results is by default not visible
             buttonRepeatOperation.onClick.AddListener(delegate { GUIManager.Instance.RestartGameScene(); });
             buttonBackToMenu.onClick.AddListener(delegate { GUIManager.Instance.LoadMainMenuScene(); });
         }

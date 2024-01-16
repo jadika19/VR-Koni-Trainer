@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace VR_Koni
 {
@@ -9,6 +8,7 @@ namespace VR_Koni
         [SerializeField] private LogoutPopup2D logoutPopup2D;
         [SerializeField] private CloseSimulatorPopup2D closeSimulatorPopup2D;
         [SerializeField] private ExportStatisticsPopup2D exportStatisticsPopup2D;
+
         public void HideAllMenus()
         {
             ShowPresenter();
@@ -23,23 +23,25 @@ namespace VR_Koni
         {
             //TODO: actually make the background grey and disable everything behind it
             HideAllMenus();
-            //sideNavbar.ShowMenuIn2D();
         }
 
         public void ShowLogoutPopup()
         {
-                //TODO: actually make the background grey and disable everything behind it
-                HideAllMenus();
-                //sideNavbar.ShowMenuIn3D();
-                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
+            //TODO: actually make the background grey and disable everything behind it
+            HideAllMenus();
         }
 
         public void ShowCloseApplicationPopup()
         {
-                //TODO: actually make the background grey and disable everything behind it
-                // HideAllMenus();
-                // DataManager.Instance.LogOutUser(); //TODO: User Logout important in build
-                Application.Quit();
+            //TODO: actually make the background grey and disable everything behind it
+            // HideAllMenus();
+            // DataManager.Instance.LogOutUser(); //TODO: User Logout important in build
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+            Application.Quit();
         }
     }
 }

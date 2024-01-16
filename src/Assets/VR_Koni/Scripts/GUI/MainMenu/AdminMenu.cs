@@ -6,7 +6,8 @@ namespace VR_Koni
     public class AdminMenu : BaseMenu
     {
         [SerializeField] private Button buttonExportStatistics;
-        void Start()
+
+        private void Start()
         {
             buttonExportStatistics.onClick.AddListener(ExportSurgeryStatistics);
         }

@@ -16,7 +16,6 @@ namespace VR_Koni
 
         private void SetVolume(float value)
         {
-            Debug.Log($"Volume changed {value * 100}%");
             AudioListener.volume = value;
         }
     }
