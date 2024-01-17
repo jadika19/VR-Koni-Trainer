@@ -1,48 +1,54 @@
-using UnityEngine;
-
 namespace VR_Koni
 {
-    public class GUIPresenterPopups2D : MonoBehaviour
+    public class GUIPresenterPopups2D : BasePresenterPopup
     {
-        [SerializeField] private StartVRPopup2D startVRPopup2D;
-        [SerializeField] private LogoutPopup2D logoutPopup2D;
-        [SerializeField] private CloseSimulatorPopup2D closeSimulatorPopup2D;
-        [SerializeField] private ExportStatisticsPopup2D exportStatisticsPopup2D;
-        [SerializeField] private PauseMenu pauseMenu;
-
-        public void HideAllMenus()
+        public void ShowCloseApplication()
         {
-            //2D-Popup Screen additions
-            startVRPopup2D.HideMenu();
-            logoutPopup2D.HideMenu();
-            closeSimulatorPopup2D.HideMenu();
-            exportStatisticsPopup2D.HideMenu();
-            pauseMenu.HideMenu();
+            ShowPopup("Ok",
+                      "Cancel",
+                      "Close Application",
+                      "You are about to close the Application.\nThank you for using the VR KoniTrainer!",
+                      BasePresenterPopup.CloseApplication,
+                      () => genericPopup.HideMenu());
         }
 
-        public void ShowStartVrPopup()
+        public void ShowExportStatistics()
         {
-            //TODO: actually make the background grey and disable everything behind it
-            HideAllMenus();
+            ShowPopup("Export",
+                      "Cancel",
+                      "Export Statistics",
+                      "You are about to export all Statistics to the desktop.\nYou will get a .csv and a .xslx file.",
+                      () =>
+                      {
+                          // TODO : give User feedback (eg. Data exported to the desktop) (design team)
+                          DataManager.Instance.ExportAllStats();
+                          genericPopup.HideMenu();
+                      },
+                      () => genericPopup.HideMenu());
         }
 
-        public void ShowLogoutPopup()
+        public void ShowLogout()
         {
-            //TODO: actually make the background grey and disable everything behind it
-            HideAllMenus();
+            ShowPopup("Logout",
+                      "Cancel",
+                      "Logout",
+                      "You are about to log out of your account.",
+                      BasePresenterPopup.Logout,
+                      () => genericPopup.HideMenu());
         }
 
-        public void ShowCloseApplicationPopup()
+        public void ShowStartVR()
         {
-            //TODO: actually make the background grey and disable everything behind it
-            // HideAllMenus();
-            // DataManager.Instance.LogOutUser(); //TODO: User Logout important in build
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
-            Application.Quit();
+            ShowPopup("Ok",
+                      "Cancel",
+                      "Start VR",
+                      "You are about to enter Virtual Reality.\nPlease put on your VR goggles and grab your VR controller.",
+                      () =>
+                      {
+                          GUIManager.Instance.Load3DMainMenuScene();
+                          GUIManager.MainMenu.ShowHomeMenu();
+                      },
+                      () => genericPopup.HideMenu());
         }
     }
 }

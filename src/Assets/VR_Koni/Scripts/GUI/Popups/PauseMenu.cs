@@ -24,7 +24,7 @@ namespace VR_Koni
             //TODO: needs to reset the position of the user, not reset the operation. Is also broken when used in 2D
             buttonResetPosition.onClick.AddListener(() => GUIManager.Instance.RestartGameScene());
             sliderVolume.onValueChanged.AddListener(PauseMenu.SetVolume);
-            buttonBackTo3DMenu.onClick.AddListener(() => GUIManager.Instance.LoadMainMenuScene());
+            buttonBackTo3DMenu.onClick.AddListener(() => GUIManager.Instance.Load3DMainMenuScene());
         }
 
         private void Update()

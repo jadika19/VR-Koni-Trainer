@@ -9,7 +9,7 @@ namespace VR_Koni
 
         private void Start()
         {
-            buttonExportStatistics.onClick.AddListener(ExportSurgeryStatistics);
+            buttonExportStatistics.onClick.AddListener(() => GUIManager.Popups2D.ShowExportStatistics());
         }
 
         private void ExportSurgeryStatistics()

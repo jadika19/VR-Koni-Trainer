@@ -21,36 +21,25 @@ namespace VR_Koni
 
         private void Start()
         {
-            toggleStartOperation.onValueChanged.AddListener(_ => GUIManager.Instance.LoadGameScene());
-            toggleStartTutorial.onValueChanged.AddListener(_ => GUIManager.Instance.LoadTutorialScene());
-            toggleGoTo2DMenu.onValueChanged.AddListener(_ =>
-            {
-                GUIManager.MainMenu.ShowHomeMenu();
-                GUIManager.Instance.ShowTakeOffHeadset();
-                GUIManager.InsideVR = false;
-            });
+            toggleStartOperation.onValueChanged.AddListener(_ => GUIManager.Popups3D.ShowStartOperation());
+            toggleStartTutorial.onValueChanged.AddListener(_ => GUIManager.Popups3D.ShowStartTutorial());
+            toggleGoTo2DMenu.onValueChanged.AddListener(_ => GUIManager.Popups3D.ShowGoTo2DMenu());
 
-            toggleStartVR.onValueChanged.AddListener(_ =>
-            {
-                GUIManager.Instance.LoadMainMenuScene();
-                GUIManager.InsideVR = true;
-            });
+            toggleStartVR.onValueChanged.AddListener(_ => GUIManager.Popups2D.ShowStartVR());
 
             toggleLogout.onValueChanged.AddListener(_ =>
             {
                 if (GUIManager.InsideVR)
-                {
-                    GUIManager.Instance.ShowTakeOffHeadset();
-                    GUIManager.Instance.LoadMainMenuScene();
-                    GUIManager.InsideVR = false;
-                }
-
-                DataManager.Instance.LogOutUser();
-                GUIManager.Login.ShowNewLoginMenu();
+                    GUIManager.Popups3D.ShowLogout();
+                else
+                    GUIManager.Popups2D.ShowLogout();
             });
             toggleCloseSimulator.onValueChanged.AddListener(_ =>
             {
-                GUIManager.Popups2D.ShowCloseApplicationPopup();
+                if (GUIManager.InsideVR)
+                    GUIManager.Popups3D.ShowCloseApplication();
+                else
+                    GUIManager.Popups2D.ShowCloseApplication();
             });
         }
 

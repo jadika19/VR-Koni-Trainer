@@ -1,40 +1,55 @@
-using UnityEngine;
-
 namespace VR_Koni
 {
-    public class GUIPresenterPopups3D : MonoBehaviour
+    public class GUIPresenterPopups3D : BasePresenterPopup
     {
-        [SerializeField] private StartOperationPopup3D startOperationPopup3D;
-        [SerializeField] private StartTutorialPopup3D startTutorialPopup3D;
-        [SerializeField] private GoTo2DMenuPopup3D goTo2DMenuPopup3D;
-        [SerializeField] private LogoutPopup3D logoutPopup3D;
-        [SerializeField] private CloseSimulatorPopup3D closeSimulatorPopup3D;
-        [SerializeField] private PauseMenu pauseMenu;
-
-        public void HideAllMenus()
+        public void ShowCloseApplication()
         {
-            //3D-Popup Screen additions
-            startOperationPopup3D.HideMenu();
-            startTutorialPopup3D.HideMenu();
-            goTo2DMenuPopup3D.HideMenu();
-            logoutPopup3D.HideMenu();
-            closeSimulatorPopup3D.HideMenu();
-            pauseMenu.HideMenu();
+            ShowPopup("Ok",
+                      "Cancel",
+                      "Close Application",
+                      "You are about to close the Application.\nThank you for using the VR KoniTrainer!",
+                      BasePresenterPopup.CloseApplication,
+                      () => genericPopup.HideMenu());
         }
 
-        public void ShowStartVrPopup()
+        public void ShowGoTo2DMenu()
         {
-            //TODO: actually make the background grey and disable everything behind it
-            HideAllMenus();
-            //sideNavbar.ShowMenuIn2D();
+            ShowPopup("Ok",
+                      "Cancel",
+                      "Close Application",
+                      "You are about to exit the Virtual Reality and go to the 2D-Menu.\nPlease remove your VR goggles and VR controller.",
+                      () => GUIManager.Instance.Load2DMainMenuScene(),
+                      () => genericPopup.HideMenu());
         }
 
-        public void ShowLogoutPopup()
+        public void ShowLogout()
         {
-            //TODO: actually make the background grey and disable everything behind it
-            HideAllMenus();
-            //sideNavbar.ShowMenuIn3D();
-            //SceneManager.UnloadScene("VR_Koni_EmptyRoom");
+            ShowPopup("Logout",
+                      "Cancel",
+                      "Logout",
+                      "You are about to log out of your account.",
+                      BasePresenterPopup.Logout,
+                      () => genericPopup.HideMenu());
+        }
+
+        public void ShowStartOperation()
+        {
+            ShowPopup("Start",
+                      "Cancel",
+                      "Start Simulation",
+                      "You are about to start the Operation Simulation.\nGood luck!",
+                      () => GUIManager.Instance.LoadGameScene(),
+                      () => genericPopup.HideMenu());
+        }
+
+        public void ShowStartTutorial()
+        {
+            ShowPopup("Start",
+                      "Cancel",
+                      "Start Tutorial",
+                      "You are about to start the interactive Tutorial.",
+                      () => GUIManager.Instance.LoadTutorialScene(),
+                      () => genericPopup.HideMenu());
         }
     }
 }

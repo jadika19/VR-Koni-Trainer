@@ -19,6 +19,9 @@ namespace VR_Koni
         [SerializeField] private GUIPresenterPopups2D popups2D;
         [SerializeField] private GUIPresenterPopups3D popups3D;
 
+        [SerializeField] private PauseMenu pauseMenu2D;
+        [SerializeField] private PauseMenu pauseMenu3D;
+
         private static bool insideVR;
         public static bool InsideVR
         {
@@ -50,20 +53,26 @@ namespace VR_Koni
             results.HidePresenter();
             popups2D.HideAllMenus();
             popups3D.HideAllMenus();
+            pauseMenu2D.HideMenu();
+            pauseMenu3D.HideMenu();
         }
 
         public static bool IsInOperation() => SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded;
 
+        private static IEnumerator UnloadScene(string unloadScene)
+        {
+            if (!SceneManager.GetSceneByName(unloadScene).isLoaded) yield break;
+
+            AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(unloadScene);
+            while (!asyncUnload.isDone)
+            {
+                yield return null;
+            }
+        }
+
         private static IEnumerator UnloadLoadScene(string unloadScene, string loadScene, bool forceReload = false)
         {
-            if (SceneManager.GetSceneByName(unloadScene).isLoaded)
-            {
-                AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(unloadScene);
-                while (!asyncUnload.isDone)
-                {
-                    yield return null;
-                }
-            }
+            yield return GUIManager.UnloadScene(unloadScene);
 
             if (forceReload || !SceneManager.GetSceneByName(loadScene).isLoaded)
             {
@@ -94,9 +103,19 @@ namespace VR_Koni
             HidePresenters();
         }
 
-        public void LoadMainMenuScene()
+        public void Load3DMainMenuScene()
         {
             StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_EmptyRoom"));
+            InsideVR = true;
+            HidePresenters();
+            mainMenu.ShowHomeMenu();
+        }
+
+        public void Load2DMainMenuScene()
+        {
+            StartCoroutine(GUIManager.UnloadScene("VR_Koni_OperationRoom"));
+            StartCoroutine(GUIManager.UnloadScene("VR_Koni_EmptyRoom"));
+            InsideVR = false;
             HidePresenters();
             mainMenu.ShowHomeMenu();
         }

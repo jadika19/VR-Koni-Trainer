@@ -1119,7 +1119,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Close Simulator
+  m_text: 'Close Application
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 88136368a0c4e46b99730b91552f2426, type: 2}
   m_sharedMaterial: {fileID: -5235695321455125149, guid: 88136368a0c4e46b99730b91552f2426,
@@ -1652,7 +1654,7 @@ GameObject:
   - component: {fileID: 7578521958849919684}
   - component: {fileID: 7570697297121700645}
   m_Layer: 0
-  m_Name: ButtonCloseSimulator
+  m_Name: ButtonCloseApplication
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2102,7 +2104,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba61497adb44a1f9a286e48525a0a17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvasGroup: {fileID: 3336014082800288670}
   insideVRToggles: {fileID: 4578236161809342506}
   toggleStartOperation: {fileID: 3186656425442163616}
   toggleStartTutorial: {fileID: 2112625808010345297}

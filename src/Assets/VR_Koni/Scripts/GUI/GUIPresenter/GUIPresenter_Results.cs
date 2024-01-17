@@ -40,7 +40,7 @@ namespace VR_Koni
             buttonSwitchRight.onClick.AddListener(() => { SwitchView(0, 1, 2); });
 
             buttonRepeatOperation.onClick.AddListener(() => { GUIManager.Instance.RestartGameScene(); });
-            buttonBackToMenu.onClick.AddListener(() => { GUIManager.Instance.LoadMainMenuScene(); });
+            buttonBackToMenu.onClick.AddListener(() => { GUIManager.Instance.Load3DMainMenuScene(); });
 
             ShowStatisticsMenu();
         }
