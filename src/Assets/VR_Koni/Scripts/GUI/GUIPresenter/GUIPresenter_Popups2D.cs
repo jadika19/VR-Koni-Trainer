@@ -2,21 +2,22 @@ using UnityEngine;
 
 namespace VR_Koni
 {
-    public class GUIPresenterPopups2D : GUIPresenter
+    public class GUIPresenterPopups2D : MonoBehaviour
     {
         [SerializeField] private StartVRPopup2D startVRPopup2D;
         [SerializeField] private LogoutPopup2D logoutPopup2D;
         [SerializeField] private CloseSimulatorPopup2D closeSimulatorPopup2D;
         [SerializeField] private ExportStatisticsPopup2D exportStatisticsPopup2D;
+        [SerializeField] private PauseMenu pauseMenu;
 
         public void HideAllMenus()
         {
-            ShowPresenter();
             //2D-Popup Screen additions
             startVRPopup2D.HideMenu();
             logoutPopup2D.HideMenu();
             closeSimulatorPopup2D.HideMenu();
             exportStatisticsPopup2D.HideMenu();
+            pauseMenu.HideMenu();
         }
 
         public void ShowStartVrPopup()

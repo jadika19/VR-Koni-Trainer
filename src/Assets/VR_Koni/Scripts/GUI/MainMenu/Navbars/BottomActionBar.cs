@@ -27,22 +27,22 @@ namespace VR_Koni
             {
                 GUIManager.MainMenu.ShowHomeMenu();
                 GUIManager.Instance.ShowTakeOffHeadset();
-                GUIManager.MainMenu.InsideVR = false;
+                GUIManager.InsideVR = false;
             });
 
             toggleStartVR.onValueChanged.AddListener(_ =>
             {
                 GUIManager.Instance.LoadMainMenuScene();
-                GUIManager.MainMenu.InsideVR = true;
+                GUIManager.InsideVR = true;
             });
 
             toggleLogout.onValueChanged.AddListener(_ =>
             {
-                if (GUIManager.MainMenu.InsideVR)
+                if (GUIManager.InsideVR)
                 {
                     GUIManager.Instance.ShowTakeOffHeadset();
                     GUIManager.Instance.LoadMainMenuScene();
-                    GUIManager.MainMenu.InsideVR = false;
+                    GUIManager.InsideVR = false;
                 }
 
                 DataManager.Instance.LogOutUser();

@@ -19,6 +19,17 @@ namespace VR_Koni
         [SerializeField] private GUIPresenterPopups2D popups2D;
         [SerializeField] private GUIPresenterPopups3D popups3D;
 
+        private static bool insideVR;
+        public static bool InsideVR
+        {
+            get => insideVR;
+            set
+            {
+                MainMenu.UpdateInsideVR(value);
+                insideVR = value;
+            }
+        }
+
 
         private void Awake()
         {
@@ -28,6 +39,7 @@ namespace VR_Koni
         private void Start()
         {
             HidePresenters();
+            InsideVR = false;
             login.ShowNewLoginMenu();
         }
 
@@ -39,6 +51,8 @@ namespace VR_Koni
             popups2D.HideAllMenus();
             popups3D.HideAllMenus();
         }
+
+        public static bool IsInOperation() => SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded;
 
         private static IEnumerator UnloadLoadScene(string unloadScene, string loadScene, bool forceReload = false)
         {
@@ -77,7 +91,6 @@ namespace VR_Koni
         public void RestartGameScene()
         {
             StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_OperationRoom"));
-            GameManager.OnGameStateChanged += UpdateGameState;
             HidePresenters();
         }
 

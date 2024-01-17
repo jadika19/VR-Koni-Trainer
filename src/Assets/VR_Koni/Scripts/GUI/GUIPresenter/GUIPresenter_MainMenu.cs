@@ -15,23 +15,6 @@ namespace VR_Koni
         [SerializeField] private SettingsMenu settingsMenu;
         [SerializeField] private AdminMenu adminMenu;
 
-        private bool insideVR;
-        public bool InsideVR
-        {
-            get => insideVR;
-            set
-            {
-                bottomActionBar.UpdateInsideVR(value);
-                transform.SetParent(value ? parentInsideVRCanvas : parentOutsideVRCanvas, false);
-                insideVR = value;
-            }
-        }
-
-        private void Start()
-        {
-            InsideVR = false;
-        }
-
         private void HideAllMenus()
         {
             ShowPresenter();
@@ -42,6 +25,12 @@ namespace VR_Koni
             guideMenu.HideMenu();
             settingsMenu.HideMenu();
             adminMenu.HideMenu();
+        }
+
+        public void UpdateInsideVR(bool value)
+        {
+            bottomActionBar.UpdateInsideVR(value);
+            transform.SetParent(value ? parentInsideVRCanvas : parentOutsideVRCanvas, false);
         }
 
         public void ShowHomeMenu()
