@@ -1,0 +1,7 @@
+build:
+  stage: build
+  script:
+    - Write-Host "Hello from CI/CD"
+  tags: 
+    - hda-builder
+  when: manual
