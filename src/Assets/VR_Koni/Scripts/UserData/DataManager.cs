@@ -26,8 +26,6 @@ public class DataManager : MonoBehaviour
                 SetupInstance();
             }
 
-            Debug.Log("Instance requested");
-
             return instance;
         }
     }
@@ -326,7 +324,7 @@ public class DataManager : MonoBehaviour
     /// <c>GetAllUsers</c> get all Users from the DataBase. This functionality is only available for Users with admin-privileges!
     /// </summary>
     /// <returns>Returns List of Users. If none is found, the returned List is empty.
-    /// Calling the function without having admin-privileges returns null</returns> 
+    /// Calling the function without having admin-privileges returns null</returns>
     [CanBeNull]
     public List<User> GetAllUsers()
     {
