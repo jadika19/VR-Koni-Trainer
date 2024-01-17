@@ -15,11 +15,11 @@ namespace VR_Koni
 
         private void Start()
         {
-            toggleHome.onValueChanged.AddListener(delegate { GUIManager.MainMenu.ShowHomeMenu(); });
-            toggleStatistics.onValueChanged.AddListener(delegate { GUIManager.MainMenu.ShowStatisticsMenu(); });
-            toggleGuide.onValueChanged.AddListener(delegate { GUIManager.MainMenu.ShowGuideMenu(); });
-            toggleSettings.onValueChanged.AddListener(delegate { GUIManager.MainMenu.ShowSettingsMenu(); });
-            toggleAdmin.onValueChanged.AddListener(delegate { GUIManager.MainMenu.ShowAdminMenu(); });
+            toggleHome.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowHomeMenu());
+            toggleStatistics.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowStatisticsMenu());
+            toggleGuide.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowGuideMenu());
+            toggleSettings.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowSettingsMenu());
+            toggleAdmin.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowAdminMenu());
         }
 
         public void UpdateAccountName()

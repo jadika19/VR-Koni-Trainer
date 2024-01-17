@@ -1,4 +1,6 @@
+using System;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,15 +12,37 @@ namespace VR_Koni
         [SerializeField] private ResultChartMenu resultChartMenu;
         [SerializeField] private ResultStatisticsMenu resultStatisticsMenu;
 
+        [SerializeField] private Button buttonSwitchLeft;
+        [SerializeField] private TextMeshProUGUI buttonTextLeft;
+        [SerializeField] private Button buttonSwitchRight;
+        [SerializeField] private TextMeshProUGUI buttonTextRight;
+
         [SerializeField] private Button buttonRepeatOperation;
         [SerializeField] private Button buttonBackToMenu;
 
+        private Tuple<string, Action>[] views;
+        private int currentViewIndex;
 
         private void Start()
         {
-            HidePresenter(); // Results is by default not visible
-            buttonRepeatOperation.onClick.AddListener(delegate { GUIManager.Instance.RestartGameScene(); });
-            buttonBackToMenu.onClick.AddListener(delegate { GUIManager.Instance.LoadMainMenuScene(); });
+            views = new Tuple<string, Action>[]
+            {
+                new("Cone", () => resultConeMenu.ShowMenu()), new("Statistics", () =>
+                {
+                    resultStatisticsMenu.ShowMenu();
+                    if (DataManager.Instance && DataManager.Instance.CurrentUser?.Surgeries != null)
+                        resultStatisticsMenu.ShowValues(DataManager.Instance.CurrentUser.Surgeries.Last());
+                }),
+                new("Charts", () => resultChartMenu.ShowMenu()),
+            };
+
+            buttonSwitchLeft.onClick.AddListener(() => { SwitchView(-2, -1, 0); });
+            buttonSwitchRight.onClick.AddListener(() => { SwitchView(0, 1, 2); });
+
+            buttonRepeatOperation.onClick.AddListener(() => { GUIManager.Instance.RestartGameScene(); });
+            buttonBackToMenu.onClick.AddListener(() => { GUIManager.Instance.LoadMainMenuScene(); });
+
+            ShowStatisticsMenu();
         }
 
         public void HideAllMenus()
@@ -29,24 +53,26 @@ namespace VR_Koni
             resultStatisticsMenu.HideMenu();
         }
 
-        public void ShowConeMenu()
+        private void SwitchView(int leftOffset, int middleOffset, int rightOffset)
         {
+            int leftIndex = GetNewViewIndex(leftOffset);
+            int rightIndex = GetNewViewIndex(rightOffset);
+            currentViewIndex = GetNewViewIndex(middleOffset);
+
+            buttonTextLeft.text = views[leftIndex].Item1;
+            buttonTextRight.text = views[rightIndex].Item1;
+
             HideAllMenus();
-            resultConeMenu.ShowMenu();
+            views[currentViewIndex].Item2.Invoke();
+            return;
+
+            int GetNewViewIndex(int offset) => (currentViewIndex + views.Length + offset) % views.Length;
         }
 
         public void ShowStatisticsMenu()
         {
-            HideAllMenus();
-            resultStatisticsMenu.ShowValues(DataManager.Instance.CurrentUser.Surgeries.Last()); //TODO: fix this
-            resultStatisticsMenu.ShowMenu();
-            //for testing ShowValues
-        }
-
-        public void ShowChartMenu()
-        {
-            HideAllMenus();
-            resultChartMenu.ShowMenu();
+            currentViewIndex = 1;
+            SwitchView(-1, 0, 1);
         }
     }
 }

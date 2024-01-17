@@ -1,8 +1,6 @@
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-using UserData;
 
 namespace VR_Koni
 {
@@ -18,9 +16,9 @@ namespace VR_Koni
 
         private void Start()
         {
-            toggleAllStatistics.onValueChanged.AddListener(delegate { ShowAllStatisticsMenu(); });
-            toggleCharts.onValueChanged.AddListener(delegate { ShowChartsMenu(); });
-            toggleLastAttempt.onValueChanged.AddListener(delegate { ShowLastAttempt(); });
+            toggleAllStatistics.onValueChanged.AddListener(_ => ShowAllStatisticsMenu());
+            toggleCharts.onValueChanged.AddListener(_ => ShowChartsMenu());
+            toggleLastAttempt.onValueChanged.AddListener(_ => ShowLastAttempt());
         }
 
         private void HideAllSubMenus()
@@ -47,10 +45,13 @@ namespace VR_Koni
         {
             HideAllSubMenus();
 
-            //TODO: order by date to last
-            List<Surgery> s = DataManager.Instance.CurrentUser.Surgeries;
-            if (s.Any())
-                lastAttemptMenu.SetSurgery(s.Last());
+            if (DataManager.Instance &&
+                DataManager.Instance.CurrentUser?.Surgeries?.Any() != null &&
+                DataManager.Instance.CurrentUser.Surgeries.Any())
+            {
+                //TODO: order by date to last
+                lastAttemptMenu.SetSurgery(DataManager.Instance.CurrentUser.Surgeries.Last());
+            }
             else
                 lastAttemptMenu.SetNoSurgery();
 

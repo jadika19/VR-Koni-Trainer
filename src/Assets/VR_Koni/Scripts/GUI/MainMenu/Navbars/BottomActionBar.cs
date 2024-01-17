@@ -23,20 +23,20 @@ namespace VR_Koni
         {
             toggleStartOperation.onValueChanged.AddListener(_ => GUIManager.Instance.LoadGameScene());
             toggleStartTutorial.onValueChanged.AddListener(_ => GUIManager.Instance.LoadTutorialScene());
-            toggleGoTo2DMenu.onValueChanged.AddListener(delegate
+            toggleGoTo2DMenu.onValueChanged.AddListener(_ =>
             {
                 GUIManager.MainMenu.ShowHomeMenu();
                 GUIManager.Instance.ShowTakeOffHeadset();
                 GUIManager.MainMenu.InsideVR = false;
             });
 
-            toggleStartVR.onValueChanged.AddListener(delegate
+            toggleStartVR.onValueChanged.AddListener(_ =>
             {
                 GUIManager.Instance.LoadMainMenuScene();
                 GUIManager.MainMenu.InsideVR = true;
             });
 
-            toggleLogout.onValueChanged.AddListener(delegate
+            toggleLogout.onValueChanged.AddListener(_ =>
             {
                 if (GUIManager.MainMenu.InsideVR)
                 {
@@ -48,7 +48,7 @@ namespace VR_Koni
                 DataManager.Instance.LogOutUser();
                 GUIManager.Login.ShowNewLoginMenu();
             });
-            toggleCloseSimulator.onValueChanged.AddListener(delegate
+            toggleCloseSimulator.onValueChanged.AddListener(_ =>
             {
                 GUIManager.Popups2D.ShowCloseApplicationPopup();
             });

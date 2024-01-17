@@ -33,10 +33,9 @@ namespace VR_Koni
 
         private void HidePresenters()
         {
-            //TODO: Really needed?
             login.HidePresenter();
             mainMenu.HidePresenter();
-            //results.HideAllMenus();
+            results.HidePresenter();
             popups2D.HideAllMenus();
             popups3D.HideAllMenus();
         }
@@ -65,7 +64,6 @@ namespace VR_Koni
         public void LoadGameScene()
         {
             StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_EmptyRoom", "VR_Koni_OperationRoom"));
-
             GameManager.OnGameStateChanged += UpdateGameState;
             HidePresenters();
         }
@@ -73,7 +71,7 @@ namespace VR_Koni
         public void LoadTutorialScene()
         {
             // TODO: string needs to be updated once Tutorial is finished
-           LoadGameScene();
+            LoadGameScene();
         }
 
         public void RestartGameScene()
@@ -85,7 +83,8 @@ namespace VR_Koni
 
         public void LoadMainMenuScene()
         {
-            StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_EmptyRoom"));;
+            StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_EmptyRoom"));
+            HidePresenters();
             mainMenu.ShowHomeMenu();
         }
 

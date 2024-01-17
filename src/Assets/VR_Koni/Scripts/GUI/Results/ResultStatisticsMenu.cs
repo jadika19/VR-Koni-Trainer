@@ -1,16 +1,12 @@
 using System.Globalization;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UserData;
 
 namespace VR_Koni
 {
     public class ResultStatisticsMenu : BaseMenu
     {
-        [SerializeField] private Button buttonSwitchToCone;
-        [SerializeField] private Button buttonSwitchToChart;
-
         [SerializeField] private TextMeshProUGUI labelLletzScore;
         [SerializeField] private TextMeshProUGUI labelMaxDepth;
         [SerializeField] private TextMeshProUGUI labelOperationResult;
@@ -18,12 +14,6 @@ namespace VR_Koni
         [SerializeField] private TextMeshProUGUI labelVolume;
         [SerializeField] private TextMeshProUGUI labelDurationSlingTurnedOn;
         [SerializeField] private TextMeshProUGUI labelDateOfOperation;
-
-        private void Start()
-        {
-            buttonSwitchToCone.onClick.AddListener(delegate { GUIManager.Results.ShowConeMenu(); });
-            buttonSwitchToChart.onClick.AddListener(delegate { GUIManager.Results.ShowChartMenu(); });
-        }
 
         public void ShowValues(Surgery s)
         {

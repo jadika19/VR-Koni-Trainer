@@ -13,8 +13,8 @@ namespace VR_Koni
 
         private void Start()
         {
-            toggleLogin.onValueChanged.AddListener(delegate { GUIManager.Login.ShowNewLoginMenu(); });
-            toggleRegister.onValueChanged.AddListener(delegate { GUIManager.Login.ShowRegisterMenu(); });
+            toggleLogin.onValueChanged.AddListener(_ => GUIManager.Login.ShowNewLoginMenu());
+            toggleRegister.onValueChanged.AddListener(_ => GUIManager.Login.ShowRegisterMenu());
 
             ShowNewLoginMenu();
         }
