@@ -9,7 +9,7 @@ namespace VR_Koni
         [SerializeField] private Toggle toggleStartOperation;
         [SerializeField] private Toggle toggleStartTutorial;
         [SerializeField] private Toggle toggleGoTo2DMenu;
-        [SerializeField] private Toggle toggleLogout; 
+        [SerializeField] private Toggle toggleLogout;
         [SerializeField] private Toggle toggleCloseSimulator;
         // Start is called before the first frame update
         void Start()
@@ -18,11 +18,13 @@ namespace VR_Koni
             toggleStartTutorial.onValueChanged.AddListener(delegate { GUIPresenter.Instance.LoadGameScene(); });
             toggleGoTo2DMenu.onValueChanged.AddListener(delegate
             {
+                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
                 GUIPresenter.Instance.SetAreScreens3D(false);
-                GUIPresenter.Instance.ShowHomeMenu(); 
+                GUIPresenter.Instance.ShowHomeMenu();
             });
             toggleLogout.onValueChanged.AddListener(delegate
             {
+                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
                 DataManager.Instance.LogOutUser();
                 GUIPresenter.Instance.SetAreScreens3D(false);
                 GUIPresenter.Instance.ShowNewLoginMenu();
@@ -30,7 +32,7 @@ namespace VR_Koni
             toggleCloseSimulator.onValueChanged.AddListener(delegate
             {
                 GUIPresenter.Instance.SetAreScreens3D(false);
-                GUIPresenter.Instance.ShowCloseSimulatorPopup(); 
+                GUIPresenter.Instance.ShowCloseSimulatorPopup();
             });
         }
     }

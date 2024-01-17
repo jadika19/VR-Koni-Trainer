@@ -14,8 +14,8 @@ namespace VR_Koni
         {
             buttonSwitchToStats.onClick.AddListener(delegate { GUIPresenter.Instance.ShowResultStatisticsMenu(); });
             buttonSwitchToCone.onClick.AddListener(delegate { GUIPresenter.Instance.ShowResultConeMenu(); });
-            buttonRepeatOperation.onClick.AddListener(delegate { GUIPresenter.Instance.LoadGameScene(); });
-            buttonBackToMenu.onClick.AddListener(delegate { GUIPresenter.Instance.ShowHomeMenu(); });
+            buttonRepeatOperation.onClick.AddListener(delegate { GUIPresenter.Instance.RestartGameScene(); });
+            buttonBackToMenu.onClick.AddListener(delegate { GUIPresenter.Instance.LoadMainMenuScene(); });
         }
     }
 }

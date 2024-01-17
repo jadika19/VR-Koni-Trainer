@@ -134,6 +134,7 @@ namespace UserData
             this.operationTime = operationTime;
             this.volume = volume;
             this.contactTime = contactTime;
+            date = DateTime.Now;
 
             // debug mode
             //TODO: calculate lletz score
@@ -148,7 +149,7 @@ namespace UserData
                 {contactTime.ToString("F3", ci)},
                 {volume.ToString("F3", ci)},
                 {operationTime.ToString("F3", ci)},
-                '{DateTime.Now}')".Replace("\n","");
+                '{date}')".Replace("\n","");
                 
         }
 
@@ -156,7 +157,7 @@ namespace UserData
             CultureInfo ci = new CultureInfo("en-us");
             return @$"{emoji ?? username}, {maxDepth.ToString("F3", ci)}, " + 
             @$"{lletz.ToString("F3", ci)}, {contactTime.ToString("F3", ci)}, " + 
-            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {DateTime.Now}";
+            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {date}";
         }
 
         /// <summary>
@@ -172,10 +173,12 @@ namespace UserData
             Row row = new Row();
             
             row.AppendChild(ExportExcel.AddCellWithText(emoji ?? username));
-            row.AppendChild(ExportExcel.AddCellWithText(maxDepth.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithNumber(maxDepth));
             row.AppendChild(ExportExcel.AddCellWithNumber(lletz));
             row.AppendChild(ExportExcel.AddCellWithNumber(contactTime));
-            row.AppendChild(ExportExcel.AddCellWithText(volume.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithNumber(volume));
+            row.AppendChild(ExportExcel.AddCellWithNumber(operationTime));
+            row.AppendChild(ExportExcel.AddCellWithText(date.ToString()));
             
             return row;
         }

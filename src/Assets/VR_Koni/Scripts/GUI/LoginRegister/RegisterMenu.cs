@@ -17,14 +17,12 @@ public class RegisterMenu : BaseMenu
     {
         toggleLogin.onValueChanged.AddListener(delegate { GUIPresenter.Instance.ShowNewLoginMenu(); });
         buttonRegister.onClick.AddListener(CreateUser);
+        inputUsername.Select();
+        inputUsername.ActivateInputField();
     }
 
     private void CreateUser()
     {
-        //TODO: for some reason gets called twice
-
-        Debug.LogError("Hey Listen!");
-
         if(inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal))
         {
             if(DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text))
@@ -38,6 +36,25 @@ public class RegisterMenu : BaseMenu
         } else {
             //TODO: error ui message (design team)
             Debug.LogWarning("Passwords not equal");
+        }
+    }
+
+    private void Update() {
+        if(Input.GetKeyDown(KeyCode.Tab)) {
+            if(inputUsername.isFocused) {
+                inputPassword.Select();
+                inputPassword.ActivateInputField();
+            } else if(inputPassword.isFocused) {
+                inputRepeatPassword.Select();
+                inputRepeatPassword.ActivateInputField();
+            } else {
+                inputUsername.Select();
+                inputUsername.ActivateInputField();
+            }
+        }
+
+        if(Input.GetKeyDown(KeyCode.Return)) {
+            CreateUser();
         }
     }
 }

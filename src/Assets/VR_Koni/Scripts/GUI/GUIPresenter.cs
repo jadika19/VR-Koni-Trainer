@@ -9,12 +9,6 @@ namespace VR_Koni
 {
     public class GUIPresenter : MonoBehaviour
     {
-        //[SerializeField] private LoginMenu loginMenu;
-        //[SerializeField] private MainMenu mainMenu;
-        //[SerializeField] private StatisticsMenu statisticsMenu;
-        //[SerializeField] private AllStatistics allStatisticsMenu;
-        //[SerializeField] private SettingsMenu settingsMenu;
-        
         [SerializeField] private ResultConeMenu resultConeMenu;
         [SerializeField] private ResultChartMenu resultChartMenu;
         [SerializeField] private ResultStatisticsMenu resultStatisticsMenu;
@@ -29,100 +23,48 @@ namespace VR_Koni
         [SerializeField] private HomeMenu homeMenu;
         [SerializeField] private GuideMenu guideMenu;
         [SerializeField] private NewSettingsMenu newSettingsMenu;
-        [SerializeField] private StartVRPopup startVRPopup;
-        [SerializeField] private LogoutPopup logoutPopup;
-        [SerializeField] private CloseSimulatorPopup closeSimulatorPopup;
+        [SerializeField] private AdminMenu adminMenu;
+        [SerializeField] private StartVRPopup2D startVRPopup2D;
+        [SerializeField] private LogoutPopup2D logoutPopup2D;
+        [SerializeField] private CloseSimulatorPopup2D closeSimulatorPopup2D;        
+        [SerializeField] private ExportStatisticsPopup2D exportStatisticsPopup2D;
+        [SerializeField] private StartOperationPopup3D startOperationPopup3D;
+        [SerializeField] private StartTutorialPopup3D startTutorialPopup3D;
+        [SerializeField] private GoTo2DMenuPopup3D goTo2DMenuPopup3D;
+        [SerializeField] private LogoutPopup3D logoutPopup3D;
+        [SerializeField] private CloseSimulatorPopup3D closeSimulatorPopup3D;
 
-        
-        private float operationStartTime = 0f;
-        private float cuttingTime = 0f;
         public static GUIPresenter Instance;
 
         private bool areScreens3D = false;
 
-        private void Start()
+        private void Awake()
         {
             Instance = this;
             ShowNewLoginMenu();
-        }
-
-        public bool GetAreScreens3D()
-        {
-            return areScreens3D;
         }
 
         public void SetAreScreens3D(bool boolAreScreens3D)
         {
             areScreens3D = boolAreScreens3D;
         }
-        
-        /*private void ShowLoginMenu()
-        {
-            HideAllMenus();
-            loginMenu.ShowMenuIn2D();
-        }
-        public void ShowMainMenu()
-        {
-            HideAllMenus();
-            mainMenu.ShowMenuIn3D();
-        }
-        public void ShowSettingsMenu()
-        {
-            HideAllMenus();
-            settingsMenu.ShowMenuIn3D();
-            mainMenu.ShowMenuIn3D();
-        }
 
-        public void ShowAllStatisticsMenu()
-        {
-            HideAllMenus();
-            allStatisticsMenu.ShowMenuIn3D();
-            mainMenu.ShowMenuIn3D();
-        }
-        public void LoadMainMenuScene()
-        {
-            HideAllMenus();
-            ShowMainMenu();
-        }
-
-        public void LoadLoginScene()
-        {
-            //TODO Reset User Information here
-            ShowLoginMenu();
-        }
-
-        private void ShowIngameStatisticsScreen(GameState newState)
-        {
-            GameManager.OnGameStateChanged -= UpdateGameState;
-            Timer.OnTimeChange -= ReceiveCuttingTime;
-            float operationDuration = Time.time - operationStartTime;
-            statisticsMenu.ShowMenuIn2D();
-            //statisticsMenu.ShowValues((int)(cuttingTime * 3), operationDuration.ToString("F2"), cuttingTime.ToString("F2"), newState);
-        }*/
-        
         private void HideAllMenus()
         {
-            //OLD CODE: remove when we're sure it's no longer necessary
-            //loginMenu.HideMenu();
-            //mainMenu.HideMenu();
-            //statisticsMenu.HideMenu();
-            //allStatisticsMenu.HideMenu();
-            //settingsMenu.HideMenu();
-            
             //result screen additions
             resultChartMenu.HideMenu();
             resultConeMenu.HideMenu();
             resultStatisticsMenu.HideMenu();
-            
+
             //statistics screen additions
             statisticsLastAttemptMenu.HideMenu();
             statisticsAllStatisticsMenu.HideMenu();
             statisticsChartsMenu.HideMenu();
-            
+
             //LoginRegister Screen additions
             newLoginMenu.HideMenu();
             registerMenu.HideMenu();
-            
+
             //Main Screen additions
             sideNavbar.HideMenu();
             bottomActionBar2D.HideMenu();
@@ -130,48 +72,65 @@ namespace VR_Koni
             homeMenu.HideMenu();
             guideMenu.HideMenu();
             newSettingsMenu.HideMenu();
-            
+            adminMenu.HideMenu();
+
             //2D-Popup Screen additions
-            startVRPopup.HideMenu();
-            logoutPopup.HideMenu();
-            closeSimulatorPopup.HideMenu();
+            startVRPopup2D.HideMenu();
+            logoutPopup2D.HideMenu();
+            closeSimulatorPopup2D.HideMenu();
+            exportStatisticsPopup2D.HideMenu();
+
+            //3D-Popup Screen additions
+            startOperationPopup3D.HideMenu();
+            startTutorialPopup3D.HideMenu();
+            goTo2DMenuPopup3D.HideMenu();
+            logoutPopup3D.HideMenu();
+            closeSimulatorPopup3D.HideMenu();
         }
-        
+
         public void LoadGameScene()
+        {
+            SceneManager.UnloadScene("VR_Koni_EmptyRoom");
+            SceneManager.LoadScene("VR_Koni_OperationRoom", LoadSceneMode.Additive);
+            GameManager.OnGameStateChanged += UpdateGameState;
+            HideAllMenus();
+        }
+
+        public void RestartGameScene()
         {
             SceneManager.UnloadScene("VR_Koni_OperationRoom");
             SceneManager.LoadScene("VR_Koni_OperationRoom", LoadSceneMode.Additive);
             GameManager.OnGameStateChanged += UpdateGameState;
-            Timer.OnTimeChange += ReceiveCuttingTime;
-            operationStartTime = Time.time;
             HideAllMenus();
         }
-        
-        private void ReceiveCuttingTime(float cuttingTime)
+
+        public void LoadMainMenuScene()
         {
-            this.cuttingTime = cuttingTime;
+            SceneManager.UnloadScene("VR_Koni_OperationRoom");
+            SceneManager.LoadScene("VR_Koni_EmptyRoom", LoadSceneMode.Additive);
+            ShowHomeMenu();
         }
+
 
         private void UpdateGameState(GameState newState)
         {
             if (newState == GameState.Victory || newState == GameState.Loose)
             {
-                //ShowIngameStatisticsScreen(newState);
                 DataManager.Instance.OperationEnd();
                 GameManager.OnGameStateChanged -= UpdateGameState;
                 ShowResultStatisticsMenu();
             }
         }
 
-        
+
         //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<NEW>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-        
+
         public void ShowResultConeMenu()
         {
             HideAllMenus();
             resultConeMenu.ShowMenuIn3D();
         }
-        
+
         public void ShowResultStatisticsMenu()
         {
             HideAllMenus();
@@ -179,20 +138,26 @@ namespace VR_Koni
             resultStatisticsMenu.ShowMenuIn3D();
             //for testing ShowValues
         }
-        
+
         public void ShowResultChartMenu()
         {
             HideAllMenus();
             resultChartMenu.ShowMenuIn3D();
         }
-        
+
         public void ShowStatisticsLastAttemptMenu()
         {
             HideAllMenus();
+            //TODO: order by date to last
+            var s = DataManager.Instance.CurrentUser.Surgeries;
+            if(s.Any())
+                statisticsLastAttemptMenu.SetSurgery(s.Last());
+            else
+                statisticsLastAttemptMenu.SetNoSurgery();
             if (areScreens3D)
             {
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 statisticsLastAttemptMenu.ShowMenuIn3D();
             }
             else
@@ -205,11 +170,12 @@ namespace VR_Koni
 
         public void ShowStatisticsAllStatisticsMenu()
         {
+            statisticsAllStatisticsMenu.loadSurgeries();
             if (areScreens3D)
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 statisticsAllStatisticsMenu.ShowMenuIn3D();
             }
             else
@@ -219,7 +185,7 @@ namespace VR_Koni
                 bottomActionBar2D.ShowMenuIn2D();
                 statisticsAllStatisticsMenu.ShowMenuIn2D();
             }
-            
+
         }
 
         public void ShowStatisticsChartsMenu()
@@ -228,7 +194,7 @@ namespace VR_Koni
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 statisticsChartsMenu.ShowMenuIn3D();
             }
             else
@@ -238,21 +204,21 @@ namespace VR_Koni
                 bottomActionBar2D.ShowMenuIn2D();
                 statisticsChartsMenu.ShowMenuIn2D();
             }
-            
+
         }
-        
+
         public void ShowNewLoginMenu()
         {
             HideAllMenus();
             newLoginMenu.ShowMenuIn2D();
         }
-        
+
         public void ShowRegisterMenu()
         {
             HideAllMenus();
             registerMenu.ShowMenuIn2D();
         }
-        
+
         public void ShowHomeMenu()
         {
             if (areScreens3D)
@@ -260,6 +226,7 @@ namespace VR_Koni
                 HideAllMenus();
                 homeMenu.ShowMenuIn3D();
                 sideNavbar.ShowMenuIn3D();
+                sideNavbar.UpdateAccountName();
                 bottomActionBar3D.ShowMenuIn3D();
             }
             else
@@ -267,19 +234,18 @@ namespace VR_Koni
                 HideAllMenus();
                 homeMenu.ShowMenuIn2D();
                 sideNavbar.ShowMenuIn2D();
+                sideNavbar.UpdateAccountName();
                 bottomActionBar2D.ShowMenuIn2D();
             }
-            
-            
         }
-        
+
         public void ShowGuideMenu()
         {
             if (areScreens3D)
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 guideMenu.ShowMenuIn3D();
             }
             else
@@ -289,16 +255,15 @@ namespace VR_Koni
                 bottomActionBar2D.ShowMenuIn2D();
                 guideMenu.ShowMenuIn2D();
             }
-            
         }
-        
+
         public void ShowNewSettingsMenu()
         {
             if (areScreens3D)
             {
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
-                bottomActionBar2D.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
                 newSettingsMenu.ShowMenuIn3D();
             }
             else
@@ -308,21 +273,38 @@ namespace VR_Koni
                 bottomActionBar2D.ShowMenuIn2D();
                 newSettingsMenu.ShowMenuIn2D();
             }
-            
+        }
+
+        public void ShowAdminMenu()
+        {
+            if (areScreens3D)
+            {
+                HideAllMenus();
+                sideNavbar.ShowMenuIn3D();
+                bottomActionBar3D.ShowMenuIn3D();
+                adminMenu.ShowMenuIn3D();
+            }
+            else
+            {
+                HideAllMenus();
+                sideNavbar.ShowMenuIn2D();
+                bottomActionBar2D.ShowMenuIn2D();
+                adminMenu.ShowMenuIn2D();
+            }
         }
 
         public void ShowExportMenu()
         {
             //TODO: fill with whatever happens when you export
         }
-        
+
         public void ShowStartVrPopup()
         {
             //TODO: actually make the background grey and disable everything behind it
             HideAllMenus();
             sideNavbar.ShowMenuIn2D();
         }
-        
+
         public void ShowLogoutPopup()
         {
             if (areScreens3D)
@@ -330,29 +312,33 @@ namespace VR_Koni
                 //TODO: actually make the background grey and disable everything behind it
                 HideAllMenus();
                 sideNavbar.ShowMenuIn3D();
+                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
             }
             else
             {
                 //TODO: actually make the background grey and disable everything behind it
                 HideAllMenus();
                 sideNavbar.ShowMenuIn2D();
+                SceneManager.UnloadScene("VR_Koni_EmptyRoom");
             }
-            
+
         }
-        
+
         public void ShowCloseSimulatorPopup()
         {
             if (areScreens3D)
             {
                 //TODO: actually make the background grey and disable everything behind it
-                HideAllMenus();
-                ShowNewLoginMenu();
+                // HideAllMenus();
+                // DataManager.Instance.LogOutUser(); //TODO: User Logout important in build
+                Application.Quit();
             }
             else
             {
                 //TODO: actually make the background grey and disable everything behind it
-                HideAllMenus();
-                ShowNewLoginMenu();
+                // HideAllMenus();
+                // DataManager.Instance.LogOutUser(); //TODO: User Logout important in build
+                Application.Quit();
             }
         }
     }

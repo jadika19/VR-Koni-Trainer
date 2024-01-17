@@ -33,6 +33,7 @@ namespace VR_Koni.ElectroSnare
 
         // ===== SteamVR Input Actions =====
 
+        [NonSerialized]
         public SteamVR_Action_Boolean actionWireBoolean = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("elektroschlinge", "ActivateWire");
 
         // ===== ===== =====
@@ -95,6 +96,7 @@ namespace VR_Koni.ElectroSnare
         private Rigidbody mRigidbody;
 
         // ref to raycast position for wire depth detection
+        [SerializeField]
         private Transform mainRayCast;
 
         // ref to left and right raycast positions
@@ -113,7 +115,9 @@ namespace VR_Koni.ElectroSnare
         private Transform wireTop;
 
         // arrays to hold all raycasts. used to iterate through all raycasts for each side
+        [NonSerialized]
         public List<Transform> leftRayCastList;
+        [NonSerialized]
         public List<Transform> rightRayCastList;
 
         // ref to interactable script component (SteamVR origin)
@@ -280,9 +284,6 @@ namespace VR_Koni.ElectroSnare
             //Fetch the Rigidbody from the GameObject with this script attached
             mRigidbody = GetComponent<Rigidbody>();
 
-            // Find raycast origin component to use its position later
-            mainRayCast = transform.Find("RayCastOrigin");
-
             // init raycasts and fill lists
             InitRayCasts();
 
@@ -431,8 +432,13 @@ namespace VR_Koni.ElectroSnare
         {
             if (interactable.attachedToHand)
             {
-                SteamVR_Input_Sources hand = interactable.attachedToHand.handType;
-                isWireActive = Input.GetKey(KeyCode.Space) ? true : actionWireBoolean.GetState(hand);
+                if (SteamVR.active && SteamVR.enabled)
+                {
+                    SteamVR_Input_Sources hand = interactable.attachedToHand.handType;
+                    isWireActive = actionWireBoolean.GetState(hand);
+                }
+                else if (Input.GetKey(KeyCode.Space))
+                    isWireActive = true;
 
                 if (isWireActive != previousWireState)
                 {
@@ -443,9 +449,11 @@ namespace VR_Koni.ElectroSnare
                     {
                         DataManager.Instance.OperationStart();
                         activeSlingSound.Play();
-                    } else
+                    }
+                    else
                         activeSlingSound.Stop();
                 }
+
                 previousWireState = isWireActive;
             }
             else
@@ -570,22 +578,23 @@ namespace VR_Koni.ElectroSnare
 
         private void InitRayCasts()
         {
+            Transform baseTransform = transform.GetChild(0);
             // Find left and right raycast positions for "line drawing" of the cut
-            leftRayCast = transform.Find("RayCastLineLeft");
-            rightRayCast = transform.Find("RayCastLineRight");
+            leftRayCast = baseTransform.Find("RayCastLineLeft");
+            rightRayCast = baseTransform.Find("RayCastLineRight");
 
             // Find additional raycasts
-            leftRayCast_1 = transform.Find("RayCastLineLeft_1");
-            rightRayCast_1 = transform.Find("RayCastLineRight_1");
+            leftRayCast_1 = baseTransform.Find("RayCastLineLeft_1");
+            rightRayCast_1 = baseTransform.Find("RayCastLineRight_1");
 
-            leftRayCast_2= transform.Find("RayCastLineLeft_2");
-            rightRayCast_2= transform.Find("RayCastLineRight_2");
+            leftRayCast_2= baseTransform.Find("RayCastLineLeft_2");
+            rightRayCast_2= baseTransform.Find("RayCastLineRight_2");
 
-            leftRayCast_3= transform.Find("RayCastLineLeft_3");
-            rightRayCast_3= transform.Find("RayCastLineRight_3");
+            leftRayCast_3= baseTransform.Find("RayCastLineLeft_3");
+            rightRayCast_3= baseTransform.Find("RayCastLineRight_3");
 
             // Find wireTop transform
-            wireTop = transform.Find("WireTop");
+            wireTop = baseTransform.Find("WireTop");
 
             // init lists
             leftRayCastList = new List<Transform>();

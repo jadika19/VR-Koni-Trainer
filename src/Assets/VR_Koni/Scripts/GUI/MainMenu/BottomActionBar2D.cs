@@ -7,15 +7,16 @@ namespace VR_Koni
     public class BottomActionBar2D : BaseMenu
     {
         [SerializeField] private Toggle toggleStartVR;
-        [SerializeField] private Toggle toggleLogout; 
+        [SerializeField] private Toggle toggleLogout;
         [SerializeField] private Toggle toggleCloseSimulator;
         // Start is called before the first frame update
         void Start()
         {
             toggleStartVR.onValueChanged.AddListener(delegate
             {
+                SceneManager.LoadScene("VR_Koni_EmptyRoom", LoadSceneMode.Additive);
                 GUIPresenter.Instance.SetAreScreens3D(true);
-                GUIPresenter.Instance.ShowHomeMenu(); 
+                GUIPresenter.Instance.ShowHomeMenu();
             });
             toggleLogout.onValueChanged.AddListener(delegate
             {

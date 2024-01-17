@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
@@ -45,12 +46,14 @@ namespace UserData
                 SheetData sheetData = new SheetData();
             
                 Row row = new Row();
-            
+                
                 row.AppendChild(AddCellWithText("username"));
                 row.AppendChild(AddCellWithText("depth"));
                 row.AppendChild(AddCellWithText("lletz"));
                 row.AppendChild(AddCellWithText("contacttime"));
                 row.AppendChild(AddCellWithText("volume"));
+                row.AppendChild(AddCellWithText("operationtime"));
+                row.AppendChild(AddCellWithText("operationdate"));
             
                 sheetData.AppendChild(row);
             
@@ -69,13 +72,12 @@ namespace UserData
             return true;
         }
         
-        //TODO: export Floats in Excel
-        
         public static Cell AddCellWithNumber(IFormattable number)
         {
+            CultureInfo ci = new CultureInfo("en-us");
             Cell cell = new Cell();
             
-            cell.CellValue = new CellValue(number.ToString());
+            cell.CellValue = new CellValue(number.ToString("F3", ci));
             cell.DataType = CellValues.Number;
             cell.DataType = new EnumValue<CellValues>(CellValues.Number);
 

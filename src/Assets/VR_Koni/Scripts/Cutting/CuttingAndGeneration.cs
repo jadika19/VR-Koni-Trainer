@@ -7,7 +7,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using Game.Utils.Math;
 using Game.Utils.Triangulation;
-using UnityEditorInternal;
+//using UnityEditorInternal;
 using UnityEngine.Serialization;
 using VR_Koni.ElectroSnare;
 
