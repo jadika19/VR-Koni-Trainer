@@ -24,6 +24,8 @@ namespace VR_Koni
 
                 // Debug.Log("Surgery added!!!");
 
+                statItem.transform.SetParent(contentParent);
+
                 statItem.transform.localScale = Vector3.one;
                 statItem.transform.position = Vector3.zero;
             }

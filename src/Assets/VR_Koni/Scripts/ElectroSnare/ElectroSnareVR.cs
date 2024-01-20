@@ -437,8 +437,7 @@ namespace VR_Koni.ElectroSnare
                     SteamVR_Input_Sources hand = interactable.attachedToHand.handType;
                     isWireActive = actionWireBoolean.GetState(hand);
                 }
-                else if (Input.GetKey(KeyCode.Space))
-                    isWireActive = true;
+                else isWireActive = Input.GetKey(KeyCode.Space); 
 
                 if (isWireActive != previousWireState)
                 {

@@ -32,6 +32,7 @@ namespace VR_Koni
         public void ShowAllStatisticsMenu()
         {
             HideAllSubMenus();
+            allStatisticsMenu.LoadSurgeries();
             allStatisticsMenu.ShowMenu();
         }
 
