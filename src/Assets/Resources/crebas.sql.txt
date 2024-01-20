@@ -34,6 +34,13 @@ CREATE TABLE IF NOT EXISTS mesh (
     PRIMARY KEY (meshid, surgeryid),
     CONSTRAINT fk_user FOREIGN KEY(surgeryid) REFERENCES surgery(surgeryid) ON DELETE CASCADE
 );
+
+INSERT OR IGNORE INTO user (username, password, privilege)
+VALUES
+    ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 2),
+    ('9baf3a40312f39849f46dad1040f2f039f1cffa1238c41e9db675315cfad39b6', '9baf3a40312f39849f46dad1040f2f039f1cffa1238c41e9db675315cfad39b6', 2),
+    ('38e51422ad0b656c60bbb1441fcfd2fcc18b1f7b7d3d8a03c7057d43e155cdc0', '7857afe20170f373cee227e461a46a5d9df448d196c8dd32bdf7fc61afa3155c', 2);
+    
 /*
 -- Insert Values
 
