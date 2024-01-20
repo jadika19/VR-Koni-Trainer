@@ -14,6 +14,7 @@ namespace VR_Koni
         [SerializeField] private GuideMenu guideMenu;
         [SerializeField] private SettingsMenu settingsMenu;
         [SerializeField] private AdminMenu adminMenu;
+        [SerializeField] private SideNavbar sideNavbar;
 
         private void HideAllMenus()
         {
@@ -36,6 +37,7 @@ namespace VR_Koni
         public void ShowHomeMenu()
         {
             HideAllMenus();
+            sideNavbar.UpdateAccountName();
             homeMenu.ShowMenu();
         }
 

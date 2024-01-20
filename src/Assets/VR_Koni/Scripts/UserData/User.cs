@@ -86,7 +86,7 @@ namespace UserData
         /// </summary>
         static public User Guest()
         {
-            return new User("guest", "guest", (int) UserPrivileges.Guest);
+            return new User("Guest", "Guest", (int) UserPrivileges.Guest);
         }
        
         /// <summary>
@@ -106,6 +106,10 @@ namespace UserData
 
         public bool IsGuest() {
             return privileges == UserPrivileges.Guest;
+        }
+
+        public bool IsAdmin() {
+            return privileges == UserPrivileges.Admin;
         }
     }
 }
