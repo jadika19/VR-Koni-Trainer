@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using JetBrains.Annotations;
 using Mono.Data.Sqlite;
@@ -41,6 +43,8 @@ public class DataManager : MonoBehaviour
     private float operationEndTime = 0f;
     private float contactTime = 0f;
     private double volume = 0f;
+
+    private const string db_backup_path = "_backup";
 
     public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
     private ExportDelegate exportStrategy;
@@ -90,13 +94,14 @@ public class DataManager : MonoBehaviour
             instance = gameObj.AddComponent<DataManager>();
 
             string crebas = Resources.Load<TextAsset>("crebas.sql").text;
-            Debug.Log(crebas);
+            // Debug.Log(crebas);
 
             IDbConnection con = instance.OpenConnection();
             instance.ExecuteQuery(con, crebas);
             instance.CloseConnection(con);
 
             DontDestroyOnLoad(gameObj);
+            instance.SaveBackup();
         }
     }
 
@@ -482,5 +487,42 @@ public class DataManager : MonoBehaviour
         if(!currentUser.IsGuest()) WriteCurrentUser();
 
         OperationReset();
+    }
+
+    public void SaveBackup()
+    {
+        Directory.CreateDirectory(db_backup_path);
+
+        string target = @$"{db_backup_path}\{DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.sqlite";
+
+        File.Copy("koni.sqlite", target, true);
+        List<string> files = GetBackupFiles();
+        if(files.Count > 10)
+        {
+            files.Sort();
+            File.Delete(files[0]);
+        }
+    }
+
+    public bool LoadBackup(string filepath)
+    {
+        bool success;
+        
+        try
+        {
+            File.Copy(filepath, "koni.sqlite", true);
+            success = true;
+        }
+        catch (System.Exception)
+        {
+            success = false;
+        }
+        
+        return success;
+    }
+
+    public List<string> GetBackupFiles()
+    {
+        return Directory.GetFiles(db_backup_path).ToList();
     }
 }

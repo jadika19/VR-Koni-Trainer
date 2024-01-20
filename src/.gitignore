@@ -160,3 +160,4 @@ sysinfo.txt
 
 # SQLite files
 *.sqlite
+_backup
