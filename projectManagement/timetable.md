@@ -198,6 +198,21 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 - 13:30 Verabschiedung und Ende
 
 
+### 24.01.24
+
+- 10:15 Ankommen
+- 10:20 Daily Scrum
+- 10:35 Vorstellung “Tutorial Konzept” + Aufbau Brille
+- 11:05 (_parallel_)
+    - _Tastenbelegung (Jonas, Emil, Flo)_
+    - _Einrichtung der GitLab CI (Trapp, Felix, Kay, Anne, Shawkat)_
+    - _Generalprobe_ 
+- 12:05 Pause(9bf31c7ff062936a96d3c8bd1f8f2ff3) <!-- MD5(15) -->
+- 12:20 Zielbesprechung 
+- 13:00 Besprechung in den Teams
+- 13:30 Verabschiedung und Ende
+
+
 ### 31.01.24 
 
 - Sprint review
