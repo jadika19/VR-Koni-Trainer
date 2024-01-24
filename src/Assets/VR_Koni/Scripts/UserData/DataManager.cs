@@ -46,6 +46,8 @@ public class DataManager : MonoBehaviour
 
     private const string db_backup_path = "_backup";
 
+    public List<Tuple<float, float>> cuttingData = new();
+
     public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
     private ExportDelegate exportStrategy;
 
@@ -448,16 +450,19 @@ public class DataManager : MonoBehaviour
         operationEndTime = 0f;
         Timer.OnTimeChange -= ReceiveCuttingTime;
         ElectroSnareVR.onVolumeChange -= ReceiveVolume;
+        ElectroSnareVR.onCuttingLengthChange -= ReceiveCuttingDepth;
     }
 
     public void OperationStart()
     {
+        cuttingData.Clear();
         if (operationStartTime == 0f)
         {
             operationStartTime = Time.time;
             Debug.Log("Operation Start");
             Timer.OnTimeChange += ReceiveCuttingTime;
             ElectroSnareVR.onVolumeChange += ReceiveVolume;
+            ElectroSnareVR.onCuttingLengthChange += ReceiveCuttingDepth;
         }
     }
 
@@ -471,17 +476,28 @@ public class DataManager : MonoBehaviour
         this.volume = volume;
     }
 
+    private void ReceiveCuttingDepth(float depth)
+    {
+        if(depth != 0 || cuttingData.Any())
+            cuttingData.Add(new Tuple<float, float>(Time.time, depth));
+    }
+
     public void OperationEnd()
     {
         operationEndTime = Time.time;
+
+        cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
+        float maxDepth = cuttingData.Max(x => x.Item2);
 
         Surgery s = new Surgery(
             currentUser,
             operationEndTime - operationStartTime,
             contactTime,
-            .0f,
-            volume
+            maxDepth * 1000f,
+            volume,
+            cuttingData
         );
+
 
         currentUser.AddSurgery(s);
         if(!currentUser.IsGuest()) WriteCurrentUser();

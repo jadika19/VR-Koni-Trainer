@@ -4112,6 +4112,7 @@ MonoBehaviour:
   buttonTextRight: {fileID: 5354415342988841868}
   buttonRepeatOperation: {fileID: 6889684668567140225}
   buttonBackToMenu: {fileID: 5142103467727341020}
+  linerendereStretegy: {fileID: 0}
 --- !u!222 &3888328877165132795
 CanvasRenderer:
   m_ObjectHideFlags: 0

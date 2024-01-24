@@ -1,8 +1,10 @@
 using System;
 using System.Linq;
+using DocumentFormat.OpenXml.Wordprocessing;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UserData;
 
 namespace VR_Koni
 {
@@ -19,6 +21,7 @@ namespace VR_Koni
 
         [SerializeField] private Button buttonRepeatOperation;
         [SerializeField] private Button buttonBackToMenu;
+        [SerializeField] private LineRenderer linerendereStretegy;
 
         private Tuple<string, Action>[] views;
         private int currentViewIndex;
@@ -31,7 +34,34 @@ namespace VR_Koni
                 {
                     resultStatisticsMenu.ShowMenu();
                     if (DataManager.Instance && DataManager.Instance.CurrentUser?.Surgeries != null)
-                        resultStatisticsMenu.ShowValues(DataManager.Instance.CurrentUser.Surgeries.Last());
+                    {
+                        Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
+                        resultStatisticsMenu.ShowValues(lastSurgery);
+
+                        float listlength = DataManager.Instance.cuttingData.Count;
+                        int halfWindowSize = (int) listlength / 200;
+                        int windowSize = halfWindowSize * 2;
+                        
+                        Vector3[] data = lastSurgery.CuttingData.Select(
+                            (x, i) => new Vector3((i / listlength) - .5f, -((x.Item2 * 50f) - .5f), 0f)
+                        ).ToArray();
+
+                        for(int i = halfWindowSize; i < data.Length - halfWindowSize; i++)
+                        {
+                            float avg = 0f;
+                            for(int ii = -halfWindowSize; ii < halfWindowSize; ii++)
+                            {
+                                avg += data[i + ii].y / windowSize;
+                            }
+                            data[i].y = avg;
+                        }
+
+                        data = data.Where((v, i) => i % halfWindowSize / 2 == 0).ToArray();
+
+                        linerendereStretegy.positionCount = data.Length;
+                        linerendereStretegy.SetPositions(data);
+                        linerendereStretegy.gameObject.SetActive(true);
+                    }
                 }),
                 new("Charts", () => resultChartMenu.ShowMenu()),
             };
@@ -39,7 +69,10 @@ namespace VR_Koni
             buttonSwitchLeft.onClick.AddListener(() => { SwitchView(-2, -1, 0); });
             buttonSwitchRight.onClick.AddListener(() => { SwitchView(0, 1, 2); });
 
-            buttonRepeatOperation.onClick.AddListener(() => { GUIManager.Instance.RestartGameScene(); });
+            buttonRepeatOperation.onClick.AddListener(() => {
+                GUIManager.Instance.RestartGameScene();
+                linerendereStretegy.gameObject.SetActive(false);
+            });
             buttonBackToMenu.onClick.AddListener(() => { GUIManager.Instance.Load3DMainMenuScene(); });
 
             ShowStatisticsMenu();

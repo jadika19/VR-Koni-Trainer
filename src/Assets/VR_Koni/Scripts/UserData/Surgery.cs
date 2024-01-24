@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
+using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using DocumentFormat.OpenXml.Spreadsheet;
 using JetBrains.Annotations;
 
@@ -12,11 +15,17 @@ namespace UserData
     [Serializable]
     public class Surgery
     {
-        //TODO: discuss if Surgery should be split into two classes: Surgery (Metadata) and SurgeryData
         public enum RemovalSuccess
         {
             Partial,
             Complete,
+        }
+
+        // (Unity) timestamp , depth in mm
+        private List<Tuple<float, float>> cuttingData = new();
+        public List<Tuple<float, float>> CuttingData
+        {
+            get => cuttingData;
         }
         
         private int surgeryId;
@@ -126,7 +135,7 @@ namespace UserData
             volume = 420f;
         }
 
-        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume) {
+        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> cuttingData) {
             surgeryId = -1;
             username = user.Clearname;
             needsUpdate = true;
@@ -135,6 +144,9 @@ namespace UserData
             this.volume = volume;
             this.contactTime = contactTime;
             date = DateTime.Now;
+            this.cuttingData = cuttingData;
+
+            UnityEngine.Debug.Log($"Surgery: {this.cuttingData.Count}");
 
             // debug mode
             //TODO: calculate lletz score
