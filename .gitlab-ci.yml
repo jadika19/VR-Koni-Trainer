@@ -6,7 +6,4 @@ build:
     - .\build.bat
   tags: 
     - hda-builder
-  artifacts:
-    paths:
-      - .\build\
   when: manual
