@@ -3,6 +3,7 @@ build:
   script:
     - Write-Host "Hello from CI/CD"
     - .\version.bat
+    - .\build.bat
   tags: 
     - hda-builder
   when: manual
