@@ -11,6 +11,8 @@ namespace VR_Koni
 
         public void LoadSurgeries()
         {
+            Debug.LogError("Surgeries Loaded");
+
             foreach (Transform child in contentParent)
             {
                 child.GetComponent<StatisticsItem>().DestroyItem();

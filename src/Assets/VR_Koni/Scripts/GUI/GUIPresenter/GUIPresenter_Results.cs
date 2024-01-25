@@ -38,8 +38,8 @@ namespace VR_Koni
                         Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
                         resultStatisticsMenu.ShowValues(lastSurgery);
 
-                        float listlength = DataManager.Instance.cuttingData.Count;
-                        int halfWindowSize = (int) listlength / 200;
+                        float listlength = lastSurgery.CuttingData.Count;
+                        int halfWindowSize = (int) listlength / 100;
                         int windowSize = halfWindowSize * 2;
                         
                         Vector3[] data = lastSurgery.CuttingData.Select(

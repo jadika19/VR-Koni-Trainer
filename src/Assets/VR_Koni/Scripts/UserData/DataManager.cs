@@ -226,7 +226,7 @@ public class DataManager : MonoBehaviour
                 : currentUser.Clearname;
             surgeryList.Add(
                 new Surgery(name, result.GetFloat(1), result.GetInt16(2),
-                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5), DateTime.Parse(result.GetString(6)))
+                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5), DateTime.Parse(result.GetString(6)), result.GetInt16(7))
             );
         }
 
@@ -308,8 +308,6 @@ public class DataManager : MonoBehaviour
             string query = $@"INSERT INTO surgery ({Surgery.SQLHeader()}) VALUES ";
             query += string.Join(", ", currentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
             query += ";";
-
-            Debug.Log(query);
 
             try
             {
@@ -446,6 +444,7 @@ public class DataManager : MonoBehaviour
 
     public void OperationReset()
     {
+        cuttingData.Clear();
         operationStartTime = 0f;
         operationEndTime = 0f;
         Timer.OnTimeChange -= ReceiveCuttingTime;
@@ -455,7 +454,6 @@ public class DataManager : MonoBehaviour
 
     public void OperationStart()
     {
-        cuttingData.Clear();
         if (operationStartTime == 0f)
         {
             operationStartTime = Time.time;

@@ -10,15 +10,15 @@ namespace VR_Koni
         [SerializeField] private StatisticsChartsMenu chartsMenu;
         [SerializeField] private StatisticsLastAttemptMenu lastAttemptMenu;
 
-        [SerializeField] private Toggle toggleAllStatistics;
-        [SerializeField] private Toggle toggleCharts;
-        [SerializeField] private Toggle toggleLastAttempt;
+        [SerializeField] private Button toggleAllStatistics;
+        [SerializeField] private Button toggleCharts;
+        [SerializeField] private Button toggleLastAttempt;
 
         private void Start()
         {
-            toggleAllStatistics.onValueChanged.AddListener(_ => ShowAllStatisticsMenu());
-            toggleCharts.onValueChanged.AddListener(_ => ShowChartsMenu());
-            toggleLastAttempt.onValueChanged.AddListener(_ => ShowLastAttempt());
+            toggleAllStatistics.onClick.AddListener(ShowAllStatisticsMenu);
+            toggleCharts.onClick.AddListener(ShowChartsMenu);
+            toggleLastAttempt.onClick.AddListener(ShowLastAttempt);
         }
 
         private void HideAllSubMenus()
@@ -32,8 +32,8 @@ namespace VR_Koni
         public void ShowAllStatisticsMenu()
         {
             HideAllSubMenus();
-            allStatisticsMenu.LoadSurgeries();
             allStatisticsMenu.ShowMenu();
+            allStatisticsMenu.LoadSurgeries();
         }
 
         public void ShowChartsMenu()

@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
 using DocumentFormat.OpenXml.Office2010.ExcelAc;
 using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Vml.Spreadsheet;
 using JetBrains.Annotations;
+using Unity.Mathematics;
 
 namespace UserData
 {
@@ -32,6 +35,12 @@ namespace UserData
         public int SurgeryId
         {
             get => surgeryId;
+        }
+
+        private int numOfCuts;
+        public int NumOfCuts
+        {
+            get => numOfCuts;
         }
         
         [CanBeNull] private string username;
@@ -110,7 +119,7 @@ namespace UserData
         /// If the User doesn't exists at the moment of creation, use the default argument.</param>
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
-        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime, DateTime date)
+        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime, DateTime date, int numOfCuts)
         {
             surgeryId = -1; // why???
             needsUpdate = false;
@@ -121,21 +130,10 @@ namespace UserData
             this.contactTime = contactTime;
             this.operationTime = operationTime;
             this.date = date;
+            this.numOfCuts = numOfCuts;
         }
 
-        public Surgery(User user) {
-            surgeryId = -1;
-            username = user.Clearname;
-            needsUpdate = true;
-
-            // debug mode
-            lletz = 0;
-            contactTime = .0f;
-            maxDepth = .8f;
-            volume = 420f;
-        }
-
-        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> cuttingData) {
+        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data) {
             surgeryId = -1;
             username = user.Clearname;
             needsUpdate = true;
@@ -144,13 +142,23 @@ namespace UserData
             this.volume = volume;
             this.contactTime = contactTime;
             date = DateTime.Now;
-            this.cuttingData = cuttingData;
 
-            UnityEngine.Debug.Log($"Surgery: {this.cuttingData.Count}");
+            cuttingData = data.Select(x => new Tuple<float, float>(x.Item1, x.Item2)).ToList();
 
-            // debug mode
-            //TODO: calculate lletz score
-            lletz = 0;
+            numOfCuts = 0;
+            for(int i = 0; i < cuttingData.Count; i++) {
+                if(cuttingData[i].Item2 < 0.001f) {
+                    numOfCuts++;
+                    for(++i; i < cuttingData.Count && cuttingData[i].Item2 < 0.001f; i++);
+                }
+            }
+
+            if(maxDepth < 8) {
+                lletz = numOfCuts + math.abs(8 - (int) maxDepth);
+            } else if (maxDepth > 10) {
+                lletz = numOfCuts + math.abs(10 - ((int) maxDepth + 1));
+            } else lletz = numOfCuts;
+            lletz--;
         }
 
         public string ToSQLTuple() {
@@ -161,7 +169,7 @@ namespace UserData
                 {contactTime.ToString("F3", ci)},
                 {volume.ToString("F3", ci)},
                 {operationTime.ToString("F3", ci)},
-                '{date}')".Replace("\n","");
+                '{date}', {numOfCuts})".Replace("\n","");
                 
         }
 
@@ -169,7 +177,8 @@ namespace UserData
             CultureInfo ci = new CultureInfo("en-us");
             return @$"{emoji ?? username}, {maxDepth.ToString("F3", ci)}, " + 
             @$"{lletz.ToString("F3", ci)}, {contactTime.ToString("F3", ci)}, " + 
-            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {date}";
+            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {date}, {numOfCuts}";
+            
         }
 
         /// <summary>
@@ -177,11 +186,12 @@ namespace UserData
         /// </summary>
         /// <returns>username, depth, lletz, contacttime, volume, operationtime, operationdate</returns>
         public static string SQLHeader() {
-            return "username, depth, lletz, contacttime, volume, operationtime, operationdate";
+            return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts";
         }
 
         public Row ToExcel(string emoji = null)
         {
+            //TODO: display number of cuts
             Row row = new Row();
             
             row.AppendChild(ExportExcel.AddCellWithText(emoji ?? username));

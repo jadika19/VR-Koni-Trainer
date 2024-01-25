@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS surgery (
     contacttime     REAL            NOT NULL,
     operationtime   REAL            NOT NULL,
     volume          REAL            NOT NULL,
+    numofcuts       INTEGER         NOT NULL,
     CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
