@@ -25,17 +25,35 @@ public class RegisterMenu : BaseMenu
             {
                 //TODO: feedback ui user created (design team)
                 GUIManager.Login.ShowNewLoginMenu();
+                inputPassword.GetComponent<Outline>().effectColor = Color.black;
+                inputRepeatPassword.GetComponent<Outline>().effectColor = Color.black;
+                inputUsername.GetComponent<Outline>().effectColor = Color.black;
+                inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your username";
+                inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Repeat your password";
             }
             else
             {
                 //TODO: error ui message (design team)
                 Debug.LogWarning("User already exists");
+                inputUsername.text = "";
+                inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "User already exists";
+                inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Repeat your password";
+                inputPassword.GetComponent<Outline>().effectColor = Color.black;
+                inputRepeatPassword.GetComponent<Outline>().effectColor = Color.black;
+                inputUsername.GetComponent<Outline>().effectColor = Color.red;
             }
         }
         else
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("Passwords not equal");
+            
+            inputRepeatPassword.text = "";
+            inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Passwords dont match";
+            inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your username";
+            inputUsername.GetComponent<Outline>().effectColor = Color.black;
+            inputPassword.GetComponent<Outline>().effectColor = Color.red;
+            inputRepeatPassword.GetComponent<Outline>().effectColor = Color.red;
         }
     }
 

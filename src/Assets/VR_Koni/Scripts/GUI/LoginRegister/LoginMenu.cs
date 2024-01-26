@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Playables;
 using VR_Koni;
 
 public class LoginMenu : BaseMenu
@@ -9,6 +10,7 @@ public class LoginMenu : BaseMenu
     [SerializeField] private Button buttonContinueAsGuest;
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
+    public Text notificationText;
 
     private void Start()
     {
@@ -22,6 +24,9 @@ public class LoginMenu : BaseMenu
     {
         DataManager.Instance.LogInGuest();
         GUIManager.MainMenu.ShowHomeMenu();
+        inputPassword.GetComponent<Outline>().effectColor = Color.black;
+        inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your password";
+
     }
 
     private void CheckCredentials()
@@ -29,11 +34,23 @@ public class LoginMenu : BaseMenu
         if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
         {
             GUIManager.MainMenu.ShowHomeMenu();
+            inputPassword.GetComponent<Outline>().effectColor = Color.black;
+            inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your password";
         }
         else
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("User not in DB");
+            
+            //placeholder text change
+            inputPassword.text = "";
+            inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "User does not exist or wrong password!";
+            
+            //change colour of outline to red
+            inputPassword.GetComponent<Outline>().effectColor = Color.red;
+            
+            
+            
         }
     }
 
@@ -53,6 +70,7 @@ public class LoginMenu : BaseMenu
             {
                 inputUsername.Select();
                 inputUsername.ActivateInputField();
+                
             }
         }
 
