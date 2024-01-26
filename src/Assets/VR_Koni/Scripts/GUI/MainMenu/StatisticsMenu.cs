@@ -40,6 +40,7 @@ namespace VR_Koni
         {
             HideAllSubMenus();
             chartsMenu.ShowMenu();
+            chartsMenu.DrawGraph();
         }
 
         public void ShowLastAttempt()

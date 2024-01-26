@@ -397,6 +397,27 @@ public class DataManager : MonoBehaviour
         ");
     }
 
+    public List<int> GetLastLletz(int amount)
+    {
+        List<int> lletzList = new();
+        
+        IDbConnection con = OpenConnection();
+        IDataReader result = ExecuteQuery(con,$@"
+            SELECT lletz
+            FROM surgery
+            WHERE surgery.username = '{currentUser.Username}';
+            ORDER BY surgery.operationdate DESC
+            LIMIT {amount};
+        ");
+
+        while (result.Read())
+            lletzList.Add(result.GetInt16(0));
+
+        CloseConnection(con);
+        return lletzList;
+    }
+
+
     /// <summary>
     /// <c>ExportUserStats</c> exports stats (surgeries) that are stored in the DataBase and belong to a certain user
     /// into a file.
