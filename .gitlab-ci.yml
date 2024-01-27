@@ -8,3 +8,14 @@ build:
     paths:
       - .\build\
   when: manual
+
+test:
+  stage: test
+  script:
+    - .\.gitlab\workflows\test.bat
+  tags: 
+    - hda-builder
+  artifacts:
+    paths:
+      - .\results\
+  when: manual
