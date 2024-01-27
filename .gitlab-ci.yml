@@ -1,8 +1,10 @@
 build:
   stage: build
   script:
-    - Write-Host "Hello from CI/CD"
-    - .\.gitlab\workflows\version.bat
+    - .\.gitlab\workflows\build.bat
   tags: 
     - hda-builder
+  artifacts:
+    paths:
+      - .\build\
   when: manual
