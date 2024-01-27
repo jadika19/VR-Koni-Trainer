@@ -21,7 +21,7 @@ namespace VR_Koni
             toggleLastAttempt.onClick.AddListener(ShowLastAttempt);
         }
 
-        private void HideAllSubMenus()
+        public void HideAllSubMenus()
         {
             ShowMenu();
             allStatisticsMenu.HideMenu();

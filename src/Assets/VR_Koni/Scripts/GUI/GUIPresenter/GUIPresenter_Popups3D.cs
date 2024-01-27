@@ -38,7 +38,9 @@ namespace VR_Koni
                       "Cancel",
                       "Start Simulation",
                       "You are about to start the Operation Simulation.\nGood luck!",
-                      () => GUIManager.Instance.LoadGameScene(),
+                      () => {
+                            GUIManager.Instance.LoadGameScene();
+                            GUIManager.MainMenu.HidePresenter();},
                       () => genericPopup.HideMenu());
         }
 

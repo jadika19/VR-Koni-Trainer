@@ -131,6 +131,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7532148206441538839, guid: a5c439236c4308c4e8a76c4226aa86ac,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: a109fa6990b70b24baf144df26bbccab, type: 2}
     - target: {fileID: 8101008165426880148, guid: a5c439236c4308c4e8a76c4226aa86ac,
         type: 3}
       propertyPath: m_Enabled
@@ -1671,7 +1676,7 @@ PrefabInstance:
     - target: {fileID: 4480232787439068246, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.03864709
+      value: 0.14121667
       objectReference: {fileID: 0}
     - target: {fileID: 4539146517545191704, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
@@ -1917,6 +1922,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5639273039366664712, guid: d32f8c45dbde62e4ca3989afa0891232,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5698985792112526509, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
@@ -2736,6 +2746,11 @@ PrefabInstance:
     - target: {fileID: 8029391003386693452, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8194673760067944036, guid: d32f8c45dbde62e4ca3989afa0891232,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8199968892271463606, guid: d32f8c45dbde62e4ca3989afa0891232,
