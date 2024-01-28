@@ -6,17 +6,12 @@ namespace VR_Koni
 {
     public class StatisticsChartsMenu : BaseMenu
     {
-        [SerializeField] private LineRenderer lletzGraph;
+        [SerializeField] private UILineRenderer lletzGraph;
 
         public void DrawGraph()
         {
             List<int> lletzScores = DataManager.Instance.GetLastLletz(10);
-            lletzGraph.positionCount = lletzScores.Count;
-            lletzGraph.SetPositions(
-                lletzScores.Select(
-                    (x, i) => new Vector3(i, x, 0f)
-                ).ToArray()
-            );
+            lletzGraph.Points =  lletzScores.Select((x, i) => new Vector2(i*40, x*10)).ToArray();
             lletzGraph.gameObject.SetActive(true);
         }
 

@@ -47,6 +47,8 @@ namespace VR_Koni
                             (x, i) => new Vector3((i / listlength) - .5f, -((x.Item2 * 50f) - .5f), 0f)
                         ).ToArray();
 
+                        // Debug.Log(string.Join("\n",data));
+
                         for(int i = halfWindowSize; i < data.Length - halfWindowSize; i++)
                         {
                             float avg = 0f;
@@ -74,7 +76,10 @@ namespace VR_Koni
                 GUIManager.Instance.RestartGameScene();
                 linerendereStretegy.gameObject.SetActive(false);
             });
-            buttonBackToMenu.onClick.AddListener(() => { GUIManager.Instance.Load3DMainMenuScene(); });
+            buttonBackToMenu.onClick.AddListener(() => {
+                GUIManager.Instance.Load3DMainMenuScene();
+                linerendereStretegy.gameObject.SetActive(false);
+             });
 
             ShowStatisticsMenu();
         }
