@@ -27,7 +27,7 @@ namespace VR_Koni
         {
             views = new Tuple<string, Action>[]
             {
-                new("Cone", () => resultConeMenu.ShowMenu()), new("Statistics", () =>
+                new("Cone", () => resultConeMenu.ShowMenu()), new("Stats", () =>
                 {
                     resultStatisticsMenu.ShowMenu();
                     if (DataManager.Instance && DataManager.Instance.CurrentUser?.Surgeries != null)
