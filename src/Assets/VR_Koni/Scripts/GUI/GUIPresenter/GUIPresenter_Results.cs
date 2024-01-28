@@ -72,12 +72,16 @@ namespace VR_Koni
             buttonSwitchLeft.onClick.AddListener(() => { SwitchView(-2, -1, 0); });
             buttonSwitchRight.onClick.AddListener(() => { SwitchView(0, 1, 2); });
 
-            buttonRepeatOperation.onClick.AddListener(() => {
+            buttonRepeatOperation.onClick.AddListener(() =>
+            {
                 GUIManager.Instance.RestartGameScene();
                 linerendereStretegy.gameObject.SetActive(false);
+                resultStatisticsMenu.DestroyCutObject();
             });
-            buttonBackToMenu.onClick.AddListener(() => {
+            buttonBackToMenu.onClick.AddListener(() =>
+            {
                 GUIManager.Instance.Load3DMainMenuScene();
+                resultStatisticsMenu.DestroyCutObject();
                 linerendereStretegy.gameObject.SetActive(false);
              });
 

@@ -466,6 +466,7 @@ public class DataManager : MonoBehaviour
         operationEndTime = 0f;
         Timer.OnTimeChange -= ReceiveCuttingTime;
         ElectroSnareVR.onVolumeChange -= ReceiveVolume;
+        GameManager.OnGameStateChanged -= UpdateGameState;
         ElectroSnareVR.onCuttingLengthChange -= ReceiveCuttingDepth;
     }
 
@@ -477,10 +478,19 @@ public class DataManager : MonoBehaviour
             Debug.Log("Operation Start");
             Timer.OnTimeChange += ReceiveCuttingTime;
             ElectroSnareVR.onVolumeChange += ReceiveVolume;
+            GameManager.OnGameStateChanged += UpdateGameState;
             ElectroSnareVR.onCuttingLengthChange += ReceiveCuttingDepth;
         }
     }
-
+    private void UpdateGameState(GameState newState)
+    {
+        if (newState is GameState.Victory or GameState.Loose)
+        {
+            OperationEnd();
+            GameManager.OnGameStateChanged -= UpdateGameState;
+            GUIManager.Results.ShowStatisticsMenu();
+        }
+    }
     private void ReceiveCuttingTime(float cuttingTime)
     {
         contactTime = cuttingTime;

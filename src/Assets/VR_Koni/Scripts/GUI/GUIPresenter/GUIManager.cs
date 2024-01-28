@@ -87,7 +87,6 @@ namespace VR_Koni
         public void LoadGameScene()
         {
             StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_EmptyRoom", "VR_Koni_OperationRoom"));
-            GameManager.OnGameStateChanged += UpdateGameState;
             HidePresenters();
         }
 
@@ -129,16 +128,6 @@ namespace VR_Koni
         {
             //TODO: Popup take down headset now
         }
-
-
-        private void UpdateGameState(GameState newState)
-        {
-            if (newState is GameState.Victory or GameState.Loose)
-            {
-                DataManager.Instance.OperationEnd();
-                GameManager.OnGameStateChanged -= UpdateGameState;
-                results.ShowStatisticsMenu();
-            }
-        }
+        
     }
 }
