@@ -2,10 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
+using System.IO.Compression;
 using System.Linq;
-using DocumentFormat.OpenXml.Office2010.ExcelAc;
+using System.Runtime.Serialization.Formatters.Binary;
 using DocumentFormat.OpenXml.Spreadsheet;
-using DocumentFormat.OpenXml.Vml.Spreadsheet;
 using JetBrains.Annotations;
 using Unity.Mathematics;
 
@@ -18,96 +19,20 @@ namespace UserData
     [Serializable]
     public class Surgery
     {
-        public enum RemovalSuccess
-        {
-            Partial,
-            Complete,
-        }
-
         // (Unity) timestamp , depth in mm
-        private List<Tuple<float, float>> cuttingData = new();
-        public List<Tuple<float, float>> CuttingData
-        {
-            get => cuttingData;
-        }
-        
-        private int surgeryId;
-        public int SurgeryId
-        {
-            get => surgeryId;
-        }
+        public List<Tuple<float, float>> CuttingData {get;} = new();
+        public int SurgeryId {get; set;}
+        public int NumOfCuts {get;}
+        [CanBeNull] public string Username {get; set;}
+        public DateTime Date {get;}
+        public int LLETZ {get;}
+        public float OperationTime {get;}
+        public float ContactTime {get;}
+        public float MaxDepth {get;}
+        public double Volume {get;}
+        public bool NeedsUpdate {get; set;}
 
-        private int numOfCuts;
-        public int NumOfCuts
-        {
-            get => numOfCuts;
-        }
-        
-        [CanBeNull] private string username;
-        public string Username
-        {
-            get => username;
-            set => username = value;
-        }
-
-        private RemovalSuccess removal;
-
-        public RemovalSuccess Removal
-        {
-            get => removal;
-        }
-
-        private DateTime date;
-
-        public DateTime Date
-        {
-            get => date;
-        }
-
-        private int lletz;
-
-        public int LLETZ
-        {
-            get => lletz;
-        }
-
-        private float operationTime;
-
-        public float OperationTime
-        {
-            get => operationTime;
-        }
-
-        private float contactTime;
-
-        public float ContactTime
-        {
-            get => contactTime;
-        }
-
-        private float maxDepth;
-
-        public float MaxDepth
-        {
-            get => maxDepth;
-        }
-
-        private double volume;
-
-        public double Volume
-        {
-            get => volume;
-        }
-        
-        //TODO: Depth-Chart
-        //TODO: Mesh-data of cutout
-        
-        private bool needsUpdate;
-        public bool NeedsUpdate
-        {
-            get => needsUpdate;
-            set => needsUpdate = value;
-        }
+        private static BinaryFormatter bf = new BinaryFormatter();
         
         /// <summary>
         /// Constructor of the class Surgery, could either be used manual or by creating an instance from the DB.
@@ -119,66 +44,93 @@ namespace UserData
         /// If the User doesn't exists at the moment of creation, use the default argument.</param>
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
-        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime, DateTime date, int numOfCuts)
+        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime, DateTime date, int numOfCuts, int surgeryId = -1)
         {
-            surgeryId = -1; // why???
-            needsUpdate = false;
-            maxDepth = depth;
-            this.username = username;
-            this.lletz = lletz;
-            this.volume = volume;
-            this.contactTime = contactTime;
-            this.operationTime = operationTime;
-            this.date = date;
-            this.numOfCuts = numOfCuts;
+            SurgeryId = surgeryId;
+            NeedsUpdate = false;
+            MaxDepth = depth;
+            Username = username;
+            LLETZ = lletz;
+            Volume = volume;
+            ContactTime = contactTime;
+            OperationTime = operationTime;
+            Date = date;
+            NumOfCuts = numOfCuts;
         }
 
         public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data) {
-            surgeryId = -1;
-            username = user.Clearname;
-            needsUpdate = true;
-            this.maxDepth = maxDepth;
-            this.operationTime = operationTime;
-            this.volume = volume;
-            this.contactTime = contactTime;
-            date = DateTime.Now;
+            SurgeryId = -1;
+            Username = user.Clearname;
+            NeedsUpdate = true;
+            MaxDepth = maxDepth;
+            OperationTime = operationTime;
+            Volume = volume;
+            ContactTime = contactTime;
+            Date = DateTime.Now;
 
-            cuttingData = data.Select(x => new Tuple<float, float>(x.Item1, x.Item2)).ToList();
+            CuttingData = data.Select(x => new Tuple<float, float>(x.Item1, x.Item2)).ToList();
 
-            numOfCuts = 0;
-            for(int i = 0; i < cuttingData.Count; i++) {
-                if(cuttingData[i].Item2 < 0.001f) {
-                    numOfCuts++;
-                    for(++i; i < cuttingData.Count && cuttingData[i].Item2 < 0.001f; i++);
+            NumOfCuts = 0;
+            for(int i = 0; i < CuttingData.Count; i++) {
+                if(CuttingData[i].Item2 < 0.001f) {
+                    NumOfCuts++;
+                    for(++i; i < CuttingData.Count && CuttingData[i].Item2 < 0.001f; i++);
                 }
             }
 
             if(maxDepth < 8) {
-                lletz = numOfCuts + math.abs(8 - (int) maxDepth);
+                LLETZ = NumOfCuts + math.abs(8 - (int) maxDepth);
             } else if (maxDepth > 10) {
-                lletz = numOfCuts + math.abs(10 - ((int) maxDepth + 1));
-            } else lletz = numOfCuts;
-            lletz--;
+                LLETZ = NumOfCuts + math.abs(10 - ((int) maxDepth + 1));
+            } else LLETZ = NumOfCuts;
+            LLETZ--;
         }
 
         public string ToSQLTuple() {
-            needsUpdate = false;
+            string AAAAA;
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                using (GZipStream gs = new GZipStream(ms, CompressionLevel.Optimal))
+                {
+                    bf.Serialize(gs, CuttingData);
+                    gs.Flush();
+                }
+                AAAAA = Convert.ToBase64String(ms.ToArray());
+            }
+
+            UnityEngine.Debug.Log("AAAA: " + AAAAA);
+
+            NeedsUpdate = false;
             CultureInfo ci = new CultureInfo("en-us");
-            return @$"('{new SecureString(username)}', {maxDepth.ToString("F3", ci)},
-                {lletz.ToString("F3", ci)},
-                {contactTime.ToString("F3", ci)},
-                {volume.ToString("F3", ci)},
-                {operationTime.ToString("F3", ci)},
-                '{date}', {numOfCuts})".Replace("\n","");
-                
+            return @$"('{new SecureString(Username)}', {MaxDepth.ToString("F3", ci)},
+                {LLETZ.ToString("F3", ci)},
+                {ContactTime.ToString("F3", ci)},
+                {Volume.ToString("F3", ci)},
+                {OperationTime.ToString("F3", ci)},
+                '{Date}', {NumOfCuts}, '{AAAAA}')".Replace("\n",""); 
+        }
+
+        public List<Tuple<float, float>> FetchCuttingDataFromDB()
+        {
+            string result =DataManager.Instance.FetchCuttingData(SurgeryId);
+            byte[] b = Convert.FromBase64String(result);
+            UnityEngine.Debug.Log(result);
+            UnityEngine.Debug.Log(SurgeryId);
+            using (var ms = new MemoryStream(b))
+            {
+                using (GZipStream gs = new GZipStream(ms, CompressionMode.Decompress))
+                {
+                    return (List<Tuple<float, float>>) bf.Deserialize(gs);
+                }
+            }
         }
 
         public string ToCSV(string emoji = null) {
             CultureInfo ci = new CultureInfo("en-us");
-            return @$"{emoji ?? username}, {maxDepth.ToString("F3", ci)}, " + 
-            @$"{lletz.ToString("F3", ci)}, {contactTime.ToString("F3", ci)}, " + 
-            @$"{volume.ToString("F3", ci)}, {operationTime.ToString("F3", ci)}, {date}, {numOfCuts}";
-            
+            return @$"{emoji ?? Username}, {MaxDepth.ToString("F3", ci)}, " + 
+            @$"{LLETZ.ToString("F3", ci)}, {ContactTime.ToString("F3", ci)}, " + 
+            @$"{Volume.ToString("F3", ci)}, {OperationTime.ToString("F3", ci)}, {Date}, {NumOfCuts}";
         }
 
         /// <summary>
@@ -189,18 +141,22 @@ namespace UserData
             return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts";
         }
 
+        public static string SQLDepthHeader() {
+            return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, depthdata";
+        }
+
         public Row ToExcel(string emoji = null)
         {
             //TODO: display number of cuts
             Row row = new Row();
             
-            row.AppendChild(ExportExcel.AddCellWithText(emoji ?? username));
-            row.AppendChild(ExportExcel.AddCellWithNumber(maxDepth));
-            row.AppendChild(ExportExcel.AddCellWithNumber(lletz));
-            row.AppendChild(ExportExcel.AddCellWithNumber(contactTime));
-            row.AppendChild(ExportExcel.AddCellWithNumber(volume));
-            row.AppendChild(ExportExcel.AddCellWithNumber(operationTime));
-            row.AppendChild(ExportExcel.AddCellWithText(date.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithText(emoji ?? Username));
+            row.AppendChild(ExportExcel.AddCellWithNumber(MaxDepth));
+            row.AppendChild(ExportExcel.AddCellWithNumber(LLETZ));
+            row.AppendChild(ExportExcel.AddCellWithNumber(ContactTime));
+            row.AppendChild(ExportExcel.AddCellWithNumber(Volume));
+            row.AppendChild(ExportExcel.AddCellWithNumber(OperationTime));
+            row.AppendChild(ExportExcel.AddCellWithText(Date.ToString()));
             
             return row;
         }

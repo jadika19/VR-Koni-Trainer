@@ -47,6 +47,7 @@ namespace UserData
         public List<Surgery> Surgeries
         {
             get => surgeries;
+            set => surgeries = value;
         }
 
         private bool needsUpdate;

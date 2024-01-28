@@ -37,12 +37,13 @@ namespace VR_Koni
                     {
                         Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
                         resultStatisticsMenu.ShowValues(lastSurgery);
+                        var stuff = lastSurgery.FetchCuttingDataFromDB();
 
-                        float listlength = lastSurgery.CuttingData.Count;
+                        float listlength = stuff.Count;
                         int halfWindowSize = (int) listlength / 100;
                         int windowSize = halfWindowSize * 2;
                         
-                        Vector3[] data = lastSurgery.CuttingData.Select(
+                        Vector3[] data = stuff.Select(
                             (x, i) => new Vector3((i / listlength) - .5f, -((x.Item2 * 50f) - .5f), 0f)
                         ).ToArray();
 

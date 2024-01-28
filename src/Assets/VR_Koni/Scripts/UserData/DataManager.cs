@@ -226,7 +226,8 @@ public class DataManager : MonoBehaviour
                 : currentUser.Clearname;
             surgeryList.Add(
                 new Surgery(name, result.GetFloat(1), result.GetInt16(2),
-                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5), DateTime.Parse(result.GetString(6)), result.GetInt16(7))
+                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5),
+                    DateTime.Parse(result.GetString(6)), result.GetInt16(7), result.GetInt16(8))
             );
         }
 
@@ -241,11 +242,13 @@ public class DataManager : MonoBehaviour
         if (currentUser != null)
         {
             List<Surgery> surgeries = FetchSurgeries($@"
-                SELECT {Surgery.SQLHeader()}
+                SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
                 WHERE surgery.username = '{currentUser.Username}'
                 ORDER BY operationdate ASC;
             ");
+
+            CurrentUser.Surgeries.Clear();
 
             foreach (var s in surgeries)
             {
@@ -303,9 +306,7 @@ public class DataManager : MonoBehaviour
 
         if (currentUser != null && currentUser.Privileges != User.UserPrivileges.Guest && currentUser.NeedSurgeryUpdate())
         {
-            //TODO: write all tagged values into the database (needsUpdate==true)
-            // at the moment, we think that only new surgeries are written to DB
-            string query = $@"INSERT INTO surgery ({Surgery.SQLHeader()}) VALUES ";
+            string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
             query += string.Join(", ", currentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
             query += ";";
 
@@ -323,6 +324,18 @@ public class DataManager : MonoBehaviour
             writeSuccess = true;
         }
         return writeSuccess;
+    }
+
+    public string FetchCuttingData(int surgeryId)
+    {
+        IDbConnection con = OpenConnection();
+        IDataReader result = ExecuteQuery(con, $@"
+            SELECT depthdata
+            FROM surgery
+            WHERE surgery.surgeryid = {surgeryId};
+        ");
+
+        return result.Read() ? result.GetString(0) : "";
     }
 
     /// <summary>
@@ -374,27 +387,10 @@ public class DataManager : MonoBehaviour
     {
         return currentUser?.Privileges == User.UserPrivileges.Admin
             ? FetchSurgeries($@"
-                SELECT {Surgery.SQLHeader()}
+                SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
                 ORDER BY username;", true)
             : null;
-    }
-
-    /// <summary>
-    /// <c>GetBestSurgeries</c> gets the Surgeries with the highest score from the DataBase.
-    /// </summary>
-    /// <param name="amount">Amount of Surgeries that should be exported</param>
-    /// <returns>Returns List of Surgeries. If none is found, the returned List is empty.</returns>
-    public List<Surgery> GetBestSurgeries(int amount)
-    {
-        //TODO: get the Surgeries with the best Score(??) from the DataBase. amount is used to limit the results.
-        return FetchSurgeries($@"
-            SELECT {Surgery.SQLHeader()}
-            FROM surgery
-            WHERE surgery.username = '{currentUser.Username}';
-            ORDER BY lletz DESC
-            LIMIT {amount};
-        ");
     }
 
     public List<int> GetLastLletz(int amount)
@@ -506,6 +502,9 @@ public class DataManager : MonoBehaviour
         operationEndTime = Time.time;
 
         cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
+
+    	Debug.Log("out of ram: " + string.Join("\n", cuttingData));
+
         float maxDepth = cuttingData.Max(x => x.Item2);
 
         Surgery s = new Surgery(
@@ -517,9 +516,11 @@ public class DataManager : MonoBehaviour
             cuttingData
         );
 
-
         currentUser.AddSurgery(s);
         if(!currentUser.IsGuest()) WriteCurrentUser();
+        FetchUserSurgeries();
+
+        Debug.Log("out of DB: " + string.Join("\n", currentUser.Surgeries.Last().FetchCuttingDataFromDB()));
 
         OperationReset();
     }
