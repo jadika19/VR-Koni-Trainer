@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Spreadsheet;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,12 +32,17 @@ namespace VR_Koni
         public void ShowNewLoginMenu()
         {
             HideAllMenus();
+            //beim wechseln markierungen etc resetten
+            //auf inputfeld von password zugreifen und text + farbe resetten
             loginMenu.ShowMenu();
         }
 
         public void ShowRegisterMenu()
         {
             HideAllMenus();
+            //beim wechseln markierungen etc resetten
+            //auf inputfeld von inputpassword, inputrepeatpassword und inputusername zugreifen
+            //text + farbe resetten
             registerMenu.ShowMenu();
         }
     }

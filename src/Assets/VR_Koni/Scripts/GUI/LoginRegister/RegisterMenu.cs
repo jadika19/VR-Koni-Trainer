@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEditor;
 using VR_Koni;
 
 public class RegisterMenu : BaseMenu
@@ -9,12 +10,18 @@ public class RegisterMenu : BaseMenu
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
     [SerializeField] private TMP_InputField inputRepeatPassword;
+    private Color originalColor;
+    private bool isColorChanging = false;
+    private float colorChangeStartTime;
+    private float colorChangeDuration = 3f; // Duration in seconds
 
     private void Start()
     {
+        originalColor = inputPassword.GetComponent<Outline>().effectColor;
         buttonRegister.onClick.AddListener(CreateUser);
         inputUsername.Select();
         inputUsername.ActivateInputField();
+        
     }
 
     private void CreateUser()
@@ -25,36 +32,43 @@ public class RegisterMenu : BaseMenu
             {
                 //TODO: feedback ui user created (design team)
                 GUIManager.Login.ShowNewLoginMenu();
-                inputPassword.GetComponent<Outline>().effectColor = Color.black;
-                inputRepeatPassword.GetComponent<Outline>().effectColor = Color.black;
-                inputUsername.GetComponent<Outline>().effectColor = Color.black;
-                inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your username";
-                inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Repeat your password";
+                
             }
             else
             {
                 //TODO: error ui message (design team)
                 Debug.LogWarning("User already exists");
-                inputUsername.text = "";
-                inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "User already exists";
-                inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Repeat your password";
-                inputPassword.GetComponent<Outline>().effectColor = Color.black;
-                inputRepeatPassword.GetComponent<Outline>().effectColor = Color.black;
-                inputUsername.GetComponent<Outline>().effectColor = Color.red;
+                UserToRed();
             }
         }
         else
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("Passwords not equal");
+            PasswordToRed();
             
-            inputRepeatPassword.text = "";
-            inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Passwords dont match";
-            inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your username";
-            inputUsername.GetComponent<Outline>().effectColor = Color.black;
-            inputPassword.GetComponent<Outline>().effectColor = Color.red;
-            inputRepeatPassword.GetComponent<Outline>().effectColor = Color.red;
         }
+    }
+
+    void UserToRed()
+    {
+        inputUsername.text = "";
+        inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "User already exists";
+        inputUsername.GetComponent<Outline>().effectColor = Color.red;
+        
+        isColorChanging = true;
+        colorChangeStartTime = Time.time;
+    }
+
+    void PasswordToRed()
+    {
+        inputRepeatPassword.text = "";
+        inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Passwords dont match";
+        inputPassword.GetComponent<Outline>().effectColor = Color.red;
+        inputRepeatPassword.GetComponent<Outline>().effectColor = Color.red;
+        
+        isColorChanging = true;
+        colorChangeStartTime = Time.time;
     }
 
     private void Update()
@@ -84,6 +98,17 @@ public class RegisterMenu : BaseMenu
         if (Input.GetKeyDown(KeyCode.Return))
         {
             CreateUser();
+        }
+        
+        // Check if the outline color is changing and if it's time to revert back to original color
+        if (isColorChanging && Time.time - colorChangeStartTime >= colorChangeDuration)
+        {
+            inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Repeat your password";
+            inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your username";
+            inputUsername.GetComponent<Outline>().effectColor = originalColor;
+            inputRepeatPassword.GetComponent<Outline>().effectColor = originalColor;
+            inputPassword.GetComponent<Outline>().effectColor = originalColor;
+            isColorChanging = false;
         }
     }
 }

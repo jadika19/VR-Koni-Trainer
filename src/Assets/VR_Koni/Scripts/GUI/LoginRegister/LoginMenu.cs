@@ -10,7 +10,10 @@ public class LoginMenu : BaseMenu
     [SerializeField] private Button buttonContinueAsGuest;
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
-    public Text notificationText;
+    private Color originalColor;
+    private bool isColorChanging = false;
+    private float colorChangeStartTime;
+    private float colorChangeDuration = 3f; // Duration in seconds
 
     private void Start()
     {
@@ -18,6 +21,7 @@ public class LoginMenu : BaseMenu
         buttonContinueAsGuest.onClick.AddListener(LogInGuest);
         inputUsername.Select();
         inputUsername.ActivateInputField();
+        originalColor = inputPassword.GetComponent<Outline>().effectColor;
     }
 
     private void LogInGuest()
@@ -34,26 +38,27 @@ public class LoginMenu : BaseMenu
         if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
         {
             GUIManager.MainMenu.ShowHomeMenu();
-            inputPassword.GetComponent<Outline>().effectColor = Color.black;
-            inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your password";
         }
         else
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("User not in DB");
-            
-            //placeholder text change
-            inputPassword.text = "";
-            inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "User does not exist or wrong password!";
-            
+
             //change colour of outline to red
-            inputPassword.GetComponent<Outline>().effectColor = Color.red;
-            
-            
-            
+            PasswordToRed();
         }
     }
 
+    void PasswordToRed()
+    {
+        inputPassword.GetComponent<Outline>().effectColor = Color.red;
+        inputPassword.text = "";
+        inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "User does not exist or wrong password!";
+        
+        isColorChanging = true;
+        colorChangeStartTime = Time.time;
+    }
+    
     private void Update()
     {
         if (!canvasGroup.interactable)
@@ -76,5 +81,14 @@ public class LoginMenu : BaseMenu
 
         if (Input.GetKeyDown(KeyCode.Return))
             CheckCredentials();
+        
+        // Check if the outline color is changing and if it's time to revert back to original color
+        if (isColorChanging && Time.time - colorChangeStartTime >= colorChangeDuration)
+        {
+            inputPassword.GetComponent<Outline>().effectColor = originalColor;
+            inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your password";
+            isColorChanging = false;
+        }
+        
     }
 }
