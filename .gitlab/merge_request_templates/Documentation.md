@@ -42,5 +42,14 @@ _Link related issues below. Insert the issue link or reference after the word "C
   - [ ] separation of concerns
   - [ ] Consistency also in comparison to existing code
 
+## VR's checklist
+
+- [ ] the project is runnable in VR
+- [ ] all functionality that existed before the MR works as before
+- [ ] all added functionality works as expected
+- [ ] the tests are repeated once
+- [ ] the tests are repeated twice!
+- [ ] you're shure that everything will work (the team will blame you if your MR breaks the project!) 
+
 
 Thanks for your MR, you're awesome! :+1:

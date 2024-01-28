@@ -157,6 +157,14 @@ To get a better overview of the actual work (which will help to plan more precis
 
 If an issue has multiple "sub-tasks" ore more than one person is working on it, use additional **tasks** of the issue to split the work. For the **tasks** the same rules and labels as for **issues** should be applied!.
 
+## 6. Merge Requests
+
+Since this project has a growing complexity, it's very easy that **Merge Requests** destroy or break some existing functionality of the current project's state. Extensive testing of the state of a Merge Request is mandatory before merging into **main**.
+
+Every Merge Request should contain the (adopted) checklist found in [merge_request_templates](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/tree/main/.gitlab/merge_request_templates). 
+
+A Merge Request should only be accepted **IF all bulletpoints** are marked as done. If a Merge Request will break the existing Project, the Author (and also the Reviewer) will be blamed for breaking the project! 
+
 ## Helpful links
 
 - https://docs.gitlab.com/ee/development/code_review.html
