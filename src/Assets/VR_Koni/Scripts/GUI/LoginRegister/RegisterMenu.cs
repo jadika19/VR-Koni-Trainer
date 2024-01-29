@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using VR_Koni;
+using System.Linq;
 
 public class RegisterMenu : BaseMenu
 {
@@ -17,14 +18,24 @@ public class RegisterMenu : BaseMenu
         inputUsername.ActivateInputField();
     }
 
+    private bool CheckInput()
+    {
+        return inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal) &&
+            inputUsername.text.Any() &&
+            inputPassword.text.Any();
+    }
+
     private void CreateUser()
     {
-        if (inputPassword.text.Equals(inputRepeatPassword.text, System.StringComparison.Ordinal))
+        if (CheckInput())
         {
             if (DataManager.Instance.CreateUser(inputUsername.text, inputPassword.text))
             {
                 //TODO: feedback ui user created (design team)
                 GUIManager.Login.ShowNewLoginMenu();
+                inputUsername.text = "";
+                inputPassword.text = "";
+                inputRepeatPassword.text = "";
             }
             else
             {

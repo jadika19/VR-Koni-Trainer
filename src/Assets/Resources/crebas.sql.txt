@@ -24,9 +24,12 @@ CREATE TABLE IF NOT EXISTS surgery (
     contacttime     REAL            NOT NULL,
     operationtime   REAL            NOT NULL,
     volume          REAL            NOT NULL,
+    numofcuts       INTEGER         NOT NULL,
+    depthdata       BLOB            NOT NULL,
     CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
+-- not yet in use
 CREATE TABLE IF NOT EXISTS mesh (
     meshid      INTEGER     NOT NULL,
     surgeryid   INTEGER     NOT NULL,
@@ -35,6 +38,7 @@ CREATE TABLE IF NOT EXISTS mesh (
     CONSTRAINT fk_user FOREIGN KEY(surgeryid) REFERENCES surgery(surgeryid) ON DELETE CASCADE
 );
 
+-- admin accounts
 INSERT OR IGNORE INTO user (username, password, privilege)
 VALUES
     ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 2),
