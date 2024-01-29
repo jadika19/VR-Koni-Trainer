@@ -12,6 +12,7 @@ namespace VR_Koni
         public static GUIPresenterResults Results => Instance.results;
         public static GUIPresenterPopups2D Popups2D => Instance.popups2D;
         public static GUIPresenterPopups3D Popups3D => Instance.popups3D;
+        
 
         [SerializeField] private GUIPresenterLoginAndRegister login;
         [SerializeField] private GUIPresenterMainMenu mainMenu;
@@ -21,6 +22,7 @@ namespace VR_Koni
 
         [SerializeField] private PauseMenu pauseMenu2D;
         [SerializeField] private PauseMenu pauseMenu3D;
+        [SerializeField] private RegisterSuccessPopup registerSuccessPopup;
 
         private static bool insideVR;
         public static bool InsideVR
