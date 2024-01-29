@@ -255,7 +255,6 @@ public class DataManager : MonoBehaviour
                 CurrentUser.AddSurgery(s);
             }
 
-            Debug.LogWarning($"Loaded {surgeries.Count} surgeries");
             fetchSuccessfull = true;
         }
 
@@ -513,8 +512,6 @@ public class DataManager : MonoBehaviour
 
         cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
 
-    	Debug.Log("out of ram: " + string.Join("\n", cuttingData));
-
         float maxDepth = cuttingData.Max(x => x.Item2);
 
         Surgery s = new Surgery(
@@ -529,9 +526,6 @@ public class DataManager : MonoBehaviour
         currentUser.AddSurgery(s);
         if(!currentUser.IsGuest()) WriteCurrentUser();
         FetchUserSurgeries();
-
-        Debug.Log("out of DB: " + string.Join("\n", currentUser.Surgeries.Last().FetchCuttingDataFromDB()));
-
         OperationReset();
     }
 

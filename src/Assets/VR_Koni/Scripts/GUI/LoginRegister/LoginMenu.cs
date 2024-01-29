@@ -22,6 +22,8 @@ public class LoginMenu : BaseMenu
     {
         DataManager.Instance.LogInGuest();
         GUIManager.MainMenu.ShowHomeMenu();
+        inputUsername.text = "";
+        inputPassword.text = "";
     }
 
     private void CheckCredentials()
@@ -29,6 +31,8 @@ public class LoginMenu : BaseMenu
         if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
         {
             GUIManager.MainMenu.ShowHomeMenu();
+            inputUsername.text = "";
+            inputPassword.text = "";
         }
         else
         {

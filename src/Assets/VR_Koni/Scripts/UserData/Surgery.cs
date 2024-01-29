@@ -99,8 +99,6 @@ namespace UserData
                 AAAAA = Convert.ToBase64String(ms.ToArray());
             }
 
-            UnityEngine.Debug.Log("AAAA: " + AAAAA);
-
             NeedsUpdate = false;
             CultureInfo ci = new CultureInfo("en-us");
             return @$"('{new SecureString(Username)}', {MaxDepth.ToString("F3", ci)},
@@ -115,8 +113,6 @@ namespace UserData
         {
             string result =DataManager.Instance.FetchCuttingData(SurgeryId);
             byte[] b = Convert.FromBase64String(result);
-            UnityEngine.Debug.Log(result);
-            UnityEngine.Debug.Log(SurgeryId);
             using (var ms = new MemoryStream(b))
             {
                 using (GZipStream gs = new GZipStream(ms, CompressionMode.Decompress))

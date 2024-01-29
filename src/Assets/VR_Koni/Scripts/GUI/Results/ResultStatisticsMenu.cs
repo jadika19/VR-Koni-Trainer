@@ -21,9 +21,9 @@ namespace VR_Koni
         
         public void ShowValues(Surgery s)
         {
-            Mesh mesh = new Mesh(); // TODO Store mesh in surgery Get from s.mesh 
+            // Mesh mesh = new Mesh(); // TODO Store mesh in surgery Get from s.mesh 
             
-            SwitchToCutView(mesh);
+            // SwitchToCutView(mesh);
             labelLletzScore.text = s.LLETZ.ToString();
             labelMaxDepth.text = s.MaxDepth.ToString("F3") + " mm";
             // labelOperationResult.text = gameState.ToString();
