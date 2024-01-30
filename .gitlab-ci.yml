@@ -43,6 +43,10 @@ deploy:
     tag_name: 'v0.$CI_PIPELINE_IID'
     description: 'Created using the release-cli'
     ref: '$CI_COMMIT_SHA'
+    assets:
+      links:
+        - name: 'asset1'
+          url: 'https://example.com/assets/1'
 
   tags: 
     - hda-builder
