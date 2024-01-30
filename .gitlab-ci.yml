@@ -26,8 +26,8 @@ test:
     paths:
       - .\results\
   rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_COMMIT_TAG
+#    - if: $CI_PIPELINE_SOURCE == "schedule"
+#    - if: $CI_COMMIT_TAG
     - when: never
 
 deploy:
@@ -36,7 +36,8 @@ deploy:
   - job: build
     artifacts: true
   script:
-    - $env:asset = "{`"name`":`"Windows Package`",`"url`":`"https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${BUILD_UUID}/artifacts/browse/build/`", `"link_type`":`"package`"}"
+    - $env:asset = "{`"name`":`"asset1`",`"url`":`"https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${BUILD_UUID}/artifacts/browse/build/`", `"link_type`":`"other`"}"
+#    - $env:asset = "{`"name`":`"Windows Package`",`"url`":`"https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${BUILD_UUID}/artifacts/browse/build/`", `"link_type`":`"package`"}"
     - $env:assetjson = $env:asset | ConvertTo-Json
     - release-cli create --name "Release $CI_COMMIT_SHA" --description 'Created using the release-cli' --tag-name 'v0.$CI_PIPELINE_IID' --ref $CI_COMMIT_SHA --assets-link $env:assetjson
   tags: 
