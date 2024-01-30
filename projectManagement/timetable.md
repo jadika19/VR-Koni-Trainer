@@ -216,13 +216,13 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 
 - 10:15 Ankommen
 - 10:20 Daily Scrum
-- 10:35 Vorstellung Design Walktrough + Aufau Brille
+- 10:35 Vorstellung Design Walktrough + Aufbau Brille
 - 11:00 (_parallel_)
     - _Testdurchlauf Würzburg (Alle die mitkommen)_
     - _Arbeit in eingeteilten Gruppen_
 - 12:05 Pause(((32-5+3)/2)*2)/2)
-- 12:20 Ergebisse Testdurchlauf 
-- 12:30 Retro
+- 12:20 Ergebnisse Testdurchlauf 
+- 12:40 Ablaufplanung finale Version 
 - 13:30 Verabschiedung
 
 
