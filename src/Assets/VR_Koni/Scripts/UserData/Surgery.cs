@@ -143,7 +143,6 @@ namespace UserData
 
         public Row ToExcel(string emoji = null)
         {
-            //TODO: display number of cuts
             Row row = new Row();
             
             row.AppendChild(ExportExcel.AddCellWithText(emoji ?? Username));
@@ -153,6 +152,7 @@ namespace UserData
             row.AppendChild(ExportExcel.AddCellWithNumber(Volume));
             row.AppendChild(ExportExcel.AddCellWithNumber(OperationTime));
             row.AppendChild(ExportExcel.AddCellWithText(Date.ToString()));
+            row.AppendChild(ExportExcel.AddCellWithNumber(NumOfCuts));
             
             return row;
         }
