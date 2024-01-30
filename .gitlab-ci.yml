@@ -26,8 +26,8 @@ test:
     paths:
       - .\results\
   rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-    - if: $CI_COMMIT_TAG
+#    - if: $CI_PIPELINE_SOURCE == "schedule"
+#    - if: $CI_COMMIT_TAG
     - when: never
 
 deploy:
@@ -43,10 +43,6 @@ deploy:
     tag_name: 'v0.$CI_PIPELINE_IID'
     description: 'Created using the release-cli'
     ref: '$CI_COMMIT_SHA'
-    assets:
-      links:
-        - name: 'Linux executable'
-          url: 'https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${BUILD_UUID}/artifacts/browse/build/'
 
   tags: 
     - hda-builder
