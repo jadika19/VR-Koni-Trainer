@@ -631,7 +631,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvasGroup: {fileID: 7898401293533846056}
-  sliderVolume: {fileID: 7762036657005828669}
   dropdownLanguage: {fileID: 1036995918637790105}
 --- !u!225 &7898401293533846056
 CanvasGroup:
@@ -1453,6 +1452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96f417e7170bb5b48be973a66521b91b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  volumeSlider: {fileID: 7762036657005828669}
   audioSource: {fileID: 5244020667886481695}
 --- !u!114 &5244020667886481695
 MonoBehaviour:
