@@ -29,8 +29,12 @@ test:
 deploy:
   stage: deploy
   script:
-    - Write-Host "Hello from Deploy-Stage"
+    - Write-Host "Hello from Release-Stage"
     - release-cli -v
+  release:                                         # See https://docs.gitlab.com/ee/ci/yaml/#release for available properties
+    tag_name: 'v0.$CI_PIPELINE_IID'                # The version is incremented per pipeline.
+    description: 'v0.$CI_PIPELINE_IID'
+    ref: '$CI_COMMIT_SHA'
   tags: 
     - hda-builder
   rules:
