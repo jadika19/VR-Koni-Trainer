@@ -509,10 +509,10 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1032325519}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 1
 --- !u!1001 &1883890328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1874,6 +1874,21 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4473312126897453754, guid: d32f8c45dbde62e4ca3989afa0891232,
+        type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4473312126897453754, guid: d32f8c45dbde62e4ca3989afa0891232,
+        type: 3}
+      propertyPath: m_Interactable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4473312126897453754, guid: d32f8c45dbde62e4ca3989afa0891232,
+        type: 3}
+      propertyPath: m_BlocksRaycasts
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4539146517545191704, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -2434,6 +2449,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6255335092366602254, guid: d32f8c45dbde62e4ca3989afa0891232,
+        type: 3}
+      propertyPath: registerSuccessPopup
+      value: 
+      objectReference: {fileID: 1032325521}
     - target: {fileID: 6389007714217254736, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_AnchorMax.y

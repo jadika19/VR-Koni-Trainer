@@ -41,5 +41,17 @@ namespace VR_Koni
             HideAllMenus();
             registerMenu.ShowMenu();
         }
+        
+        public void ShowRegisterSuccessPopup()
+        {
+            registerSuccessPopup.ShowMenu();
+            registerSuccessPopup.setTime();
+            registerSuccessPopup.setChanging();
+        }
+        
+        public void HideRegisterSuccessPopup()
+        {
+            registerSuccessPopup.HideMenu();
+        }
     }
 }
