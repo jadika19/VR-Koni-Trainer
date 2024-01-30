@@ -54,6 +54,7 @@ namespace UserData
                 row.AppendChild(AddCellWithText("volume"));
                 row.AppendChild(AddCellWithText("operationtime"));
                 row.AppendChild(AddCellWithText("operationdate"));
+                row.AppendChild(AddCellWithText("numofcuts"));
             
                 sheetData.AppendChild(row);
             
