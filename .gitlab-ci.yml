@@ -25,6 +25,6 @@ test:
     - when: never
 
 release:
-  stage: release
+  stage: deploy
   script:
     - Write-Host "Hello from Release"
