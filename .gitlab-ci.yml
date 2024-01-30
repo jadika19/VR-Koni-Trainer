@@ -41,10 +41,15 @@ deploy:
     assets:
       links:
         - name: 'Linux executable'
-          url: 'https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${GE_JOB_ID}/artifacts/browse/build/'
+          url: 'https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${CI_JOB_ID}/artifacts/browse/build/'
 
   tags: 
     - hda-builder
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
     - when: never
+
+see_hash:
+  stage: deploy
+  script:
+    - Write-Host $CI_JOB_ID
