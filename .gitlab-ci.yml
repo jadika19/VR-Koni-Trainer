@@ -38,10 +38,12 @@ deploy:
   script:
     - Write-Host "Hello from Release-Stage"
     - Write-Host $BUILD_UUID
+    - Write-Host $CI_COMMIT_SHA
+    - Write-Host $CI_PIPELINE_IID        
     - release-cli -v
     - $env:asset = "{`"name`":`"asset1`",`"url`":`"https://example.com/assets/1`", `"link_type`":`"other`"}"
     - $env:assetjson = $env:asset | ConvertTo-Json
-    - release-cli create --name "Release $CI_COMMIT_SHA" --description 'Created using the release-cli' --tag-name 'v0.$CI_PIPELINE_IID' --ref '$CI_COMMIT_SHA' --assets-link $env:assetjson
+    - release-cli create --name "Release $CI_COMMIT_SHA" --description 'Created using the release-cli' --tag-name 'v0.$CI_PIPELINE_IID' --ref $CI_COMMIT_SHA --assets-link $env:assetjson
 
 
 
