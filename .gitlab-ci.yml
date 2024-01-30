@@ -7,7 +7,9 @@ build:
   artifacts:
     paths:
       - .\build\
-  when: manual
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - when: manual
 
 test:
   stage: test
@@ -18,4 +20,6 @@ test:
   artifacts:
     paths:
       - .\results\
-  when: manual
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - when: manual
