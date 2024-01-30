@@ -57,6 +57,7 @@ namespace VR_Koni
             popups3D.HideAllMenus();
             pauseMenu2D.HideMenu();
             pauseMenu3D.HideMenu();
+            registerSuccessPopup.HideMenu();
         }
 
         public static bool IsInOperation() => SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded;

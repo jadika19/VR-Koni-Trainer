@@ -33,6 +33,7 @@ public class RegisterMenu : BaseMenu
                 //TODO: feedback ui user created (design team)
                 GUIManager.Login.ShowNewLoginMenu();
                 
+                
             }
             else
             {

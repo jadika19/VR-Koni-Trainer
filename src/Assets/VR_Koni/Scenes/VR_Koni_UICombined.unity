@@ -459,6 +459,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1032325520}
+  - component: {fileID: 1032325521}
+  - component: {fileID: 1032325522}
   m_Layer: 5
   m_Name: RegisterSuccessPopup
   m_TagString: Untagged
@@ -486,6 +488,31 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 200}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1032325521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032325519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e266cdde67212349842cd3cd811fffd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 1032325522}
+--- !u!225 &1032325522
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032325519}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1883890328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1775,7 +1802,7 @@ PrefabInstance:
     - target: {fileID: 4339560230556170968, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 245.54999
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4339560230556170968, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
@@ -2085,7 +2112,7 @@ PrefabInstance:
     - target: {fileID: 5608299893294176121, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 720.55
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5608299893294176121, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
@@ -2560,7 +2587,7 @@ PrefabInstance:
     - target: {fileID: 6776638141909789916, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 128
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6776638141909789916, guid: d32f8c45dbde62e4ca3989afa0891232,
         type: 3}
