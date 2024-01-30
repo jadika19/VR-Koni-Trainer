@@ -9,7 +9,7 @@ build:
       - .\build\
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
-    - when: manual
+    - when: never
 
 test:
   stage: test
@@ -22,4 +22,9 @@ test:
       - .\results\
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
-    - when: manual
+    - when: never
+
+release:
+  stage: release
+  script:
+    - Write-Host "Hello from Release"
