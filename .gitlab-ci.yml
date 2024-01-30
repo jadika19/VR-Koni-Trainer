@@ -48,10 +48,3 @@ deploy:
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
     - when: never
-
-see_hash:
-  stage: deploy
-  script:
-    - Write-Host $CI_JOB_ID
-  tags: 
-    - hda-builder
