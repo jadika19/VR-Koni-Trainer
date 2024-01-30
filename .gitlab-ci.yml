@@ -28,14 +28,23 @@ test:
 
 deploy:
   stage: deploy
+  needs:
+  - job: build
+    artifacts: true
   script:
     - Write-Host "Hello from Release-Stage"
     - release-cli -v
-  release:                                         # See https://docs.gitlab.com/ee/ci/yaml/#release for available properties
-    tag_name: 'v0.$CI_PIPELINE_IID'                # The version is incremented per pipeline.
-    description: 'v0.$CI_PIPELINE_IID'
+  release:
+    tag_name: 'v0.$CI_PIPELINE_IID'
+    description: 'Created using the release-cli'
     ref: '$CI_COMMIT_SHA'
+    assets:
+      links:
+        - name: 'Linux executable'
+          url: 'https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${GE_JOB_ID}/artifacts/browse/build/'
+
   tags: 
     - hda-builder
   rules:
-    - when: manual  
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - when: never
