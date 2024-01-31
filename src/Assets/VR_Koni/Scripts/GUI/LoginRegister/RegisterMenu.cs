@@ -39,23 +39,23 @@ public class RegisterMenu : BaseMenu
                 //TODO: error ui message (design team)
                 Debug.LogWarning("User already exists");
                 UserToRed();
+                GUIManager.Login.ShowUserAlreadyExistsPopup();
             }
         }
         else
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("Passwords not equal");
+            
             PasswordToRed();
+            GUIManager.Login.ShowPasswordDontMatchPopup();
             
         }
     }
 
     void UserToRed()
     {
-        inputUsername.text = "";
-        inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "User already exists";
         inputUsername.GetComponent<Outline>().effectColor = Color.red;
-        
         isColorChanging = true;
         colorChangeStartTime = Time.time;
     }
@@ -63,7 +63,7 @@ public class RegisterMenu : BaseMenu
     void PasswordToRed()
     {
         inputRepeatPassword.text = "";
-        inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Passwords dont match";
+        inputPassword.text = "";
         inputPassword.GetComponent<Outline>().effectColor = Color.red;
         inputRepeatPassword.GetComponent<Outline>().effectColor = Color.red;
         
@@ -103,8 +103,6 @@ public class RegisterMenu : BaseMenu
         // Check if the outline color is changing and if it's time to revert back to original color
         if (isColorChanging && Time.time - colorChangeStartTime >= colorChangeDuration)
         {
-            inputRepeatPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Repeat your password";
-            inputUsername.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your username";
             inputUsername.GetComponent<Outline>().effectColor = originalColor;
             inputRepeatPassword.GetComponent<Outline>().effectColor = originalColor;
             inputPassword.GetComponent<Outline>().effectColor = originalColor;

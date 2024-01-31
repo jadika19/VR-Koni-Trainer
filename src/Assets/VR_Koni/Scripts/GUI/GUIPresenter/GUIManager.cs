@@ -23,6 +23,9 @@ namespace VR_Koni
         [SerializeField] private PauseMenu pauseMenu2D;
         [SerializeField] private PauseMenu pauseMenu3D;
         [SerializeField] private RegisterSuccessPopup registerSuccessPopup;
+        [SerializeField] private PasswordDontMatchPopup passwordDontMatchPopup;
+        [SerializeField] private UserAlreadyExistsPopup userAlreadyExistsPopup;
+        [SerializeField] private WrongPasswordUserPopup wrongPasswordUserPopup;
 
         private static bool insideVR;
         public static bool InsideVR
