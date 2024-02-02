@@ -49,7 +49,7 @@ _Link related issues below. Insert the issue link or reference after the word "C
 - [ ] all added functionality works as expected
 - [ ] the tests are repeated once
 - [ ] the tests are repeated twice!
-- [ ] you're shure that everything will work (the team will blame you if your MR breaks the project!) 
+- [ ] you're sure that everything will work (the team will blame you if your MR breaks the project!) 
 
 
 Thanks for your MR, you're awesome! :+1:
