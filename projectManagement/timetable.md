@@ -228,7 +228,12 @@ At the beginning, all lecturers are present (weekly), thereafter one each.
 
 ### 07.02.24 
 
-- Sprint review
-- Retrospective
-- Sprint Planning
-- Project architecture review
+- 10:15 Ankommen
+- 10:20 Daily Scrum
+- 10:35 ToDo’s nächstes Semester + Aufbau Brille
+- 11:05 (_parallel_)
+    - _Generalprobe_
+    - _Dokumentation in aufgeteilten Gruppen_
+- 12:15 Pause Pause Pause
+- 12:30 Retro 
+- 13:30 Verabschiedung und Ende
