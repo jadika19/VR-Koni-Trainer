@@ -1,4 +1,3 @@
-using DocumentFormat.OpenXml.Spreadsheet;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,6 +23,11 @@ namespace VR_Koni
             ShowNewLoginMenu();
         }
 
+        public void ClearLoginFields()
+        {
+            loginMenu.ClearCredentials();
+        }
+        
         private void HideAllMenus()
         {
             ShowPresenter();

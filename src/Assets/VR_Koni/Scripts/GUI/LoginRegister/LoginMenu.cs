@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UnityEngine.Playables;
 using VR_Koni;
 
 public class LoginMenu : BaseMenu
@@ -28,9 +27,6 @@ public class LoginMenu : BaseMenu
     {
         DataManager.Instance.LogInGuest();
         GUIManager.MainMenu.ShowHomeMenu();
-        inputPassword.GetComponent<Outline>().effectColor = Color.black;
-        inputPassword.placeholder.GetComponent<TextMeshProUGUI>().text = "Enter your password";
-
     }
 
     private void CheckCredentials()
@@ -45,12 +41,12 @@ public class LoginMenu : BaseMenu
             Debug.LogWarning("User not in DB");
 
             //change colour of outline to red
-            AllToRed();
+            SetInputFieldsToRed();
             GUIManager.Login.ShowWrongPasswordUserPopup();
         }
     }
 
-    void AllToRed()
+    private void SetInputFieldsToRed()
     {
         inputPassword.GetComponent<Outline>().effectColor = Color.red;
         inputUsername.GetComponent<Outline>().effectColor = Color.red;
@@ -89,6 +85,11 @@ public class LoginMenu : BaseMenu
             inputPassword.GetComponent<Outline>().effectColor = originalColor;
             isColorChanging = false;
         }
-        
+    }
+
+    public void ClearCredentials()
+    {
+        inputUsername.text = "";
+        inputPassword.text = "";
     }
 }

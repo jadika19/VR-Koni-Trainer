@@ -97,6 +97,7 @@ public class RegisterMenu : BaseMenu
 
         if (Input.GetKeyDown(KeyCode.Return))
         {
+            GUIManager.Login.ClearLoginFields();
             CreateUser();
         }
         
