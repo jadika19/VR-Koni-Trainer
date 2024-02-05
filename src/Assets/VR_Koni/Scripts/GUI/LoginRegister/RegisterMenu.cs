@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEditor;
 using VR_Koni;
 using System.Linq;
 
@@ -10,12 +11,18 @@ public class RegisterMenu : BaseMenu
     [SerializeField] private TMP_InputField inputUsername;
     [SerializeField] private TMP_InputField inputPassword;
     [SerializeField] private TMP_InputField inputRepeatPassword;
+    private Color originalColor;
+    private bool isColorChanging = false;
+    private float colorChangeStartTime;
+    private float colorChangeDuration = 3f; // Duration in seconds
 
     private void Start()
     {
+        originalColor = inputPassword.GetComponent<Outline>().effectColor;
         buttonRegister.onClick.AddListener(CreateUser);
         inputUsername.Select();
         inputUsername.ActivateInputField();
+        
     }
 
     private bool CheckInput()
@@ -36,18 +43,43 @@ public class RegisterMenu : BaseMenu
                 inputUsername.text = "";
                 inputPassword.text = "";
                 inputRepeatPassword.text = "";
+                GUIManager.Login.ShowRegisterSuccessPopup();
             }
             else
             {
                 //TODO: error ui message (design team)
                 Debug.LogWarning("User already exists");
+                UserToRed();
+                GUIManager.Login.ShowUserAlreadyExistsPopup();
             }
         }
         else
         {
             //TODO: error ui message (design team)
             Debug.LogWarning("Passwords not equal");
+            
+            PasswordToRed();
+            GUIManager.Login.ShowPasswordDontMatchPopup();
+            
         }
+    }
+
+    void UserToRed()
+    {
+        inputUsername.GetComponent<Outline>().effectColor = Color.red;
+        isColorChanging = true;
+        colorChangeStartTime = Time.time;
+    }
+
+    void PasswordToRed()
+    {
+        inputRepeatPassword.text = "";
+        inputPassword.text = "";
+        inputPassword.GetComponent<Outline>().effectColor = Color.red;
+        inputRepeatPassword.GetComponent<Outline>().effectColor = Color.red;
+        
+        isColorChanging = true;
+        colorChangeStartTime = Time.time;
     }
 
     private void Update()
@@ -76,7 +108,17 @@ public class RegisterMenu : BaseMenu
 
         if (Input.GetKeyDown(KeyCode.Return))
         {
+            GUIManager.Login.ClearLoginFields();
             CreateUser();
+        }
+        
+        // Check if the outline color is changing and if it's time to revert back to original color
+        if (isColorChanging && Time.time - colorChangeStartTime >= colorChangeDuration)
+        {
+            inputUsername.GetComponent<Outline>().effectColor = originalColor;
+            inputRepeatPassword.GetComponent<Outline>().effectColor = originalColor;
+            inputPassword.GetComponent<Outline>().effectColor = originalColor;
+            isColorChanging = false;
         }
     }
 }
