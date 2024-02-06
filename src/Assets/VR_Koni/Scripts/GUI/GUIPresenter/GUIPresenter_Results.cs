@@ -36,39 +36,43 @@ namespace VR_Koni
                     if (DataManager.Instance && DataManager.Instance.CurrentUser?.Surgeries != null)
                     {
                         Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
+                        resultStatisticsMenu.ShowValues(lastSurgery);
                     }
                 }),
                 new("Charts", () => {resultChartMenu.ShowMenu();
                         Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
-                        resultStatisticsMenu.ShowValues(lastSurgery);
                         var stuff = lastSurgery.FetchCuttingDataFromDB();
 
                         float listlength = stuff.Count;
                         int halfWindowSize = (int) listlength / 100;
                         int windowSize = halfWindowSize * 2;
-                        
-                        Vector3[] data = stuff.Select(
-                            (x, i) => new Vector3((i / listlength) - .5f, -((x.Item2 * 50f) - .5f), 0f)
-                        ).ToArray();
 
-                        // Debug.Log(string.Join("\n",data));
-
-                        for(int i = halfWindowSize; i < data.Length - halfWindowSize; i++)
+                        if (stuff.Any()) 
                         {
-                            float avg = 0f;
-                            for(int ii = -halfWindowSize; ii < halfWindowSize; ii++)
+                            Vector3[] data = stuff.Select(
+                                (x, i) => new Vector3((i / listlength) - .5f, -((x.Item2 * 50f) - .5f), 0f)
+                            ).ToArray();
+
+                            // Debug.Log(string.Join("\n",data));
+
+                            for(int i = halfWindowSize; i < data.Length - halfWindowSize; i++)
                             {
-                                avg += data[i + ii].y / windowSize;
+                                float avg = 0f;
+                                for(int ii = -halfWindowSize; ii < halfWindowSize; ii++)
+                                {
+                                    avg += data[i + ii].y / windowSize;
+                                }
+                                data[i].y = avg;
                             }
-                            data[i].y = avg;
+
+
+                            data = data.Where((v, i) => i % halfWindowSize / 2 == 0).ToArray();
+
+                            cutDepthGraph.positionCount = data.Length;
+                            cutDepthGraph.SetPositions(data);
+                            cutDepthGraph.gameObject.SetActive(true);
                         }
-
-                        data = data.Where((v, i) => i % halfWindowSize / 2 == 0).ToArray();
-
-                        cutDepthGraph.positionCount = data.Length;
-                        cutDepthGraph.SetPositions(data);
-                        cutDepthGraph.gameObject.SetActive(true);
-                        }),
+                    }),
             };
 
             buttonSwitchLeft.onClick.AddListener(() => { SwitchView(-2, -1, 0); });
