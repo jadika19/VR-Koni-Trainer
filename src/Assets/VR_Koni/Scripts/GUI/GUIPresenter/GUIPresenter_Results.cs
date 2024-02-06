@@ -21,7 +21,7 @@ namespace VR_Koni
 
         [SerializeField] private Button buttonRepeatOperation;
         [SerializeField] private Button buttonBackToMenu;
-        [SerializeField] private LineRenderer linerendereStretegy;
+        [SerializeField] private LineRenderer cutDepthGraph;
 
         private Tuple<string, Action>[] views;
         private int currentViewIndex;
@@ -35,6 +35,10 @@ namespace VR_Koni
                     resultStatisticsMenu.ShowMenu();
                     if (DataManager.Instance && DataManager.Instance.CurrentUser?.Surgeries != null)
                     {
+                        Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
+                    }
+                }),
+                new("Charts", () => {resultChartMenu.ShowMenu();
                         Surgery lastSurgery = DataManager.Instance.CurrentUser.Surgeries.Last();
                         resultStatisticsMenu.ShowValues(lastSurgery);
                         var stuff = lastSurgery.FetchCuttingDataFromDB();
@@ -61,12 +65,10 @@ namespace VR_Koni
 
                         data = data.Where((v, i) => i % halfWindowSize / 2 == 0).ToArray();
 
-                        linerendereStretegy.positionCount = data.Length;
-                        linerendereStretegy.SetPositions(data);
-                        linerendereStretegy.gameObject.SetActive(true);
-                    }
-                }),
-                new("Charts", () => resultChartMenu.ShowMenu()),
+                        cutDepthGraph.positionCount = data.Length;
+                        cutDepthGraph.SetPositions(data);
+                        cutDepthGraph.gameObject.SetActive(true);
+                        }),
             };
 
             buttonSwitchLeft.onClick.AddListener(() => { SwitchView(-2, -1, 0); });
@@ -75,14 +77,14 @@ namespace VR_Koni
             buttonRepeatOperation.onClick.AddListener(() =>
             {
                 GUIManager.Instance.RestartGameScene();
-                linerendereStretegy.gameObject.SetActive(false);
+                cutDepthGraph.gameObject.SetActive(false);
                 resultStatisticsMenu.DestroyCutObject();
             });
             buttonBackToMenu.onClick.AddListener(() =>
             {
                 GUIManager.Instance.Load3DMainMenuScene();
                 resultStatisticsMenu.DestroyCutObject();
-                linerendereStretegy.gameObject.SetActive(false);
+                cutDepthGraph.gameObject.SetActive(false);
              });
 
             ShowStatisticsMenu();
@@ -93,6 +95,7 @@ namespace VR_Koni
             ShowPresenter();
             resultChartMenu.HideMenu();
             resultConeMenu.HideMenu();
+            cutDepthGraph.gameObject.SetActive(false);
             resultStatisticsMenu.HideMenu();
         }
 
