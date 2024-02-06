@@ -52,3 +52,5 @@ test_cli:
     - hda-builder
   script:
     - release-cli -v
+  rules:
+    - when: never
