@@ -26,6 +26,7 @@ namespace VR_Koni
         [SerializeField] private PasswordDontMatchPopup passwordDontMatchPopup;
         [SerializeField] private UserAlreadyExistsPopup userAlreadyExistsPopup;
         [SerializeField] private WrongPasswordUserPopup wrongPasswordUserPopup;
+        [SerializeField] private GameObject background;
 
         private static bool insideVR;
         public static bool InsideVR
@@ -111,6 +112,7 @@ namespace VR_Koni
         {
             StartCoroutine(GUIManager.UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_EmptyRoom"));
             InsideVR = true;
+            background.SetActive(false);
             HidePresenters();
             mainMenu.ShowHomeMenu();
         }
@@ -120,6 +122,7 @@ namespace VR_Koni
             StartCoroutine(GUIManager.UnloadScene("VR_Koni_OperationRoom"));
             StartCoroutine(GUIManager.UnloadScene("VR_Koni_EmptyRoom"));
             InsideVR = false;
+            background.SetActive(true);
             HidePresenters();
             mainMenu.ShowHomeMenu();
         }
