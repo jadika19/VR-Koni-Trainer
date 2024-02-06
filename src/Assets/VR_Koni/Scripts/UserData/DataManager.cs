@@ -254,7 +254,7 @@ public class DataManager : MonoBehaviour
             {
                 CurrentUser.AddSurgery(s);
             }
-
+            CurrentUser.Surgeries = CurrentUser.Surgeries.OrderBy(x => x.Date).ToList();
             fetchSuccessfull = true;
         }
 
@@ -524,8 +524,10 @@ public class DataManager : MonoBehaviour
         );
 
         currentUser.AddSurgery(s);
-        if(!currentUser.IsGuest()) WriteCurrentUser();
-        FetchUserSurgeries();
+        if(currentUser.IsAdmin() || currentUser.IsUser()){
+            WriteCurrentUser();
+            FetchUserSurgeries();
+        }
         OperationReset();
     }
 

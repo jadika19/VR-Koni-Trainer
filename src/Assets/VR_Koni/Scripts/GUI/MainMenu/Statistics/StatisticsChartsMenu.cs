@@ -11,6 +11,8 @@ namespace VR_Koni
         public void DrawGraph()
         {
             List<int> lletzScores = DataManager.Instance.GetLastLletz(10);
+
+            lletzScores = lletzScores.TakeLast(16).ToList();
             lletzGraph.Points =  lletzScores.Select((x, i) => new Vector2(i*40, x*10)).ToArray();
             lletzGraph.gameObject.SetActive(true);
         }

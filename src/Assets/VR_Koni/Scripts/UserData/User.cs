@@ -112,5 +112,8 @@ namespace UserData
         public bool IsAdmin() {
             return privileges == UserPrivileges.Admin;
         }
+        public bool IsUser() {
+            return privileges == UserPrivileges.Participant;
+        }
     }
 }
