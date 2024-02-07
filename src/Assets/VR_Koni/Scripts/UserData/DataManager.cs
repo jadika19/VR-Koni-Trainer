@@ -46,6 +46,8 @@ public class DataManager : MonoBehaviour
 
     private const string db_backup_path = "_backup";
 
+    public List<Tuple<float, float>> cuttingData = new();
+
     public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
     private ExportDelegate exportStrategy;
 
@@ -224,7 +226,8 @@ public class DataManager : MonoBehaviour
                 : currentUser.Clearname;
             surgeryList.Add(
                 new Surgery(name, result.GetFloat(1), result.GetInt16(2),
-                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5), DateTime.Parse(result.GetString(6)))
+                    result.GetFloat(3), result.GetFloat(4), result.GetFloat(5),
+                    DateTime.Parse(result.GetString(6)), result.GetInt16(7), result.GetInt16(8))
             );
         }
 
@@ -239,18 +242,19 @@ public class DataManager : MonoBehaviour
         if (currentUser != null)
         {
             List<Surgery> surgeries = FetchSurgeries($@"
-                SELECT {Surgery.SQLHeader()}
+                SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
                 WHERE surgery.username = '{currentUser.Username}'
                 ORDER BY operationdate ASC;
             ");
 
+            CurrentUser.Surgeries.Clear();
+
             foreach (var s in surgeries)
             {
                 CurrentUser.AddSurgery(s);
             }
-
-            Debug.LogWarning($"Loaded {surgeries.Count} surgeries");
+            CurrentUser.Surgeries = CurrentUser.Surgeries.OrderBy(x => x.Date).ToList();
             fetchSuccessfull = true;
         }
 
@@ -301,13 +305,9 @@ public class DataManager : MonoBehaviour
 
         if (currentUser != null && currentUser.Privileges != User.UserPrivileges.Guest && currentUser.NeedSurgeryUpdate())
         {
-            //TODO: write all tagged values into the database (needsUpdate==true)
-            // at the moment, we think that only new surgeries are written to DB
-            string query = $@"INSERT INTO surgery ({Surgery.SQLHeader()}) VALUES ";
+            string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
             query += string.Join(", ", currentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
             query += ";";
-
-            Debug.Log(query);
 
             try
             {
@@ -323,6 +323,18 @@ public class DataManager : MonoBehaviour
             writeSuccess = true;
         }
         return writeSuccess;
+    }
+
+    public string FetchCuttingData(int surgeryId)
+    {
+        IDbConnection con = OpenConnection();
+        IDataReader result = ExecuteQuery(con, $@"
+            SELECT depthdata
+            FROM surgery
+            WHERE surgery.surgeryid = {surgeryId};
+        ");
+
+        return result.Read() ? result.GetString(0) : "";
     }
 
     /// <summary>
@@ -374,28 +386,32 @@ public class DataManager : MonoBehaviour
     {
         return currentUser?.Privileges == User.UserPrivileges.Admin
             ? FetchSurgeries($@"
-                SELECT {Surgery.SQLHeader()}
+                SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
                 ORDER BY username;", true)
             : null;
     }
 
-    /// <summary>
-    /// <c>GetBestSurgeries</c> gets the Surgeries with the highest score from the DataBase.
-    /// </summary>
-    /// <param name="amount">Amount of Surgeries that should be exported</param>
-    /// <returns>Returns List of Surgeries. If none is found, the returned List is empty.</returns>
-    public List<Surgery> GetBestSurgeries(int amount)
+    public List<int> GetLastLletz(int amount)
     {
-        //TODO: get the Surgeries with the best Score(??) from the DataBase. amount is used to limit the results.
-        return FetchSurgeries($@"
-            SELECT {Surgery.SQLHeader()}
+        List<int> lletzList = new();
+        
+        IDbConnection con = OpenConnection();
+        IDataReader result = ExecuteQuery(con,$@"
+            SELECT lletz
             FROM surgery
             WHERE surgery.username = '{currentUser.Username}';
-            ORDER BY lletz DESC
+            ORDER BY surgery.operationdate DESC
             LIMIT {amount};
         ");
+
+        while (result.Read())
+            lletzList.Add(result.GetInt16(0));
+
+        CloseConnection(con);
+        return lletzList;
     }
+
 
     /// <summary>
     /// <c>ExportUserStats</c> exports stats (surgeries) that are stored in the DataBase and belong to a certain user
@@ -444,10 +460,13 @@ public class DataManager : MonoBehaviour
 
     public void OperationReset()
     {
+        cuttingData.Clear();
         operationStartTime = 0f;
         operationEndTime = 0f;
         Timer.OnTimeChange -= ReceiveCuttingTime;
         ElectroSnareVR.onVolumeChange -= ReceiveVolume;
+        GameManager.OnGameStateChanged -= UpdateGameState;
+        ElectroSnareVR.onCuttingLengthChange -= ReceiveCuttingDepth;
     }
 
     public void OperationStart()
@@ -458,9 +477,19 @@ public class DataManager : MonoBehaviour
             Debug.Log("Operation Start");
             Timer.OnTimeChange += ReceiveCuttingTime;
             ElectroSnareVR.onVolumeChange += ReceiveVolume;
+            GameManager.OnGameStateChanged += UpdateGameState;
+            ElectroSnareVR.onCuttingLengthChange += ReceiveCuttingDepth;
         }
     }
-
+    private void UpdateGameState(GameState newState)
+    {
+        if (newState is GameState.Victory or GameState.Loose)
+        {
+            OperationEnd();
+            GameManager.OnGameStateChanged -= UpdateGameState;
+            GUIManager.Results.ShowStatisticsMenu();
+        }
+    }
     private void ReceiveCuttingTime(float cuttingTime)
     {
         contactTime = cuttingTime;
@@ -471,21 +500,34 @@ public class DataManager : MonoBehaviour
         this.volume = volume;
     }
 
+    private void ReceiveCuttingDepth(float depth)
+    {
+        if(depth != 0 || cuttingData.Any())
+            cuttingData.Add(new Tuple<float, float>(Time.time, depth));
+    }
+
     public void OperationEnd()
     {
         operationEndTime = Time.time;
+
+        cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
+
+        float maxDepth = cuttingData.Max(x => x.Item2);
 
         Surgery s = new Surgery(
             currentUser,
             operationEndTime - operationStartTime,
             contactTime,
-            .0f,
-            volume
+            maxDepth * 1000f,
+            volume,
+            cuttingData
         );
 
         currentUser.AddSurgery(s);
-        if(!currentUser.IsGuest()) WriteCurrentUser();
-
+        if(currentUser.IsAdmin() || currentUser.IsUser()){
+            WriteCurrentUser();
+            FetchUserSurgeries();
+        }
         OperationReset();
     }
 

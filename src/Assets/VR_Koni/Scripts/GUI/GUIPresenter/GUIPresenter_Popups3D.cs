@@ -16,7 +16,7 @@ namespace VR_Koni
         {
             ShowPopup("Ok",
                       "Cancel",
-                      "Close Application",
+                      "Go To 2D-Menu",
                       "You are about to exit the Virtual Reality and go to the 2D-Menu.\nPlease remove your VR goggles and VR controller.",
                       () => GUIManager.Instance.Load2DMainMenuScene(),
                       () => genericPopup.HideMenu());
@@ -36,9 +36,11 @@ namespace VR_Koni
         {
             ShowPopup("Start",
                       "Cancel",
-                      "Start Simulation",
-                      "You are about to start the Operation Simulation.\nGood luck!",
-                      () => GUIManager.Instance.LoadGameScene(),
+                      "Start Operation",
+                      "You are about to start the Operation Simulation.",
+                      () => {
+                            GUIManager.Instance.LoadGameScene();
+                            GUIManager.MainMenu.HidePresenter();},
                       () => genericPopup.HideMenu());
         }
 

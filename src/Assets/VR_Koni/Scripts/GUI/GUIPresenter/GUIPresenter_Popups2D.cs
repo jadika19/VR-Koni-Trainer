@@ -17,7 +17,7 @@ namespace VR_Koni
             ShowPopup("Export",
                       "Cancel",
                       "Export Statistics",
-                      "You are about to export all Statistics to the desktop.\nYou will get a .csv and a .xslx file.",
+                      "You are about to export all Statistics to the desktop.\nYou will get a surgery.csv and a surgery.xslx file.",
                       () =>
                       {
                           // TODO : give User feedback (eg. Data exported to the desktop) (design team)

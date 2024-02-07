@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.17287374, g: 0.21603799, b: 0.29799727, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -548,36 +548,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 236168363}
     m_Modifications:
-    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
-        type: 3}
-      propertyPath: cutAccuracy
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
-        type: 3}
-      propertyPath: electroSnareVR
+      propertyPath: cervixTransform
       value: 
+      objectReference: {fileID: 129859710}
+    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      propertyPath: paintComputeShader
+      value: 
+      objectReference: {fileID: 7200000, guid: 3936de445d6b9b0468c84d3f2a7b156d, type: 3}
+    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      propertyPath: canvasRenderTexture
+      value: 
+      objectReference: {fileID: 8400000, guid: 70ca0bd84b1dd184e8b69d5884f25cbb, type: 2}
+    - target: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      propertyPath: m_Name
+      value: Schlinge_VR
       objectReference: {fileID: 0}
-    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+    - target: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
-      propertyPath: separatedMeshPrefab
-      value: 
-      objectReference: {fileID: 7250697494626995539, guid: 8d9a7eb22e3050644a4684b2e41d241d,
-        type: 3}
-    - target: {fileID: 8525735821292344307, guid: 7728ea29d447224419a2347d714b4f5e,
-        type: 3}
-      propertyPath: snapTo
-      value: 
-      objectReference: {fileID: 662532565}
-    - target: {fileID: 6720157699751972029, guid: 7728ea29d447224419a2347d714b4f5e,
-        type: 3}
-      propertyPath: attachmentFlags
-      value: 44
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5695035368365135662, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
@@ -634,31 +628,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
       objectReference: {fileID: 0}
-    - target: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
+    - target: {fileID: 6720157699751972029, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
-      propertyPath: m_Name
-      value: Schlinge_VR
+      propertyPath: attachmentFlags
+      value: 44
       objectReference: {fileID: 0}
-    - target: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
+    - target: {fileID: 8525735821292344307, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
-      propertyPath: m_IsActive
-      value: 1
+      propertyPath: snapTo
+      value: 
+      objectReference: {fileID: 662532565}
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
-      propertyPath: cervixTransform
-      value: 
-      objectReference: {fileID: 129859710}
-    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
+      propertyPath: cutAccuracy
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
-      propertyPath: paintComputeShader
+      propertyPath: electroSnareVR
       value: 
-      objectReference: {fileID: 7200000, guid: 3936de445d6b9b0468c84d3f2a7b156d, type: 3}
-    - target: {fileID: -4231480822230013146, guid: 7728ea29d447224419a2347d714b4f5e,
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173967770704126274, guid: 0501105b53f7bee4695912dca32a8fa0,
         type: 3}
-      propertyPath: canvasRenderTexture
+      propertyPath: separatedMeshPrefab
       value: 
-      objectReference: {fileID: 8400000, guid: 70ca0bd84b1dd184e8b69d5884f25cbb, type: 2}
+      objectReference: {fileID: 7250697494626995539, guid: 8d9a7eb22e3050644a4684b2e41d241d,
+        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -790,6 +790,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3756653774475542729, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 327abecd742b58e4e8dcf1e1de536c3b, type: 2}
     - target: {fileID: 8406218352913400177, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
       propertyPath: m_Name
@@ -800,79 +805,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
---- !u!1001 &6179345880861626795
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3893687995893562745, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8846763317247915038, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_Name
-      value: UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 8846763317247915038, guid: ec5a2fcfb74382143b07c83a8f913d99,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ec5a2fcfb74382143b07c83a8f913d99, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -885,4 +817,3 @@ SceneRoots:
   - {fileID: 129859697}
   - {fileID: 1391678035042399602}
   - {fileID: 1570988926}
-  - {fileID: 6179345880861626795}

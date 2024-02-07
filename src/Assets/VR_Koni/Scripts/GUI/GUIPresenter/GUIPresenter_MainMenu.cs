@@ -64,5 +64,11 @@ namespace VR_Koni
             HideAllMenus();
             adminMenu.ShowMenu();
         }
+
+        public void HidePresenter()
+        {
+            base.HidePresenter();
+            statisticsMenu.HideAllSubMenus();
+        }
     }
 }

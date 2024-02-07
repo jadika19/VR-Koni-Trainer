@@ -47,6 +47,7 @@ namespace UserData
         public List<Surgery> Surgeries
         {
             get => surgeries;
+            set => surgeries = value;
         }
 
         private bool needsUpdate;
@@ -110,6 +111,9 @@ namespace UserData
 
         public bool IsAdmin() {
             return privileges == UserPrivileges.Admin;
+        }
+        public bool IsUser() {
+            return privileges == UserPrivileges.Participant;
         }
     }
 }

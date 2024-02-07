@@ -1022,17 +1022,42 @@ PrefabInstance:
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_PressedColor.b
-      value: 0.70980394
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_PressedColor.g
-      value: 0.40000004
+      value: 0.7058824
       objectReference: {fileID: 0}
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_PressedColor.r
-      value: 0.050980397
+      value: 0.3882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
+        type: 3}
+      propertyPath: m_Colors.m_DisabledColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
+        type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 0.70980394
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
+        type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
+        type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 0.0627451
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
+        type: 3}
+      propertyPath: m_Colors.m_SelectedColor.a
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
@@ -1047,22 +1072,22 @@ PrefabInstance:
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_SelectedColor.r
-      value: 0.050980397
+      value: 0.0627451
       objectReference: {fileID: 0}
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_HighlightedColor.b
-      value: 0.70980394
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_HighlightedColor.g
-      value: 0.40000004
+      value: 0.56078434
       objectReference: {fileID: 0}
     - target: {fileID: 5731390206934835241, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
       propertyPath: m_Colors.m_HighlightedColor.r
-      value: 0.050980397
+      value: 0.08627451
       objectReference: {fileID: 0}
     - target: {fileID: 6440624511851943002, guid: eb475d4f5d82cb444949ac54d2df6a87,
         type: 3}
