@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,6 +8,12 @@ namespace VR_Koni
     public class StatisticsChartsMenu : BaseMenu
     {
         [SerializeField] private UILineRenderer lletzGraph;
+        [SerializeField] private GraphAxis lletzGraphAxis;
+
+        public void Start()
+        {
+            lletzGraphAxis.CreateGraphAxis(0f, 20f, 0f, 30f, "Attempts", "Lletz Score", false);
+        }
 
         public void DrawGraph()
         {
@@ -17,10 +24,16 @@ namespace VR_Koni
             lletzGraph.gameObject.SetActive(true);
         }
 
+        public void ShowGraphAxis()
+        {
+            lletzGraphAxis.gameObject.SetActive(true);
+        }
+
         public void HideMenu()
         {
             base.HideMenu();
             lletzGraph.gameObject.SetActive(false);
+            lletzGraphAxis.gameObject.SetActive(false);
         }
     }
 }

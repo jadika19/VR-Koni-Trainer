@@ -21,6 +21,7 @@ namespace VR_Koni
         [SerializeField] private Button buttonRepeatOperation;
         [SerializeField] private Button buttonBackToMenu;
         [SerializeField] private LineRenderer cutDepthGraph;
+        [SerializeField] private GraphAxis graphAxis;
 
         private Tuple<string, Action>[] views;
         private int currentViewIndex;
@@ -98,6 +99,7 @@ namespace VR_Koni
                 cutDepthGraph.SetPositions(data);
                 cutDepthGraph.gameObject.SetActive(true);
             } catch{ }
+            graphAxis.CreateGraphAxis(0, lastSurgery.OperationTime, 18, 0, "Time in seconds", "Depth in mm", true );
         }
 
         public void HideAllMenus()

@@ -41,6 +41,7 @@ namespace VR_Koni
             HideAllSubMenus();
             chartsMenu.ShowMenu();
             chartsMenu.DrawGraph();
+            chartsMenu.ShowGraphAxis();
         }
 
         public void ShowLastAttempt()
