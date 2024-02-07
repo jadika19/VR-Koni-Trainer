@@ -3,6 +3,9 @@ Shader "Unlit/V3"
     Properties
     {
         _MainTex ("Texture", 2D) = "white" {}
+        _Color1 ("Color1", Color) = (1.,1.,1.,1.)
+        _Color2 ("Color2", Color) = (1.,1.,1.,1.)
+        _Color3 ("Color2", Color) = (1.,1.,1.,1.)
     }
     SubShader
     {
@@ -14,7 +17,6 @@ Shader "Unlit/V3"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            // make fog work
             #pragma multi_compile_fog
 
             #include "UnityCG.cginc"
@@ -44,15 +46,9 @@ Shader "Unlit/V3"
                 return o;
             }
 
-            // fixed4 frag (v2f i) : SV_Target
-            // {
-            //     // sample the texture
-            //     fixed4 col = tex2D(_MainTex, i.uv);
-            //     // apply fog
-            //     UNITY_APPLY_FOG(i.fogCoord, col);
-            //     return col;
-            // }
-
+            fixed4 _Color1;
+            fixed4 _Color2;
+            fixed4 _Color3;
             
             #define ls 1
             #define cp 4
@@ -77,16 +73,13 @@ Shader "Unlit/V3"
                     qu += aa;
                     ad += sc;
                 }
-                // fixed3 col = fixed3(sin(p.y * ma), sin(p.x * ma), cos(p.y + p.x));
-                // return fixed4(b - col * c, 1.0);
 
                 fixed3 col = fixed3(sin(p.y * ma), sin(p.x * ma), cos(p.y + p.x));
                 fixed4 final = fixed4(b - col * c, 1.0);
     
-                fixed4 colorR = final.x * fixed4(0.012, 0.506, 1.0, 1.0);
-                fixed4 colorG = final.y * fixed4(0.545,0.757,0.969, 1.0)*0.4;
-                // fixed4 colorB = final.z * fixed4(0.467, 0.745, 0.988, 1.0);
-                fixed4 colorB = final.z * fixed4(0.388, 0.388, 0.388, 1.0);
+                fixed4 colorR = final.x * _Color1;// fixed4(0.012, 0.506, 1.0, 1.0);
+                fixed4 colorG = final.y * _Color2;// fixed4(0.545,0.757,0.969, 1.0)*0.4;
+                fixed4 colorB = final.z * _Color3;// fixed4(0.388, 0.388, 0.388, 1.0);
                 
                 return colorR+colorG+colorB;
             }
