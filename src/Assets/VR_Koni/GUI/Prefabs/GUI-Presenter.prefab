@@ -4118,6 +4118,7 @@ MonoBehaviour:
   buttonRepeatOperation: {fileID: 6889684668567140225}
   buttonBackToMenu: {fileID: 5142103467727341020}
   cutDepthGraph: {fileID: 3008987475800378307}
+  graphAxis: {fileID: 0}
 --- !u!222 &3888328877165132795
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16339,6 +16340,31 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4359398666119952000}
     m_Modifications:
+    - target: {fileID: 209705485402441854, guid: abc18736fd8924348b9787a9ea865085,
+        type: 3}
+      propertyPath: m_Spacing
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 209705485402441854, guid: abc18736fd8924348b9787a9ea865085,
+        type: 3}
+      propertyPath: m_ChildAlignment
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 209705485402441854, guid: abc18736fd8924348b9787a9ea865085,
+        type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 336014654080906808, guid: abc18736fd8924348b9787a9ea865085,
+        type: 3}
+      propertyPath: m_ChildAlignment
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 336014654080906808, guid: abc18736fd8924348b9787a9ea865085,
+        type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 719106714158677725, guid: abc18736fd8924348b9787a9ea865085,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -16617,6 +16643,11 @@ PrefabInstance:
     - target: {fileID: 7648903128402814635, guid: abc18736fd8924348b9787a9ea865085,
         type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8528933561684898325, guid: abc18736fd8924348b9787a9ea865085,
+        type: 3}
+      propertyPath: m_margin.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -17097,6 +17128,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4359398666119952000}
     m_Modifications:
+    - target: {fileID: 267211607284019107, guid: 19cd03daea69d874f8e8c4ac5f664835,
+        type: 3}
+      propertyPath: m_margin.x
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 340026451666062234, guid: 19cd03daea69d874f8e8c4ac5f664835,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -17402,6 +17438,16 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5859709406259197981, guid: 19cd03daea69d874f8e8c4ac5f664835,
+        type: 3}
+      propertyPath: m_Padding.m_Top
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 5859709406259197981, guid: 19cd03daea69d874f8e8c4ac5f664835,
+        type: 3}
+      propertyPath: m_Padding.m_Left
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 6791390094728372298, guid: 19cd03daea69d874f8e8c4ac5f664835,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -17473,6 +17519,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4359398666119952000}
     m_Modifications:
+    - target: {fileID: 543097936821011611, guid: 079ca881947e34c4db51a19604a22615,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.12156863
+      objectReference: {fileID: 0}
+    - target: {fileID: 543097936821011611, guid: 079ca881947e34c4db51a19604a22615,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.12156863
+      objectReference: {fileID: 0}
+    - target: {fileID: 543097936821011611, guid: 079ca881947e34c4db51a19604a22615,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.12156863
+      objectReference: {fileID: 0}
     - target: {fileID: 1645117346043714283, guid: 079ca881947e34c4db51a19604a22615,
         type: 3}
       propertyPath: m_Pivot.x

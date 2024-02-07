@@ -31,7 +31,7 @@ namespace VR_Koni
             //TODO: how should no Surgery be displayed?
             Debug.Log("no Surgery found");
             labelDateOfOperation.text = "--.--.----";
-            labelLletzScore.text = "- turbo lletz";
+            labelLletzScore.text = "--";
             labelMaxDepth.text = "- mm";
             labelNumberOfCuts.text = "--";
             labelContactDuration.text = "--:-- s";
