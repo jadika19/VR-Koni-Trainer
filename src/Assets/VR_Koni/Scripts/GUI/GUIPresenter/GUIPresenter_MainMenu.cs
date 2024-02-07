@@ -7,6 +7,7 @@ namespace VR_Koni
         [SerializeField] private Transform parentInsideVRCanvas;
         [SerializeField] private Transform parentOutsideVRCanvas;
         [SerializeField] private BottomActionBar bottomActionBar;
+        [SerializeField] private SideNavbar sideNavbar;
 
         [Header("Sub Menus")]
         [SerializeField] private HomeMenu homeMenu;
@@ -14,7 +15,6 @@ namespace VR_Koni
         [SerializeField] private GuideMenu guideMenu;
         [SerializeField] private SettingsMenu settingsMenu;
         [SerializeField] private AdminMenu adminMenu;
-        [SerializeField] private SideNavbar sideNavbar;
 
         private void HideAllMenus()
         {
@@ -31,6 +31,8 @@ namespace VR_Koni
         public void UpdateInsideVR(bool value)
         {
             bottomActionBar.UpdateInsideVR(value);
+            sideNavbar.UpdateAccountName(); // Update toggleAdmin visibility
+
             transform.SetParent(value ? parentInsideVRCanvas : parentOutsideVRCanvas, false);
         }
 

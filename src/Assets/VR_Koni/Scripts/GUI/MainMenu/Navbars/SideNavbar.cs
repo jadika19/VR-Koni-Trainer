@@ -24,9 +24,10 @@ namespace VR_Koni
 
         public void UpdateAccountName()
         {
-            if(DataManager.Instance.CurrentUser != null) {
+            if (DataManager.Instance.CurrentUser != null)
+            {
                 labelAccountName.text = DataManager.Instance.CurrentUser.Clearname;
-                toggleAdmin.gameObject.SetActive(DataManager.Instance.CurrentUser.IsAdmin());
+                toggleAdmin.gameObject.SetActive(!GUIManager.InsideVR && DataManager.Instance.CurrentUser.IsAdmin());
             }
         }
     }
