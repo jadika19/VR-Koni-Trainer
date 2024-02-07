@@ -17,7 +17,7 @@ namespace VR_Koni
             ShowPopup("Export",
                       "Cancel",
                       "Export Statistics",
-                      "You are about to export all Statistics to the desktop.\nYou will get a surgery.csv and a surgery.xslx file.",
+                      "You are about to export all Statistics to the desktop.\nThe files are located in \"Surgery Data\" directory on your desktop.",
                       () =>
                       {
                           // TODO : give User feedback (eg. Data exported to the desktop) (design team)
