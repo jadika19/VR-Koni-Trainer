@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Shared
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-Shared
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 108a6d9b1f9d7d0459416130f4033f5b
+  m_SerializeEntries:
+  - m_GUID: b7eab7bc761d3c84dbdaa32fe7f65689
+    m_Address: Assets/VR_Koni/Localization/Canvas2D Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5fb36588261cf3c49be692605143e275
+    m_Address: Assets/VR_Koni/Localization/CanvasOverTable Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 43d250f4c34d0604fad0b1c6e2fe2165
+    m_Address: Assets/VR_Koni/Localization/CanvasOverKoni Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 8d2db157e75194148bab47f981bb9507, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1627559f104c8e34e86dc17c354e824a, type: 2}
+    - {fileID: 11400000, guid: cd6d01cad017ecc4e8927a93918f8cee, type: 2}

@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Canvas2D Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Canvas2D
+  m_TableCollectionNameGuidString: b7eab7bc761d3c84dbdaa32fe7f65689
+  m_Entries:
+  - m_Id: 364501172224
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/TopActionBar/Primitive
+      Panel/Login/Register/Log In/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 380796043264
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/TopActionBar/Primitive
+      Panel/Login/Register/Register/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 430519517184
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Textfields/Username/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 521347170304
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Textfields/Username/InputField/Content/GameObject/Text/Placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 558152187904
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Textfields/Password/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297368907776
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Buttons/Log
+      In Button/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332483620864
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Buttons/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379891838976
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Buttons/Guest
+      Button/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1456907649024
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Textfields/Username/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1492836057088
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Textfields/Username/InputField/Content/GameObject/Text/Placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1533772464128
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Textfields/Password/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1557935849472
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Textfields/Password/InputField/Content/GameObject/Text/Placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1591234428928
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Textfields/Repeat/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1632871284736
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Textfields/Repeat/InputField/Content/GameObject/Text/Placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1689666355200
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Buttons/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795845160960
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/RegisterMenu/Buttons/Register/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1862513623040
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/RegisterSuccessPopup/MainPart/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1905580736512
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/PasswordDontMatchPopup/MainPart/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2005078016000
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/UserAlreadyExistsPopup/MainPart/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2055371915264
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/WrongPasswordUserPopup/MainPart/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2237270491136
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/PauseMenu/Panel/Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2308187783168
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/PauseMenu/Panel/Buttons
+      etc/Resume/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2334444126208
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/PauseMenu/Panel/Buttons
+      etc/ResetPos/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2386386386944
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/PauseMenu/Panel/Buttons
+      etc/Sound Volume Container/Text Area/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2586471464960
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/PauseMenu/Panel/Buttons
+      etc/BackToMenu/Text
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6658872410820313112
+  references:
+    version: 2
+    RefIds:
+    - rid: 6658872410820313112
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1707403460047

@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: CanvasOverKoni_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 43d250f4c34d0604fad0b1c6e2fe2165, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 67372482560
+    m_Localized: Operation Result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107541331968
+    m_Localized: Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128726761472
+    m_Localized: Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 152483299328
+    m_Localized: Excised Cone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 190286561280
+    m_Localized: 'Depth Chart
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343479320576
+    m_Localized: x Axis Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371677626368
+    m_Localized: y Axis Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 419052290048
+    m_Localized: Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 455358185472
+    m_Localized: 'LLETZ-Score:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 480930856960
+    m_Localized: 'Max Cutting Depth:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 504918081536
+    m_Localized: 'Number of Cuts:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 529547034624
+    m_Localized: 'Contact Duration:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 559079129088
+    m_Localized: 'Volume of Excised Cone:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 574455447552
+    m_Localized: 'Duration Sling turned on:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673885618176
+    m_Localized: Repeat Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 711122649088
+    m_Localized: Back to Menu
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Canvas2D_de
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: b7eab7bc761d3c84dbdaa32fe7f65689, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 364501172224
+    m_Localized: Anmelden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 380796043264
+    m_Localized: Registrieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 430519517184
+    m_Localized: Benutzername
+    m_Metadata:
+      m_Items: []
+  - m_Id: 521347170304
+    m_Localized: Benutzernamen eingeben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 558152187904
+    m_Localized: Passwort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297368907776
+    m_Localized: Anmelden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332483620864
+    m_Localized: Statistiken werden nur angemeldet gespeichert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1379891838976
+    m_Localized: 'Als Gast fortfahren
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1456907649024
+    m_Localized: Benutzername
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1492836057088
+    m_Localized: Benutzernamen eingeben
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1533772464128
+    m_Localized: Passwort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1557935849472
+    m_Localized: Passwort eingeben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1591234428928
+    m_Localized: Passwort wiederholen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1632871284736
+    m_Localized: Passwort wiederholen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1689666355200
+    m_Localized: "Das Passwort kann nach der Registrierung nicht ver\xE4ndert werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1795845160960
+    m_Localized: Registrieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1862513623040
+    m_Localized: Konto erfolgreich angelegt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1905580736512
+    m_Localized: "Passw\xF6rter nicht gleich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2005078016000
+    m_Localized: Benutzer existiert bereits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2055371915264
+    m_Localized: Falscher Nutzername oder Passwort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2237270491136
+    m_Localized: Pausiert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2308187783168
+    m_Localized: Fortfahren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2334444126208
+    m_Localized: "Position zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2386386386944
+    m_Localized: "Lautst\xE4rke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2586471464960
+    m_Localized: "Zur\xFCck zum Men"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

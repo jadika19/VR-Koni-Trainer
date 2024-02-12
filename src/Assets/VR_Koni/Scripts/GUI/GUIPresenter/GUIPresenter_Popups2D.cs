@@ -1,19 +1,30 @@
+using UnityEngine.Localization.Settings;
+
 namespace VR_Koni
 {
     public class GUIPresenterPopups2D : BasePresenterPopup
     {
         public void ShowCloseApplication()
         {
-            ShowPopup("Ok",
-                      "Cancel",
-                      "Close Application",
-                      "You are about to close the Application.\nThank you for using the VR KoniTrainer!",
-                      BasePresenterPopup.CloseApplication,
-                      () => genericPopup.HideMenu());
+            if(LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
+                ShowPopup("Ok",
+                          "Cancel",
+                          "Close Application",
+                          "You are about to close the Application.\nThank you for using the VR KoniTrainer!",
+                          BasePresenterPopup.CloseApplication,
+                          () => genericPopup.HideMenu());
+            else
+                ShowPopup("Ok",
+                          "Abbrechen",
+                          "Beenden",
+                          "Sie können nun den VR Koni Trainer beenden.\nVielen dank für die Nutzung des Trainers!",
+                          BasePresenterPopup.CloseApplication,
+                          () => genericPopup.HideMenu());
         }
 
         public void ShowExportStatistics()
         {
+            if(LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
             ShowPopup("Export",
                       "Cancel",
                       "Export Statistics",
@@ -25,20 +36,41 @@ namespace VR_Koni
                           genericPopup.HideMenu();
                       },
                       () => genericPopup.HideMenu());
+            else
+                ShowPopup("Exportieren",
+                          "Abbrechen",
+                          "Statistiken exportieren",
+                          "Sie können nun alle Statistiken auf den Desktop exportieren.\nDie Daten werden im Ordner \"Surgery Data\" gelagert.",
+                          () =>
+                          {
+                              // TODO : give User feedback (eg. Data exported to the desktop) (design team)
+                              DataManager.Instance.ExportAllStats();
+                              genericPopup.HideMenu();
+                          },
+                          () => genericPopup.HideMenu());
         }
 
         public void ShowLogout()
         {
-            ShowPopup("Logout",
-                      "Cancel",
-                      "Logout",
-                      "You are about to log out of your account.",
-                      BasePresenterPopup.Logout,
-                      () => genericPopup.HideMenu());
+            if(LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
+                ShowPopup("Logout",
+                          "Cancel",
+                          "Logout",
+                          "You are about to log out of your account.",
+                          BasePresenterPopup.Logout,
+                          () => genericPopup.HideMenu());
+            else
+                ShowPopup("Abmelden",
+                          "Abbrechen",
+                          "Abmelden",
+                          "Sie können sich nun von ihrem Account abmelden.",
+                          BasePresenterPopup.Logout,
+                          () => genericPopup.HideMenu());
         }
 
         public void ShowStartVR()
         {
+            if(LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
             ShowPopup("Ok",
                       "Cancel",
                       "Start VR",
@@ -49,6 +81,17 @@ namespace VR_Koni
                           GUIManager.MainMenu.ShowHomeMenu();
                       },
                       () => genericPopup.HideMenu());
+            else
+                ShowPopup("Ok",
+                          "Abbrechen",
+                          "VR starten",
+                          "Sie können nun die virtuelle Realität betreten.\nBitte ziehen Sie VR Headset und Controller an.",
+                          () =>
+                          {
+                              GUIManager.Instance.Load3DMainMenuScene();
+                              GUIManager.MainMenu.ShowHomeMenu();
+                          },
+                          () => genericPopup.HideMenu());
         }
     }
 }
