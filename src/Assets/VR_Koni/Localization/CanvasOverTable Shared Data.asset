@@ -1,0 +1,258 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: CanvasOverTable Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: CanvasOverTable
+  m_TableCollectionNameGuidString: 5fb36588261cf3c49be692605143e275
+  m_Entries:
+  - m_Id: 238319730688
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/SideNavbarMenu/Menu/Primitive
+      Panel/Primary Menu/HomeButton/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 276496285696
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/SideNavbarMenu/Menu/Primitive
+      Panel/Primary Menu/StatisticsButton/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2504896446464
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/SideNavbarMenu/Menu/Primitive
+      Panel/Primary Menu/GuideButton/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2597003362304
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/SideNavbarMenu/Menu/Primitive
+      Panel/Primary Menu/SettingsButton/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2778461536256
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/BottomActionBar/Primitive
+      Panel/Left Side/InsideVR/ButtonStartOperation/Background/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2971684732928
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/BottomActionBar/Primitive
+      Panel/Left Side/InsideVR/ButtonStartTutorial/Background/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3012537253888
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/BottomActionBar/Primitive
+      Panel/Left Side/InsideVR/ButtonGoTo2DMenu/Background/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3065561645056
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/BottomActionBar/Primitive
+      Panel/Left Side/OutsideVR/Start VR Button/Background/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3187934658560
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/BottomActionBar/Primitive
+      Panel/Right Side/ButtonLogout/Background/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3219832340480
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/BottomActionBar/Primitive
+      Panel/Right Side/ButtonCloseApplication/Background/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3290653163520
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/HomeMenu/HomeRightPanel/Header/Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5838818672640
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/HomeMenu/HomeRightPanel/Content
+      margins/Panel Main/Text Area/Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5922176270336
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/Menu Horizontal OffPanel/Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5958712852480
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/Menu Horizontal OffPanel/Menu Toggles/Last Attempt Item/Text (TMP)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5988035231744
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/Menu Horizontal OffPanel/Menu Toggles/All Stats Item/Text (TMP)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6023934279680
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/Menu Horizontal OffPanel/Menu Toggles/Charts Item/Text (TMP)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6185918300160
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6249508143104
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Title Margins/LLETZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6269959569408
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Title Margins/Max Depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6293036630016
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Title Margins/NumCuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6320748396544
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Title Margins/Time Contact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7122439274496
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Title Margins/Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7144107048960
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/Operation Statistics
+      Card/Title Margins/Time Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7513306464256
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/BottomCards/Excised
+      Cone Card/Cone Image Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7585087782912
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/StatisticsLastAttemptMenu/Primitive Empty Card/BottomCards/Depth
+      Chart Card/Depth Chart Image Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7967809634304
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/AllStatisticsMenu/Primitive ScrollRect Menu/Titel Item/Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7984440049664
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/AllStatisticsMenu/Primitive ScrollRect Menu/Titel Item/Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8005524815872
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/StatisticsMenu/Charts
+      Panel/SubMenus/AllStatisticsMenu/Primitive ScrollRect Menu/Titel Item/Removal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11727277555712
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/GuideMenu/GuideRightPanel/Header/Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11812661002240
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Header/Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11856944463872
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Panel
+      Main/Sound Volume Text Area/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11893342633984
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Panel
+      Main/Sound Volume Text Area/Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11970685599744
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Panel
+      Main/Language Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12015489155072
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Panel
+      Main/Language Dropdown Container/Dropdown/Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12429219495936
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Panel
+      Main/Language Dropdown Container/Dropdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12437465497600
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/SettingsMenu/SettingsRightPanel/Panel
+      Main/Language Dropdown Container/Dropdown 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12670295506944
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/AdminMenu/AdminPanel/Panel
+      Main/ExportStatisticsButtonContainer/Text Area/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12707486400512
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/AdminMenu/AdminPanel/Panel
+      Main/ExportStatisticsButtonContainer/Text Area/Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12772904960000
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/AdminMenu/AdminPanel/Panel
+      Main/ExportStatisticsButtonContainer/ButtonExportStatistics/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12877070499840
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/PauseMenu/Panel/Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12911354740736
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/PauseMenu/Panel/Buttons
+      etc/Resume/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12932456284160
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/PauseMenu/Panel/Buttons
+      etc/ResetPos/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12979138887680
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/PauseMenu/Panel/Buttons
+      etc/Sound Volume Container/Text Area/Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13037481656320
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/PauseMenu/Panel/Buttons
+      etc/BackToMenu/Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14218505388032
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Textfields/Password/InputField/Content/GameObject/Text/Placeholder
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6658872410820313167
+  references:
+    version: 2
+    RefIds:
+    - rid: 6658872410820313167
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1707404398276

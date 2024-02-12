@@ -28,7 +28,11 @@ EditorBuildSettings:
       type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: a49cadc1a815591479693b955ccf08c1,
       type: 2}
+    com.unity.addressableassets: {fileID: 11400000, guid: 2a6f3fd2a8eba334d8dd2ce38a94542b,
+      type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: 9ac0564f83d8cd84da921b6024273c05,
+      type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: 1a3d9c87e3b37954f8119a0e0dcf00ce,
       type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1a4c68ca72a83449f938d669337cb305,
       type: 2}
