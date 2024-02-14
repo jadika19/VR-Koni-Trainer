@@ -43,7 +43,7 @@ The following should be displayed:
 
 Carefully read the prepared documents in the projectManagement folder. For familiarization with the essential tools: [Training.md](projectManagement/training.md).
 
-Instructions for setting-up the recommended **toolchain** and some other necessary **setup-steps**, take a look at the corresponding [Wiki-Entry](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/Setup).
+Instructions for setting-up the recommended **toolchain** and some other necessary **setup-steps** can be found in the corresponding [Wiki-Entries](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/Setup).
 
 ## Folder structure
 
