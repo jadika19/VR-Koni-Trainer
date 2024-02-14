@@ -9,6 +9,8 @@ Currently, trainee medical assistants watch the surgery several times and then p
 Example-Video: 
 https://www.medical-videos.com/de/leep-conization-with-monopolar-electrodes/
 
+Don't hesitate to visit the [Wiki](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home) of this project to gain more information.
+
 ## Requirements
 
 A good overview can be found in the initial [concept](ux/Konzept_KoniTrainerVR.pdf) (in German).
@@ -40,6 +42,8 @@ The following should be displayed:
 ## Getting started
 
 Carefully read the prepared documents in the projectManagement folder. For familiarization with the essential tools: [Training.md](projectManagement/training.md).
+
+Instructions for setting-up the recommended **toolchain** and some other necessary **setup-steps**, take a look at the corresponding [Wiki-Entry](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/Setup).
 
 ## Folder structure
 
