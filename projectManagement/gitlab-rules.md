@@ -1,3 +1,6 @@
+# **DISCLAIMER**
+This file is deprecated by now! Look at the [Wiki-Entry](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/GitLab/Conventions) instead!
+
 # Gitlab usage
 
 This document defines how to use GitLab and will ensure, that the style used by all developers is the same. Using the listed conventions is mandatory!
