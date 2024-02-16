@@ -852,7 +852,7 @@ public class CuttingAndGeneration : MonoBehaviour
 
         GenerateCutout(tempMiddlePoint, adaptedSegments);
         
-        //GameObject.Destroy(objectToDestroy);
+        GameObject.Destroy(objectToDestroy);
 
         yield return null;
     }
@@ -1766,11 +1766,11 @@ public class CuttingAndGeneration : MonoBehaviour
             }
 
             
-            /*
+            
             if (cervixPolygonIndices.Count >= 3) //&& origCervixPolygonIndices.Count < 3)
             {
                 List<int> completePolygon = SortPolygonIndices(ref origCervixPolygonIndices, ref cervixPolygonEdgeIndices, sortedEdges,uvs);
-                */
+                
                 /*
                 CreateSingleDelaunayTriangleUV(
                     false,
@@ -1787,7 +1787,7 @@ public class CuttingAndGeneration : MonoBehaviour
                     */
             
                 //cervixTriangles.AddRange(cervixTrianglesToAdd);
-               /* 
+               
                 ListWrapper<int> listWrapper = new ListWrapper<int>();
                 listWrapper.value = new List<int>();
                 
@@ -1805,7 +1805,7 @@ public class CuttingAndGeneration : MonoBehaviour
                 
                 cervixTriangles.AddRange(listWrapper.value);
             }
-            */
+            
         }
     }
 
@@ -2055,7 +2055,7 @@ public class CuttingAndGeneration : MonoBehaviour
         
         if (origCancerPolygonIndices.Count == 3)
         {
-            /*
+            
             bool t = IsThreePointCase(polygonEdgeIndices, origCancerPolygonIndices, uvs);
             
             if (t)
@@ -2103,25 +2103,29 @@ public class CuttingAndGeneration : MonoBehaviour
                     tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
                 }
             }
-            */
+            
         }
         else if (!IsConvex(polygonUVs) && !intersecting)
         {
             // create the polygon and the edge
+            /*
             List<Vector3> t = new List<Vector3>();
             foreach (var index in polygonIndices)
             {
                 t.Add(vertices[index]);
             }
             DebugVertices(t, Color.magenta);
+            */
             
             // create the polygon and the edge
+            /*
             List<Vector3> s = new List<Vector3>();
             foreach (var index in polygonEdgeIndices)
             {
                 s.Add(vertices[index]);
             }
             DebugVertices(s, Color.green);
+            */
             
             List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
             sortedPolygonCopy.Sort(CompareByYCoordinate);
