@@ -5,14 +5,14 @@ According to the 7.5 ECTS and a 42 time hours week you have therefore approx. 10
 You have three weeks for training, i.e. you will have about 32 time hours available for this. Create an issue, assign yourself and work through the following tutorials/steps. 
 For the training we estimate approx. 28h and for the preparation of the presentation approx. 4h.
 
-- Installation (1h)
+- Installation, more detailed instructions in the [Wiki](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/Setup/Toolchain)  (1h)
 - [ ] [Rider](https://www.jetbrains.com/rider/) from Jetbrains (students of the hda get a free version)
 - [ ] [Unity](https://unity.com/download), [LTS Version 2022.3.11](https://unity.com/releases/lts), development with C#
 - [ ] [Rider - Unity](https://www.jetbrains.com/help/rider/Unity.html) and [tips](https://unity.com/how-to/tips-optimize-jetbrains-rider-cross-platform-c-script-editor-game-developers)
   - [ ] Alternatively [VS Code](https://code.visualstudio.com/download)
     - [Video-Tutorial](https://www.youtube.com/watch?v=ihVAKiJdd40)
 - [ ] [Git](https://git-scm.com/), ensure that [Git-LFS](https://git-lfs.com/) is available on the system (check with `git lfs --version`)!  
-- [ ] [Blender](https://www.blender.org/download/), [LTS Version 3.6.4](https://www.blender.org/download/lts/3-6/)
+- [ ] [Blender](https://www.blender.org/download/), [LTS Version 3.6](https://www.blender.org/download/lts/3-6/)
 - Tutorial C# (approx. 3h)
   - [general for reference](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/)
   - [Basic Tutorial with exercises](https://www.w3schools.com/cs/index.php)
