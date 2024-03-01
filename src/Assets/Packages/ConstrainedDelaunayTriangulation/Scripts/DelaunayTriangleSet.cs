@@ -237,7 +237,7 @@ namespace Game.Utils.Triangulation
 
                 // Error results if there is no delaunay triangle inside the constraint polygon
                 
-                
+                /*
                 // TODO:
                 if(triangleEdge.TriangleIndex == -1)
                     Debug.LogWarning("found triangleIndex == -1" + "t: " + polygonOutline[i] + "h count: ");
@@ -245,6 +245,7 @@ namespace Game.Utils.Triangulation
                 {
                     Debug.Log("Index: " + triangleEdge.TriangleIndex);
                 }
+                */
                 
                 // A triangle may form a corner, with 2 consecutive outline edges. This avoids adding it twice
                 if(outputTrianglesInPolygon.Count > 0 &&
@@ -264,7 +265,7 @@ namespace Game.Utils.Triangulation
                 for (int j = 1; j < 3; ++j) // For the 2 adjacent triangles of the other 2 edges
                 {
                     
-                    Debug.Log("size: " + m_adjacentTriangles.Count + " index: " + (triangleEdge.TriangleIndex * 3 + (triangleEdge.EdgeIndex + j) % 3));
+                    //Debug.Log("size: " + m_adjacentTriangles.Count + " index: " + (triangleEdge.TriangleIndex * 3 + (triangleEdge.EdgeIndex + j) % 3));
                     
                     int adjacentTriangle = m_adjacentTriangles[triangleEdge.TriangleIndex * 3 + (triangleEdge.EdgeIndex + j) % 3];
                     bool isAdjacentTriangleInOutline = false;
@@ -477,7 +478,7 @@ namespace Game.Utils.Triangulation
 
             if(checkedTriangles >= TriangleCount && TriangleCount > 1)
             {
-                Debug.LogWarning("Unable to find a triangle that contains the point (" + point.ToString("F6") + "), starting at triangle " + startTriangle + ". Are you generating very small triangles?");
+                //Debug.LogWarning("Unable to find a triangle that contains the point (" + point.ToString("F6") + "), starting at triangle " + startTriangle + ". Are you generating very small triangles?");
                 
                 
                //Debug.LogError("v0: " + m_points[m_triangleVertices[triangleIndex * 3 ]].ToString("F8")); 
@@ -489,6 +490,8 @@ namespace Game.Utils.Triangulation
             return triangleIndex;
         }
 
+        
+        
         /// <summary>
         /// Given an edge AB, it searches for a triangle that contains the first point and the beginning of the edge.
         /// </summary>
@@ -504,9 +507,9 @@ namespace Game.Utils.Triangulation
             Vector2 endpointA = m_points[endpointAIndex];
             Vector2 endpointB = m_points[endpointBIndex];
             
-            Debug.Log("endpoint A: " + endpointA.ToString());
-            Debug.Log("endpoint B: " + endpointB.ToString());
-            Debug.Log("list: " + trianglesWithEndpoint.Count.ToString());
+            //Debug.Log("endpoint A: " + endpointA.ToString());
+            //Debug.Log("endpoint B: " + endpointB.ToString());
+            //Debug.Log("list: " + trianglesWithEndpoint.Count.ToString());
             
             //Debug.DrawLine(endpointA + Vector2.up * 0.01f, endpointB + Vector2.up * 0.01f, Color.yellow, 10.0f);
 
@@ -519,8 +522,8 @@ namespace Game.Utils.Triangulation
                                                                                                                   : m_triangleVertices[trianglesWithEndpoint[i] * 3 + 1] == endpointAIndex ? 1 
                                                                                                                                                                                            : 2;
                 
-                if(vertexPositionInTriangle == -1)
-                    Debug.LogWarning("-1 index");
+                //if(vertexPositionInTriangle == -1)
+                    //Debug.LogWarning("-1 index");
                 
                 Vector2 triangleEdgePoint1 = m_points[m_triangleVertices[trianglesWithEndpoint[i] * 3 + (vertexPositionInTriangle + 1) % 3]];
                 Vector2 triangleEdgePoint2 = m_points[m_triangleVertices[trianglesWithEndpoint[i] * 3 + (vertexPositionInTriangle + 2) % 3]];
@@ -631,7 +634,7 @@ namespace Game.Utils.Triangulation
 
                 logEntry += ")";
 
-                Debug.Log(logEntry);
+                //Debug.Log(logEntry);
             }
         }
     }

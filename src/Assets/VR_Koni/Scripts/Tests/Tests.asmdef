@@ -1,0 +1,14 @@
+{
+	"name": "Testing",
+	"references": [
+		"Unity.PerformanceTesting"
+	],
+	"optionalUnityReferences": [
+		"TestAssemblies"
+	],
+	"includePlatforms": [
+		"Editor"
+	],
+	"excludePlatforms": [],
+	"allowUnsafeCode": true
+}

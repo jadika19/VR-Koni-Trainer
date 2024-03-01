@@ -9,6 +9,9 @@ using Game.Utils.Triangulation;
 using UnityEngine.Serialization;
 using Valve.VR;
 
+using Unity.Profiling;
+using System.Globalization;
+
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
 /// The current procedure works like this:
@@ -97,6 +100,12 @@ public class CuttingAndGeneration : MonoBehaviour
     [SerializeReference] public GameObject objectToDestroy;
 
     [SerializeField] public SteamVR_ActionSet actionToSet;
+    
+    // ===== Profiling =====
+    private bool mainCoroutineFinished = false;
+    static readonly ProfilerMarker s_PreparePerfMarker = new ProfilerMarker("MySystem.Cutting");
+    
+    
     
     private void Awake()
     {
@@ -731,8 +740,29 @@ public class CuttingAndGeneration : MonoBehaviour
     //async void StartMainCuttingAndGeneration(bool cuttingInput)
     private void StartMainCuttingAndGeneration(bool cuttingInput)
     {
+        s_PreparePerfMarker.Begin();
+        // ...
+        float startTime = Time.realtimeSinceStartup;
+
         StartCoroutine(MainCuttingAndGeneration());
+        
+        StartCoroutine(MeasureCoroutineTime(startTime));
+        
+        s_PreparePerfMarker.End();
     }
+    
+    // Time measurement coroutine
+    private IEnumerator MeasureCoroutineTime(float startTime)
+    {
+        while (!mainCoroutineFinished)
+        {
+            yield return null; // Wait for the next frame
+        }
+
+        float elapsedTime = (Time.realtimeSinceStartup - startTime) * 1000f; // Convert to milliseconds
+        Debug.Log("Coroutine running for " + elapsedTime + " milliseconds");
+    }
+    
     
     IEnumerator  MainCuttingAndGeneration()
     {
@@ -787,9 +817,13 @@ public class CuttingAndGeneration : MonoBehaviour
         ComputeBuffer computeBuffer = new ComputeBuffer(listToBuffer.Count, sizeof(float) * 2); // Each float2 is 2 floats
         computeBuffer.SetData(listToBuffer.ToArray()); // Convert the List<float2> to an array and set it on the buffer
         
+        // Set InputBuffer Count
         drawLines.SetInt("pixelBufferLength",listToBuffer.Count);
+        // Set Buffer Kernel
         drawLines.SetBuffer(drawLinesKernelIndex, "PixelBuffer", computeBuffer);
+        // Set inplut texture
         drawLines.SetTexture(drawLinesKernelIndex, "Result", electroSnareVR.textureToColor);
+        // Dispatch Compute Shader
         drawLines.Dispatch(drawLinesKernelIndex, numThreadsX, numThreadsY,1);
         
         
@@ -835,6 +869,7 @@ public class CuttingAndGeneration : MonoBehaviour
         computeBuffer.Release();
 
         
+        
         GenerateMeshes
             (
                 ref vertices, 
@@ -853,7 +888,8 @@ public class CuttingAndGeneration : MonoBehaviour
         GenerateCutout(tempMiddlePoint, adaptedSegments);
         
         GameObject.Destroy(objectToDestroy);
-
+        
+        mainCoroutineFinished = true;
         yield return null;
     }
     

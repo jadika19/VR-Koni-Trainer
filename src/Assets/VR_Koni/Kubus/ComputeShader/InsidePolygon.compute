@@ -12,9 +12,6 @@ uint texHeight;
 uint pixelBufferLength;
 RWStructuredBuffer<float2> PixelBuffer;
 
-
-
-
 bool isInsidePolygon(float2 current)
 {
     bool inside = false;

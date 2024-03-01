@@ -544,12 +544,12 @@ namespace Game.Utils.Triangulation
             // Detects if the edge already exists
             if (m_triangleSet.FindTriangleThatContainsEdge(endpointAIndex, endpointBIndex).TriangleIndex != NOT_FOUND)
             {
-                Debug.Log("return");
+                //Debug.Log("return");
                 return;
             }
             else
             {
-                Debug.Log("Else:");
+                //Debug.Log("Else:");
             }
 
             Vector2 edgeEndpointA = m_triangleSet.GetPointByIndex(endpointAIndex);
