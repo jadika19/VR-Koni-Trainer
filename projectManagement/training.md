@@ -23,12 +23,11 @@ For the training we estimate approx. 28h and for the preparation of the presenta
   - [ ] [lambdas](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions)
   - [ ] async
     - [Async in C# general](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/async/)
-    - [ ] [async in Unity](https://docs.unity3d.com/2021.2/Documentation/Manual/JobSystem.html)
-  - [ ] [Design Patterns](https://resources.unity.com/games/level-up-your-code-with-game-programming-patterns?ungated=true)
-    - factory
-    - state
-    - observer
-    - MVP
+    - [ ] [async in Unity](https://docs.unity3d.com/2022.3/Documentation/Manual/JobSystem.html)
+  - [ ] [Design Patterns]
+    - [Tutorial](https://learn.unity.com/project/65de084fedbc2a0699d68bfb)  
+    - [E-Book](https://unity.com/de/resources/level-up-your-code-with-game-programming-patterns?isGated=false)
+    - mandatory: factory, state, observer, MVP
   - [ ] [Head First C# - Unity Labs, Rider Edition](https://github.com/head-first-csharp/fourth-edition/blob/master/Unity_Labs/Unity_Labs_Rider_Edition.pdf)
 - [ ] Familiarization with Blender (approx. 2h), optional!
 
@@ -54,18 +53,4 @@ For the training we estimate approx. 28h and for the preparation of the presenta
     - [ ] [Quickstart / Download](https://valvesoftware.github.io/steamvr_unity_plugin/articles/Quickstart.html)
     - [ ] [First Steps / Getting Started](https://valvesoftware.github.io/steamvr_unity_plugin/articles/Interaction-System.html)
 
-- Create your own VR project (approx. 16h) with the following requirements
-  - [ ] Use of an asset created in Blender
-  - [ ] Control of a tool
-  - [ ] Collision detection between tool and asset
-  - [ ] Integration of useful freely available assets
-  - [ ] Implementation of a functionality we will need later on
-
-## Presentations on 01.11. and 08.11.
-
-Divide the [Best Pratices](https://docs.unity3d.com/2019.3/Documentation/Manual/BestPracticeGuides.html) between each other and prepare short presentations, distributed on the two dates. Create and assign an issue for this as well. Alternatively, you can work on one of the prepared issues with presentation.
-Special topics of interest
-- [UI](https://resources.unity.com/games/user-interface-design-and-implementation-in-unity?ungated=true)
-- [Scriptable Objects](https://resources.unity.com/games/create-modular-game-architecture-with-scriptable-objects-ebook?ungated=true)
-- [Automatic Tests](https://unity.com/how-to/automated-tests-unity-test-framework)
-- [Tips](https://learn.unity.com/tutorial/unity-tips#64622ce0edbc2a32a219b25b)
+- Create your own VR project 
