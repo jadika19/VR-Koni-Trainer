@@ -29,41 +29,61 @@
     - 
 
 ## 2024-04-24
-- experience VR of another project
-- shortly describe the project you will implement to learn unity and vr
-- build groups, 3 teams cross-functional
+- 10:15 experience VR of another project
+- 11:00 build groups, 3 teams cross-functional
     - UX: design, evaluation, UI implementation
     - coding: design patterns, reusable code
     - quality+gitlab: unit tests, manual testing, 
     - communication+organization: communication within the team, communication with Trapp/Meyer, communication with other teams, ensures everyone is working and the team works well and focused together
 - discuss and understand the semester goal of each sub team, create epics and issues
     - team preparation is responsible for the part before the user starts with the operation
-        - tutorial
+        - 3 tutorial
             - understand, what should be learned in the tutorial, understand your users
             - brainstorm options for tutorials
             - evaluate different ideas
             - make a prototype and evaluate it
             - implement the tutorial
-        - ???
+        - 2 improve overall UX
+            - update logo
+            - bug fixing
+            - improve design
+            - scalable font
+            - admin user features
     - team operation is responsible to implement everything during the simulation of the operation
-        - test and merge the dev branch
         - test and merge the branch masterthesis
         - fix bugs
         - make the heights adjustable
+        - improvement of interaction with/handling of the snare 
+        - replace magnifying glass with colposcop
+        - fix bug: if you cut through the whole you get a wrong tesselation
+        - replace green points with realistic cutting line (interpolation)
+        - improve interior of the operation scene
+        - exit button
         - ???
     - team after operation is responsible for everything after the operation
         - fix bugs of charts
+        - reasonable and good charts (scaling, ...)
+        - evaulate, if the tumor was extracted
+        - other evaluation criteria
         - implementation of statistics
         - make extracted tumor explorable
-        - ???
+        - save and export data (no ui)
+        - add texture to removed part and remaining part
     - all teams
+        - test and merge the dev branch
         - create issues and distribute them within the teams of todo.md
         - discuss and assign the issues 
         - improve the overall UX
+11:15 program together
+12:00 break
+12:15 present and discuss the results of your team work
+12:35 assign the roles within the team (srum master, ux, quality, gitlab, coding)
+13:00 present and discuss your ideas for your individual project
+13:20 todos for next meeting, schedule grooming meeting
 
 ## 2024-05-08 Trapp/Meyer
 - show your projects and describe shortly one part, you are proud of and what was tricky, 8 min 
-- present and discuss the planning of your team
+- present and discuss the milestones of your team
 
 ## 2024-05-15 Meyer
 - show the progress of your team on the running version within the dev or main branch
