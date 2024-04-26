@@ -82,8 +82,18 @@
 13:20 todos for next meeting, schedule grooming meeting
 
 ## 2024-05-08 Trapp/Meyer
-- show your projects and describe shortly one part, you are proud of and what was tricky, 8 min 
-- present and discuss the milestones of your team
+- 10:15 show your projects and describe shortly one part, you are proud of and what was tricky, 8 min
+- 12:15 break
+- 12:30 discuss the milestones of your team
+- 13:00 present the milestones of your team
+- 13:20 ToDo until next week
+    - 2 test in VR and merge current dev branch (Friday latest)
+    - 2 test in VR and merge branch Masterthesis (this is tricky AND you will run into conflicts!!!)
+        - make sure after merge the following features of the branch Masterthesis are available
+            - the cut-out object
+            - the remaining object
+            - all data needed for the charts and statistics 
+    - 10 start implementing the issues
 
 ## 2024-05-15 Meyer
 - show the progress of your team on the running version within the dev or main branch
