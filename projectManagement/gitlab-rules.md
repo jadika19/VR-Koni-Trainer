@@ -77,15 +77,9 @@ There's one **main**-branch that shouldn't be used for active development! All d
 
 All feature-branches should be created based of an existing issue and named the following way:
 
-- Issue: "Some precise words to describe the issue", Issue #42
+- Issue: Issuenumber-"Some precise words to describe the issue"-Developer
 - Developer: Anna Otto
-- **Branch-Name: ShortDescription-#42-AO**
-
-The name of the branch should describe the Issue within a **FEW** small words!
-
-Creating Issues based of an issue can be done this way:
-
-[![Issue_Branch.png](https://i.imgur.com/rY0BP6J.png)](https://i.imgur.com/rY0BP6J.png)
+- **Branch-Name: 42-ShortDescription-AO**
 
 
 ### Dos and don'ts for branches
@@ -109,10 +103,10 @@ To ensure a convinient and uniform style of commit-messages, they should be crea
 2. Action of the commit ([actions](#5-issues))
 3. A short description whats done
 
-- Branch: "MyIssue-#42-AO"
+- Branch: "42-MyIssue-AO"
 - Action: ADD
 - Description: useful function added
-- **Commit-message: "MyIssue-#42-AO-ADD: useful function added"**
+- **Commit-message: "#42-MyIssue-AO-ADD: useful function added"**
 
 Using the number of an issue let GitLab connect the commit to the issue
 
@@ -123,7 +117,7 @@ E.g.
 
 Merge-Requests should contain the same prefix as normal commit messages with the action set to `MERGE`. The description should include the branch merged into.
 
-**Merge-message: "MyIssue-#42-AO-MERGE: merged into main"**
+**Merge-message: "#42-MyIssue-AO-MERGE: merged into main"**
 
 When merging make shure to check **delete source branch** and **squash commits**
 
