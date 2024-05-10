@@ -182,26 +182,6 @@ IEnumerable<int> highScoresQuery = scores.Where(score => score > 80)
 
 ---
 
-Use ClassName.Method() every time for static methods
-
-```csharp
-private class MyClass
-{
-  public void main()
-  {
-    int result = MyClass.SumIntegers(1, 5);
-    return result;
-  }
-
-  public static int SumIntegers(int a, int b)
-  {
-    return a + b;
-  }
-}
-```
-
----
-
 Usage of Var: **Never use var**. Types can be omitted on object creation if it's clear from the same line
 
 ```csharp

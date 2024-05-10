@@ -1,0 +1,156 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using VR_Koni.GUI.LoginRegister;
+using VR_Koni.GUI.MainMenu;
+using VR_Koni.GUI.Popups;
+using VR_Koni.GUI.Results;
+
+namespace VR_Koni.GUI
+{
+    public class GUIManager : MonoBehaviour
+    {
+        public static GUIManager Instance;
+        public static GUIPresenterLoginAndRegister Login => Instance.login;
+        public static GUIPresenterMainMenu MainMenu => Instance.mainMenu;
+        public static GUIPresenterResults Results => Instance.results;
+        public static GUIPresenterPopups2D Popups2D => Instance.popups2D;
+        public static GUIPresenterPopups3D Popups3D => Instance.popups3D;
+
+
+        [SerializeField] private GUIPresenterLoginAndRegister login;
+        [SerializeField] private GUIPresenterMainMenu mainMenu;
+        [SerializeField] private GUIPresenterResults results;
+        [SerializeField] private GUIPresenterPopups2D popups2D;
+        [SerializeField] private GUIPresenterPopups3D popups3D;
+
+        [SerializeField] private PauseMenu pauseMenu2D;
+        [SerializeField] private PauseMenu pauseMenu3D;
+        [SerializeField] private RegisterSuccessPopup registerSuccessPopup;
+        [SerializeField] private PasswordDontMatchPopup passwordDontMatchPopup;
+        [SerializeField] private UserAlreadyExistsPopup userAlreadyExistsPopup;
+        [SerializeField] private WrongPasswordUserPopup wrongPasswordUserPopup;
+        [SerializeField] private GameObject background;
+
+        private static bool insideVR;
+
+        public static bool InsideVR
+        {
+            get => insideVR;
+            set
+            {
+                MainMenu.UpdateInsideVR(value);
+                insideVR = value;
+            }
+        }
+
+
+        private void Awake()
+        {
+            Instance = this;
+        }
+
+        private void Start()
+        {
+            HidePresenters(true);
+            InsideVR = false;
+            login.ShowNewLoginMenu();
+        }
+
+        private void HidePresenters(bool force = false)
+        {
+            login.HidePresenter(force);
+            mainMenu.HidePresenter(force);
+            results.HidePresenter(force);
+            popups2D.HideAllMenus();
+            popups3D.HideAllMenus();
+            pauseMenu2D.HideMenu(force);
+            pauseMenu3D.HideMenu(force);
+        }
+
+        public static bool IsInOperation() => SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded;
+
+        private static IEnumerator UnloadScene(string unloadScene)
+        {
+            if (!SceneManager.GetSceneByName(unloadScene).isLoaded) yield break;
+
+            AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(unloadScene);
+            while (!asyncUnload.isDone)
+            {
+                yield return null;
+            }
+        }
+
+        private static IEnumerator UnloadLoadScene(string unloadScene, string loadScene, bool forceReload = false)
+        {
+            yield return UnloadScene(unloadScene);
+
+            if (forceReload || !SceneManager.GetSceneByName(loadScene).isLoaded)
+            {
+                AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(loadScene, LoadSceneMode.Additive);
+                while (!asyncLoad.isDone)
+                {
+                    yield return null;
+                }
+            }
+        }
+
+        public void LoadGameScene()
+        {
+            StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom", "VR_Koni_OperationRoom"));
+            HidePresenters();
+        }
+
+        public void LoadTutorialScene()
+        {
+            // TODO: string needs to be updated once Tutorial is finished
+            LoadGameScene();
+        }
+
+        public void RestartGameScene()
+        {
+            StartCoroutine(UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_OperationRoom"));
+            HidePresenters();
+        }
+
+        public void Load3DMainMenuScene()
+        {
+            StartCoroutine(UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_EmptyRoom"));
+            InsideVR = true;
+            background.SetActive(false);
+            HidePresenters();
+            mainMenu.ShowHomeMenu();
+        }
+
+        public void Load2DMainMenuScene()
+        {
+            StartCoroutine(UnloadScene("VR_Koni_OperationRoom"));
+            StartCoroutine(UnloadScene("VR_Koni_EmptyRoom"));
+            InsideVR = false;
+            background.SetActive(true);
+            HidePresenters();
+            mainMenu.ShowHomeMenu();
+        }
+
+        public void ShowTakeOnHeadset()
+        {
+            //TODO: Popup put on headset now. Not used currently
+        }
+
+        public void ShowTakeOffHeadset()
+        {
+            //TODO: Popup take down headset now
+        }
+
+        public static void QuitApplication()
+        {
+            //TODO: User Logout important in build
+            // DataManager.Instance.LogOutUser();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+    }
+}

@@ -22,7 +22,7 @@
 *.renderTexture text eol=lf
 
 # ProjectSettings
-src/ProjectSettings/*.asset merge=unityyamlmerge eol=crlf
+src/VR-Koni-Trainer/ProjectSettings/*.asset merge=unityyamlmerge eol=crlf
 
 # Collapse Unity-generated files on GitLab
 *.asset linguist-generated
