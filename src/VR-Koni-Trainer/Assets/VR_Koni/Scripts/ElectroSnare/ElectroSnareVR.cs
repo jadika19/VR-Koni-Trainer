@@ -327,7 +327,7 @@ namespace VR_Koni.ElectroSnare
         }
 
         /// <summary>
-        /// OnCollisionEnter calls when this collider exits the collision with another collider.
+        /// OnCollisionExit calls when this collider exits the collision with another collider.
         /// The setting of the MovePosition and MoveRotation and isKinematic is done to essentially stop the object from
         /// moving when it collides with something.
         /// Otherwise, it would slowly float away
