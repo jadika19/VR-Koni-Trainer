@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 943798044023004676}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.000097200274, y: 0, z: 0.0018599998}
+  m_LocalPosition: {x: 0.0000972, y: 0, z: 0.0018599998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -199,8 +199,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1753396396643322567}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0000972, y: 0, z: 0.0018602}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -231,7 +231,7 @@ Transform:
   m_GameObject: {fileID: 1876207052091185122}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00009739995, y: 0, z: 0.0017843002}
+  m_LocalPosition: {x: -0.0000974, y: 0, z: 0.0017843002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -406,7 +406,7 @@ Transform:
   m_GameObject: {fileID: 3857555207195966134}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.000097200274, y: 0, z: 0.0017843002}
+  m_LocalPosition: {x: 0.0000972, y: 0, z: 0.0017843002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -437,7 +437,7 @@ Transform:
   m_GameObject: {fileID: 3919177345333593086}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.000048000216, y: 0, z: 0.0019313997}
+  m_LocalPosition: {x: -0.000048, y: 0, z: 0.0019313997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -521,7 +521,7 @@ Transform:
   m_GameObject: {fileID: 4491157152849358437}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.000048000216, y: 0, z: 0.0019312}
+  m_LocalPosition: {x: 0.000048, y: 0, z: 0.0019312}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -740,9 +740,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7f8045c2c5dc204dbdb61984cdfa2a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actionWireBoolean:
-    actionPath: /actions/Elektroschlinge/in/ActivateWire
-    needsReinit: 0
   ObjectToHit: koniUVEdited
   CancerTissueThresholdColor: {r: 0.95, g: 0.95, b: 0.95, a: 1}
   DefaultNoHitColor: {r: 0, g: 0, b: 0, a: 1}
@@ -753,8 +750,6 @@ MonoBehaviour:
   contactFizzleSound: {fileID: 3933499685953868525}
   activeSlingSound: {fileID: 3261804861659198929}
   mainRayCast: {fileID: 7547539479982598689}
-  leftRayCastList: []
-  rightRayCastList: []
   textureToColor: {fileID: 0}
   canvasMaterial: {fileID: 0}
   cervixTransform: {fileID: 0}
@@ -949,10 +944,12 @@ MonoBehaviour:
   drawLines: {fileID: 7200000, guid: 4703871175c00a3489e29941daedab19, type: 3}
   countingPixels: {fileID: 7200000, guid: de155bd9f3a3cf0458eca9b4290d5ff9, type: 3}
   cutAccuracy: 5
-  separatedMeshPrefab: {fileID: 327568412721507260, guid: 05e6ad4a260949d46885715a4212d132,
-    type: 3}
   cancerCellsObject: {fileID: 0}
   cervixObject: {fileID: 0}
+  cancerCutoutPreparation: {fileID: 0}
+  objectToDestroy: {fileID: 0}
+  actionToSet:
+    actionSetPath: 
 --- !u!1 &5224858378599610277
 GameObject:
   m_ObjectHideFlags: 0
@@ -1115,7 +1112,7 @@ Transform:
   m_GameObject: {fileID: 6353124791077090153}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.00007000029, y: 0, z: 0.0019095999}
+  m_LocalPosition: {x: -0.00007, y: 0, z: 0.0019095999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1177,7 +1174,7 @@ Transform:
   m_GameObject: {fileID: 7585166018204164596}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.00007000029, y: 0, z: 0.0019093996}
+  m_LocalPosition: {x: 0.00007, y: 0, z: 0.0019093996}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
