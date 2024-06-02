@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="StartInVRMainPanelTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/StartInVRMainPanelTemplate.uxml?fileID=9197481963319205126&amp;guid=f79b39d1de559f149905bc9bcab06fe5&amp;type=3#StartInVRMainPanelTemplate" />
+    <ui:Template name="SimulationMainPanelTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/SimulationMainPanelTemplate.uxml?fileID=9197481963319205126&amp;guid=18e1bbbc12c61a84592c4f0f48cba2ea&amp;type=3#SimulationMainPanelTemplate" />
+    <ui:Template name="StatisticsMainPanelTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/StatisticsMainPanelTemplate.uxml?fileID=9197481963319205126&amp;guid=77dcefe916f3c3f44ada5c773e3903e6&amp;type=3#StatisticsMainPanelTemplate" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/TutorialsMenuStyles.uss?fileID=7433441132597879392&amp;guid=e05ae4c78cb865840869984fc9e32441&amp;type=3#TutorialsMenuStyles" />
+    <ui:VisualElement name="GUI" style="flex-grow: 1; margin-top: 150px; margin-right: 150px; margin-bottom: 150px; margin-left: 150px; flex-direction: row; justify-content: center; align-items: center; background-color: rgba(197, 66, 66, 0); align-self: auto;">
+        <ui:VisualElement name="Navbar" class="panel-background" style="margin-right: 50px; width: 20%; height: 100%;">
+            <ui:VisualElement name="Header" style="flex-grow: 1; flex-direction: row; justify-content: center; border-bottom-width: 1px; border-bottom-color: rgb(255, 255, 255); border-top-width: 0; border-right-width: 0; border-left-width: 0; background-color: rgba(0, 0, 0, 0); border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); align-self: auto; align-items: center;">
+                <ui:Label tabindex="-1" text="KoniTrainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="logo-text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Body" style="flex-grow: 6; margin-top: 10px;">
+                <ui:Label tabindex="-1" text="Tutorials" parse-escape-sequences="true" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 20px;" />
+                <ui:Button text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
+                <ui:Button text="Simulation" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
+                <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Footer" style="flex-grow: 1;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="MainPanel" class="panel-background" style="width: 50%; height: 100%;">
+            <ui:Instance template="StartInVRMainPanelTemplate" name="StartInVRMainPanelTemplate" style="position: relative; height: 100%; width: 100%; display: none;" />
+            <ui:Instance template="SimulationMainPanelTemplate" name="SimulationMainPanelTemplate" style="display: none; width: 100%; height: 100%;" />
+            <ui:Instance template="StatisticsMainPanelTemplate" name="StatisticsMainPanelTemplate" style="display: flex; width: 100%; height: 100%;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

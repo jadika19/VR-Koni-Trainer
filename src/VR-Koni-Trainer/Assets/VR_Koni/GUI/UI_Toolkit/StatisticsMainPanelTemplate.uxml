@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/TutorialsMenuStyles.uss?fileID=7433441132597879392&amp;guid=e05ae4c78cb865840869984fc9e32441&amp;type=3#TutorialsMenuStyles" />
+    <ui:VisualElement name="StatisticsMainPanelTemplate" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; align-self: stretch; height: auto;">
+        <ui:Label tabindex="-1" text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" class="main-panel-title" />
+        <ui:VisualElement name="TabBar" style="flex-grow: 0; flex-direction: row; height: auto; align-items: center; align-self: auto; justify-content: flex-start;">
+            <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" class="tab-buttons" />
+            <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" class="tab-buttons" />
+        </ui:VisualElement>
+        <ui:VisualElement name="TabContent" class="tab-content" style="flex-grow: 1;">
+            <ui:VisualElement name="LearningObjectivesTabContentTemplate" class="tab-content-text" style="flex-grow: 1; width: 100%; height: 100%;">
+                <ui:Label tabindex="-1" text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="tab-content-title" />
+                <ui:Label tabindex="-1" text="Am Ende der Lektion werden Sie folgendes gelernt haben:&#10;- ...&#10;- ...&#10;- ..." parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
