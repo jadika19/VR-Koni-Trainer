@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI%20Toolkit/StartInVRL2T1.uss?fileID=7433441132597879392&amp;guid=1a96eb45f30752146b40ff380c68b8fc&amp;type=3#StartInVRL2T1" />
+    <Style src="project://database/Assets/UI%20Toolkit/StartInVr/L2/StartInVRL2T1.uss?fileID=7433441132597879392&amp;guid=1a96eb45f30752146b40ff380c68b8fc&amp;type=3#StartInVRL2T1" />
     <ui:VisualElement class="root">
         <ui:VisualElement class="main-panel" style="width: 938px; flex-wrap: nowrap; height: 618%;">
             <ui:VisualElement class="header">
@@ -11,7 +11,7 @@
                     <ui:VisualElement class="video-container" style="width: 370px; height: 220px; align-self: center;">
                         <ui:Image name="videoImage" class="video-image" style="width: 370px; height: 220px; -unity-text-align: upper-center; align-self: center; justify-content: center; align-items: center; background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/Video_Render_Texture.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#Video_Render_Texture&apos;);" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="description-box">
+                    <ui:VisualElement class="description-box" style="width: 100%;">
                         <ui:Label text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen." class="description-text" style="flex-wrap: nowrap; white-space: normal;" />
                     </ui:VisualElement>
                 </ui:VisualElement>
