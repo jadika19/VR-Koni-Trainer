@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StartInVRL2T1.uss?fileID=7433441132597879392&amp;guid=1a96eb45f30752146b40ff380c68b8fc&amp;type=3#StartInVRL2T1" />
+    <ui:VisualElement class="root">
+        <ui:VisualElement class="main-panel" style="width: 938px; flex-wrap: nowrap; height: 618%;">
+            <ui:VisualElement class="header">
+                <ui:Label text="Lektion 1: VR-Ausrüstung vorbereiten" style="font-size: 20px;" />
+                <ui:Label text="Aufgabenbeschreibung" class="description-title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="main-content">
+                <ui:VisualElement class="content-left">
+                    <ui:VisualElement class="video-container" style="width: 370px; height: 220px; align-self: center;">
+                        <ui:Image name="videoImage" class="video-image" style="width: 370px; height: 220px; -unity-text-align: upper-center; align-self: center; justify-content: center; align-items: center; background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/Video_Render_Texture.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#Video_Render_Texture&apos;);" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="description-box">
+                        <ui:Label text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen." class="description-text" style="flex-wrap: nowrap; white-space: normal;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="side-panel">
+                    <ui:Label text="Status:" class="status-title" />
+                    <ui:Label text="nicht abgeschlossen" class="status-text" />
+                    <ui:VisualElement class="spacer" />
+                    <ui:Button text="Zur Lektionsübersicht" name="lessonOverviewButton" class="lessonOverviewButton" style="align-self: center;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="footer" style="width: 75%;">
+                <ui:Button text="Next Task" name="nextTaskButton" class="nav-button" style="align-self: flex-end;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

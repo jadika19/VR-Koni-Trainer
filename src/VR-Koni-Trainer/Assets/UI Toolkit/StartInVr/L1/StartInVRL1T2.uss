@@ -1,0 +1,106 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-panel {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    height: 80%;
+    background-color: #1E1E1E;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.header {
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.description-box {
+    background-color: #2D2D2D;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    width: 75%;
+}
+
+.side-panel {
+    background-color: #2D2D2D;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.status-title {
+    font-weight: bold;
+}
+
+.status-text {
+    margin-top: 6px; /* Ensures a 6px gap between the status title and text */
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.bottom-button {
+    align-self: flex-end;
+    width: 100%;
+    background-color: #1E1E1E;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.footer {
+    display: flex;
+    width: 75%;
+    padding: 10px;
+}
+
+.nav-button {
+    width: 180px;
+    height: 60px;
+    background-color: #1E1E1E;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.nav-button-left {
+    align-self: flex-start;
+}
+
+.nav-button-center {
+    align-self: center;
+}
+
+.nav-button-right {
+    align-self: flex-end;
+}
