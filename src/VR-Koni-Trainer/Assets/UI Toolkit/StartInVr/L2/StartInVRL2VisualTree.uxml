@@ -8,10 +8,10 @@
             </ui:VisualElement>
             <ui:VisualElement class="main-content">
                 <ui:VisualElement class="content-left">
-                    <ui:VisualElement class="video-container" style="width: 370px; height: 220px; align-self: center;">
-                        <ui:Image name="videoImage" class="video-image" style="width: 370px; height: 220px; -unity-text-align: upper-center; align-self: center; justify-content: center; align-items: center; background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/Video_Render_Texture.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#Video_Render_Texture&apos;);" />
+                    <ui:VisualElement class="video-container" style="width: 370px; height: 280px; align-self: center; flex-wrap: nowrap; margin-bottom: 0;">
+                        <ui:Image name="videoImage" class="video-image" style="-unity-text-align: upper-center; align-self: center; justify-content: center; align-items: center; background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/Video_Render_Texture.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#Video_Render_Texture&apos;); width: 100%; height: 100%; flex-shrink: 1; flex-grow: 0; margin-bottom: 0; margin-top: 0; margin-right: 0; margin-left: 0;" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="description-box" style="width: 100%;">
+                    <ui:VisualElement class="description-box" style="width: 100%; height: 100%; flex-grow: 0; margin-top: 10px; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
                         <ui:Label text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen." class="description-text" style="flex-wrap: nowrap; white-space: normal;" />
                     </ui:VisualElement>
                 </ui:VisualElement>
