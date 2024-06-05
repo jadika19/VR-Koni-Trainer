@@ -120,7 +120,8 @@
 - post surgery
     - everything of the post surgery part will be implemented in an own scnene
 - surgery
-    - discuss with Würzburg, if the cut out object should be available after the op
+    - when the surgery is finished, all data is stored in the database and the post surgery scene is loaded, i.e. the cut out object may not be taken out, but may be explored in the post surgery scene
+    - ask Würzburg which information is needed related to removed degenerated tissue; store this information in the database
     
 ## 2024-06-12 Meyer
 ### Plan
@@ -139,6 +140,7 @@
     - K.A.: read cut out object with DataManager, and make it explorable
     - A.D.: nice result screen in separate scene in 3d, based on data of DataManager; remove old result screen from main scene
     - nice chart in new scene in different prefab, data from DataManager
+    - if time: show information, how accurate the Degenerated tissue was removed
 
 ### Actual
 
