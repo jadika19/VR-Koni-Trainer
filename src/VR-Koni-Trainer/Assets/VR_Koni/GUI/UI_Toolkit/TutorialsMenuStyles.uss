@@ -17,46 +17,10 @@
     -unity-font-style: bold;
 }
 
-.button {
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 1px;
-    border-left-width: 1px;
-    border-left-color: rgb(38, 38, 38);
-    border-right-color: rgb(38, 38, 38);
-    border-top-color: rgb(38, 38, 38);
-    border-bottom-color: rgb(38, 38, 38);
-    font-size: 18px;
-}
-
 .main-panel-title {
     font-size: 26px;
     color: rgb(255, 255, 255);
     -unity-font-style: bold;
-}
-
-.tab-buttons {
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
-    font-size: 18px;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-left-color: rgb(38, 38, 38);
-    border-right-color: rgb(38, 38, 38);
-    border-top-color: rgb(38, 38, 38);
-    border-bottom-color: rgb(38, 38, 38);
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 10px;
-    padding-left: 10px;
 }
 
 .tab-content-text {
@@ -80,4 +44,24 @@
 .tab-content {
     margin-top: 20px;
     margin-bottom: 0;
+}
+
+.card-title {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.card-text {
+    flex-wrap: nowrap;
+    flex-grow: 1;
+    width: auto;
+    overflow: visible;
+    text-overflow: clip;
+    position: relative;
+}
+
+.card-image {
+    width: 100px;
+    background-image: url('project://database/Assets/FloatGrids/Design%20System/Customization/Icons/icon_image.png?fileID=2800000&guid=e14b16be7a0d4406db197d7f4e46aa9f&type=3#icon_image');
 }
