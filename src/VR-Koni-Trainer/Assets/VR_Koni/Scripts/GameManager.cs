@@ -35,6 +35,8 @@ namespace VR_Koni
             // TODO: Change to Select Screen when further in development
             UpdateGameState(GameState.Operation);
 
+            CuttingAndGeneration.OnVictory += UpdateGameState;
+            
             ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
 
             Timer.OnTimeChange += ReceiveCuttingTime;
@@ -44,7 +46,9 @@ namespace VR_Koni
 
         private void OnDisable()
         {
-            ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
+            CuttingAndGeneration.OnVictory -= UpdateGameState;
+            
+            ElectroSnareVR.onChangingState += ReceiveCuttingCondition;  // should be -= ?
 
             Timer.OnTimeChange -= ReceiveCuttingTime;
         }
@@ -54,15 +58,15 @@ namespace VR_Koni
             OnGameStateChanged?.Invoke(newState);
         }
 
-        // TODO: extend functionality or conditions for loosing state
+        // TODO: extend functionality or conditions for loosing state and reenable
         /// <summary>
         /// Touching the speculum or vagina with the activated (i.e., energized) wire loop.
         /// </summary>
         /// <param name="cuttingState"></param>
         private static void ReceiveCuttingCondition(ElectroSnareVR.CuttingState cuttingState)
         {
-            if (cuttingState == ElectroSnareVR.CuttingState.CancerTissue)
-                UpdateGameState(GameState.Loose);
+            /* if (cuttingState == ElectroSnareVR.CuttingState.CancerTissue)
+                UpdateGameState(GameState.Loose); */
         }
 
         /// <summary>
