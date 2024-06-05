@@ -12,6 +12,7 @@ using VR_Koni.ElectroSnare;
 
 using Unity.Profiling;
 using System.Globalization;
+using VR_Koni;
 
 /// <summary>
 /// This script is used to cut the cervix and generate two new objects.
@@ -28,6 +29,10 @@ public class ListWrapper<T>
 
 public class CuttingAndGeneration : MonoBehaviour
 {
+    // Event invoked after Surgery is successfully finished
+    public delegate void Victory(GameManager.GameState newState);
+    public static event Victory OnVictory;
+    
     [FormerlySerializedAs("elektroschlingeVR")] public ElectroSnareVR electroSnareVR;
     public ComputeShader dilationShader;
     public ComputeShader erosionShader;
@@ -560,8 +565,8 @@ public class CuttingAndGeneration : MonoBehaviour
         
         yield return null;
     }
-    
-   
+
+
     // Start routine after event call onCutting
     private void StartMainCuttingAndGeneration(bool cuttingInput)
     {
@@ -2224,6 +2229,9 @@ public class CuttingAndGeneration : MonoBehaviour
         // set as child
         cancerCutout.transform.SetParent(cancerCellsObject.transform);
         cervixCutout.transform.SetParent(cervixObject.transform);
+        
+        if (OnVictory != null)
+            OnVictory(GameManager.GameState.Victory);
     }
     
     
