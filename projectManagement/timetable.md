@@ -109,17 +109,57 @@
 - show the progress of your team on the running version within the dev or main branch
 - work together
 - present the progress
+### Decisions
+- UI
+    - everything implemented new to be used without vr, i.e. in 2d, will use the **UI Toolkit**; Niklas will create the corresponding css file
+        - reasons: Unity seems to force UI Toolkit as the future and single UI; UI Toolkit makes it easy to scale fonts and UI
+    - 3d/vr UI implementation will be based on the **current VR template**
+- in each team there is one person able and responsible for merge; whoever merges or plans to merge informs the others using discord; merge as often as possible into main.
+- pre surgery
+    - each tutorial will be implemented within a separate scene
+- post surgery
+    - everything of the post surgery part will be implemented in an own scnene
+- surgery
+    - discuss with Würzburg, if the cut out object should be available after the op
+    
+## 2024-06-12 Meyer
+### Plan
+- pre surgery
+    - 2d ui in ui toolkit implemented
+        - overview tutorial
+        - introductional videos how to set up vr exist and are included into a tutorial
+    - 3d tutorial implemented
+- surgery
+    - docu, learnings, make it easyer for the next team to get into the surgery part
+    - use DataManager stores the cut out object (either binary or json, binary preferred)
+    - verify, all data of the cutting is written to db
+    - # 269 (fix surgery does not end properly), # 257 (implement pause and start with controller), # 213 (fix double snare), # 270 (missing parts in cut out, not as accurate as it should be), # 115 (Ray was visible in surgery, although it should not be)
+    - maybe: adjust height of seating
+- post surgery
+    - K.A.: read cut out object with DataManager, and make it explorable
+    - A.D.: nice result screen in separate scene in 3d, based on data of DataManager; remove old result screen from main scene
+    - nice chart in new scene in different prefab, data from DataManager
 
-## 2024-06-12 Meyer/Trapp Interim Presentation
-Every team shows a version which realizes major parts of their goal.
+### Actual
+
+
+
+## 2024-06-19 Meyer/Trapp Interim Presentation
+- For Each Team (about 5-8 min): One person briefly presents within the running application on main-branch, what you as a team have achieved. In addition present (1 slide) how you have worked together 
+on what in the past few weeks. For example, you can enter in a timeline who worked with whom on what and what the result was each time.
+
+- Individual Presentations: Each person presents individually what they did to move the project forward, being as specific as possible. We don't want wild clicking around in Unity or marketing babble, 
+but a proper presentation in which you briefly and clearly say what you have to say, about 6 min.
+
+- Hint: Use google or another collaborative tool to create one presentation per team or one for all together, so we do not need to switch notebooks too often.
+
+### Timetable
+- 10:15: Set up VR, presentation.
+- 10:25: Presentations ((13 students + 3 teams)*6 + 15 min break)
+- 13:10: Discuss ToDos
 
 ## ???
 3 students + 1 prof present and test the application in Würzburg.
-
-## 2024-06-19 Trapp
-- show the progress of your team on the running version within the dev or main branch
-- work together
-- present the progress
 
 ## 2024-06-26 Meyer
 - show the progress of your team on the running version within the dev or main branch
