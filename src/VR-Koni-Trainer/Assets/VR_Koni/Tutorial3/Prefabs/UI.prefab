@@ -29,7 +29,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3054394161541062885}
+  - {fileID: 8775337052132245188}
+  - {fileID: 2949213403351364431}
+  - {fileID: 8962917532002699283}
   m_Father: {fileID: 3410577143548439431}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &574359971850400492
@@ -64,9 +66,40 @@ Transform:
   - {fileID: 4113486532883956171}
   - {fileID: 6459686966367681857}
   - {fileID: 2381871395362200588}
-  - {fileID: 3721502845763823720}
   m_Father: {fileID: 2560873463774890919}
   m_LocalEulerAnglesHint: {x: 0, y: 80, z: 0}
+--- !u!1 &1527450950025509269
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3921134335308136762}
+  m_Layer: 0
+  m_Name: Task3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3921134335308136762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527450950025509269}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 199922935482964566}
+  m_Father: {fileID: 6459686966367681857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2208318808562098756
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,7 +130,41 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7155913963411878184}
+  - {fileID: 4260307384392568256}
+  - {fileID: 3921134335308136762}
   m_Father: {fileID: 3410577143548439431}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2627230229796363878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2949213403351364431}
+  m_Layer: 0
+  m_Name: Task2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &2949213403351364431
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2627230229796363878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1540694798584368256}
+  m_Father: {fileID: 2381871395362200588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4217063081777153268
 GameObject:
@@ -131,7 +198,7 @@ Transform:
   - {fileID: 3410577143548439431}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &5527851316759474235
+--- !u!1 &5171307385467474379
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -139,29 +206,29 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3721502845763823720}
+  - component: {fileID: 8775337052132245188}
   m_Layer: 0
-  m_Name: Lesson4
+  m_Name: Task1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &3721502845763823720
+  m_IsActive: 1
+--- !u!4 &8775337052132245188
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5527851316759474235}
+  m_GameObject: {fileID: 5171307385467474379}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 71.78768, y: 32.269566, z: 94.148605}
-  m_LocalScale: {x: 50, y: 50, z: 50}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8649199679889408266}
-  m_Father: {fileID: 3410577143548439431}
+  - {fileID: 3054394161541062885}
+  m_Father: {fileID: 2381871395362200588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5870240733783211576
 GameObject:
@@ -227,6 +294,38 @@ Transform:
   - {fileID: 4561017807970366826}
   m_Father: {fileID: 6459686966367681857}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6771860831759301832
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8962917532002699283}
+  m_Layer: 0
+  m_Name: Task3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &8962917532002699283
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6771860831759301832}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1357910544426067993}
+  m_Father: {fileID: 2381871395362200588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8539149977541478149
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,107 +358,63 @@ Transform:
   - {fileID: 8349064559984713362}
   m_Father: {fileID: 3410577143548439431}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &4441249769120002750
+--- !u!1 &9050835937884168311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4260307384392568256}
+  m_Layer: 0
+  m_Name: Task2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &4260307384392568256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9050835937884168311}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4364702765396316281}
+  m_Father: {fileID: 6459686966367681857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &5146515633134873058
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3721502845763823720}
+    m_TransformParent: {fileID: 3921134335308136762}
     m_Modifications:
-    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+    - target: {fileID: 2718686502752247720, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
-      propertyPath: m_Name
-      value: BasicUISetup
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.0158
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.0158
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.0158
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.w
+      propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
---- !u!4 &8649199679889408266 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-    type: 3}
-  m_PrefabInstance: {fileID: 4441249769120002750}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &8055038833634005841
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2381871395362200588}
-    m_Modifications:
     - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_Name
       value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Zum Aktivieren der Schlinge dr\xFCckt man den Hinteren oder oberen
+        Knopf am Controller. Eine \r\nErkl\xE4rung welcher Knopf genau gemeint ist,
+        siehst du an der Wand rechts von dir. Solange die \r\nSchlinge aktiv ist,
+        ert\xF6nt ein Piepston."
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
@@ -426,6 +481,336 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: ' Handhabung der Schlinge'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: 'Lektion 2: Handhabung der Schlinge
+
+
+'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
+--- !u!4 &199922935482964566 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 5146515633134873058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5822021458036801332
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2949213403351364431}
+    m_Modifications:
+    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_Name
+      value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Um mit der Tiefenwahrnehmung vertraut zu werden, versuchen Sie nun
+        die verschiedenen\r\nFr\xFCchte auf der Liege zu greifen."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.78999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: Aufgabenbeschreibung
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Lektion 3: Bewegung in VR \xFCben"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
+--- !u!4 &1540694798584368256 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 5822021458036801332}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6301125323313388461
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8962917532002699283}
+    m_Modifications:
+    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_Name
+      value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Vor der Liege befindet sich jetzt ein Fenster mit einer Vergr\xF6\xDFerung
+        des Apfels. Versuchen Sie\r\nnoch einmal den Apfel zu greifen und schauen
+        Sie dabei diesmal nur das Vergr\xF6\xDFerungsfenster"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.78999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: Aufgabenbeschreibung
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Lektion 3: Bewegung in VR \xFCben"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
+--- !u!4 &1357910544426067993 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 6301125323313388461}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8055038833634005841
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8775337052132245188}
+    m_Modifications:
+    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_Name
+      value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Um die Schlinge zu Rotieren, bewegt man den Tumbstick des Controllers.
+        Eine Bild, das den \r\nThumbstick zeigt, befindet sich an der Wand rechts
+        von dir. Au\xDFerdem k\xF6nnen Sie Ihre Hand \r\ndrehen, um die Haltung anzupassen"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.78999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: Aufgabenbeschreibung
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Lektion 3: Bewegung in VR \xFCben"
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -436,6 +821,115 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
     type: 3}
   m_PrefabInstance: {fileID: 8055038833634005841}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8734967189008360397
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4260307384392568256}
+    m_Modifications:
+    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_Name
+      value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Lassen Sie die Schlinge los, indem Sie auch den Controller in Ihrer
+        Hand loslassen. Die \r\nSchlinge bewegt sich zu ihrem Platz auf dem Tisch
+        zur\xFCck, wenn sie nicht gehalten wird."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.78999996
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.7899999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: ' Handhabung der Schlinge'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: 'Lektion 2: Handhabung der Schlinge
+
+
+'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
+--- !u!4 &4364702765396316281 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 8734967189008360397}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8854536382242621150
 PrefabInstance:
@@ -450,6 +944,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicUISetup
       objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Um die Handhabung der Schlinge zu \xFCben, greifen Sie zun\xE4chst
+        die Schlinge. F\xFChren Sie dazu \r\nIhre Hand zu der auf dem Tisch liegenden
+        Schlinge und greifen Sie den Controller mit Ihrer\r\nHand. Wenn alles funktioniert
+        hat, k\xF6nnen Sie nun die Schlinge bewegen, indem Sie den \r\nController
+        weiterhin halten und durch den Raum vor sich bewegen."
+      objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -514,6 +1017,19 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: ' Handhabung der Schlinge'
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: 'Lektion 2: Handhabung der Schlinge
+
+
+'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
