@@ -1513,7 +1513,7 @@ GameObject:
   - component: {fileID: 1764779663445303973}
   - component: {fileID: 8982028193665602855}
   m_Layer: 0
-  m_Name: NextLecture
+  m_Name: NextLesson
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2269,7 +2269,7 @@ GameObject:
   - component: {fileID: 2460913495225093512}
   - component: {fileID: 4246541989037362751}
   m_Layer: 0
-  m_Name: EndLectureButton
+  m_Name: EndLessonButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

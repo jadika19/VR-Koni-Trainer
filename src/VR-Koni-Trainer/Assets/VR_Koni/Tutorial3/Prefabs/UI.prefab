@@ -398,6 +398,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3921134335308136762}
     m_Modifications:
+    - target: {fileID: 430675922582530220, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2718686502752247720, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_IsActive
@@ -589,6 +594,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5181725980230552496, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_text
@@ -598,6 +608,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_text
       value: "Lektion 3: Bewegung in VR \xFCben"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8505679387317625369, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -618,6 +633,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8962917532002699283}
     m_Modifications:
+    - target: {fileID: 430675922582530220, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_Name
@@ -801,6 +821,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5181725980230552496, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_text
@@ -810,6 +835,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_text
       value: "Lektion 3: Bewegung in VR \xFCben"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575048683567570998, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8505679387317625369, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -907,6 +942,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5181725980230552496, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_text
@@ -919,6 +959,11 @@ PrefabInstance:
 
 
 '
+      objectReference: {fileID: 0}
+    - target: {fileID: 8505679387317625369, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1018,6 +1063,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5181725980230552496, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_text
@@ -1030,6 +1080,16 @@ PrefabInstance:
 
 
 '
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575048683567570998, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8505679387317625369, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
