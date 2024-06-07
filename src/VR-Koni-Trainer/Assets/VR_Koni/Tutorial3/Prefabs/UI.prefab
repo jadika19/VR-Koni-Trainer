@@ -59,9 +59,9 @@ Transform:
   m_GameObject: {fileID: 574359971850400492}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.6427876, z: 0, w: 0.7660445}
-  m_LocalPosition: {x: 71.3, y: 28, z: 100}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 1.483, y: 0.746, z: 2.09}
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4113486532883956171}
   - {fileID: 6459686966367681857}
@@ -78,12 +78,12 @@ GameObject:
   m_Component:
   - component: {fileID: 3921134335308136762}
   m_Layer: 0
-  m_Name: Task3
+  m_Name: Task2.3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3921134335308136762
 Transform:
   m_ObjectHideFlags: 0
@@ -144,7 +144,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2949213403351364431}
   m_Layer: 0
-  m_Name: Task2
+  m_Name: Task3.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -192,10 +192,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3410577143548439431}
+  - {fileID: 367974586572108848}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5171307385467474379
@@ -208,7 +209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8775337052132245188}
   m_Layer: 0
-  m_Name: Task1
+  m_Name: Task3.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -240,7 +241,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8349064559984713362}
   m_Layer: 0
-  m_Name: Task1
+  m_Name: Task1.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -259,7 +260,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4286368268466722062}
+  - {fileID: 627945212407364478}
   m_Father: {fileID: 4113486532883956171}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6320676324702529858
@@ -272,12 +273,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7155913963411878184}
   m_Layer: 0
-  m_Name: Task1
+  m_Name: Task2.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7155913963411878184
 Transform:
   m_ObjectHideFlags: 0
@@ -304,7 +305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8962917532002699283}
   m_Layer: 0
-  m_Name: Task3
+  m_Name: Task3.3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -368,7 +369,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4260307384392568256}
   m_Layer: 0
-  m_Name: Task2
+  m_Name: Task2.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -390,6 +391,115 @@ Transform:
   - {fileID: 4364702765396316281}
   m_Father: {fileID: 6459686966367681857}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2033452559857924877
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2560873463774890919}
+    m_Modifications:
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[0].stepObject
+      value: 
+      objectReference: {fileID: 5870240733783211576}
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[1].stepObject
+      value: 
+      objectReference: {fileID: 6320676324702529858}
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[2].stepObject
+      value: 
+      objectReference: {fileID: 9050835937884168311}
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[3].stepObject
+      value: 
+      objectReference: {fileID: 1527450950025509269}
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[4].stepObject
+      value: 
+      objectReference: {fileID: 5171307385467474379}
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[5].stepObject
+      value: 
+      objectReference: {fileID: 2627230229796363878}
+    - target: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_StepList.Array.data[6].stepObject
+      value: 
+      objectReference: {fileID: 6771860831759301832}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5111088873632399912, guid: 011670238cb367a4287aa3618dd3a15d,
+        type: 3}
+      propertyPath: m_Name
+      value: StepManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 011670238cb367a4287aa3618dd3a15d, type: 3}
+--- !u!4 &367974586572108848 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1811301076783124285, guid: 011670238cb367a4287aa3618dd3a15d,
+    type: 3}
+  m_PrefabInstance: {fileID: 2033452559857924877}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5146515633134873058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -486,10 +596,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5145923651902288991, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "N\xE4chste Lektion\n"
+      objectReference: {fileID: 0}
     - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_text
       value: ' Handhabung der Schlinge'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5898453267049874206, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "N\xE4chste Lektion"
       objectReference: {fileID: 0}
     - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
@@ -509,6 +629,102 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
     type: 3}
   m_PrefabInstance: {fileID: 5146515633134873058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5556514764846745802
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8349064559984713362}
+    m_Modifications:
+    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_Name
+      value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "Machen Sie sich mit der Orientierung im VR-Raum vertraut. Sehen Sie
+        sich daf\xFCr im Raum um. \r\nDies tuen Sie, indem Sie den Kopf bewegen.
+        \r\nBewegen k\xF6nnen Sie sich, indem Sie sich auch in echt bewegen."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5898453267049874206, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "N\xE4chste Lektion"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: 'Lektion 1: Umschauen und zurechtfinden'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575048683567570998, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
+--- !u!4 &627945212407364478 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+    type: 3}
+  m_PrefabInstance: {fileID: 5556514764846745802}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5822021458036801332
 PrefabInstance:
@@ -715,10 +931,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5145923651902288991, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "N\xE4chste Lektion"
+      objectReference: {fileID: 0}
     - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
       propertyPath: m_text
       value: Aufgabenbeschreibung
+      objectReference: {fileID: 0}
+    - target: {fileID: 5898453267049874206, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
+        type: 3}
+      propertyPath: m_text
+      value: "N\xE4chste Lektion"
       objectReference: {fileID: 0}
     - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
         type: 3}
@@ -1101,115 +1327,4 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
     type: 3}
   m_PrefabInstance: {fileID: 8854536382242621150}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &9139599490865620666
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8349064559984713362}
-    m_Modifications:
-    - target: {fileID: 4581544332529218201, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_Name
-      value: BasicUISetup
-      objectReference: {fileID: 0}
-    - target: {fileID: 4587762553253722710, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_text
-      value: "Machen Sie sich mit der Orientierung im VR-Raum vertraut. Sehen Sie
-        sich daf\xFCr im Raum um. \r\nDies tuen Sie, indem Sie den Kopf bewegen.
-        \r\nBewegen k\xF6nnen Sie sich, indem Sie sich auch in echt bewegen."
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.78999996
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.78999996
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.78999996
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5573619370991267432, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_text
-      value: Umschauen und zurechtfinden
-      objectReference: {fileID: 0}
-    - target: {fileID: 6195295108964868276, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_text
-      value: "Lektion 1: Durchf\xFChrung der Simulation"
-      objectReference: {fileID: 0}
-    - target: {fileID: 7575048683567570998, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 75fa0d3edb0920c4b8c46357cf5754e6, type: 3}
---- !u!4 &4286368268466722062 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 75fa0d3edb0920c4b8c46357cf5754e6,
-    type: 3}
-  m_PrefabInstance: {fileID: 9139599490865620666}
   m_PrefabAsset: {fileID: 0}
