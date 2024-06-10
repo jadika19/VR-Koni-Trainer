@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/statistics_tutorial.uss?fileID=7433441132597879392&amp;guid=5d47ac73a9f96a34e9bd3cf353c39f8e&amp;type=3#statistics_tutorial" />
+    <ui:VisualElement name="Screen" style="flex-grow: 1;">
+        <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
+            <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: column; height: 100%; flex-shrink: 0; width: 80%; margin-right: 5%;">
+                <ui:VisualElement name="MainPanel" class="main-panel" style="flex-grow: 0; flex-shrink: 0; height: 90%; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px;">
+                    <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+                    <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
+                        <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="BottomPanel" class="bottom-panel" style="flex-grow: 0; flex-shrink: 0; height: 10%; flex-direction: row; justify-content: space-between; margin-bottom: 0; margin-top: 1%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
+                    <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" />
+                    <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Sidepanel" class="side-panel" style="flex-grow: 0; flex-shrink: 0; width: 20%; border-top-left-radius: 26px; border-top-right-radius: 26px; border-bottom-right-radius: 26px; border-bottom-left-radius: 26px; background-color: rgb(0, 0, 0); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; height: 90%;">
+                <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; height: 10%; border-bottom-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
+                <ui:Label tabindex="-1" text="Status:" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
+                <ui:VisualElement style="flex-grow: 1;">
+                    <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+                </ui:VisualElement>
+                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
