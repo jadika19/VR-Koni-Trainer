@@ -70,3 +70,8 @@
 
 .text-titel {
 }
+
+.text-body {
+    font-size: 24px;
+    white-space: normal;
+}
