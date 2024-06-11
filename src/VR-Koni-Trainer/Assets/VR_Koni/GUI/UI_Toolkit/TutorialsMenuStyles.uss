@@ -59,6 +59,8 @@
     overflow: visible;
     text-overflow: clip;
     position: relative;
+    white-space: normal;
+    font-size: 12px;
 }
 
 .card-image {
