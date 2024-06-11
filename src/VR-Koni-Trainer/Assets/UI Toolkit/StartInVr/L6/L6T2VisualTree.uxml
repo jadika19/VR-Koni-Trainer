@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StartInVr/L6/L6T2.uss?fileID=7433441132597879392&amp;guid=d300bbd5d2d900d41bca7411bcfbaf34&amp;type=3#L6T2" />
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="main-content" class="main-content">
+            <ui:VisualElement name="main-panel" class="main-panel">
+                <ui:VisualElement name="header" class="header">
+                    <ui:Label text="Lektion 6: VR verstehen" />
+                </ui:VisualElement>
+                <ui:VisualElement name="description-box" class="description-box">
+                    <ui:Label text="Schauen Sie sich im VR um. Bewegen Sie sich leicht , aber seien Sie vorsichtig, dass Sie nicht versehentlich über Hindernisse stolpern. Achten Sie auch auf das Kabel über das die VR Brille verbunden ist." class="description-text" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="side-panel" class="side-panel">
+                <ui:Label text="Status:" class="status-title" />
+                <ui:Label text="nicht abgeschlossen" class="status-text" />
+                <ui:VisualElement class="spacer" />
+                <ui:Button text="Zur Lektionsübersicht" name="lessonOverviewButton" class="lessonOverviewButton" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="navigation-bar" class="navigation-bar">
+            <ui:Button text="← Previous Task" name="previousTaskButton" class="nav-button" />
+            <ui:Button text="Next Task →" name="nextTaskButton" class="nav-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

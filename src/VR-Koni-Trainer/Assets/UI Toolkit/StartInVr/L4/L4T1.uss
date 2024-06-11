@@ -1,0 +1,131 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.main-panel {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    width: 70%;
+    margin-right: 10px;
+    flex-grow: 0;
+}
+
+.header {
+    font-size: 25px;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.video-container {
+    width: 370px;
+    height: 370px;
+    align-self: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.video-image {
+    -unity-text-align: upper-center;
+    align-self: center;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-shrink: 1;
+    flex-grow: 0;
+    object-fit: cover;
+}
+
+.description-box {
+    background-color: #2D2D2D;
+    padding: 10px;
+    border-radius: 5px;
+    height: 100%;
+    width: 100%;
+    flex-grow: 0;
+}
+
+.description-text{
+    white-space: normal;
+}
+
+.side-panel {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.status-title {
+    font-weight: bold;
+}
+
+.status-text {
+    margin-top: 6px;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.lessonOverviewButton {
+    width: 180px;
+    height: 60px;
+    background-color: #1E1E1E;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    align-self: center;
+}
+
+.navigation-bar {
+    flex-direction: row;
+    align-self: flex-start;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 70%;
+    padding: 10px;
+    background-color: black;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.nav-button {
+    width: 180px;
+    height: 60px;
+    background-color: rgb(30, 30, 30);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
