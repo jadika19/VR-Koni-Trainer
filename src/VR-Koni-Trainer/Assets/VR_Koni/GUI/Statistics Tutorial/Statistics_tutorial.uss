@@ -1,15 +1,23 @@
+.lesson {
+    height: 100%;
+}
+
 .main-panel {
     background-color: rgb(0, 0, 0);
     border-top-left-radius: 26px;
     border-top-right-radius: 26px;
     border-bottom-right-radius: 26px;
     border-bottom-left-radius: 26px;
-    margin-left: 20px;
+    margin-left: 0;
     padding-top: 0;
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
     color: rgb(255, 255, 255);
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 10px;
+    height: 90%;
 }
 
 .ui {
@@ -34,6 +42,10 @@
     border-top-right-radius: 26px;
     border-bottom-right-radius: 26px;
     border-bottom-left-radius: 26px;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 10px;
+    align-self: auto;
 }
 
 .button {
@@ -66,12 +78,14 @@
     border-bottom-right-radius: 26px;
     border-bottom-left-radius: 26px;
     background-color: rgb(26, 26, 26);
+    height: 100%;
 }
 
 .text-titel {
 }
 
 .text-body {
-    font-size: 24px;
+    font-size: 20px;
     white-space: normal;
+    height: auto;
 }
