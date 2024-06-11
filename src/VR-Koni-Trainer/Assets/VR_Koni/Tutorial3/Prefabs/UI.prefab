@@ -590,6 +590,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2033452559857924877}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1375921385886818201 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1089879226193355924, guid: 011670238cb367a4287aa3618dd3a15d,
+    type: 3}
+  m_PrefabInstance: {fileID: 2033452559857924877}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fa6cb2ac022c1d4a8c7562da9698221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2599983070518958332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -675,16 +687,62 @@ PrefabInstance:
         sich daf\xFCr im Raum um. \r\nDies tuen Sie, indem Sie den Kopf bewegen.
         \r\nBewegen k\xF6nnen Sie sich, indem Sie sich auch in echt bewegen."
       objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 30432723185346534}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6668435237349019023, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_text
       value: "N\xE4chste Lektion"
       objectReference: {fileID: 0}
+    - target: {fileID: 7484821725218955071, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1375921385886818201}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 032e1f49e5c2c984c8409cea643e2f99, type: 3}
+--- !u!1 &30432723185346534 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2628097451827756826, guid: 032e1f49e5c2c984c8409cea643e2f99,
+    type: 3}
+  m_PrefabInstance: {fileID: 2599983070518958332}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7043245783182355272 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,

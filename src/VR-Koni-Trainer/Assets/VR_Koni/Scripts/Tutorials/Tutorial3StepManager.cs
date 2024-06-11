@@ -20,15 +20,36 @@ public class Tutorial3StepManager : MonoBehaviour
 
     public void Next()
     {
+
+        print("NEXT");
         m_StepList[m_CurrentStepIndex].stepObject.SetActive(false);
+        print(m_CurrentStepIndex + "set inactive");
         m_CurrentStepIndex = (m_CurrentStepIndex + 1) % m_StepList.Count;
         m_StepList[m_CurrentStepIndex].stepObject.SetActive(true);
+        print(m_CurrentStepIndex + "set active");
+
     }
     
     public void Previous()
     {
+
+        print("NEXT");
         m_StepList[m_CurrentStepIndex].stepObject.SetActive(false);
+        print(m_CurrentStepIndex + "set inactive");
+        m_CurrentStepIndex = (m_CurrentStepIndex + 1) % m_StepList.Count;
+        m_StepList[m_CurrentStepIndex].stepObject.SetActive(true);
+        print(m_CurrentStepIndex + "set active");
+
+    }
+    /*
+    public void Previous()
+    {
+        print("NEXT");
+        m_StepList[m_CurrentStepIndex].stepObject.SetActive(false);    
+        print(m_CurrentStepIndex + "set inactive");
         m_CurrentStepIndex = (m_CurrentStepIndex - 1) % m_StepList.Count;
         m_StepList[m_CurrentStepIndex].stepObject.SetActive(true);
+        print(m_CurrentStepIndex + "set active");
     }
+    */
 }
