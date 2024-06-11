@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/statistics_tutorial.uss?fileID=7433441132597879392&amp;guid=5d47ac73a9f96a34e9bd3cf353c39f8e&amp;type=3#statistics_tutorial" />
+    <Style src="project://database/Assets/VR_Koni/GUI/Statistics%20Tutorial/TutorialsButtons.uss?fileID=7433441132597879392&amp;guid=9ab1702c1f7adb64e9c1c9e639d40dae&amp;type=3#TutorialsButtons" />
+    <Style src="project://database/Assets/VR_Koni/GUI/Statistics%20Tutorial/Statistics_tutorial.uss?fileID=7433441132597879392&amp;guid=1dd7b57cafba7e64ca99d73a3b905964&amp;type=3#Statistics_tutorial" />
     <ui:VisualElement name="Screen" style="flex-grow: 1;">
         <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
             <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: column; height: 100%; flex-shrink: 0; width: 80%; margin-right: 5%;">
@@ -53,9 +54,9 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomPanel" class="bottom-panel" style="flex-grow: 0; flex-shrink: 0; height: 10%; flex-direction: row; justify-content: space-between; margin-bottom: 0; margin-top: 1%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
-                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLesson" class="button" />
-                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLesson" class="button" />
-                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorial" class="button" style="display: none;" />
+                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLesson" class="button button-bottom-panel" />
+                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLesson" class="button button-bottom-panel" />
+                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorial" class="button button-bottom-panel" style="display: none;" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="Sidepanel" class="side-panel" style="flex-grow: 0; flex-shrink: 0; width: 20%; border-top-left-radius: 26px; border-top-right-radius: 26px; border-bottom-right-radius: 26px; border-bottom-left-radius: 26px; background-color: rgb(0, 0, 0); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; height: 90%;">
@@ -64,7 +65,7 @@
                 <ui:VisualElement style="flex-grow: 1;">
                     <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" />
                 </ui:VisualElement>
-                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button" />
+                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button button-bottom-panel" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
