@@ -1,0 +1,89 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent;
+}
+
+.header {
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background-color: black;
+    color: white;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    flex-grow: 1;
+}
+
+.main-panel {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    width: 70%;
+    margin-right: 10px;
+}
+
+.side-panel {
+    background-color: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.status-title {
+    font-weight: bold;
+}
+
+.status-text {
+    margin-top: 6px; /* Ensures a 6px gap between the status title and text */
+}
+
+.spacer {
+    flex-grow: 1; /* Ensures the spacer takes up the remaining space, pushing the button to the bottom */
+}
+
+.description-box {
+    background-color: #2D2D2D;
+    padding: 10px;
+    border-radius: 5px;
+    flex-grow: 1;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%; /* Same width as the main panel */
+    padding: 10px;
+    background-color: black;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.nav-button {
+    width: 180px;
+    height: 60px;
+    background-color: #1E1E1E;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}

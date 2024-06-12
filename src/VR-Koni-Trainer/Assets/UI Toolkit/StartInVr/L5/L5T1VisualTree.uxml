@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StartInVr/L5/L5T1.uss?fileID=7433441132597879392&amp;guid=4f218c3bcbc0752418e0cad5a7244995&amp;type=3#L5T1" />
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="main-content" class="main-content">
+            <ui:VisualElement name="main-panel" class="main-panel">
+                <ui:VisualElement name="header" class="header">
+                    <ui:Label name="title" text="Lektion 5: Handhabung der Coontroller" />
+                </ui:VisualElement>
+                <ui:VisualElement name="video-container" class="video-container">
+                    <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);" />
+                </ui:VisualElement>
+                <ui:VisualElement name="description-box" class="description-box">
+                    <ui:Label text="Suchen Sie den Entriegelungsknopf für die Schlaufe am Griff und drücken Sie, darauf, um die Handschlaufe zu öffnen. Legen Sie die Handschlaufe um und ziehen Sie zu. Nun sollte der Controller nicht runterfallen selbst, wenn Sie den Controller versehentlich loslassen." class="description-text" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="side-panel" class="side-panel">
+                <ui:Label text="Status:" class="status-title" />
+                <ui:Label text="nicht abgeschlossen" class="status-text" />
+                <ui:VisualElement class="spacer" />
+                <ui:Button text="Zur Lektionsübersicht" name="lessonOverviewButton" class="lessonOverviewButton" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="navigation-bar" class="navigation-bar">
+            <ui:Button text="Next Task →" name="nextTaskButton" class="nav-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

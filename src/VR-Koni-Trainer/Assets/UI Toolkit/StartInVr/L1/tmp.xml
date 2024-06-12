@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StartInVRL1T2.uss?fileID=7433441132597879392&amp;guid=8ba720fb03da9294fb585ea2d7e28c85&amp;type=3#StartInVRL1T2" />
+    <ui:VisualElement class="root" style="align-self: center;">
+        <ui:VisualElement class="main-panel" style="height: 618px; width: 938px;">
+            <ui:VisualElement class="header">
+                <ui:Label text="Lektion 1: VR-Ausrüstung vorbereiten" style="font-size: 20px;" />
+                <ui:Label text="Aufgabenbeschreibung" class="description-title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="main-content">
+                <ui:VisualElement class="description-box">
+                    <ui:Label text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen ist." class="description-text" style="white-space: normal;" />
+                </ui:VisualElement>
+                <ui:VisualElement class="side-panel" style="justify-content: flex-start; height: auto;">
+                    <ui:Label text="Status:" class="status-title" />
+                    <ui:Label text="nicht abgeschlossen" class="status-text" />
+                    <ui:VisualElement class="spacer" />
+                    <ui:Button text="Zur Lektionsübersicht" name="lessonOverviewButton" class="bottom-button" style="align-self: center;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="footer" style="height: auto; flex-direction: row; align-self: auto; justify-content: flex-end; padding-right: 0; padding-left: 0; flex-shrink: 0; flex-wrap: nowrap; -unity-text-align: middle-left; align-items: center; width: 685px;">
+                <ui:Button text="Next Task →" name="nextTaskButton" class="nav-button nav-button-right" style="flex-direction: row; flex-basis: auto; left: auto; justify-content: flex-start; align-self: center; margin-right: 0;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

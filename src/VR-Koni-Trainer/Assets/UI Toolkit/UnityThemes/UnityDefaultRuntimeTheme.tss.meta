@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: 932f7c290595f4d4c9afa6fc67b5913f
+=======
+guid: bdfa25e8dba63bb4ba73546768d5e4ea
+>>>>>>> 300-tutorial-start-in-vr
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}

@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/StartInVr/L1/StartInVRL1T2.uss?fileID=7433441132597879392&amp;guid=8ba720fb03da9294fb585ea2d7e28c85&amp;type=3#StartInVRL1T2" />
+    <ui:VisualElement name="root" class="root">
+        <ui:VisualElement name="main-content" class="main-content">
+            <ui:VisualElement name="main-panel" class="main-panel">
+                <ui:VisualElement name="header" class="header">
+                    <ui:Label text="Lektion 1: VR-Ausrüstung vorbereiten" />
+                </ui:VisualElement>
+                <ui:VisualElement name="description-box" class="description-box">
+                    <ui:Label text="Stellen Sie sicher, dass der Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." class="description-text" style="flex-grow: 1;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="side-panel" class="side-panel">
+                <ui:Label text="Status:" class="status-title" />
+                <ui:Label text="nicht abgeschlossen" class="status-text" />
+                <ui:VisualElement class="spacer" />
+                <ui:Button text="Zur Lektionsübersicht" name="lessonOverviewButton" class="lessonOverviewButton" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="navigation-bar" class="navigation-bar">
+            <ui:Button text="← Previous Task" name="previousTaskButton" class="nav-button" />
+            <ui:Button text="Lektion beenden" name="endLessonButton" class="nav-button" />
+            <ui:Button text="Next Task →" name="nextTaskButton" class="nav-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
