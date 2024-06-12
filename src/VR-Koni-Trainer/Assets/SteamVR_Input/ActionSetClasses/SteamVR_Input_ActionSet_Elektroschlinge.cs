@@ -32,13 +32,5 @@ namespace Valve.VR
                 return SteamVR_Actions.elektroschlinge_SnareMove;
             }
         }
-        
-        public virtual SteamVR_Action_Boolean OpenPauseMenu
-        {
-            get
-            {
-                return SteamVR_Actions.elektroschlinge_OpenPauseMenu;
-            }
-        }
     }
 }

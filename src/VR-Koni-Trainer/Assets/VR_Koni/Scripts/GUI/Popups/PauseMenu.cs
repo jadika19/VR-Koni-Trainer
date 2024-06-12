@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Valve.VR;
+using System;
 
 namespace VR_Koni.GUI.Popups
 {
@@ -12,8 +13,8 @@ namespace VR_Koni.GUI.Popups
         [SerializeField] private Slider sliderVolume;
         [SerializeField] private Button buttonBackTo3DMenu;
 
-        private static readonly SteamVR_Action_Boolean openMenuButton = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("elektroschlinge", "OpenPauseMenu");
-        private static readonly List<PauseMenu> pauseMenus = new();
+        [NonSerialized] public SteamVR_Action_Boolean openMenuButton = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("default", "OpenPauseMenu");
+        private List<PauseMenu> pauseMenus = new();
 
         private void OnEnable() => pauseMenus.Add(this);
         private void OnDisable() => pauseMenus.Remove(this);
@@ -34,7 +35,9 @@ namespace VR_Koni.GUI.Popups
             if (!GUIManager.InsideVR) return;
 
             if (Input.GetKeyDown(KeyCode.Escape) || openMenuButton.state)
+            {
                 pauseMenus.ForEach((menu) => menu.ShowMenu());
+            }
         }
 
         private static void SetVolume(float value)
