@@ -131,7 +131,7 @@
         - introductional videos how to set up vr exist and are included into a tutorial
     - 3d tutorial implemented
 - surgery
-    - docu, learnings, make it easyer for the next team to get into the surgery part
+    - docu, learnings, make it easier for the next team to get into the surgery part
     - use DataManager stores the cut out object (either binary or json, binary preferred)
     - verify, all data of the cutting is written to db
     - # 269 (fix surgery does not end properly), # 257 (implement pause and start with controller), # 213 (fix double snare), # 270 (missing parts in cut out, not as accurate as it should be), # 115 (Ray was visible in surgery, although it should not be)
@@ -142,7 +142,25 @@
     - nice chart in new scene in different prefab, data from DataManager
     - if time: show information, how accurate the Degenerated tissue was removed
 
-### Actual
+### current status
+- pre surgery:
+    - 2D tutorials finished, but not merged 
+    - 3D tutorial not finished, interaction with menu not working
+- surgery
+    - bugfixing for cutout-object ongoig, much better than before, but concave triangles are still problematic. Discussion with Wilpert ongoing, but cutout object is already usable, so lower prio 
+    - Scene transfer from surgery to post-surgery seems to work, but has to be tested
+    - documentation for the surgery source code finished (very brief description), not in GIT yet (Weber)
+    - data management of cutout-data still ongoing, export finished (in JSON), reading work in progress (Reschke)
+    - 269 fixed, 257 onoing, 213 fixed (not relevant anymore), 270 see above, 115 fixed
+- post surgery
+    - K.A.: test object can be loaded, rotated, scaled in single scene with UI-buttons. 
+    - A.D.: removing and/or replacing old statistic menus didnt work (due to not being able to test in 3D) 
+    - instead: en- & decryption of user data improved from hash to symmetric encrpytion, so that clear data _can_ be restored, done, not tested, not merged yet
+    - 2D statistic: done, but still 1 bug (creation of new game objects of graph results in paused application), debugging in progress, not merged yet.
+    - statistics loads data from old user DB correcty, graph scales correctly
+    - LLETZ? 2 different approaches LLETZ/LEEP. LEEP is used to display score. Detailed explanation see tutorials.
+    - optimal values not wanted (-> Kiesel), better: graph should include several last OPs, 1 diagram with different mean values of different amounts of OPs. 
+
 
 
 
@@ -158,7 +176,34 @@ but a proper presentation in which you briefly and clearly say what you have to 
 ### Timetable
 - 10:15: Set up VR, presentation.
 - 10:25: Presentations ((13 students + 3 teams)*6 + 15 min break)
+- xx:xx general rehearsal for Würzburg
 - 13:10: Discuss ToDos
+
+### Planned features for 2024-06-19
+- pre surgery
+    - all 2D tutorials are tested and merged into master branch
+    - 3D tutorial debugging successful, tested and merged
+    - complete tutorial sequence/workflow is tested
+    - one team member (tbd) is responsible for preparing the Würzburg appointment (open questions, wanted feedback, user testing, etc.)   
+- surgery
+    - height adjustable op table (as planned last week, but not done yet)
+    - writing/reading/transfer of cutout-object to post surgery finished, tested asap (needed for statistics)
+    - everything is merged & tested on main!
+    - Workflow how to get from surgery to statistics, tested!
+    - one team member (tbd) is responsible for preparing the Würzburg appointment (open questions, wanted feedback, user testing, etc.) -> basis for further feature planning --> Name?
+    - (further questions for Würzburg, texture color for cutout-object, etc.)
+- post surgery 
+    - Prio2: Bug fixing of VR statistics screen, tested, merged! (JK, PC)
+    - Prio2: Cutout-object can be loaded, viewed, interaction (with buttons), tested, merged! (KA)
+    - Prio3: encryption of user data done (AD)
+    - Prio3: export of graph images done, tested, merged! (Without integration in UI yet, but usable/testable)( JK, PC)
+    - Prio2: one team member (tbd) is responsible for preparing the Würzburg appointment (open questions, wanted feedback, user testing, etc.) -> basis for further feature planning --> J.K.
+        - (manual) generation of test images for different graph layouts etc. 
+    - Prio1: Workflow between groups! (A.D.)
+
+
+
+
 
 ## ???
 3 students + 1 prof present and test the application in Würzburg.
