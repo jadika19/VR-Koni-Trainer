@@ -205,7 +205,7 @@ but a proper presentation in which you briefly and clearly say what you have to 
 
 
 
-## ???
+## 2024-06-21
 3 students + 1 prof present and test the application in Würzburg.
 
 ## 2024-06-26 Meyer
