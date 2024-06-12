@@ -21,10 +21,10 @@
 }
 
 .ui {
-    margin-top: 200px;
-    margin-right: 200px;
-    margin-bottom: 200px;
-    margin-left: 200px;
+    margin-top: 5%;
+    margin-right: 5%;
+    margin-bottom: 5%;
+    margin-left: 5%;
 }
 
 .side-panel {

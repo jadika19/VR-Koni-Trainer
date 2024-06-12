@@ -65,7 +65,7 @@
                 <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; height: 10%; border-bottom-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
                 <ui:Label tabindex="-1" text="Status:" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
                 <ui:VisualElement style="flex-grow: 1;">
-                    <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+                    <ui:Label tabindex="-1" text="abgeschlossen" parse-escape-sequences="true" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255);" />
                 </ui:VisualElement>
                 <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button button-bottom-panel" />
             </ui:VisualElement>
