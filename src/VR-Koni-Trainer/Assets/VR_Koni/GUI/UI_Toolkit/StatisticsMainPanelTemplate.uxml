@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="LessonsTabContentTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/StatisticsTutorial/LessonsTabContentTemplate.uxml?fileID=9197481963319205126&amp;guid=1066cfdceb9912a44a63b11458c27634&amp;type=3#LessonsTabContentTemplate" />
+    <ui:Template name="LearningObjectivesTabContentTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/StatisticsTutorial/LearningObjectivesTabContentTemplate.uxml?fileID=9197481963319205126&amp;guid=9dbc61d6101490b498e651c6553afb1a&amp;type=3#LearningObjectivesTabContentTemplate" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/TutorialsMenuStyles.uss?fileID=7433441132597879392&amp;guid=e05ae4c78cb865840869984fc9e32441&amp;type=3#TutorialsMenuStyles" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/TutorialButtons.uss?fileID=7433441132597879392&amp;guid=6681a041b8985f94583779ae0f3404c5&amp;type=3#TutorialButtons" />
+    <ui:VisualElement name="StatisticsMainPanelTemplate" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; align-self: stretch; height: auto;">
+        <ui:Label tabindex="-1" text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" class="main-panel-title" />
+        <ui:VisualElement name="TabBar" style="flex-grow: 0; flex-direction: row; height: auto; align-items: center; align-self: auto; justify-content: flex-start;">
+            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="button-tabbar" />
+            <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LearningObjectivesButton" class="button-tabbar" />
+        </ui:VisualElement>
+        <ui:VisualElement name="TabContent" class="tab-content" style="flex-grow: 1;">
+            <ui:Instance template="LessonsTabContentTemplate" name="LessonsTabContentTemplate" />
+            <ui:Instance template="LearningObjectivesTabContentTemplate" name="LearningObjectivesTabContentTemplate" style="display: none;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
