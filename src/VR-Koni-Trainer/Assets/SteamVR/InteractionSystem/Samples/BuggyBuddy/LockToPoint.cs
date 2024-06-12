@@ -37,6 +37,12 @@ namespace Valve.VR.InteractionSystem.Sample
 
                 body.isKinematic = dropTimer > 1;
 
+                // stop transform if snapTo does not exist
+                if (snapTo == null)
+                {
+                    return;
+                }
+                
                 if (dropTimer > 1)
                 {
                     //transform.parent = snapTo;

@@ -48,7 +48,7 @@ namespace VR_Koni
         {
             CuttingAndGeneration.OnVictory -= UpdateGameState;
             
-            ElectroSnareVR.onChangingState += ReceiveCuttingCondition;  // should be -= ?
+            ElectroSnareVR.onChangingState -= ReceiveCuttingCondition;
 
             Timer.OnTimeChange -= ReceiveCuttingTime;
         }

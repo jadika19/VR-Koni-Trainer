@@ -79,7 +79,7 @@ public class CuttingAndGeneration : MonoBehaviour
     [Header("Cut Accuracy")]
     [Tooltip("Defines the Accuracy of the cuts. The higher the lower the amount of cuts")]
     [SerializeField]
-    public int cutAccuracy = 5;
+    public int cutAccuracy = 1;
 
     private bool endCutting;
     private bool raycastFireOn;
@@ -1778,7 +1778,7 @@ public class CuttingAndGeneration : MonoBehaviour
                     CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
 
                     tmTriangulation.Triangulate(polygonUVs);
-                    //tmTriangulation.Triangulate(polygonUVs, 0.0f, convConstraintsList);
+                    //tmTriangulation.Triangulate(polygonUVs, 0.0f, constraints);
                     tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
                 }
                 else
@@ -1821,7 +1821,7 @@ public class CuttingAndGeneration : MonoBehaviour
             CompareHullsV2(h, polygonEdgeUVs, out List<List<Vector2>> constraints);
 
             tmTriangulation.Triangulate(polygonUVs);
-            //tmTriangulation.Triangulate(polygonUVs, 0.0f, convConstraintsList);
+            //tmTriangulation.Triangulate(polygonUVs, 0.0f, constraints);
             tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
         }
         else
