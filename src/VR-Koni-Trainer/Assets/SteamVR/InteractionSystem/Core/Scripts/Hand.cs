@@ -1078,7 +1078,10 @@ namespace Valve.VR.InteractionSystem
         //-------------------------------------------------
         protected virtual void OnEnable()
         {
-            inputFocusAction.enabled = true;
+            if (inputFocusAction != null)
+            {
+                inputFocusAction.enabled = true;
+            }
 
             // Stagger updates between hands
             float hoverUpdateBegin = ((otherHand != null) && (otherHand.GetInstanceID() < GetInstanceID())) ? (0.5f * hoverUpdateInterval) : (0.0f);

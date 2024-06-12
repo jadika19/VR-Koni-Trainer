@@ -113,12 +113,18 @@ namespace Valve.VR.InteractionSystem
 
         protected void OnEnable()
         {
-            renderModelLoadedAction.enabled = true;
+            if (renderModelLoadedAction != null)
+            {
+                renderModelLoadedAction.enabled = true;
+            }
         }
 
         protected void OnDisable()
         {
-            renderModelLoadedAction.enabled = false;
+            if (renderModelLoadedAction != null)
+            {
+                renderModelLoadedAction.enabled = false;
+            }
         }
 
         protected void OnDestroy()

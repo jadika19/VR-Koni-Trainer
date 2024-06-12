@@ -2,13 +2,13 @@
   "source": "Unity",
   "applications": [
     {
-      "app_key": "application.generated.unity.vr_lab1.exe",
+      "app_key": "application.generated.unity.vrkonitrainer.exe",
       "launch_type": "url",
       "url": "steam://launch/",
-      "action_manifest_path": "Assets\\StreamingAssets\\SteamVR\\actions.json",
+      "action_manifest_path": "C:\\repos\\vr-koni-trainer\\src\\VR-Koni-Trainer\\Assets\\StreamingAssets\\SteamVR\\actions.json",
       "strings": {
         "en_us": {
-          "name": "VR_Lab1 [Testing]"
+          "name": "VR-Koni-Trainer [Testing]"
         }
       }
     }
