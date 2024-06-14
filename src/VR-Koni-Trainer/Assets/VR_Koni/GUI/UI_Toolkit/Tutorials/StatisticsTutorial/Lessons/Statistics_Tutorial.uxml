@@ -1,67 +1,56 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/Statistics%20Tutorial/TutorialsButtons.uss?fileID=7433441132597879392&amp;guid=9ab1702c1f7adb64e9c1c9e639d40dae&amp;type=3#TutorialsButtons" />
-    <Style src="project://database/Assets/VR_Koni/GUI/Statistics%20Tutorial/Statistics_tutorial.uss?fileID=7433441132597879392&amp;guid=1dd7b57cafba7e64ca99d73a3b905964&amp;type=3#Statistics_tutorial" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Panels.uss?fileID=7433441132597879392&amp;guid=f4e3c8cb8f087714ea5a2f53edcab4f1&amp;type=3#Panels" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Buttons.uss?fileID=7433441132597879392&amp;guid=6681a041b8985f94583779ae0f3404c5&amp;type=3#Buttons" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Screen.uss?fileID=7433441132597879392&amp;guid=eddbe2568d815794d8ea97c2003115f1&amp;type=3#Screen" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
+    <Style src="project://database/Assets/LessonUI.uss?fileID=7433441132597879392&amp;guid=99c9acf5a11b68e46a09b12aca1909f3&amp;type=3#LessonUI" />
     <ui:VisualElement name="Screen" style="flex-grow: 1;">
         <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
-            <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: column; height: 100%; flex-shrink: 0; width: 80%; margin-right: 5%;">
-                <ui:VisualElement name="MainPanel" class="main-panel" style="flex-grow: 1;">
-                    <ui:VisualElement name="Lesson1" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
+            <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
+                <ui:VisualElement name="MainPanel" class="main-panel">
+                    <ui:VisualElement name="Lesson1" class="content-container">
                         <ui:Label tabindex="-1" text="Lektion 1" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="LLETZ-Wert" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Der Leetz-Wert zeigt dir die Komplexität der simulierten Operation. Dabei werden die Tiefe des schlechten Gewebes und die Anzahl der Schnitte ins Verhältnis gesetzt. Dazu sind hier zwei Beispiele:&#10;&#10;Beispiel 1:&#10;Leetz-Wert = 1, bei:&#10;Maximale Tiefe des Gewebes = 6mm&#10; Anzahl der Schnitte = 3&#10;Hier deutet der Leetz-Wert darauf hin, dass die Operation, trotz der geringeren Tiefe des Gewebes komplexer war, da mehr Schnitte benötigt wurden.&#10;&#x9;Beispiel 2:&#10;Leetz-Wert = 5, bei:&#10;Maximale Tiefe des Gewebes = 12mm&#10; Anzahl der Schnitte = 4&#10;Hier deutet der Leetz-Wert darauf hin, dass die Operation, trotz der größeren Tiefe des Gewebes nicht besonders komplex war, da wenig Schnitte benötigt wurden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-body" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="LLETZ-Wert" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
+                        <ui:Label tabindex="-1" text="Der Leetz-Wert zeigt dir die Komplexität der simulierten Operation. Dabei werden die Tiefe des schlechten Gewebes und die Anzahl der Schnitte ins Verhältnis gesetzt. Dazu sind hier zwei Beispiele:&#10;&#10;Beispiel 1:&#10;Leetz-Wert = 1, bei:&#10;Maximale Tiefe des Gewebes = 6mm&#10; Anzahl der Schnitte = 3&#10;Hier deutet der Leetz-Wert darauf hin, dass die Operation, trotz der geringeren Tiefe des Gewebes komplexer war, da mehr Schnitte benötigt wurden.&#10;&#x9;Beispiel 2:&#10;Leetz-Wert = 5, bei:&#10;Maximale Tiefe des Gewebes = 12mm&#10; Anzahl der Schnitte = 4&#10;Hier deutet der Leetz-Wert darauf hin, dass die Operation, trotz der größeren Tiefe des Gewebes nicht besonders komplex war, da wenig Schnitte benötigt wurden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="Lesson2" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
+                    <ui:VisualElement name="Lesson2" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
                         <ui:Label tabindex="-1" text="Lektion 2" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="Maximale Tiefe" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Die maximale Tiefe zeigt dir, wie tief du maximal in der Simulation geschnitten hast. Das Ergebnis wird in mm angezeigt." parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="Maximale Tiefe" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Die maximale Tiefe zeigt dir, wie tief du maximal in der Simulation geschnitten hast. Das Ergebnis wird in mm angezeigt." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="Lesson3" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
+                    <ui:VisualElement name="Lesson3" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
                         <ui:Label tabindex="-1" text="Lektion 3" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="Anzahl an Schnitte" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Die Anzahl der Schnitte zeigt dir, wie viele Schnitte du in der Simulation gebraucht hast, bis das Gewebe erfolgreich entfernt wurde." parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="Anzahl an Schnitte" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Die Anzahl der Schnitte zeigt dir, wie viele Schnitte du in der Simulation gebraucht hast, bis das Gewebe erfolgreich entfernt wurde." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="Lesson4" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
+                    <ui:VisualElement name="Lesson4" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
                         <ui:Label tabindex="-1" text="Lektion 4" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="Kontaktzeit" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Die Kontaktzeit zeigt dir, wie viel Zeit du mit dem Schneiden in der Simulation gebraucht hast." parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="Kontaktzeit" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Die Kontaktzeit zeigt dir, wie viel Zeit du mit dem Schneiden in der Simulation gebraucht hast." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="Lesson5" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
+                    <ui:VisualElement name="Lesson5" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
                         <ui:Label tabindex="-1" text="Lektion 5" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="Volumen" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Das Volumen zeigt dir, wie viel Gewebe du in der Simulation vom Patienten entfernt hast. Das Volumen wird in mm^3 gemessen." parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="Volumen" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Das Volumen zeigt dir, wie viel Gewebe du in der Simulation vom Patienten entfernt hast. Das Volumen wird in mm^3 gemessen." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="Lesson6" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
+                    <ui:VisualElement name="Lesson6" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
                         <ui:Label tabindex="-1" text="Lektion 6" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="Zeit in der die Schlinge an war" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Die Zeit, in der die Schlinge an war, zeigt dir, wie lange die Klinge, die zum Entfernen des Gewebes benutzt wird, aktiviert war. Das Ergebnis wird in Sekunden angezeigt." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-body" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="Zeit in der die Schlinge an war" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Die Zeit, in der die Schlinge an war, zeigt dir, wie lange die Klinge, die zum Entfernen des Gewebes benutzt wird, aktiviert war. Das Ergebnis wird in Sekunden angezeigt." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="Lesson7" class="lesson" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
+                    <ui:VisualElement name="Lesson7" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: none;">
                         <ui:Label tabindex="-1" text="Lektion 7" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-                        <ui:VisualElement name="VisualElement" class="text-field" style="flex-grow: 1;">
-                            <ui:Label tabindex="-1" text="Erklärung Graph, der anzeigt, wie tief man über die Zeit geschnitten hat" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-titel" style="font-size: 24px; -unity-font-style: bold;" />
-                            <ui:Label tabindex="-1" text="Hier siehst du einen Graphen, der dir anzeigt, wie tief du im Verlauf der Zeit geschnitten hast. Der Wert wird in mm angezeigt. Wenn der Graph steigt, bedeutet das, dass du tiefer geschnitten hast. Sinkt der Graph, hast du weniger tief geschnitten." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-body" />
-                        </ui:VisualElement>
+                        <ui:Label tabindex="-1" text="Erklärung Graph, der anzeigt, wie tief man über die Zeit geschnitten hat" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+                        <ui:Label tabindex="-1" text="Hier siehst du einen Graphen, der dir anzeigt, wie tief du im Verlauf der Zeit geschnitten hast. Der Wert wird in mm angezeigt. Wenn der Graph steigt, bedeutet das, dass du tiefer geschnitten hast. Sinkt der Graph, hast du weniger tief geschnitten." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomPanel" class="bottom-panel" style="flex-grow: 0; flex-shrink: 0; height: 10%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
-                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLesson" class="button button-bottom-panel" style="display: flex; visibility: visible;" />
-                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLesson" class="button button-bottom-panel" />
-                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorial" class="button button-bottom-panel" style="display: none;" />
+                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLesson" class="button-bottombar" style="display: flex; visibility: visible;" />
+                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLesson" class="button button-bottom-panel button-bottombar" />
+                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorial" class="button button-bottom-panel button-bottombar" style="display: none;" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="Sidepanel" class="side-panel" style="flex-grow: 0; flex-shrink: 0; width: 20%; border-top-left-radius: 26px; border-top-right-radius: 26px; border-bottom-right-radius: 26px; border-bottom-left-radius: 26px; background-color: rgb(0, 0, 0); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; height: 90%;">
+            <ui:VisualElement name="Sidepanel" class="side-panel">
                 <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; height: 10%; border-bottom-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
                 <ui:Label tabindex="-1" text="Status:" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
                 <ui:VisualElement style="flex-grow: 1;">

@@ -1,0 +1,28 @@
+.text-container {
+    background-color: rgba(46, 46, 46, 0);
+    height: 85%;
+    border-top-left-radius: 26px;
+    border-top-right-radius: 26px;
+    border-bottom-right-radius: 26px;
+    border-bottom-left-radius: 26px;
+    padding-top: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+}
+
+.text-medium {
+    font-size: 20px;
+    white-space: normal;
+    color: rgb(255, 255, 255);
+}
+
+.title {
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.text-background {
+    background-color: rgb(65, 65, 65);
+}
