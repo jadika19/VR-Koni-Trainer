@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/LessonUI.uss?fileID=7433441132597879392&amp;guid=98909eec4afccd4419063048ec9bb4f0&amp;type=3#LessonUI" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
+    <ui:VisualElement name="Lesson4" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
+        <ui:Label tabindex="-1" text="Lektion 4" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+        <ui:Label tabindex="-1" text="Absetzen des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+        <ui:VisualElement name="Task1" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);" />
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="Halten Sie das Headset vorsichtig und nehmen Sie es von ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
+            <ui:Label tabindex="-1" text="Das Abnehmen des Headsets, ohne VR zu verlassen, führt nach zehn Minuten zur Abmeldung." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task3" style="flex-grow: 1; display: flex;">
+            <ui:Label tabindex="-1" text="Stellen Sie sicher, dass der Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

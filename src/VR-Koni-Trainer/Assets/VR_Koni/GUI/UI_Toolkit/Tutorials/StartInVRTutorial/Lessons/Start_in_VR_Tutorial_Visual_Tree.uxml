@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Lesson1" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson1.uxml?fileID=9197481963319205126&amp;guid=b8017b1ab4adc78409c6e00ada246b6f&amp;type=3#Lesson1" />
+    <ui:Template name="Lesson2" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson2.uxml?fileID=9197481963319205126&amp;guid=50413de7c8a829a4ead6f6d60b0897aa&amp;type=3#Lesson2" />
+    <ui:Template name="Lesson3" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson3.uxml?fileID=9197481963319205126&amp;guid=acf4ab6a6225ecb479d6c3855603117a&amp;type=3#Lesson3" />
+    <ui:Template name="Lesson4" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson4.uxml?fileID=9197481963319205126&amp;guid=5f661b7cfa3c2ff45b2e925d6fb863a5&amp;type=3#Lesson4" />
+    <ui:Template name="Lesson5" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson5.uxml?fileID=9197481963319205126&amp;guid=9ccb82567dadbee4c9dd9bc69b2e5daf&amp;type=3#Lesson5" />
+    <ui:Template name="Lesson6" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson6.uxml?fileID=9197481963319205126&amp;guid=86c6a6addf79b734d97a8dc97df5d2f9&amp;type=3#Lesson6" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/LessonUI.uss?fileID=7433441132597879392&amp;guid=98909eec4afccd4419063048ec9bb4f0&amp;type=3#LessonUI" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Panels.uss?fileID=7433441132597879392&amp;guid=f4e3c8cb8f087714ea5a2f53edcab4f1&amp;type=3#Panels" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Buttons.uss?fileID=7433441132597879392&amp;guid=6681a041b8985f94583779ae0f3404c5&amp;type=3#Buttons" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Video.uss?fileID=7433441132597879392&amp;guid=4e5ea633447bcd14aa0a1025623d270a&amp;type=3#Video" />
+    <ui:VisualElement name="Screen" style="flex-grow: 1;">
+        <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
+            <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
+                <ui:VisualElement name="MainPanel" class="main-panel">
+                    <ui:Instance template="Lesson1" name="Lesson1" style="height: 100%;" />
+                    <ui:Instance template="Lesson2" name="Lesson2" style="display: none; height: 100%;" />
+                    <ui:Instance template="Lesson3" name="Lesson3" style="display: none; height: 100%;" />
+                    <ui:Instance template="Lesson4" name="Lesson4" style="display: none; height: 100%;" />
+                    <ui:Instance template="Lesson5" name="Lesson5" style="display: none; height: 100%;" />
+                    <ui:Instance template="Lesson6" name="Lesson6" style="display: none; height: 100%;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="BottomPanel" class="bottom-panel" style="flex-grow: 0; flex-shrink: 0; height: 10%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
+                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLesson" class="button-bottombar" style="display: flex; visibility: visible;" />
+                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLesson" class="button button-bottom-panel button-bottombar" />
+                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorial" class="button button-bottom-panel button-bottombar" style="display: none;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Sidepanel" class="side-panel">
+                <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; height: 10%; border-bottom-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
+                <ui:Label tabindex="-1" text="Status:" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
+                <ui:VisualElement style="flex-grow: 1;">
+                    <ui:Label tabindex="-1" text="abgeschlossen" parse-escape-sequences="true" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button button-bottom-panel" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
