@@ -22,9 +22,11 @@
                     <ui:Instance template="Lesson6" name="Lesson6" style="display: none; height: 100%;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomPanel" class="bottom-panel" style="flex-grow: 0; flex-shrink: 0; height: 10%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
-                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLesson" class="button-bottombar" style="display: flex; visibility: visible;" />
-                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLesson" class="button button-bottom-panel button-bottombar" />
-                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorial" class="button button-bottom-panel button-bottombar" style="display: none;" />
+                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLessonButton" class="button-bottombar" style="display: none; visibility: visible;" />
+                    <ui:Button text="Vorherige Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevTaskButton" class="button-bottombar" style="display: flex; visibility: visible;" />
+                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLessonButton" class="button button-bottom-panel button-bottombar" style="display: none;" />
+                    <ui:Button text="Nächste Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextTaskButton" class="button button-bottom-panel button-bottombar" />
+                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorialButton" class="button button-bottom-panel button-bottombar" style="display: none;" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="Sidepanel" class="side-panel">
