@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class StatisticsLessonsManager : MonoBehaviour
@@ -10,6 +11,7 @@ public class StatisticsLessonsManager : MonoBehaviour
     private Button prevLessonButton;
     private Button nextLessonButton;
     private Button endTutorialButton;
+    private Button lessonsOverviewButton;
     private List<VisualElement> lessons;
     private int currentLessonIndex;
     
@@ -17,66 +19,67 @@ public class StatisticsLessonsManager : MonoBehaviour
     {
         uiDoc = GetComponent<UIDocument>();
         rootElement = uiDoc.rootVisualElement;
-
-        // Initialisiere die Lektionen
+        
+        // Initialise Lessons
         lessons = new List<VisualElement>();
         for (int i = 1; i <= 7; i++)
         {
             lessons.Add(rootElement.Q($"Lesson{i}"));
         }
-
-        // Setze die aktuelle Lektion auf die erste Lektion
+        
+        // Set the current lesson to the first lesson
         currentLessonIndex = 0;
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
 
-        // Initialisiere die Buttons
+        // Initialise the buttons
         prevLessonButton = rootElement.Q("PrevLesson") as Button;
         nextLessonButton = rootElement.Q("NextLesson") as Button;
         endTutorialButton = rootElement.Q("EndTutorial") as Button;
+        lessonsOverviewButton = rootElement.Q("LessonsOverviewButton") as Button;
 
-        // Registriere die ClickEvents
+        // Register the ClickEvent callbacks for the buttons
         prevLessonButton.RegisterCallback<ClickEvent>(OnPrevLessonButtonClick);
         nextLessonButton.RegisterCallback<ClickEvent>(OnNextLessonButtonClick);
+        lessonsOverviewButton.RegisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
 
-        // Aktualisiere die Sichtbarkeit der Buttons
+        // Update the visibility of the buttons
         UpdateButtonVisibility();
     }
 
     private void OnDisable()
     {
-        // Deregistriere die ClickEvents
+        // Derigister the ClickEvent callbacks for the buttons
         prevLessonButton.UnregisterCallback<ClickEvent>(OnPrevLessonButtonClick);
         nextLessonButton.UnregisterCallback<ClickEvent>(OnNextLessonButtonClick);
+        lessonsOverviewButton.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
     }
 
     private void OnPrevLessonButtonClick(ClickEvent evt)
     {
-        // Blende die aktuelle Lektion aus und gehe zur vorherigen Lektion
+        // Hide the current lesson and go to the previous lesson
         lessons[currentLessonIndex].style.display = DisplayStyle.None;
         currentLessonIndex--;
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
-
-        // Aktualisiere die Sichtbarkeit der Buttons
+        
         UpdateButtonVisibility();
     }
 
     private void OnNextLessonButtonClick(ClickEvent evt)
     {
-        // Blende die aktuelle Lektion aus und gehe zur nächsten Lektion
+        // Hide the current lesson and go to the next lesson
         lessons[currentLessonIndex].style.display = DisplayStyle.None;
         currentLessonIndex++;
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
-
-        // Aktualisiere die Sichtbarkeit der Buttons
+        
         UpdateButtonVisibility();
     }
 
     private void UpdateButtonVisibility()
     {
-        // Verstecke den "PrevLesson" Button, wenn es sich um die erste Lektion handelt
+        // Hide the "PrevLesson" Button if the current lesson is the first lesson
         prevLessonButton.style.visibility = (currentLessonIndex == 0) ? Visibility.Hidden : Visibility.Visible;
 
-        // Verstecke den "NextLesson" Button und zeige den "EndTutorial" Button, wenn es sich um die letzte Lektion handelt
+        // Hide the "NextLesson" Button if the current lesson is the last lesson
         if (currentLessonIndex == lessons.Count - 1)
         {
             nextLessonButton.style.display = DisplayStyle.None;
@@ -87,5 +90,12 @@ public class StatisticsLessonsManager : MonoBehaviour
             nextLessonButton.style.display = DisplayStyle.Flex;
             endTutorialButton.style.display = DisplayStyle.None;
         }
+    }
+    
+    private void OnLessonsOverviewButtonClick(ClickEvent evt)
+    {
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        PlayerPrefs.SetString("PreviousScene", currentSceneName);
+        SceneManager.LoadScene("Tutorials_Scene");
     }
 }
