@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 public class StartInVRLessonsManager : MonoBehaviour
@@ -12,6 +13,7 @@ public class StartInVRLessonsManager : MonoBehaviour
     private Button prevTaskButton;
     private Button nextTaskButton;
     private Button endTutorialButton;
+    private Button lessonsOverviewButton;
     private List<VisualElement> lessons;
     private List<List<VisualElement>> tasks;
     private int currentLessonIndex;
@@ -28,6 +30,7 @@ public class StartInVRLessonsManager : MonoBehaviour
         prevTaskButton = rootElement.Q("PrevTaskButton") as Button;
         nextTaskButton = rootElement.Q("NextTaskButton") as Button;
         endTutorialButton = rootElement.Q("EndTutorialButton") as Button;
+        lessonsOverviewButton = rootElement.Q("LessonsOverviewButton") as Button;
         lessons = new List<VisualElement>
         {
             rootElement.Q("Lesson1"),
@@ -60,6 +63,7 @@ public class StartInVRLessonsManager : MonoBehaviour
         prevTaskButton.RegisterCallback<ClickEvent>(OnPrevTaskButtonClick);
         nextTaskButton.RegisterCallback<ClickEvent>(OnNextTaskButtonClick);
         endTutorialButton.RegisterCallback<ClickEvent>(OnEndTutorialButtonClick);
+        lessonsOverviewButton.RegisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
         
         // Start with the first lesson and the first task
         currentLessonIndex = 0;
@@ -75,6 +79,7 @@ public class StartInVRLessonsManager : MonoBehaviour
         prevTaskButton.UnregisterCallback<ClickEvent>(OnPrevTaskButtonClick);
         nextTaskButton.UnregisterCallback<ClickEvent>(OnNextTaskButtonClick);
         endTutorialButton.UnregisterCallback<ClickEvent>(OnEndTutorialButtonClick);
+        lessonsOverviewButton.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
     }
 
     private void OnPrevLessonButtonClick(ClickEvent evt)
@@ -160,5 +165,12 @@ public class StartInVRLessonsManager : MonoBehaviour
         }
         nextTaskButton.style.display = (currentTaskIndex < tasks[currentLessonIndex].Count - 1) ? DisplayStyle.Flex : DisplayStyle.None;
         endTutorialButton.style.display = (currentLessonIndex == lessons.Count - 1 && currentTaskIndex == tasks[currentLessonIndex].Count - 1) ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+    
+    private void OnLessonsOverviewButtonClick(ClickEvent evt)
+    {
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        PlayerPrefs.SetString("PreviousScene", currentSceneName);
+        SceneManager.LoadScene("Tutorials_Scene");
     }
 }

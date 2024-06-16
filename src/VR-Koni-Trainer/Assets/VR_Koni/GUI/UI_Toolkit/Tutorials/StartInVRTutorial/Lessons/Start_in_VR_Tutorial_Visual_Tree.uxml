@@ -35,7 +35,7 @@
                 <ui:VisualElement style="flex-grow: 1;">
                     <ui:Label tabindex="-1" text="abgeschlossen" parse-escape-sequences="true" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255);" />
                 </ui:VisualElement>
-                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button button-bottom-panel" />
+                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsOverviewButton" class="button button-bottom-panel" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
