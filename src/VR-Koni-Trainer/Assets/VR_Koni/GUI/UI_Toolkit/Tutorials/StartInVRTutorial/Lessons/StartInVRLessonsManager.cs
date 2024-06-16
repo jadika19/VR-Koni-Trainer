@@ -136,7 +136,9 @@ public class StartInVRLessonsManager : MonoBehaviour
 
     private void OnEndTutorialButtonClick(ClickEvent evt)
     {
-        // todo: End the tutorial
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        PlayerPrefs.SetString("PreviousScene", currentSceneName);
+        SceneManager.LoadScene("Tutorials_Scene");
     }
     
     private void ShowCurrentLesson()

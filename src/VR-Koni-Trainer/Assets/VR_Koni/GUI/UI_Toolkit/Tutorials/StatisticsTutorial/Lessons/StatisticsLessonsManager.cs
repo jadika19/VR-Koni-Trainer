@@ -40,6 +40,7 @@ public class StatisticsLessonsManager : MonoBehaviour
         // Register the ClickEvent callbacks for the buttons
         prevLessonButton.RegisterCallback<ClickEvent>(OnPrevLessonButtonClick);
         nextLessonButton.RegisterCallback<ClickEvent>(OnNextLessonButtonClick);
+        endTutorialButton.RegisterCallback<ClickEvent>(OnEndTutorialButtonClick);
         lessonsOverviewButton.RegisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
 
         // Update the visibility of the buttons
@@ -51,6 +52,7 @@ public class StatisticsLessonsManager : MonoBehaviour
         // Derigister the ClickEvent callbacks for the buttons
         prevLessonButton.UnregisterCallback<ClickEvent>(OnPrevLessonButtonClick);
         nextLessonButton.UnregisterCallback<ClickEvent>(OnNextLessonButtonClick);
+        endTutorialButton.UnregisterCallback<ClickEvent>(OnEndTutorialButtonClick);
         lessonsOverviewButton.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
     }
 
@@ -93,6 +95,13 @@ public class StatisticsLessonsManager : MonoBehaviour
     }
     
     private void OnLessonsOverviewButtonClick(ClickEvent evt)
+    {
+        string currentSceneName = SceneManager.GetActiveScene().name;
+        PlayerPrefs.SetString("PreviousScene", currentSceneName);
+        SceneManager.LoadScene("Tutorials_Scene");
+    }
+
+    private void OnEndTutorialButtonClick(ClickEvent evt)
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
