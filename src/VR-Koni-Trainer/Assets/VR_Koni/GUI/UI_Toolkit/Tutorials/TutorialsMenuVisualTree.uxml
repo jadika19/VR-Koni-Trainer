@@ -18,7 +18,7 @@
                 <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatisticsButton" class="button button-navbar" />
             </ui:VisualElement>
             <ui:VisualElement name="Footer" style="flex-grow: 1; justify-content: center;">
-                <ui:Button text="Hauptmenü" parse-escape-sequences="true" display-tooltip-when-elided="true" class="button-navbar" />
+                <ui:Button text="Hauptmenü" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MainMenuButton" class="button-navbar" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="MainPanel" class="panel-background" style="width: 50%; height: 100%;">

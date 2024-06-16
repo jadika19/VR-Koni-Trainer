@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 
@@ -22,6 +23,8 @@ public class TutorialsMenuManager : MonoBehaviour
         button.RegisterCallback<ClickEvent>(OnSimulationButtonClick);
         button = rootElement.Q("StatisticsButton") as Button;
         button.RegisterCallback<ClickEvent>(OnStatisticsButtonClick);
+        button = rootElement.Q("MainMenuButton") as Button;
+        button.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
 
         tabMenuManger = new TabMenuManger();
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
@@ -39,7 +42,8 @@ public class TutorialsMenuManager : MonoBehaviour
         button.UnregisterCallback<ClickEvent>(evt => tabMenuManger.OnLessonsButtonClick(evt));
         button = rootElement.Q("LearningObjectivesButton") as Button;
         button.UnregisterCallback<ClickEvent>(evt => tabMenuManger.OnLearningObjectivesButtonClick(evt));
-        
+        button = rootElement.Q("MainMenuButton") as Button;
+        button.UnregisterCallback<ClickEvent>(OnMainMenuButtonClick);
     }
     
     private void OnStartInVRButtonClick(ClickEvent evt)
@@ -67,5 +71,10 @@ public class TutorialsMenuManager : MonoBehaviour
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.Flex;
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StatisticsMainPanelTemplate"));
+    }
+    
+    private void OnMainMenuButtonClick(ClickEvent evt)
+    {
+        SceneManager.LoadScene("MainScene");
     }
 }
