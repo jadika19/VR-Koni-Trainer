@@ -64,10 +64,10 @@ public class StartInVRLessonsManager : MonoBehaviour
         nextTaskButton.RegisterCallback<ClickEvent>(OnNextTaskButtonClick);
         endTutorialButton.RegisterCallback<ClickEvent>(OnEndTutorialButtonClick);
         lessonsOverviewButton.RegisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
-        
-        // Start with the first lesson and the first task
-        currentLessonIndex = 0;
+
+        SetCurrentLessonIndexFromPrefs();
         currentTaskIndex = 0;
+        ShowCurrentLesson();
         ShowCurrentTask();
     }
 
@@ -80,6 +80,22 @@ public class StartInVRLessonsManager : MonoBehaviour
         nextTaskButton.UnregisterCallback<ClickEvent>(OnNextTaskButtonClick);
         endTutorialButton.UnregisterCallback<ClickEvent>(OnEndTutorialButtonClick);
         lessonsOverviewButton.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
+    }
+    
+    private void SetCurrentLessonIndexFromPrefs()
+    {
+        if (PlayerPrefs.HasKey("lesson"))
+        {
+            string lessonName = PlayerPrefs.GetString("lesson");
+            Debug.Log(lessonName);
+            string lessonNumberString = lessonName.Replace("Lesson", "");
+            int lessonNumber = int.Parse(lessonNumberString) - 1; // Convert to 0-based index
+            currentLessonIndex = lessonNumber;
+        }
+        else
+        {
+            currentLessonIndex = 0;
+        }
     }
 
     private void OnPrevLessonButtonClick(ClickEvent evt)

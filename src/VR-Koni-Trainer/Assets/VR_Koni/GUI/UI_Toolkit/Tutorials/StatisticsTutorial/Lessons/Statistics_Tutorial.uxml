@@ -7,8 +7,8 @@
     <ui:VisualElement name="Screen" style="flex-grow: 1;">
         <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
-                <ui:VisualElement name="MainPanel" class="main-panel">
-                    <ui:VisualElement name="Lesson1" class="content-container">
+                <ui:VisualElement name="MainPanel" class="main-panel" style="display: flex;">
+                    <ui:VisualElement name="Lesson1" class="content-container" style="display: none;">
                         <ui:Label tabindex="-1" text="Lektion 1" parse-escape-sequences="true" display-tooltip-when-elided="true" />
                         <ui:Label tabindex="-1" text="LLETZ-Wert" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
                         <ui:Label tabindex="-1" text="Der Leetz-Wert zeigt dir die Komplexität der simulierten Operation. Dabei werden die Tiefe des schlechten Gewebes und die Anzahl der Schnitte ins Verhältnis gesetzt. Dazu sind hier zwei Beispiele:&#10;&#10;Beispiel 1:&#10;Leetz-Wert = 1, bei:&#10;Maximale Tiefe des Gewebes = 6mm&#10; Anzahl der Schnitte = 3&#10;Hier deutet der Leetz-Wert darauf hin, dass die Operation, trotz der geringeren Tiefe des Gewebes komplexer war, da mehr Schnitte benötigt wurden.&#10;&#x9;Beispiel 2:&#10;Leetz-Wert = 5, bei:&#10;Maximale Tiefe des Gewebes = 12mm&#10; Anzahl der Schnitte = 4&#10;Hier deutet der Leetz-Wert darauf hin, dass die Operation, trotz der größeren Tiefe des Gewebes nicht besonders komplex war, da wenig Schnitte benötigt wurden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />

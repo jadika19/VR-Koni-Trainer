@@ -27,8 +27,7 @@ public class StatisticsLessonsManager : MonoBehaviour
             lessons.Add(rootElement.Q($"Lesson{i}"));
         }
         
-        // Set the current lesson to the first lesson
-        currentLessonIndex = 0;
+        SetCurrentLessonIndexFromPrefs();
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
 
         // Initialise the buttons
@@ -54,6 +53,22 @@ public class StatisticsLessonsManager : MonoBehaviour
         nextLessonButton.UnregisterCallback<ClickEvent>(OnNextLessonButtonClick);
         endTutorialButton.UnregisterCallback<ClickEvent>(OnEndTutorialButtonClick);
         lessonsOverviewButton.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
+    }
+    
+    private void SetCurrentLessonIndexFromPrefs()
+    {
+        if (PlayerPrefs.HasKey("lesson"))
+        {
+            string lessonName = PlayerPrefs.GetString("lesson");
+            Debug.Log(lessonName);
+            string lessonNumberString = lessonName.Replace("Lesson", "");
+            int lessonNumber = int.Parse(lessonNumberString) - 1; // Convert to 0-based index
+            currentLessonIndex = lessonNumber;
+        }
+        else
+        {
+            currentLessonIndex = 0;
+        }
     }
 
     private void OnPrevLessonButtonClick(ClickEvent evt)

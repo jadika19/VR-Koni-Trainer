@@ -15,7 +15,8 @@ public class ScrollViewManager
     private void RegisterCardClickEvents()
     {
         ScrollView scrollView = rootElement.Q<ScrollView>();
-        foreach (VisualElement card in scrollView.Children())
+        VisualElement content = scrollView.Q("Content");
+        foreach (VisualElement card in content.Children())
         {
             card.RegisterCallback<ClickEvent>(evt => OnCardClick(evt, card));
         }

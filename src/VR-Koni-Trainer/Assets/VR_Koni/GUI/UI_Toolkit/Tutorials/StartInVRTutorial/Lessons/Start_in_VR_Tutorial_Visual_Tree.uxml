@@ -14,7 +14,7 @@
         <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
                 <ui:VisualElement name="MainPanel" class="main-panel">
-                    <ui:Instance template="Lesson1" name="Lesson1" style="height: 100%;" />
+                    <ui:Instance template="Lesson1" name="Lesson1" style="height: 100%; display: none;" />
                     <ui:Instance template="Lesson2" name="Lesson2" style="display: none; height: 100%;" />
                     <ui:Instance template="Lesson3" name="Lesson3" style="display: none; height: 100%;" />
                     <ui:Instance template="Lesson4" name="Lesson4" style="display: none; height: 100%;" />
