@@ -27,7 +27,33 @@ public class TutorialsMenuManager : MonoBehaviour
         button.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
 
         tabMenuManger = new TabMenuManger();
-        tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
+       
+        if (PlayerPrefs.HasKey("PreviousScene"))
+        {
+            string previousSceneName = PlayerPrefs.GetString("PreviousScene");
+            PlayerPrefs.DeleteKey("PreviousScene");
+            if (previousSceneName == "Tutorials_Start_In_VR_Scene")
+            {
+                showStartInVRTutorialOverview();
+            }
+            else if (previousSceneName == "Tutorials_Simulation_Scene")
+            {
+                showSimulationTutorialOverview();
+            }
+            else if (previousSceneName == "Tutorials_Statistics_Scene")
+            {
+                showStatisticsTutorialOverview();
+            }
+            else
+            {
+                Debug.LogError("Unknown previous scene name.");
+            }
+        }
+        else
+        {
+            tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
+        }
+        
     }
 
     private void OnDisable()
@@ -49,32 +75,47 @@ public class TutorialsMenuManager : MonoBehaviour
     private void OnStartInVRButtonClick(ClickEvent evt)
     {
         Debug.Log("Start in VR Button pressed");
+        showStartInVRTutorialOverview();
+    }
+    
+    private void OnSimulationButtonClick(ClickEvent evt)
+    {
+        Debug.Log("Simulation Button pressed");
+        showSimulationTutorialOverview();
+    }
+
+    private void OnStatisticsButtonClick(ClickEvent evt)
+    {
+        Debug.Log("Statistics Button pressed");
+        showStatisticsTutorialOverview();
+    }
+    
+    private void OnMainMenuButtonClick(ClickEvent evt)
+    {
+        SceneManager.LoadScene("MainScene");
+    }
+
+    private void showStartInVRTutorialOverview()
+    {
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.Flex;
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.None;
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
     }
     
-    private void OnSimulationButtonClick(ClickEvent evt)
+    private void showSimulationTutorialOverview()
     {
-        Debug.Log("Simulation Button pressed");
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.Flex;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.None;
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("SimulationMainPanelTemplate"));
     }
-
-    private void OnStatisticsButtonClick(ClickEvent evt)
+    
+    private void showStatisticsTutorialOverview()
     {
-        Debug.Log("Statistics Button pressed");
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.Flex;
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StatisticsMainPanelTemplate"));
-    }
-    
-    private void OnMainMenuButtonClick(ClickEvent evt)
-    {
-        SceneManager.LoadScene("MainScene");
     }
 }
