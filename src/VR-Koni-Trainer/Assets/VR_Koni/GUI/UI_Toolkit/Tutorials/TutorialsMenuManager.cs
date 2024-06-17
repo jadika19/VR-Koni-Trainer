@@ -10,21 +10,28 @@ public class TutorialsMenuManager : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDoc;
     private VisualElement rootElement;
-    private Button button;
+    private Button startInVRTutorialButton;
+    private Button simulationTutorialButton;
+    private Button statisticsTutorialButton;
+    private Button mainMenuButton;
     private TabMenuManger tabMenuManger;
 
     private void OnEnable()
     {
         uiDoc = GetComponent<UIDocument>();
         rootElement = uiDoc.rootVisualElement;
-        button = rootElement.Q("StartInVRButton") as Button;
-        button.RegisterCallback<ClickEvent>(OnStartInVRButtonClick);
-        button = rootElement.Q("SimulationButton") as Button;
-        button.RegisterCallback<ClickEvent>(OnSimulationButtonClick);
-        button = rootElement.Q("StatisticsButton") as Button;
-        button.RegisterCallback<ClickEvent>(OnStatisticsButtonClick);
-        button = rootElement.Q("MainMenuButton") as Button;
-        button.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
+        
+        // Initialise the buttons
+        startInVRTutorialButton = rootElement.Q("StartInVRButton") as Button;
+        simulationTutorialButton = rootElement.Q("SimulationButton") as Button;
+        statisticsTutorialButton = rootElement.Q("StatisticsButton") as Button;
+        mainMenuButton = rootElement.Q("MainMenuButton") as Button;
+        
+        // Register the ClickEvent callbacks for the buttons
+        startInVRTutorialButton.RegisterCallback<ClickEvent>(OnStartInVRButtonClick);
+        simulationTutorialButton.RegisterCallback<ClickEvent>(OnSimulationButtonClick);
+        statisticsTutorialButton.RegisterCallback<ClickEvent>(OnStatisticsButtonClick);
+        mainMenuButton.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
 
         tabMenuManger = new TabMenuManger();
        
@@ -58,18 +65,14 @@ public class TutorialsMenuManager : MonoBehaviour
 
     private void OnDisable()
     {
-        button = rootElement.Q("StartInVRButton") as Button;
-        button.UnregisterCallback<ClickEvent>(OnStartInVRButtonClick);
-        button = rootElement.Q("SimulationButton") as Button;
-        button.UnregisterCallback<ClickEvent>(OnSimulationButtonClick);
-        button = rootElement.Q("StatisticsButton") as Button;
-        button.UnregisterCallback<ClickEvent>(OnStatisticsButtonClick);
-        button = rootElement.Q("LessonsButton") as Button;
+        startInVRTutorialButton.UnregisterCallback<ClickEvent>(OnStartInVRButtonClick);
+        simulationTutorialButton.UnregisterCallback<ClickEvent>(OnSimulationButtonClick);
+        statisticsTutorialButton.UnregisterCallback<ClickEvent>(OnStatisticsButtonClick);
+        mainMenuButton.UnregisterCallback<ClickEvent>(OnMainMenuButtonClick);
+        Button button = rootElement.Q("LessonsButton") as Button;
         button.UnregisterCallback<ClickEvent>(evt => tabMenuManger.OnLessonsButtonClick(evt));
         button = rootElement.Q("LearningObjectivesButton") as Button;
         button.UnregisterCallback<ClickEvent>(evt => tabMenuManger.OnLearningObjectivesButtonClick(evt));
-        button = rootElement.Q("MainMenuButton") as Button;
-        button.UnregisterCallback<ClickEvent>(OnMainMenuButtonClick);
     }
     
     private void OnStartInVRButtonClick(ClickEvent evt)
