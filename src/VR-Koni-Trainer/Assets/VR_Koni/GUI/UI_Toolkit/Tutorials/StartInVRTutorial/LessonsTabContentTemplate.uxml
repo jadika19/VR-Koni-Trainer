@@ -4,42 +4,42 @@
     <ui:VisualElement name="LessonsTabContentTemplate" style="flex-grow: 1; display: flex;">
         <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" class="scroll-view" style="height: 100%;">
             <ui:VisualElement name="Content" style="flex-grow: 1; height: auto; padding-top: 20px; padding-right: 20px; padding-bottom: 20px; padding-left: 20px;">
-                <ui:VisualElement name="Card" class="card" style="flex-grow: 1;">
+                <ui:VisualElement name="Lesson1" class="card" style="flex-grow: 1;">
                     <ui:VisualElement name="Image" class="card-image" />
                     <ui:VisualElement name="Description" style="flex-grow: 1; flex-direction: column;">
                         <ui:Label tabindex="-1" text="1. VR Ausrüstung vorbereiten" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card-title" />
                         <ui:Label tabindex="-1" text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card-text" style="flex-wrap: nowrap;" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="Card" class="card" style="flex-grow: 1;">
+                <ui:VisualElement name="Lesson2" class="card" style="flex-grow: 1;">
                     <ui:VisualElement name="Image" class="card-image" />
                     <ui:VisualElement name="Description" style="flex-grow: 1; flex-direction: column;">
                         <ui:Label tabindex="-1" text="2. Aufsetzen des Headsets vorbereiten" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card-title" />
                         <ui:Label tabindex="-1" text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card-text" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="Card" class="card" style="flex-grow: 1;">
+                <ui:VisualElement name="Lesson3" class="card" style="flex-grow: 1;">
                     <ui:VisualElement name="Image" class="card-image" />
                     <ui:VisualElement name="Description" style="flex-grow: 1; flex-direction: column;">
                         <ui:Label tabindex="-1" text="3. Anpassung des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card-title" />
                         <ui:Label tabindex="-1" text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card-text" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="Card" class="card" style="flex-grow: 1;">
+                <ui:VisualElement name="Lesson4" class="card" style="flex-grow: 1;">
                     <ui:VisualElement name="Image" class="card-image" />
                     <ui:VisualElement name="Description" style="flex-grow: 1; flex-direction: column;">
                         <ui:Label tabindex="-1" text="4. Absetzen des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card-title" />
                         <ui:Label tabindex="-1" text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card-text" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="Card" class="card" style="flex-grow: 1;">
+                <ui:VisualElement name="Lesson5" class="card" style="flex-grow: 1;">
                     <ui:VisualElement name="Image" class="card-image" />
                     <ui:VisualElement name="Description" style="flex-grow: 1; flex-direction: column;">
                         <ui:Label tabindex="-1" text="5. Handhabung der Controller" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card-title" />
                         <ui:Label tabindex="-1" text="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card-text" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="Card" class="card" style="flex-grow: 1;">
+                <ui:VisualElement name="Lesson6" class="card" style="flex-grow: 1;">
                     <ui:VisualElement name="Image" class="card-image" />
                     <ui:VisualElement name="Description" style="flex-grow: 1; flex-direction: column;">
                         <ui:Label tabindex="-1" text="6. VR verstehen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card-title" />

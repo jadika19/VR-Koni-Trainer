@@ -7,6 +7,7 @@ public class TabMenuManger
 {
     private VisualElement activeMainPanelTemplate;
     private Button button;
+    private ScrollViewManager scrollViewManager;
 
     public void SetActiveMainPanelTemplate(VisualElement mainPanelTemplateName)
     {
@@ -17,6 +18,9 @@ public class TabMenuManger
         button = activeMainPanelTemplate.Q("LearningObjectivesButton") as Button;
         button.RegisterCallback<ClickEvent>(OnLearningObjectivesButtonClick);
         Debug.Log(activeMainPanelTemplate.name);
+        
+        scrollViewManager = new ScrollViewManager();
+        scrollViewManager.SetRootElement(mainPanelTemplateName);
     }
 
     public void OnLessonsButtonClick(ClickEvent evt)

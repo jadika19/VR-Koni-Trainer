@@ -39,28 +39,27 @@ public class TutorialsMenuManager : MonoBehaviour
         {
             string previousSceneName = PlayerPrefs.GetString("PreviousScene");
             PlayerPrefs.DeleteKey("PreviousScene");
-            if (previousSceneName == "Tutorials_Start_In_VR_Scene")
+
+            switch (previousSceneName)
             {
-                showStartInVRTutorialOverview();
-            }
-            else if (previousSceneName == "Tutorials_Simulation_Scene")
-            {
-                showSimulationTutorialOverview();
-            }
-            else if (previousSceneName == "Tutorials_Statistics_Scene")
-            {
-                showStatisticsTutorialOverview();
-            }
-            else
-            {
-                Debug.LogError("Unknown previous scene name.");
+                case "Tutorials_Start_In_VR_Scene":
+                    showStartInVRTutorialOverview();
+                    break;
+                case "Tutorials_Simulation_Scene":
+                    showSimulationTutorialOverview();
+                    break;
+                case "Tutorials_Statistics_Scene":
+                    showStatisticsTutorialOverview();
+                    break;
+                default:
+                    Debug.LogError("Unknown previous scene name.");
+                    break;
             }
         }
         else
         {
             tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
         }
-        
     }
 
     private void OnDisable()
