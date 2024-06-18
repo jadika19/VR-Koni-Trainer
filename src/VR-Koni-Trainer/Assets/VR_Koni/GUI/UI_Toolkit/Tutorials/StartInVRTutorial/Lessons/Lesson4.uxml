@@ -5,7 +5,7 @@
         <ui:Label tabindex="-1" text="Lektion 4" parse-escape-sequences="true" display-tooltip-when-elided="true" />
         <ui:Label tabindex="-1" text="Absetzen des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
         <ui:VisualElement name="Task1" style="flex-grow: 1; display: flex;">
-            <ui:VisualElement name="video-container" class="video-container">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);">
                 <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);" />
             </ui:VisualElement>
             <ui:Label tabindex="-1" text="Halten Sie das Headset vorsichtig und nehmen Sie es von ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />

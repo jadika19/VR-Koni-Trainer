@@ -1,6 +1,6 @@
 .video-container {
-    width: 370px;
-    height: 370px;
+    width: 600px;
+    height: 300px;
     align-self: center;
     margin-top: 10px;
     margin-bottom: 10px;
