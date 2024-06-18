@@ -1,6 +1,6 @@
 .text-container {
     background-color: rgba(46, 46, 46, 0);
-    height: 25%;
+    height: auto;
     border-top-left-radius: 26px;
     border-top-right-radius: 26px;
     border-bottom-right-radius: 26px;
