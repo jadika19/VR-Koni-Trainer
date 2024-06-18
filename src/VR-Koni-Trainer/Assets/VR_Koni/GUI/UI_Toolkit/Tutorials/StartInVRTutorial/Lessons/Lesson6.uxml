@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/LessonUI.uss?fileID=7433441132597879392&amp;guid=98909eec4afccd4419063048ec9bb4f0&amp;type=3#LessonUI" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
+    <ui:VisualElement name="Lesson6" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
+        <ui:Label tabindex="-1" text="Lektion 6" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+        <ui:Label tabindex="-1" text="VR verstehen" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+        <ui:VisualElement name="Task1" style="flex-grow: 1; display: flex;">
+            <ui:Label tabindex="-1" text="Legen Sie ihren Indexfinger auf den Trigger-Button, welcher sich auf der Rückseite des Controllers befindet. " parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
+            <ui:Label tabindex="-1" text="Schauen Sie sich im VR um. Bewegen Sie sich leicht , aber seien Sie vorsichtig, dass Sie nicht versehentlich über Hindernisse stolpern. Achten Sie auch auf das Kabel über das die VR Brille verbunden ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task3" style="flex-grow: 1; display: none;">
+            <ui:Label tabindex="-1" text="Falls Sie im VR schon das VR-Menü sehen können Sie schon mal das Anklicken von Buttons üben. Zum Beispiel könnten Sie den Button “Zum 2D-Menü” anklicken. Dazu müssen Sie einen der beiden Controller auf den Button trifft. Nun können Sie den Trigger-Button drücken. " parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

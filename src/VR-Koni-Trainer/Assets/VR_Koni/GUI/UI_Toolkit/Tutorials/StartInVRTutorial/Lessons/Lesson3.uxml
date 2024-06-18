@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/LessonUI.uss?fileID=7433441132597879392&amp;guid=98909eec4afccd4419063048ec9bb4f0&amp;type=3#LessonUI" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
+    <ui:VisualElement name="Lesson3" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
+        <ui:Label tabindex="-1" text="Lektion 3" parse-escape-sequences="true" display-tooltip-when-elided="true" />
+        <ui:Label tabindex="-1" text="Anpassung des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
+        <ui:VisualElement name="Task1" style="flex-grow: 1; display: flex;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_festellen.renderTexture?fileID=8400000&amp;guid=f2c5ec6536d7b924584f314339737b2f&amp;type=2#vid_festellen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_festellen.renderTexture?fileID=8400000&amp;guid=f2c5ec6536d7b924584f314339737b2f&amp;type=2#vid_festellen&apos;);" />
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="Drehen Sie den Einstellknopf des Headsets im Uhrzeigersinn, um das Headset festzuziehen, aber dennoch bequem sitzt." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_kopfband_festheften.renderTexture?fileID=8400000&amp;guid=f04a28ee298e1ef43af9ffd08f261edb&amp;type=2#vid_kopfband_festheften&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_kopfband_festheften.renderTexture?fileID=8400000&amp;guid=f04a28ee298e1ef43af9ffd08f261edb&amp;type=2#vid_kopfband_festheften&apos;);" />
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="Ziehen Sie den oberen Klettverschluss fest, damit das Gewicht des Headsets auf ihrem Kopf lastet." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task3" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_brillenabstand_andern.renderTexture?fileID=8400000&amp;guid=ca324a6bc287981479ce6b51e018eec7&amp;type=2#vid_brillenabstand_andern&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_brillenabstand_andern.renderTexture?fileID=8400000&amp;guid=ca324a6bc287981479ce6b51e018eec7&amp;type=2#vid_brillenabstand_andern&apos;);" />
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="Drücken und drehen Sie den Kopf an der rechten Außenseite der Brille im Uhrzeigersinn, um die Linsen näher an ihre Augen zu bringen. Dies sorgt für ein größeres Sichtfeld.Wenn die Linsen zu nah beieinander liegen oder Sie zusätzlich Platz für eine Brille benötigen, drehen Sie den Knopf weiter gegen den Uhrzeigersinn. Passen Sie auf, ass ihre Brille nicht die Innenseite der VR-Brille zerkratzt." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task4" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_scharf_stellen.renderTexture?fileID=8400000&amp;guid=5fff3f473bb165b4db6dc22babea4e63&amp;type=2#vid_scharf_stellen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_scharf_stellen.renderTexture?fileID=8400000&amp;guid=5fff3f473bb165b4db6dc22babea4e63&amp;type=2#vid_scharf_stellen&apos;);" />
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="Experimentieren Sie mit dem Schieberegler, welcher sich rechts auf der Unterseite der Brille befindet, bis Sie möglichst scharf sehen können." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task5" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_kopfhorer_runterklappen.renderTexture?fileID=8400000&amp;guid=64408cc8cc35fd54f923b505a12e898b&amp;type=2#vid_kopfhorer_runterklappen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_kopfhorer_runterklappen.renderTexture?fileID=8400000&amp;guid=64408cc8cc35fd54f923b505a12e898b&amp;type=2#vid_kopfhorer_runterklappen&apos;);" />
+            </ui:VisualElement>
+            <ui:Label tabindex="-1" text="Drehen und schieben Sie die Lautsprecher, sodass Sie über der Mitte ihrer Ohren schweben." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

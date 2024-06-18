@@ -1,0 +1,74 @@
+.button {
+    background-color: rgb(38, 38, 38);
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-left-color: rgb(38, 38, 38);
+    border-right-color: rgb(38, 38, 38);
+    border-top-color: rgb(38, 38, 38);
+    border-bottom-color: rgb(38, 38, 38);
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+
+.button:hover {
+    background-color: rgb(81, 187, 255);
+}
+
+.button:active {
+    background-color: rgb(0, 155, 255);
+}
+
+.button-navbar {
+    border-radius: 6px;
+    background-color: rgb(38, 38, 38);
+    color: rgb(255, 255, 255);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-left-color: rgb(38, 38, 38);
+    border-right-color: rgb(38, 38, 38);
+    border-top-color: rgb(38, 38, 38);
+    border-bottom-color: rgb(38, 38, 38);
+    font-size: 18px;
+}
+
+.button-navbar:hover {
+    background-color: rgb(81, 187, 255);
+}
+
+.button-navbar:active {
+    background-color: rgb(0, 155, 255);
+}
+
+.button-bottombar {
+    background-color: rgb(38, 38, 38);
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-left-color: rgb(38, 38, 38);
+    border-right-color: rgb(38, 38, 38);
+    border-top-color: rgb(38, 38, 38);
+    border-bottom-color: rgb(38, 38, 38);
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+
+.button-bottombar:hover {
+    background-color: rgb(81, 187, 255);
+}
+
+.button-bottombar:active {
+    background-color: rgb(0, 155, 255);
+}

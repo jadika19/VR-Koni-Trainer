@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="LessonsTabContentTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/LessonsTabContentTemplate.uxml?fileID=9197481963319205126&amp;guid=dc6296518cc91cc448f44d16759cc4f0&amp;type=3#LessonsTabContentTemplate" />
+    <ui:Template name="LearningObjectivesTabContentTemplate" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/LearningObjectivesTabContentTemplate.uxml?fileID=9197481963319205126&amp;guid=968046b442e1532498ebdffbd12f6fc7&amp;type=3#LearningObjectivesTabContentTemplate" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Buttons.uss?fileID=7433441132597879392&amp;guid=6681a041b8985f94583779ae0f3404c5&amp;type=3#Buttons" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/TabMenu.uss?fileID=7433441132597879392&amp;guid=7f6f31781de65e144b20c32a997b670f&amp;type=3#TabMenu" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
+    <ui:VisualElement name="StartInVRMainPanelTemplate" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; align-self: stretch; height: auto;">
+        <ui:Label tabindex="-1" text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true" class="main-panel-title title" />
+        <ui:VisualElement name="TabBar" class="tab-bar">
+            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="tab-bar-item" />
+            <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LearningObjectivesButton" class="tab-bar-item" />
+        </ui:VisualElement>
+        <ui:VisualElement name="TabContent" class="tab-content" style="flex-grow: 1; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+            <ui:Instance template="LessonsTabContentTemplate" name="LessonsTabContentTemplate" />
+            <ui:Instance template="LearningObjectivesTabContentTemplate" name="LearningObjectivesTabContentTemplate" style="width: 100%; height: 100%; display: none;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
