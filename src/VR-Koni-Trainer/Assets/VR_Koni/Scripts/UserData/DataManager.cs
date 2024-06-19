@@ -478,6 +478,7 @@ namespace VR_Koni.UserData
 
         public void OperationEnd()
         {
+            
             operationEndTime = Time.time;
 
             cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
@@ -500,6 +501,8 @@ namespace VR_Koni.UserData
             }
 
             OperationReset();
+            GUIManager.Instance.HideAdjustmentMenu();
+            //GUIManager.Instance.LoadStatisticsScene();
         }
 
         public void SaveBackup()

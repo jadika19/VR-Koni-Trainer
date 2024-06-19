@@ -82,6 +82,22 @@ MonoBehaviour:
     m_Localized: "Zur\xFCck zur Startseite"
     m_Metadata:
       m_Items: []
+  - m_Id: 47070186566488064
+    m_Localized: Spieler Runter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070214840291328
+    m_Localized: Spieler Hoch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070242560446464
+    m_Localized: Patient Hoch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070257483780096
+    m_Localized: Patient Runter
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
