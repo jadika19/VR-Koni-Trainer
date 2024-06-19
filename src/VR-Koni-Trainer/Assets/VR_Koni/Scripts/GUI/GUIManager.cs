@@ -31,6 +31,7 @@ namespace VR_Koni.GUI
         [SerializeField] private UserAlreadyExistsPopup userAlreadyExistsPopup;
         [SerializeField] private WrongPasswordUserPopup wrongPasswordUserPopup;
         [SerializeField] private GameObject background;
+        [SerializeField] private HeightAdjustmentMenu heightAdjustmentMenu;
 
         private static bool insideVR;
 
@@ -66,6 +67,7 @@ namespace VR_Koni.GUI
             popups3D.HideAllMenus();
             pauseMenu2D.HideMenu(force);
             pauseMenu3D.HideMenu(force);
+            heightAdjustmentMenu.HideMenu(force);
         }
 
         public static bool IsInOperation() => SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded;
@@ -99,6 +101,19 @@ namespace VR_Koni.GUI
         {
             StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom", "VR_Koni_OperationRoom"));
             HidePresenters();
+            heightAdjustmentMenu.ShowMenu();
+        }
+
+        /*
+        public void LoadStatisticsScene()
+        {
+            StartCoroutine(UnloadLoadScene("VR_Koni_OperationRoom", "Result_Scene"));
+        }
+        */
+
+        public void HideAdjustmentMenu(bool force = false)
+        {
+            heightAdjustmentMenu.HideMenu(force);
         }
 
         public void LoadTutorialScene()
@@ -111,6 +126,7 @@ namespace VR_Koni.GUI
         {
             StartCoroutine(UnloadLoadScene("VR_Koni_OperationRoom", "VR_Koni_OperationRoom"));
             HidePresenters();
+            heightAdjustmentMenu.ShowMenu();
         }
 
         public void Load3DMainMenuScene()

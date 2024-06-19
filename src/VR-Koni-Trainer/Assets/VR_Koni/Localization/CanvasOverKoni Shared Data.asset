@@ -86,6 +86,26 @@ MonoBehaviour:
     m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/LowerButtons/ButtonBackToMenu/Text
     m_Metadata:
       m_Items: []
+  - m_Id: 47070186566488064
+    m_Key: MainScene/GUI-Presenter/CanvasBackWall/HeightAdjustmentMenu/Panel/GameObject/Player
+      Down/Text (TMP)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070214840291328
+    m_Key: MainScene/GUI-Presenter/CanvasBackWall/HeightAdjustmentMenu/Panel/GameObject/Player
+      Up/Text (TMP)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070242560446464
+    m_Key: MainScene/GUI-Presenter/CanvasBackWall/HeightAdjustmentMenu/Panel/GameObject/Patient
+      Up/Text (TMP)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070257483780096
+    m_Key: MainScene/GUI-Presenter/CanvasBackWall/HeightAdjustmentMenu/Panel/GameObject/Patient
+      Down/Text (TMP)
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
