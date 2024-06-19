@@ -32,6 +32,10 @@ public class CuttingAndGeneration : MonoBehaviour
     // Event invoked after Surgery is successfully finished
     public delegate void Victory(GameManager.GameState newState);
     public static event Victory OnVictory;
+
+    public delegate void CutoutGenerated(GameObject cutOutObject);
+
+    public static event CutoutGenerated OnCutoutGenerated;
     
     [FormerlySerializedAs("elektroschlingeVR")] public ElectroSnareVR electroSnareVR;
     public ComputeShader dilationShader;
@@ -2229,7 +2233,10 @@ public class CuttingAndGeneration : MonoBehaviour
         // set as child
         cancerCutout.transform.SetParent(cancerCellsObject.transform);
         cervixCutout.transform.SetParent(cervixObject.transform);
-        
+
+        if (OnCutoutGenerated != null)
+            OnCutoutGenerated(cancerCellsObject);
+
         if (OnVictory != null)
             OnVictory(GameManager.GameState.Victory);
     }
