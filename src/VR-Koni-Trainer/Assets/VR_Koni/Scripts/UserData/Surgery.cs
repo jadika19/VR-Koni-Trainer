@@ -8,7 +8,9 @@ using System.Runtime.Serialization.Formatters.Binary;
 using DocumentFormat.OpenXml.Spreadsheet;
 using JetBrains.Annotations;
 using Unity.Mathematics;
+using UnityEngine;
 using VR_Koni.UserData.Export;
+using CompressionLevel = System.IO.Compression.CompressionLevel;
 
 namespace VR_Koni.UserData
 {
@@ -29,6 +31,7 @@ namespace VR_Koni.UserData
         public float ContactTime { get; }
         public float MaxDepth { get; }
         public double Volume { get; }
+        public GameObject CancerCutout { get; set; }
         public bool NeedsUpdate { get; set; }
 
         private static BinaryFormatter bf = new();
@@ -55,7 +58,7 @@ namespace VR_Koni.UserData
             NumOfCuts = numOfCuts;
         }
 
-        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data)
+        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data, GameObject cancerCutout)
         {
             SurgeryId = -1;
             Username = user.Clearname;
@@ -86,10 +89,13 @@ namespace VR_Koni.UserData
                 _ => NumOfCuts
             };
             LLETZ--;
+            CancerCutout = cancerCutout;
         }
 
         public string ToSQLTuple()
         {
+            
+            NeedsUpdate = false; //Method has side effect, not good...
             string AAAAA;
 
             using (MemoryStream ms = new())
@@ -102,15 +108,24 @@ namespace VR_Koni.UserData
 
                 AAAAA = Convert.ToBase64String(ms.ToArray());
             }
-
-            NeedsUpdate = false;
+            
             CultureInfo ci = new("en-us");
-            return @$"('{new SecureString(Username)}', {MaxDepth.ToString("F3", ci)},
+            
+            string sqlTuple = @$"('{new SecureString(Username)}', {MaxDepth.ToString("F3", ci)},
                 {LLETZ.ToString("F3", ci)},
                 {ContactTime.ToString("F3", ci)},
                 {Volume.ToString("F3", ci)},
                 {OperationTime.ToString("F3", ci)},
                 '{Date}', {NumOfCuts}, '{AAAAA}')".Replace("\n", "");
+            
+            return sqlTuple;
+        }
+        
+        public string ToMeshSQLTuple()
+        {
+            string serializedMesh = GameObjectSerializer.SerializeGameObject(CancerCutout);
+            string sqlTuple = @$"(1, {SurgeryId}, '{serializedMesh}')"; //TODO remove first value, have to change Database for this. SurgeryID is enough to be primary key. Also: SurgeryId has to be correct (currently isn't, see Datamanager)
+            return sqlTuple;
         }
 
         public List<Tuple<float, float>> FetchCuttingDataFromDB()
@@ -142,6 +157,11 @@ namespace VR_Koni.UserData
         public static string SQLDepthHeader()
         {
             return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, depthdata";
+        }
+
+        public static string SQLMeshHeader()
+        {
+            return "meshid, surgeryid, meshdata"; //Change if Database Schema Changes
         }
 
         public Row ToExcel(string emoji = null)

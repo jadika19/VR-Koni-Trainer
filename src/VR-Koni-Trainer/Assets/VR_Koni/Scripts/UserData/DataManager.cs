@@ -39,6 +39,7 @@ namespace VR_Koni.UserData
         private float operationEndTime;
         private float contactTime;
         private double volume;
+        private GameObject cancerCutout;
 
         private const string DB_BACKUP_PATH = "_backup";
 
@@ -284,15 +285,29 @@ namespace VR_Koni.UserData
         {
             if (CurrentUser == null || CurrentUser.Privileges == User.UserPrivileges.Guest || !CurrentUser.NeedSurgeryUpdate())
                 return false;
+            
 
+            //BAD PRACTICE: Replace string concatenation with parameterized query
             string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
             query += string.Join(", ", CurrentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
             query += ";";
-
+            //Debug.Log(query);
+            
+            //This is bad, because we need to know the SurgeryId Value from the Database to Map to the Mesh Table. Maybe some smart Query Magic will be able to do this, but if not, insert surgeries one by one, each time reading the last_rowid() 
+            //Outcommented because of Würzbug presentation
+            //Is supposed to store the mesh to the database
+            /*
+            string meshQuery = $@"INSERT INTO mesh ({Surgery.SQLMeshHeader()}) VALUES";
+            meshQuery += string.Join(", ", CurrentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToMeshSQLTuple()));
+            
+            Debug.Log(meshQuery);
+            */
+            
             try
             {
                 IDbConnection con = OpenConnection();
                 ExecuteQuery(con, query);
+                //ExecuteQuery(con, meshQuery); Commented out for Würzburg presentation
                 CloseConnection(con);
             }
             catch (SqliteException e)
@@ -447,6 +462,7 @@ namespace VR_Koni.UserData
                 ElectroSnareVR.onVolumeChange += ReceiveVolume;
                 GameManager.OnGameStateChanged += UpdateGameState;
                 ElectroSnareVR.onCuttingLengthChange += ReceiveCuttingDepth;
+                CuttingAndGeneration.OnCutoutGenerated += ReceiveCancerCutout;
             }
         }
 
@@ -458,6 +474,11 @@ namespace VR_Koni.UserData
                 GameManager.OnGameStateChanged -= UpdateGameState;
                 GUIManager.Results.ShowStatisticsMenu();
             }
+        }
+
+        private void ReceiveCancerCutout(GameObject cutout)
+        {
+            cancerCutout = cutout;
         }
 
         private void ReceiveCuttingTime(float cuttingTime)
@@ -490,7 +511,8 @@ namespace VR_Koni.UserData
                             contactTime,
                             maxDepth * 1000f,
                             volume,
-                            cuttingData
+                            cuttingData,
+                            cancerCutout
                            );
 
             CurrentUser.AddSurgery(s);
