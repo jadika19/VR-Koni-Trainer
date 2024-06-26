@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -5,6 +6,8 @@ using VR_Koni.GUI.LoginRegister;
 using VR_Koni.GUI.MainMenu;
 using VR_Koni.GUI.Popups;
 using VR_Koni.GUI.Results;
+using VR_Koni.UserData;
+using Valve.VR.InteractionSystem;
 
 namespace VR_Koni.GUI
 {
@@ -34,6 +37,22 @@ namespace VR_Koni.GUI
         [SerializeField] private HeightAdjustmentMenu heightAdjustmentMenu;
 
         private static bool insideVR;
+        private bool startedVrUse = false;
+        private bool isHeadsetWorn = true;
+        private float headsetOffTimer = 0.0f;
+        public float maxHeadsetOffDuration = 10.0f;
+
+        private void OnEnable()
+        {
+            Player.OnHeadsetRemoved += RemovedHeadset;
+            Player.OnHeadsetPutOn += PutOnHeadset;
+        }
+
+        private void OnDisable()
+        {
+            Player.OnHeadsetRemoved -= RemovedHeadset;
+            Player.OnHeadsetPutOn -= PutOnHeadset;
+        }
 
         public static bool InsideVR
         {
@@ -156,6 +175,43 @@ namespace VR_Koni.GUI
         public void ShowTakeOffHeadset()
         {
             //TODO: Popup take down headset now
+        }
+
+        private void PutOnHeadset()
+        {
+            if (SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded ||
+                SceneManager.GetSceneByName("VR_Koni_EmptyRoom").isLoaded)
+            {
+                if (!startedVrUse)
+                {
+                    startedVrUse = true;
+                    return;
+                }
+                CancelInvoke(nameof(UpdateHeadsetOffTimer));
+            }
+        }
+
+        private void RemovedHeadset()
+        {
+            if (SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded ||
+                SceneManager.GetSceneByName("VR_Koni_EmptyRoom").isLoaded)
+            {
+                // Poll every 0.5 seconds
+                headsetOffTimer = 0.0f;
+                InvokeRepeating(nameof(UpdateHeadsetOffTimer), 0.0f, 0.5f);
+            }
+        }
+        
+        private void UpdateHeadsetOffTimer()
+        {
+            if (headsetOffTimer >= maxHeadsetOffDuration)
+            {
+                CancelInvoke(nameof(UpdateHeadsetOffTimer));
+                startedVrUse = false;
+                
+                Load2DMainMenuScene();
+            }
+            headsetOffTimer += 0.5f;
         }
 
         public static void QuitApplication()

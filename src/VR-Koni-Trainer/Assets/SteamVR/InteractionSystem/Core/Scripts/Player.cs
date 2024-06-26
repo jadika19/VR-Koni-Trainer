@@ -42,6 +42,11 @@ namespace Valve.VR.InteractionSystem
 
 		public bool allowToggleTo2D = true;
 
+        public delegate void HeadsetRemoved();
+        public static event HeadsetRemoved OnHeadsetRemoved;
+        public delegate void HeadsetPutOn();
+        public static event HeadsetPutOn OnHeadsetPutOn;
+
 
 		//-------------------------------------------------
 		// Singleton instance of the Player. Only one can exist at a time.
@@ -300,10 +305,14 @@ namespace Valve.VR.InteractionSystem
                 if (headsetOnHead.GetStateDown(SteamVR_Input_Sources.Head))
                 {
                     Debug.Log("<b>SteamVR Interaction System</b> Headset placed on head");
+                    if (OnHeadsetPutOn != null)
+                        OnHeadsetPutOn();
                 }
                 else if (headsetOnHead.GetStateUp(SteamVR_Input_Sources.Head))
                 {
                     Debug.Log("<b>SteamVR Interaction System</b> Headset removed");
+                    if (OnHeadsetRemoved != null)
+                        OnHeadsetRemoved();
                 }
             }
         }
