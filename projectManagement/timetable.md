@@ -213,6 +213,14 @@ but a proper presentation in which you briefly and clearly say what you have to 
 - work together
 - present the progress
 
+goals for next week:
+- preSurgery:
+- surgery:
+- - rework the result screen, so that the LLETZ-Score, max cutting-depth, duration of surgery and enlarged copy of the cutout are shown. The cutout slowly rotates on its own and should be interactible, so that the user can rotate it as he wishes.
+- - a debug operation has been coded and is accessible per button during operation. on button press, the snare performs an operation on its own.
+- - finish the deserialization of cutout mesh from database
+- postSurgery:
+
 ## 2024-07-03 Trapp
 - show the progress of your team on the running version within the dev or main branch
 - work together
