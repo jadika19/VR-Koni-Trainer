@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit;
+using Valve.VR;
+using Valve.VR.InteractionSystem;
 
 public class FruitChecker : MonoBehaviour
 {
-    public XRGrabInteractable fruit1;
-    public XRGrabInteractable fruit2;
-    public XRGrabInteractable fruit3;
-    public XRGrabInteractable fruit4;
+    public GameObject fruit1;
+    public GameObject fruit2;
+    public GameObject fruit3;
+    public GameObject fruit4;
     public Button nextButton3_2;
     public Button nextButton3_3;
 
@@ -15,11 +16,11 @@ public class FruitChecker : MonoBehaviour
     private bool fruit2Grabbed = false;
     private bool fruit3Grabbed = false;
     private bool fruit4Grabbed = false;
-    
+
     public GameObject task3_2;
     public GameObject task3_3;
     public GameObject magnifier;
-    
+
     void Update()
     {
         if (IsTask3_2Active())
@@ -32,70 +33,108 @@ public class FruitChecker : MonoBehaviour
         if (IsTask3_3Active())
         {
             fruit4.gameObject.SetActive(true);
-            magnifier.gameObject.SetActive(false);
+            magnifier.gameObject.SetActive(true);
         }
-    } 
+    }
 
     void Start()
     {
         nextButton3_2.gameObject.SetActive(false);
         nextButton3_3.gameObject.SetActive(false);
-        fruit1.gameObject.SetActive(false);
-        fruit2.gameObject.SetActive(false);
-        fruit3.gameObject.SetActive(false);
-        fruit4.gameObject.SetActive(false);
 
-        fruit1.selectEntered.AddListener(OnFruit1Grabbed);
-        fruit2.selectEntered.AddListener(OnFruit2Grabbed);
-        fruit3.selectEntered.AddListener(OnFruit3Grabbed);
-        fruit4.selectEntered.AddListener(OnFruit4Grabbed);
-    }
+        // Ensure all fruits are initially inactive
+        fruit1.SetActive(false);
+        fruit2.SetActive(false);
+        fruit3.SetActive(false);
+        fruit4.SetActive(false);
 
-    private void OnDestroy()
-    {
-        fruit1.selectEntered.RemoveListener(OnFruit1Grabbed);
-        fruit2.selectEntered.RemoveListener(OnFruit2Grabbed);
-        fruit3.selectEntered.RemoveListener(OnFruit3Grabbed);
-        fruit3.selectEntered.RemoveListener(OnFruit4Grabbed);
+        // Subscribe to events
+        SetupGrabEvents(fruit1);
+        SetupGrabEvents(fruit2);
+        SetupGrabEvents(fruit3);
+        SetupGrabEvents(fruit4);
     }
 
-    void OnFruit1Grabbed(SelectEnterEventArgs args)
+    void OnDestroy()
     {
-        fruit1Grabbed = true;
-        CheckAllFruitsGrabbed3_2();
+        // Unsubscribe from events
+        RemoveGrabEvents(fruit1);
+        RemoveGrabEvents(fruit2);
+        RemoveGrabEvents(fruit3);
+        RemoveGrabEvents(fruit4);
     }
 
-    void OnFruit2Grabbed(SelectEnterEventArgs args)
+    void SetupGrabEvents(GameObject fruit)
     {
-        fruit2Grabbed = true;
-        CheckAllFruitsGrabbed3_2();
+        if (fruit != null)
+        {
+            var interactable = fruit.GetComponent<Interactable>();
+            if (interactable != null)
+            {
+                interactable.onAttachedToHand += OnFruitGrabbed;
+            }
+        }
     }
 
-    void OnFruit3Grabbed(SelectEnterEventArgs args)
+    void RemoveGrabEvents(GameObject fruit)
     {
-        fruit3Grabbed = true;
-        CheckAllFruitsGrabbed3_2();
+        if (fruit != null)
+        {
+            var interactable = fruit.GetComponent<Interactable>();
+            if (interactable != null)
+            {
+                interactable.onAttachedToHand -= OnFruitGrabbed;
+            }
+        }
     }
-    
-    void OnFruit4Grabbed(SelectEnterEventArgs args)
+
+    void OnFruitGrabbed(Hand hand)
     {
-        fruit4Grabbed = true;
-        CheckAllFruitsGrabbed3_3();
+        GameObject grabbedObject = hand.currentAttachedObject;
+
+        if (grabbedObject == fruit1)
+        {
+            fruit1Grabbed = true;
+            CheckAllFruitsGrabbed3_2();
+        }
+        else if (grabbedObject == fruit2)
+        {
+            fruit2Grabbed = true;
+            CheckAllFruitsGrabbed3_2();
+        }
+        else if (grabbedObject == fruit3)
+        {
+            fruit3Grabbed = true;
+            CheckAllFruitsGrabbed3_2();
+        }
+        else if (grabbedObject == fruit4)
+        {
+            fruit4Grabbed = true;
+            CheckAllFruitsGrabbed3_3();
+        }
     }
-    
+
     void CheckAllFruitsGrabbed3_2()
     {
         if (fruit1Grabbed && fruit2Grabbed && fruit3Grabbed && IsTask3_2Active())
         {
             nextButton3_2.gameObject.SetActive(true);
         }
+        else
+        {
+            nextButton3_2.gameObject.SetActive(false);
+        }
     }
-    
+
     void CheckAllFruitsGrabbed3_3()
     {
         if (fruit4Grabbed && IsTask3_3Active())
         {
             nextButton3_3.gameObject.SetActive(true);
+        }
+        else
+        {
+            nextButton3_3.gameObject.SetActive(false);
         }
     }
 
@@ -103,7 +142,7 @@ public class FruitChecker : MonoBehaviour
     {
         return task3_2 != null && task3_2.activeSelf;
     }
-    
+
     bool IsTask3_3Active()
     {
         return task3_3 != null && task3_3.activeSelf;
