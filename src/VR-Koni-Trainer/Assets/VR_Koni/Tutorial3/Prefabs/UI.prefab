@@ -285,6 +285,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3410577143548439431}
+  - {fileID: 3770302428926762261}
   - {fileID: 367974586572108848}
   - {fileID: 4073059227870191228}
   m_Father: {fileID: 0}
@@ -417,6 +418,70 @@ Transform:
   - {fileID: 463085596470150900}
   m_Father: {fileID: 2381871395362200588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8046463558007103075
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3770302428926762261}
+  m_Layer: 0
+  m_Name: Lesson4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3770302428926762261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8046463558007103075}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.6427876, z: -0, w: 0.7660445}
+  m_LocalPosition: {x: 1.483, y: 0.746, z: 2.09}
+  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1531598497950475120}
+  m_Father: {fileID: 2560873463774890919}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8238296051224745523
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1531598497950475120}
+  m_Layer: 0
+  m_Name: Task4.1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1531598497950475120
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8238296051224745523}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1441986527804711846}
+  m_Father: {fileID: 3770302428926762261}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8539149977541478149
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,7 +497,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4113486532883956171
 Transform:
   m_ObjectHideFlags: 0
@@ -449,6 +514,76 @@ Transform:
   - {fileID: 8349064559984713362}
   m_Father: {fileID: 3410577143548439431}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8930041318074197564
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2213961906894669418}
+  - component: {fileID: 6541198110514029092}
+  m_Layer: 0
+  m_Name: Video Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2213961906894669418
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8930041318074197564}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7356856051237631119}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!328 &6541198110514029092
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8930041318074197564}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 32900000, guid: b07fb7564caa30e479b3bce4480b2087, type: 3}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 0}
+  m_TargetTexture: {fileID: 0}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 2
+  m_AspectRatio: 2
+  m_DataSource: 0
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 2
+  m_TargetAudioSources: []
+  m_DirectAudioVolumes: []
+  m_Url: 
+  m_EnabledAudioTracks: 
+  m_DirectAudioMutes: 
+  m_ControlledAudioTrackCount: 0
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 1
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
 --- !u!1 &9050835937884168311
 GameObject:
   m_ObjectHideFlags: 0
@@ -623,7 +758,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
@@ -775,7 +910,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
@@ -861,7 +996,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
@@ -958,7 +1093,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
@@ -1043,7 +1178,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
@@ -1118,6 +1253,168 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 4883988386729293120}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5884141418077163538
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1531598497950475120}
+    m_Modifications:
+    - target: {fileID: 1053448145149644946, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1789329296086668584, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_text
+      value: 'Lektion 4: Ablauf der Operation'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3235135540328645753, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_Name
+      value: BasicUISetup
+      objectReference: {fileID: 0}
+    - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792710232254123036, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_text
+      value: "Machen Sie sich mit der Orientierung im VR-Raum vertraut. Sehen Sie
+        sich daf\xFCr im Raum um. \r\nDies tuen Sie, indem Sie den Kopf bewegen.
+        \r\nBewegen k\xF6nnen Sie sich, indem Sie sich auch in echt bewegen."
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8489368606871285512}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5798271368135025357, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668435237349019023, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_text
+      value: "N\xE4chste Lektion"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7484821725218955071, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1375921385886818201}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4012820414959232157, guid: 032e1f49e5c2c984c8409cea643e2f99,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2213961906894669418}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 032e1f49e5c2c984c8409cea643e2f99, type: 3}
+--- !u!4 &1441986527804711846 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
+    type: 3}
+  m_PrefabInstance: {fileID: 5884141418077163538}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &7356856051237631119 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4012820414959232157, guid: 032e1f49e5c2c984c8409cea643e2f99,
+    type: 3}
+  m_PrefabInstance: {fileID: 5884141418077163538}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8489368606871285512 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2628097451827756826, guid: 032e1f49e5c2c984c8409cea643e2f99,
+    type: 3}
+  m_PrefabInstance: {fileID: 5884141418077163538}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8071186219288834639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1144,7 +1441,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
@@ -1239,7 +1536,7 @@ PrefabInstance:
     - target: {fileID: 4581544332529218201, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
       propertyPath: m_Name
-      value: BasicUISetup (1)
+      value: BasicUISetup
       objectReference: {fileID: 0}
     - target: {fileID: 5019926348485227444, guid: 032e1f49e5c2c984c8409cea643e2f99,
         type: 3}
