@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.17287347, g: 0.21603759, b: 0.29799643, a: 1}
+  m_IndirectSpecularColor: {r: 0.17287374, g: 0.21603799, b: 0.29799727, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -6776,6 +6776,7 @@ GameObject:
   - component: {fileID: 2766866600626235989}
   - component: {fileID: 6146410634604881361}
   - component: {fileID: 5585654660058818150}
+  - component: {fileID: 6146410634604881362}
   m_Layer: 0
   m_Name: PreviousButton
   m_TagString: Untagged
@@ -8248,15 +8249,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fa6cb2ac022c1d4a8c7562da9698221, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_StepList:
-  - stepObject: {fileID: 5459903175292725545}
-  - stepObject: {fileID: 5550049356136660563}
-  - stepObject: {fileID: 7433532651544803174}
-  - stepObject: {fileID: 1117078873959231108}
-  - stepObject: {fileID: 6734602668029773530}
-  - stepObject: {fileID: 4523859381268941175}
-  - stepObject: {fileID: 5136437111818316761}
-  - stepObject: {fileID: 1388561002}
 --- !u!224 &717770449965253600
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18389,6 +18381,49 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6146410634604881362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99284213424458304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69beb381e244f92449b8c4cf954630e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_TrackedObjects:
+  - rid: 5314490143578259461
+  references:
+    version: 2
+    RefIds:
+    - rid: 5314490143578259461
+      type: {class: TrackedMonoBehaviourObject, ns: UnityEngine.Localization.PropertyVariants.TrackedObjects,
+        asm: Unity.Localization}
+      data:
+        m_Target: {fileID: 5585654660058818150}
+        m_TrackedProperties:
+          items:
+          - rid: 5314490143578259462
+        m_UpdateType: 1
+        m_Changed:
+          m_PersistentCalls:
+            m_Calls: []
+    - rid: 5314490143578259462
+      type: {class: LocalizedStringProperty, ns: UnityEngine.Localization.PropertyVariants.TrackedProperties,
+        asm: Unity.Localization}
+      data:
+        m_Localized:
+          m_TableReference:
+            m_TableCollectionName: GUID:43d250f4c34d0604fad0b1c6e2fe2165
+          m_TableEntryReference:
+            m_KeyId: 51864166594502656
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        m_PropertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
 --- !u!114 &6162385713029808016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23610,6 +23645,7 @@ GameObject:
   - component: {fileID: 5950805435057604157}
   - component: {fileID: 2430834838297905593}
   - component: {fileID: 4140034912980109838}
+  - component: {fileID: 8471511655150429737}
   m_Layer: 0
   m_Name: PreviousButton
   m_TagString: Untagged
@@ -23617,6 +23653,49 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8471511655150429737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8471511655150429736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69beb381e244f92449b8c4cf954630e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_TrackedObjects:
+  - rid: 5314490143578259463
+  references:
+    version: 2
+    RefIds:
+    - rid: 5314490143578259463
+      type: {class: TrackedMonoBehaviourObject, ns: UnityEngine.Localization.PropertyVariants.TrackedObjects,
+        asm: Unity.Localization}
+      data:
+        m_Target: {fileID: 4140034912980109838}
+        m_TrackedProperties:
+          items:
+          - rid: 5314490143578259464
+        m_UpdateType: 1
+        m_Changed:
+          m_PersistentCalls:
+            m_Calls: []
+    - rid: 5314490143578259464
+      type: {class: LocalizedStringProperty, ns: UnityEngine.Localization.PropertyVariants.TrackedProperties,
+        asm: Unity.Localization}
+      data:
+        m_Localized:
+          m_TableReference:
+            m_TableCollectionName: GUID:43d250f4c34d0604fad0b1c6e2fe2165
+          m_TableEntryReference:
+            m_KeyId: 51864292025163776
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        m_PropertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
 --- !u!114 &8509835883363167895
 MonoBehaviour:
   m_ObjectHideFlags: 0
