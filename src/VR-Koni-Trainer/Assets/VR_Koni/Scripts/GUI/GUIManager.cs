@@ -72,9 +72,9 @@ namespace VR_Koni.GUI
 
         private void Start()
         {
-            HidePresenters(true);
-            InsideVR = false;
-            login.ShowNewLoginMenu();
+                HidePresenters(true);
+                InsideVR = false;
+                login.ShowNewLoginMenu();
         }
 
         private void HidePresenters(bool force = false)
@@ -114,6 +114,7 @@ namespace VR_Koni.GUI
                     yield return null;
                 }
             }
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(loadScene));
         }
 
         public void LoadGameScene()
@@ -137,9 +138,31 @@ namespace VR_Koni.GUI
 
         public void LoadTutorialScene()
         {
-            // TODO: string needs to be updated once Tutorial is finished
-            LoadGameScene();
+                // TODO: string needs to be updated once Tutorial is finished
+                StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom", "Main_Menu_Overlay"));
+                InsideVR = false;
+                background.SetActive(false);
+                HidePresenters();
+            
         }
+
+        public void loadGameTutorialScene()
+        {
+            StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom","EmptyScene"));
+            InsideVR = false;
+            background.SetActive(false);
+            HidePresenters();
+        }
+        
+        public void UnloadTutorialScene()
+        {
+            // TODO: string needs to be updated once Tutorial is finished
+            StartCoroutine(UnloadLoadScene("Main_Menu_Overlay","VR_Koni_EmptyRoom"));
+            InsideVR = false;
+            background.SetActive(true);
+            HidePresenters();
+        }
+
 
         public void RestartGameScene()
         {

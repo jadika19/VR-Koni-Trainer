@@ -84,20 +84,65 @@ MonoBehaviour:
     m_Localized: Back to Menu
     m_Metadata:
       m_Items: []
-  - m_Id: 47070186566488064
-    m_Localized: Player Down
+  - m_Id: 43190405942132736
+    m_Localized: New Text
     m_Metadata:
       m_Items: []
-  - m_Id: 47070214840291328
-    m_Localized: Player Up
+  - m_Id: 43190519477747712
+    m_Localized: No translation found for 'Main_Menu_Overlay/MenuCanvas/Overlay/Description'
+      in CanvasOverKoni
     m_Metadata:
       m_Items: []
-  - m_Id: 47070242560446464
-    m_Localized: Patient Up
+  - m_Id: 43191681291567104
+    m_Localized: Button
     m_Metadata:
       m_Items: []
-  - m_Id: 47070257483780096
-    m_Localized: Patient Down
+  - m_Id: 43192606798299136
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43193615603908608
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43467101526212608
+    m_Localized: New Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43467351141826560
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43467691505401856
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43468005109317632
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469101114507264
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469147906162688
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469193309503488
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469229208551424
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469261693435904
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469328290594816
+    m_Localized: 
     m_Metadata:
       m_Items: []
   references:
