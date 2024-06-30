@@ -215,10 +215,21 @@ but a proper presentation in which you briefly and clearly say what you have to 
 
 goals for next week:
 - preSurgery:
+    - VR-Tutorial: 
+        - add connection to tutorial menu
+        - add lesson for height adjustable op table and player position 
+        - film and add video of the operation added
+        - fix the "back"-button
+    - connect the tutorial menu to the main menu
+    - fix ui in tutorial menu (selected buttons should stay blue)
+    - add a uinified warning whenever there is a switch between vr and desktop 
+    - add that menu tutorial appears only when a user is newly registered
+    - figure out how a users tutorial progress can be saved in the database
+    - update the documentation for the controller mapping
 - surgery:
-- - rework the result screen, so that the LLETZ-Score, max cutting-depth, duration of surgery and enlarged copy of the cutout are shown. The cutout slowly rotates on its own and should be interactible, so that the user can rotate it as he wishes.
-- - a debug operation has been coded and is accessible per button during operation. on button press, the snare performs an operation on its own.
-- - finish the deserialization of cutout mesh from database
+    - rework the result screen, so that the LLETZ-Score, max cutting-depth, duration of surgery and enlarged copy of the cutout are shown. The cutout slowly rotates on its own and should be interactible, so that the user can rotate it as he wishes.
+    - a debug operation has been coded and is accessible per button during operation. on button press, the snare performs an operation on its own.
+    - finish the deserialization of cutout mesh from database
 - postSurgery:
 
 ## 2024-07-03 Trapp
