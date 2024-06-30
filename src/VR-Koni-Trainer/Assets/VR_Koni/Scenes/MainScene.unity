@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.12731713, g: 0.13414738, b: 0.121078536, a: 1}
+  m_IndirectSpecularColor: {r: 0.12731704, g: 0.13414727, b: 0.121078536, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2093,7 +2093,7 @@ GameObject:
   m_Component:
   - component: {fileID: 509586872}
   m_Layer: 0
-  m_Name: --------------------------------------
+  m_Name: '--------------------------------------'
   m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7614,15 +7614,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7397276497726269877, guid: d69e5b13cecc42c47bfb242d112b31bf,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1894988587}
-    - targetCorrespondingSourceObject: {fileID: 7397276497726269877, guid: d69e5b13cecc42c47bfb242d112b31bf,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1894988586}
+    m_AddedComponents: [{targetCorrespondingSourceObject: {fileID: 7397276497726269877,
+          guid: d69e5b13cecc42c47bfb242d112b31bf, type: 3}, insertIndex: -1, addedObject: {
+          fileID: 1894988587}}, {targetCorrespondingSourceObject: {fileID: 7397276497726269877,
+          guid: d69e5b13cecc42c47bfb242d112b31bf, type: 3}, insertIndex: -1, addedObject: {
+          fileID: 1894988586}}]
   m_SourcePrefab: {fileID: 100100000, guid: d69e5b13cecc42c47bfb242d112b31bf, type: 3}
 --- !u!114 &2137717397
 MonoBehaviour:
@@ -15767,7 +15763,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 154, y: 0}
   m_SizeDelta: {x: 308, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2006172005273679889
@@ -26826,7 +26822,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 8875803961489179051}
   toggleTransition: 1
   graphic: {fileID: 0}
@@ -34014,7 +34010,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Englisch
+  m_text: English
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 88136368a0c4e46b99730b91552f2426, type: 2}
   m_sharedMaterial: {fileID: -5235695321455125149, guid: 88136368a0c4e46b99730b91552f2426,

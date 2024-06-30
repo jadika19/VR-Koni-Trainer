@@ -28,10 +28,22 @@ namespace VR_Koni.GUI.LoginRegister
 
         private void LogInGuest()
         {
+            // TODO: overlay should only load the first time a user logs in
+            
             DataManager.Instance.LogInGuest();
-            GUIManager.MainMenu.ShowHomeMenu();
+            bool loadOverlay = true;
+
+            if (loadOverlay)
+            {
+                GUIManager.Instance.LoadTutorialScene();
+            }
+            else
+            {
+                GUIManager.MainMenu.ShowHomeMenu();
+            }
             inputUsername.text = "";
             inputPassword.text = "";
+            
         }
 
         private bool CheckInput()
@@ -41,10 +53,21 @@ namespace VR_Koni.GUI.LoginRegister
 
         private void CheckCredentials()
         {
+            // TODO: overlay should only load the first time a user logs in
+            
             if (!CheckInput()) return;
             if (DataManager.Instance.LogInUser(inputUsername.text, inputPassword.text))
             {
-                GUIManager.MainMenu.ShowHomeMenu();
+                bool loadOverlay = true;
+
+                if (loadOverlay)
+                {
+                    GUIManager.Instance.LoadTutorialScene();
+                }
+                else
+                {
+                    GUIManager.MainMenu.ShowHomeMenu();
+                }
                 inputUsername.text = "";
                 inputPassword.text = "";
             }

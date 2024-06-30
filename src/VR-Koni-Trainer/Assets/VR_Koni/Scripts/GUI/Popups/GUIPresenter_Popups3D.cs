@@ -104,7 +104,7 @@ namespace VR_Koni.GUI.Popups
                           "Cancel",
                           "Start Tutorial",
                           "You are about to start the interactive Tutorial.",
-                          () => GUIManager.Instance.LoadTutorialScene(),
+                          () => GUIManager.Instance.loadGameTutorialScene(),
                           () => genericPopup.HideMenu());
             }
             else
@@ -113,7 +113,7 @@ namespace VR_Koni.GUI.Popups
                           "Abbrechen",
                           "Tutorial starten",
                           "Sie können nun das Tutorial starten.",
-                          () => GUIManager.Instance.LoadTutorialScene(),
+                          () => GUIManager.Instance.loadGameTutorialScene(),
                           () => genericPopup.HideMenu());
             }
         }
