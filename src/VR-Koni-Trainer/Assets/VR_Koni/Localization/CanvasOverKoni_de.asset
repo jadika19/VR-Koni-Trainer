@@ -144,6 +144,24 @@ MonoBehaviour:
     m_Localized: "Hier k\xF6nnen Sie sich abmelden und die Anwendung schlie\xDFen."
     m_Metadata:
       m_Items: []
+  - m_Id: 51864166594502656
+    m_Localized: Previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51864292025163776
+    m_Localized: Previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51884491621564416
+    m_Localized: "Um die Handhabung der Schlinge zu \xFCben, greifen Sie zun\xE4chst
+      die Schlinge. F\xFChren Sie dazu Ihre Hand mit dem Controller zu der auf dem
+      Tisch liegenden Schlinge. Umfassen Sie den Griff des Controllers erst mit Ihrer
+      Hand, wenn sie sich \xFCber der Schlinge befindet. Wenn alles funktioniert
+      hat, k\xF6nnen Sie nun die Schlinge bewegen, indem Sie den Controller weiterhin
+      halten und durch den Raum vor sich bewegen. Probieren Sie aus mit welchen Handpositionen
+      Sie die Schlinge halten k\xF6nnen und wie sich diese auf die Handhabung auswirken."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
