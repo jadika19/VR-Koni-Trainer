@@ -31,7 +31,7 @@ namespace VR_Koni.UserData
         public float ContactTime { get; }
         public float MaxDepth { get; }
         public double Volume { get; }
-        public GameObject CancerCutout { get; set; }
+        public string SerializedCancerCutoutString { get; set; }
         public bool NeedsUpdate { get; set; }
 
         private static BinaryFormatter bf = new();
@@ -39,6 +39,8 @@ namespace VR_Koni.UserData
         /// <summary>
         /// Constructor of the class Surgery, could either be used manual or by creating an instance from the DB.
         /// </summary>
+        /// <param name="surgeryId">ID of the Surgery, set when inserting into DB.
+        /// If created manually, use the default argument.</param>
         /// <param name="username">username of the Users that's responsible for the Surgery.
         ///     This should be set when assigning an Surgery to an User and could be used to write LINQ-Queries.
         ///     If the User doesn't exists at the moment of creation, use the default argument.</param>
@@ -53,7 +55,7 @@ namespace VR_Koni.UserData
         ///     If created manually, use the default argument.</param>
         /// <param name="deserializedGameObject">The Gameobject representing the Cancer Cutout of that surgery</param>
         public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime,
-                       DateTime date, int numOfCuts, GameObject deserializedGameObject, int surgeryId = -1)
+                       DateTime date, int numOfCuts, string serializedGameObject, int surgeryId = -1)
         {
             SurgeryId = surgeryId;
             NeedsUpdate = false;
@@ -65,10 +67,10 @@ namespace VR_Koni.UserData
             OperationTime = operationTime;
             Date = date;
             NumOfCuts = numOfCuts;
-            CancerCutout = deserializedGameObject;
+            SerializedCancerCutoutString = serializedGameObject;
         }
 
-        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data, GameObject cancerCutout)
+        public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data, string serializedCancerCutoutString)
         {
             SurgeryId = -1;
             Username = user.Clearname;
@@ -99,7 +101,7 @@ namespace VR_Koni.UserData
                 _ => NumOfCuts
             };
             LLETZ--;
-            CancerCutout = cancerCutout;
+            SerializedCancerCutoutString = serializedCancerCutoutString;
         }
 
         public string ToSQLTuple()
@@ -124,7 +126,7 @@ namespace VR_Koni.UserData
                 {ContactTime.ToString("F3", ci)},
                 {Volume.ToString("F3", ci)},
                 {OperationTime.ToString("F3", ci)},
-                '{Date}', {NumOfCuts}, '{AAAAA}', '{GameObjectSerializer.SerializeGameObject(CancerCutout)}')".Replace("\n", "");
+                '{Date}', {NumOfCuts}, '{AAAAA}', '{SerializedCancerCutoutString}')".Replace("\n", "");
             
             return sqlTuple;
         }

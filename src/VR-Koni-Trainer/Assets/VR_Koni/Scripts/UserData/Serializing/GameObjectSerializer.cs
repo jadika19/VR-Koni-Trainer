@@ -6,6 +6,7 @@ namespace VR_Koni.UserData
 {
     /// <summary>
     /// This class offers static methods to serialize a gameobject (tested only for the cancer cutout gameobject) to a JSON String and also deserialize back from JSON to Gameobject.
+    /// DO NOT USE FOR OBJECTS OTHER THAN THE CANCER CUTOUT, IF YOU DO, TEST THOROUGHLY AND MAKE NECESSARY CHANGES BUT WITHOUT BREAKING THE CODE FOR THE CANCER CUTOUT
     /// </summary>
     public static class GameObjectSerializer
     {
