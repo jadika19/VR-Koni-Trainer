@@ -231,6 +231,9 @@ goals for next week:
     - a debug operation has been coded and is accessible per button during operation. on button press, the snare performs an operation on its own.
     - finish the deserialization of cutout mesh from database
 - postSurgery:
+    -new scene and crossing into and out of it
+    -database overhaul and integration with graph
+    -excel export added to admin export and make functional
 
 ## 2024-07-03 Trapp
 - show the progress of your team on the running version within the dev or main branch
