@@ -32,6 +32,9 @@ public class CuttingAndGeneration : MonoBehaviour
     // Event invoked after Surgery is successfully finished
     public delegate void Victory(GameManager.GameState newState);
     public static event Victory OnVictory;
+    
+    public delegate void Loose(GameManager.GameState newState);
+    public static event Loose OnLoose;
 
     public delegate void CutoutGenerated(GameObject cutOutObject);
 
