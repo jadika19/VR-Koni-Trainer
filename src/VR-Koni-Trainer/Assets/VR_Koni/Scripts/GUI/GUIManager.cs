@@ -37,10 +37,9 @@ namespace VR_Koni.GUI
         [SerializeField] private HeightAdjustmentMenu heightAdjustmentMenu;
 
         private static bool insideVR;
-        private bool startedVrUse = false;
-        private bool isHeadsetWorn = true;
         private float headsetOffTimer = 0.0f;
-        public float maxHeadsetOffDuration = 10.0f;
+        private readonly float maxHeadsetOffDuration = 10.0f;
+        private readonly float headsetPollRate = 0.5f;
 
         private void OnEnable()
         {
@@ -205,11 +204,6 @@ namespace VR_Koni.GUI
             if (SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded ||
                 SceneManager.GetSceneByName("VR_Koni_EmptyRoom").isLoaded)
             {
-                if (!startedVrUse)
-                {
-                    startedVrUse = true;
-                    return;
-                }
                 CancelInvoke(nameof(UpdateHeadsetOffTimer));
             }
         }
@@ -221,7 +215,7 @@ namespace VR_Koni.GUI
             {
                 // Poll every 0.5 seconds
                 headsetOffTimer = 0.0f;
-                InvokeRepeating(nameof(UpdateHeadsetOffTimer), 0.0f, 0.5f);
+                InvokeRepeating(nameof(UpdateHeadsetOffTimer), 0.0f, headsetPollRate);
             }
         }
         
@@ -230,11 +224,9 @@ namespace VR_Koni.GUI
             if (headsetOffTimer >= maxHeadsetOffDuration)
             {
                 CancelInvoke(nameof(UpdateHeadsetOffTimer));
-                startedVrUse = false;
-                
                 Load2DMainMenuScene();
             }
-            headsetOffTimer += 0.5f;
+            headsetOffTimer += headsetPollRate;
         }
 
         public static void QuitApplication()

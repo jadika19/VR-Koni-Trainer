@@ -47,7 +47,10 @@ namespace Valve.VR.InteractionSystem.Sample
                 {
                     //transform.parent = snapTo;
                     transform.position = snapTo.position;
-                    transform.rotation = snapTo.rotation;
+                    if (!gameObject.CompareTag("Patient"))
+                    {
+                        transform.rotation = snapTo.rotation;
+                    }
                 }
                 else
                 {
@@ -58,7 +61,10 @@ namespace Valve.VR.InteractionSystem.Sample
                         body.AddForce(-Physics.gravity);
 
                     transform.position = Vector3.Lerp(transform.position, snapTo.position, Time.fixedDeltaTime * t * 3);
-                    transform.rotation = Quaternion.Slerp(transform.rotation, snapTo.rotation, Time.fixedDeltaTime * t * 2);
+                    if (!gameObject.CompareTag("Patient"))
+                    {
+                        transform.rotation = Quaternion.Slerp(transform.rotation, snapTo.rotation, Time.fixedDeltaTime * t * 2);
+                    }
                 }
             }
         }

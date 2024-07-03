@@ -47,6 +47,8 @@ namespace VR_Koni.UserData
 
         public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
 
+        public delegate void SurgeryEnded(Surgery s);
+        public static event SurgeryEnded OnSurgeryEnded;
         public ExportDelegate ExportStrategy { get; private set; }
 
         /// <summary>
@@ -517,9 +519,10 @@ namespace VR_Koni.UserData
                 FetchUserSurgeries();
             }
 
+            OnSurgeryEnded(s);
+
             OperationReset();
             GUIManager.Instance.HideAdjustmentMenu();
-            //GUIManager.Instance.LoadStatisticsScene();
         }
 
         public void SaveBackup()

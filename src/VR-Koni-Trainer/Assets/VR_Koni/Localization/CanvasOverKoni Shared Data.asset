@@ -86,18 +86,6 @@ MonoBehaviour:
     m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/LowerButtons/ButtonBackToMenu/Text
     m_Metadata:
       m_Items: []
-  - m_Id: 43190405942132736
-    m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43190519477747712
-    m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/Description 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43191681291567104
-    m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/NextButton/Text (TMP)
-    m_Metadata:
-      m_Items: []
   - m_Id: 43192606798299136
     m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/NextButton/Text (TMP) 1
     m_Metadata:
@@ -156,6 +144,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 51884491621564416
     m_Key: Tutorial3/UI/PositionUI/Lesson2/Task2.1/BasicUISetup (1)/MainScreen/BasicPanelUI/Task
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50515660886482944
+    m_Key: OperationResultLooseTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50515660886482944
+    m_Key: OperationResultLooseTitle
     m_Metadata:
       m_Items: []
   m_Metadata:
