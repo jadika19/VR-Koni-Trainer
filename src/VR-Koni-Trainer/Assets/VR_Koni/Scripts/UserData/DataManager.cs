@@ -429,8 +429,8 @@ namespace VR_Koni.UserData
             List<Surgery> surgeries = GetAllSurgeries();
 
             //Export as Excel
-            // ExportStrategy = ExportExcel.Export;
-            // ExportStrategy(surgeries, path);
+             ExportStrategy = ExportExcel.Export;
+             ExportStrategy(surgeries, path);
 
             //Export as .csv
             ExportStrategy = ExportCSV.Export;
