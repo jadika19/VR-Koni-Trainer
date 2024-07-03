@@ -13,56 +13,73 @@ namespace VR_Koni.UserData.Export
     {
         public static bool Export(List<Surgery> surgeries, string filename)
         {
-            string fileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-                                           filename + ".xlsx");
+            // Pfad zum Ordner "Surgery Data" auf dem Desktop
+            string folderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Surgery Data");
 
-            // Create a spreadsheet document by supplying the fileName.
-            using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(fileName, SpreadsheetDocumentType.Workbook);
-            // Add a WorkbookPart to the document.
-            WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-            workbookPart.Workbook = new Workbook();
-
-            // Add a WorksheetPart to the WorkbookPart.
-            WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
-            worksheetPart.Worksheet = new Worksheet(new SheetData());
-
-            // Add Sheets to the Workbook.
-            Sheets sheets = spreadsheetDocument.WorkbookPart.Workbook.AppendChild(new Sheets());
-
-            // Append a new worksheet and associate it with the workbook.
-            Sheet sheet = new()
+            // Überprüfen, ob der Ordner existiert, und falls nicht, den Ordner erstellen
+            if (!Directory.Exists(folderPath))
             {
-                Id = spreadsheetDocument.WorkbookPart.GetIdOfPart(worksheetPart),
-                SheetId = 1,
-                Name = "VR Koni"
-            };
-
-            sheets.Append(sheet);
-            Worksheet worksheet = new Worksheet();
-            SheetData sheetData = new SheetData();
-
-            Row row = new Row();
-
-            row.AppendChild(AddCellWithText("username"));
-            row.AppendChild(AddCellWithText("depth"));
-            row.AppendChild(AddCellWithText("lletz"));
-            row.AppendChild(AddCellWithText("contacttime"));
-            row.AppendChild(AddCellWithText("volume"));
-            row.AppendChild(AddCellWithText("operationtime"));
-            row.AppendChild(AddCellWithText("operationdate"));
-            row.AppendChild(AddCellWithText("numofcuts"));
-
-            sheetData.AppendChild(row);
-
-            Dictionary<string, string> nameMap = ExportUtils.CreateEmojis(surgeries);
-            foreach (Row r in surgeries.Select(x => x.ToExcel(nameMap[x.Username])))
-            {
-                sheetData.AppendChild(r);
+                Directory.CreateDirectory(folderPath);
             }
 
-            worksheet.Append(sheetData);
-            worksheetPart.Worksheet = worksheet;
-            workbookPart.Workbook.Save();
+            // Vollständigen Dateipfad zusammensetzen
+            string fileName = Path.Combine(folderPath, filename + ".xlsx");
+
+            try
+            {
+                // Create a spreadsheet document by supplying the fileName.
+                using SpreadsheetDocument spreadsheetDocument =
+                    SpreadsheetDocument.Create(fileName, SpreadsheetDocumentType.Workbook);
+                // Add a WorkbookPart to the document.
+                WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
+                workbookPart.Workbook = new Workbook();
+
+                // Add a WorksheetPart to the WorkbookPart.
+                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
+                worksheetPart.Worksheet = new Worksheet(new SheetData());
+
+                // Add Sheets to the Workbook.
+                Sheets sheets = spreadsheetDocument.WorkbookPart.Workbook.AppendChild(new Sheets());
+
+                // Append a new worksheet and associate it with the workbook.
+                Sheet sheet = new()
+                {
+                    Id = spreadsheetDocument.WorkbookPart.GetIdOfPart(worksheetPart),
+                    SheetId = 1,
+                    Name = "VR Koni"
+                };
+
+                sheets.Append(sheet);
+                Worksheet worksheet = new Worksheet();
+                SheetData sheetData = new SheetData();
+
+                Row row = new Row();
+
+                row.AppendChild(AddCellWithText("username"));
+                row.AppendChild(AddCellWithText("depth"));
+                row.AppendChild(AddCellWithText("lletz"));
+                row.AppendChild(AddCellWithText("contacttime"));
+                row.AppendChild(AddCellWithText("volume"));
+                row.AppendChild(AddCellWithText("operationtime"));
+                row.AppendChild(AddCellWithText("operationdate"));
+                row.AppendChild(AddCellWithText("numofcuts"));
+
+                sheetData.AppendChild(row);
+
+                Dictionary<string, string> nameMap = ExportUtils.CreateEmojis(surgeries);
+                foreach (Row r in surgeries.Select(x => x.ToExcel(nameMap[x.Username])))
+                {
+                    sheetData.AppendChild(r);
+                }
+
+                worksheet.Append(sheetData);
+                worksheetPart.Worksheet = worksheet;
+                workbookPart.Workbook.Save();
+            }
+            catch (Exception e)
+            {  Console.WriteLine("Fehler beim Erstellen oder Speichern der Excel-Datei: " + e.Message);
+                return false;
+            }
 
             return true;
         }
