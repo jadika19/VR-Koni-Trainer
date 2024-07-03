@@ -215,7 +215,7 @@ namespace VR_Koni.UserData
                 surgeryList.Add(
                                 new Surgery(name, result.GetFloat(1), result.GetInt16(2),
                                             result.GetFloat(3), result.GetFloat(4), result.GetFloat(5),
-                                            DateTime.Parse(result.GetString(6)), result.GetInt16(7), GameObjectSerializer.DeserializeGameObject(result.GetString(8)), result.GetInt16(9))
+                                            DateTime.Parse(result.GetString(6)), result.GetInt16(7), result.GetString(8), result.GetInt16(9))
                                );
             }
 
@@ -509,7 +509,7 @@ namespace VR_Koni.UserData
                             maxDepth * 1000f,
                             volume,
                             cuttingData,
-                            cancerCutout
+                            GameObjectSerializer.SerializeGameObject(cancerCutout)
                            );
 
             CurrentUser.AddSurgery(s);
