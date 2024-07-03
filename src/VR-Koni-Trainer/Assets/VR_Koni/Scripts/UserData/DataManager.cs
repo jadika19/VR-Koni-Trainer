@@ -213,7 +213,7 @@ namespace VR_Koni.UserData
                 surgeryList.Add(
                                 new Surgery(name, result.GetFloat(1), result.GetInt16(2),
                                             result.GetFloat(3), result.GetFloat(4), result.GetFloat(5),
-                                            DateTime.Parse(result.GetString(6)), result.GetInt16(7), result.GetInt16(8))
+                                            DateTime.Parse(result.GetString(6)), result.GetInt16(7), GameObjectSerializer.DeserializeGameObject(result.GetString(8)), result.GetInt16(9))
                                );
             }
 
@@ -287,32 +287,27 @@ namespace VR_Koni.UserData
                 return false;
             
 
-            //BAD PRACTICE: Replace string concatenation with parameterized query
-            string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
-            query += string.Join(", ", CurrentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToSQLTuple()));
-            query += ";";
-            //Debug.Log(query);
-            
-            //This is bad, because we need to know the SurgeryId Value from the Database to Map to the Mesh Table. Maybe some smart Query Magic will be able to do this, but if not, insert surgeries one by one, each time reading the last_rowid() 
-            //Outcommented because of Würzbug presentation
-            //Is supposed to store the mesh to the database
-            /*
-            string meshQuery = $@"INSERT INTO mesh ({Surgery.SQLMeshHeader()}) VALUES";
-            meshQuery += string.Join(", ", CurrentUser.Surgeries.Where(x => x.NeedsUpdate).Select(x => x.ToMeshSQLTuple()));
-            
-            Debug.Log(meshQuery);
-            */
-            
-            try
+            foreach(Surgery s in CurrentUser.Surgeries.Where(x=> x.NeedsUpdate))
             {
-                IDbConnection con = OpenConnection();
-                ExecuteQuery(con, query);
-                //ExecuteQuery(con, meshQuery); Commented out for Würzburg presentation
-                CloseConnection(con);
-            }
-            catch (SqliteException e)
-            {
-                Debug.LogError(e.Message);
+                
+                try
+                {
+                    string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
+                    query += s.ToSQLTuple();
+                    query += ";";
+                
+                    Debug.Log(query);
+                
+                    IDbConnection con = OpenConnection();
+                    ExecuteQuery(con, query);
+                    CloseConnection(con);
+
+                    s.NeedsUpdate = false;
+                }
+                catch (SqliteException e)
+                {
+                    Debug.LogError(e.Message);
+                }
             }
 
             return true;

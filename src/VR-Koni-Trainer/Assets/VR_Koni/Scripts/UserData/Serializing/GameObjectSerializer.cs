@@ -35,7 +35,9 @@ namespace VR_Koni.UserData
         public static GameObject DeserializeGameObject(string serializedGameObject)
         {
             SerializableGameObject deserializedObject = JsonConvert.DeserializeObject<SerializableGameObject>(serializedGameObject, settings);
-            return deserializedObject.ToUnityGameObject;
+            GameObject restoredCancerCutout = deserializedObject.ToUnityGameObject;
+            restoredCancerCutout.SetActive(false);
+            return restoredCancerCutout;
         }
     }
 }

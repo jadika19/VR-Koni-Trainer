@@ -39,12 +39,21 @@ namespace VR_Koni.UserData
         /// <summary>
         /// Constructor of the class Surgery, could either be used manual or by creating an instance from the DB.
         /// </summary>
-        /// <param name="surgeryId">ID of the Surgery, set when inserting into DB.
-        /// If created manually, use the default argument.</param>
         /// <param name="username">username of the Users that's responsible for the Surgery.
-        /// This should be set when assigning an Surgery to an User and could be used to write LINQ-Queries.
-        /// If the User doesn't exists at the moment of creation, use the default argument.</param>
-        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime, DateTime date, int numOfCuts, int surgeryId = -1)
+        ///     This should be set when assigning an Surgery to an User and could be used to write LINQ-Queries.
+        ///     If the User doesn't exists at the moment of creation, use the default argument.</param>
+        /// <param name="depth"></param>
+        /// <param name="lletz"></param>
+        /// <param name="contactTime"></param>
+        /// <param name="volume"></param>
+        /// <param name="operationTime"></param>
+        /// <param name="date"></param>
+        /// <param name="numOfCuts"></param>
+        /// <param name="surgeryId">ID of the Surgery, set when inserting into DB.
+        ///     If created manually, use the default argument.</param>
+        /// <param name="deserializedGameObject">The Gameobject representing the Cancer Cutout of that surgery</param>
+        public Surgery(string username, float depth, int lletz, float contactTime, float volume, float operationTime,
+                       DateTime date, int numOfCuts, GameObject deserializedGameObject, int surgeryId = -1)
         {
             SurgeryId = surgeryId;
             NeedsUpdate = false;
@@ -56,6 +65,7 @@ namespace VR_Koni.UserData
             OperationTime = operationTime;
             Date = date;
             NumOfCuts = numOfCuts;
+            CancerCutout = deserializedGameObject;
         }
 
         public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume, List<Tuple<float, float>> data, GameObject cancerCutout)
@@ -94,8 +104,6 @@ namespace VR_Koni.UserData
 
         public string ToSQLTuple()
         {
-            
-            NeedsUpdate = false; //Method has side effect, not good...
             string AAAAA;
 
             using (MemoryStream ms = new())
@@ -116,15 +124,8 @@ namespace VR_Koni.UserData
                 {ContactTime.ToString("F3", ci)},
                 {Volume.ToString("F3", ci)},
                 {OperationTime.ToString("F3", ci)},
-                '{Date}', {NumOfCuts}, '{AAAAA}')".Replace("\n", "");
+                '{Date}', {NumOfCuts}, '{AAAAA}', '{GameObjectSerializer.SerializeGameObject(CancerCutout)}')".Replace("\n", "");
             
-            return sqlTuple;
-        }
-        
-        public string ToMeshSQLTuple()
-        {
-            string serializedMesh = GameObjectSerializer.SerializeGameObject(CancerCutout);
-            string sqlTuple = @$"(1, {SurgeryId}, '{serializedMesh}')"; //TODO remove first value, have to change Database for this. SurgeryID is enough to be primary key. Also: SurgeryId has to be correct (currently isn't, see Datamanager)
             return sqlTuple;
         }
 
@@ -151,17 +152,12 @@ namespace VR_Koni.UserData
         /// <returns>username, depth, lletz, contacttime, volume, operationtime, operationdate</returns>
         public static string SQLHeader()
         {
-            return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts";
+            return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, meshdata";
         }
 
         public static string SQLDepthHeader()
         {
-            return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, depthdata";
-        }
-
-        public static string SQLMeshHeader()
-        {
-            return "meshid, surgeryid, meshdata"; //Change if Database Schema Changes
+            return "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, depthdata, meshdata";
         }
 
         public Row ToExcel(string emoji = null)

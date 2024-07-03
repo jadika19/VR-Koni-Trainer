@@ -77,7 +77,7 @@ namespace VR_Koni.UserData
 
                     if (component is SerializableMeshRenderer)
                     {
-                        MeshRenderer meshRenderer = (MeshRenderer)component.GetUnityComponent();
+                        MeshRenderer meshRenderer = (MeshRenderer) component.GetUnityComponent();
                         MeshRenderer objectMeshRenderer = go.AddComponent<MeshRenderer>();
                         objectMeshRenderer.materials = meshRenderer.materials;
 
@@ -192,6 +192,7 @@ namespace VR_Koni.UserData
             }
 
             renderer.materials = materialsArray;
+            GameObject.Destroy(gameObjectTemp);
             return renderer;
         }
     }
@@ -238,6 +239,7 @@ namespace VR_Koni.UserData
             
             MeshFilter filter = gameObjectTemp.AddComponent<MeshFilter>();
             filter.mesh = mesh.UnityMesh;
+            GameObject.Destroy(gameObjectTemp);
             return filter;
         }
     }
