@@ -240,6 +240,18 @@ goals for next week:
 - work together
 - present the progress
 
+goals for next week:
+- preSurgery:
+    - bugfixing in tutorials and tutorial menu
+    - Usability tests done
+    - have all new texts in english too 
+    - add warning to take off glasses before switching to VR
+    - Wiki updated, tickets closed and leftovers in a seperate big ticket
+    - fix logos
+    - give the menu tutorial a makeover
+- surgery:
+- postSurgery:
+
 ## 2024-07-10 Meyer
 - show the progress of your team on the running version within the dev or main branch
 - work together
