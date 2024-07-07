@@ -5,7 +5,6 @@ using System.Text;
 using B83.MeshTools;
 using Newtonsoft.Json;
 using UnityEditor;
-using UnityEditor.Localization.Plugins.XLIFF.V20;
 using UnityEngine;
 using UnityEngine.Serialization;
 

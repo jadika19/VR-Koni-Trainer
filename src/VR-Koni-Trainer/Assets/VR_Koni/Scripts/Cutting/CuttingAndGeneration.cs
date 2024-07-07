@@ -88,6 +88,7 @@ public class CuttingAndGeneration : MonoBehaviour
     [SerializeField]
     public int cutAccuracy = 1;
 
+    private bool cuttingDebug;
     private bool endCutting;
     private bool raycastFireOn;
 
@@ -119,6 +120,7 @@ public class CuttingAndGeneration : MonoBehaviour
     static readonly ProfilerMarker s_PreparePerfMarker = new ProfilerMarker("MySystem.Cutting");
     
     // ===== Helper Methods =====
+    
     
     List<Vector2> SortCCW(List<Vector2> vertices)
     {
@@ -474,6 +476,7 @@ public class CuttingAndGeneration : MonoBehaviour
         drawLinesKernelIndex = drawLines.FindKernel("CSMain");
 
         endCutting = false;
+        cuttingDebug = false;
     }
 
     // Update is called once per frame
@@ -483,15 +486,19 @@ public class CuttingAndGeneration : MonoBehaviour
         // wire cuts, touches the cervix and a raycast hits
         if (hotWire && cutting && raycastFireOn)
         {
-            if(endCutting)
+            if (endCutting)
+            {
                 StartCoroutine(SamplePositions());
-            
+            }
+
             // if the wire didnt cut before, set endCutting true. 
+            
             if (!endCutting)
             {
                 // First Time Cutting
                 endCutting = true;
             }
+            
         }
         else if(!hotWire && endCutting) // wire is cold but endCutting was set to true -> user ended cutting and disabled the wire
         {
