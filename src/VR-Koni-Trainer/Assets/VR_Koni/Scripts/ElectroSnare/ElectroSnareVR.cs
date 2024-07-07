@@ -125,6 +125,9 @@ namespace VR_Koni.ElectroSnare
         // ref to interactable script component (SteamVR origin)
         private Interactable interactable;
 
+        public bool debugSurgery = false;
+        public bool debugOver = false;
+
         // ===== ===== =====
 
 
@@ -428,6 +431,17 @@ namespace VR_Koni.ElectroSnare
         }
 
         /// <summary>
+        /// A public setter implemented specifically for the DebugSurgery.cs Script to set wire State.
+        /// Only use in other contexts, if you know what you are doing
+        /// </summary>
+        /// <param name="state"> The state on which isWireActive is to be set</param>
+        public void SetDebugWireState(bool state)
+        {
+            debugSurgery = state;
+            isWireActive = state;
+        }
+        
+        /// <summary>
         /// Method to manage the state of the wire (On or Off) via the SteamVR input System
         /// </summary>
         private void ManageWireState()
@@ -457,8 +471,27 @@ namespace VR_Koni.ElectroSnare
 
                 previousWireState = isWireActive;
             }
-            else
+            
+            
+            else if (debugSurgery || debugOver)
             {
+                if(!debugOver) isWireActive = debugSurgery;
+                if (isWireActive != previousWireState)
+                {
+                    // fire event that the wire was activated or not
+                    onWireStateChange?.Invoke(isWireActive);
+
+                    if (isWireActive)
+                    {
+                        DataManager.Instance.OperationStart();
+                        activeSlingSound.Play();
+                    }
+                    else
+                        activeSlingSound.Stop();
+                }
+                previousWireState = isWireActive;
+            } 
+            else {
                 if (activeSlingSound.IsPlaying)
                     activeSlingSound.Stop();
             }

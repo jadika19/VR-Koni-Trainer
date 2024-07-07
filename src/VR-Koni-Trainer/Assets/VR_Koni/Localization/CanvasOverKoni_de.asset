@@ -82,14 +82,6 @@ MonoBehaviour:
     m_Localized: "Zur\xFCck zur Startseite"
     m_Metadata:
       m_Items: []
-  - m_Id: 43190405942132736
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43190519477747712
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
   - m_Id: 43191681291567104
     m_Localized: "Zur\xFCck"
     m_Metadata:
@@ -100,10 +92,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 43193615603908608
     m_Localized: "Schlie\xDFen"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43467101526212608
-    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 43467351141826560
@@ -160,6 +148,10 @@ MonoBehaviour:
       hat, k\xF6nnen Sie nun die Schlinge bewegen, indem Sie den Controller weiterhin
       halten und durch den Raum vor sich bewegen. Probieren Sie aus mit welchen Handpositionen
       Sie die Schlinge halten k\xF6nnen und wie sich diese auf die Handhabung auswirken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070214840291328
+    m_Localized: Debug Surgery
     m_Metadata:
       m_Items: []
   references:

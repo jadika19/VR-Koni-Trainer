@@ -150,10 +150,6 @@ MonoBehaviour:
     m_Key: OperationResultLooseTitle
     m_Metadata:
       m_Items: []
-  - m_Id: 50515660886482944
-    m_Key: OperationResultLooseTitle
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

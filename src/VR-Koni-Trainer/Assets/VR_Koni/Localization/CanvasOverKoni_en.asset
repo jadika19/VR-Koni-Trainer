@@ -35,9 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 190286561280
-    m_Localized: 'Depth Chart
-
-'
+    m_Localized: Depth Chart
     m_Metadata:
       m_Items: []
   - m_Id: 343479320576
@@ -119,30 +117,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 43468005109317632
     m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43469101114507264
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43469147906162688
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43469193309503488
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43469229208551424
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43469261693435904
-    m_Localized: 
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43469328290594816
-    m_Localized: 
     m_Metadata:
       m_Items: []
   - m_Id: 51864166594502656

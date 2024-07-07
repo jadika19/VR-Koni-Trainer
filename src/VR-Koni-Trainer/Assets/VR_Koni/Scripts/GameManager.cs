@@ -76,8 +76,9 @@ namespace VR_Koni
         /// <param name="time"></param>
         private static void ReceiveCuttingTime(float time)
         {
-            if (time > 8.0f)
-                UpdateGameState(GameState.Loose);
+            
+            //if (time > 8.0f)
+                //UpdateGameState(GameState.Loose);
         }
     }
 }
