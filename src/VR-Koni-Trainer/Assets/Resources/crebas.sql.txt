@@ -12,7 +12,9 @@ DROP TABLE IF EXISTS mesh;
 CREATE TABLE IF NOT EXISTS user (
     username    VARCHAR(512)    PRIMARY KEY,
     password    VARCHAR(512)    NOT NULL,
-    privilege   INTEGER         DEFAULT 0 -- 0: guest / 1: user / 2: admin
+    privilege   INTEGER         DEFAULT 0, -- 0: guest / 1: user / 2: admin
+    has_seen_overlay  BOOLEAN   DEFAULT 0 -- 0: not seen / 1: seen
+
 );
 
 CREATE TABLE IF NOT EXISTS surgery (
