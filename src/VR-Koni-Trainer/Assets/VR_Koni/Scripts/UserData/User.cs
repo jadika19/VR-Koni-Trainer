@@ -27,6 +27,8 @@ namespace VR_Koni.UserData
         public SecureString UserPassword { get; private set; }
 
         public List<Surgery> Surgeries;
+        
+        public bool HasSeenOverlay { get; set; } 
 
         public bool NeedsUpdate;
 
@@ -41,7 +43,7 @@ namespace VR_Koni.UserData
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
         public User(string clearname, string clearUserPassword, int privilege, List<Surgery> surgeries = null,
-            bool needsUpdate = true)
+            bool needsUpdate = true, bool hasSeenOverlay = false)
         {
             Privileges = (UserPrivileges) privilege;
             Username = new SecureString(clearname);
@@ -49,6 +51,7 @@ namespace VR_Koni.UserData
             UserPassword = new SecureString(clearUserPassword);
             Surgeries = surgeries ?? new List<Surgery>();  //if surgeries is null instantiate new one
             NeedsUpdate = needsUpdate;
+            HasSeenOverlay = hasSeenOverlay;
         }
 
 

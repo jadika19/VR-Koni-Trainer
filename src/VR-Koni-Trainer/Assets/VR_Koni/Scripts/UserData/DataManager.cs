@@ -27,6 +27,8 @@ namespace VR_Koni.UserData
             {
                 if (!instance)
                     SetupInstance();
+                    //instance.UpdateDatabaseSchema();
+
 
                 return instance;
             }
@@ -122,6 +124,7 @@ namespace VR_Koni.UserData
             return dataReader;
         }
 
+
         /// <summary>
         /// <c>CreateUser</c> creates a new User into the DataBase.
         /// If the username is already in use, <c>CreateUser</c> returns false.
@@ -172,7 +175,7 @@ namespace VR_Koni.UserData
 
             IDbConnection con = OpenConnection();
             IDataReader result = ExecuteQuery(con, $@"
-            SELECT password, privilege
+            SELECT password, privilege, has_seen_overlay
             FROM user
             WHERE user.username = '{new SecureString(username)}';
         ");
@@ -181,10 +184,11 @@ namespace VR_Koni.UserData
             {
                 SecureString hashedPw = new(result.GetString(0), true);
                 int privilege = result.GetInt16(1);
+                bool hasSeenOverlay = result.GetBoolean(2); 
                 loginSuccess = hashedPw.CheckString(password);
                 if (loginSuccess)
                 {
-                    CurrentUser = new User(username, password, privilege);
+                    CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay);
                     FetchUserSurgeries();
                 }
             }
@@ -472,6 +476,22 @@ namespace VR_Koni.UserData
                 GUIManager.Results.ShowStatisticsMenu();
             }
         }
+        
+        public void UpdateHasSeenOverlay()
+        {
+            if (CurrentUser == null) return;
+
+            IDbConnection con = OpenConnection();
+            ExecuteQuery(con, $@"
+                UPDATE user
+                SET has_seen_overlay = 1
+                WHERE username = '{CurrentUser.Username}';
+            ");
+            CloseConnection(con);
+
+            CurrentUser.HasSeenOverlay = true;
+        }
+
 
         private void ReceiveCancerCutout(GameObject cutout)
         {
