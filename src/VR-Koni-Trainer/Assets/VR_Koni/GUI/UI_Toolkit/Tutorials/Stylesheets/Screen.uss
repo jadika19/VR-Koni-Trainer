@@ -1,6 +1,13 @@
+.screen {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-self: stretch;
+    align-items: center;
+}
+
 .ui {
-    margin-top: 5%;
-    margin-right: 5%;
-    margin-bottom: 5%;
-    margin-left: 5%;
+    width: auto;
+    height: auto;
+    flex-direction: row;
 }

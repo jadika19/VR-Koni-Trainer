@@ -33,6 +33,7 @@ namespace VR_Koni.GUI.MainMenu
         {
             bottomActionBar.UpdateInsideVR(value);
             sideNavbar.UpdateAccountName(); // Update toggleAdmin visibility
+            sideNavbar.UpdateInsideVR(value);
 
             transform.SetParent(value ? parentInsideVRCanvas : parentOutsideVRCanvas, false);
         }

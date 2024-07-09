@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VR_Koni.UserData;
 
@@ -11,6 +12,7 @@ namespace VR_Koni.GUI.MainMenu.Navbars
         [SerializeField] private Toggle toggleStatistics;
         [SerializeField] private Toggle toggleGuide;
         [SerializeField] private Toggle toggleSettings;
+        [SerializeField] private Button buttonTutorials;
         [SerializeField] private Toggle toggleAdmin;
         [SerializeField] private TextMeshProUGUI labelAccountName;
 
@@ -21,6 +23,7 @@ namespace VR_Koni.GUI.MainMenu.Navbars
             toggleGuide.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowGuideMenu());
             toggleSettings.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowSettingsMenu());
             toggleAdmin.onValueChanged.AddListener(_ => GUIManager.MainMenu.ShowAdminMenu());
+            buttonTutorials.onClick.AddListener(() => GUIManager.Instance.LoadTutorialsScene());
         }
 
         public void UpdateAccountName()
@@ -30,6 +33,11 @@ namespace VR_Koni.GUI.MainMenu.Navbars
                 labelAccountName.text = DataManager.Instance.CurrentUser.Clearname;
                 toggleAdmin.gameObject.SetActive(!GUIManager.InsideVR && DataManager.Instance.CurrentUser.IsAdmin());
             }
+        }
+        
+        public void UpdateInsideVR(bool value)
+        {
+            buttonTutorials.gameObject.SetActive(!value);
         }
     }
 }

@@ -32,7 +32,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2597003362304
     m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/SideNavbarMenu/Menu/Primitive
-      Panel/Primary Menu/SettingsButton/Label
+      Panel/Primary Menu/TutorialsButton/Label
     m_Metadata:
       m_Items: []
   - m_Id: 2778461536256
@@ -242,6 +242,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14218505388032
     m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOnly2D/LoginAndRegisterMenu/MainPart/LoginMenu/Textfields/Password/InputField/Content/GameObject/Text/Placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51715852247687168
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverTable/MainMenu/Navbars/SideNavbarMenu/Menu/Primitive
+      Panel/Primary Menu/TutorialButton/Label
     m_Metadata:
       m_Items: []
   m_Metadata:

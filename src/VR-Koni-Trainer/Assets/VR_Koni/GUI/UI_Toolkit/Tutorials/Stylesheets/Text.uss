@@ -1,3 +1,11 @@
+.logo-text {
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    font-size: 28px;
+    -unity-font: url('project://database/Assets/FloatGrids/Design%20System/Customization/Fonts/Inter/Inter/Inter-Regular.ttf?fileID=12800000&guid=84008b66b70cd4afaba44a975b889bb9&type=3#Inter-Regular');
+    -unity-font-definition: initial;
+}
+
 .text-container {
     background-color: rgba(46, 46, 46, 0);
     height: auto;

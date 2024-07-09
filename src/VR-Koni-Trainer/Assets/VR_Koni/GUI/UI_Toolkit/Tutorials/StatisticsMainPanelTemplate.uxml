@@ -7,7 +7,7 @@
     <ui:VisualElement name="StatisticsMainPanelTemplate" style="flex-grow: 1; align-items: stretch; justify-content: flex-start; align-self: stretch; height: auto;">
         <ui:Label tabindex="-1" text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" class="main-panel-title title" />
         <ui:VisualElement name="TabBar" class="tab-bar" style="flex-grow: 0; flex-direction: row; height: auto; align-items: center; align-self: auto; justify-content: flex-start;">
-            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="button-tabbar tab-bar-item" />
+            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="tab-bar-item" />
             <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LearningObjectivesButton" class="button-tabbar tab-bar-item" />
         </ui:VisualElement>
         <ui:VisualElement name="TabContent" class="tab-content" style="flex-grow: 1;">

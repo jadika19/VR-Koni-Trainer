@@ -1,0 +1,50 @@
+.scroll-view{
+    margin: 10px;
+}
+
+.unity-base-slider__input {
+    background-color: rgb(143, 143, 143);
+    padding-bottom: 5px;
+    padding-top: 5px;
+    border-radius: 15px;
+    border-width: 0;
+}
+
+.unity-base-slider__dragger{
+    background-color: rgb(31, 31, 31);
+    border-radius: 10px;
+    border-width: 0;
+}
+
+.unity-base-slider__dragger:hover{
+    background-color: rgb(39, 39, 39);
+}
+
+.unity-base-slider__tracker{
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 15px;
+    border-width: 0;
+}
+
+.unity-scroller__low-button {
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 10px;
+    border-width: 0;
+    -unity-background-image-tint-color: rgb(143, 143, 143);
+}
+
+.unity-scroller__low-button:active {
+    -unity-background-image-tint-color: rgb(99, 180, 255)
+}
+
+
+.unity-scroller__high-button {
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 10px;
+    border-width: 0;
+    -unity-background-image-tint-color: rgb(143, 143, 143);
+}
+
+.unity-scroller__high-button:active {
+    -unity-background-image-tint-color: rgb(99, 180, 255)
+}

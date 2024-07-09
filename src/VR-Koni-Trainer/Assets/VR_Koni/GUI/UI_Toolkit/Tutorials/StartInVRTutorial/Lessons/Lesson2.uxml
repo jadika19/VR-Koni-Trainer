@@ -8,13 +8,13 @@
             <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_vor_dem_aufsetzen.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#vid_vor_dem_aufsetzen&apos;);">
                 <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_vor_dem_aufsetzen.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#vid_vor_dem_aufsetzen&apos;);" />
             </ui:VisualElement>
-            <ui:Label tabindex="-1" text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen ist. Drehen Sie den Einstellknopf des Kopfbands gegen den Uhrzeigersinn, bis Sie meinen, Dass er groß genug für ihren Kopf ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+            <ui:Label tabindex="-1" text="Drehen Sie den Einstellknopf des Kopfbands gegen den Uhrzeigersinn, bis Sie meinen, dass er groß genug für Ihren Kopf ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
         </ui:VisualElement>
         <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
             <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_aufsetzen.renderTexture?fileID=8400000&amp;guid=379d5e70649f9da41a22157ba3eb1674&amp;type=2#vid_aufsetzen&apos;);">
                 <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_aufsetzen.renderTexture?fileID=8400000&amp;guid=379d5e70649f9da41a22157ba3eb1674&amp;type=2#vid_aufsetzen&apos;);" />
             </ui:VisualElement>
-            <ui:Label tabindex="-1" text="Halten Sie das Headset in Position und ziehen Sie das Kopfband über ihren Hinterkopf. Vermeiden Sie den Kontakt mit ihren Ohren. Sie sollten nun einen grauen Raum sehen." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+            <ui:Label tabindex="-1" text="Halten Sie das Headset in Position und ziehen Sie das Kopfband über Ihren Hinterkopf. Vermeiden Sie den Kontakt mit Ihren Ohren. Sie sollten nun einen grauen Raum sehen." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

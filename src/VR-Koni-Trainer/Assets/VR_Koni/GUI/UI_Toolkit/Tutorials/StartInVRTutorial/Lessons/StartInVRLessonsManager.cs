@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using VR_Koni.GUI;
 
 public class StartInVRLessonsManager : MonoBehaviour
 {
@@ -25,12 +26,13 @@ public class StartInVRLessonsManager : MonoBehaviour
         rootElement = uiDoc.rootVisualElement;
         
         // Initialise the buttons and the lists of lessons and tasks
-        prevLessonButton = rootElement.Q("PrevLessonButton") as Button;
-        nextLessonButton = rootElement.Q("NextLessonButton") as Button;
-        prevTaskButton = rootElement.Q("PrevTaskButton") as Button;
-        nextTaskButton = rootElement.Q("NextTaskButton") as Button;
-        endTutorialButton = rootElement.Q("EndTutorialButton") as Button;
-        lessonsOverviewButton = rootElement.Q("LessonsOverviewButton") as Button;
+        prevLessonButton = InitialiseButton("PrevLessonButton", OnPrevLessonButtonClick);
+        nextLessonButton = InitialiseButton("NextLessonButton", OnNextLessonButtonClick);
+        prevTaskButton = InitialiseButton("PrevTaskButton", OnPrevTaskButtonClick);
+        nextTaskButton = InitialiseButton("NextTaskButton", OnNextTaskButtonClick);
+        endTutorialButton = InitialiseButton("EndTutorialButton", OnEndTutorialButtonClick);
+        lessonsOverviewButton = InitialiseButton("LessonsOverviewButton", OnLessonsOverviewButtonClick);
+
         lessons = new List<VisualElement>
         {
             rootElement.Q("Lesson1"),
@@ -56,14 +58,6 @@ public class StartInVRLessonsManager : MonoBehaviour
                 j++;
             }
         }
-        
-        // Register the ClickEvent callbacks for the buttons
-        prevLessonButton.RegisterCallback<ClickEvent>(OnPrevLessonButtonClick);
-        nextLessonButton.RegisterCallback<ClickEvent>(OnNextLessonButtonClick);
-        prevTaskButton.RegisterCallback<ClickEvent>(OnPrevTaskButtonClick);
-        nextTaskButton.RegisterCallback<ClickEvent>(OnNextTaskButtonClick);
-        endTutorialButton.RegisterCallback<ClickEvent>(OnEndTutorialButtonClick);
-        lessonsOverviewButton.RegisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
 
         SetCurrentLessonIndexFromPrefs();
         currentTaskIndex = 0;
@@ -86,10 +80,7 @@ public class StartInVRLessonsManager : MonoBehaviour
     {
         if (PlayerPrefs.HasKey("lesson"))
         {
-            string lessonName = PlayerPrefs.GetString("lesson");
-            Debug.Log(lessonName);
-            string lessonNumberString = lessonName.Replace("Lesson", "");
-            int lessonNumber = int.Parse(lessonNumberString) - 1; // Convert to 0-based index
+            int lessonNumber = PlayerPrefs.GetInt("lesson") - 1; // Convert to 0-based index;
             currentLessonIndex = lessonNumber;
         }
         else
@@ -154,7 +145,7 @@ public class StartInVRLessonsManager : MonoBehaviour
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        SceneManager.LoadScene("Tutorials_Scene");
+        GUIManager.Instance.SwitchScene("Tutorials_Scene", SceneManager.GetActiveScene().name);
     }
     
     private void ShowCurrentLesson()
@@ -189,6 +180,18 @@ public class StartInVRLessonsManager : MonoBehaviour
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        SceneManager.LoadScene("Tutorials_Scene");
+        GUIManager.Instance.SwitchScene("Tutorials_Scene", SceneManager.GetActiveScene().name);
+    }
+    
+    private Button InitialiseButton(string buttonName, EventCallback<ClickEvent> callback)
+    {
+        Button button = rootElement.Q(buttonName) as Button;
+        button?.RegisterCallback<ClickEvent>(callback);
+        if (button == null)
+        {
+            Debug.LogError($"{buttonName} not found");
+        }
+
+        return button;
     }
 }

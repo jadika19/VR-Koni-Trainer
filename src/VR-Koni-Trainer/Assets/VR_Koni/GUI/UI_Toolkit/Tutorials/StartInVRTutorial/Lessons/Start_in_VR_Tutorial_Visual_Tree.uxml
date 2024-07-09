@@ -11,8 +11,8 @@
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Video.uss?fileID=7433441132597879392&amp;guid=4e5ea633447bcd14aa0a1025623d270a&amp;type=3#Video" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Screen.uss?fileID=7433441132597879392&amp;guid=eddbe2568d815794d8ea97c2003115f1&amp;type=3#Screen" />
-    <ui:VisualElement name="Screen" style="flex-grow: 1;">
-        <ui:VisualElement name="UI" class="ui" style="flex-grow: 1; flex-direction: row;">
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
                 <ui:VisualElement name="MainPanel" class="main-panel">
                     <ui:Instance template="Lesson1" name="Lesson1" style="height: 100%; display: none;" />

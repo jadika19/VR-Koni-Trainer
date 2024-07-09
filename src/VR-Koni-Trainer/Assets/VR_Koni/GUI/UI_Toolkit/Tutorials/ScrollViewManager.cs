@@ -1,6 +1,8 @@
+using PopupWindow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using VR_Koni.GUI;
 
 public class ScrollViewManager
 {
@@ -24,8 +26,9 @@ public class ScrollViewManager
 
     private void OnCardClick(ClickEvent evt, VisualElement card)
     {
-        string lessonName = card.name;
-        PlayerPrefs.SetString("lesson", lessonName);
+        string lessonName =  card.name;
+        int lessonNumber = int.Parse(lessonName.Replace("Lesson", ""));
+        PlayerPrefs.SetInt("lesson", lessonNumber);
 
         string sceneName = "";
         switch (rootElement.name)
@@ -40,7 +43,21 @@ public class ScrollViewManager
                 sceneName = "Tutorials_Statistics_Scene";
                 break;
         }
+
+        if (sceneName == "Tutorials_Simulation_Scene")
+        {
+            BasePopupWindow popup = new BasePopupWindow();
+            VisualElement rootVisualTreeElement = rootElement.panel.visualTree;
+            rootVisualTreeElement.Add(popup);
+            popup.SetHeaderText("Wechsel in VR-Umgebung");
+            popup.SetDescriptionText("Bitte bestätige den Wechsel und setze anschließend deine VR Brille auf.");
+            popup.SetRightButtonAction("Abbrechen", () => rootVisualTreeElement.Remove(popup));
+            popup.SetLeftButtonAction("Bestätigen", () => GUIManager.Instance.SwitchScene(sceneName, SceneManager.GetActiveScene().name));
+        }
+        else
+        {
+            GUIManager.Instance.SwitchScene(sceneName, SceneManager.GetActiveScene().name);
+        }
         
-        SceneManager.LoadScene(sceneName);
     }
 }

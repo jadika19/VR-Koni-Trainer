@@ -5,16 +5,13 @@
         <ui:Label tabindex="-1" text="Lektion 4" parse-escape-sequences="true" display-tooltip-when-elided="true" />
         <ui:Label tabindex="-1" text="Absetzen des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
         <ui:VisualElement name="Task1" style="flex-grow: 1; display: flex;">
-            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);">
-                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);" />
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);" />
             </ui:VisualElement>
-            <ui:Label tabindex="-1" text="Halten Sie das Headset vorsichtig und nehmen Sie es von ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" text="Halten Sie das Headset vorsichtig und nehmen Sie es von Ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
         <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Das Abnehmen des Headsets, ohne VR zu verlassen, führt nach zehn Minuten zur Abmeldung." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
-        </ui:VisualElement>
-        <ui:VisualElement name="Task3" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Stellen Sie sicher, dass der Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" text="Das Abnehmen des Headsets, ohne vorher den VR-Modus zu verlassen, führt nach zehn Minuten zur Abmeldung." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

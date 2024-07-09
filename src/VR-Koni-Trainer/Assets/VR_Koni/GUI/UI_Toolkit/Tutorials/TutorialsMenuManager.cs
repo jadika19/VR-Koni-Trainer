@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using VR_Koni.GUI;
 
 
 public class TutorialsMenuManager : MonoBehaviour
@@ -21,17 +22,10 @@ public class TutorialsMenuManager : MonoBehaviour
         uiDoc = GetComponent<UIDocument>();
         rootElement = uiDoc.rootVisualElement;
         
-        // Initialise the buttons
-        startInVRTutorialButton = rootElement.Q("StartInVRButton") as Button;
-        simulationTutorialButton = rootElement.Q("SimulationButton") as Button;
-        statisticsTutorialButton = rootElement.Q("StatisticsButton") as Button;
-        mainMenuButton = rootElement.Q("MainMenuButton") as Button;
-        
-        // Register the ClickEvent callbacks for the buttons
-        startInVRTutorialButton.RegisterCallback<ClickEvent>(OnStartInVRButtonClick);
-        simulationTutorialButton.RegisterCallback<ClickEvent>(OnSimulationButtonClick);
-        statisticsTutorialButton.RegisterCallback<ClickEvent>(OnStatisticsButtonClick);
-        mainMenuButton.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
+        startInVRTutorialButton = InitialiseButton("StartInVRButton", OnStartInVRButtonClick);
+        simulationTutorialButton = InitialiseButton("SimulationButton", OnSimulationButtonClick);
+        statisticsTutorialButton = InitialiseButton("StatisticsButton", OnStatisticsButtonClick);
+        mainMenuButton = InitialiseButton("MainMenuButton", OnMainMenuButtonClick);
 
         tabMenuManger = new TabMenuManger();
        
@@ -43,13 +37,13 @@ public class TutorialsMenuManager : MonoBehaviour
             switch (previousSceneName)
             {
                 case "Tutorials_Start_In_VR_Scene":
-                    showStartInVRTutorialOverview();
+                    ShowStartInVRTutorialOverview();
                     break;
                 case "Tutorials_Simulation_Scene":
-                    showSimulationTutorialOverview();
+                    ShowSimulationTutorialOverview();
                     break;
                 case "Tutorials_Statistics_Scene":
-                    showStatisticsTutorialOverview();
+                    ShowStatisticsTutorialOverview();
                     break;
                 default:
                     Debug.LogError("Unknown previous scene name.");
@@ -58,7 +52,7 @@ public class TutorialsMenuManager : MonoBehaviour
         }
         else
         {
-            tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
+            ShowStartInVRTutorialOverview();
         }
     }
 
@@ -68,56 +62,87 @@ public class TutorialsMenuManager : MonoBehaviour
         simulationTutorialButton.UnregisterCallback<ClickEvent>(OnSimulationButtonClick);
         statisticsTutorialButton.UnregisterCallback<ClickEvent>(OnStatisticsButtonClick);
         mainMenuButton.UnregisterCallback<ClickEvent>(OnMainMenuButtonClick);
-        Button button = rootElement.Q("LessonsButton") as Button;
-        button.UnregisterCallback<ClickEvent>(evt => tabMenuManger.OnLessonsButtonClick(evt));
-        button = rootElement.Q("LearningObjectivesButton") as Button;
-        button.UnregisterCallback<ClickEvent>(evt => tabMenuManger.OnLearningObjectivesButtonClick(evt));
+        UnregisterButton("LessonsButton", evt => tabMenuManger.OnLessonsButtonClick(evt));
+        UnregisterButton("LearningObjectivesButton", evt => tabMenuManger.OnLearningObjectivesButtonClick(evt));
     }
     
     private void OnStartInVRButtonClick(ClickEvent evt)
     {
         Debug.Log("Start in VR Button pressed");
-        showStartInVRTutorialOverview();
+        ShowStartInVRTutorialOverview();
     }
     
     private void OnSimulationButtonClick(ClickEvent evt)
     {
         Debug.Log("Simulation Button pressed");
-        showSimulationTutorialOverview();
+        ShowSimulationTutorialOverview();
     }
 
     private void OnStatisticsButtonClick(ClickEvent evt)
     {
         Debug.Log("Statistics Button pressed");
-        showStatisticsTutorialOverview();
+        ShowStatisticsTutorialOverview();
     }
     
     private void OnMainMenuButtonClick(ClickEvent evt)
     {
-        SceneManager.LoadScene("MainScene");
+        GUIManager.Instance.Load2DMainMenuScene();
     }
 
-    private void showStartInVRTutorialOverview()
+    private void ShowStartInVRTutorialOverview()
     {
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.Flex;
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.None;
+        startInVRTutorialButton.AddToClassList("selected");
+        simulationTutorialButton.RemoveFromClassList("selected");
+        statisticsTutorialButton.RemoveFromClassList("selected");
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
     }
     
-    private void showSimulationTutorialOverview()
+    private void ShowSimulationTutorialOverview()
     {
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.Flex;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.None;
+        startInVRTutorialButton.RemoveFromClassList("selected");
+        simulationTutorialButton.AddToClassList("selected");
+        statisticsTutorialButton.RemoveFromClassList("selected");
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("SimulationMainPanelTemplate"));
     }
     
-    private void showStatisticsTutorialOverview()
+    private void ShowStatisticsTutorialOverview()
     {
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("SimulationMainPanelTemplate").style.display = DisplayStyle.None;
         rootElement.Q("StatisticsMainPanelTemplate").style.display = DisplayStyle.Flex;
+        startInVRTutorialButton.RemoveFromClassList("selected");
+        simulationTutorialButton.RemoveFromClassList("selected");
+        statisticsTutorialButton.AddToClassList("selected");
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StatisticsMainPanelTemplate"));
     }
+    
+    private Button InitialiseButton(string buttonName, EventCallback<ClickEvent> callback)
+    {
+        Button button = rootElement.Q(buttonName) as Button;
+        button?.RegisterCallback<ClickEvent>(callback);
+        if (button == null)
+        {
+            Debug.LogError($"{buttonName} not found");
+        }
+
+        return button;
+    }
+    
+    private void UnregisterButton(string buttonName, EventCallback<ClickEvent> callback)
+    {
+        Button button = rootElement.Q(buttonName) as Button;
+        button?.UnregisterCallback<ClickEvent>(callback);
+        if (button == null)
+        {
+            Debug.LogError($"{buttonName} not found");
+        }
+    }
+    
+    
 }

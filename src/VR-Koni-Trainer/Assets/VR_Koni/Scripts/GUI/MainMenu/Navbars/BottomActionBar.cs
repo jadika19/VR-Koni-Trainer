@@ -8,7 +8,6 @@ namespace VR_Koni.GUI.MainMenu.Navbars
         [Header("Inside VR")]
         [SerializeField] private GameObject insideVRToggles;
         [SerializeField] private Toggle toggleStartOperation;
-        [SerializeField] private Toggle toggleStartTutorial;
         [SerializeField] private Toggle toggleGoTo2DMenu;
 
         [Header("Outside VR")]
@@ -22,7 +21,6 @@ namespace VR_Koni.GUI.MainMenu.Navbars
         private void Start()
         {
             toggleStartOperation.onValueChanged.AddListener(_ => GUIManager.Popups3D.ShowStartOperation());
-            toggleStartTutorial.onValueChanged.AddListener(_ => GUIManager.Popups3D.ShowStartTutorial());
             toggleGoTo2DMenu.onValueChanged.AddListener(_ => GUIManager.Popups3D.ShowGoTo2DMenu());
 
             toggleStartVR.onValueChanged.AddListener(_ => GUIManager.Popups2D.ShowStartVR());
