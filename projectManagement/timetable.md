@@ -250,6 +250,9 @@ goals for next week:
     - fix logos
     - give the menu tutorial a makeover
 - surgery:
+    - finish the debug operation
+    - fix the restart of operation
+    - improve the handling of the magnifier
 - postSurgery:
 
 ## 2024-07-10 Meyer
