@@ -90,6 +90,11 @@ namespace VR_Koni.GUI
 
         public static bool IsInOperation() => SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded;
 
+        public void SwitchScene(string loadScene, string unloadScene = "", bool forceReload = false)
+        {
+            StartCoroutine(UnloadLoadScene(unloadScene, loadScene, forceReload));
+        }
+        
         private static IEnumerator UnloadScene(string unloadScene)
         {
             if (!SceneManager.GetSceneByName(unloadScene).isLoaded) yield break;
@@ -133,6 +138,13 @@ namespace VR_Koni.GUI
         public void HideAdjustmentMenu(bool force = false)
         {
             heightAdjustmentMenu.HideMenu(force);
+        }
+
+        public void LoadTutorialsScene()
+        {
+            StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom", "Tutorials_Scene"));
+            background.SetActive(false);
+            HidePresenters();
         }
 
         public void LoadTutorialScene()
@@ -183,6 +195,7 @@ namespace VR_Koni.GUI
         {
             StartCoroutine(UnloadScene("VR_Koni_OperationRoom"));
             StartCoroutine(UnloadScene("VR_Koni_EmptyRoom"));
+            StartCoroutine(UnloadScene("Tutorials_Scene"));
             InsideVR = false;
             background.SetActive(true);
             HidePresenters();

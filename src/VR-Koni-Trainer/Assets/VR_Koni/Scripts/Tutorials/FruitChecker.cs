@@ -21,22 +21,6 @@ public class FruitChecker : MonoBehaviour
     public GameObject task3_3;
     public GameObject magnifier;
 
-    void Update()
-    {
-        if (IsTask3_2Active())
-        {
-            fruit1.gameObject.SetActive(true);
-            fruit2.gameObject.SetActive(true);
-            fruit3.gameObject.SetActive(true);
-        }
-
-        if (IsTask3_3Active())
-        {
-            fruit4.gameObject.SetActive(true);
-            magnifier.gameObject.SetActive(true);
-        }
-    }
-
     void Start()
     {
         nextButton3_2.gameObject.SetActive(false);
@@ -53,6 +37,22 @@ public class FruitChecker : MonoBehaviour
         SetupGrabEvents(fruit2);
         SetupGrabEvents(fruit3);
         SetupGrabEvents(fruit4);
+    }
+
+    void Update()
+    {
+        if (IsTask3_2Active())
+        {
+            fruit1.gameObject.SetActive(true);
+            fruit2.gameObject.SetActive(true);
+            fruit3.gameObject.SetActive(true);
+        }
+
+        if (IsTask3_3Active())
+        {
+            fruit4.gameObject.SetActive(true);
+            magnifier.gameObject.SetActive(true);
+        }
     }
 
     void OnDestroy()
@@ -72,6 +72,10 @@ public class FruitChecker : MonoBehaviour
             if (interactable != null)
             {
                 interactable.onAttachedToHand += OnFruitGrabbed;
+            }
+            else
+            {
+                Debug.LogWarning($"{fruit.name} does not have an Interactable component.");
             }
         }
     }
@@ -95,29 +99,39 @@ public class FruitChecker : MonoBehaviour
         if (grabbedObject == fruit1)
         {
             fruit1Grabbed = true;
+            Debug.Log("Fruit 1 grabbed.");
             CheckAllFruitsGrabbed3_2();
         }
         else if (grabbedObject == fruit2)
         {
             fruit2Grabbed = true;
+            Debug.Log("Fruit 2 grabbed.");
             CheckAllFruitsGrabbed3_2();
         }
         else if (grabbedObject == fruit3)
         {
             fruit3Grabbed = true;
+            Debug.Log("Fruit 3 grabbed.");
             CheckAllFruitsGrabbed3_2();
         }
         else if (grabbedObject == fruit4)
         {
             fruit4Grabbed = true;
+            Debug.Log("Fruit 4 grabbed.");
             CheckAllFruitsGrabbed3_3();
+        }
+        else
+        {
+            Debug.LogWarning("An unknown object was grabbed.");
         }
     }
 
     void CheckAllFruitsGrabbed3_2()
     {
+        Debug.Log($"Checking if all fruits are grabbed for task 3.2. Status: {fruit1Grabbed}, {fruit2Grabbed}, {fruit3Grabbed}");
         if (fruit1Grabbed && fruit2Grabbed && fruit3Grabbed && IsTask3_2Active())
         {
+            Debug.Log("All fruits for task 3.2 grabbed. Showing next button.");
             nextButton3_2.gameObject.SetActive(true);
         }
         else
@@ -128,8 +142,10 @@ public class FruitChecker : MonoBehaviour
 
     void CheckAllFruitsGrabbed3_3()
     {
+        Debug.Log($"Checking if all fruits are grabbed for task 3.3. Status: {fruit4Grabbed}");
         if (fruit4Grabbed && IsTask3_3Active())
         {
+            Debug.Log("All fruits for task 3.3 grabbed. Showing next button.");
             nextButton3_3.gameObject.SetActive(true);
         }
         else

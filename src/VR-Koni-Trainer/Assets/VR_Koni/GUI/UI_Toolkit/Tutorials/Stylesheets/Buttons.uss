@@ -17,11 +17,11 @@
 }
 
 .button:hover {
-    background-color: rgb(81, 187, 255);
+    background-color: rgb(22, 143, 255);
 }
 
 .button:active {
-    background-color: rgb(0, 155, 255);
+    background-color: rgb(99, 180, 255);
 }
 
 .button-navbar {
@@ -37,14 +37,15 @@
     border-top-color: rgb(38, 38, 38);
     border-bottom-color: rgb(38, 38, 38);
     font-size: 18px;
+    -unity-font-style: bold;
 }
 
 .button-navbar:hover {
-    background-color: rgb(81, 187, 255);
+    background-color: rgb(22, 143, 255);
 }
 
-.button-navbar:active {
-    background-color: rgb(0, 155, 255);
+.button-navbar.selected {
+    background-color: rgb(16, 102, 181);
 }
 
 .button-bottombar {
@@ -66,9 +67,10 @@
 }
 
 .button-bottombar:hover {
-    background-color: rgb(81, 187, 255);
+    background-color: rgb(22, 143, 255);
 }
 
 .button-bottombar:active {
-    background-color: rgb(0, 155, 255);
+    background-color: rgb(99, 180, 255);
 }
+

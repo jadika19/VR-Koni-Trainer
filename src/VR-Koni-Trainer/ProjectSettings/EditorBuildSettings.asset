@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/VR_Koni/Scenes/Main_Menu_Overlay.unity
     guid: 27addc4afde83384387c77feceada8b1
+  - enabled: 1
+    path: Assets/VR_Koni/Scenes/Tutorials_Simulation_Scene.unity
+    guid: 6e4c1f023f5041b49a5f8930462a76b2
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260,
       type: 2}
