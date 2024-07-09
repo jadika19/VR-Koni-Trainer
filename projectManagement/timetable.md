@@ -251,6 +251,9 @@ goals for next week:
     - give the menu tutorial a makeover
 - surgery:
 - postSurgery:
+    - transition from mainmenu to 2D_statistics scene
+    - can show 2 graphs in one
+    - make cut out explorable
 
 ## 2024-07-10 Meyer
 - show the progress of your team on the running version within the dev or main branch
