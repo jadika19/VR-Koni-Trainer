@@ -250,6 +250,9 @@ goals for next week:
     - fix logos
     - give the menu tutorial a makeover
 - surgery:
+    - finish the debug operation
+    - fix the restart of operation
+    - improve the handling of the magnifier
 - postSurgery:
     - transition from mainmenu to 2D_statistics scene
     - can show 2 graphs in one
