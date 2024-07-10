@@ -259,6 +259,7 @@ goals for next week:
 - show the progress of your team on the running version within the dev or main branch
 - work together
 - present the progress
+- Course evaluation under: https://qm.h-da.de/evasys/online.php?pswd=X8FEF
 
 ## 2024-07-17 Trapp/Meyer
 Final presentation
