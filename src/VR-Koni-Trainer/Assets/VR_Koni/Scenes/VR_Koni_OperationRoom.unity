@@ -900,6 +900,38 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5634774295099541494}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1852110226
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1852110227}
+  m_Layer: 0
+  m_Name: MagnifierParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1852110227
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852110226}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.3412954, y: 2.3890884, z: -0.6371008}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1391678035042399605}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2064165552
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1117,7 +1149,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1852110227}
     m_Modifications:
     - target: {fileID: 2746779156395140713, guid: f2d403ea31627ab42ad56bacd10d1571,
         type: 3}
@@ -1132,17 +1164,17 @@ PrefabInstance:
     - target: {fileID: 6060715367546873957, guid: f2d403ea31627ab42ad56bacd10d1571,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.5056
+      value: -0.8356954
       objectReference: {fileID: 0}
     - target: {fileID: 6060715367546873957, guid: f2d403ea31627ab42ad56bacd10d1571,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.4279
+      value: -0.96118844
       objectReference: {fileID: 0}
     - target: {fileID: 6060715367546873957, guid: f2d403ea31627ab42ad56bacd10d1571,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0277
+      value: 0.6648008
       objectReference: {fileID: 0}
     - target: {fileID: 6060715367546873957, guid: f2d403ea31627ab42ad56bacd10d1571,
         type: 3}
@@ -1206,6 +1238,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800bf3f758c549bab173af1f5b0113c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1391678035042399605 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6060715367546873957, guid: f2d403ea31627ab42ad56bacd10d1571,
+    type: 3}
+  m_PrefabInstance: {fileID: 1391678035042399602}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5634774295099541494
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1327,7 +1365,7 @@ SceneRoots:
   - {fileID: 1647767160}
   - {fileID: 5634774295099541494}
   - {fileID: 129859697}
-  - {fileID: 1391678035042399602}
+  - {fileID: 1852110227}
   - {fileID: 356162927}
   - {fileID: 1570988926}
   - {fileID: 1767201157}

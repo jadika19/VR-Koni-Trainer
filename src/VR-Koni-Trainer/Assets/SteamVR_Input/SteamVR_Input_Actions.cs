@@ -47,6 +47,8 @@ namespace Valve.VR
         
         private static SteamVR_Action_Vector2 p_elektroschlinge_SnareMove;
         
+        private static SteamVR_Action_Vector2 p_magnifier_Zoom_and_Focus;
+        
         public static SteamVR_Action_Boolean default_InteractUI
         {
             get
@@ -167,6 +169,14 @@ namespace Valve.VR
             }
         }
         
+        public static SteamVR_Action_Vector2 magnifier_Zoom_and_Focus
+        {
+            get
+            {
+                return SteamVR_Actions.p_magnifier_Zoom_and_Focus.GetCopy<SteamVR_Action_Vector2>();
+            }
+        }
+        
         private static void InitializeActionArrays()
         {
             Valve.VR.SteamVR_Input.actions = new Valve.VR.SteamVR_Action[] {
@@ -184,7 +194,8 @@ namespace Valve.VR
                     SteamVR_Actions.default_OpenPauseMenu,
                     SteamVR_Actions.default_Haptic,
                     SteamVR_Actions.elektroschlinge_ActivateWire,
-                    SteamVR_Actions.elektroschlinge_SnareMove};
+                    SteamVR_Actions.elektroschlinge_SnareMove,
+                    SteamVR_Actions.magnifier_Zoom_and_Focus};
             Valve.VR.SteamVR_Input.actionsIn = new Valve.VR.ISteamVR_Action_In[] {
                     SteamVR_Actions.default_InteractUI,
                     SteamVR_Actions.default_Teleport,
@@ -199,7 +210,8 @@ namespace Valve.VR
                     SteamVR_Actions.default_SnapTurnRight,
                     SteamVR_Actions.default_OpenPauseMenu,
                     SteamVR_Actions.elektroschlinge_ActivateWire,
-                    SteamVR_Actions.elektroschlinge_SnareMove};
+                    SteamVR_Actions.elektroschlinge_SnareMove,
+                    SteamVR_Actions.magnifier_Zoom_and_Focus};
             Valve.VR.SteamVR_Input.actionsOut = new Valve.VR.ISteamVR_Action_Out[] {
                     SteamVR_Actions.default_Haptic};
             Valve.VR.SteamVR_Input.actionsVibration = new Valve.VR.SteamVR_Action_Vibration[] {
@@ -219,7 +231,8 @@ namespace Valve.VR
             Valve.VR.SteamVR_Input.actionsSingle = new Valve.VR.SteamVR_Action_Single[] {
                     SteamVR_Actions.default_Squeeze};
             Valve.VR.SteamVR_Input.actionsVector2 = new Valve.VR.SteamVR_Action_Vector2[] {
-                    SteamVR_Actions.elektroschlinge_SnareMove};
+                    SteamVR_Actions.elektroschlinge_SnareMove,
+                    SteamVR_Actions.magnifier_Zoom_and_Focus};
             Valve.VR.SteamVR_Input.actionsVector3 = new Valve.VR.SteamVR_Action_Vector3[0];
             Valve.VR.SteamVR_Input.actionsSkeleton = new Valve.VR.SteamVR_Action_Skeleton[] {
                     SteamVR_Actions.default_SkeletonLeftHand,
@@ -235,7 +248,8 @@ namespace Valve.VR
                     SteamVR_Actions.default_SnapTurnRight,
                     SteamVR_Actions.default_OpenPauseMenu,
                     SteamVR_Actions.elektroschlinge_ActivateWire,
-                    SteamVR_Actions.elektroschlinge_SnareMove};
+                    SteamVR_Actions.elektroschlinge_SnareMove,
+                    SteamVR_Actions.magnifier_Zoom_and_Focus};
         }
         
         private static void PreInitActions()
@@ -255,6 +269,7 @@ namespace Valve.VR
             SteamVR_Actions.p_default_Haptic = ((SteamVR_Action_Vibration)(SteamVR_Action.Create<SteamVR_Action_Vibration>("/actions/default/out/Haptic")));
             SteamVR_Actions.p_elektroschlinge_ActivateWire = ((SteamVR_Action_Boolean)(SteamVR_Action.Create<SteamVR_Action_Boolean>("/actions/Elektroschlinge/in/ActivateWire")));
             SteamVR_Actions.p_elektroschlinge_SnareMove = ((SteamVR_Action_Vector2)(SteamVR_Action.Create<SteamVR_Action_Vector2>("/actions/Elektroschlinge/in/SnareMove")));
+            SteamVR_Actions.p_magnifier_Zoom_and_Focus = ((SteamVR_Action_Vector2)(SteamVR_Action.Create<SteamVR_Action_Vector2>("/actions/Magnifier/in/Zoom and Focus")));
         }
     }
 }

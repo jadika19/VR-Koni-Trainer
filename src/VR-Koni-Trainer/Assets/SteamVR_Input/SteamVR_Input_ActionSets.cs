@@ -21,6 +21,8 @@ namespace Valve.VR
         
         private static SteamVR_Input_ActionSet_Elektroschlinge p_Elektroschlinge;
         
+        private static SteamVR_Input_ActionSet_Magnifier p_Magnifier;
+        
         public static SteamVR_Input_ActionSet_default _default
         {
             get
@@ -37,13 +39,23 @@ namespace Valve.VR
             }
         }
         
+        public static SteamVR_Input_ActionSet_Magnifier Magnifier
+        {
+            get
+            {
+                return SteamVR_Actions.p_Magnifier.GetCopy<SteamVR_Input_ActionSet_Magnifier>();
+            }
+        }
+        
         private static void StartPreInitActionSets()
         {
             SteamVR_Actions.p__default = ((SteamVR_Input_ActionSet_default)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_default>("/actions/default")));
             SteamVR_Actions.p_Elektroschlinge = ((SteamVR_Input_ActionSet_Elektroschlinge)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_Elektroschlinge>("/actions/Elektroschlinge")));
+            SteamVR_Actions.p_Magnifier = ((SteamVR_Input_ActionSet_Magnifier)(SteamVR_ActionSet.Create<SteamVR_Input_ActionSet_Magnifier>("/actions/Magnifier")));
             Valve.VR.SteamVR_Input.actionSets = new Valve.VR.SteamVR_ActionSet[] {
                     SteamVR_Actions._default,
-                    SteamVR_Actions.Elektroschlinge};
+                    SteamVR_Actions.Elektroschlinge,
+                    SteamVR_Actions.Magnifier};
         }
     }
 }
