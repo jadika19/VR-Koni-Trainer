@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.17287374, g: 0.21603799, b: 0.29799727, a: 1}
+  m_IndirectSpecularColor: {r: 0.17287347, g: 0.21603759, b: 0.29799643, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -599,7 +599,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1767201157}
     m_Modifications:
     - target: {fileID: 2314717191845287886, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
@@ -624,17 +624,17 @@ PrefabInstance:
     - target: {fileID: 7005675113796678817, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.8598
+      value: -0.48149538
       objectReference: {fileID: 0}
     - target: {fileID: 7005675113796678817, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.2258
+      value: -1.1632884
       objectReference: {fileID: 0}
     - target: {fileID: 7005675113796678817, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.036
+      value: 0.6731008
       objectReference: {fileID: 0}
     - target: {fileID: 7005675113796678817, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
@@ -671,6 +671,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8869122824629945811, guid: cf7654df538d42047a9c3369616e4a28,
+        type: 3}
+      propertyPath: restoreOriginalParent
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9050125943453093633, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
       propertyPath: m_UseGravity
@@ -703,6 +708,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800bf3f758c549bab173af1f5b0113c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &420565594 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7005675113796678817, guid: cf7654df538d42047a9c3369616e4a28,
+    type: 3}
+  m_PrefabInstance: {fileID: 420565591}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &486217333
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,7 +804,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1570988926}
   m_Layer: 0
-  m_Name: '---------------------------'
+  m_Name: ---------------------------
   m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -830,7 +841,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1647767160}
   m_Layer: 0
-  m_Name: '---------------------------'
+  m_Name: ---------------------------
   m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -849,6 +860,38 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1767201156
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1767201157}
+  m_Layer: 0
+  m_Name: CancerCutoutParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1767201157
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767201156}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.3412954, y: 2.3890884, z: -0.6371008}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 420565594}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1775751137 stripped
@@ -894,11 +937,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
-        type: 3}
-      propertyPath: m_TagString
-      value: Snare
       objectReference: {fileID: 0}
     - target: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
@@ -1019,11 +1057,15 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: [{targetCorrespondingSourceObject: {fileID: 4918780521900723604,
-          guid: 7728ea29d447224419a2347d714b4f5e, type: 3}, insertIndex: -1, addedObject: {
-          fileID: 2064165555}}, {targetCorrespondingSourceObject: {fileID: 4918780521900723604,
-          guid: 7728ea29d447224419a2347d714b4f5e, type: 3}, insertIndex: -1, addedObject: {
-          fileID: 2064165556}}]
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2064165555}
+    - targetCorrespondingSourceObject: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2064165556}
   m_SourcePrefab: {fileID: 100100000, guid: 7728ea29d447224419a2347d714b4f5e, type: 3}
 --- !u!114 &2064165553 stripped
 MonoBehaviour:
@@ -1244,11 +1286,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: [{targetCorrespondingSourceObject: {fileID: 1605064605260850760,
-          guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}, insertIndex: 0, addedObject: {
-          fileID: 71265476}}, {targetCorrespondingSourceObject: {fileID: 2623765047924571046,
-          guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}, insertIndex: 0, addedObject: {
-          fileID: 493263555}}]
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1605064605260850760, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 71265476}
+    - targetCorrespondingSourceObject: {fileID: 2623765047924571046, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 493263555}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1131767449412440930, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
@@ -1284,6 +1330,6 @@ SceneRoots:
   - {fileID: 1391678035042399602}
   - {fileID: 356162927}
   - {fileID: 1570988926}
-  - {fileID: 420565591}
+  - {fileID: 1767201157}
   - {fileID: 368350119}
   - {fileID: 486217334}

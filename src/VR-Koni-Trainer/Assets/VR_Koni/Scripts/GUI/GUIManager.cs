@@ -226,7 +226,6 @@ namespace VR_Koni.GUI
             if (SceneManager.GetSceneByName("VR_Koni_OperationRoom").isLoaded ||
                 SceneManager.GetSceneByName("VR_Koni_EmptyRoom").isLoaded)
             {
-                // Poll every 0.5 seconds
                 headsetOffTimer = 0.0f;
                 InvokeRepeating(nameof(UpdateHeadsetOffTimer), 0.0f, headsetPollRate);
             }
