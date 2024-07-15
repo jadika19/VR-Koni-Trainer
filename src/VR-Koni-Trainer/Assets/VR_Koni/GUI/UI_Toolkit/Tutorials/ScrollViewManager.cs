@@ -50,7 +50,7 @@ public class ScrollViewManager
             VisualElement rootVisualTreeElement = rootElement.panel.visualTree;
             rootVisualTreeElement.Add(popup);
             popup.SetHeaderText("Wechsel in VR-Umgebung");
-            popup.SetDescriptionText("Bitte bestätige den Wechsel und setze anschließend deine VR Brille auf.");
+            popup.SetDescriptionText("Bitte bestätigen Sie den Wechsel und setzen Sie anschließend die VR Brille auf.");
             popup.SetRightButtonAction("Abbrechen", () => rootVisualTreeElement.Remove(popup));
             popup.SetLeftButtonAction("Bestätigen", () => GUIManager.Instance.SwitchScene(sceneName, SceneManager.GetActiveScene().name));
         }

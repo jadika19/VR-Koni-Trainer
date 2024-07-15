@@ -17,7 +17,7 @@
                     <ui:Label tabindex="-1" text="Tutorials" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 20px;" />
                     <ui:Button text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StartInVRButton" class="button-navbar" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
                     <ui:Button text="Simulation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SimulationButton" class="button-navbar" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
-                    <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatisticsButton" class="button-navbar" />
+                    <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatisticsButton" class="button-navbar" style="display: none;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Footer" style="flex-grow: 1; justify-content: center;">
                     <ui:Button text="Hauptmenü" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MainMenuButton" class="button-navbar" />

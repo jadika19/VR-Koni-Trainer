@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using VR_Koni.Tutorials;
 
 
 namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial 
@@ -10,8 +11,9 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
     public class SimulationLessonManager: MonoBehaviour
     { 
         public Tutorial3StepManager stepManager;
-        [SerializeField]
-        List<GameObject> fruits = new List<GameObject>();
+        [SerializeField] List<GameObject> fruits = new List<GameObject>();
+        public GameObject meshElectroSnare;
+        public GameObject popup;
         
         void Start()
         {
@@ -43,6 +45,11 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
 
         public void OnEndTutorialButtonClick()
         {
+            popup.SetActive(true);
+        }
+
+        public void EndSimulationTutorial()
+        {
             SetPlayerVariantInMainSceneInactive(false);
             string currentSceneName = SceneManager.GetActiveScene().name;
             PlayerPrefs.SetString("PreviousScene", currentSceneName);
@@ -58,12 +65,22 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
                 stepManager.setM_CurrentLessonIndex(lessonNumber);
                 if (lessonNumber == 3)
                 {
-                    Debug.Log("in if");
                     foreach (GameObject fruit in fruits)
                     {
-                        //Debug.Log("frucht", fruit.);
-
                         fruit.SetActive(true);
+                    }
+                }
+                else if (lessonNumber == 1)
+                {
+                    if (meshElectroSnare)
+                    {
+                        MaterialChanger materialChanger = meshElectroSnare.GetComponent<MaterialChanger>();
+                        materialChanger.ChangeMaterial();
+                    }
+                    else
+                    {
+                        Debug.LogError("meshElectroSnare is null");
+                    
                     }
                 }
             }
