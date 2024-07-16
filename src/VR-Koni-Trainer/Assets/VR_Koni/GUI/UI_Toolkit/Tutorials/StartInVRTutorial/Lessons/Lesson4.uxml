@@ -12,7 +12,7 @@
             <ui:Label tabindex="-1" text="Halten Sie das Headset vorsichtig und nehmen Sie es von Ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
         <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Das Abnehmen des Headsets, ohne vorher den VR-Modus zu verlassen, führt nach zehn Minuten zur Abmeldung." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" text="Das Abnehmen des Headsets, ohne vorher den VR-Modus zu verlassen, führt nach 5 Sekunden zu einem Wechsel in das Hauptmenü." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

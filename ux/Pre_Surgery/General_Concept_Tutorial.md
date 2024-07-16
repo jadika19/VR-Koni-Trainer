@@ -1,5 +1,9 @@
 # Generelles Konzept für das Tutorial
 
+## Figma Prototyp
+https://www.figma.com/design/eNovki0y8W8YwoTsCeA1JH/TutorialPrototype?node-id=91-3663
+Der Prototyp war in erster Linie dazu gedacht, gruppenintern eine Ausgangsbasis für die Implementierung und die ersten Usertests darzustellen. Deshalb wurde er während des Semesters nicht weiter an den Projektstand angepasst oder in den Prototypen aus dem letzten Semester integriert. Auch wurden die Texte, die versehentlich überschrieben wurden, durch Änderung an der entsprechenden Komponente, nicht wieder hergestellt.
+
 ## Lektionen
 Einteilung anhand der Folien in https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/blob/dev/ux/tutorial_concept_and_guide/VR-Koni%20Trainer_Konzept_interaktives_Tutorial.pdf?ref_type=heads
 
