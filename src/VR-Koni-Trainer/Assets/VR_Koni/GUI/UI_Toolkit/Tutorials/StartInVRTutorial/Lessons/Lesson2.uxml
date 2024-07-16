@@ -4,15 +4,19 @@
     <ui:VisualElement name="Lesson2" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
         <ui:Label tabindex="-1" text="Lektion 2" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" />
         <ui:Label tabindex="-1" text="Aufsetzen des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
-        <ui:VisualElement name="Task1" style="flex-grow: 1; display: flex;">
-            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_vor_dem_aufsetzen.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#vid_vor_dem_aufsetzen&apos;);">
-                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_vor_dem_aufsetzen.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#vid_vor_dem_aufsetzen&apos;);" />
+        <ui:VisualElement name="Task1" style="flex-grow: 1;">
+            <ui:Label tabindex="-1" text="Stellen Sie sicher, dass das VR Headset eingeschaltet ist. Der Powerbutton ist auf dem Bild gekennzeichnet." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-background text-medium text-container" />
+            <ui:VisualElement name="Image" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Images/Headset.jpg?fileID=2800000&amp;guid=036fabca24c94e541988b563a2ac6c32&amp;type=3#Headset&apos;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_vor_dem_aufsetzen.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#vid_vor_dem_aufsetzen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_vor_dem_aufsetzen.renderTexture?fileID=8400000&amp;guid=cebf47fd90c91f548b2a6f4b84ee5212&amp;type=2#vid_vor_dem_aufsetzen&apos;);" />
             </ui:VisualElement>
             <ui:Label tabindex="-1" text="Drehen Sie den Einstellknopf des Kopfbands gegen den Uhrzeigersinn, bis Sie meinen, dass er groß genug für Ihren Kopf ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
         </ui:VisualElement>
-        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_aufsetzen.renderTexture?fileID=8400000&amp;guid=379d5e70649f9da41a22157ba3eb1674&amp;type=2#vid_aufsetzen&apos;);">
-                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_aufsetzen.renderTexture?fileID=8400000&amp;guid=379d5e70649f9da41a22157ba3eb1674&amp;type=2#vid_aufsetzen&apos;);" />
+        <ui:VisualElement name="Task3" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_aufsetzen.renderTexture?fileID=8400000&amp;guid=379d5e70649f9da41a22157ba3eb1674&amp;type=2#vid_aufsetzen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_aufsetzen.renderTexture?fileID=8400000&amp;guid=379d5e70649f9da41a22157ba3eb1674&amp;type=2#vid_aufsetzen&apos;);" />
             </ui:VisualElement>
             <ui:Label tabindex="-1" text="Halten Sie das Headset in Position und ziehen Sie das Kopfband über Ihren Hinterkopf. Vermeiden Sie den Kontakt mit Ihren Ohren. Sie sollten nun einen grauen Raum sehen." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
         </ui:VisualElement>

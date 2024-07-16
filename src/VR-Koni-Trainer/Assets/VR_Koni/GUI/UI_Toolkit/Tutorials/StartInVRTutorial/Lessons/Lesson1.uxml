@@ -8,7 +8,8 @@
             <ui:Label tabindex="-1" text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
         </ui:VisualElement>
         <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Stellen Sie sicher, dass der Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+            <ui:Label tabindex="-1" text="Bleiben Sie während der Simulation zwischen den beiden Sensoren (siehe Bild) des VR Setups. Stellen Sie sicher, dass dieser Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background" />
+            <ui:VisualElement name="Image" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Images/Sensoren.jpg?fileID=2800000&amp;guid=4a1edbf786cdf4f4b803ea151cb78798&amp;type=3#Sensoren&apos;); -unity-background-scale-mode: scale-to-fit;" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

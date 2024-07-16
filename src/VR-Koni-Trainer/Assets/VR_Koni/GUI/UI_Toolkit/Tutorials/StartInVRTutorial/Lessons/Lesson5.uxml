@@ -4,21 +4,25 @@
     <ui:VisualElement name="Lesson5" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
         <ui:Label tabindex="-1" text="Lektion 5" parse-escape-sequences="true" display-tooltip-when-elided="true" />
         <ui:Label tabindex="-1" text="Handhabung des Controllers" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
-        <ui:VisualElement name="Task1" style="flex-grow: 1; display: flex;">
-            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_handschlaufe_oeffnen.renderTexture?fileID=8400000&amp;guid=8a4eff074893b0642a9f002cdd3ebd4c&amp;type=2#vid_handschlaufe_oeffnen&apos;);">
-                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_handschlaufe_oeffnen.renderTexture?fileID=8400000&amp;guid=8a4eff074893b0642a9f002cdd3ebd4c&amp;type=2#vid_handschlaufe_oeffnen&apos;);" />
+        <ui:VisualElement name="Task1" style="flex-grow: 1;">
+            <ui:Label tabindex="-1" text="Stellen Sie sicher, dass der Controller eingeschaltet ist. Der Powerbutton ist auf dem Bild gekennzeichnet." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:VisualElement name="Image" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Images/Controller_startbutton.png?fileID=2800000&amp;guid=8710a7023effa8b44a60a18e830bda2a&amp;type=3#Controller_startbutton&apos;); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_handschlaufe_oeffnen.renderTexture?fileID=8400000&amp;guid=8a4eff074893b0642a9f002cdd3ebd4c&amp;type=2#vid_handschlaufe_oeffnen&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_handschlaufe_oeffnen.renderTexture?fileID=8400000&amp;guid=8a4eff074893b0642a9f002cdd3ebd4c&amp;type=2#vid_handschlaufe_oeffnen&apos;);" />
             </ui:VisualElement>
             <ui:Label tabindex="-1" text="Suchen Sie den Entriegelungsknopf für die Schlaufe am Griff und drücken Sie darauf, um die Handschlaufe zu öffnen. Legen Sie die Handschlaufe um und ziehen Sie diese zu. Nun sollte der Controller nicht runterfallen, selbst wenn Sie den Controller loslassen. " parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
-        <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_hand_schieben.renderTexture?fileID=8400000&amp;guid=1e3db0479e0a3fb4d9ea303d58f1d3cb&amp;type=2#vid_hand_schieben&apos;);">
-                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_hand_schieben.renderTexture?fileID=8400000&amp;guid=1e3db0479e0a3fb4d9ea303d58f1d3cb&amp;type=2#vid_hand_schieben&apos;);" />
+        <ui:VisualElement name="Task3" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_hand_schieben.renderTexture?fileID=8400000&amp;guid=1e3db0479e0a3fb4d9ea303d58f1d3cb&amp;type=2#vid_hand_schieben&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_hand_schieben.renderTexture?fileID=8400000&amp;guid=1e3db0479e0a3fb4d9ea303d58f1d3cb&amp;type=2#vid_hand_schieben&apos;);" />
             </ui:VisualElement>
             <ui:Label tabindex="-1" text="Machen Sie eine flache, offene Hand und schieben Sie sie zwischen Riemen und Griff." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
-        <ui:VisualElement name="Task3" style="flex-grow: 1; display: none;">
-            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_finger_auf_trigger.renderTexture?fileID=8400000&amp;guid=34768add8c6e4af489289dface1a437c&amp;type=2#vid_finger_auf_trigger&apos;);">
-                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/StartInVR/vid_finger_auf_trigger.renderTexture?fileID=8400000&amp;guid=34768add8c6e4af489289dface1a437c&amp;type=2#vid_finger_auf_trigger&apos;);" />
+        <ui:VisualElement name="Task4" style="flex-grow: 1; display: none;">
+            <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_finger_auf_trigger.renderTexture?fileID=8400000&amp;guid=34768add8c6e4af489289dface1a437c&amp;type=2#vid_finger_auf_trigger&apos;);">
+                <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_finger_auf_trigger.renderTexture?fileID=8400000&amp;guid=34768add8c6e4af489289dface1a437c&amp;type=2#vid_finger_auf_trigger&apos;);" />
             </ui:VisualElement>
             <ui:Label tabindex="-1" text="Legen Sie Ihren Zeigefinger auf den Trigger-Button, welcher sich auf der Rückseite des Controllers befindet. " parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
