@@ -19,15 +19,23 @@ namespace VR_Koni.GUI.Popups
         public void HideAllMenus() => genericPopup.HideMenu();
 
         protected void ShowPopup(string leftText, string rightText, string header, string description,
-                               UnityAction actionLeft, UnityAction actionRight)
+                                 UnityAction actionLeft, UnityAction actionRight)
         {
+            if (rightText == "noButton")
+            {
+                buttonRight.gameObject.SetActive(false);
+            }
+
             buttonLeftText.text = leftText;
+            buttonLeft.onClick.RemoveAllListeners();
+            buttonLeft.onClick.AddListener(actionLeft);
+            
+
+            
             buttonRightText.text = rightText;
             headerText.text = header;
             descriptionText.text = description;
-
-            buttonLeft.onClick.RemoveAllListeners();
-            buttonLeft.onClick.AddListener(actionLeft);
+            
             buttonRight.onClick.RemoveAllListeners();
             buttonRight.onClick.AddListener(actionRight);
 

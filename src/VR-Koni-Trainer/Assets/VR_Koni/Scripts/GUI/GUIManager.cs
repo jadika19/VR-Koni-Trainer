@@ -73,6 +73,7 @@ namespace VR_Koni.GUI
         {
                 HidePresenters(true);
                 InsideVR = false;
+                Popups2D.ShowHeadsetWarning();
                 login.ShowNewLoginMenu();
         }
 
