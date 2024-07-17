@@ -5,6 +5,28 @@ namespace VR_Koni.GUI.Popups
 {
     public class GUIPresenterPopups2D : BasePresenterPopup
     {
+        public void ShowHeadsetWarning()
+        {
+            if(LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
+            {
+                ShowPopup("Ok",
+                          "noButton",
+                          "Warning",
+                          "If you are wearing accessories and glasses, remove them before putting on the VR glasses. If you want to keep your glasses on, make sure that the VR glasses are properly adjusted so that the VR glasses are not scratched.",
+                          () => genericPopup.HideMenu(),
+                          () => {});
+            }
+            else
+            {
+                ShowPopup("Ok",
+                          "noButton",
+                          "Warnung",
+                          "Falls Sie Accessoires und eine Brille tragen, setzen Sie diese ab, bevor Sie die VR-Brille anziehen. Sollten Sie Ihre Brille aufbehalten wollen, stellen Sie sicher, dass die VR-Brille passend eingestellt ist, damit die VR-Brille nicht zerkratzen.",
+                          () => genericPopup.HideMenu(),
+                          () => {});
+            }
+        }
+        
         public void ShowCloseApplication()
         {
             if(LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
