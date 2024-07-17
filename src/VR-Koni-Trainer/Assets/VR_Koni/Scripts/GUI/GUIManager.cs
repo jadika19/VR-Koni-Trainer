@@ -150,7 +150,7 @@ namespace VR_Koni.GUI
         public void LoadTutorialScene()
         {
                 // TODO: string needs to be updated once Tutorial is finished
-                StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom", "Main_Menu_Overlay"));
+                StartCoroutine(UnloadLoadScene("VR_Koni_EmptyRoom", "MenuOverlay"));
                 InsideVR = false;
                 background.SetActive(false);
                 HidePresenters();
@@ -168,7 +168,7 @@ namespace VR_Koni.GUI
         public void UnloadTutorialScene()
         {
             // TODO: string needs to be updated once Tutorial is finished
-            StartCoroutine(UnloadLoadScene("Main_Menu_Overlay","VR_Koni_EmptyRoom"));
+            StartCoroutine(UnloadLoadScene("MenuOverlay","VR_Koni_EmptyRoom"));
             InsideVR = false;
             background.SetActive(true);
             HidePresenters();

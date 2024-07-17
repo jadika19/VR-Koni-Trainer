@@ -16,7 +16,7 @@ namespace VR_Koni
         [SerializeField] public Button closeButton;
         [SerializeField] public Button skipButton;
         [SerializeField] public RectTransform arrowImage; 
-        [SerializeField] public Color highlightColor; // Color to highlight the button
+        [SerializeField] public Color highlightColor;
         private int currentElementIndex = 0;
         private Color originalColor;
         private Toggle previousButton;
@@ -24,7 +24,7 @@ namespace VR_Koni
         
         void Start()
         {
-            // Ensure overlay panel and components are active initially
+            // Ensures overlay panel and components are active initially
             overlayPanel.SetActive(true);
             descriptionText.gameObject.SetActive(true);
             nextButton.gameObject.SetActive(true);
@@ -38,7 +38,7 @@ namespace VR_Koni
             closeButton.onClick.AddListener(CloseOverlay);
             skipButton.onClick.AddListener(SkipOverlay);
             
-            // Force canvas update before showing the first element
+            // Forces canvas update before showing the first element
             Canvas.ForceUpdateCanvases();
             ShowElement(0);
             
@@ -52,6 +52,7 @@ namespace VR_Koni
             if (previousButton != null)
             {
                 previousButton.image.color = originalColor;
+                SetCanvasGroupAlpha(previousButton.transform, 0.3f);
             }
             
             descriptionText.text = descriptions[index];
@@ -62,13 +63,15 @@ namespace VR_Koni
         
             PositionArrow(elementPosition);
         
-            // Highlight the button
+            // Highlights the button
             var button = elementsToDescribe[index].GetComponentInChildren<Toggle>();
             if (button != null)
             {
                 originalColor = button.image.color;
                 button.image.color = highlightColor;
                 previousButton = button;
+                
+                SetCanvasGroupAlpha(button.transform, 1f); 
             }
             else
             {
@@ -76,22 +79,30 @@ namespace VR_Koni
             }
         
             backButton.gameObject.SetActive(index > 0);
+            nextButton.gameObject.SetActive(index < elementsToDescribe.Length - 1);
             closeButton.gameObject.SetActive(index == elementsToDescribe.Length - 1);
         }
-    
+        
         void PositionArrow(Vector3 targetPosition)
         {
-            // Calculate the direction from the overlay to the target position
+            // Calculates the direction from the overlay to the target position
             Vector3 direction = targetPosition - overlayPanel.transform.position;
             float distance = direction.magnitude;
             direction.Normalize();
+            
+            Vector3 arrowStartPosition = overlayPanel.transform.position + direction * distance / 1.7f;
 
-            // Position the arrow to start at the overlay and point to the target
-            arrowImage.position = overlayPanel.transform.position + direction * distance / (float)1.7; // Position halfway
+            // Special adjustment for logout-Button
+            if (currentElementIndex == 5) 
+            {
+                arrowStartPosition += new Vector3(10, 0, 0);
+            }
+
+            arrowImage.position = arrowStartPosition;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             arrowImage.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
 
-            // Adjust the arrow length to match the distance
+            // Adjusts the arrow length to match the distance
             arrowImage.sizeDelta = new Vector2(distance * arrowScaleFactor, arrowImage.sizeDelta.y);
         }
 
@@ -103,7 +114,6 @@ namespace VR_Koni
     
         void ShowPreviousElement()
         {
-            // Show the previous element
             currentElementIndex--;
             if (currentElementIndex < 0)
             {
@@ -127,6 +137,14 @@ namespace VR_Koni
             
             GUIManager.Instance.UnloadTutorialScene();
             GUIManager.MainMenu.ShowHomeMenu();
+        }
+        
+        void SetCanvasGroupAlpha(Transform parentTransform, float alpha)
+        {
+            foreach (CanvasGroup canvasGroup in parentTransform.GetComponentsInChildren<CanvasGroup>())
+            {
+                canvasGroup.alpha = alpha;
+            }
         }
     
     }
