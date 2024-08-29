@@ -14,7 +14,7 @@
 
 - Improve code
 - Learn from each other
-- Implement best practices
+- Implement best practices, SOLID
 - Avoid errors
 - Consistency in the whole project
 - Perform merge requests without problems if possible -- whoever performs the MR hopes for a previously

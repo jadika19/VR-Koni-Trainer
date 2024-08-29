@@ -42,12 +42,75 @@ You work as a cross-functional team.
 - Scrum Master and Product Owner ensure regular grooming.
 - The team formulates non-feature issues, works on the issues, contributes ideas and addresses problems independently. At review, the team presents the increment and discusses alternatives in meetings.
 
-## Evaluation criteria
+## General Learning Outcome of [BPSE](https://obs.fbi.h-da.de/mhb/modul.php?id=-200008953)
+You can develop a complex application in an agile, cross-functional team by:
+- Independently familiarizing yourself with the technologies to be used
+    - Recognizing what you know and what knowledge and skills you still need
+- Defining milestones
+    - Breaking down problems into simple sub-problems
+    - Clearly formulating sub-problems using INVEST criteria and acceptance criteria, and regularly prioritizing and estimating them
+    - Carefully planning each milestone (dependencies, what can be done in parallel, available resources (people, time, knowledge, materials such as VR headsets))
+- Addressing the sub-problems/issues in a testable, structured, goal-oriented, customer-focused, and efficient manner using best practices and SOLID principles
+    - Examining solutions for similar sub-problems and deriving best practices for your problem
+- Merging/integrating partial results into the overall project weekly
+- Conducting at least 2 team retrospectives
+- Reflecting on, discussing, and planning project progress weekly
+- Communicating proactively
+- Acting in various team roles
+- Presenting your project work appropriately and reflectively
+- Documenting the project organization and development suitably for subsequent teams
+
+This approach will enable you to later develop good solutions for real problems in a diverse and agile team, potentially improving people's work methods or quality of life.
+
+### This BPSE
+You can develop an initial version in the open-source project VR-Koni-Trainer that we can deliver to the Women's Clinic in Würzburg by:
+
+- Independently familiarizing yourself with the technologies used:
+  - GitLab (branches, merge, issues and board, wiki)
+  - Scrum (roles, review, retro, planning, communication)
+  - Unity (GameObject, ScriptableObject, RigidBody, Prefab, Scene, Collider/Trigger, Mesh, Raycast, Localization)
+  - C# (event, interface, ...)
+  - Design Patterns (MVVM, Singleton, State)
+  - UI Toolkit (USS with variables and BEM, UXML with binding)
+  - XR Interaction Toolkit (setup, interactors, interactable, interaction manager, XR Device Simulator)
+- Understanding the project created so far and the requirements
+- As Product Owner:
+  - Define milestones and clearly formulate user stories for your assigned milestone
+  - Critically and motivationally evaluate sprint results
+- As Scrum Master:
+  - Define and refine issues (INVEST) with PO and team members
+  - Plan, moderate, and document team meetings
+  - Plan and moderate a retrospective after the sprint
+  - Reflect on and evaluate project progress together
+  - Develop sprint goals and meaningful weekly schedules
+- As Developer:
+  - Break down user stories into sub-problems and estimate them
+  - Formulate issues clearly with acceptance criteria
+  - Work on issues continuously and transparently
+  - Define spikes early if knowledge is lacking or uncertainty exists
+  - Address issues using best practices and SOLID principles
+    - Examine solutions for similar sub-problems and derive best practices
+    - Merge/integrate partial results into the overall project weekly
+  - Proactively communicate progress, problems, approaches, and dependencies -- yours and overall project
+  - As 2D developer: familiarize yourself with Unity Toolkit
+  - As VR developer: familiarize yourself with VR
+- As QM/GitLab Head:
+  - Update commit, branching, and merge rules
+  - Perform quality-assured and timely merges
+
+This approach will enable you to develop an initial version of the VR-Koni-Trainer for the Women's Clinic in Würzburg while working in an agile, cross-functional team.
+
+#### Evaluation criteria
 
 - Communication skills
 - Team ability
 - Qualitative processing of story points, use weight in issues and planing poker to determine the weight
 - Active advancement of the project
 - Ability to learn and critical faculties
-- Concentrated effective way of working
+- Concentrated, planed and effective way of working
 - Professional use of gitlab etc.
+
+#### Grading
+- 1.0: Self-organized, on schedule, customer-oriented, collaborative, best practice, reflective, sustainable, efficient, excellent clear communication, various roles assumed, project actively and effectively advanced 
+- 3.0: All customer requirements considered, collaborative, timely, functional 
+- 4.0: Parts implemented functionally
