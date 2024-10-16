@@ -4,10 +4,10 @@
 - Team != Great, someone else does it (literally 'Toll Ein Anderer Machts')
   - 'I have done my job' is not enough!
 - Use the time on site effectively
-- Work effectively -- you will be more effective if you do not spend hours with trial and error, but e.g. ask for help after 30 min. At night and on weekends it is more difficult ...
-- Keep commitments and communicate delays/problems/obstacles as early as possible.
+- Work effectively -- you will be more effective if you do not spend hours with trial and error, but e.g. ask for help after 30 min. At night and on weekends it is more difficult to find support ... Effectively means, results in time.
+- Keep commitments. Communicate delays/problems/obstacles as early as possible.
 - [Tuckman Phase Model](https://teamentwicklung-lab.de/tuckman-phasenmodell/) (in German)
-- [Belbin team roles: diversity not diversity](https://karrierebibel.de/belbin-teamrollen/) (in German)
+- [Belbin team roles](https://karrierebibel.de/belbin-teamrollen/) (in German)
 
 ## Communication
 
@@ -16,7 +16,7 @@ The team meets on Wednesday at the h_da and an additional day during the week wi
 Discord:
 
 - Address conflicts early and in an appreciative manner and resolve asap.
-- use retros
+- Do retros
 
 ### Sources for better communication
 
@@ -27,7 +27,7 @@ Discord:
 
 ## Stakeholders
 
-- Medical expertise: Anne Cathrine Quenzer and Matthias Kiesel
+- Medical expertise: Dr. Anne Cathrine Quenzer and Dr. Matthias Kiesel
 - Blender expert: Adam Kalisz
 - Graphics/Unity: Benjamin Meyer
 - C#/application context/coaching Scrum Master: Ute Trapp
@@ -38,7 +38,7 @@ You work as a cross-functional team.
 
 - [Scrumguide](https://scrumguide.de/)
 - Scrum Master (<50% of working time) moderates and prepares meetings, ensures issues are estimable and prioritized, clarifies problems, documents processes appropriately.
-- Product Owner (<30% of working time) formulates the feature issues and prioritizes them in consultation with the lecturers.
+- Product Owner (<40% of working time) formulates the feature issues and prioritizes them in consultation with the lecturers.
 - Scrum Master and Product Owner ensure regular grooming.
 - The team formulates non-feature issues, works on the issues, contributes ideas and addresses problems independently. At review, the team presents the increment and discusses alternatives in meetings.
 
@@ -50,7 +50,7 @@ You can develop a complex application in an agile, cross-functional team by:
     - Breaking down problems into simple sub-problems
     - Clearly formulating sub-problems using INVEST criteria and acceptance criteria, and regularly prioritizing and estimating them
     - Carefully planning each milestone (dependencies, what can be done in parallel, available resources (people, time, knowledge, materials such as VR headsets))
-- Addressing the sub-problems/issues in a testable, structured, goal-oriented, customer-focused, and efficient manner using best practices and SOLID principles
+- Addressing the sub-problems/issues in a testable, structured, **goal-oriented**, customer-focused, and efficient manner using best practices and SOLID principles
     - Examining solutions for similar sub-problems and deriving best practices for your problem
 - Merging/integrating partial results into the overall project weekly
 - Conducting at least 2 team retrospectives
@@ -70,7 +70,7 @@ You can develop an initial version in the open-source project VR-Koni-Trainer th
   - Scrum (roles, review, retro, planning, communication)
   - Unity (GameObject, ScriptableObject, RigidBody, Prefab, Scene, Collider/Trigger, Mesh, Raycast, Localization)
   - C# (event, interface, ...)
-  - Design Patterns (MVVM, Singleton, State)
+  - Design Patterns (Singleton, State, ...)
   - UI Toolkit (USS with variables and BEM, UXML with binding)
   - XR Interaction Toolkit (setup, interactors, interactable, interaction manager, XR Device Simulator)
 - Understanding the project created so far and the requirements
@@ -78,7 +78,7 @@ You can develop an initial version in the open-source project VR-Koni-Trainer th
   - Define milestones and clearly formulate user stories for your assigned milestone
   - Critically and motivationally evaluate sprint results
 - As Scrum Master:
-  - Define and refine issues (INVEST) with PO and team members
+  - Define and refine issues (INVEST) with PO, team members and stake holders
   - Plan, moderate, and document team meetings
   - Plan and moderate a retrospective after the sprint
   - Reflect on and evaluate project progress together
@@ -97,6 +97,7 @@ You can develop an initial version in the open-source project VR-Koni-Trainer th
 - As QM/GitLab Head:
   - Update commit, branching, and merge rules
   - Perform quality-assured and timely merges
+  - build exe regularly
 
 This approach will enable you to develop an initial version of the VR-Koni-Trainer for the Women's Clinic in Würzburg while working in an agile, cross-functional team.
 
@@ -104,7 +105,7 @@ This approach will enable you to develop an initial version of the VR-Koni-Train
 
 - Communication skills
 - Team ability
-- Qualitative processing of story points, use weight in issues and planing poker to determine the weight
+- Qualitative processing of story points, use weight in issues and planning poker to determine the weight
 - Active advancement of the project
 - Ability to learn and critical faculties
 - Concentrated, planed and effective way of working

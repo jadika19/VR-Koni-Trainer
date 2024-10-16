@@ -28,15 +28,13 @@ Create an issue, assign yourself and track time spent and progress.
 
 - Present learnings/an own example in Unity of one of the following topics (distribute all topics within the group) on 2024-10-23 (approx. 2h)
   - C# events in Unity 
-  - asychronous programming in Unity
+  - asynchronous programming in Unity
   - debugging in Unity and Rider
   - Structure of Unity Projects, basic concepts like scene, game object, prefab
 	- RigidBody, Collider, Trigger
 	- Meshes: Vertices, ...
-	- Raycast
-	- Localization
+	- Ray cast
   - ScriptableObject and MonoBehaviour
-  - Localization
   - Gitlab conventions of the project (KMI, pair)
   - Coding Conventions of the project (KMI, pair)
 
@@ -55,6 +53,7 @@ Create an issue, assign yourself and track time spent and progress.
 - Team 2D
   - all: Get started with Unity UI Toolkit (approx. 5h)
     - [ ] [Working with UI Toolkit](https://www.youtube-nocookie.com/embed/6DcwHPxCE54)
+    - [ ] [Playlist Unity UI Toolkit](https://www.youtube.com/playlist?list=PLosiZFS_rnz5pjWsiFKPmf-n_hbCW2m8B)
     - [ ] Understand 
       - [ ] [Layout](https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-LayoutEngine.html)
       - [ ] [USS Variables/Custom Properties](https://docs.unity3d.com/2023.2/Documentation/Manual/UIE-USS-CustomProperties.html)
