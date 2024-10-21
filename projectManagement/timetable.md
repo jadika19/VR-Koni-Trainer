@@ -15,14 +15,13 @@
 
 ## 2024-10-23
 - planned and moderated by Ute Trapp
-- 10:15 Present your learnings
-- 11:15 Discuss problems and concepts
-- 11:45 break
-- 12:00 Input Roles, Team work
-- 12:00 Introduce Yourself (14*2min)
-- 12:30 Build 2 teams (2d/VR)
+- 10:15 Your presentations
+- 12:00 break
+- 12:15 Input Roles, Team work
+- 12:30 Game
+- 12:50 Build 2 teams (2d/VR)
     - Discuss Roles
-- 13:00 Discuss Homework, see [training.md](training.md)
+- 13:15 Discuss Homework, see [training.md](training.md)
 13:30 end
 
 ## 2024-10-30
