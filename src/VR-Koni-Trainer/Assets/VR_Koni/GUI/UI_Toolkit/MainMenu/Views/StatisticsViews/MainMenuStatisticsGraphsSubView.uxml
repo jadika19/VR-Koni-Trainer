@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
+    <ui:VisualElement name="Content" style="flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 1; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/BigGraphDemo.png?fileID=2800000&amp;guid=ffce8f361d41c19429dc76cd0749237f&amp;type=3#BigGraphDemo&apos;);" />
+    </ui:VisualElement>
+</ui:UXML>

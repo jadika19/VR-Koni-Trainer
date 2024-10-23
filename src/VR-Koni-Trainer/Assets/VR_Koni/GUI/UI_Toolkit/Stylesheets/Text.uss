@@ -1,0 +1,10 @@
+.unity-text-element {
+    color: rgb(255, 255, 255);
+    -unity-font: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Regular.ttf");
+    -unity-font-style: normal;
+}
+
+.title {
+    -unity-font-style: bold;
+    font-size: 30px;
+}

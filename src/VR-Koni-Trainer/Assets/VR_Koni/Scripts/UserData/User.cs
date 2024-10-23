@@ -27,8 +27,8 @@ namespace VR_Koni.UserData
         public SecureString UserPassword { get; private set; }
 
         public List<Surgery> Surgeries;
-        
-        public bool HasSeenOverlay { get; set; } 
+
+        public bool HasSeenOverlay { get; set; }
 
         public bool NeedsUpdate;
 
@@ -76,6 +76,12 @@ namespace VR_Koni.UserData
 
         public bool NeedSurgeryUpdate() {
             return Surgeries.Count(x => x.NeedsUpdate) > 0;
+        }
+
+        public Surgery GetLastSurgery()
+        {
+            //TODO: order by date to last
+            return Surgeries.Last();
         }
 
         public bool IsGuest() => Privileges == UserPrivileges.Guest;

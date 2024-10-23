@@ -1,4 +1,5 @@
 using System;
+using EditorCools;
 using UnityEditor;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace VR_Koni.GUI
     [RequireComponent(typeof(CanvasGroup))]
     public class FadingMenu : MonoBehaviour
     {
-        [SerializeField] protected CanvasGroup canvasGroup;
+        [SerializeField] private CanvasGroup canvasGroup;
 
         private const float FADE_SPEED = 4f;
         private float lerpTime;
@@ -18,7 +19,7 @@ namespace VR_Koni.GUI
             canvasGroup = GetComponent<CanvasGroup>();
         }
 
-        [EditorCools.Button]
+        [Button]
         public void ShowMenu()
         {
             canvasGroup.interactable = true;
@@ -33,8 +34,8 @@ namespace VR_Koni.GUI
 #endif
         }
 
-        [EditorCools.Button(parameters: false)]
-        public void HideMenu(bool force = false)
+        [Button(parameters: false)]
+        public void HideMenu(bool skipFading = false)
         {
             canvasGroup.interactable = false;
             canvasGroup.blocksRaycasts = false;
@@ -42,7 +43,7 @@ namespace VR_Koni.GUI
             targetAlpha = 0;
             lerpTime = 0;
 
-            if (force)
+            if (skipFading)
                 canvasGroup.alpha = 0;
 
 #if UNITY_EDITOR

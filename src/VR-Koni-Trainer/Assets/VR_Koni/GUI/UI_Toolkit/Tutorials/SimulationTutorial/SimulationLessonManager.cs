@@ -6,15 +6,15 @@ using UnityEngine.UIElements;
 using VR_Koni.Tutorials;
 
 
-namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial 
+namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
 {
     public class SimulationLessonManager: MonoBehaviour
-    { 
+    {
         public Tutorial3StepManager stepManager;
         [SerializeField] List<GameObject> fruits = new List<GameObject>();
         public GameObject meshElectroSnare;
         public GameObject popup;
-        
+
         void Start()
         {
             Debug.Log("Start");
@@ -27,12 +27,13 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
             Debug.Log("OnEnable");
             SetCurrentLessonIndexFromPrefs();
         }
-        
+
+        //TODO: This should be done on scene change in ApplicationsManager
         private void SetPlayerVariantInMainSceneInactive(bool isInactive)
         {
-            if (SceneManager.GetSceneByName("MainScene").isLoaded)
+            if (SceneManager.GetSceneByName("VR_MainScene").isLoaded)
             {
-                foreach (GameObject rootGameObject in SceneManager.GetSceneByName("MainScene").GetRootGameObjects())
+                foreach (GameObject rootGameObject in SceneManager.GetSceneByName("VR_MainScene").GetRootGameObjects())
                 {
                     if (rootGameObject.name == "PlayerVariant")
                     {
@@ -53,9 +54,9 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
             SetPlayerVariantInMainSceneInactive(false);
             string currentSceneName = SceneManager.GetActiveScene().name;
             PlayerPrefs.SetString("PreviousScene", currentSceneName);
-            GUIManager.Instance.SwitchScene("Tutorials_Scene", SceneManager.GetActiveScene().name);
+            ApplicationManager.SwitchToTutorials();
         }
-       
+
         private void SetCurrentLessonIndexFromPrefs()
         {
             if (PlayerPrefs.HasKey("lesson"))
@@ -80,7 +81,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
                     else
                     {
                         Debug.LogError("meshElectroSnare is null");
-                    
+
                     }
                 }
             }
@@ -91,5 +92,5 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
         }
     }
 
-    
+
 }

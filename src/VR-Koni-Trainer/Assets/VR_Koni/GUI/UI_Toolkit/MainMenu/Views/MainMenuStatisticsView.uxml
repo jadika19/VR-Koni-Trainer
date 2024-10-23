@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="MainMenuStatisticsLastTrySubView" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsLastTrySubView.uxml?fileID=9197481963319205126&amp;guid=fd32a4709bb738141889574328fcc55a&amp;type=3#MainMenuStatisticsLastTrySubView" />
+    <ui:Template name="MainMenuStatisticsAllTriesSubView" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsAllTriesSubView.uxml?fileID=9197481963319205126&amp;guid=1726e30d291b8d04a9f74e6d1f62fff5&amp;type=3#MainMenuStatisticsAllTriesSubView" />
+    <ui:Template name="MainMenuStatisticsGraphsSubView" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsGraphsSubView.uxml?fileID=9197481963319205126&amp;guid=7398317826910934dbe038f6b9ad1a35&amp;type=3#MainMenuStatisticsGraphsSubView" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
+    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+        <ui:VisualElement style="top: -50px; flex-direction: row; justify-content: space-around; margin-left: 200px; position: absolute; right: 25px;">
+            <ui:Button text="Letzter Versuch" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LastTryViewButton" class="button title" style="width: 175px;" />
+            <ui:Button text="Alle Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="AllTriesViewButton" class="button title" style="width: 175px;" />
+            <ui:Button text="Graphen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="GraphsViewButton" class="button title" style="width: 175px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="SubViewContent" style="flex-grow: 1; width: auto; height: auto;">
+            <ui:Instance template="MainMenuStatisticsLastTrySubView" name="MainMenuStatisticsLastTrySubView" style="flex-grow: 1;" />
+            <ui:Instance template="MainMenuStatisticsAllTriesSubView" name="MainMenuStatisticsAllTriesSubView" style="flex-grow: 1;" />
+            <ui:Instance template="MainMenuStatisticsGraphsSubView" name="MainMenuStatisticsGraphsSubView" style="flex-grow: 1;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

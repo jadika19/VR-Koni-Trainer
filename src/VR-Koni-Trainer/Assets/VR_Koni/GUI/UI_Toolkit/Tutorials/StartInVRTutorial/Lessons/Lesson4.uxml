@@ -1,7 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/LessonUI.uss?fileID=7433441132597879392&amp;guid=98909eec4afccd4419063048ec9bb4f0&amp;type=3#LessonUI" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Text.uss?fileID=7433441132597879392&amp;guid=9bf75c79fc727db4daa287191d6e6e90&amp;type=3#Text" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Video.uss?fileID=7433441132597879392&amp;guid=4e5ea633447bcd14aa0a1025623d270a&amp;type=3#Video" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
     <ui:VisualElement name="Lesson4" class="content-container" style="flex-grow: 0; flex-shrink: 0; width: auto; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 30px; padding-right: 30px; padding-bottom: 30px; padding-left: 30px; display: flex;">
         <ui:Label tabindex="-1" text="Lektion 4" parse-escape-sequences="true" display-tooltip-when-elided="true" />
         <ui:Label tabindex="-1" text="Absetzen des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />

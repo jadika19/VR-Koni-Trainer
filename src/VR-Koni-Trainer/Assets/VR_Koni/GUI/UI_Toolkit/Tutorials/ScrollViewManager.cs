@@ -1,8 +1,9 @@
-using PopupWindow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using VR_Koni;
 using VR_Koni.GUI;
+using VR_Koni.GUI.UI_Toolkit_Components.PopupWindow;
 
 public class ScrollViewManager
 {
@@ -52,12 +53,12 @@ public class ScrollViewManager
             popup.SetHeaderText("Wechsel in VR-Umgebung");
             popup.SetDescriptionText("Bitte bestätigen Sie den Wechsel und setzen Sie anschließend die VR Brille auf.");
             popup.SetRightButtonAction("Abbrechen", () => rootVisualTreeElement.Remove(popup));
-            popup.SetLeftButtonAction("Bestätigen", () => GUIManager.Instance.SwitchScene(sceneName, SceneManager.GetActiveScene().name));
+            popup.SetLeftButtonAction("Bestätigen", () => ApplicationManager.StartIEnumerator(SceneHelper.LoadScene(sceneName, LoadSceneMode.Single)));
         }
         else
         {
-            GUIManager.Instance.SwitchScene(sceneName, SceneManager.GetActiveScene().name);
+            ApplicationManager.StartIEnumerator(SceneHelper.LoadScene(sceneName, LoadSceneMode.Single));
         }
-        
+
     }
 }

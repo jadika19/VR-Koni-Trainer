@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Valve.VR;
 using Valve.VR.InteractionSystem;
-using VR_Koni.Helper;
+using VR_Koni.Audio;
 using VR_Koni.UserData;
 using Color = UnityEngine.Color;
 

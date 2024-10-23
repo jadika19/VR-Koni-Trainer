@@ -20,12 +20,16 @@ namespace VR_Koni
 
         private static GameManager instance;
 
+        public static GameState CurrentGameState;
         public static event Action<GameState> OnGameStateChanged;
 
         private void Awake()
         {
-            if(instance)
+            if (instance)
+            {
                 DestroyImmediate(this);
+                return;
+            }
 
             instance = this;
         }
@@ -36,7 +40,7 @@ namespace VR_Koni
             UpdateGameState(GameState.Operation);
 
             CuttingAndGeneration.OnVictory += UpdateGameState;
-            
+
             ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
 
             Timer.OnTimeChange += ReceiveCuttingTime;
@@ -47,7 +51,7 @@ namespace VR_Koni
         private void OnDisable()
         {
             CuttingAndGeneration.OnVictory -= UpdateGameState;
-            
+
             ElectroSnareVR.onChangingState -= ReceiveCuttingCondition;
 
             Timer.OnTimeChange -= ReceiveCuttingTime;
@@ -56,6 +60,8 @@ namespace VR_Koni
         private static void UpdateGameState(GameState newState)
         {
             OnGameStateChanged?.Invoke(newState);
+            CurrentGameState = newState;
+            DataManager.Instance.WriteCurrentUser();
         }
 
         // TODO: extend functionality or conditions for loosing state and reenable
@@ -76,9 +82,15 @@ namespace VR_Koni
         /// <param name="time"></param>
         private static void ReceiveCuttingTime(float time)
         {
-            
             //if (time > 8.0f)
-                //UpdateGameState(GameState.Loose);
+            //UpdateGameState(GameState.Loose);
+        }
+
+        public static void RestartOperation()
+        {
+            //TODO: Check if game state is properly reset (not only the scene)
+            UpdateGameState(GameState.Operation);
+            instance.StartCoroutine(SceneHelper.ReloadScene("VR_OperationRoom"));
         }
     }
 }

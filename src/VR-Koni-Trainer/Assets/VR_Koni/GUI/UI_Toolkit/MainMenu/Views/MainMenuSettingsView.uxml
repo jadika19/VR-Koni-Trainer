@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
+    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+        <ui:VisualElement name="VolumeSliderRow" class="row">
+            <ui:VisualElement style="justify-content: center; flex-grow: 1;">
+                <ui:Label text="Lautstärke" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+                <ui:Label text="Wie laut die eingeschaltete Schlinge sein soll" parse-escape-sequences="true" display-tooltip-when-elided="true" style="font-size: 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+            </ui:VisualElement>
+            <ui:Slider high-value="1" name="VolumeSlider" picking-mode="Ignore" value="0.5" style="width: 350px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="LanguageSelectorRow" class="row">
+            <ui:VisualElement style="justify-content: center; flex-grow: 1;">
+                <ui:Label text="Sprache" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+            </ui:VisualElement>
+            <ui:DropdownField name="LanguageDropdownSelector" style="width: 350px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

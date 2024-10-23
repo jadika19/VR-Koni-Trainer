@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
+    <ui:VisualElement name="Content" class="panel-background main-menu-panel" style="align-items: center; justify-content: center;">
+        <ui:Button text="Starte Tutorial-Modus" name="OpenTutorialsScreenButton" class="button button-blue" style="width: 450px; height: 100px; font-size: 30px; -unity-font-style: bold;" />
+    </ui:VisualElement>
+</ui:UXML>

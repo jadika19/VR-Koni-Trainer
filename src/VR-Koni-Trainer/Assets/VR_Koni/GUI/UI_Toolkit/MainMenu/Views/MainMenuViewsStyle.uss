@@ -1,0 +1,16 @@
+.main-menu-panel {
+    background-color: rgb(20, 20, 20);
+    flex-grow: 1;
+}
+
+.row-button {
+    margin: 15px 15px 15px 50px;
+    width: 200px;
+}
+
+.row {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    height: 60px;
+}
