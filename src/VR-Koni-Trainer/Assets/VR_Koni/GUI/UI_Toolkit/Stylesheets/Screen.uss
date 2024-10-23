@@ -1,0 +1,15 @@
+.screen {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-self: stretch;
+    align-items: center;
+    background-image: url("/Assets/VR_Koni/GUI/UI_Toolkit/Images/Background.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.ui {
+    width: auto;
+    height: auto;
+    flex-direction: row;
+}

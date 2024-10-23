@@ -5,6 +5,9 @@
 *.cs diff=csharp text
 *.cginc text
 *.shader text
+*.uxml text
+*.uss diff=css text
+*.tss text
 
 *.unity merge=unityyamlmerge text eol=lf
 *.prefab merge=unityyamlmerge text eol=lf

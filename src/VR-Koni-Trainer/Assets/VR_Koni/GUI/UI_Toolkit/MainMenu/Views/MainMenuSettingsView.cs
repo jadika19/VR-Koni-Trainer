@@ -1,0 +1,76 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UIElements;
+using VR_Koni.Audio;
+using Object = UnityEngine.Object;
+
+namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
+{
+    public class MainMenuSettingsView : IMainMenuView
+    {
+        public string ViewName => "Einstellungen";
+        public VisualElement RootElement { get; private set; }
+        private Slider volumeSlider;
+        private AudioSourceFade volumeTestPlayer;
+        private DropdownField languageSelector;
+
+        public void SetupVisualElements(VisualElement rootElement)
+        {
+            RootElement = rootElement;
+            volumeTestPlayer = Object.FindObjectOfType<AudioSourceFade>();
+
+            volumeSlider = rootElement.Q<Slider>("VolumeSlider");
+            languageSelector = rootElement.Q<DropdownField>("LanguageDropdownSelector");
+            languageSelector.choices = LocalizationSettings.AvailableLocales.Locales.Select(x => x.LocaleName).ToList();
+        }
+
+        public void SubscribeToEvents()
+        {
+            volumeSlider.RegisterValueChangedCallback(VolumeSliderChanged);
+            volumeSlider.RegisterCallback<MouseDownEvent>(VolumeSliderMouseDown);  //TODO: Currently this is no longer working, reason unknown, it used to work like a day ago
+
+            // This is a workaround for a unity bug, see https://discussions.unity.com/t/slider-cant-manage-the-mouseupevent/870583
+            // TODO: Check if this is still needed after unity version upgrade
+            volumeSlider.Q("unity-drag-container").RegisterCallback<MouseUpEvent>(VolumeSliderMouseUp);
+
+            languageSelector.RegisterValueChangedCallback(LanguageSelectorChanged);
+        }
+
+        public void UnsubscribeFromEvents()
+        {
+            volumeSlider.UnregisterValueChangedCallback(VolumeSliderChanged);
+            volumeSlider.UnregisterCallback<MouseDownEvent>(VolumeSliderMouseDown);
+            volumeSlider.Q("unity-drag-container").UnregisterCallback<MouseUpEvent>(VolumeSliderMouseUp);
+
+            languageSelector.UnregisterValueChangedCallback(LanguageSelectorChanged);
+        }
+
+        public void ResetViewSelections()
+        {
+            volumeSlider.value = AudioListener.volume;
+            languageSelector.index = LocalizationSettings.AvailableLocales.Locales.IndexOf(LocalizationSettings.SelectedLocale);
+        }
+
+        private void VolumeSliderChanged(ChangeEvent<float> evt)
+        {
+            if (Math.Abs(AudioListener.volume - evt.newValue) <= 0.01f) // Only update if change is visible to the user
+            {
+                evt.StopPropagation();
+                return;
+            }
+
+            AudioListener.volume = volumeSlider.value;
+        }
+
+        private void VolumeSliderMouseDown(MouseDownEvent _) => volumeTestPlayer.Play();
+
+        private void VolumeSliderMouseUp(MouseUpEvent _) => volumeTestPlayer.Stop();
+
+        private void LanguageSelectorChanged(ChangeEvent<string> _)
+        {
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[languageSelector.index];
+        }
+    }
+}
