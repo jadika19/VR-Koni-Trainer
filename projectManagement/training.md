@@ -48,8 +48,14 @@ Create an issue, assign yourself and track time spent and progress.
     - [ ] Understand your role
     - [ ] Discuss and define milestones, send them as email to Trapp (Monday 2024-10-28, 11 am)
   - Developer (approx. 2,5h)
-    - Clone VR-Koni-Trainer and make a small adaption/change in VR
-    - Present your learnings next week
+    -  Attempt to reproduce the crash/freeze occurring in Unity during operations related to the snare functionality. Document any patterns or specific conditions that lead to a crash.
+        - Investigate if the crash occurs when the snare is set to a particularly deep level.
+        - Determine if the crash happens when switching off the snare while cutting operations are ongoing.
+        - Explore other potential scenarios that might trigger a crash.
+        - Add your findings and any new observations directly to [issue #374](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/issues/374)
+    - Try to model a colposcope in Blender.
+    - Consider how a cylinder or similar shape could model the vagina, so that the sling can still be inserted and the object to be operated on does not float freely, allowing for more controlled manipulation.
+
 - Team 2D
   - all: Get started with Unity UI Toolkit (approx. 5h)
     - [ ] [Working with UI Toolkit](https://www.youtube-nocookie.com/embed/6DcwHPxCE54)
@@ -67,8 +73,16 @@ Create an issue, assign yourself and track time spent and progress.
     - [ ] Understand your role
     - [ ] Discuss and define milestones, send them as email to Trapp (Monday 2024-10-28, 11 am)
   - Developer (approx. 2,5h)
-    - Clone VR-Koni-Trainer and make a small adaption/change in UI Toolkit
-    - Present your learnings next week
+    - Look at other libraries, for example 
+    [UIToolkit charts & plotting](https://github.com/noirb/UIT_Charts) or [Chart.js](https://www.chartjs.org/docs/latest/), and consider 
+    which methods and properties we need.  We will not use Java Script!
+        - Try to draw a coordinate system with subdivisions and labels. 
+        - Try to draw a parabola. 
+        - You can, but don't have to, work in the project itself. 
+        - Look at the values stored in the database after a cut, for example 
+        using the debug scene. 
+        - In the end, we need multiple operations represented as line charts in a graph.
+        - Work collaboratively, preferably in pairs, and discuss with each other.
 
 ### Further Reading/Links
 - [Unity best practices](https://unity.com/how-to)
