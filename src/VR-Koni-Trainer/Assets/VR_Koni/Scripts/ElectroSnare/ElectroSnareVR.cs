@@ -125,8 +125,8 @@ namespace VR_Koni.ElectroSnare
         // ref to interactable script component (SteamVR origin)
         private Interactable interactable;
 
-        public bool debugSurgery = false;
-        public bool debugOver = false;
+        private bool debugSurgery = false;
+        private bool debugOver = false;
 
         // ===== ===== =====
 
@@ -438,6 +438,7 @@ namespace VR_Koni.ElectroSnare
         public void SetDebugWireState(bool state)
         {
             debugSurgery = state;
+            debugOver = !state;
             isWireActive = state;
         }
         

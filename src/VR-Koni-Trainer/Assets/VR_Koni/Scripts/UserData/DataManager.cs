@@ -26,9 +26,6 @@ namespace VR_Koni.UserData
             {
                 if (instance == null)
                     SetupInstance();
-                    //instance.UpdateDatabaseSchema();
-
-
                 return instance;
             }
         }
@@ -58,8 +55,6 @@ namespace VR_Koni.UserData
         private DataManager()
         {
             ExportStrategy = ExportExcel.Export;
-            //TODO: DataBase
-            //dataBase = new DataBase();
         }
 
         /// <summary>
@@ -69,19 +64,37 @@ namespace VR_Koni.UserData
         {
             if (instance == null)
             {
-                string crebas = Resources.Load<TextAsset>("crebas.sql").text;
-
                 instance = new DataManager();
-                IDbConnection con = instance.OpenConnection();
-                ExecuteQuery(con, crebas); //TODO: Currently the db get's reset every startup. Need to implement check if already existing.
-                instance.CloseConnection(con);
-                SaveBackup();
+                if (!File.Exists(GetDbPath()))
+                {
+                    string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+                    IDbConnection con = instance.OpenConnection();
+                    ExecuteQuery(con, crebas);
+                    instance.CloseConnection(con);
+                    SaveBackup();
+                }
             }
         }
 
-        // TODO: think of a better solution for this mess
-        private IDbConnection OpenConnection(string dbUri = "URI=file:koni.sqlite")
+        private static string GetDbPath(bool withDbName=true)
         {
+            if (withDbName)
+            {
+                return System.IO.Path.Combine(Application.persistentDataPath, "koni.sqlite");
+            }
+
+            return Application.persistentDataPath;
+        }
+        // TODO: think of a better solution for this mess
+        private IDbConnection OpenConnection(string dbPath="")
+        {
+            if (string.IsNullOrEmpty(dbPath))
+            {
+                dbPath = GetDbPath();
+            }
+            
+            // Create a database connection string
+            string dbUri = $"URI=file:{dbPath}";
             IDbConnection dbConnection = new SqliteConnection(dbUri);
             dbConnection.Open();
             return dbConnection;
@@ -234,7 +247,24 @@ namespace VR_Koni.UserData
         public void LogInGuest()
         {
             //TODO: check if username is in DataBase. If so, check that password is valid. If valid return User, if invalid return null
+            if (CurrentUser != null && CurrentUser.IsGuest()) return;
             CurrentUser = User.CreateGuest();
+        }
+
+        /// <summary>
+        /// Creates a debug user if it doesn't exist and logs in with it.
+        /// Username: debug
+        /// Passsword: debug
+        /// </summary>
+        public void LogInDebugUser()
+        {
+            string debugUserName = "debug";
+            if (CurrentUser != null && CurrentUser.Clearname.Equals(debugUserName)) return;
+            if (!LogInUser(debugUserName, debugUserName))
+            {
+                CreateUser(debugUserName, debugUserName);
+            }
+            LogInUser(debugUserName, debugUserName);
         }
 
         /// <summary>
@@ -522,12 +552,13 @@ namespace VR_Koni.UserData
 
         public static void SaveBackup()
         {
-            Directory.CreateDirectory(DB_BACKUP_PATH);
+            var backupPath = GetBackupPath();
+            Directory.CreateDirectory(backupPath);
 
             string target =
-                @$"{DB_BACKUP_PATH}\{DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.sqlite";
+                Path.Combine(backupPath,@$"{DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.sqlite");
 
-            File.Copy("koni.sqlite", target, true);
+            File.Copy(GetDbPath(), target, true);
             List<string> files = GetBackupFiles();
             if (files.Count > 10)
             {
@@ -536,6 +567,10 @@ namespace VR_Koni.UserData
             }
         }
 
+        private static string GetBackupPath()
+        {
+            return Path.Combine(GetDbPath(false), DB_BACKUP_PATH);
+        }
         public bool LoadBackup(string filepath)
         {
             bool success;
@@ -555,7 +590,7 @@ namespace VR_Koni.UserData
 
         public static List<string> GetBackupFiles()
         {
-            return Directory.GetFiles(DB_BACKUP_PATH).ToList();
+            return Directory.GetFiles(GetBackupPath()).ToList();
         }
     }
 }
