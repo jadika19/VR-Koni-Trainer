@@ -1,0 +1,29 @@
+.statistics-sub-panel {
+    flex-grow: 1;
+    margin: 12px;
+}
+
+.title-sub-panel {
+    -unity-font-style: bold;
+    font-size: 16px;
+}
+
+.all-statistics-entry {
+    flex-direction: row;
+    margin: 5px 20px 5px 30px;
+    border-color: rgb(24, 24, 24);
+    border-bottom-width: 2px;
+}
+
+.all-statistics-entry > .unity-label {
+    -unity-text-align: middle-center;
+}
+
+.all-statistics-details-button {
+    width: 100px;
+    height: 30px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    align-self: stretch;
+    border-radius: 6px;
+}

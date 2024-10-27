@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/LoginScreen/LoginRegisterScreenStyle.uss?fileID=7433441132597879392&amp;guid=2a3f0a05b26a1624883a17fae9cb60a1&amp;type=3#LoginRegisterScreenStyle" />
+    <ui:VisualElement name="Content" style="flex-grow: 1;">
+        <ui:Label text="" name="ErrorLabel"  />
+        <ui:TextField label="Benutzername" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field" style="padding-bottom: 30px;" />
+        <ui:TextField label="Password" tabindex="1" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field">
+            <ui:Button name="TogglePasswordVisibilityButton" tabindex="2" class="icon eye-icon" />
+        </ui:TextField>
+        <ui:TextField label="Passwort wiederholen" tabindex="2" name="PasswordRepeatTextField" tooltip="Passwort wiederholen" class="main-content-text-field" style="padding-bottom: 10px;">
+            <ui:Button name="TogglePasswordRepeatVisibilityButton" tabindex="4" class="icon eye-icon" />
+        </ui:TextField>
+        <ui:Button name="LoginButton" text="Registrieren" tabindex="3" class="button main-content-big-button title button-blue" />
+        <ui:Label tabindex="-1" text="Das Passwort kann nach der Registrierung nicht verändert werden." name="GuestButtonHint" style="align-self: center; color: rgb(140, 140, 140); width: 450px;" />
+    </ui:VisualElement>
+</ui:UXML>

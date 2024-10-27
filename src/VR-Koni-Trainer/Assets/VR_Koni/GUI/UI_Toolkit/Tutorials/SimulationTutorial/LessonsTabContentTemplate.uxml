@@ -1,6 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/Cards.uss?fileID=7433441132597879392&amp;guid=cdf8e1884440b76409183fcd2846045f&amp;type=3#Cards" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/ScrollView.uss?fileID=7433441132597879392&amp;guid=7f8f4747297a4984da3cf6bcb6af1c4b&amp;type=3#ScrollView" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
     <ui:VisualElement name="LessonsTabContentTemplate">
         <ui:VisualElement name="LessonsTabContentTemplate" style="flex-grow: 1; display: flex;">
             <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" class="scroll-view" style="height: 100%;">

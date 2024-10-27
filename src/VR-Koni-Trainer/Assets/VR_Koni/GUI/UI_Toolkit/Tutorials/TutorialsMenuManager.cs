@@ -1,15 +1,10 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-using VR_Koni.GUI;
-
+using VR_Koni;
 
 public class TutorialsMenuManager : MonoBehaviour
 {
-    [SerializeField] private UIDocument uiDoc;
+    private UIDocument uiDoc;
     private VisualElement rootElement;
     private Button startInVRTutorialButton;
     private Button simulationTutorialButton;
@@ -21,14 +16,14 @@ public class TutorialsMenuManager : MonoBehaviour
     {
         uiDoc = GetComponent<UIDocument>();
         rootElement = uiDoc.rootVisualElement;
-        
+
         startInVRTutorialButton = InitialiseButton("StartInVRButton", OnStartInVRButtonClick);
         simulationTutorialButton = InitialiseButton("SimulationButton", OnSimulationButtonClick);
         statisticsTutorialButton = InitialiseButton("StatisticsButton", OnStatisticsButtonClick);
         mainMenuButton = InitialiseButton("MainMenuButton", OnMainMenuButtonClick);
 
         tabMenuManger = new TabMenuManger();
-       
+
         if (PlayerPrefs.HasKey("PreviousScene"))
         {
             string previousSceneName = PlayerPrefs.GetString("PreviousScene");
@@ -65,29 +60,11 @@ public class TutorialsMenuManager : MonoBehaviour
         UnregisterButton("LessonsButton", evt => tabMenuManger.OnLessonsButtonClick(evt));
         UnregisterButton("LearningObjectivesButton", evt => tabMenuManger.OnLearningObjectivesButtonClick(evt));
     }
-    
-    private void OnStartInVRButtonClick(ClickEvent evt)
-    {
-        Debug.Log("Start in VR Button pressed");
-        ShowStartInVRTutorialOverview();
-    }
-    
-    private void OnSimulationButtonClick(ClickEvent evt)
-    {
-        Debug.Log("Simulation Button pressed");
-        ShowSimulationTutorialOverview();
-    }
 
-    private void OnStatisticsButtonClick(ClickEvent evt)
-    {
-        Debug.Log("Statistics Button pressed");
-        ShowStatisticsTutorialOverview();
-    }
-    
-    private void OnMainMenuButtonClick(ClickEvent evt)
-    {
-        GUIManager.Instance.Load2DMainMenuScene();
-    }
+    private void OnStartInVRButtonClick(ClickEvent evt) => ShowStartInVRTutorialOverview();
+    private void OnSimulationButtonClick(ClickEvent evt) => ShowSimulationTutorialOverview();
+    private void OnStatisticsButtonClick(ClickEvent evt) => ShowStatisticsTutorialOverview();
+    private void OnMainMenuButtonClick(ClickEvent evt) => ApplicationManager.SwitchToMainMenu();
 
     private void ShowStartInVRTutorialOverview()
     {
@@ -99,7 +76,7 @@ public class TutorialsMenuManager : MonoBehaviour
         statisticsTutorialButton.RemoveFromClassList("selected");
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StartInVRMainPanelTemplate"));
     }
-    
+
     private void ShowSimulationTutorialOverview()
     {
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.None;
@@ -110,7 +87,7 @@ public class TutorialsMenuManager : MonoBehaviour
         statisticsTutorialButton.RemoveFromClassList("selected");
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("SimulationMainPanelTemplate"));
     }
-    
+
     private void ShowStatisticsTutorialOverview()
     {
         rootElement.Q("StartInVRMainPanelTemplate").style.display = DisplayStyle.None;
@@ -121,7 +98,7 @@ public class TutorialsMenuManager : MonoBehaviour
         statisticsTutorialButton.AddToClassList("selected");
         tabMenuManger.SetActiveMainPanelTemplate(rootElement.Q("StatisticsMainPanelTemplate"));
     }
-    
+
     private Button InitialiseButton(string buttonName, EventCallback<ClickEvent> callback)
     {
         Button button = rootElement.Q(buttonName) as Button;
@@ -133,7 +110,7 @@ public class TutorialsMenuManager : MonoBehaviour
 
         return button;
     }
-    
+
     private void UnregisterButton(string buttonName, EventCallback<ClickEvent> callback)
     {
         Button button = rootElement.Q(buttonName) as Button;
@@ -143,6 +120,4 @@ public class TutorialsMenuManager : MonoBehaviour
             Debug.LogError($"{buttonName} not found");
         }
     }
-    
-    
 }

@@ -8,7 +8,6 @@ using JetBrains.Annotations;
 using Mono.Data.Sqlite;
 using UnityEngine;
 using VR_Koni.ElectroSnare;
-using VR_Koni.GUI;
 using VR_Koni.UserData.Export;
 
 namespace VR_Koni.UserData
@@ -17,7 +16,7 @@ namespace VR_Koni.UserData
     /// Class <c>DataManager</c> acts as an interface between the backend (namespace UserData) and the ui-integration.
     /// To ensure that there's only one instance in each scene of the application, it's implemented as singleton.
     /// </summary>
-    public class DataManager : MonoBehaviour
+    public class DataManager
     {
         private static DataManager instance;
 
@@ -25,7 +24,7 @@ namespace VR_Koni.UserData
         {
             get
             {
-                if (!instance)
+                if (instance == null)
                     SetupInstance();
                     //instance.UpdateDatabaseSchema();
 
@@ -64,41 +63,19 @@ namespace VR_Koni.UserData
         }
 
         /// <summary>
-        /// <c>Awake</c> ensures that there's only one instance of DataManager in the scene.
-        /// DontDestroyOnLoad() ensures that the DataManager stays alive even when entering another scene.
-        /// </summary>
-        private void Awake()
-        {
-            if (instance == null)
-            {
-                instance = this;
-                DontDestroyOnLoad(gameObject);
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
-        }
-
-        /// <summary>
         /// <c>SetupInstance</c> Instantiate a new instance into the scene.
         /// </summary>
         private static void SetupInstance()
         {
-            instance = FindObjectOfType<DataManager>();
-            if (!instance)
+            if (instance == null)
             {
-                GameObject gameObj = new("DataManager");
-                instance = gameObj.AddComponent<DataManager>();
-
                 string crebas = Resources.Load<TextAsset>("crebas.sql").text;
 
+                instance = new DataManager();
                 IDbConnection con = instance.OpenConnection();
-                instance.ExecuteQuery(con, crebas);
+                ExecuteQuery(con, crebas); //TODO: Currently the db get's reset every startup. Need to implement check if already existing.
                 instance.CloseConnection(con);
-
-                DontDestroyOnLoad(gameObj);
-                instance.SaveBackup();
+                SaveBackup();
             }
         }
 
@@ -115,7 +92,7 @@ namespace VR_Koni.UserData
             con.Close();
         }
 
-        private IDataReader ExecuteQuery(IDbConnection con, string query)
+        private static IDataReader ExecuteQuery(IDbConnection con, string query)
         {
             IDbCommand command = con.CreateCommand();
             command.CommandText = query;
@@ -184,7 +161,7 @@ namespace VR_Koni.UserData
             {
                 SecureString hashedPw = new(result.GetString(0), true);
                 int privilege = result.GetInt16(1);
-                bool hasSeenOverlay = result.GetBoolean(2); 
+                bool hasSeenOverlay = result.GetBoolean(2);
                 loginSuccess = hashedPw.CheckString(password);
                 if (loginSuccess)
                 {
@@ -291,19 +268,19 @@ namespace VR_Koni.UserData
         {
             if (CurrentUser == null || CurrentUser.Privileges == User.UserPrivileges.Guest || !CurrentUser.NeedSurgeryUpdate())
                 return false;
-            
+
 
             foreach(Surgery s in CurrentUser.Surgeries.Where(x=> x.NeedsUpdate))
             {
-                
+
                 try
                 {
                     string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
                     query += s.ToSQLTuple();
                     query += ";";
-                
+
                     Debug.Log(query);
-                
+
                     IDbConnection con = OpenConnection();
                     ExecuteQuery(con, query);
                     CloseConnection(con);
@@ -473,10 +450,9 @@ namespace VR_Koni.UserData
             {
                 OperationEnd();
                 GameManager.OnGameStateChanged -= UpdateGameState;
-                GUIManager.Results.ShowStatisticsMenu();
             }
         }
-        
+
         public void UpdateHasSeenOverlay()
         {
             if (CurrentUser == null) return;
@@ -516,7 +492,7 @@ namespace VR_Koni.UserData
 
         public void OperationEnd()
         {
-            
+
             operationEndTime = Time.time;
 
             cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
@@ -542,10 +518,9 @@ namespace VR_Koni.UserData
             OnSurgeryEnded(s);
 
             OperationReset();
-            GUIManager.Instance.HideAdjustmentMenu();
         }
 
-        public void SaveBackup()
+        public static void SaveBackup()
         {
             Directory.CreateDirectory(DB_BACKUP_PATH);
 

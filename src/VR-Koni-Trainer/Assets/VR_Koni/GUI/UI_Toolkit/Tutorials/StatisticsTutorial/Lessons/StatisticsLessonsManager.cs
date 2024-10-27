@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using VR_Koni;
 using VR_Koni.GUI;
+using VR_Koni.GUI.UI_Toolkit.Helper;
 
 public class StatisticsLessonsManager : MonoBehaviour
 {
@@ -15,27 +17,27 @@ public class StatisticsLessonsManager : MonoBehaviour
     private Button lessonsOverviewButton;
     private List<VisualElement> lessons;
     private int currentLessonIndex;
-    
+
     private void OnEnable()
     {
         uiDoc = GetComponent<UIDocument>();
         rootElement = uiDoc.rootVisualElement;
-        
+
         // Initialise Lessons
         lessons = new List<VisualElement>();
         for (int i = 1; i <= 7; i++)
         {
             lessons.Add(rootElement.Q($"Lesson{i}"));
         }
-        
+
         SetCurrentLessonIndexFromPrefs();
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
 
         // Initialise the buttons
-        prevLessonButton = InitialiseButton("PrevLesson", OnPrevLessonButtonClick);
-        nextLessonButton = InitialiseButton("NextLesson", OnNextLessonButtonClick);
-        endTutorialButton = InitialiseButton("EndTutorial", OnEndTutorialButtonClick);
-        lessonsOverviewButton = InitialiseButton("LessonsOverviewButton", OnLessonsOverviewButtonClick);
+        prevLessonButton = rootElement.RegisterButtonCallback("PrevLesson", OnPrevLessonButtonClick);
+        nextLessonButton = rootElement.RegisterButtonCallback("NextLesson", OnNextLessonButtonClick);
+        endTutorialButton = rootElement.RegisterButtonCallback("EndTutorial", OnEndTutorialButtonClick);
+        lessonsOverviewButton = rootElement.RegisterButtonCallback("LessonsOverviewButton", OnLessonsOverviewButtonClick);
 
         // Update the visibility of the buttons
         UpdateButtonVisibility();
@@ -44,12 +46,12 @@ public class StatisticsLessonsManager : MonoBehaviour
     private void OnDisable()
     {
         // Deregister the ClickEvent callbacks for the buttons
-        prevLessonButton.UnregisterCallback<ClickEvent>(OnPrevLessonButtonClick);
-        nextLessonButton.UnregisterCallback<ClickEvent>(OnNextLessonButtonClick);
-        endTutorialButton.UnregisterCallback<ClickEvent>(OnEndTutorialButtonClick);
-        lessonsOverviewButton.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
+        prevLessonButton?.UnregisterCallback<ClickEvent>(OnPrevLessonButtonClick);
+        nextLessonButton?.UnregisterCallback<ClickEvent>(OnNextLessonButtonClick);
+        endTutorialButton?.UnregisterCallback<ClickEvent>(OnEndTutorialButtonClick);
+        lessonsOverviewButton?.UnregisterCallback<ClickEvent>(OnLessonsOverviewButtonClick);
     }
-    
+
     private void SetCurrentLessonIndexFromPrefs()
     {
         if (PlayerPrefs.HasKey("lesson"))
@@ -69,7 +71,7 @@ public class StatisticsLessonsManager : MonoBehaviour
         lessons[currentLessonIndex].style.display = DisplayStyle.None;
         currentLessonIndex--;
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
-        
+
         UpdateButtonVisibility();
     }
 
@@ -79,7 +81,7 @@ public class StatisticsLessonsManager : MonoBehaviour
         lessons[currentLessonIndex].style.display = DisplayStyle.None;
         currentLessonIndex++;
         lessons[currentLessonIndex].style.display = DisplayStyle.Flex;
-        
+
         UpdateButtonVisibility();
     }
 
@@ -100,30 +102,18 @@ public class StatisticsLessonsManager : MonoBehaviour
             endTutorialButton.style.display = DisplayStyle.None;
         }
     }
-    
+
     private void OnLessonsOverviewButtonClick(ClickEvent evt)
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        GUIManager.Instance.SwitchScene("Tutorials_Scene", SceneManager.GetActiveScene().name);
+        ApplicationManager.SwitchToTutorials();
     }
 
     private void OnEndTutorialButtonClick(ClickEvent evt)
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        GUIManager.Instance.SwitchScene("Tutorials_Scene", SceneManager.GetActiveScene().name);
-    }
-    
-    private Button InitialiseButton(string buttonName, EventCallback<ClickEvent> callback)
-    {
-        Button button = rootElement.Q(buttonName) as Button;
-        button?.RegisterCallback<ClickEvent>(callback);
-        if (button == null)
-        {
-            Debug.LogError($"{buttonName} not found");
-        }
-
-        return button;
+        ApplicationManager.SwitchToTutorials();
     }
 }

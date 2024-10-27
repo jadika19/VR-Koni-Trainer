@@ -1,0 +1,48 @@
+.top-bar-button {
+    height: 60px;
+    margin: 0;
+    padding: 20px;
+    width: 250px;
+    border-radius: 26px;
+    font-size: 30;
+}
+
+.main-content-text-field {
+    flex-direction: column;
+}
+
+.main-content-big-button {
+    align-self: stretch;
+    height: 35px;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.quit-button:hover {
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.8);
+}
+
+.quit-button:active {
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.6);
+}
+
+.icon {
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    left: 90%;
+    top: -35px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.eye-icon {
+    background-image: url('../LoginScreen/Images/eye.png');
+}
+
+.eye-icon--slashed {
+    background-image: url('../LoginScreen/Images/eye-slashed.png');
+}
