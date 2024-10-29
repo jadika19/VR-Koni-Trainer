@@ -1,9 +1,7 @@
-using System;
 using System.Collections;
 using EditorCools;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 using Valve.VR.InteractionSystem.Sample;
 using VR_Koni.ElectroSnare;
 using VR_Koni.UserData;
@@ -12,10 +10,9 @@ namespace VR_Koni.Debugging
 {
     public class DebugSurgery : MonoBehaviour
     {
-        public float Duration = 6f;
-        public bool UseDebugUser = true;
+        public float duration = 6f;
+        public bool useDebugUser = true;
         private ElectroSnareVR snare;
-        private GameObject snareSnapStartPosition;
         private readonly float timeStep = 60;
         private int steps;
         private int currentStep;
@@ -40,7 +37,7 @@ namespace VR_Koni.Debugging
 
         private void LoginUser()
         {
-            if (UseDebugUser)
+            if (useDebugUser)
             {
                 DataManager.Instance.LogInDebugUser();
             }
@@ -67,9 +64,9 @@ namespace VR_Koni.Debugging
         private IEnumerator DebugSurgeryRoutine()
         {
 
-            GameObject snapPositionSnareOP = GameObject.Find("SnapPositionSnareOP"); 
-            Vector3 snareSnapStartPosition = snapPositionSnareOP.transform.position;
-            var snares = FindObjectsOfType<ElectroSnareVR>();
+            GameObject snapPositionSnareOp = GameObject.Find("SnapPositionSnareOP"); 
+            Vector3 snareSnapStartPosition = snapPositionSnareOp.transform.position;
+            ElectroSnareVR[] snares = FindObjectsOfType<ElectroSnareVR>();
             if (snares.Length==0)
             {
                 Debug.LogError("No snare found");
@@ -80,11 +77,11 @@ namespace VR_Koni.Debugging
             PrepareSnareForDebug();
             
             snareRigidbody.transform.position = snareSnapStartPosition;
-            snareRigidbody.transform.rotation = snapPositionSnareOP.transform.rotation;
+            snareRigidbody.transform.rotation = snapPositionSnareOp.transform.rotation;
             startPoint = snareSnapStartPosition;
             middlePoint = snareSnapStartPosition + new Vector3(0.011f, -0.003f, 0.01f);
             endPoint = snareSnapStartPosition + new Vector3(-0.003f, 0.0032f, 0.0154f);
-            steps = Mathf.RoundToInt(Duration * 60);
+            steps = Mathf.RoundToInt(duration * 60);
             currentStep = 0;
 
             InvokeRepeating(nameof(SurgeryMove), 0f, 1 / timeStep);
