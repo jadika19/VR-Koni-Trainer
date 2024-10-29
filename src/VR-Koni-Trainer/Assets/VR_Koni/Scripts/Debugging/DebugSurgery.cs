@@ -76,16 +76,11 @@ namespace VR_Koni.Debugging
                 yield break;
             }
             snare = snares[0];
-            snare.GetComponent<LockToPoint>().enabled = false;
             snareRigidbody = snare.GetComponent<Rigidbody>();
-            snareRigidbody.isKinematic = true;
+            PrepareSnareForDebug();
+            
             snareRigidbody.transform.position = snareSnapStartPosition;
             snareRigidbody.transform.rotation = snapPositionSnareOP.transform.rotation;
-
-            snare.SetDebugWireState(true);
-
-            //Surgery movement
-
             startPoint = snareSnapStartPosition;
             middlePoint = snareSnapStartPosition + new Vector3(0.011f, -0.003f, 0.01f);
             endPoint = snareSnapStartPosition + new Vector3(-0.003f, 0.0032f, 0.0154f);
@@ -117,12 +112,26 @@ namespace VR_Koni.Debugging
             else
             {
                 CancelInvoke(nameof(SurgeryMove));
-                snare.SetDebugWireState(false);
-                snareRigidbody.isKinematic = false;
-                DataManager.OnSurgeryEnded += HandleSurgeryEnded;
-                ElectroSnareVR.onCuttingLengthChange += HandleCuttingDepthChange;
+                ResetSnareToNormal();
+                DataManager.OnSurgeryEnded -= HandleSurgeryEnded;
+                ElectroSnareVR.onCuttingLengthChange -= HandleCuttingDepthChange;
                 Debug.Log("Debug Surgery ended");
             }
+        }
+        private void PrepareSnareForDebug()
+        {
+            // Make the snare controllable by this script
+            snare.GetComponent<LockToPoint>().enabled = false;
+            // ignore physics
+            // ToDo: for the simulation of failure surgeries it might be necessary to enable physics
+            snareRigidbody.isKinematic = true;
+            snare.SetDebugWireState(true);
+        }
+        private void ResetSnareToNormal()
+        {
+            snare.SetDebugWireState(false);
+            snareRigidbody.isKinematic = false;   
+            snare.GetComponent<LockToPoint>().enabled = true;
         }
     }
 }
