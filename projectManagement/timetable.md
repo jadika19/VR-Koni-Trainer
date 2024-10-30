@@ -25,24 +25,27 @@
 13:30 end
 
 ## 2024-10-30
-- planned and moderated by Ute Trapp
-- 10:15 Present your learnings and approaches
-- 11:15 Input Planning
+- 10:15 Status and feedback, questions
+- 10:45 gitlab merge and test of MR 
+    - 2 students still need to do a VR surgery
+- 11:30 gitlab workflow in general
 - 11:45 break
-- 12:00 Discuss and tune milestones (prepared by POs/SMs)
-- 12:15 Plan next week in detail
-    - Everyone writes his/her issue, discuss/tune them in your team
-    - Each issue should be small enough to be finished until next week
-- 13:10 Present your plan
-13:30 end
-- homework
-    - all work on issues
-    - POs + SMs + Some Developers define issues for this sprint, each issue should be finished within a week
-    - merge as soon as possible
+- 12:00 Preparation meeting tomorrow with law students (licensing)
+    - parallel UX test
+    - parallel check issues 
+        - [#359](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/issues/359)
+        - [#365](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/issues/365) 
+        - [#371](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/issues/371),  
+- 12:45 Questions UI Toolkit
+- 13:15 Everyone briefly says what they will do until next Wednesday.
+- 13:30 End
+- Homework
+    - Everyone works on issues, committing regularly.
+    - Merge changes as soon as possible.
 
 ## 2024-11-06
 - planned and moderated by POs and SMs, issues for this sprint must exist in detailed and estimated form, i.e. some developers, PO, SM defined them
 - check progress
 - plan this sprint
 - merge
-- Ute Trapp: Input gitlab usage, 10 min
+- Prepare meeting friday 15th
