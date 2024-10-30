@@ -24,8 +24,6 @@ namespace VR_Koni.Debugging
         [Button]
         public void StartOperation()
         {
-            DataManager.OnSurgeryEnded += HandleSurgeryEnded;
-            ElectroSnareVR.onCuttingLengthChange += HandleCuttingDepthChange;
             StartCoroutine(DebugSurgeryRoutine());
         }
 
@@ -33,6 +31,14 @@ namespace VR_Koni.Debugging
         {
             LoginUser();
             StartCoroutine(LoadScenes());
+            DataManager.OnSurgeryEnded += HandleSurgeryEnded;
+            ElectroSnareVR.onCuttingLengthChange += HandleCuttingDepthChange;
+        }
+
+        void OnDestroy()
+        {
+            DataManager.OnSurgeryEnded -= HandleSurgeryEnded;
+            ElectroSnareVR.onCuttingLengthChange -= HandleCuttingDepthChange;
         }
 
         private void LoginUser()
@@ -77,6 +83,7 @@ namespace VR_Koni.Debugging
             PrepareSnareForDebug();
             
             snareRigidbody.transform.position = snareSnapStartPosition;
+            // ReSharper disable once Unity.InefficientPropertyAccess -- is ok in this case (UT)
             snareRigidbody.transform.rotation = snapPositionSnareOp.transform.rotation;
             startPoint = snareSnapStartPosition;
             middlePoint = snareSnapStartPosition + new Vector3(0.011f, -0.003f, 0.01f);
@@ -110,8 +117,6 @@ namespace VR_Koni.Debugging
             {
                 CancelInvoke(nameof(SurgeryMove));
                 ResetSnareToNormal();
-                DataManager.OnSurgeryEnded -= HandleSurgeryEnded;
-                ElectroSnareVR.onCuttingLengthChange -= HandleCuttingDepthChange;
                 Debug.Log("Debug Surgery ended");
             }
         }
