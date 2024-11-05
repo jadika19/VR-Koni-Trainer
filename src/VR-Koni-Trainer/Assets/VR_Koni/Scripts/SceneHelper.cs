@@ -14,6 +14,8 @@ namespace VR_Koni
             {
                 yield return null;
             }
+
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(loadScene));
         }
 
         public static IEnumerator UnloadScene(string unloadScene)
