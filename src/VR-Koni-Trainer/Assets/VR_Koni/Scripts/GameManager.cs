@@ -90,6 +90,7 @@ namespace VR_Koni
         {
             //TODO: Check if game state is properly reset (not only the scene)
             UpdateGameState(GameState.Operation);
+            Destroy(GameObject.Find("PlayerVariant"));
             instance.StartCoroutine(SceneHelper.ReloadScene("VR_OperationRoom"));
         }
     }
