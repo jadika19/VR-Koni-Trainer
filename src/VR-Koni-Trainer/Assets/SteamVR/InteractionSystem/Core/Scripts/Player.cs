@@ -281,7 +281,7 @@ namespace Valve.VR.InteractionSystem
             if (_instance != null)
             {
                 Destroy(gameObject);
-                yield return null;
+                yield break;
             }
 			_instance = this;
 
