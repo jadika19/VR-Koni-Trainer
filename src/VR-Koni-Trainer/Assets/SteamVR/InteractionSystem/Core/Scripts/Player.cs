@@ -278,6 +278,11 @@ namespace Valve.VR.InteractionSystem
 		//-------------------------------------------------
 		private IEnumerator Start()
 		{
+            if (_instance != null)
+            {
+                Destroy(gameObject);
+                yield return null;
+            }
 			_instance = this;
 
             while (SteamVR.initializedState == SteamVR.InitializedStates.None || SteamVR.initializedState == SteamVR.InitializedStates.Initializing)
