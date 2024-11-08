@@ -44,8 +44,30 @@
     - Merge changes as soon as possible.
 
 ## 2024-11-06
-- planned and moderated by POs and SMs, issues for this sprint must exist in detailed and estimated form, i.e. some developers, PO, SM defined them
-- check progress
-- plan this sprint
-- merge
-- Prepare meeting friday 15th
+- merge, disucssions, testing
+
+## 2024-11-13
+- 10:15 Prepare Sprint Review
+    - setup VR
+    - pull latest changes of main
+    - start application
+- 10:25 Sprint-Review of both teams
+    - SM: opening (5 min)
+    - PO: Overview, what was achieved/not achieved (5 min)
+    - only issues in "in sprint review" are demonstrated, i.e. only merged issues + UX docs + Blender models
+        - each team ca. 20 min
+        - dev people show their contributions
+- 11:15 Input Ute on Team Work, Scrum and Retrospective
+- 11:30 Break
+- 11:40 Retrospective
+- 12:40 Break
+- 12:55 Planning next week
+    - after meeting on friday create good issues and milestones
+- 13:30 End
+
+## 2024-11-20
+- 10:15 Discussions/Questions
+- 10:45 Sprint-Planning
+- 11:45 Break
+- 12:00 Merge, work on issues
+- 13:30 End
