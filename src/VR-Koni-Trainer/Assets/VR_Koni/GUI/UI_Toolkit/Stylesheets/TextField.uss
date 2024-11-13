@@ -9,3 +9,8 @@
 .unity-text-element--inner-input-field-component {
     color: rgb(203, 203, 203);
 }
+
+#unity-text-input{
+    border-radius: 14px;
+    font-size: 20px;
+}
