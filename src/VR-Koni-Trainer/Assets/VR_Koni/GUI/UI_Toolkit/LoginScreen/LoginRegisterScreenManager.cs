@@ -1,5 +1,6 @@
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
+using System;
 
 namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 {
@@ -7,24 +8,20 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
     {
         private readonly LoginView loginView = new();
         private readonly RegisterView registerView = new();
-        private Button switchLoginViewButton, switchRegisterViewButton, quitButton;
+        private Button quitButton;
+        public static Action<bool> LoginScreenSelected;
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
             loginView.SetupVisualElements(rootElement.Q("LoginView"));
             registerView.SetupVisualElements(rootElement.Q("RegisterView"));
-
-            switchLoginViewButton = rootElement.Q<Button>("SwitchToLoginButton");
-            switchRegisterViewButton = rootElement.Q<Button>("SwitchToRegisterButton");
             quitButton = rootElement.Q<Button>("QuitButton");
-
             SwitchToLoginView();
         }
 
         public override void SubscribeToEvents()
         {
-            switchLoginViewButton.clicked += SwitchToLoginView;
-            switchRegisterViewButton.clicked += SwitchToRegisterView;
+            LoginScreenSelected += ToggleScreens;
             quitButton.clicked += ApplicationManager.AskToQuit;
             loginView.SubscribeToEvents();
             registerView.SubscribeToEvents();
@@ -32,11 +29,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
         public override void UnsubscribeFromEvents()
         {
-            switchLoginViewButton.clicked -= SwitchToLoginView;
-            switchRegisterViewButton.clicked -= SwitchToRegisterView;
             quitButton.clicked -= ApplicationManager.AskToQuit;
             loginView.UnsubscribeFromEvents();
             registerView.UnsubscribeFromEvents();
+            LoginScreenSelected -= ToggleScreens;
         }
 
         public override void ResetViewSelections()
@@ -55,6 +51,19 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             registerView.RootElement.SetIsVisible(true);
             loginView.RootElement.SetIsVisible(false);
+        }
+
+        
+        private void ToggleScreens(bool showLoginScreen)
+        {
+            if (showLoginScreen)
+            {
+                SwitchToLoginView();
+                
+                //exit if showLoginScreen is true
+                return;
+            }
+            SwitchToRegisterView();
         }
     }
 }

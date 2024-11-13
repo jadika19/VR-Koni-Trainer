@@ -2445,6 +2445,74 @@ MonoBehaviour:
   tagToMove: Player
   speed: 0.05
   direction: down
+--- !u!1001 &640509969
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7397276497726269877, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_Name
+      value: PlayerVariant
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7397276497726577101, guid: d69e5b13cecc42c47bfb242d112b31bf,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d69e5b13cecc42c47bfb242d112b31bf, type: 3}
 --- !u!1001 &655712224
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5326,11 +5394,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
-        type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 2064165555}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7728ea29d447224419a2347d714b4f5e, type: 3}
 --- !u!114 &2064165553 stripped
 MonoBehaviour:
@@ -5338,31 +5402,12 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 2064165552}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064165554}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7f8045c2c5dc204dbdb61984cdfa2a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &2064165554 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
-    type: 3}
-  m_PrefabInstance: {fileID: 2064165552}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2064165555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2064165554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd345894514374145b119702b7b11d7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Duration: 2
 --- !u!114 &2137717397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7939,3 +7984,4 @@ SceneRoots:
   - {fileID: 1767201157}
   - {fileID: 2983094534010218221}
   - {fileID: 486217334}
+  - {fileID: 640509969}

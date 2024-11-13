@@ -1,5 +1,5 @@
 .button-navbar {
-    border-radius: 6px;
+    border-radius: 14px;
     background-color: rgb(38, 38, 38);
     color: rgb(255, 255, 255);
     border-width: 1px;

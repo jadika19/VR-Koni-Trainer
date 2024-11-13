@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/LoginScreen/LoginRegisterScreenStyle.uss?fileID=7433441132597879392&amp;guid=2a3f0a05b26a1624883a17fae9cb60a1&amp;type=3#LoginRegisterScreenStyle" />
     <ui:VisualElement name="Content" style="flex-grow: 1;">
-        <ui:Label text="" name="ErrorLabel"  />
+        <ui:Label name="ErrorLabel" />
         <ui:TextField label="Benutzername" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field" style="padding-bottom: 30px;" />
         <ui:TextField label="Password" tabindex="1" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field">
             <ui:Button name="TogglePasswordVisibilityButton" tabindex="2" class="icon eye-icon" />
@@ -10,6 +10,10 @@
             <ui:Button name="TogglePasswordRepeatVisibilityButton" tabindex="4" class="icon eye-icon" />
         </ui:TextField>
         <ui:Button name="LoginButton" text="Registrieren" tabindex="3" class="button main-content-big-button title button-blue" />
-        <ui:Label tabindex="-1" text="Das Passwort kann nach der Registrierung nicht verändert werden." name="GuestButtonHint" style="align-self: center; color: rgb(140, 140, 140); width: 450px;" />
+        <ui:Label tabindex="-1" text="Passwort ist nach Registrierung unveränderbar." name="GuestButtonHint" style="align-self: flex-start; color: rgb(140, 140, 140); width: 343px; padding-left: 2px; height: 38px; justify-content: flex-start; align-items: auto; margin-left: 2px;" />
+        <ui:VisualElement name="BottomContainerRegister" style="flex-grow: 1; flex-direction: row; justify-content: space-around; align-self: auto; align-items: center; margin-top: 8px;">
+            <ui:Label tabindex="-1" text="Already registered?" parse-escape-sequences="true" display-tooltip-when-elided="true" name="AlreadyRegistered" style="height: 22px; width: 130px;" />
+            <ui:Label tabindex="-1" text="Login" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LinkToLoginScreenLabel" style="color: rgb(135, 206, 235); height: 25px; width: 74px;" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
