@@ -7,10 +7,10 @@
             <ui:VisualElement name="video-container" class="video-container" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);">
                 <ui:Image name="videoImage" class="video-image" style="background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Videos/Render%20Texture/vid_absetzen.renderTexture?fileID=8400000&amp;guid=c3728acd01cf17b439ad600ee3fc77b7&amp;type=2#vid_absetzen&apos;);" />
             </ui:VisualElement>
-            <ui:Label tabindex="-1" text="Halten Sie das Headset vorsichtig und nehmen Sie es von Ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word;" text="Halten Sie das Headset vorsichtig und nehmen Sie es von Ihrem Kopf." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
         <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Das Abnehmen des Headsets, ohne vorher den VR-Modus zu verlassen, führt nach 5 Sekunden zu einem Wechsel in das Hauptmenü." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word;" text="Das Abnehmen des Headsets, ohne vorher den VR-Modus zu verlassen, führt nach 5 Sekunden zu einem Wechsel in das Hauptmenü." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
