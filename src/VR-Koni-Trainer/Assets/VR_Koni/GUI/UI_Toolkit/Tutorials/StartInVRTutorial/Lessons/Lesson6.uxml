@@ -4,10 +4,10 @@
         <ui:Label tabindex="-1" text="Lektion 6" parse-escape-sequences="true" display-tooltip-when-elided="true" />
         <ui:Label tabindex="-1" text="VR verstehen" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 24px; -unity-font-style: bold;" />
         <ui:VisualElement name="Task1" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Setzen Sie die VR-Brille auf und schauen Sie sich im VR um. Bewegen Sie sich leicht, aber seien Sie vorsichtig, dass Sie nicht versehentlich über Hindernisse stolpern. Achten Sie auch auf das Kabel, über das die VR-Brille verbunden ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word;" text="Setzen Sie die VR-Brille auf und schauen Sie sich im VR um. Bewegen Sie sich leicht, aber seien Sie vorsichtig, dass Sie nicht versehentlich über Hindernisse stolpern. Achten Sie auch auf das Kabel, über das die VR-Brille verbunden ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
         <ui:VisualElement name="Task2" style="flex-grow: 1; display: none;">
-            <ui:Label tabindex="-1" text="Falls Sie in VR schon das VR-Menü sehen, können Sie schon mal das Anklicken von Buttons üben. Zum Beispiel könnten Sie den Button “Zum 2D-Menü” anklicken. Dazu müssen Sie einen der beiden Controller auf den Button richten, bis der Strahl, welcher von Ihrem Controller ausgeht, den Button trifft. Nun können Sie den Trigger-Button drücken. " parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
+            <ui:Label tabindex="-1" style="white-space: normal; word-wrap: break-word; overflow-wrap: break-word;" text="Falls Sie in VR schon das VR-Menü sehen, können Sie schon mal das Anklicken von Buttons üben. Zum Beispiel könnten Sie den Button “Zum 2D-Menü” anklicken. Dazu müssen Sie einen der beiden Controller auf den Button richten, bis der Strahl, welcher von Ihrem Controller ausgeht, den Button trifft. Nun können Sie den Trigger-Button drücken. " parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-container text-medium text-background" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
