@@ -1,3 +1,4 @@
+using System;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
@@ -21,7 +22,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private Button userNameButton;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
-
+        
         public override void SetupVisualElements(VisualElement rootElement)
         {
             allViews = new IMainMenuView[]
@@ -51,6 +52,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             quitButton = rootElement.Q<Button>("QuitButton");
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
+
+            SetAdminButtonVisibility();
 
             SwitchToView(null, homeView);
         }
@@ -163,6 +166,26 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             PopupScreenManager.Show(header, description,
                                     leftText, null,
                                     rightText, ApplicationManager.SwitchToLoginRegister);
+        }
+        
+        /// <summary>
+        /// Sets the visibility of the admin view button based on the current user's privilege.
+        /// </summary>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the switchAdminViewButton is null.
+        /// </exception>
+        private void SetAdminButtonVisibility()
+        {
+            if (switchAdminViewButton == null)
+            {
+                throw new ArgumentNullException(nameof(switchAdminViewButton), $"{nameof(switchAdminViewButton)} cannot be null.");
+            }
+            // Checks if User is Admin.
+            // If user is admin the switchAdminViewButton is displayed otherwise hidden.
+            switchAdminViewButton.style.display = 
+                DataManager.Instance?.CurrentUser?.IsAdmin() ?? false 
+                    ? DisplayStyle.Flex 
+                    : DisplayStyle.None;
         }
     }
 }
