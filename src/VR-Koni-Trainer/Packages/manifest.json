@@ -2,9 +2,8 @@
   "dependencies": {
     "com.github-glitchenzo.nugetforunity": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
     "com.nol1fe.delaunator": "https://github.com/nol1fe/delaunator-sharp.git?path=DelaunatorSharp.Unity",
-    "com.unity.ai.navigation": "2.0.4",
+    "com.unity.ai.navigation": "2.0.5",
     "com.unity.ide.rider": "3.0.34",
-    "com.unity.ide.vscode": "1.2.5",
     "com.unity.localization": "1.5.3",
     "com.unity.multiplayer.center": "1.0.0",
     "com.unity.test-framework": "1.4.5",
