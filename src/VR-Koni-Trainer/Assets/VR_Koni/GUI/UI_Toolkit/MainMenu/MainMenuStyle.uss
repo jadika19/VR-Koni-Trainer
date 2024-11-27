@@ -12,14 +12,6 @@
     margin-bottom: 12px;
 }
 
-.sidebar-button:hover{
-    background-color: rgb(80, 80, 80);
-}
-
-.sidebar-button:hover{
-    background-color: rgb(102, 102, 102);
-}
-
 .sidebar-button-icon {
     width: 30px;
     height: 30px;

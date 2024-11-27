@@ -25,7 +25,7 @@
 }
 
 .tab-bar-item {
-    background-color: rgb(65, 65, 65);
+    background-color: rgb(38, 38, 38);
     color: rgb(255, 255, 255);
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
@@ -37,10 +37,14 @@
     border-bottom-color: rgb(65, 65, 65);
 }
 
-.tab-bar-item:hover {
-    background-color: rgb(22, 143, 255);
+.tab-bar-item:hover:enabled {
+    background-color: rgb(80, 80, 80);
 }
 
 .tab-bar-item.selected {
-    background-color: rgb(16, 102, 181);
+    background-color: rgb(16, 70, 161);
+}
+
+.tab-bar-item.selected:hover:enabled {
+    background-color: rgb(16, 70, 161);
 }
