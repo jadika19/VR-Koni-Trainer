@@ -14,6 +14,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private readonly MainMenuStatisticsAllTriesSubView allTriesSubView = new();
         private readonly MainMenuStatisticsGraphsSubView graphsSubView = new();
         private Button lastTryViewButton, allTriesViewButton, graphsViewButton;
+        private Button lastSelectedStatisticsViewButton;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -69,6 +70,24 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
+            
+            AddClassToSelectedButton(
+                                     selectedView == lastTrySubView ? lastTryViewButton :
+                                     selectedView == allTriesSubView ? allTriesViewButton :
+                                     selectedView == graphsSubView ? graphsViewButton :
+                                     null
+                                     );
+        }
+        
+        /// <summary>
+        /// Adds the "selected" class to the provided button and removes it from the previously selected button.
+        /// </summary>
+        /// <param name="selectedButton">The button to which the "selected" class will be added.</param>
+        private void AddClassToSelectedButton(Button selectedButton)
+        {
+            lastSelectedStatisticsViewButton?.RemoveFromClassList("selected");
+            selectedButton?.AddToClassList("selected");
+            lastSelectedStatisticsViewButton = selectedButton;
         }
     }
 }
