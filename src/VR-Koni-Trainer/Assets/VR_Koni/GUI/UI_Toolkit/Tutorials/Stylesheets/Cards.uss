@@ -11,11 +11,11 @@
 }
 
 .card:hover {
-    background-color: rgb(22, 143, 255);
+    background-color: rgb(80, 80, 80);
 }
 
 .card:active {
-    background-color: rgb(99, 180, 255);
+    background-color: rgb(102, 102, 102);
 }
 
 .card-title {
