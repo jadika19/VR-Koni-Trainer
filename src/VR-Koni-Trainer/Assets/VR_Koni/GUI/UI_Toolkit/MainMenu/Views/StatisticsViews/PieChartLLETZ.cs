@@ -1,14 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VR_Koni.UserData;
 
 public class PieChartLLETZ : VisualElement
 {
+    
     float m_Radius = 100.0f;
-    private static int one = 2;
-    private static int two = 3;
-    private static int three = 6;
-    private static int four = 2;
-
+    private List<int> scores = new List<int>{0,0,0,0};
     public float radius
     {
         get => m_Radius;
@@ -18,11 +17,39 @@ public class PieChartLLETZ : VisualElement
             MarkDirtyRepaint();
         }
     }
+    
+    public void GetLLETZScoreForAllSurgeries()
+    {
+        if (DataManager.Instance.CurrentUser != null)
+        {
+            List<Surgery> surgeriesTemp = DataManager.Instance.CurrentUser.Surgeries;
+            
+            foreach(Surgery s in surgeriesTemp)
+            {
+                switch (s.LLETZ)
+                {
+                    case >= 8:
+                        scores[3] += 1;
+                        break;
+                    case >= 6:
+                        scores[2] += + 1;
+                        break;
+                    case >= 4:
+                        scores[1] += 1;
+                        break;
+                    default:
+                        scores[0] += 1;
+                        break;
+                }
+            }
+        }
+    }
 
     public float diameter => m_Radius * 2.0f;
 
     public PieChartLLETZ()
     {
+        GetLLETZScoreForAllSurgeries();
         RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
         generateVisualContent += DrawCanvas;
     }
@@ -45,15 +72,15 @@ public class PieChartLLETZ : VisualElement
     void DrawCanvas(MeshGenerationContext ctx)
     {
         var painter = ctx.painter2D;
-
+        
         // Normalize values to percentages
-        float total = one + two + three + four;
+        float total = scores[0] + scores[1] + scores[2] + scores[3];
         var percentages = new float[]
         {
-            one / total,
-            two / total,
-            three / total,
-            four / total
+            scores[0] / total,
+            scores[1] / total,
+            scores[2] / total,
+            scores[3] / total
         };
 
         // Define colors for each segment

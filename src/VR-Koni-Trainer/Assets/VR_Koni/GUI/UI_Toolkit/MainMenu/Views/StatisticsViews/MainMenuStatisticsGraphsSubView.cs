@@ -11,7 +11,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     {
         public string ViewName => string.Empty;
         private VisualElement scrollViewElement;
+        
         public VisualElement RootElement { get; private set; }
+        
         
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -42,6 +44,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 }
             };
             winLossGraphContainer.Add(pieChart);
+
             
             PieChartLLETZ pieChartLLETZ = new()
             {
