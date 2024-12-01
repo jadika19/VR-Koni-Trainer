@@ -6,19 +6,19 @@
         <ui:ScrollView name="graphScrollView" scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" width="100%" style="height: 100%; width: 827px;">
             <ui:VisualElement name="depthGraphContainer" class="chart-container">
                 <ui:Label text="Depth Graph" class="graph-header" />
-                <ui:VisualElement name="depthGraph" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="depthGraph" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
             </ui:VisualElement>
             <ui:VisualElement name="velocityGraphContainer" class="chart-container" style="display:  none;">
                 <ui:Label text="Velocity Graph" class="graph-header" />
-                <ui:VisualElement name="velocityGraph" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="velocityGraph" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
             </ui:VisualElement>
             <ui:VisualElement name="WinLossPieChartContainer" class="chart-container">
                 <ui:Label text="Win Loss PieChart" class="graph-header" />
-                <ui:VisualElement name="WinLossPieChart" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="WinLossPieChart" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
             </ui:VisualElement>
             <ui:VisualElement name="PointsPieChartContainer" class="chart-container">
                 <ui:Label text="Points PieChart" class="graph-header" />
-                <ui:VisualElement name="PointsPieChart" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="PointsPieChart" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
             </ui:VisualElement>
         </ui:ScrollView>
     </ui:VisualElement>
