@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
@@ -9,6 +10,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public string ViewName => string.Empty;
         public VisualElement RootElement { get; private set; }
         private ScrollView scrollView;
+        public event Action<Surgery> OnDetailsRequested;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -53,10 +55,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 
                 Button detailsButton = new();
                 detailsButton.text = "Details";
-                detailsButton.clicked += SwitchToDetailsView;
-                detailsButton.AddToClassList("button");
+                detailsButton.SetEnabled(true);  // Make sure the button is enabled
+                detailsButton.RegisterCallback<ClickEvent>(_ => SwitchToDetailsView(surgery));
                 detailsButton.AddToClassList("button-blue");
-                detailsButton.AddToClassList("all-statistics-details-button");
+                detailsButton.AddToClassList("button");
 
                 entry.Add(dateField);
                 entry.Add(timeField);
@@ -67,10 +69,18 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 scrollView.Add(entry);
             }
         }
+        
+        /// <summary>
+        /// Invokes the OnDetailsRequested event with the provided surgery details.
+        /// This method is typically called when the "Details" button is clicked,
+        /// allowing MainMenuStatisticsView to handle the request
+        /// for switching to the detailed view of the specified surgery.
+        /// </summary>
+        /// <param name="surgery">The surgery data to be passed to the event subscribers.</param>
 
-        private void SwitchToDetailsView()
+        private void SwitchToDetailsView(Surgery surgery)
         {
-            //TODO: Implement details view switching (view is lastTry but with selected surgery)
+            OnDetailsRequested?.Invoke(surgery); 
         }
     }
 }

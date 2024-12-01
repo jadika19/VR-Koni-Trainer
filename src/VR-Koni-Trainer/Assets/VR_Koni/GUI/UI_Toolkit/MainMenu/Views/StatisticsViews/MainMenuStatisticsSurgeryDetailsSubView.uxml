@@ -4,23 +4,23 @@
     <ui:VisualElement name="Content" style="flex-grow: 1;">
         <ui:VisualElement style="flex-grow: 1;">
             <ui:VisualElement name="SummaryContainer" class="panel-background sub-panel statistics-sub-panel" style="flex-direction: row; flex-grow: 0;">
-                <ui:Label text="LLETZ-Wert:&#10;Maximale Tiefe:&#10;Anzahl Schnit:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide" style="-unity-text-align: middle-right; width: 50%; -unity-paragraph-spacing: 30px;" />
+                <ui:Label text="&lt;size=120%&gt;&lt;b&gt;Date &amp; Time:&lt;/b&gt;&lt;/size&gt;&#10;LLETZ-Wert:&#10;Maximale Tiefe:&#10;Anzahl Schnit:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide" style="-unity-text-align: middle-right; width: 50%; -unity-paragraph-spacing: 30px;" />
                 <ui:Label tabindex="-1" text="&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryRightSide" style="width: 50%; -unity-paragraph-spacing: 30px; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 325px;">
                 <ui:VisualElement name="CutoutImageContainer" class="panel-background sub-panel statistics-sub-panel" style="width: 50%;">
                     <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
                         <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel" />
-                        <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageFullscreenButton" style="width: 30px; height: 30px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_fullscreen.png?fileID=2800000&amp;guid=5be7eba605788634791de2771d8c1d49&amp;type=3#icon_fullscreen&apos;); background-color: rgba(188, 188, 188, 0);" />
+                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageFullscreenButton"/>
                     </ui:VisualElement>
-                    <ui:VisualElement name="CutoutImage" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Cone%20Image.png?fileID=2800000&amp;guid=4dd3addfdf80e43409eb043eee705708&amp;type=3#Cone Image&apos;); -unity-background-scale-mode: scale-to-fit;" />
+                    <ui:VisualElement name="CutoutImage" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Cone%20Image.png?fileID=2800000&amp;guid=4dd3addfdf80e43409eb043eee705708&amp;type=3#Cone Image&quot;); -unity-background-scale-mode: scale-to-fit;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="CutoutGraphContainer" class="panel-background sub-panel statistics-sub-panel" style="width: 50%;">
                     <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
                         <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel" />
-                        <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutGraphFullscreenButton" style="width: 30px; height: 30px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_fullscreen.png?fileID=2800000&amp;guid=5be7eba605788634791de2771d8c1d49&amp;type=3#icon_fullscreen&apos;); background-color: rgba(188, 188, 188, 0);" />
+                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutGraphFullscreenButton" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="CutoutGraph" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; -unity-background-scale-mode: scale-to-fit; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=2800000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&apos;);" />
+                    <ui:VisualElement name="CutoutGraph" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; -unity-background-scale-mode: scale-to-fit; background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=2800000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;);" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

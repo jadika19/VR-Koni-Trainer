@@ -1,7 +1,25 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
-    <ui:VisualElement name="Content" style="flex-grow: 1;">
-        <ui:VisualElement style="flex-grow: 1; background-image: url(&apos;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/BigGraphDemo.png?fileID=2800000&amp;guid=ffce8f361d41c19429dc76cd0749237f&amp;type=3#BigGraphDemo&apos;);" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/ScrollView.uss"/>
+    <ui:VisualElement name="Content" class="graph-container">
+        <ui:ScrollView name="graphScrollView" scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" width="100%" style="height: 100%; width: 827px;">
+            <ui:VisualElement name="depthGraphContainer" class="chart-container">
+                <ui:Label text="Depth Graph" class="graph-header" />
+                <ui:VisualElement name="depthGraph" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="velocityGraphContainer" class="chart-container" style="display:  none;">
+                <ui:Label text="Velocity Graph" class="graph-header" />
+                <ui:VisualElement name="velocityGraph" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="WinLossPieChartContainer" class="chart-container">
+                <ui:Label text="Win Loss PieChart" class="graph-header" />
+                <ui:VisualElement name="WinLossPieChart" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="PointsPieChartContainer" class="chart-container">
+                <ui:Label text="Points PieChart" class="graph-header" />
+                <ui:VisualElement name="PointsPieChart" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=21300000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;); -unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+            </ui:VisualElement>
+        </ui:ScrollView>
     </ui:VisualElement>
 </ui:UXML>

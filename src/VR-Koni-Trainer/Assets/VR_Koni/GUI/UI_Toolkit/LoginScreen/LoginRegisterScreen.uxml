@@ -22,7 +22,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="MainPanelContent" style="padding-left: 25%; padding-right: 25%; height: 314px; width: 859px;">
-                    <ui:Instance template="LoginView" name="LoginView" style="display: none; margin-top: 38px;" />
+                    <ui:Instance template="LoginView" name="LoginView" style="display: none; margin-top: 13px;" />
                     <ui:Instance template="RegisterView" name="RegisterView" />
                 </ui:VisualElement>
             </ui:VisualElement>
