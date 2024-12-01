@@ -2,11 +2,11 @@
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
     <ui:VisualElement name="Content" style="flex-grow: 1;">
-        <ui:VisualElement style="border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; margin-right: 20px; margin-left: 30px; margin-top: 5px; margin-bottom: 5px; flex-direction: row;">
-            <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" style="width: 100px; -unity-text-align: upper-center;" />
-            <ui:Label text="Zeit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TimeLabel" style="width: 50px; -unity-text-align: upper-center;" />
-            <ui:Label text="LLETZ" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" style="width: 50px; -unity-text-align: upper-center;" />
-            <ui:Label text="Removal" parse-escape-sequences="true" display-tooltip-when-elided="true" name="RemovalLabel" style="width: 100px; -unity-text-align: upper-center;" />
+        <ui:VisualElement name="table-header-container">
+            <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header"/>
+            <ui:Label text="Zeit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TimeLabel" class="table-header"/>
+            <ui:Label text="LLETZ" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header"/>
+            <ui:Label text="Removal" parse-escape-sequences="true" display-tooltip-when-elided="true" name="RemovalLabel" class="table-header"/>
         </ui:VisualElement>
         <ui:ScrollView name="AllTriesListView" style="flex-grow: 1;" />
     </ui:VisualElement>

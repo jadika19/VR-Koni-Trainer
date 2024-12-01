@@ -27,3 +27,84 @@
     align-self: stretch;
     border-radius: 6px;
 }
+
+.graphButton {
+    align-self: stretch;
+    width: 100px;
+    height: 20px;
+    background-color: rgb(38, 38, 38);
+    color: rgb(255, 255, 255);
+    font-size: 18px;
+    border-radius: 10px;
+    border-color: rgb(38, 38, 38);
+    padding: 20px;
+    justify-content: center;
+}
+
+.graphButton:hover {
+    background-color: rgb(80, 80, 80);
+}
+
+.graphButton:active {
+    background-color: rgb(102, 102, 102);
+}
+
+.graph-header {
+    font-size: 20px;
+    align-self: center;
+    margin-bottom: 1px;
+}
+
+.chart-container {
+    flex-grow: 1;
+    height: 495px;
+    width: 799px;
+    margin-bottom: 50px;
+    margin-top: 50px;
+    border-width: 5px;
+    border-color: white;
+    border-radius: 8px;
+}
+
+.graph-container {
+    flex-grow: 1;
+    height: 666px;
+    width: 638px;
+}
+
+#table-header-container {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    margin: 5px 20px 5px 30px;
+    flex-direction: row;
+}
+
+.table-header {
+    width: 100px; 
+    -unity-text-align: upper-center;
+}
+
+#TimeLabel{
+    width: 50px;
+}
+
+#LLETZLabel{
+    width: 50px;
+}
+
+.fullscreen-button {
+    width: 30px;
+    height: 30px;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    background-image: url("project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_fullscreen.png");
+    background-color: rgba(188, 188, 188, 0);
+}
