@@ -2,7 +2,6 @@ using System.Collections;
 using DocumentFormat.OpenXml.Drawing.Charts;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Valve.VR.InteractionSystem;
 
 namespace VR_Koni
 {
@@ -27,16 +26,6 @@ namespace VR_Koni
         public static IEnumerator UnloadScene(string unloadScene)
         {
             if (!SceneManager.GetSceneByName(unloadScene).isLoaded) yield break;
-            
-            Interactable[] foundInteractables = Object.FindObjectsByType<Interactable>(FindObjectsSortMode.None);
-            foreach (Interactable interactable in foundInteractables)
-            {
-                Hand hand = interactable.attachedToHand;
-                if (hand != null)
-                {
-                    hand.DetachObject(interactable.gameObject);
-                }
-            }
             
             AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(unloadScene);
             while (asyncUnload is { isDone: false })

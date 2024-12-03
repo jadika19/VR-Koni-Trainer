@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Localization-String-Tables-German (de)
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-German (de)
-  m_Data:
-    m_SerializedData: []
   m_GUID: 886ec6b5d25111d4e992c5bcf603cf49
   m_SerializeEntries:
   - m_GUID: 51e6ef6a0fd967045816f5a5205cf867
@@ -24,15 +22,15 @@ MonoBehaviour:
     - Locale-de
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9ae9052f853e4044d8e421b4e235d38e
-    m_Address: CanvasOverTable_de
+  - m_GUID: 59a95532a872e5e49b4a5346480d3011
+    m_Address: CanvasOverKoni_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 59a95532a872e5e49b4a5346480d3011
-    m_Address: CanvasOverKoni_de
+  - m_GUID: 9ae9052f853e4044d8e421b4e235d38e
+    m_Address: CanvasOverTable_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de

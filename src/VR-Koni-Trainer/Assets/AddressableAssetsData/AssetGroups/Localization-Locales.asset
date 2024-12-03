@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Localization-Locales
   m_EditorClassIdentifier: 
   m_GroupName: Localization-Locales
-  m_Data:
-    m_SerializedData: []
   m_GUID: 4bf9ac77bfaeacf4ba3c50d32b1957de
   m_SerializeEntries:
   - m_GUID: 0b8dae19ecdc707489e9de6f06915a93

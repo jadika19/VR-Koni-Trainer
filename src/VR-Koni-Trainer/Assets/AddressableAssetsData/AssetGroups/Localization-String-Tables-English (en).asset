@@ -13,12 +13,10 @@ MonoBehaviour:
   m_Name: Localization-String-Tables-English (en)
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-English (en)
-  m_Data:
-    m_SerializedData: []
   m_GUID: 2337606e9d64fcc4fbda742c53202d73
   m_SerializeEntries:
-  - m_GUID: ec75abfe5cc78cb4485c80dabc1eae95
-    m_Address: Canvas2D_en
+  - m_GUID: 4a476ceacb8d56747af59dd655d9a4eb
+    m_Address: CanvasOverKoni_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -31,8 +29,8 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4a476ceacb8d56747af59dd655d9a4eb
-    m_Address: CanvasOverKoni_en
+  - m_GUID: ec75abfe5cc78cb4485c80dabc1eae95
+    m_Address: Canvas2D_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
