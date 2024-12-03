@@ -4,7 +4,6 @@ namespace VR_Koni.Magnifier
 {
     public class Zoomicon : MonoBehaviour
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
         public GameObject zoom2;
         public GameObject zoom4;
         public GameObject zoom6;

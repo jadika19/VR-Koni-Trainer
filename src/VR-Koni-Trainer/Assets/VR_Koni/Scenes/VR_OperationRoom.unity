@@ -2282,6 +2282,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 153982007679157697, guid: 7138dd309bec341489bb9b0217278824,
+        type: 3}
+      propertyPath: m_MoveSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503725, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_Name
@@ -6048,31 +6053,31 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 263930106}
+      objectReference: {fileID: 1417956473}
     - target: {fileID: 8242393271152056524, guid: 163fa189c6c9ad649a267cac394dc0ff,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 1417956473}
+      objectReference: {fileID: 263930106}
     - target: {fileID: 8242393271152056524, guid: 163fa189c6c9ad649a267cac394dc0ff,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Adjusticon
-      objectReference: {fileID: 0}
-    - target: {fileID: 8242393271152056524, guid: 163fa189c6c9ad649a267cac394dc0ff,
-        type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
       value: Zoomup
       objectReference: {fileID: 0}
     - target: {fileID: 8242393271152056524, guid: 163fa189c6c9ad649a267cac394dc0ff,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: Adjusticon
+      objectReference: {fileID: 0}
+    - target: {fileID: 8242393271152056524, guid: 163fa189c6c9ad649a267cac394dc0ff,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: VR_Koni.Magnifier.Zoomicon, Assembly-CSharp
+      value: VR_Koni.Magnifier.ZoomAdjustment, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8242393271152056524, guid: 163fa189c6c9ad649a267cac394dc0ff,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: VR_Koni.Magnifier.ZoomAdjustment, Assembly-CSharp
+      value: VR_Koni.Magnifier.Zoomicon, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8450954175895350381, guid: 163fa189c6c9ad649a267cac394dc0ff,
         type: 3}
