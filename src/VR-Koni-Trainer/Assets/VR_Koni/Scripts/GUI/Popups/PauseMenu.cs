@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Valve.VR;
 
 namespace VR_Koni.GUI.Popups
 {
@@ -11,7 +10,8 @@ namespace VR_Koni.GUI.Popups
         [SerializeField] private Button buttonBackToMainMenu;
         [SerializeField] private Slider sliderVolume;
 
-        private readonly SteamVR_Action_Boolean openMenuButton = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("default", "OpenPauseMenu");
+        //private readonly SteamVR_Action_Boolean openMenuButton = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("default", "OpenPauseMenu");
+        private bool openMenuButton = false;
 
         private void Start()
         {
@@ -29,7 +29,7 @@ namespace VR_Koni.GUI.Popups
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) || openMenuButton.state)
+            if (Input.GetKeyDown(KeyCode.Escape) || openMenuButton)
                 ShowMenu();
         }
     }

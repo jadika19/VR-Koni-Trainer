@@ -1,3 +1,4 @@
+/*
 using UnityEngine;
 using Valve.VR;
 using Valve.VR.InteractionSystem;
@@ -58,3 +59,4 @@ namespace VR_Koni.ElectroSnare
         }
     }
 }
+*/

@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Valve.VR;
-using Valve.VR.InteractionSystem;
 using VR_Koni.Audio;
 using VR_Koni.UserData;
 using Color = UnityEngine.Color;
@@ -30,17 +28,6 @@ namespace VR_Koni.ElectroSnare
         public static event Action<bool> onRayCastFire;
 
         // ===== ===== =====
-
-
-
-        // ===== SteamVR Input Actions =====
-
-        [NonSerialized]
-        public SteamVR_Action_Boolean actionWireBoolean = SteamVR_Input.GetAction<SteamVR_Action_Boolean>("elektroschlinge", "ActivateWire");
-
-        // ===== ===== =====
-
-
 
         // ===== Serialized Fields =====
 
@@ -121,9 +108,6 @@ namespace VR_Koni.ElectroSnare
         public List<Transform> leftRayCastList;
         [NonSerialized]
         public List<Transform> rightRayCastList;
-
-        // ref to interactable script component (SteamVR origin)
-        private Interactable interactable;
 
         private bool debugSurgery = false;
         private bool debugOver = false;
@@ -207,7 +191,6 @@ namespace VR_Koni.ElectroSnare
 
         // bool to manage if the wire is activate or not.
         // Could be made into state machine
-        private bool previousWireState = false;
         private bool isWireActive = false;
 
         // Value to keep track of the current cutting state
@@ -292,18 +275,12 @@ namespace VR_Koni.ElectroSnare
             // init raycasts and fill lists
             InitRayCasts();
 
-            // Fetch Interactable Component. Used to manage button inputs
-            interactable = GetComponent<Interactable>();
-
             kernelID = computeShader.FindKernel("CSMain");
         }
 
         // Update is called once per frame
         void Update()
         {
-            // call function to manage the wire state. This is in Update because it uses SteamVR input system
-            ManageWireState();
-
             MainActionLoop();
         }
 
@@ -439,12 +416,32 @@ namespace VR_Koni.ElectroSnare
         {
             debugSurgery = state;
             debugOver = !state;
+            SetActiveState(state);
+        }
+
+        /// <summary>
+        /// Method to manage the state of the wire (On or Off) via Interactable Events
+        /// </summary>
+        public void SetActiveState(bool state)
+        {
             isWireActive = state;
+            onWireStateChange?.Invoke(state);
+            if (state)
+            {
+                DataManager.Instance.OperationStart();
+                activeSlingSound.Play();
+            }
+            else
+            {
+                activeSlingSound.Stop();
+            }
         }
         
+        // TODO
         /// <summary>
         /// Method to manage the state of the wire (On or Off) via the SteamVR input System
         /// </summary>
+        /*
         private void ManageWireState()
         {
             if (interactable.attachedToHand)
@@ -497,6 +494,7 @@ namespace VR_Koni.ElectroSnare
                     activeSlingSound.Stop();
             }
         }
+        */
 
         /// <summary>
         /// STATE MACHINE Cutting State

@@ -1,3 +1,4 @@
+/*
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,6 +24,7 @@ public class MagnifierZoomAndFocus : MonoBehaviour
         interactable = GetComponent<Interactable>();
         controllerMovementInput = SteamVR_Input.GetAction<SteamVR_Action_Vector2>("Magnifier", "Zoom_and_Focus");
         */
+        /*
     }
 
     private void Start()
@@ -59,3 +61,4 @@ public class MagnifierZoomAndFocus : MonoBehaviour
         magnifierCam.fieldOfView = Mathf.Clamp(magnifierCam.fieldOfView, minFov, maxFoV);
     }
 }
+*/
