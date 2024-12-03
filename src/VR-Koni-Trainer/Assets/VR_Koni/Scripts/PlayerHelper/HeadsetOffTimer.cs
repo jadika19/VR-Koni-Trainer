@@ -1,6 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using Valve.VR.InteractionSystem;
 
 namespace VR_Koni.PlayerHelper
 {
@@ -11,16 +11,33 @@ namespace VR_Koni.PlayerHelper
 
         private float headsetOffTime;
 
+        private InputAction userPresence;
+
         private void OnEnable()
         {
-            Player.OnHeadsetRemoved += RemovedHeadset;
-            Player.OnHeadsetPutOn += PutOnHeadset;
+            userPresence = InputSystem.actions.FindAction("User Presence");
+            userPresence.started += OnUserPresenceChanged;
+            //Player.OnHeadsetRemoved += RemovedHeadset;
+            //Player.OnHeadsetPutOn += PutOnHeadset;
+        }
+
+        private void OnUserPresenceChanged(InputAction.CallbackContext callbackContext)
+        {
+            if (callbackContext.ReadValueAsButton() == true)
+            {
+                PutOnHeadset();
+            }
+            else
+            {
+                RemovedHeadset();
+            }
         }
 
         private void OnDisable()
         {
-            Player.OnHeadsetRemoved -= RemovedHeadset;
-            Player.OnHeadsetPutOn -= PutOnHeadset;
+            userPresence.started -= OnUserPresenceChanged;
+            //Player.OnHeadsetRemoved -= RemovedHeadset;
+            //Player.OnHeadsetPutOn -= PutOnHeadset;
         }
 
         private void PutOnHeadset()

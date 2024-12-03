@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using Valve.VR.InteractionSystem;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class FruitResetter : MonoBehaviour
 {
@@ -13,16 +13,9 @@ public class FruitResetter : MonoBehaviour
         // Save the original position and rotation
         originalPosition = transform.position;
         originalRotation = transform.rotation;
-
-        // Subscribe to the onDetachedFromHand event
-        var interactable = GetComponent<Interactable>();
-        if (interactable != null)
-        {
-            interactable.onDetachedFromHand += OnFruitReleased;
-        }
     }
 
-    private void OnFruitReleased(Hand hand)
+    public void OnFruitReleased()
     {
         StartCoroutine(ReturnToOriginalPosition());
     }
@@ -43,15 +36,5 @@ public class FruitResetter : MonoBehaviour
 
         transform.position = originalPosition;
         transform.rotation = originalRotation;
-    }
-
-    void OnDestroy()
-    {
-        // Unsubscribe
-        var interactable = GetComponent<Interactable>();
-        if (interactable != null)
-        {
-            interactable.onDetachedFromHand -= OnFruitReleased;
-        }
     }
 }

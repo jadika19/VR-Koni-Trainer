@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Valve.VR;
-using Valve.VR.InteractionSystem;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class FruitChecker : MonoBehaviour
 {
@@ -31,12 +31,6 @@ public class FruitChecker : MonoBehaviour
         fruit2.SetActive(false);
         fruit3.SetActive(false);
         fruit4.SetActive(false);
-
-        // Subscribe to events
-        SetupGrabEvents(fruit1);
-        SetupGrabEvents(fruit2);
-        SetupGrabEvents(fruit3);
-        SetupGrabEvents(fruit4);
     }
 
     void Update()
@@ -55,46 +49,9 @@ public class FruitChecker : MonoBehaviour
         }
     }
 
-    void OnDestroy()
+    public void OnFruitGrabbed(SelectEnterEventArgs args)
     {
-        // Unsubscribe from events
-        RemoveGrabEvents(fruit1);
-        RemoveGrabEvents(fruit2);
-        RemoveGrabEvents(fruit3);
-        RemoveGrabEvents(fruit4);
-    }
-
-    void SetupGrabEvents(GameObject fruit)
-    {
-        if (fruit != null)
-        {
-            var interactable = fruit.GetComponent<Interactable>();
-            if (interactable != null)
-            {
-                interactable.onAttachedToHand += OnFruitGrabbed;
-            }
-            else
-            {
-                Debug.LogWarning($"{fruit.name} does not have an Interactable component.");
-            }
-        }
-    }
-
-    void RemoveGrabEvents(GameObject fruit)
-    {
-        if (fruit != null)
-        {
-            var interactable = fruit.GetComponent<Interactable>();
-            if (interactable != null)
-            {
-                interactable.onAttachedToHand -= OnFruitGrabbed;
-            }
-        }
-    }
-
-    void OnFruitGrabbed(Hand hand)
-    {
-        GameObject grabbedObject = hand.currentAttachedObject;
+        GameObject grabbedObject = args.interactableObject.transform.gameObject;
 
         if (grabbedObject == fruit1)
         {

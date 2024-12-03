@@ -13,12 +13,10 @@ MonoBehaviour:
   m_Name: Localization-Assets-Shared
   m_EditorClassIdentifier: 
   m_GroupName: Localization-Assets-Shared
-  m_Data:
-    m_SerializedData: []
   m_GUID: 108a6d9b1f9d7d0459416130f4033f5b
   m_SerializeEntries:
-  - m_GUID: b7eab7bc761d3c84dbdaa32fe7f65689
-    m_Address: Assets/VR_Koni/Localization/Canvas2D Shared Data.asset
+  - m_GUID: 43d250f4c34d0604fad0b1c6e2fe2165
+    m_Address: Assets/VR_Koni/Localization/CanvasOverKoni Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -27,8 +25,8 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 43d250f4c34d0604fad0b1c6e2fe2165
-    m_Address: Assets/VR_Koni/Localization/CanvasOverKoni Shared Data.asset
+  - m_GUID: b7eab7bc761d3c84dbdaa32fe7f65689
+    m_Address: Assets/VR_Koni/Localization/Canvas2D Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

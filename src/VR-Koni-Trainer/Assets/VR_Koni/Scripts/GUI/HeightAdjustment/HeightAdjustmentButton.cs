@@ -1,4 +1,5 @@
 using System;
+using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -20,7 +21,19 @@ namespace VR_Koni.GUI.HeightAdjustment
             foreach (GameObject obj in gameObjectsToMove)
             {
                 Vector3 dirVec = direction == "up" ? Vector3.up : Vector3.down;
-                obj.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
+                if (tagToMove == "Player")
+                {
+                    CharacterController charController = obj.GetComponent<CharacterController>();
+                    GameObject cameraOffset = obj.GetNamedChild("Camera Offset");
+
+                    charController.height += (speed * Time.deltaTime * 1);
+                    charController.center = new Vector3(charController.center.x, charController.center.y - charController.height / 2, charController.center.z);
+                    cameraOffset.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
+                }
+                else
+                {
+                    obj.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
+                }
             }
         }
 

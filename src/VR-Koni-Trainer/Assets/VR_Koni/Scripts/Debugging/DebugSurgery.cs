@@ -2,7 +2,6 @@ using System.Collections;
 using EditorCools;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Valve.VR.InteractionSystem.Sample;
 using VR_Koni.ElectroSnare;
 using VR_Koni.UserData;
 
@@ -123,7 +122,7 @@ namespace VR_Koni.Debugging
         private void PrepareSnareForDebug()
         {
             // Make the snare controllable by this script
-            snare.GetComponent<LockToPoint>().enabled = false;
+            snare.GetComponent<MoveToPoint>().enabled = false;
             // ignore physics
             // ToDo: for the simulation of failure surgeries it might be necessary to enable physics
             snareRigidbody.isKinematic = true;
@@ -133,7 +132,7 @@ namespace VR_Koni.Debugging
         {
             snare.SetDebugWireState(false);
             snareRigidbody.isKinematic = false;   
-            snare.GetComponent<LockToPoint>().enabled = true;
+            snare.GetComponent<MoveToPoint>().enabled = true;
         }
     }
 }
