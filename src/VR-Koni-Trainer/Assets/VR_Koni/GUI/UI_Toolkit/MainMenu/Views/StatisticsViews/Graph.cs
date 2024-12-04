@@ -11,7 +11,7 @@ namespace MyUILibrary
         private List<Vector2> dataPoints = new List<Vector2>();
         // Adjusted min/max for your data
         public float xMin = 0, xMax = 12, yMin = 0, yMax = 20; 
-        private string xAxisLabel = "Time";
+        private string xAxisLabel = "TimeOOOOOO";
         private string yAxisLabel = "Depth";
         
         
@@ -28,7 +28,6 @@ namespace MyUILibrary
             // Set styles for labels
             xLabel.AddToClassList("x-axis-label");
             yLabel.AddToClassList("y-axis-label");
-            
             // Add Labels to Graph
             Add(xLabel);
             Add(yLabel);

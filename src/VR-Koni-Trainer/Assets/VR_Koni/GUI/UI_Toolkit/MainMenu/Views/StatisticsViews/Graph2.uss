@@ -9,11 +9,11 @@
 }
 
 .x-axis-label {
-    
-    left: 46%;    /* Center horizontally */
+    position: absolute;
+    left: 0%;    /* Center horizontally */
     top: 110%;     /* Adjusts to be near the bottom */
     /*transform: translate(-50%, -50%);  Center label exactly at 50% position */
-    color: black;
+    color: red;
     font-size: 14px;
 }
 

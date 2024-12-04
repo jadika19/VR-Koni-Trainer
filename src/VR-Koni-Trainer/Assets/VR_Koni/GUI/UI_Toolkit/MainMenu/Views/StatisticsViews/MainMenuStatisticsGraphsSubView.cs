@@ -26,6 +26,18 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             VisualElement winLossGraphContainer = scrollViewElement.Q<VisualElement>("WinLossPieChartContainer");
             VisualElement pointsGraphContainer = scrollViewElement.Q<VisualElement>("PointsPieChartContainer");
             
+            Label label1 = winLossGraphContainer.Q<Label>("label1WinLoss");
+            Label label2 = winLossGraphContainer.Q<Label>("label2WinLoss");
+            label1.text = "Wins";
+            label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
+            label1.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
+            label1.style.top = new StyleLength(new Length(30, LengthUnit.Percent));
+            
+            label2.text = "Losses";
+            label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
+            label2.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
+            label2.style.top = new StyleLength(new Length(40, LengthUnit.Percent));
+            
             MyUILibrary.Graph depthGraph = SetupDepthChart();
             // Add the graph to the root visual element
             depthGraphContainer.Add(depthGraph);
@@ -39,8 +51,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             PieChart pieChart = new()
             {
                 style = {
-                    left = new StyleLength(new Length(30, LengthUnit.Percent)), // Setze Breite auf 50%,
-                    top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf 50%,
+                    left = new StyleLength(new Length(30, LengthUnit.Percent)), // Setze Breite auf 30%,
+                    top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf -85%,
                 }
             };
             winLossGraphContainer.Add(pieChart);
@@ -49,8 +61,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             PieChartLLETZ pieChartLLETZ = new()
             {
                 style = {
-                    left = new StyleLength(new Length(30, LengthUnit.Percent)), // Setze Breite auf 50%,
-                    top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf 50%,
+                    left = new StyleLength(new Length(30, LengthUnit.Percent)), // Setze Breite auf 30%,
+                    top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf -85%,
                 }
             };
             pointsGraphContainer.Add(pieChartLLETZ);
@@ -62,6 +74,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         
             MyUILibrary.Graph depthGraph;
             DataPoints<Tuple<float, float>> dp = new();
+            //Ggf. die Werte von s.CuttingData auslesen und dann einen Trennwert mit dp.AddDataPoint(new Tuple<float,float>>(9999f,9999f)); erstellen
+            //Dann in Graph.cs Klasse gucken ob der Schwellwert erreicht wurde und dann die Farbe wechseln und neue Linie zeichnen
             dp.AddDataPoint(new Tuple<float, float>(0f, 0f));
             dp.AddDataPoint(new Tuple<float, float>(1f, 1f));
             dp.AddDataPoint(new Tuple<float, float>(2f, 2f));
