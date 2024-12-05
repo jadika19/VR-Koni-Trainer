@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Graph;
@@ -168,13 +169,18 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 
             };
             Debug.LogWarning(surgeries2.Count);
-            foreach (var s in surgeries2)
+            
+            if (surgeries2.Any())
             {
+                Surgery s = surgeries2.Last();
                 //dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
-                Debug.LogWarning(s.CuttingData.Count);
-        
             }
-        
+            else
+            {
+                Debug.LogWarning("The list 'surgeries2' is empty. No Surgery can be accessed.");
+            }
+            
+            
             IReadOnlyCollection<Tuple<float, float>> readOnlyDataPoints = null;
             if (dp.GetDataPointsAsReadOnly().Count >= 1)
             {
