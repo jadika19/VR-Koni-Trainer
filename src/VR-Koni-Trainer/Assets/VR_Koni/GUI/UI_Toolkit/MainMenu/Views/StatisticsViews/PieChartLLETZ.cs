@@ -64,7 +64,7 @@ public class PieChartLLETZ : VisualElement
             float parentHeight = parent.resolvedStyle.height;
 
             // Set radius to 40% of the smaller dimension
-            m_Radius = Mathf.Min(parentWidth, parentHeight) * 0.4f;
+            m_Radius = Mathf.Min(parentWidth, parentHeight) * 0.35f;
             MarkDirtyRepaint();
         }
     }

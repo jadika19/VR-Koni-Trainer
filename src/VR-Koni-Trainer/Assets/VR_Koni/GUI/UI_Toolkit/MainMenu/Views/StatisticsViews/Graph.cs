@@ -11,7 +11,7 @@ namespace MyUILibrary
         private List<Vector2> dataPoints = new List<Vector2>();
         // Adjusted min/max for your data
         public float xMin = 0, xMax = 12, yMin = 0, yMax = 20; 
-        private string xAxisLabel = "TimeOOOOOO";
+        private string xAxisLabel = "Time";
         private string yAxisLabel = "Depth";
         
         
@@ -22,12 +22,22 @@ namespace MyUILibrary
             generateVisualContent += GenerateVisualContent;
 
             // Create Labels for Axes
-            var xLabel = new Label(xAxisLabel);
-            var yLabel = new Label(yAxisLabel);
+            Label xLabel = new Label(xAxisLabel);
+            Label yLabel = new Label(yAxisLabel);
+            
+            xLabel.style.left = new StyleLength(new Length(0, LengthUnit.Percent));
+            xLabel.style.top = new StyleLength(new Length(115, LengthUnit.Percent));
+            xLabel.style.fontSize = 18;
+            
+            yLabel.style.left = new StyleLength(new Length(-30, LengthUnit.Percent));
+            yLabel.style.top = new StyleLength(new Length(80, LengthUnit.Percent));
+            yLabel.style.fontSize = 18;
+            
+            
 
             // Set styles for labels
-            xLabel.AddToClassList("x-axis-label");
-            yLabel.AddToClassList("y-axis-label");
+            //xLabel.AddToClassList("x-axis-label");
+            //yLabel.AddToClassList("y-axis-label");
             // Add Labels to Graph
             Add(xLabel);
             Add(yLabel);
@@ -90,7 +100,7 @@ namespace MyUILibrary
             painter.Stroke();
 
             // Draw the Y-axis (vertical line on the left)
-            painter.strokeColor = Color.black;
+            painter.strokeColor = Color.white;
             painter.lineWidth = 2.0f;
             painter.BeginPath();
             
@@ -116,8 +126,8 @@ namespace MyUILibrary
             painter.Stroke();
             
             // Set a default font size and color
-            float fontSize = 12f;          // Customize as needed
-            Color fontColor = Color.black;  // Customize as needed
+            float fontSize = 14f;          // Customize as needed
+            Color fontColor = Color.white;  // Customize as needed
 
             for (var p = 0; p <= xMax; p++)
             {

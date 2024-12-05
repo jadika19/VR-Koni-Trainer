@@ -25,18 +25,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             VisualElement velocityGraphContainer = scrollViewElement.Q<VisualElement>("velocityGraphContainer");
             VisualElement winLossGraphContainer = scrollViewElement.Q<VisualElement>("WinLossPieChartContainer");
             VisualElement pointsGraphContainer = scrollViewElement.Q<VisualElement>("PointsPieChartContainer");
+
+            setUpLabelsDepthContainer(depthGraphContainer);
+            setUpLabelsWinLossContainer(winLossGraphContainer);
+            setUpLabelsPointsContainer(pointsGraphContainer);
             
-            Label label1 = winLossGraphContainer.Q<Label>("label1WinLoss");
-            Label label2 = winLossGraphContainer.Q<Label>("label2WinLoss");
-            label1.text = "Wins";
-            label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
-            label1.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
-            label1.style.top = new StyleLength(new Length(30, LengthUnit.Percent));
             
-            label2.text = "Losses";
-            label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
-            label2.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
-            label2.style.top = new StyleLength(new Length(40, LengthUnit.Percent));
             
             MyUILibrary.Graph depthGraph = SetupDepthChart();
             // Add the graph to the root visual element
@@ -51,7 +45,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             PieChart pieChart = new()
             {
                 style = {
-                    left = new StyleLength(new Length(30, LengthUnit.Percent)), // Setze Breite auf 30%,
+                    left = new StyleLength(new Length(40, LengthUnit.Percent)), // Setze Breite auf 30%,
                     top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf -85%,
                 }
             };
@@ -61,13 +55,72 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             PieChartLLETZ pieChartLLETZ = new()
             {
                 style = {
-                    left = new StyleLength(new Length(30, LengthUnit.Percent)), // Setze Breite auf 30%,
+                    left = new StyleLength(new Length(40, LengthUnit.Percent)), // Setze Breite auf 30%,
                     top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf -85%,
                 }
             };
             pointsGraphContainer.Add(pieChartLLETZ);
             
          }
+
+        public void setUpLabelsDepthContainer(VisualElement container)
+        {
+            Label label1 = container.Q<Label>("label1Depth");
+            label1.text = "Letzter Versuch";
+            label1.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
+            label1.style.fontSize = 18;
+            label1.style.left = new StyleLength(new Length(0, LengthUnit.Percent));
+            label1.style.top = new StyleLength(new Length(35, LengthUnit.Percent));
+            
+            Label label2 = container.Q<Label>("label2Depth");
+            label2.text = "Idealer Graph";
+            label2.style.color = new StyleColor(new Color(255f / 255f, 0f / 255f, 0f / 255f, 255f / 255f));
+            label2.style.fontSize = 18;
+            label2.style.left = new StyleLength(new Length(0, LengthUnit.Percent));
+            label2.style.top = new StyleLength(new Length(35, LengthUnit.Percent));
+        }
+
+        public void setUpLabelsWinLossContainer(VisualElement container)
+        {
+            Label label1 = container.Q<Label>("label1WinLoss");
+            label1.text = "Wins";
+            label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
+            label1.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
+            label1.style.top = new StyleLength(new Length(30, LengthUnit.Percent));
+            
+            Label label2 = container.Q<Label>("label2WinLoss");
+            label2.text = "Losses";
+            label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
+            label2.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
+            label2.style.top = new StyleLength(new Length(40, LengthUnit.Percent));
+        }
+
+        public void setUpLabelsPointsContainer(VisualElement container)
+        {
+            Label label1 = container.Q<Label>("label1Points");
+            label1.text = "Weniger als 4 Punkte";
+            label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
+            label1.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
+            label1.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
+            
+            Label label2 = container.Q<Label>("label2Points");
+            label2.text = "Zwischen 4 bis 6 Punkten";
+            label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
+            label2.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
+            label2.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
+            
+            Label label3 = container.Q<Label>("label3Points");
+            label3.text = "Zwischen 6 bis 8 Punkten";
+            label3.style.color = new StyleColor(new Color(100f / 255f, 120f / 255f, 255f / 255f, 255f / 255f));
+            label3.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
+            label3.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
+            
+            Label label4 = container.Q<Label>("label4Points");
+            label4.text = "Über 8 Punkten";
+            label4.style.color = new StyleColor(new Color(250f / 255f, 120f / 255f, 200f / 255f, 255f / 255f));
+            label4.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
+            label4.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
+        }
         
         private MyUILibrary.Graph SetupDepthChart()
         {
@@ -79,7 +132,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             dp.AddDataPoint(new Tuple<float, float>(0f, 0f));
             dp.AddDataPoint(new Tuple<float, float>(1f, 1f));
             dp.AddDataPoint(new Tuple<float, float>(2f, 2f));
-            dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
+            dp.AddDataPoint(new Tuple<float, float>(3f, 4f));
+            dp.AddDataPoint(new Tuple<float, float>(4f, 4f));
+            dp.AddDataPoint(new Tuple<float, float>(5f, 5f));
+            dp.AddDataPoint(new Tuple<float, float>(6f, 4f));
+            dp.AddDataPoint(new Tuple<float, float>(7f, 4f));
+            dp.AddDataPoint(new Tuple<float, float>(8f, 2f));
+            dp.AddDataPoint(new Tuple<float, float>(9f, 1f));
+            dp.AddDataPoint(new Tuple<float, float>(10f, 0f));
             
             
             List<Surgery> surgeries2 = new();
@@ -100,10 +160,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 
                 style = {
                     position = Position.Absolute,
-                    left = new StyleLength(new Length(15, LengthUnit.Percent)), // Setze Breite auf 50%,
-                    top = new StyleLength(new Length(10, LengthUnit.Percent)), // Setze Breite auf 50%,
-                    width = new StyleLength(new Length(70, LengthUnit.Percent)), // Setze Breite auf 50%
-                    height = new StyleLength(new Length(70, LengthUnit.Percent)) // Setze Höhe auf 50%
+                    left = new StyleLength(new Length(25, LengthUnit.Percent)), // Setze Breite auf 50%,
+                    top = new StyleLength(new Length(11, LengthUnit.Percent)), // Setze Breite auf 50%,
+                    width = new StyleLength(new Length(65, LengthUnit.Percent)), // Setze Breite auf 50%
+                    height = new StyleLength(new Length(65, LengthUnit.Percent)) // Setze Höhe auf 50%
                 }
                 
             };
@@ -141,9 +201,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 
     MyUILibrary.Graph velocityGraph;
     DataPoints<Tuple<float, float>> dp = new();
-    dp.AddDataPoint(new Tuple<float, float>(0f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(1f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(2f, 3f));
+    dp.AddDataPoint(new Tuple<float, float>(6f, 3f));
+    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
+    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
+    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
+    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
+    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
     dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
     
     
