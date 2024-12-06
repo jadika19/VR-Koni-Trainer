@@ -4,52 +4,40 @@ namespace VR_Koni.Magnifier
 {
     public class HeadTriggerDetection : MonoBehaviour
     {
-        public GameObject planeDisplay; 
-        public GameObject kolposkop; 
-        public GameObject schlinge;
-        public Camera kolposkopCamera;
+        [SerializeField] private Camera playerCamera;
+        [SerializeField] private Camera colposcopeCamera;
+        
         private void Start()
         {
-            planeDisplay.SetActive(false);
-            kolposkopCamera.enabled = false;
+            colposcopeCamera.enabled = false;
         }
-        private void ToggleRenderers(GameObject target, bool state)
-        {
-            Renderer[] renderers = target.GetComponentsInChildren<Renderer>();
-            foreach (Renderer objektrender in renderers)
-            {
-                objektrender.enabled = state;
-            }
-        }
+
         private void OnTriggerEnter(Collider other)
         {
-           
-            if (other.gameObject.name=="HeadCollider")
-                SwitchToMicroscopeView();
+            if (other.gameObject.name == "HeadCollider")
+            {
+                SwitchToColposcopeView();
+            }
         }
         private void OnTriggerExit(Collider other)
         {
-            if (other.gameObject.name=="HeadCollider")
+            if (other.gameObject.name == "HeadCollider")
+            {
                 SwitchToMainView();
+            }
         }
         
-        private void SwitchToMicroscopeView()
+        private void SwitchToColposcopeView()
         {
-            kolposkopCamera.enabled = true;
-            planeDisplay.SetActive(true);
-            ToggleRenderers(kolposkop, false);
-            if (schlinge.gameObject.transform.position.x < planeDisplay.gameObject.transform.position.x)
-                ToggleRenderers(schlinge, false);
-            else
-                ToggleRenderers(schlinge, true);
+            colposcopeCamera.GetComponent<ZoomAdjustment>()?.PrepareForSwitch();
+            colposcopeCamera.enabled = true;
+            playerCamera.enabled = false;
         }
         
         private void SwitchToMainView()  
         {
-            ToggleRenderers(kolposkop, true);
-            ToggleRenderers(schlinge, true);
-            planeDisplay.SetActive(false);
-            kolposkopCamera.enabled = false;
+            playerCamera.enabled = true;
+            colposcopeCamera.enabled = false;
         }
     }
 }
