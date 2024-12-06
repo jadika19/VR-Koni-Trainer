@@ -173,7 +173,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             if (surgeries2.Any())
             {
                 Surgery s = surgeries2.Last();
-                //dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
+                dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
             }
             else
             {
@@ -244,7 +244,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     Debug.LogWarning(surgeries2.Count);
     foreach (var s in surgeries2)
     {
-        //dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
+        dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
         Debug.LogWarning(s.CuttingData.Count);
 
     }
