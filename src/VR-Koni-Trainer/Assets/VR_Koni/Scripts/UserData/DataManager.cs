@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.IO;
+using System.Text;
 using System.Linq;
 using JetBrains.Annotations;
 using Mono.Data.Sqlite;
@@ -65,8 +66,10 @@ namespace VR_Koni.UserData
             if (instance == null)
             {
                 instance = new DataManager();
+                //if the koni.sqlite file is missing, then instantiate the database structure using crebas.sql
                 if (!File.Exists(GetDbPath()))
                 {
+                    Debug.LogWarning($"File {GetDbPath()} not found!");
                     string crebas = Resources.Load<TextAsset>("crebas.sql").text;
                     IDbConnection con = instance.OpenConnection();
                     ExecuteQuery(con, crebas);
@@ -85,6 +88,7 @@ namespace VR_Koni.UserData
 
             return Application.persistentDataPath;
         }
+        
         // TODO: think of a better solution for this mess
         private IDbConnection OpenConnection(string dbPath="")
         {
@@ -117,12 +121,12 @@ namespace VR_Koni.UserData
 
         /// <summary>
         /// <c>CreateUser</c> creates a new User into the DataBase.
-        /// If the username is already in use, <c>CreateUser</c> returns false.
+        /// Returns <see langword="false"/> if the username is already in use.
         /// </summary>
         /// <param name="username">Username of the new User</param>
-        /// <param name="password">Password (not encrypted) of the new User</param>
-        /// <returns>If a new User is created, true is returned. If the new User can't be created,
-        /// either due to a DataBase failure or an invalid input, false is returned</returns>
+        /// <param name="password">Password (unencrypted) of the new User</param>
+        /// <returns><see langword="true "/> if a new User is created, <see langword="false"/> if the new User can't be created,
+        /// either due to a DataBase failure or an invalid input.</returns>
         public bool CreateUser(string username, string password)
         {
             //TODO: check if username is valid and currently unused. If success write User in the DataBase and return User as Object
@@ -132,7 +136,7 @@ namespace VR_Koni.UserData
             {
                 IDbConnection con = OpenConnection();
 
-                ExecuteQuery(con, $@"
+                _ = ExecuteQuery(con, $@"
                 INSERT INTO user (username, password, privilege)
                 VALUES ('{new SecureString(username)}', '{new SecureString(password)}', {(int)User.UserPrivileges.Participant});
             ");
@@ -205,12 +209,19 @@ namespace VR_Koni.UserData
 
             while (result.Read())
             {
-                string name = useDBName ? result.GetString(0) : CurrentUser.Clearname;
-                surgeryList.Add(
-                                new Surgery(name, result.GetFloat(1), result.GetInt16(2),
-                                            result.GetFloat(3), result.GetFloat(4), result.GetFloat(5),
-                                            DateTime.Parse(result.GetString(6)), result.GetInt16(7), result.GetString(8), result.GetInt16(9))
-                               );
+                string name = useDBName ? result.GetString(0) : CurrentUser?.Clearname;
+                surgeryList.Add(new Surgery(username:name, 
+                                            depth:result.GetFloat(1), 
+                                            lletz:result.GetInt32(2), 
+                                            contactTime:result.GetFloat(3), 
+                                            volume:result.GetFloat(4), 
+                                            operationTime:result.GetFloat(5),
+                                            date:DateTime.ParseExact(result.GetString(6), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture), 
+                                            numOfCuts:result.GetInt16(7), 
+                                            serializedGameObject:result.GetString(8), 
+                                            imagePath:result.GetString(9),
+                                            surgeryId:result.GetInt16(10) 
+                                            ));
             }
 
             CloseConnection(con);
@@ -225,7 +236,7 @@ namespace VR_Koni.UserData
             List<Surgery> surgeries = FetchSurgeries($@"
                 SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
-                WHERE surgery.username = '{CurrentUser.Username}'
+                WHERE surgery.username = '{CurrentUser.Clearname}'
                 ORDER BY operationdate ASC;
             ");
 
@@ -290,39 +301,78 @@ namespace VR_Koni.UserData
         }
 
         /// <summary>
-        /// <c>WriteCurrentUser</c> writes all (new) data of the User into the DataBase. This includes all Surgeries a user did!
-        /// The data that needs to be written is detected using the "needsUpdate"-flag.
+        /// <see cref="WriteCurrentUser"/> writes new data of the User into the DataBase.
+        /// This includes all Surgeries that the user did.
+        /// The data that needs to be written is detected using the <see cref="Surgery.NeedsUpdate"/> flag.
         /// </summary>
-        /// <returns>true if update succeed, false if not</returns>
+        /// <returns><see langword="true"/> if update succeeded, <see langword="false"/> otherwise.</returns>
+        /// <exception cref="SqliteException"></exception>
         public bool WriteCurrentUser()
         {
             if (CurrentUser == null || CurrentUser.Privileges == User.UserPrivileges.Guest || !CurrentUser.NeedSurgeryUpdate())
-                return false;
-
-
-            foreach(Surgery s in CurrentUser.Surgeries.Where(x=> x.NeedsUpdate))
             {
-
-                try
-                {
-                    string query = $@"INSERT INTO surgery ({Surgery.SQLDepthHeader()}) VALUES ";
-                    query += s.ToSQLTuple();
-                    query += ";";
-
-                    Debug.Log(query);
-
-                    IDbConnection con = OpenConnection();
-                    ExecuteQuery(con, query);
-                    CloseConnection(con);
-
-                    s.NeedsUpdate = false;
-                }
-                catch (SqliteException e)
-                {
-                    Debug.LogError(e.Message);
-                }
+                Debug.Log($"{nameof(WriteCurrentUser)}: Skipping insertion of data for the current user " +
+                          $"to the DB User Status: {CurrentUser?.Privileges} with {nameof(CurrentUser.NeedSurgeryUpdate)}: " +
+                          $"{CurrentUser?.NeedSurgeryUpdate()}");
+                return false;
             }
 
+            foreach (Surgery surgery in CurrentUser.Surgeries.Where(x => x.NeedsUpdate))
+            {
+                IDbConnection con = OpenConnection();
+                try
+                {
+                    const string QUERY = @"
+                    INSERT INTO surgery 
+                        (username, 
+                         operationdate,
+                         depth, lletz, 
+                         contacttime, 
+                         operationtime,
+                         volume, 
+                         numofcuts,
+                         depthdata, 
+                         meshdata, 
+                         imagePath)
+                    VALUES
+                        (@username, 
+                         @operationdate, 
+                         @depth, @lletz,
+                         @contacttime,
+                         @operationtime,
+                         @volume,
+                         @numofcuts,
+                         @depthdata,
+                         @meshdata,
+                         @imagePath)";
+
+                    using IDbCommand cmd = con.CreateCommand();
+                    cmd.CommandText = QUERY;
+
+                    //add params using the ToSqlTuple method for the values
+                    ICollection<IDbDataParameter> parameters = surgery.GetSqlParameters(); 
+                    foreach (IDbDataParameter param in parameters)
+                    {
+                        cmd.Parameters.Add(param);
+                    }
+
+                    cmd.ExecuteNonQuery();
+                    //since we updated the surgery, it no longer needs an update
+                    surgery.NeedsUpdate = false;
+                }
+                catch (Exception ex) when (ex is SqliteException)
+                {
+                    Debug.LogError(ex.Message);
+                }
+                finally
+                {
+                    //ensure the connection is closed, no matter what
+                    if (con != null)
+                    {
+                        CloseConnection(con);
+                    }
+                }
+            }
             return true;
         }
 
@@ -330,16 +380,17 @@ namespace VR_Koni.UserData
         {
             IDbConnection con = OpenConnection();
             IDataReader result = ExecuteQuery(con, $@"
-            SELECT depthdata
-            FROM surgery
-            WHERE surgery.surgeryid = {surgeryId};
-        ");
+                SELECT depthdata
+                FROM surgery
+                WHERE surgery.surgeryid = {surgeryId};
+            ");
 
             return result.Read() ? result.GetString(0) : "";
         }
 
         /// <summary>
-        /// <c>GetAllUsers</c> get all Users from the DataBase. This functionality is only available for Users with admin-privileges!
+        /// <c>GetAllUsers</c> get all Users from the DataBase. This functionality is only available for Users with
+        /// <see cref="User.UserPrivileges.Admin"/> privileges.
         /// </summary>
         /// <returns>Returns List of Users. If none is found, the returned List is empty.
         /// Calling the function without having admin-privileges returns null</returns>
@@ -347,7 +398,10 @@ namespace VR_Koni.UserData
         public List<User> GetAllUsers()
         {
             if (CurrentUser?.Privileges != User.UserPrivileges.Admin)
+            {
+                Debug.Log($"{nameof(GetAllUsers)}: You are not an admin, hence cannot access all users data. Privilege:{CurrentUser?.Privileges}");
                 return null;
+            }
 
             //TODO: get all Users from the DataBase
             List<User> userList = new();
@@ -382,7 +436,7 @@ namespace VR_Koni.UserData
                 ? FetchSurgeries($@"
                 SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
-                ORDER BY username;", true)
+                ORDER BY username;")
                 : null;
         }
 
