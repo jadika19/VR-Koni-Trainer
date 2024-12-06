@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using NUnit.Framework.Internal;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
@@ -28,12 +29,26 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             imageFullscreenButton = rootElement.Q<Button>("CutoutImageFullscreenButton");
             graphFullscreenButton = rootElement.Q<Button>("CutoutGraphFullscreenButton");
 
-            if (DataManager.Instance != null &&
-                DataManager.Instance.CurrentUser?.Surgeries != null &&
-                DataManager.Instance.CurrentUser.Surgeries.Any())
+            if (DataManager.Instance == null)
+            {
+                Debug.LogError("Instance is null");
+                return;
+            }
+
+            if (DataManager.Instance.CurrentUser?.Surgeries == null)
+            {
+                Debug.LogError("Surgeries is null");
+                return;
+            }
+
+            if(DataManager.Instance.CurrentUser.Surgeries.Any())
+            {
                 FillSummary(DataManager.Instance.CurrentUser.Surgeries.Last());
+            }
             else
+            {
                 summaryRightSide.text = "Es existiert kein Versuch der hier\ndargestellt werden könnte.";
+            }
         }
 
         public void SubscribeToEvents()

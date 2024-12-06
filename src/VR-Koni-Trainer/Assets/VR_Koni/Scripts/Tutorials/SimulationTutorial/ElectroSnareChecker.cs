@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-using Valve.VR.InteractionSystem;
 
 namespace VR_Koni.Tutorials
 {
@@ -18,51 +17,21 @@ namespace VR_Koni.Tutorials
             Debug.Log("Electro Snare Checker Start");
             nextButtonTask2_1.gameObject.SetActive(false);
             nextButtonTask2_2.gameObject.SetActive(false);
-            SetupEvents(electroSnare);
         }
 
-        private void OnDestroy()
+        public void SetSelectedState(bool state)
         {
-            RemoveEvents(electroSnare);
-        }
-
-        private void SetupEvents(GameObject snare)
-        {
-            Debug.Log("Setting up events");
-            if (snare != null)
+            if (state == true)
             {
-                var interactable = snare.GetComponent<Interactable>();
-                if (interactable != null)
-                {
-                    Debug.Log("registering events");
-                    interactable.onAttachedToHand += OnSnareGrabbed;
-                    interactable.onDetachedFromHand += OnSnareReleased;
-                }
-                else
-                {
-                    Debug.LogWarning($"{snare.name} does not have an Interactable component.");
-                }
+                OnSnareGrabbed();
             }
             else
             {
-                Debug.LogWarning("Electro Snare not found.");
-            }
-        }
-
-        private void RemoveEvents(GameObject snare)
-        {
-            if (snare != null)
-            {
-                var interactable = snare.GetComponent<Interactable>();
-                if (interactable != null)
-                {
-                    interactable.onAttachedToHand -= OnSnareGrabbed;
-                    interactable.onDetachedFromHand -= OnSnareReleased;
-                }
+                OnSnareReleased();
             }
         }
         
-        private void OnSnareGrabbed(Hand hand)
+        private void OnSnareGrabbed()
         {
             if (IsTask2_1Active())
             {
@@ -71,7 +40,7 @@ namespace VR_Koni.Tutorials
             }
         }
         
-        private void OnSnareReleased(Hand hand)
+        private void OnSnareReleased()
         {
             if (IsTask2_2Active())
             {

@@ -7,7 +7,6 @@ using UnityEngine;
 using Game.Utils.Math;
 using Game.Utils.Triangulation;
 using UnityEngine.Serialization;
-using Valve.VR;
 using VR_Koni.ElectroSnare;
 
 using Unity.Profiling;
@@ -113,7 +112,7 @@ public class CuttingAndGeneration : MonoBehaviour
 
     [SerializeReference] public GameObject objectToDestroy;
 
-    [SerializeField] public SteamVR_ActionSet actionToSet;
+    //[SerializeField] public SteamVR_ActionSet actionToSet;
     
     // ===== Profiling =====
     private bool mainCoroutineFinished = false;
