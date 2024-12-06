@@ -71,3 +71,12 @@
 - 11:45 Break
 - 12:00 Merge, work on issues
 - 13:30 End
+
+## 2024-12-10 Visit Würzburg
+
+## 2024-12-11
+- 10:15 Report Würzburg
+- 10:45 Presentation Localization Chatchai
+- 11:10 Retro
+- 12:10 Break
+- 12:25 Sprint Planning
