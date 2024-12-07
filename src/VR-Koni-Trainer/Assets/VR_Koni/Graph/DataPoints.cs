@@ -4,6 +4,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace VR_Koni.Graph
 {
@@ -61,6 +62,9 @@ namespace VR_Koni.Graph
                     AddItemToDataPoints(item);
                 }
             }
+            
+            //finally we have all the points, now let's translate the X values to the origin so the graph starts from origin.
+            StartXFromZero(ref dataPoints);
         }
 
         /// <summary>
@@ -115,7 +119,67 @@ namespace VR_Koni.Graph
                 //throw;
             }
         }
+        
+        /// <summary>
+        /// <see cref="StartXFromZero"/> cleans and translates the data to the x-origin based on X/Item1 values (time).
+        /// Sorts the collection by X values and adjusts X values by subtracting the first X value.
+        /// This is done because the time is calculated using <see cref="Time.time"/> in Unity, which may be useful for
+        /// other applications, but for us as graph drawers, we want it to look like the time always started from 0.
+        /// This translation will not affect the meaning of the original data, because we are just 'shifting' the value
+        /// and not really changing the meaning behind it.
+        /// </summary>
+        /// <param name="container"> The container where the Translation is to be performed</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        /// <exception cref="NotSupportedException"></exception>
+        /// <exception cref="Exception">General unforeseen exceptions.</exception>
+        public static void StartXFromZero(ref ICollection<T> container)
+        {
+            if (container == null || container.Count == 0)
+            {
+                throw new ArgumentNullException(nameof(container),
+                                                $"Container cannot be null or empty Count:{container?.Count}.");
+            }
 
+            //sort for safety since time is a continuous value, it should also look like it's continuous in the graph.
+            //cant use our GetDataPointsSortedBy since it makes sense to leave this method static
+            List<T> sortedPoints = container.Where(point => point != null).OrderBy(GetTime).Skip(1).ToList();
+            if (container.Count != sortedPoints.Count)
+            {
+                Debug.LogWarning($"{nameof(StartXFromZero)}: {container.Count - sortedPoints.Count} point(s) were removed.");
+            }
+            
+            float originTime = GetTime(sortedPoints.First());
+            Debug.Log("TEst");
+            //clear the current contents from the container so we can refresh the contents
+            container.Clear();
+            Debug.Log("test2");
+            foreach (T point in sortedPoints)
+            {
+                container.Add(TranslatePoint(point, originTime));
+            }
+            Debug.Log("test3");
+        }
+        
+        /// <summary>
+        /// Helper for <see cref="StartXFromZero"/>.
+        /// Translates a point to the left using <paramref name="originTime"/>
+        /// </summary>
+        /// <param name="point"></param>
+        /// <param name="originTime"></param>
+        /// <returns></returns>
+        /// <exception cref="NotSupportedException"></exception>
+        private static T TranslatePoint(T point, float originTime)
+        {
+            return point switch
+            {
+                System.Numerics.Vector2 v2 => (T)(object)new System.Numerics.Vector2(v2.X - originTime, v2.Y),
+                System.Numerics.Vector3 v3 => (T)(object)new System.Numerics.Vector3(v3.X - originTime, v3.Y, v3.Z),
+                Tuple<float, float> t2 => (T)(object)Tuple.Create(t2.Item1 - originTime, t2.Item2),
+                Tuple<float, float, float> t3 => (T)(object)Tuple.Create(t3.Item1 - originTime, t3.Item2, t3.Item3),
+                _ => throw new NotSupportedException($"{nameof(StartXFromZero)}: Currently unsupported type: {typeof(T)}."),
+            };
+        }
+        
 #endregion
 
         /// <summary>
@@ -380,7 +444,7 @@ namespace VR_Koni.Graph
                         dataPoints.GetMinMax(p => p is Tuple<float, float, float> tuple 
                                                  ? tuple.Item1 
                                                  : throw new InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
-                    _ => throw new NotSupportedException($"{nameof(GetMinMaxY)}: Type {typeof(T)} is not supported.")
+                    _ => throw new NotSupportedException($"{nameof(GetMinMaxX)}: Type {typeof(T)} is not supported.")
                 };
             }
             catch (Exception ex) when (ex is InvalidCastException)
@@ -416,19 +480,19 @@ namespace VR_Koni.Graph
                 {
                     DataPoints<System.Numerics.Vector2> =>
                         dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec 
-                                                 ? vec.X 
+                                                 ? vec.Y 
                                                  : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     DataPoints<System.Numerics.Vector3> =>
                         dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec 
-                                                 ? vec.X 
+                                                 ? vec.Y 
                                                  : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     DataPoints<Tuple<float, float>> =>
                         dataPoints.GetMinMax(p => p is Tuple<float, float> tuple 
-                                                 ? tuple.Item1 
+                                                 ? tuple.Item2 
                                                  : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     DataPoints<Tuple<float, float, float>> =>
                         dataPoints.GetMinMax(p => p is Tuple<float, float, float> tuple 
-                                                 ? tuple.Item1 
+                                                 ? tuple.Item2 
                                                  : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     _ => throw new NotSupportedException($"{nameof(GetMinMaxY)}: Type {typeof(T)} is not supported.")
                 };

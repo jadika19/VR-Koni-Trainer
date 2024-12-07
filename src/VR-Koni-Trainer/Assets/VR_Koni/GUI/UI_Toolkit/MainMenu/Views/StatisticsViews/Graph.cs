@@ -10,7 +10,7 @@ namespace MyUILibrary
 
         private List<Vector2> dataPoints = new List<Vector2>();
         // Adjusted min/max for your data
-        public float xMin = 0, xMax = 12, yMin = 0, yMax = 20; 
+        public float xMin = 0, xMax = 50, yMin = 0, yMax = 20; 
         private string xAxisLabel = "Time";
         private string yAxisLabel = "Depth";
         
@@ -29,7 +29,7 @@ namespace MyUILibrary
             xLabel.style.top = new StyleLength(new Length(115, LengthUnit.Percent));
             xLabel.style.fontSize = 18;
             
-            yLabel.style.left = new StyleLength(new Length(-30, LengthUnit.Percent));
+            yLabel.style.left = new StyleLength(new Length(-31, LengthUnit.Percent));
             yLabel.style.top = new StyleLength(new Length(80, LengthUnit.Percent));
             yLabel.style.fontSize = 18;
             
@@ -53,8 +53,8 @@ namespace MyUILibrary
         {
             var painter = context.painter2D;
             var rect = contentRect;
-            var xSteps = rect.width / xMax;
-            var ySteps = rect.height / yMax;
+            float xSteps = (float)rect.width / (float)xMax;
+            float ySteps = (float)rect.height / (float)yMax;
             
             
             float parentWidth = resolvedStyle.width;
@@ -110,17 +110,45 @@ namespace MyUILibrary
             painter.LineTo(new Vector2(rect.xMin, rect.yMin));
             painter.LineTo(new Vector2(rect.xMin, rect.yMax));
             
-            
-            for(var j = 0; j < xMax + 1; j++)
+            // Berechne die Schrittweite dynamisch
+            float xStepSize = xMax / 10.0f; // 10 Markierungen
+
+            // Erstelle X-Achsen-Markierungen
+            for (int i = 0; i <= 10; i++) // 11 Schritte: 0 bis 10
             {
-                painter.MoveTo(new Vector2(rect.xMin  + (xSteps * j), rect.yMax));
-                painter.LineTo(new Vector2(rect.xMin  + (xSteps * j), rect.yMax + (float)(rect.yMax * 0.05)));
+                float xValue = i * xStepSize; // Der tatsächliche Wert für die Markierung
+                float normalizedX = xValue / xMax; // Normalisiere den Wert zwischen 0 und 1
+                float xPosition = Mathf.Lerp(rect.xMin, rect.xMax, normalizedX); // Skaliere für die UI-Breite
+
+                // Zeichne die Markierung
+                painter.MoveTo(new Vector2(xPosition, rect.yMax));
+                painter.LineTo(new Vector2(xPosition, rect.yMax + (rect.height * 0.05f))); // Kleine Linie unterhalb der Achse
+                //painter.Stroke();
+
+                // Zeichne die Beschriftung
+                Vector2 labelPosition = new Vector2(xPosition -(rect.width * 0.03f), rect.yMax + (rect.height * 0.08f)); // Leicht unterhalb der Markierung
+                context.DrawText(xValue.ToString("0.00"), labelPosition, 14f, Color.white, null); // Zeige die Werte mit zwei Dezimalstellen
             }
+
             
-            for(var k = 0; k < yMax + 1; k++)
+            // Berechne die Schrittweite dynamisch
+            float yStepSize = yMax / 10.0f; // 10 Markierungen
+
+            // Erstelle Y-Achsen-Markierungen
+            for (int i = 0; i <= 10; i++) // 11 Schritte: 0 bis 10
             {
-                painter.MoveTo(new Vector2(rect.xMin, rect.yMax  - (ySteps * k)));
-                painter.LineTo(new Vector2(rect.xMin - (float)(rect.xMax * 0.05), rect.yMax  - (ySteps * k)));
+                float yValue = i * yStepSize; // Der tatsächliche Wert für die Markierung
+                float normalizedY = yValue / yMax; // Normalisiere den Wert zwischen 0 und 1
+                float yPosition = Mathf.Lerp(rect.yMax, rect.yMin, normalizedY); // Skaliere für die UI-Höhe
+
+                // Zeichne die Markierung
+                painter.MoveTo(new Vector2(rect.xMin, yPosition));
+                painter.LineTo(new Vector2(rect.xMin - (rect.width * 0.05f), yPosition)); // Kleine Linie links von der Achse
+                //painter.Stroke();
+
+                // Zeichne die Beschriftung
+                Vector2 labelPosition = new Vector2(rect.xMin - (rect.width * 0.16f), yPosition - (rect.height * 0.03f)); // Leicht links von der Markierung
+                context.DrawText(yValue.ToString("0.000"), labelPosition, 14f, Color.white, null); // Zeige die Werte mit drei Dezimalstellen
             }
             
             painter.Stroke();
@@ -128,20 +156,22 @@ namespace MyUILibrary
             // Set a default font size and color
             float fontSize = 14f;          // Customize as needed
             Color fontColor = Color.white;  // Customize as needed
-
-            for (var p = 0; p <= xMax; p++)
+/*
+            for (float p = 0; p <= 1; p += 0.1f)
             {
-                Vector2 position = new Vector2(rect.xMin + p * xSteps - (float)(rect.xMax * 0.01), rect.yMax + (float)(rect.yMax * 0.08));
-                context.DrawText(p.ToString(), position, fontSize, fontColor, null);
+                float xPosition = Mathf.Lerp(rect.xMin, rect.xMax, p);
+                Vector2 position = new Vector2(xPosition, rect.yMax + (rect.height * 0.08f)); // Slightly below ticks
+                context.DrawText((p * xMax).ToString("0.0"), position, 14f, Color.white, null);
             }
 
-            for (var p = 0; p <= yMax; p++)
+            for (float p = 0; p <= 1; p += 0.1f)
             {
-                Vector2 position = new Vector2(rect.xMin - (float)(rect.xMax * 0.10), rect.yMax - p * ySteps - (float)(rect.yMax * 0.02));
-                context.DrawText(p.ToString(), position, fontSize, fontColor, null);
+                float yPosition = Mathf.Lerp(rect.yMax, rect.yMin, p);
+                Vector2 position = new Vector2(rect.xMin - (rect.width * 0.10f), yPosition); // Slightly left of ticks
+                context.DrawText((p * yMax).ToString("0.0"), position, 14f, Color.white, null);
             }
             
-            
+     */       
 
             // Draw the data points as a line graph
             if (dataPoints.Count > 1)

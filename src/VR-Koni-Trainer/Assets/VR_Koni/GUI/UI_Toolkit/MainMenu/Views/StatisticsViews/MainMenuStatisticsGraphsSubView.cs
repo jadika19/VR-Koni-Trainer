@@ -12,7 +12,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     {
         public string ViewName => string.Empty;
         private VisualElement scrollViewElement;
-        
         public VisualElement RootElement { get; private set; }
         
         
@@ -70,15 +69,15 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label1.text = "Letzter Versuch";
             label1.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
             label1.style.fontSize = 18;
-            label1.style.left = new StyleLength(new Length(0, LengthUnit.Percent));
-            label1.style.top = new StyleLength(new Length(35, LengthUnit.Percent));
+            label1.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
+            label1.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
             
             Label label2 = container.Q<Label>("label2Depth");
             label2.text = "Idealer Graph";
             label2.style.color = new StyleColor(new Color(255f / 255f, 0f / 255f, 0f / 255f, 255f / 255f));
             label2.style.fontSize = 18;
-            label2.style.left = new StyleLength(new Length(0, LengthUnit.Percent));
-            label2.style.top = new StyleLength(new Length(35, LengthUnit.Percent));
+            label2.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
+            label2.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
         }
 
         public void setUpLabelsWinLossContainer(VisualElement container)
@@ -170,11 +169,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             };
             Debug.LogWarning(surgeries2.Count);
             
+            
+            
             if (surgeries2.Any())
             {
                 Surgery s = surgeries2.Last();
-                Debug.LogWarning("Anzahl an Cutting Data in Surgery ist: " + s.CuttingData.Count);
                 dp = new DataPoints<Tuple<float, float>>(s.FetchCuttingDataFromDB());
+                Debug.LogWarning("Anzahl an Cutting Data in Surgery ist: " + dp.GetDataPointsAsReadOnly().Count());
             }
             else
             {
