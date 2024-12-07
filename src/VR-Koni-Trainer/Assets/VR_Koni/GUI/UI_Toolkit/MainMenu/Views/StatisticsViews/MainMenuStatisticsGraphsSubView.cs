@@ -13,6 +13,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public string ViewName => string.Empty;
         private VisualElement scrollViewElement;
         public VisualElement RootElement { get; private set; }
+        private const int FONT_SIZE = 18;
+        private const String TESTWERTE = "Testwerte";
         
         
         public void SetupVisualElements(VisualElement rootElement)
@@ -33,7 +35,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             
             
             Graph depthGraph = SetupDepthChart();
-            // Add the graph to the root visual element
             depthGraphContainer.Add(depthGraph);
             
             /*
@@ -72,17 +73,17 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             }
             else
             {
-                label1.text = "Testwerte";
+                label1.text = TESTWERTE;
             }
             label1.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
-            label1.style.fontSize = 18;
+            label1.style.fontSize = FONT_SIZE;
             label1.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
             label1.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
             
             Label label2 = container.Q<Label>("label2Depth");
             label2.text = "Idealer Graph";
             label2.style.color = new StyleColor(new Color(255f / 255f, 0f / 255f, 0f / 255f, 255f / 255f));
-            label2.style.fontSize = 18;
+            label2.style.fontSize = FONT_SIZE;
             label2.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
             label2.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
         }
@@ -94,11 +95,11 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 //label1.text = "Wins";
                 //Has to be adjusted as soon as we actually get to access the win/loss values
-                label1.text = "Testwerte";
+                label1.text = TESTWERTE;
             }
             else
             {
-                label1.text = "Testwerte";
+                label1.text = TESTWERTE;
             }
             label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
             label1.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
@@ -109,11 +110,11 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 //label2.text = "Losses";
                 //Has to be adjusted as soon as we actually get to access the win/loss values
-                label2.text = "Testwerte";
+                label2.text = TESTWERTE;
             }
             else
             {
-                label2.text = "Testwerte";
+                label2.text = TESTWERTE;
             }
             
             label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
@@ -130,7 +131,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             }
             else
             {
-                label1.text = "Testwerte";
+                label1.text = TESTWERTE;
             }
             label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
             label1.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
@@ -143,7 +144,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             }
             else
             {
-                label2.text = "Testwerte";
+                label2.text = TESTWERTE;
             }
             label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
             label2.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
@@ -156,7 +157,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             }
             else
             {
-                label3.text = "Testwerte";
+                label3.text = TESTWERTE;
             }
             label3.style.color = new StyleColor(new Color(100f / 255f, 120f / 255f, 255f / 255f, 255f / 255f));
             label3.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
@@ -169,7 +170,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             }
             else
             {
-                label4.text = "Testwerte";
+                label4.text = TESTWERTE;
             }
             label4.style.color = new StyleColor(new Color(250f / 255f, 120f / 255f, 200f / 255f, 255f / 255f));
             label4.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
@@ -220,7 +221,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 }
                 
             };
-            Debug.LogWarning(surgeries2.Count);
             
             
             
@@ -299,8 +299,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     foreach (Surgery s in surgeries2)
     {
         dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
-        Debug.LogWarning(s.CuttingData.Count);
-
     }
 
     IReadOnlyCollection<Tuple<float, float>> readOnlyDataPoints = null;
@@ -312,10 +310,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     {
         Debug.LogWarning("DataPoints could not be parsed into readOnly version");
     }
-    foreach (Tuple<float, float> point in readOnlyDataPoints)
+
+    if (readOnlyDataPoints != null)
     {
-        velocityGraph.AddDataPoint(point.Item1, point.Item2);
-        Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
+        foreach (Tuple<float, float> point in readOnlyDataPoints)
+        {
+            velocityGraph.AddDataPoint(point.Item1, point.Item2);
+        }
     }
 
     velocityGraph.XMax = dp.GetMinMaxX().Item2;

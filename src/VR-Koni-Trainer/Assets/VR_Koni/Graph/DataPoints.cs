@@ -149,15 +149,12 @@ namespace VR_Koni.Graph
             }
             
             float originTime = GetTime(sortedPoints.First());
-            Debug.Log("TEst");
             //clear the current contents from the container so we can refresh the contents
             container.Clear();
-            Debug.Log("test2");
             foreach (T point in sortedPoints)
             {
                 container.Add(TranslatePoint(point, originTime));
             }
-            Debug.Log("test3");
         }
         
         /// <summary>

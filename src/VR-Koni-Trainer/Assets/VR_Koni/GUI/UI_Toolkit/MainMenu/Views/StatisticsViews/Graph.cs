@@ -10,14 +10,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         private static readonly string ussClassName = "graph";
 
         private List<Vector2> dataPoints = new List<Vector2>();
-        // Adjusted min/max for your data
-        public float XMin = 0;
+        public readonly float XMin = 0;
         public float XMax = 50;
-        public float YMin = 0;
+        public readonly float YMin = 0;
         public float YMax = 20; 
-        private string xAxisLabel = "Time";
-        private string yAxisLabel = "Depth";
-        
+        private const string X_AXIS_LABEL = "Time";
+        private const string Y_AXIS_LABEL = "Depth";
+        private const int FONT_SIZE = 18;
         
         public Graph()
         {
@@ -25,24 +24,17 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             AddToClassList(ussClassName);
             generateVisualContent += GenerateVisualContent;
 
-            // Create Labels for Axes
-            Label xLabel = new Label(xAxisLabel);
-            Label yLabel = new Label(yAxisLabel);
+            Label xLabel = new Label(X_AXIS_LABEL);
+            Label yLabel = new Label(Y_AXIS_LABEL);
             
             xLabel.style.left = new StyleLength(new Length(0, LengthUnit.Percent));
             xLabel.style.top = new StyleLength(new Length(115, LengthUnit.Percent));
-            xLabel.style.fontSize = 18;
+            xLabel.style.fontSize = FONT_SIZE;
             
             yLabel.style.left = new StyleLength(new Length(-31, LengthUnit.Percent));
             yLabel.style.top = new StyleLength(new Length(80, LengthUnit.Percent));
-            yLabel.style.fontSize = 18;
+            yLabel.style.fontSize = FONT_SIZE;
             
-            
-
-            // Set styles for labels
-            //xLabel.AddToClassList("x-axis-label");
-            //yLabel.AddToClassList("y-axis-label");
-            // Add Labels to Graph
             Add(xLabel);
             Add(yLabel);
         }
@@ -57,125 +49,92 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         {
             Painter2D painter = context.painter2D;
             Rect rect = contentRect;
-            //float xSteps = rect.width / xMax;
-            //float ySteps = rect.height / yMax;
-            
             
             float parentWidth = resolvedStyle.width;
             float parentHeight = resolvedStyle.height;
 
             if (parentWidth <= 0 || parentHeight <= 0)
-                return; // Avoid drawing when the element has no valid size
-
-            // Set colors and line width
+                return;
+            
             painter.strokeColor = Color.red;
             painter.lineWidth = 2.0f;
 
             // Define parabola points as percentages
-            float startX = parentWidth * 0.05f;  // 5% from the left
+            float startX = parentWidth * 0.05f;
             float startY = parentHeight;
-            float endX = parentWidth * 0.95f;   // 95% from the left
+            float endX = parentWidth * 0.95f;
             float endY = parentHeight;
 
             // Adjust control point for a sharper curve
-            float controlX = (startX + endX) / 2; // Middle of the x-range
-            float controlY = parentHeight * 0; // 5% from the top (sharper curve)
+            float controlX = (startX + endX) / 2;
+            float controlY = parentHeight * 0;
             
-            // Approximate the parabola using small line segments
-            int segments = 50; // More segments = smoother curve
+            const int SEGMENTS = 50;
             painter.BeginPath();
-
-            // Move to the start point
+            
             painter.MoveTo(new Vector2(startX, startY));
 
-            for (int i = 1; i <= segments; i++)
+            for (int i = 1; i <= SEGMENTS; i++)
             {
-                float t = i / (float)segments;
+                float t = i / (float)SEGMENTS;
 
                 // Calculate the position on the quadratic Bezier curve
                 float x = Mathf.Lerp(Mathf.Lerp(startX, controlX, t), Mathf.Lerp(controlX, endX, t), t);
                 float y = Mathf.Lerp(Mathf.Lerp(startY, controlY, t), Mathf.Lerp(controlY, endY, t), t);
-
-                // Draw line to the calculated point
+                
                 painter.LineTo(new Vector2(x, y));
             }
             
-            // Stroke the path
             painter.Stroke();
-
-            // Draw the Y-axis (vertical line on the left)
+            
             painter.strokeColor = Color.white;
             painter.lineWidth = 2.0f;
             painter.BeginPath();
             
-            painter.MoveTo(new Vector2(rect.xMin, rect.yMax)); // Bottom of the Y-axis
-            painter.LineTo(new Vector2(rect.xMax, rect.yMax)); // Top of the Y-axis
+            painter.MoveTo(new Vector2(rect.xMin, rect.yMax));
+            painter.LineTo(new Vector2(rect.xMax, rect.yMax));
             painter.LineTo(new Vector2(rect.xMax, rect.yMin));
             painter.LineTo(new Vector2(rect.xMin, rect.yMin));
             painter.LineTo(new Vector2(rect.xMin, rect.yMax));
             
-            // Berechne die Schrittweite dynamisch
-            float xStepSize = XMax / 10.0f; // 10 Markierungen
-
-            // Erstelle X-Achsen-Markierungen
-            for (int i = 0; i <= 10; i++) // 11 Schritte: 0 bis 10
-            {
-                float xValue = i * xStepSize; // Der tatsächliche Wert für die Markierung
-                float normalizedX = xValue / XMax; // Normalisiere den Wert zwischen 0 und 1
-                float xPosition = Mathf.Lerp(rect.xMin, rect.xMax, normalizedX); // Skaliere für die UI-Breite
-
-                // Zeichne die Markierung
-                painter.MoveTo(new Vector2(xPosition, rect.yMax));
-                painter.LineTo(new Vector2(xPosition, rect.yMax + (rect.height * 0.05f))); // Kleine Linie unterhalb der Achse
-                //painter.Stroke();
-
-                // Zeichne die Beschriftung
-                Vector2 labelPosition = new Vector2(xPosition -(rect.width * 0.03f), rect.yMax + (rect.height * 0.08f)); // Leicht unterhalb der Markierung
-                context.DrawText(xValue.ToString("0.00"), labelPosition, 14f, Color.white, null); // Zeige die Werte mit zwei Dezimalstellen
-            }
+            float xStepSize = XMax / 10.0f;
 
             
-            // Berechne die Schrittweite dynamisch
-            float yStepSize = YMax / 10.0f; // 10 Markierungen
-
-            // Erstelle Y-Achsen-Markierungen
-            for (int i = 0; i <= 10; i++) // 11 Schritte: 0 bis 10
+            for (int i = 0; i <= 10; i++)
             {
-                float yValue = i * yStepSize; // Der tatsächliche Wert für die Markierung
-                float normalizedY = yValue / YMax; // Normalisiere den Wert zwischen 0 und 1
-                float yPosition = Mathf.Lerp(rect.yMax, rect.yMin, normalizedY); // Skaliere für die UI-Höhe
+                float xValue = i * xStepSize;
+                float normalizedX = xValue / XMax;
+                float xPosition = Mathf.Lerp(rect.xMin, rect.xMax, normalizedX);
 
-                // Zeichne die Markierung
+                
+                painter.MoveTo(new Vector2(xPosition, rect.yMax));
+                painter.LineTo(new Vector2(xPosition, rect.yMax + (rect.height * 0.05f)));
+                
+
+               
+                Vector2 labelPosition = new Vector2(xPosition -(rect.width * 0.03f), rect.yMax + (rect.height * 0.08f));
+                context.DrawText(xValue.ToString("0.00"), labelPosition, 14f, Color.white, null);
+            }
+            
+            float yStepSize = YMax / 10.0f; 
+            
+            for (int i = 0; i <= 10; i++)
+            {
+                float yValue = i * yStepSize;
+                float normalizedY = yValue / YMax;
+                float yPosition = Mathf.Lerp(rect.yMax, rect.yMin, normalizedY);
+
+               
                 painter.MoveTo(new Vector2(rect.xMin, yPosition));
-                painter.LineTo(new Vector2(rect.xMin - (rect.width * 0.05f), yPosition)); // Kleine Linie links von der Achse
-                //painter.Stroke();
+                painter.LineTo(new Vector2(rect.xMin - (rect.width * 0.05f), yPosition));
+                
 
-                // Zeichne die Beschriftung
-                Vector2 labelPosition = new Vector2(rect.xMin - (rect.width * 0.16f), yPosition - (rect.height * 0.03f)); // Leicht links von der Markierung
-                context.DrawText(yValue.ToString("0.000"), labelPosition, 14f, Color.white, null); // Zeige die Werte mit drei Dezimalstellen
+                
+                Vector2 labelPosition = new Vector2(rect.xMin - (rect.width * 0.16f), yPosition - (rect.height * 0.03f));
+                context.DrawText(yValue.ToString("0.000"), labelPosition, 14f, Color.white, null);
             }
             
             painter.Stroke();
-            
-            // Set a default font size and color
-            //float fontSize = 14f;          // Customize as needed
-            //Color fontColor = Color.white;  // Customize as needed
-/*
-            for (float p = 0; p <= 1; p += 0.1f)
-            {
-                float xPosition = Mathf.Lerp(rect.xMin, rect.xMax, p);
-                Vector2 position = new Vector2(xPosition, rect.yMax + (rect.height * 0.08f)); // Slightly below ticks
-                context.DrawText((p * xMax).ToString("0.0"), position, 14f, Color.white, null);
-            }
-
-            for (float p = 0; p <= 1; p += 0.1f)
-            {
-                float yPosition = Mathf.Lerp(rect.yMax, rect.yMin, p);
-                Vector2 position = new Vector2(rect.xMin - (rect.width * 0.10f), yPosition); // Slightly left of ticks
-                context.DrawText((p * yMax).ToString("0.0"), position, 14f, Color.white, null);
-            }
-            
-     */       
 
             // Draw the data points as a line graph
             if (dataPoints.Count > 1)
