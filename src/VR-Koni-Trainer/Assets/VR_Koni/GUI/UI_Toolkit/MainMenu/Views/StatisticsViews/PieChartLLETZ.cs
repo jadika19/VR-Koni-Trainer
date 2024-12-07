@@ -43,6 +43,16 @@ public class PieChartLLETZ : VisualElement
                 }
             }
         }
+        else
+        {
+            scores = new List<int>
+            {
+                5,
+                1,
+                3,
+                2
+            };
+        }
     }
 
     public float diameter => m_Radius * 2.0f;

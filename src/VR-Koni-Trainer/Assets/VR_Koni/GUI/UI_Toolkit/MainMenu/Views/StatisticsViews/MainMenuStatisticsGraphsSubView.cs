@@ -66,7 +66,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public void setUpLabelsDepthContainer(VisualElement container)
         {
             Label label1 = container.Q<Label>("label1Depth");
-            label1.text = "Letzter Versuch";
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            {
+                label1.text = "Letzter Versuch";
+            }
+            else
+            {
+                label1.text = "Testwerte";
+            }
             label1.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
             label1.style.fontSize = 18;
             label1.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
@@ -83,13 +90,32 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public void setUpLabelsWinLossContainer(VisualElement container)
         {
             Label label1 = container.Q<Label>("label1WinLoss");
-            label1.text = "Wins";
+            if (DataManager.Instance.CurrentUser != null)
+            {
+                //label1.text = "Wins";
+                //Has to be adjusted as soon as we actually get to access the win/loss values
+                label1.text = "Testwerte";
+            }
+            else
+            {
+                label1.text = "Testwerte";
+            }
             label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
             label1.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
             label1.style.top = new StyleLength(new Length(30, LengthUnit.Percent));
             
             Label label2 = container.Q<Label>("label2WinLoss");
-            label2.text = "Losses";
+            if (DataManager.Instance.CurrentUser != null)
+            {
+                //label2.text = "Losses";
+                //Has to be adjusted as soon as we actually get to access the win/loss values
+                label2.text = "Testwerte";
+            }
+            else
+            {
+                label2.text = "Testwerte";
+            }
+            
             label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
             label2.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
             label2.style.top = new StyleLength(new Length(40, LengthUnit.Percent));
@@ -98,25 +124,53 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public void setUpLabelsPointsContainer(VisualElement container)
         {
             Label label1 = container.Q<Label>("label1Points");
-            label1.text = "Weniger als 4 Punkte";
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            {
+                label1.text = "Weniger als 4 Punkte";
+            }
+            else
+            {
+                label1.text = "Testwerte";
+            }
             label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
             label1.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
             label1.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
             
             Label label2 = container.Q<Label>("label2Points");
-            label2.text = "Zwischen 4 bis 6 Punkten";
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            {
+                label2.text = "Zwischen 4 bis 6 Punkten";
+            }
+            else
+            {
+                label2.text = "Testwerte";
+            }
             label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
             label2.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
             label2.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
             
             Label label3 = container.Q<Label>("label3Points");
-            label3.text = "Zwischen 6 bis 8 Punkten";
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            {
+                label3.text = "Zwischen 6 bis 8 Punkten";
+            }
+            else
+            {
+                label3.text = "Testwerte";
+            }
             label3.style.color = new StyleColor(new Color(100f / 255f, 120f / 255f, 255f / 255f, 255f / 255f));
             label3.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
             label3.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
             
             Label label4 = container.Q<Label>("label4Points");
-            label4.text = "Über 8 Punkten";
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            {
+                label4.text = "Über 8 Punkten";
+            }
+            else
+            {
+                label4.text = "Testwerte";
+            }
             label4.style.color = new StyleColor(new Color(250f / 255f, 120f / 255f, 200f / 255f, 255f / 255f));
             label4.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
             label4.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
