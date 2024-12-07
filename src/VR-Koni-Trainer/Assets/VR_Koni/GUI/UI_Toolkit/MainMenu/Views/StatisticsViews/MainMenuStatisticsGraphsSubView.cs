@@ -32,7 +32,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             
             
             
-            MyUILibrary.Graph depthGraph = SetupDepthChart();
+            Graph depthGraph = SetupDepthChart();
             // Add the graph to the root visual element
             depthGraphContainer.Add(depthGraph);
             
@@ -176,10 +176,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label4.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
         }
         
-        private MyUILibrary.Graph SetupDepthChart()
+        private Graph SetupDepthChart()
         {
         
-            MyUILibrary.Graph depthGraph;
+            Graph depthGraph;
             DataPoints<Tuple<float, float>> dp = new();
             //Ggf. die Werte von s.CuttingData auslesen und dann einen Trennwert mit dp.AddDataPoint(new Tuple<float,float>>(9999f,9999f)); erstellen
             //Dann in Graph.cs Klasse gucken ob der Schwellwert erreicht wurde und dann die Farbe wechseln und neue Linie zeichnen
@@ -209,7 +209,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 Debug.LogWarning("Surgeries could not be loaded and therefore are currently empty (not null but empty)");
             }
         
-            depthGraph = new MyUILibrary.Graph()
+            depthGraph = new Graph()
             {
                 style = {
                     position = Position.Absolute,
@@ -251,16 +251,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
             }
         
-            depthGraph.xMax = dp.GetMinMaxX().Item2;
-            depthGraph.yMax = dp.GetMinMaxY().Item2;
+            depthGraph.XMax = dp.GetMinMaxX().Item2;
+            depthGraph.YMax = dp.GetMinMaxY().Item2;
         
             return depthGraph;
         }
         
-        private MyUILibrary.Graph SetupVelocityChart()
+        private Graph SetupVelocityChart()
 {
 
-    MyUILibrary.Graph velocityGraph;
+    Graph velocityGraph;
     DataPoints<Tuple<float, float>> dp = new();
     dp.AddDataPoint(new Tuple<float, float>(6f, 3f));
     dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
@@ -284,7 +284,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         Debug.LogWarning("Surgeries could not be loaded and therefore are currently empty (not null but empty)");
     }
 
-    velocityGraph = new MyUILibrary.Graph()
+    velocityGraph = new Graph()
     {
         style = {
             position = Position.Absolute,
@@ -318,8 +318,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
     }
 
-    velocityGraph.xMax = dp.GetMinMaxX().Item2;
-    velocityGraph.yMax = dp.GetMinMaxY().Item2;
+    velocityGraph.XMax = dp.GetMinMaxX().Item2;
+    velocityGraph.YMax = dp.GetMinMaxY().Item2;
 
     return velocityGraph;
 }

@@ -1,16 +1,20 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using System.Collections.Generic;
 
-namespace MyUILibrary
+namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 {
     public class Graph : VisualElement
     {
-        public static readonly string ussClassName = "graph";
+        private static readonly string ussClassName = "graph";
 
         private List<Vector2> dataPoints = new List<Vector2>();
         // Adjusted min/max for your data
-        public float xMin = 0, xMax = 50, yMin = 0, yMax = 20; 
+        public float XMin = 0;
+        public float XMax = 50;
+        public float YMin = 0;
+        public float YMax = 20; 
         private string xAxisLabel = "Time";
         private string yAxisLabel = "Depth";
         
@@ -51,10 +55,10 @@ namespace MyUILibrary
 
         private void GenerateVisualContent(MeshGenerationContext context)
         {
-            var painter = context.painter2D;
-            var rect = contentRect;
-            float xSteps = (float)rect.width / (float)xMax;
-            float ySteps = (float)rect.height / (float)yMax;
+            Painter2D painter = context.painter2D;
+            Rect rect = contentRect;
+            //float xSteps = rect.width / xMax;
+            //float ySteps = rect.height / yMax;
             
             
             float parentWidth = resolvedStyle.width;
@@ -111,13 +115,13 @@ namespace MyUILibrary
             painter.LineTo(new Vector2(rect.xMin, rect.yMax));
             
             // Berechne die Schrittweite dynamisch
-            float xStepSize = xMax / 10.0f; // 10 Markierungen
+            float xStepSize = XMax / 10.0f; // 10 Markierungen
 
             // Erstelle X-Achsen-Markierungen
             for (int i = 0; i <= 10; i++) // 11 Schritte: 0 bis 10
             {
                 float xValue = i * xStepSize; // Der tatsächliche Wert für die Markierung
-                float normalizedX = xValue / xMax; // Normalisiere den Wert zwischen 0 und 1
+                float normalizedX = xValue / XMax; // Normalisiere den Wert zwischen 0 und 1
                 float xPosition = Mathf.Lerp(rect.xMin, rect.xMax, normalizedX); // Skaliere für die UI-Breite
 
                 // Zeichne die Markierung
@@ -132,13 +136,13 @@ namespace MyUILibrary
 
             
             // Berechne die Schrittweite dynamisch
-            float yStepSize = yMax / 10.0f; // 10 Markierungen
+            float yStepSize = YMax / 10.0f; // 10 Markierungen
 
             // Erstelle Y-Achsen-Markierungen
             for (int i = 0; i <= 10; i++) // 11 Schritte: 0 bis 10
             {
                 float yValue = i * yStepSize; // Der tatsächliche Wert für die Markierung
-                float normalizedY = yValue / yMax; // Normalisiere den Wert zwischen 0 und 1
+                float normalizedY = yValue / YMax; // Normalisiere den Wert zwischen 0 und 1
                 float yPosition = Mathf.Lerp(rect.yMax, rect.yMin, normalizedY); // Skaliere für die UI-Höhe
 
                 // Zeichne die Markierung
@@ -154,8 +158,8 @@ namespace MyUILibrary
             painter.Stroke();
             
             // Set a default font size and color
-            float fontSize = 14f;          // Customize as needed
-            Color fontColor = Color.white;  // Customize as needed
+            //float fontSize = 14f;          // Customize as needed
+            //Color fontColor = Color.white;  // Customize as needed
 /*
             for (float p = 0; p <= 1; p += 0.1f)
             {
@@ -183,8 +187,8 @@ namespace MyUILibrary
                 for (int i = 0; i < dataPoints.Count; i++)
                 {
                     // Normalize the x and y coordinates for the graph
-                    float normalizedX = rect.xMax + -Mathf.InverseLerp(xMin, xMax, dataPoints[i].x) * rect.width + rect.xMin;
-                    float normalizedY = Mathf.InverseLerp(yMin, yMax, dataPoints[i].y) * rect.height + rect.yMin;
+                    float normalizedX = rect.xMax + -Mathf.InverseLerp(XMin, XMax, dataPoints[i].x) * rect.width + rect.xMin;
+                    float normalizedY = Mathf.InverseLerp(YMin, YMax, dataPoints[i].y) * rect.height + rect.yMin;
 
                     // Flip Y for UI coordinates (origin is at the bottom left)
                     Vector2 point = new Vector2(normalizedX, rect.yMin + (rect.height - normalizedY)); 
@@ -198,6 +202,7 @@ namespace MyUILibrary
             }
         }
 
+        [Obsolete("Obsolete")]
         public new class UxmlFactory : UxmlFactory<Graph, UxmlTraits> { }
     }
 }
