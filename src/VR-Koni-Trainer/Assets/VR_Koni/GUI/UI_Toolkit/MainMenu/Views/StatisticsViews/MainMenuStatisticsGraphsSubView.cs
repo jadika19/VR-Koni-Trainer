@@ -173,7 +173,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             if (surgeries2.Any())
             {
                 Surgery s = surgeries2.Last();
-                dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
+                Debug.LogWarning("Anzahl an Cutting Data in Surgery ist: " + s.CuttingData.Count);
+                dp = new DataPoints<Tuple<float, float>>(s.FetchCuttingDataFromDB());
             }
             else
             {
