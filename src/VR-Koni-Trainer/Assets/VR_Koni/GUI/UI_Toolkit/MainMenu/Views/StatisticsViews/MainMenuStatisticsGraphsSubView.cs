@@ -21,7 +21,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         {
             RootElement = rootElement;
             scrollViewElement = rootElement.Query<ScrollView>("graphScrollView");
-            //TODO: add graph
             
             VisualElement depthGraphContainer = scrollViewElement.Q<VisualElement>("depthGraphContainer");
             VisualElement velocityGraphContainer = scrollViewElement.Q<VisualElement>("velocityGraphContainer");
@@ -228,11 +227,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 Surgery s = surgeries2.Last();
                 dp = new DataPoints<Tuple<float, float>>(s.FetchCuttingDataFromDB());
-                Debug.LogWarning("Anzahl an Cutting Data in Surgery ist: " + dp.GetDataPointsAsReadOnly().Count);
-            }
-            else
-            {
-                Debug.LogWarning("The list 'surgeries2' is empty. No Surgery can be accessed.");
             }
             
             
@@ -248,7 +242,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             foreach (Tuple<float, float> point in readOnlyDataPoints)
             {
                 depthGraph.AddDataPoint(point.Item1, point.Item2);
-                Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
             }
         
             depthGraph.XMax = dp.GetMinMaxX().Item2;
@@ -257,73 +250,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             return depthGraph;
         }
         
-        private Graph SetupVelocityChart()
-{
-
-    Graph velocityGraph;
-    DataPoints<Tuple<float, float>> dp = new();
-    dp.AddDataPoint(new Tuple<float, float>(6f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
-    dp.AddDataPoint(new Tuple<float, float>(3f, 3f));
-    
-    
-    List<Surgery> surgeries2 = new();
-    //Very important to check whether the CurrentUser is null.
-    //If we simply access the Surgeries of a User that is null, the program will get a NullPointerException
-    //Since this method will be called a second time after logging in, there aren't any problems with accessing the Surgeries a second time.
-    if (DataManager.Instance.CurrentUser != null)
-    {
-       surgeries2 = DataManager.Instance.CurrentUser.Surgeries;
-    }
-    if(surgeries2.Count == 0)
-    {
-        Debug.LogWarning("Surgeries could not be loaded and therefore are currently empty (not null but empty)");
-    }
-
-    velocityGraph = new Graph()
-    {
-        style = {
-            position = Position.Absolute,
-            left = new StyleLength(new Length(15, LengthUnit.Percent)), // Setze Breite auf 50%,
-            top = new StyleLength(new Length(10, LengthUnit.Percent)), // Setze Breite auf 50%,
-            width = new StyleLength(new Length(70, LengthUnit.Percent)), // Setze Breite auf 50%
-            height = new StyleLength(new Length(70, LengthUnit.Percent)) // Setze Höhe auf 50%
+        private Graph SetupVelocityChart() {
+            Graph velocityGraph = null;
+            return velocityGraph;
         }
-        
-    };
-    Debug.LogWarning(surgeries2.Count);
-    foreach (Surgery s in surgeries2)
-    {
-        dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
-    }
-
-    IReadOnlyCollection<Tuple<float, float>> readOnlyDataPoints = null;
-    if (dp.GetDataPointsAsReadOnly().Count >= 1)
-    {
-        readOnlyDataPoints = dp.GetDataPointsAsReadOnly();
-    }
-    else
-    {
-        Debug.LogWarning("DataPoints could not be parsed into readOnly version");
-    }
-
-    if (readOnlyDataPoints != null)
-    {
-        foreach (Tuple<float, float> point in readOnlyDataPoints)
-        {
-            velocityGraph.AddDataPoint(point.Item1, point.Item2);
-        }
-    }
-
-    velocityGraph.XMax = dp.GetMinMaxX().Item2;
-    velocityGraph.YMax = dp.GetMinMaxY().Item2;
-
-    return velocityGraph;
-}
 
         public void SubscribeToEvents() {}
         public void UnsubscribeFromEvents() {}
