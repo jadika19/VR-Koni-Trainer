@@ -26,9 +26,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             VisualElement winLossGraphContainer = scrollViewElement.Q<VisualElement>("WinLossPieChartContainer");
             VisualElement pointsGraphContainer = scrollViewElement.Q<VisualElement>("PointsPieChartContainer");
 
-            setUpLabelsDepthContainer(depthGraphContainer);
-            setUpLabelsWinLossContainer(winLossGraphContainer);
-            setUpLabelsPointsContainer(pointsGraphContainer);
+            SetUpLabelsDepthContainer(depthGraphContainer);
+            SetUpLabelsWinLossContainer(winLossGraphContainer);
+            SetUpLabelsPointsContainer(pointsGraphContainer);
             
             
             
@@ -46,7 +46,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 style = {
                     left = new StyleLength(new Length(40, LengthUnit.Percent)), // Setze Breite auf 30%,
-                    top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf -85%,
+                    top = new StyleLength(new Length(-85, LengthUnit.Percent)) // Setze Breite auf -85%,
                 }
             };
             winLossGraphContainer.Add(pieChart);
@@ -56,17 +56,17 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 style = {
                     left = new StyleLength(new Length(40, LengthUnit.Percent)), // Setze Breite auf 30%,
-                    top = new StyleLength(new Length(-85, LengthUnit.Percent)), // Setze Breite auf -85%,
+                    top = new StyleLength(new Length(-85, LengthUnit.Percent)) // Setze Breite auf -85%,
                 }
             };
             pointsGraphContainer.Add(pieChartLLETZ);
             
          }
 
-        public void setUpLabelsDepthContainer(VisualElement container)
+        private void SetUpLabelsDepthContainer(VisualElement container)
         {
             Label label1 = container.Q<Label>("label1Depth");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 label1.text = "Letzter Versuch";
             }
@@ -87,7 +87,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label2.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
         }
 
-        public void setUpLabelsWinLossContainer(VisualElement container)
+        private void SetUpLabelsWinLossContainer(VisualElement container)
         {
             Label label1 = container.Q<Label>("label1WinLoss");
             if (DataManager.Instance.CurrentUser != null)
@@ -121,10 +121,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label2.style.top = new StyleLength(new Length(40, LengthUnit.Percent));
         }
 
-        public void setUpLabelsPointsContainer(VisualElement container)
+        private void SetUpLabelsPointsContainer(VisualElement container)
         {
             Label label1 = container.Q<Label>("label1Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 label1.text = "Weniger als 4 Punkte";
             }
@@ -137,7 +137,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label1.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
             
             Label label2 = container.Q<Label>("label2Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 label2.text = "Zwischen 4 bis 6 Punkten";
             }
@@ -150,7 +150,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label2.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
             
             Label label3 = container.Q<Label>("label3Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 label3.text = "Zwischen 6 bis 8 Punkten";
             }
@@ -163,7 +163,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             label3.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
             
             Label label4 = container.Q<Label>("label4Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count() != 0)
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 label4.text = "Über 8 Punkten";
             }
@@ -211,7 +211,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         
             depthGraph = new MyUILibrary.Graph()
             {
-                
                 style = {
                     position = Position.Absolute,
                     left = new StyleLength(new Length(25, LengthUnit.Percent)), // Setze Breite auf 50%,
@@ -229,7 +228,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 Surgery s = surgeries2.Last();
                 dp = new DataPoints<Tuple<float, float>>(s.FetchCuttingDataFromDB());
-                Debug.LogWarning("Anzahl an Cutting Data in Surgery ist: " + dp.GetDataPointsAsReadOnly().Count());
+                Debug.LogWarning("Anzahl an Cutting Data in Surgery ist: " + dp.GetDataPointsAsReadOnly().Count);
             }
             else
             {
@@ -247,13 +246,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 Debug.LogWarning("DataPoints could not be parsed into readOnly version");
             }
             foreach (Tuple<float, float> point in readOnlyDataPoints)
-                    {
-                        depthGraph.AddDataPoint(point.Item1, point.Item2);
-                        Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
-                    }
+            {
+                depthGraph.AddDataPoint(point.Item1, point.Item2);
+                Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
+            }
         
-                    depthGraph.xMax = dp.GetMinMaxX().Item2;
-                    depthGraph.yMax = dp.GetMinMaxY().Item2;
+            depthGraph.xMax = dp.GetMinMaxX().Item2;
+            depthGraph.yMax = dp.GetMinMaxY().Item2;
         
             return depthGraph;
         }
@@ -287,7 +286,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 
     velocityGraph = new MyUILibrary.Graph()
     {
-        
         style = {
             position = Position.Absolute,
             left = new StyleLength(new Length(15, LengthUnit.Percent)), // Setze Breite auf 50%,
@@ -298,7 +296,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         
     };
     Debug.LogWarning(surgeries2.Count);
-    foreach (var s in surgeries2)
+    foreach (Surgery s in surgeries2)
     {
         dp = new DataPoints<Tuple<float, float>>(s.CuttingData);
         Debug.LogWarning(s.CuttingData.Count);
@@ -315,13 +313,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         Debug.LogWarning("DataPoints could not be parsed into readOnly version");
     }
     foreach (Tuple<float, float> point in readOnlyDataPoints)
-            {
-                velocityGraph.AddDataPoint(point.Item1, point.Item2);
-                Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
-            }
+    {
+        velocityGraph.AddDataPoint(point.Item1, point.Item2);
+        Debug.LogWarning(point.Item1 + " " + point.Item2 + "\n");
+    }
 
-            velocityGraph.xMax = dp.GetMinMaxX().Item2;
-            velocityGraph.yMax = dp.GetMinMaxY().Item2;
+    velocityGraph.xMax = dp.GetMinMaxX().Item2;
+    velocityGraph.yMax = dp.GetMinMaxY().Item2;
 
     return velocityGraph;
 }

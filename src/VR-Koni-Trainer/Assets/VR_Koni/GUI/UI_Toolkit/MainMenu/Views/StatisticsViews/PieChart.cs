@@ -7,15 +7,12 @@ public class PieChart : VisualElement
     private static int wins = 10;
     private static int failures = 17;
     
-    float amountSuccesses = 100/((float)wins+(float)failures)*(float)wins;
+    float amountSuccesses = 100/(wins+(float)failures)*wins;
 
     public float radius
     {
         get => m_Radius;
-        set
-        {
-            m_Radius = value;
-        }
+        set => m_Radius = value;
     }
 
     public float diameter => m_Radius * 2.0f;

@@ -6,19 +6,19 @@ using VR_Koni.UserData;
 public class PieChartLLETZ : VisualElement
 {
     
-    float m_Radius = 100.0f;
+    float mRadius = 100.0f;
     private List<int> scores = new List<int>{0,0,0,0};
-    public float radius
+    public float Radius
     {
-        get => m_Radius;
+        get => mRadius;
         set
         {
-            m_Radius = value;
+            mRadius = value;
             MarkDirtyRepaint();
         }
     }
-    
-    public void GetLLETZScoreForAllSurgeries()
+
+    private void GetLLETZScoreForAllSurgeries()
     {
         if (DataManager.Instance.CurrentUser != null)
         {
@@ -55,7 +55,7 @@ public class PieChartLLETZ : VisualElement
         }
     }
 
-    public float diameter => m_Radius * 2.0f;
+    public float Diameter => mRadius * 2.0f;
 
     public PieChartLLETZ()
     {
@@ -74,7 +74,7 @@ public class PieChartLLETZ : VisualElement
             float parentHeight = parent.resolvedStyle.height;
 
             // Set radius to 40% of the smaller dimension
-            m_Radius = Mathf.Min(parentWidth, parentHeight) * 0.35f;
+            mRadius = Mathf.Min(parentWidth, parentHeight) * 0.35f;
             MarkDirtyRepaint();
         }
     }
@@ -110,8 +110,8 @@ public class PieChartLLETZ : VisualElement
             // Draw the segment
             painter.fillColor = colors[i];
             painter.BeginPath();
-            painter.MoveTo(new Vector2(m_Radius, m_Radius)); // Center of the circle
-            painter.Arc(new Vector2(m_Radius, m_Radius), m_Radius, startAngle, startAngle + sweepAngle);
+            painter.MoveTo(new Vector2(mRadius, mRadius)); // Center of the circle
+            painter.Arc(new Vector2(mRadius, mRadius), mRadius, startAngle, startAngle + sweepAngle);
             painter.Fill();
 
             // Update start angle for next segment
