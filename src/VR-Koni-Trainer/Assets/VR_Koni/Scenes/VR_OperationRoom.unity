@@ -1290,14 +1290,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3224746920489094328, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3224746920489094328, guid: cf7654df538d42047a9c3369616e4a28,
+        type: 3}
       propertyPath: m_TagString
       value: Patient
+      objectReference: {fileID: 0}
+    - target: {fileID: 6409130193645411351, guid: cf7654df538d42047a9c3369616e4a28,
+        type: 3}
+      propertyPath: spin
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6409130193645411351, guid: cf7654df538d42047a9c3369616e4a28,
+        type: 3}
+      propertyPath: applyRotation
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6409130193645411351, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
       propertyPath: snapToTransform
       value: 
       objectReference: {fileID: 1767201157}
+    - target: {fileID: 7005428952884013405, guid: cf7654df538d42047a9c3369616e4a28,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7005675113796678817, guid: cf7654df538d42047a9c3369616e4a28,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1357,6 +1377,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_UseGravity
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9050125943453093633, guid: cf7654df538d42047a9c3369616e4a28,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1838,12 +1863,12 @@ PrefabInstance:
     - target: {fileID: 3074471628601745017, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_RaycastMask.m_Bits
-      value: 2147483680
+      value: 2147483688
       objectReference: {fileID: 0}
     - target: {fileID: 5456733348963664102, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_RaycastMask.m_Bits
-      value: 2147483680
+      value: 2147483688
       objectReference: {fileID: 0}
     - target: {fileID: 6678509202150728127, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}

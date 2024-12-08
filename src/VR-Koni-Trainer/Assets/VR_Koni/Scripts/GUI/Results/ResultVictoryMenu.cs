@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.Results
@@ -22,6 +23,7 @@ namespace VR_Koni.GUI.Results
             cutoutObject = GameObject.Find("CancerCutoutPrep");
             cutoutObject.transform.eulerAngles = new Vector3(0f, 0f, 0f);
             cutoutObject.transform.localScale = new Vector3(cutoutScale, cutoutScale, cutoutScale);
+            cutoutObject.GetComponent<XRGrabInteractable>().enabled = true;
 
             labelLletzScore.text = s.LLETZ.ToString();
             labelMaxDepth.text = s.MaxDepth.ToString("F3") + " mm";
@@ -31,7 +33,8 @@ namespace VR_Koni.GUI.Results
         private void Update()
         {
             if (cutoutObject)
-                cutoutObject.transform.RotateAround(cutoutObject.GetComponent<Renderer>().bounds.center, Vector3.up, 15 * Time.deltaTime);
+                cutoutObject.transform.Rotate(Vector3.up, 15 * Time.deltaTime);
+            //cutoutObject.transform.RotateAround(cutoutObject.GetComponent<Renderer>().bounds.center, Vector3.up, 15 * Time.deltaTime);
         }
     }
 }

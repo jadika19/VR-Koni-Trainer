@@ -7,16 +7,13 @@ namespace VR_Koni.ElectroSnare
 {
     public class MoveToPoint : MonoBehaviour
     {
-        [SerializeField]
-        private Transform snapToTransform;
-        [SerializeField]
-        private bool snapToInitialPosition;
-        [SerializeField]
-        private float snapTime = 2;
-        [SerializeField]
-        private float speed = 2;
-    
-        private Rigidbody body;
+        [SerializeField] private Transform snapToTransform;
+        [SerializeField] private bool snapToInitialPosition;
+        [SerializeField] private float snapTime = 2;
+        [SerializeField] private float speed = 2;
+        [SerializeField] private bool applyTranslation = true;
+        [SerializeField] private bool applyRotation = true;
+        
         private float dropTimer;
         private Vector3 snapPosition;
         private Quaternion snapRotation;
@@ -26,7 +23,6 @@ namespace VR_Koni.ElectroSnare
     
         private void Start()
         {
-            body = GetComponent<Rigidbody>();
             if (snapToInitialPosition)
             {
                 snapPosition = transform.position;
@@ -64,10 +60,8 @@ namespace VR_Koni.ElectroSnare
         
         private void FixedUpdate()
         {
-            if (transform.position == snapPosition && transform.rotation == snapRotation)
-            {
-                return;
-            }
+            bool isAtTargetPosition = (applyTranslation == false || transform.position == snapPosition);
+            bool isAtTargetRotation = (applyRotation == false || transform.rotation == snapRotation);
             
             if (isSelected == false && isHovered == false)
             {
@@ -76,8 +70,18 @@ namespace VR_Koni.ElectroSnare
                 if (dropTimer >= snapTime)
                 {
                     float step = speed * Time.fixedDeltaTime;
-                    transform.position = Vector3.MoveTowards(transform.position, snapPosition, step / 4);
-                    transform.rotation = Quaternion.RotateTowards(transform.rotation, snapRotation, step * 50);
+                    
+                    if (isAtTargetPosition == false)
+                    {
+                        transform.position = Vector3.MoveTowards(transform.position, snapPosition, step / 4);
+                    }
+
+                    if (isAtTargetRotation == false)
+                    {
+                        transform.rotation = Quaternion.RotateTowards(transform.rotation, snapRotation, step * 50);
+                    }
+
+                    dropTimer = snapTime;
                 }
             }
         }
