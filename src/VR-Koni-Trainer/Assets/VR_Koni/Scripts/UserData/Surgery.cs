@@ -162,43 +162,30 @@ namespace VR_Koni.UserData
                 return new List<Tuple<float, float>>();
             }
 
-            return result.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                 .Select(item =>
-                 {
-                     //ensures that the data starts with '<' and ends with '>' since we added the data in c# tuple ToString style
-                     if (item.StartsWith("<") && item.EndsWith(">"))
-                     {
-                         string content = item.Trim('<', '>');
-                         string[] parts = content.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            List<float> parsedValues = result.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                                             .Select(item => item.Trim('<', '>'))
+                                             .Select(item =>
+                                             {
+                                                 try
+                                                 {
+                                                     return float.Parse(item, new CultureInfo("en-US"));
+                                                 }
+                                                 catch (Exception ex)
+                                                 {
+                                                     Debug.LogError($"{nameof(FetchCuttingDataFromDB)}: Error parsing '{item}': {ex.Message}");
+                                                     return float.NaN;
+                                                 }
+                                             })
+                                             .Where(value => !float.IsNaN(value))
+                                             .ToList();
 
-                         if (parts.Length == 2)
-                         {
-                             try
-                             {
-                                 float item1 = float.Parse(parts[0], new CultureInfo("en-US")); //we used usCultureInfo to export
-                                 float item2 = float.Parse(parts[1], new CultureInfo("en-US")); // we used usCultureInfo to export
-                                 return new Tuple<float, float>(item1, item2);
-                             }
-                             catch (Exception ex)
-                             {
-                                 Debug.LogError($"{nameof(FetchCuttingDataFromDB)}: Error parsing '{item}': {ex.Message}");
-                                 return default;
-                             }
-                         }
-                         else
-                         {
-                             Debug.LogWarning($"{nameof(FetchCuttingDataFromDB)}: Skipping invalid tuple data from the DB: {item}");
-                             return default;
-                         }
-                     }
-                     else
-                     {
-                         Debug.LogWarning($"{nameof(FetchCuttingDataFromDB)}: Skipping malformed data from the DB: {item}");
-                         return default;
-                     }
-                 })
-                 .Where(tuple => tuple != null) //filter invalid entries out, meaning pass only tuples
-                 .ToList();
+            List<Tuple<float, float>> tuples = new();
+            for (int i = 0; i < parsedValues.Count - 1; i += 2)
+            {
+                tuples.Add(new Tuple<float, float>(parsedValues[i], parsedValues[i + 1]));
+            }
+
+            return tuples;
         }
         
         public string ToCSV(string emoji = null)

@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/Graph2.uss?fileID=7433441132597879392&amp;guid=21d424d54e0ea8c419d43013d523172c&amp;type=3#Graph2" />
+    <ui:VisualElement name="VisualElement" class="graph" style="flex-grow: 1; align-self: center; left: -21px; top: -20px;" />
+</ui:UXML>
