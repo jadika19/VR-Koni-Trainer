@@ -1,1 +1,1 @@
-"C:\Program Files\Unity\Hub\Editor\2022.3.17f1\Editor\Unity.exe" -quit -version
+"C:\Program Files\Unity\Hub\Editor\6000.0.30f1\Editor\Unity.exe" -quit -version
