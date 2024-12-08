@@ -578,9 +578,6 @@ namespace VR_Koni.UserData
         {
 
             operationEndTime = Time.time;
-
-            cuttingData.Insert(0, new Tuple<float, float>(0f, 0f));
-
             float maxDepth = cuttingData.Max(x => x.Item2);
 
             Surgery s = new(CurrentUser,
