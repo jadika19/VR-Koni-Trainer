@@ -56,7 +56,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             if (parentWidth <= 0 || parentHeight <= 0)
                 return;
             
-            painter.strokeColor = Color.red;
+            painter.strokeColor = Color.green;
             painter.lineWidth = 2.0f;
 
             // Define parabola points as percentages
@@ -139,7 +139,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             // Draw the data points as a line graph
             if (dataPoints.Count > 1)
             {
-                painter.strokeColor = Color.green;
+                painter.strokeColor = Color.red;
                 painter.lineWidth = 2.0f;
                 painter.BeginPath();
 

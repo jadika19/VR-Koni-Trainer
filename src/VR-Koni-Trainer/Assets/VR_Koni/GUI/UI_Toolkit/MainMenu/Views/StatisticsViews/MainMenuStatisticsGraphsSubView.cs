@@ -74,14 +74,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 label1.text = TESTWERTE;
             }
-            label1.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
+            label1.style.color = new StyleColor(new Color(255f / 255f, 0f / 255f, 0f / 255f, 255f / 255f));
             label1.style.fontSize = FONT_SIZE;
             label1.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
             label1.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
             
             Label label2 = container.Q<Label>("label2Depth");
             label2.text = "Idealer Graph";
-            label2.style.color = new StyleColor(new Color(255f / 255f, 0f / 255f, 0f / 255f, 255f / 255f));
+            label2.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
             label2.style.fontSize = FONT_SIZE;
             label2.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
             label2.style.top = new StyleLength(new Length(73, LengthUnit.Percent));

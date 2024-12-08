@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 
@@ -62,7 +63,7 @@ namespace VR_Koni.Graph
                     AddItemToDataPoints(item);
                 }
             }
-            
+
             //finally we have all the points, now let's translate the X values to the origin so the graph starts from origin.
             StartXFromZero(ref dataPoints);
         }
@@ -110,16 +111,16 @@ namespace VR_Koni.Graph
             }
             catch (Exception ex) when (ex is InvalidCastException)
             {
-                UnityEngine.Debug
-                           .LogWarning($"{nameof(AddItemToDataPoints)}: Error casting item for type {typeof(T)}: {ex.Message}");
+                Debug
+                    .LogWarning($"{nameof(AddItemToDataPoints)}: Error casting item for type {typeof(T)}: {ex.Message}");
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogWarning($"{nameof(AddItemToDataPoints)}: {ex.Message}");
+                Debug.LogWarning($"{nameof(AddItemToDataPoints)}: {ex.Message}");
                 //throw;
             }
         }
-        
+
         /// <summary>
         /// <see cref="StartXFromZero"/> cleans and translates the data to the x-origin based on X/Item1 values (time).
         /// Sorts the collection by X values and adjusts X values by subtracting the first X value.
@@ -142,13 +143,20 @@ namespace VR_Koni.Graph
 
             //sort for safety since time is a continuous value, it should also look like it's continuous in the graph.
             //cant use our GetDataPointsSortedBy since it makes sense to leave this method static
-            List<T> sortedPoints = container.Where(point => point != null).OrderBy(GetTime).Skip(1).ToList();
+            List<T> pointsList = container.ToList();
+            
+            //if the first elem is 0,0 then skip it , else don't skip the first item
+            List<T> sortedPoints = IsZeroPoint(pointsList[0]) 
+                ? pointsList.Skip(1).Where(point => point != null).OrderBy(GetTime).ToList()
+                : pointsList.Where(point => point != null).OrderBy(GetTime).ToList();
+            
             if (container.Count != sortedPoints.Count)
             {
                 Debug.LogWarning($"{nameof(StartXFromZero)}: {container.Count - sortedPoints.Count} point(s) were removed.");
             }
-            
+
             float originTime = GetTime(sortedPoints.First());
+            
             //clear the current contents from the container so we can refresh the contents
             container.Clear();
             foreach (T point in sortedPoints)
@@ -157,6 +165,19 @@ namespace VR_Koni.Graph
             }
         }
         
+        private static bool IsZeroPoint(T point)
+        {
+            return point switch
+            {
+                Tuple<float,float> t2 => t2.Item1 is 0 && t2.Item2 is 0,
+                Tuple<float,float,float> t3 => t3.Item1 is 0 && t3.Item2 is 0 && t3.Item3 is 0,
+                System.Numerics.Vector2 vec => vec.X is 0 && vec.Y is 0,
+                System.Numerics.Vector3 vec => vec.X is 0 && vec.Y is 0 && vec.Z is 0,
+                _ => false
+            };
+        }
+
+
         /// <summary>
         /// Helper for <see cref="StartXFromZero"/>.
         /// Translates a point to the left using <paramref name="originTime"/>
@@ -173,10 +194,11 @@ namespace VR_Koni.Graph
                 System.Numerics.Vector3 v3 => (T)(object)new System.Numerics.Vector3(v3.X - originTime, v3.Y, v3.Z),
                 Tuple<float, float> t2 => (T)(object)Tuple.Create(t2.Item1 - originTime, t2.Item2),
                 Tuple<float, float, float> t3 => (T)(object)Tuple.Create(t3.Item1 - originTime, t3.Item2, t3.Item3),
-                _ => throw new NotSupportedException($"{nameof(StartXFromZero)}: Currently unsupported type: {typeof(T)}."),
+                _ => throw new
+                    NotSupportedException($"{nameof(StartXFromZero)}: Currently unsupported type: {typeof(T)}."),
             };
         }
-        
+
 #endregion
 
         /// <summary>
@@ -187,8 +209,8 @@ namespace VR_Koni.Graph
         {
             if (point == null)
             {
-                UnityEngine.Debug
-                           .LogWarning($"{nameof(AddDataPoint)}: Attempted to add null point to {nameof(dataPoints)}");
+                Debug
+                    .LogWarning($"{nameof(AddDataPoint)}: Attempted to add null point to {nameof(dataPoints)}");
                 return;
             }
 
@@ -228,13 +250,13 @@ namespace VR_Koni.Graph
             {
                 return true; //the data was valid, return true to indicate that the data was valid
             }
-            
+
             //if we manage to reach here, then data was possibly invalid
             if (!throwOnException)
             {
-                UnityEngine.Debug
-                           .LogWarning($"{nameof(IsDataValid)}: Property {nameof(dataPoints)} was null/empty when it " +
-                                       $"was probably not intended to be. Count: {dataPoints?.Count}");
+                Debug
+                    .LogWarning($"{nameof(IsDataValid)}: Property {nameof(dataPoints)} was null/empty when it " +
+                                $"was probably not intended to be. Count: {dataPoints?.Count}");
                 return false;
             }
             else
@@ -245,7 +267,7 @@ namespace VR_Koni.Graph
                                           nameof(dataPoints));
             }
         }
-        
+
         /// <summary>
         /// Takes in a method to perform the sorting operation and returns a copy of <see cref="dataPoints"/> as a <see cref="IReadOnlyCollection{T}"/>.
         /// This will make it easier to find/remove duplicates.
@@ -335,7 +357,7 @@ namespace VR_Koni.Graph
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"{nameof(CalculateVelocityComponents)}: {ex.Message}");
+                Debug.LogError($"{nameof(CalculateVelocityComponents)}: {ex.Message}");
                 throw;
             }
 
@@ -415,9 +437,9 @@ namespace VR_Koni.Graph
         {
             if (dataPoints == null)
             {
-                UnityEngine.Debug
-                           .LogWarning($"{nameof(GetMinMaxX)}: {nameof(dataPoints)} was null, returning " +
-                                       $"pair of -1.0f as default value");
+                Debug
+                    .LogWarning($"{nameof(GetMinMaxX)}: {nameof(dataPoints)} was null, returning " +
+                                $"pair of -1.0f as default value");
                 return Tuple.Create(-1.0f, -1.0f);
             }
 
@@ -426,32 +448,36 @@ namespace VR_Koni.Graph
                 return dataPoints switch
                 {
                     DataPoints<System.Numerics.Vector2> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec 
-                                                 ? vec.X 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec
+                                                 ? vec.X
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
                     DataPoints<System.Numerics.Vector3> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec 
-                                                 ? vec.X 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec
+                                                 ? vec.X
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
                     DataPoints<Tuple<float, float>> =>
-                        dataPoints.GetMinMax(p => p is Tuple<float, float> tuple 
-                                                 ? tuple.Item1 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is Tuple<float, float> tuple
+                                                 ? tuple.Item1
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
                     DataPoints<Tuple<float, float, float>> =>
-                        dataPoints.GetMinMax(p => p is Tuple<float, float, float> tuple 
-                                                 ? tuple.Item1 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is Tuple<float, float, float> tuple
+                                                 ? tuple.Item1
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
                     _ => throw new NotSupportedException($"{nameof(GetMinMaxX)}: Type {typeof(T)} is not supported.")
                 };
             }
             catch (Exception ex) when (ex is InvalidCastException)
             {
-                UnityEngine.Debug.LogError($"{nameof(GetMinMaxX)}: Invalid Cast: {ex.Message}");
+                Debug.LogError($"{nameof(GetMinMaxX)}: Invalid Cast: {ex.Message}");
                 //throw; 
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"{nameof(GetMinMaxX)}: {ex.Message}");
+                Debug.LogError($"{nameof(GetMinMaxX)}: {ex.Message}");
                 //throw;
             }
 
@@ -476,34 +502,39 @@ namespace VR_Koni.Graph
                 return dataPoints switch
                 {
                     DataPoints<System.Numerics.Vector2> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec 
-                                                 ? vec.Y 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec
+                                                 ? vec.Y
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     DataPoints<System.Numerics.Vector3> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec 
-                                                 ? vec.Y 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec
+                                                 ? vec.Y
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     DataPoints<Tuple<float, float>> =>
-                        dataPoints.GetMinMax(p => p is Tuple<float, float> tuple 
-                                                 ? tuple.Item2 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is Tuple<float, float> tuple
+                                                 ? tuple.Item2
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     DataPoints<Tuple<float, float, float>> =>
-                        dataPoints.GetMinMax(p => p is Tuple<float, float, float> tuple 
-                                                 ? tuple.Item2 
-                                                 : throw new InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
+                        dataPoints.GetMinMax(p => p is Tuple<float, float, float> tuple
+                                                 ? tuple.Item2
+                                                 : throw new
+                                                     InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
                     _ => throw new NotSupportedException($"{nameof(GetMinMaxY)}: Type {typeof(T)} is not supported.")
                 };
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"{nameof(GetMinMaxY)}: {ex.Message}");
+                Debug.LogError($"{nameof(GetMinMaxY)}: {ex.Message}");
                 //throw;
             }
 
             return Tuple.Create(-1.0f, -1.0f);
         }
+
 #endregion
     }
+
 #endregion
-    
 }
