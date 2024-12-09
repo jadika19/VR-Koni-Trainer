@@ -227,6 +227,27 @@ namespace VR_Koni.UserData
             CloseConnection(con);
             return surgeryList;
         }
+        
+        /// <summary>
+        /// gets the surgeries from the database but nests it in a List of List of Surgery for better visualization
+        /// and usage during the excel export.
+        /// Main difference from <see cref="GetAllSurgeries"/> is that we leverage LINQ to return a nested list and also
+        /// use <see cref="Surgery.SQLDepthHeader"/> to extract the surgery data including the
+        /// <see cref="Surgery.CuttingData"/>.
+        /// </summary>
+        /// <returns></returns>
+        [CanBeNull]
+        public List<List<Surgery>> GetSurgeriesGroupedByUser(List<Surgery>? externalSurgeries = null)
+        {
+            //fetch surgeries using SQLDepthHeader to include depth-related data
+            List<Surgery> surgeries = externalSurgeries ?? FetchSurgeries($@"
+                SELECT {Surgery.SQLDepthHeader()}, surgeryid
+                FROM surgery
+                ORDER BY username;", true);
+            
+            return surgeries?.GroupBy(surgery => surgery.Username)
+                            .Select(group => group.ToList()).ToList();
+        }
 
         private bool FetchUserSurgeries()
         {
@@ -578,6 +599,7 @@ namespace VR_Koni.UserData
         {
 
             operationEndTime = Time.time;
+            
             float maxDepth = cuttingData.Max(x => x.Item2);
 
             Surgery s = new(CurrentUser,

@@ -23,7 +23,7 @@ namespace VR_Koni.Graph
         /// Initializes a new instance of the Sanitizer class with a specified tolerance for consecutive duplicates.
         /// </summary>
         /// <param name="duplicateTolerance">The maximum number of consecutive duplicates allowed.</param>
-        public Sanitizer(int duplicateTolerance)
+        public Sanitizer(int duplicateTolerance = 3)
         {
             duplicateCountTolerance = duplicateTolerance;
         }
@@ -78,7 +78,7 @@ namespace VR_Koni.Graph
                 // Group items by their Y value to find duplicates
                 .GroupBy(x => x.Item.Y)
                 // For each group of same Y values, take only up to _duplicateCountTolerance items
-                .SelectMany(grp => grp.Take(duplicateCountTolerance + 1))
+                .SelectMany(grp => grp.Take(duplicateCountTolerance))
                 // Restore the original order using the stored indices
                 .OrderBy(x => x.Index)
                 // Get back just the System.Numerics.Vector2 items without the indices
@@ -99,7 +99,7 @@ namespace VR_Koni.Graph
                 // Group items by their Item2 (Y) value to find duplicates
                 .GroupBy(x => x.Item.Item2)
                 // For each group of same Y values, take only up to _duplicateCountTolerance items
-                .SelectMany(grp => grp.Take(duplicateCountTolerance + 1))
+                .SelectMany(grp => grp.Take(duplicateCountTolerance))
                 // Restore the original order using the stored indices
                 .OrderBy(x => x.Index)
                 // Get back just the Tuple items without the indices
