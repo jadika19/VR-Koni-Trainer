@@ -229,7 +229,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 dp = new DataPoints<Tuple<float, float>>(s.FetchCuttingDataFromDB());
             }
             
-            
             IReadOnlyCollection<Tuple<float, float>> readOnlyDataPoints = null;
             if (dp.GetDataPointsAsReadOnly().Count >= 1)
             {

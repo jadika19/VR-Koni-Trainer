@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.IO;
 using System.Text;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -11,6 +12,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using VR_Koni.UserData.Export;
 using Mono.Data.Sqlite;
+using VR_Koni.Graph;
 
 namespace VR_Koni.UserData
 {
@@ -21,7 +23,7 @@ namespace VR_Koni.UserData
     public class Surgery
     {
         // (Unity) timestamp , depth in mm
-        public List<Tuple<float, float>> CuttingData { get; } = new();
+        public List<Tuple<float, float>> CuttingData { get; set; } = new();
         public int SurgeryId { get; set; }
         public int NumOfCuts { get; }
 
@@ -187,6 +189,8 @@ namespace VR_Koni.UserData
 
             return tuples;
         }
+
+
         
         public string ToCSV(string emoji = null)
         {
@@ -225,6 +229,79 @@ namespace VR_Koni.UserData
             row.AppendChild(ExportExcel.AddCellWithNumber(NumOfCuts));
 
             return row;
+        }
+        
+        /// <summary>
+        /// <see cref="ExtractSurgeryFromDatabase"/> is supposed to extract all the data from the table surgery
+        /// from the sqlite file.
+        /// We expect the sqlite file to always have a table called "surgery" so we can safely call
+        /// <c>select * from surgery</c>, get the data in the form stored in the database, then convert it to c# types
+        /// so that we can get a collection of collection of <see cref="VR_Koni.UserData.Surgery"/>.
+        /// </summary>
+        /// <param name="sqliteFilePath"></param>
+        /// <exception cref="FileNotFoundException"></exception>
+        /// <exception cref="SqliteException"></exception>
+        public static List<Surgery> ExtractSurgeryFromDatabase(string sqliteFilePath)
+        {
+            if (!File.Exists(sqliteFilePath))
+            {
+                throw new
+                    FileNotFoundException($"{nameof(ExtractSurgeryFromDatabase)}: " +
+                                          $"The file '{sqliteFilePath}' does not exist.");
+            }
+
+            List<Surgery> surgeries = new();
+            const string QUERY = "SELECT * FROM surgery";
+
+            try
+            {
+                using SqliteConnection connection = new($"URI=file:{sqliteFilePath}");
+                connection.Open();
+
+                using SqliteCommand command = new(QUERY, connection);
+                using SqliteDataReader reader = command.ExecuteReader();
+                
+                //remove the duplicate entries for the depth value so we won't have something like 10 consecutive
+                //rows with 0 as Y value.
+                Sanitizer<Tuple<float,float>> sanitizer = new(2);
+                
+                while (reader.Read())
+                {
+                    int surgeryId = reader.GetInt32(0);
+                    string? username = reader.IsDBNull(1) ? null : Hashing.ToSHA256(reader.GetString(1));
+                    DateTime operationDate = DateTime.ParseExact( reader.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+                    float depth = (float)reader.GetDouble(3);
+                    int lletz = reader.GetInt32(4);
+                    float contactTime = (float)reader.GetDouble(5);
+                    float operationTime = (float)reader.GetDouble(6);
+                    double volume = reader.GetDouble(7);
+                    int numOfCuts = reader.GetInt32(8);
+                    //will be retrieved in the surgery class itself
+                    //string depthDataBase64 = reader.GetString(9);
+                    string? meshData = reader.IsDBNull(10) ? null : reader.GetString(10);
+
+                    Surgery surgery = new(username, depth, lletz, contactTime, (float)volume, operationTime,
+                                          operationDate, numOfCuts, meshData, surgeryId);
+                    List<Tuple<float, float>> cuttingData = surgery.FetchCuttingDataFromDB();
+                    sanitizer.SanitizeData(ref cuttingData);
+                    
+                    surgery.CuttingData = cuttingData;
+                    
+                    surgeries.Add(surgery);
+                }
+            }
+            catch (SqliteException ex)
+            {
+                Debug.LogError($"SQLite Error: {ex.Message}\n{ex.StackTrace}");
+                throw;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Error: {ex.Message}\n{ex.StackTrace}");
+                throw;
+            }
+
+            return surgeries;
         }
     }
 }

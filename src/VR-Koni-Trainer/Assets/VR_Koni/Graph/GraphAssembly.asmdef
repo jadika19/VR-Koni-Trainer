@@ -1,8 +1,11 @@
 {
     "name": "GraphAssembly",
     "rootNamespace": "VR_Koni",
-    "references": [],
-    "includePlatforms": [],
+    "references": [
+    ],
+    "includePlatforms": [
+        
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

@@ -1,5 +1,6 @@
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
+using VR_Koni.UserData.Export;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
@@ -28,10 +29,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
         public void ResetViewSelections() {}
 
+        /// <summary>
+        /// defines what is to be done, when <see cref="exportStatisticsButton"/> is clicked on.
+        /// </summary>
         private void ExportStatistics()
         {
-            // TODO : give User feedback (eg. Data exported to the desktop) (design team)
+            // Export initial data or perform preliminary actions
             DataManager.Instance.ExportAllStats();
+            ExportExcel.ProcessAndExportDataAsync();
         }
     }
 }

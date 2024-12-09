@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-
 namespace VR_Koni.Graph
 {
     /// <summary>
@@ -48,9 +47,14 @@ namespace VR_Koni.Graph
             //we will be performing a deep copy of the data
             dataPoints = new List<T>();
 
-            //if the user passed in collection = List<System.Numerics.Vector2> and the type T we defined was also System.Numerics.Vector2 as such DataPoints<System.Numerics.Vector2> dp
             if (collection is ICollection<T> typedCollection)
             {
+                if (DataPoints<T>.AllYValuesInMeters(typedCollection))
+                {
+                    typedCollection = DataPoints<T>.ConvertYValuesToMillimeters(typedCollection);
+                    Debug.LogWarning($"{nameof(DataPoints<T>)}: Detected values in meters. Converted all Y values to mm.");
+                }
+
                 foreach (T? item in typedCollection)
                 {
                     dataPoints.Add(item);
@@ -62,10 +66,56 @@ namespace VR_Koni.Graph
                 {
                     AddItemToDataPoints(item);
                 }
+
+                if (DataPoints<T>.AllYValuesInMeters(dataPoints))
+                {
+                    dataPoints = DataPoints<T>.ConvertYValuesToMillimeters(dataPoints);
+                    Debug.LogWarning($"{nameof(DataPoints<T>)}: Detected values in meters. Converted all Y values to mm.");
+                }
             }
 
             //finally we have all the points, now let's translate the X values to the origin so the graph starts from origin.
             StartXFromZero(ref dataPoints);
+        }
+        
+        /// <summary>
+        /// <see cref="AllYValuesInMeters"/> checks if all the given values in the <paramref name="dataPoints1"/>
+        /// are in meter. It does so by checking if all the elements in <paramref name="dataPoints1"/> start with a
+        /// 0.0x, if that's the case, it multiplies all the Y values in the <see cref="ICollection{T}"/> with
+        /// <see langword="1000"/>
+        /// </summary>
+        /// <param name="dataPoints1"></param>
+        /// <returns></returns>
+        internal static bool AllYValuesInMeters(ICollection<T> dataPoints1)
+        {
+            return dataPoints1.All(item => item switch
+            {
+                Tuple<float, float> tuple2 => tuple2.Item2 < 0.1f,
+                System.Numerics.Vector2 v2 => v2.Y < 0.1f,
+                Tuple<float, float, float> tuple3 => tuple3.Item2 < 0.1f,
+                System.Numerics.Vector3 v3 => v3.Y < 0.1f,
+                _ => false
+            });
+        }
+        
+        /// <summary>
+        /// <see cref="ConvertYValuesToMillimeters"/> is a helper method intended to be used with
+        /// <see cref="AllYValuesInMeters"/>. When used with <see cref="AllYValuesInMeters"/>, it creates a good
+        /// check to convert the values from meter to mm.
+        /// </summary>
+        /// <param name="dataPoints1"></param>
+        /// <returns></returns>
+        internal static ICollection<T> ConvertYValuesToMillimeters(ICollection<T> dataPoints1)
+        {
+            const int MILLIMETERS = 1000;
+            return dataPoints1.Select(item => item switch
+            {
+                Tuple<float, float> tuple2 => (T)(object)Tuple.Create(tuple2.Item1, tuple2.Item2 * MILLIMETERS),
+                System.Numerics.Vector2 v2 => (T)(object)new System.Numerics.Vector2(v2.X, v2.Y * MILLIMETERS),
+                Tuple<float, float, float> tuple3 => (T)(object)Tuple.Create(tuple3.Item1, tuple3.Item2 * MILLIMETERS, tuple3.Item3),
+                System.Numerics.Vector3 v3 => (T)(object)new System.Numerics.Vector3(v3.X, v3.Y * MILLIMETERS, v3.Z),
+                _ => item
+            }).ToList();
         }
 
         /// <summary>
@@ -225,6 +275,17 @@ namespace VR_Koni.Graph
             _ = IsDataValid(throwOnException: true);
             return dataPoints.ToList().AsReadOnly();
         }
+        
+        /// <summary>
+        /// Gets a copy of the <see cref="dataPoints"/> collection
+        /// </summary>
+        /// <returns></returns>
+        public ICollection<T> GetDataPointsCopy()
+        {
+            _ = IsDataValid(throwOnException: true);
+            return dataPoints.ToList();
+        }
+
 
         /// <summary>
         /// Gets the minimum and maximum values for the specified dimension using a value selector
