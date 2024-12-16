@@ -13,13 +13,21 @@ MonoBehaviour:
   m_Name: Default Local Group
   m_EditorClassIdentifier: 
   m_GroupName: Default Local Group
-  m_Data:
-    m_SerializedData: []
   m_GUID: e097659e08dbd5a4aace122b321bc99e
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 047d3585b1bd4866a7d2da9855fda378
+    m_Address: Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuAdminStyle.uss
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 717d950f1135cc842b336e3433a42061
+    m_Address: Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuAdminView.uxml
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 8d2db157e75194148bab47f981bb9507, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 616c0c6b73bbe0946ac0a67ad627fbe9, type: 2}
     - {fileID: 11400000, guid: 0e012f14caaffba448503ad12e9c1156, type: 2}
+    - {fileID: 11400000, guid: 616c0c6b73bbe0946ac0a67ad627fbe9, type: 2}

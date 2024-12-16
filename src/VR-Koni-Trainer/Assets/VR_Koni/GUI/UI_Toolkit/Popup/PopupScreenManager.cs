@@ -10,9 +10,16 @@ namespace VR_Koni.GUI.UI_Toolkit.Popup
     {
         private static PopupScreenManager instance;
         private VisualElement rootElement;
+        private VisualElement popupContainer;
         private Label headerLabel, descriptionLabel;
         private Button leftButton, rightButton;
         private Action currentActionLeft, currentActionRight;
+
+        private const int DEFAULT_HEADER_FONT_SIZE = 32;
+        private const int DEFAULT_DESCRIPTION_FONT_SIZE = 20;
+        //left button is probably always gonna be a cancel button or smth negative so make it red
+        private static readonly Color defaultLeftButtonColor = new(1.0f, 0.3f, 0.0f);
+        private static readonly Color defaultRightButtonColor = new(0, 0.75f, 1f);
 
         private void OnEnable()
         {
@@ -28,10 +35,14 @@ namespace VR_Koni.GUI.UI_Toolkit.Popup
             rootElement = uiDoc.rootVisualElement;
             rootElement.SetIsVisible(false);
 
+            popupContainer = rootElement.Q<VisualElement>("Popup");
             headerLabel = rootElement.Q<Label>("Header");
             descriptionLabel = rootElement.Q<Label>("Description");
             leftButton = rootElement.Q<Button>("LeftButton");
             rightButton = rootElement.Q<Button>("RightButton");
+
+            //handle text overflows if any
+            TextOverflowHandler.AdjustTextToContainer(descriptionLabel, popupContainer);
 
             leftButton.clicked += OnLeftButtonClick;
             rightButton.clicked += OnRightButtonClick;
@@ -56,7 +67,17 @@ namespace VR_Koni.GUI.UI_Toolkit.Popup
             currentActionRight?.Invoke();
         }
 
-        public static void Show(string header, string description, string leftButtonText, Action actionLeft, string rightButtonText = null, Action actionRight = null)
+        public static void Show(
+            string header,
+            string description,
+            string leftButtonText,
+            Action actionLeft,
+            string rightButtonText = null,
+            Action actionRight = null,
+            int headerFontSize = DEFAULT_HEADER_FONT_SIZE,
+            int descriptionFontSize = DEFAULT_DESCRIPTION_FONT_SIZE,
+            Color? leftButtonColor = null,
+            Color? rightButtonColor = null)
         {
             if (!instance)
             {
@@ -68,8 +89,15 @@ namespace VR_Koni.GUI.UI_Toolkit.Popup
 
             instance.headerLabel.text = header;
             instance.descriptionLabel.text = description;
+
             instance.leftButton.text = leftButtonText;
             instance.rightButton.text = rightButtonText;
+
+            instance.headerLabel.style.fontSize = headerFontSize;
+            instance.descriptionLabel.style.fontSize = descriptionFontSize;
+
+            instance.leftButton.style.backgroundColor = leftButtonColor ?? defaultLeftButtonColor;
+            instance.rightButton.style.backgroundColor = rightButtonColor ?? defaultRightButtonColor;
 
             instance.currentActionLeft = actionLeft;
             instance.currentActionRight = actionRight;
@@ -77,7 +105,8 @@ namespace VR_Koni.GUI.UI_Toolkit.Popup
             instance.rootElement.SetIsVisible(true);
         }
 
-        public static void Show(string translationKey, string translationKeyLeftButton, Action actionLeft, string translationKeyRightButton, Action actionRight = null)
+        public static void Show(string translationKey, string translationKeyLeftButton, Action actionLeft,
+                                string translationKeyRightButton, Action actionRight = null)
         {
             //TODO: get text with translationKey + suffix (e.g. -header -description etc)
             throw new NotImplementedException();
