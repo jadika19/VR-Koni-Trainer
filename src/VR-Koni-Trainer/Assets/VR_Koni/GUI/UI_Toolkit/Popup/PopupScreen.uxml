@@ -1,13 +1,14 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Popup/PopupScreen.uss?fileID=7433441132597879392&amp;guid=ca912e1e7ae84c3096a1facb1e2d93fd&amp;type=3#PopupScreen" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Stylesheets/KoniDefaultRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=bf3e57354c7614e41b3a234d0b9dd96b&amp;type=3#KoniDefaultRuntimeTheme" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=b43838d69717a024db6a220e870d5598&amp;type=3#MainMenuStyle" />
-    <ui:VisualElement name="Screen" class="screen" style="background-image: none; background-color: rgba(0, 0, 0, 0.24);">
-        <ui:VisualElement name="Popup" class="ui panel-background" style="width: 1000px; height: 500px; flex-direction: column; padding-bottom: 30px; padding-top: 30px; padding-right: 30px; padding-left: 30px; border-left-color: rgb(0, 255, 255); border-right-color: rgb(0, 255, 255); border-top-color: rgb(0, 255, 255); border-bottom-color: rgb(0, 255, 255); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px;">
-            <ui:Label name="Header" text="TestHeader" class="title" style="margin-bottom: 16px;" />
-            <ui:Label name="Description" text="TestDescription&#10;TestDescription" style="flex-grow: 1; font-size: 20px;" />
-            <ui:VisualElement style="flex-direction: row; justify-content: space-around;">
-                <ui:Button name="LeftButton" text="Left" class="button button-blue title" style="border-radius:15px; width: 300px; height: 50px; font-size: 20px;" />
-                <ui:Button name="RightButton" text="Right" class="button button-blue title" style="border-radius:15px; width: 300px; height: 50px; font-size: 20px;" />
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="Popup" class="ui panel-background popup">
+            <ui:Label name="Header" text="TestHeader" class="title header" />
+            <ui:Label name="Description" text="TestDescription&#10;TestDescription" class="description" />
+            <ui:VisualElement class="row">
+                <ui:Button name="LeftButton" text="Left" class="button button-blue title left-button" />
+                <ui:Button name="RightButton" text="Right" class="button button-blue title right-button" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

@@ -1,12 +1,13 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="True">
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuAdminStyle.uss?fileID=7433441132597879392&amp;guid=79e389b4d5a24b3d84dbf796e4a9e20a&amp;type=3#MainMenuAdminStyle" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        <ui:VisualElement name="ExportStatisticsRow" style="flex-direction: row;">
-            <ui:VisualElement style="flex-grow: 1; justify-content: center;">
-                <ui:Label text="Alle Statistiken exportieren" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="font-size: 18px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
-                <ui:Label text="Alle Statistiken auf den Desktop exportieren" parse-escape-sequences="true" display-tooltip-when-elided="true" style="font-size: 14px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0;" />
+        <ui:VisualElement name="ExportStatisticsRow" class="row row1" style="height: 98px;">
+            <ui:VisualElement class="export-info">
+                <ui:Label text="Alle Statistiken exportieren" class="title export-title" />
+                <ui:Label text="Alle Statistiken auf den Desktop exportieren" class="export-subtitle" />
             </ui:VisualElement>
-            <ui:Button text="Exportieren" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ExportStatisticsButton" class="button button-blue title row-button" />
+            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue title row-button" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
