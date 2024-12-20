@@ -47,3 +47,13 @@ using UnityEngine.Localization.Settings;
 Locale germanLocale = LocalizationSettings.AvailableLocales.GetLocale("de");
 LocalizationSettings.SelectedLocale = germanLocale;
 ```
+
+
+## VR-Koni-Trainer
+Localization was already added, package has latest version. 
+- Localization folder: src\VR-Koni-Trainer\Assets\VR_Koni\Localization
+- Created a new string localization collection for UI Toolkit stuff in 
+	- src\VR-Koni-Trainer\Assets\VR_Koni\Localization\UIToolkit\
+	- name: UIToolkitStringTableCollection
+
+- Example in Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuSettingsView.uxml
