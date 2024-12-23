@@ -30,6 +30,12 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c102c00e53682ec4eaf5288af53e08c6
+    m_Address: Assets/VR_Koni/Localization/UIToolkit/UIToolkitStringTableCollection
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 8d2db157e75194148bab47f981bb9507, type: 2}
   m_SchemaSet:

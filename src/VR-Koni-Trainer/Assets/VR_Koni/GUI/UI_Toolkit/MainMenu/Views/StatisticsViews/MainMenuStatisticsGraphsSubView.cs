@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Graph;
+using VR_Koni.GUI.UI_Toolkit_Components.Charts;
 using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
@@ -15,6 +16,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public VisualElement RootElement { get; private set; }
         private const int FONT_SIZE = 18;
         private const String TESTWERTE = "Testwerte";
+        private LineChart depthLineChart;
         
         
         public void SetupVisualElements(VisualElement rootElement)
@@ -26,10 +28,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             VisualElement velocityGraphContainer = scrollViewElement.Q<VisualElement>("velocityGraphContainer");
             VisualElement winLossGraphContainer = scrollViewElement.Q<VisualElement>("WinLossPieChartContainer");
             VisualElement pointsGraphContainer = scrollViewElement.Q<VisualElement>("PointsPieChartContainer");
+            depthLineChart = scrollViewElement.Q<LineChart>("DepthLineChart");
 
             SetUpLabelsDepthContainer(depthGraphContainer);
             SetUpLabelsWinLossContainer(winLossGraphContainer);
             SetUpLabelsPointsContainer(pointsGraphContainer);
+            
             
             
             
@@ -60,8 +64,29 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 }
             };
             pointsGraphContainer.Add(pieChartLLETZ);
-            
-         }
+            AddDataToLineCharts();
+        }
+
+        private void AddDataToLineCharts()
+        {
+            if (DataManager.Instance.CurrentUser != null)
+            {
+                List<Tuple<float, float>>  cuttingData = DataManager.Instance.CurrentUser.Surgeries.Last().FetchCuttingDataFromDB();
+                List<Vector2> points = new ();
+                // prepare the data: scale to mm, remove the data before and after the real cut
+                int indexStartCutting = cuttingData.FindIndex(0, t => t.Item2 > 0);
+                Tuple<float, float> lastCuttingPoint = cuttingData.LastOrDefault(t => t.Item2 > 0);
+                int indexFinishCutting = lastCuttingPoint == null ? 
+                    cuttingData.Count - 1 : cuttingData.IndexOf(lastCuttingPoint);
+                float offset = cuttingData[indexStartCutting].Item1;
+                for (int i = indexStartCutting; i <= indexFinishCutting; i++)
+                {
+                    Tuple<float, float> tuple = cuttingData[i];
+                    points.Add(new Vector2(tuple.Item1 - offset, tuple.Item2*1000));//scale to mm
+                }
+                depthLineChart.AddData(points, "Cutting Data", Color.blue);
+            }
+        }
 
         private void SetUpLabelsDepthContainer(VisualElement container)
         {

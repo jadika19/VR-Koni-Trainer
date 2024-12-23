@@ -29,6 +29,12 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d49212ca8ca665a4b99ea61db3f0c649
+    m_Address: UIToolkitStringTableCollection_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ec75abfe5cc78cb4485c80dabc1eae95
     m_Address: Canvas2D_en
     m_ReadOnly: 1

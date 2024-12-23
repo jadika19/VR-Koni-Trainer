@@ -7,4 +7,6 @@
 @import url("Dropdown.uss");
 @import url("Panel.uss");
 @import url("Screen.uss");
+@import url("Chart.uss");
+
 
