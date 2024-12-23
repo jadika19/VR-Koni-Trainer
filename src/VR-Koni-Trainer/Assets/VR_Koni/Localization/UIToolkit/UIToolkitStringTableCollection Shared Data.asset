@@ -13,8 +13,40 @@ MonoBehaviour:
   m_Name: UIToolkitStringTableCollection Shared Data
   m_EditorClassIdentifier: 
   m_TableCollectionName: UIToolkitStringTableCollection
-  m_TableCollectionNameGuidString: 00000000000000000000000000000000
-  m_Entries: []
+  m_TableCollectionNameGuidString: c102c00e53682ec4eaf5288af53e08c6
+  m_Entries:
+  - m_Id: 67682263040
+    m_Key: Ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130294833152
+    m_Key: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4737662279680
+    m_Key: MainMenuSettingsViewVolumeSliderLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5638871408640
+    m_Key: MainMenuSettingsViewVolumeSliderExplanationLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114944
+    m_Key: MainMenuSettingsViewLanguageLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484068242677760
+    m_Key: MainMenuStatisticsGraphsSubViewDepthGraphTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484621760782336
+    m_Key: MainMenuStatisticsGraphsSubViewDepthGraphXAxisLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484781567959040
+    m_Key: MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

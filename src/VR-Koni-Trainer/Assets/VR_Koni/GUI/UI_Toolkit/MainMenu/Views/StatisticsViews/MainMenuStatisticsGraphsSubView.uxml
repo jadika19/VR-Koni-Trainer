@@ -1,9 +1,16 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/ScrollView.uss?fileID=7433441132597879392&amp;guid=7f8f4747297a4984da3cf6bcb6af1c4b&amp;type=3#ScrollView" />
     <ui:VisualElement name="Content" class="graph-container">
         <ui:ScrollView name="graphScrollView" scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" width="100%" style="height: 100%; width: 827px;">
+            <VR_Koni.GUI.UI_Toolkit_Components.Charts.LineChart name="DepthLineChart">
+                <Bindings>
+                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphTitle" />
+                    <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphXAxisLabel" />
+                    <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel" />
+                </Bindings>
+            </VR_Koni.GUI.UI_Toolkit_Components.Charts.LineChart>
             <ui:VisualElement name="depthGraphContainer" class="chart-container">
                 <ui:Label text="Depth Graph" class="graph-header" />
                 <ui:Label text="Label" name="label1Depth" />
