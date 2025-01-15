@@ -18,7 +18,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private readonly MainMenuTutorialsView tutorialsView = new();
         private readonly MainMenuAdminView adminView = new();
 
-        private Button switchHomeViewButton, switchStatisticsViewButton, switchGuideViewButton, switchSettingsViewButton, switchTutorialsViewButton, switchAdminViewButton;
+        private Button switchHomeViewButton;
+        private Button switchStatisticsViewButton;
+        private Button switchGuideViewButton;
+        private Button switchSettingsViewButton;
+        private Button switchTutorialsViewButton;
+        private Button switchAdminViewButton;
         private Button userNameButton;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
@@ -175,9 +180,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
                 rightText = "Abmelden";
             }
 
-            PopupScreenManager.Show(header, description,
-                                    leftText, null,
-                                    rightText, ApplicationManager.SwitchToLoginRegister);
+            PopupScreenManager.Show(header, 
+                                    description,
+                                    leftText, 
+                                    null,
+                                    rightText, 
+                                    ApplicationManager.SwitchToLoginRegister);
         }
         
         /// <summary>
