@@ -1,12 +1,23 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <Style src="MainMenuViewsStyle.uss" />
+    <Style src="MainMenuStatisticsSubViewsStyle.uss" />
     <ui:VisualElement name="Content" style="flex-grow: 1;">
         <ui:VisualElement name="table-header-container">
-            <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header"/>
-            <ui:Label text="Zeit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TimeLabel" class="table-header"/>
-            <ui:Label text="LLETZ" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header"/>
-            <ui:Label text="Removal" parse-escape-sequences="true" display-tooltip-when-elided="true" name="RemovalLabel" class="table-header"/>
+            <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewAllTriesSubViewDateLabelText"/>
+                </Bindings>
+            </ui:Label>
+            <ui:Label text="Zeit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TimeLabel" class="table-header">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewAllTriesSubViewTimeLabelText"/>
+                </Bindings>
+            </ui:Label>
+            <ui:Label text="Max Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MaxDepthLabel" class="table-header">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewAllTriesSubViewMaxDepthLabelText"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:ScrollView name="AllTriesListView" style="flex-grow: 1;" />
     </ui:VisualElement>

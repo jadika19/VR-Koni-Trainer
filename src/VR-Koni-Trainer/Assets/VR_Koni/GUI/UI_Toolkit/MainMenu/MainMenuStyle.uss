@@ -6,8 +6,8 @@
 }
 
 .sidebar-button {
-    width: 100%;
-    height: 50px;
+    width: 264px;
+    height: 57px;
     margin-top: 12px;
     margin-bottom: 12px;
 }
@@ -34,4 +34,26 @@
     margin-left: 15px;
     margin-right: 15px;
     border-radius: 20px;
+}
+
+#Description {
+    white-space: normal; 
+}
+
+.unity-button-group{
+    background-color: black;
+    flex-direction: column;
+}
+
+.selected{
+    background-color: rgb(16, 70, 161);
+    color: white;
+}
+
+.main-menu-toggle-button-group{
+    flex-direction: column; 
+    align-items: center; 
+    align-self: auto; 
+    justify-content: space-between;
+    background-color: black;
 }

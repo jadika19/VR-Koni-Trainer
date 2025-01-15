@@ -1,6 +1,8 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Audio;
@@ -10,7 +12,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuSettingsView : IMainMenuView
     {
-        public string ViewName => "Einstellungen";
+        public LocalizedString ViewName => new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuSettingsViewName" };
         public VisualElement RootElement { get; private set; }
         private Slider volumeSlider;
         private AudioSourceFade volumeTestPlayer;
@@ -70,7 +72,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
         private void LanguageSelectorChanged(ChangeEvent<string> _)
         {
-            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[languageSelector.index];
+            Locale culture = LocalizationSettings.AvailableLocales.Locales[languageSelector.index];
+            CultureInfo.CurrentCulture = culture.Identifier.CultureInfo;
+            
+            LocalizationSettings.SelectedLocale = culture;
         }
     }
 }

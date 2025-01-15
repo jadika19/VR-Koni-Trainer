@@ -37,3 +37,8 @@
 .eye-icon--slashed {
     background-image: url('../LoginScreen/Images/eye-slashed.png');
 }
+
+#ErrorLabel {
+    color: #d32f2f; 
+}
+

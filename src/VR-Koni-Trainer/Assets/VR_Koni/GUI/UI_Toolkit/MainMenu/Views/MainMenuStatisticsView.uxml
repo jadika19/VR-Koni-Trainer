@@ -1,18 +1,28 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSurgeryDetailsSubView.uxml?fileID=9197481963319205126&amp;guid=fd32a4709bb738141889574328fcc55a&amp;type=3#MainMenuStatisticsSurgeryDetailsSubView" />
-    <ui:Template name="MainMenuStatisticsAllTriesSubView" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsAllTriesSubView.uxml?fileID=9197481963319205126&amp;guid=1726e30d291b8d04a9f74e6d1f62fff5&amp;type=3#MainMenuStatisticsAllTriesSubView" />
-    <ui:Template name="MainMenuStatisticsGraphsSubView" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsGraphsSubView.uxml?fileID=9197481963319205126&amp;guid=7398317826910934dbe038f6b9ad1a35&amp;type=3#MainMenuStatisticsGraphsSubView" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="StatisticsViews/MainMenuStatisticsSurgeryDetailsSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsAllTriesSubView" src="StatisticsViews/MainMenuStatisticsAllTriesSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsGraphsSubView" src="StatisticsViews/MainMenuStatisticsGraphsSubView.uxml" />
+    <Style src="MainMenuViewsStyle.uss" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        <ui:VisualElement style="top: -50px; flex-direction: row; justify-content: space-around; margin-left: 200px; position: absolute; right: 25px;">
-            <ui:Button text="Surgery Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SurgeryDetails" class="button title" style="width: 175px;" />
-            <ui:Button text="Alle Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="AllTriesViewButton" class="button title" style="width: 175px;" />
-            <ui:Button text="Graphen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="GraphsViewButton" class="button title" style="width: 175px;" />
+        <ui:VisualElement class="statistics-toggle-button-group-container">
+            <ui:ToggleButtonGroup>
+                <ui:Button text="Surgery Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SurgeryDetails" class="button title"/>
+                <ui:Button text="Alle Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="AllTriesViewButton" class="button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewAllStatisticsButtonLabelText"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Graphen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="GraphsViewButton" class="button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewGraphButtonLabelText"/>
+                    </Bindings>
+                </ui:Button>
+            </ui:ToggleButtonGroup>
         </ui:VisualElement>
-        <ui:VisualElement name="SubViewContent" style="flex-grow: 1; width: auto; height: auto;">
-            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" name="MainMenuStatisticsSurgeryDetailsSubView" style="flex-grow: 1;" />
-            <ui:Instance template="MainMenuStatisticsAllTriesSubView" name="MainMenuStatisticsAllTriesSubView" style="flex-grow: 1;" />
-            <ui:Instance template="MainMenuStatisticsGraphsSubView" name="MainMenuStatisticsGraphsSubView" style="flex-grow: 1;" />
+        <ui:VisualElement name="SubViewContent">
+            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" class="statistics-subview" name="MainMenuStatisticsSurgeryDetailsSubView"/>
+            <ui:Instance template="MainMenuStatisticsAllTriesSubView" class="statistics-subview" name="MainMenuStatisticsAllTriesSubView"/>
+            <ui:Instance template="MainMenuStatisticsGraphsSubView" class="statistics-subview" name="MainMenuStatisticsGraphsSubView"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
