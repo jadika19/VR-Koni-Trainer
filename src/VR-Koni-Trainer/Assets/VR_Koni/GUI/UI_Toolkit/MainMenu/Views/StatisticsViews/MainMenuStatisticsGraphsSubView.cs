@@ -69,7 +69,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 
         private void AddDataToLineCharts()
         {
-            if (DataManager.Instance.CurrentUser != null)
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 List<Tuple<float, float>>  cuttingData = DataManager.Instance.CurrentUser.Surgeries.Last().FetchCuttingDataFromDB();
                 List<Vector2> points = new ();
