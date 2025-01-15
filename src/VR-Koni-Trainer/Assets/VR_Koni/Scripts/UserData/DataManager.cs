@@ -47,6 +47,7 @@ namespace VR_Koni.UserData
         public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
 
         public delegate void SurgeryEnded(Surgery s);
+
         public static event SurgeryEnded OnSurgeryEnded;
         public ExportDelegate ExportStrategy { get; private set; }
 
@@ -79,7 +80,7 @@ namespace VR_Koni.UserData
             }
         }
 
-        private static string GetDbPath(bool withDbName=true)
+        private static string GetDbPath(bool withDbName = true)
         {
             if (withDbName)
             {
@@ -88,15 +89,15 @@ namespace VR_Koni.UserData
 
             return Application.persistentDataPath;
         }
-        
+
         // TODO: think of a better solution for this mess
-        private IDbConnection OpenConnection(string dbPath="")
+        private IDbConnection OpenConnection(string dbPath = "")
         {
             if (string.IsNullOrEmpty(dbPath))
             {
                 dbPath = GetDbPath();
             }
-            
+
             // Create a database connection string
             string dbUri = $"URI=file:{dbPath}";
             IDbConnection dbConnection = new SqliteConnection(dbUri);
@@ -129,27 +130,51 @@ namespace VR_Koni.UserData
         /// either due to a DataBase failure or an invalid input.</returns>
         public bool CreateUser(string username, string password)
         {
-            //TODO: check if username is valid and currently unused. If success write User in the DataBase and return User as Object
             bool creationSuccess = false;
 
             try
             {
                 IDbConnection con = OpenConnection();
 
-                _ = ExecuteQuery(con, $@"
-                INSERT INTO user (username, password, privilege)
-                VALUES ('{new SecureString(username)}', '{new SecureString(password)}', {(int)User.UserPrivileges.Participant});
-            ");
+                const string USER_INSERT_QUERY = @"
+            INSERT INTO user (username, password, privilege)
+            VALUES (@username, @password, @privilege);
+        ";
+
+                using (IDbCommand cmd = con.CreateCommand())
+                {
+                    cmd.CommandText = USER_INSERT_QUERY;
+                    cmd.Parameters.Add(CreateParameter(cmd, "@username", new SecureString(username)));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@password", new SecureString(password)));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@privilege", (int)User.UserPrivileges.Participant));
+
+                    cmd.ExecuteNonQuery();
+                }
+
+                const string PREF_INSERT_QUERY = @"
+            INSERT INTO user_preferences (username, language, volume)
+            VALUES (@username, @language, @volume);
+        ";
+
+                using (IDbCommand cmd = con.CreateCommand())
+                {
+                    cmd.CommandText = PREF_INSERT_QUERY;
+                    cmd.Parameters.Add(CreateParameter(cmd, "@username", new SecureString(username)));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@language", "de"));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@volume", 100.0));
+
+                    cmd.ExecuteNonQuery();
+                }
 
                 CloseConnection(con);
                 creationSuccess = true;
+
+                Debug.Log($"User {username} with default preferences has been created.");
             }
             catch (SqliteException exp)
             {
-                Debug.LogWarning(exp.Message);
+                Debug.LogWarning($"Failed to create user {username}: {exp.Message}");
             }
-
-            Debug.Log($"User {username} has been created");
 
             return creationSuccess;
         }
@@ -168,35 +193,66 @@ namespace VR_Koni.UserData
             bool loginSuccess = false;
 
             IDbConnection con = OpenConnection();
-            IDataReader result = ExecuteQuery(con, $@"
-            SELECT password, privilege, has_seen_overlay
-            FROM user
-            WHERE user.username = '{new SecureString(username)}';
-        ");
 
-            if (result.Read())
+            try
             {
-                SecureString hashedPw = new(result.GetString(0), true);
-                int privilege = result.GetInt16(1);
-                bool hasSeenOverlay = result.GetBoolean(2);
-                loginSuccess = hashedPw.CheckString(password);
+                IDataReader userResult = ExecuteQuery(con, $@"
+                    SELECT password, privilege, has_seen_overlay
+                    FROM user
+                    WHERE user.username = '{new SecureString(username)}';
+                ");
+
+                if (userResult.Read())
+                {
+                    SecureString hashedPw = new(userResult.GetString(0), true);
+                    int privilege = userResult.GetInt16(1);
+                    bool hasSeenOverlay = userResult.GetBoolean(2);
+                    loginSuccess = hashedPw.CheckString(password);
+
+                    if (loginSuccess)
+                    {
+                        CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay);
+
+                        FetchUserSurgeries();
+                        IDataReader preferencesResult = ExecuteQuery(con, $@"
+                            SELECT language, volume
+                            FROM user_preferences
+                            WHERE user_preferences.username = '{new SecureString(username)}';
+                        ");
+
+                        if (preferencesResult.Read())
+                        {
+                            string preferredLanguage = preferencesResult.GetString(0);
+                            double preferredVolume = preferencesResult.GetDouble(1);
+
+                            CurrentUser.Preferences = new UserPreferences(preferredVolume, preferredLanguage);
+                        }
+                        else
+                        {
+                            Debug.LogWarning($"Preferences not found for user {username}. Using defaults.");
+                        }
+                    }
+                }
+
                 if (loginSuccess)
                 {
-                    CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay);
-                    FetchUserSurgeries();
+                    Debug.Log($"Login of user {username} succeeded");
+                }
+                else
+                {
+                    Debug.LogWarning($"Login of user {username} failed");
                 }
             }
-
-            if (loginSuccess)
+            catch (Exception ex)
             {
-                Debug.Log($"Login of user {username} succeeded");
+                Debug.LogError($"Error during login: {ex.Message}");
+                loginSuccess = false;
             }
-            else
+            finally
             {
-                Debug.LogWarning($"Login of user {username} failed");
+                CloseConnection(con);
             }
 
-            CloseConnection(con);
             return loginSuccess;
         }
 
@@ -210,24 +266,25 @@ namespace VR_Koni.UserData
             while (result.Read())
             {
                 string name = useDBName ? result.GetString(0) : CurrentUser?.Clearname;
-                surgeryList.Add(new Surgery(username:name, 
-                                            depth:result.GetFloat(1), 
-                                            lletz:result.GetInt32(2), 
-                                            contactTime:result.GetFloat(3), 
-                                            volume:result.GetFloat(4), 
-                                            operationTime:result.GetFloat(5),
-                                            date:DateTime.ParseExact(result.GetString(6), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture), 
-                                            numOfCuts:result.GetInt16(7), 
-                                            serializedGameObject:result.GetString(8), 
-                                            imagePath:result.GetString(9),
-                                            surgeryId:result.GetInt16(10) 
-                                            ));
+                surgeryList.Add(new Surgery(username: name,
+                                            depth: result.GetFloat(1),
+                                            lletz: result.GetInt32(2),
+                                            contactTime: result.GetFloat(3),
+                                            volume: result.GetFloat(4),
+                                            operationTime: result.GetFloat(5),
+                                            date: DateTime.ParseExact(result.GetString(6), "dd.MM.yyyy HH:mm:ss",
+                                                                      CultureInfo.InvariantCulture),
+                                            numOfCuts: result.GetInt16(7),
+                                            serializedGameObject: result.GetString(8),
+                                            imagePath: result.GetString(9),
+                                            surgeryId: result.GetInt16(10)
+                                           ));
             }
 
             CloseConnection(con);
             return surgeryList;
         }
-        
+
         /// <summary>
         /// gets the surgeries from the database but nests it in a List of List of Surgery for better visualization
         /// and usage during the excel export.
@@ -244,9 +301,10 @@ namespace VR_Koni.UserData
                 SELECT {Surgery.SQLDepthHeader()}, surgeryid
                 FROM surgery
                 ORDER BY username;", true);
-            
+
             return surgeries?.GroupBy(surgery => surgery.Username)
-                            .Select(group => group.ToList()).ToList();
+                            .Select(group => group.ToList())
+                            .ToList();
         }
 
         private bool FetchUserSurgeries()
@@ -290,13 +348,18 @@ namespace VR_Koni.UserData
         /// </summary>
         public void LogInDebugUser()
         {
-            string debugUserName = "debug";
-            if (CurrentUser != null && CurrentUser.Clearname.Equals(debugUserName)) return;
-            if (!LogInUser(debugUserName, debugUserName))
+            const string DEBUG_USER_NAME = "debug";
+            if (CurrentUser != null && CurrentUser.Clearname.Equals(DEBUG_USER_NAME))
             {
-                CreateUser(debugUserName, debugUserName);
+                return;
             }
-            LogInUser(debugUserName, debugUserName);
+
+            if (!LogInUser(DEBUG_USER_NAME, DEBUG_USER_NAME))
+            {
+                CreateUser(DEBUG_USER_NAME, DEBUG_USER_NAME);
+            }
+
+            LogInUser(DEBUG_USER_NAME, DEBUG_USER_NAME);
         }
 
         /// <summary>
@@ -307,7 +370,10 @@ namespace VR_Koni.UserData
         {
             WriteCurrentUser();
             if (CurrentUser != null && CurrentUser.IsGuest())
+            {
                 CurrentUser.Surgeries.Clear();
+            }
+
             CurrentUser = null;
         }
 
@@ -330,72 +396,170 @@ namespace VR_Koni.UserData
         /// <exception cref="SqliteException"></exception>
         public bool WriteCurrentUser()
         {
-            if (CurrentUser == null || CurrentUser.Privileges == User.UserPrivileges.Guest || !CurrentUser.NeedSurgeryUpdate())
+            if (CurrentUser == null
+                || CurrentUser.Privileges == User.UserPrivileges.Guest
+                || !CurrentUser.NeedSurgeryUpdate())
             {
                 Debug.Log($"{nameof(WriteCurrentUser)}: Skipping insertion of data for the current user " +
                           $"to the DB User Status: {CurrentUser?.Privileges} with {nameof(CurrentUser.NeedSurgeryUpdate)}: " +
                           $"{CurrentUser?.NeedSurgeryUpdate()}");
                 return false;
             }
+            
+            //if both succeeded, return true else return false indicating smth didnt go as planned
+            return 
+                WriteSurgeries() 
+                && 
+                WriteOrUpdateUserPreferences();
+        }
 
+        /// <summary>
+        /// Writes surgeries that require updates to the database.
+        /// </summary>
+        /// <returns><see langword="true"/> if surgeries were written successfully, <see langword="false"/> otherwise.</returns>
+        private bool WriteSurgeries()
+        {
+            // Write surgeries to the database
             foreach (Surgery surgery in CurrentUser.Surgeries.Where(x => x.NeedsUpdate))
             {
                 IDbConnection con = OpenConnection();
                 try
                 {
                     const string QUERY = @"
-                    INSERT INTO surgery 
-                        (username, 
-                         operationdate,
-                         depth, lletz, 
-                         contacttime, 
-                         operationtime,
-                         volume, 
-                         numofcuts,
-                         depthdata, 
-                         meshdata, 
-                         imagePath)
-                    VALUES
-                        (@username, 
-                         @operationdate, 
-                         @depth, @lletz,
-                         @contacttime,
-                         @operationtime,
-                         @volume,
-                         @numofcuts,
-                         @depthdata,
-                         @meshdata,
-                         @imagePath)";
+            INSERT INTO surgery 
+                (username, 
+                 operationdate,
+                 depth, lletz, 
+                 contacttime, 
+                 operationtime,
+                 volume, 
+                 numofcuts,
+                 depthdata, 
+                 meshdata, 
+                 imagePath)
+            VALUES
+                (@username, 
+                 @operationdate, 
+                 @depth, @lletz,
+                 @contacttime,
+                 @operationtime,
+                 @volume,
+                 @numofcuts,
+                 @depthdata,
+                 @meshdata,
+                 @imagePath)";
 
                     using IDbCommand cmd = con.CreateCommand();
                     cmd.CommandText = QUERY;
 
-                    //add params using the ToSqlTuple method for the values
-                    ICollection<IDbDataParameter> parameters = surgery.GetSqlParameters(); 
+                    // Add parameters using the GetSqlParameters method
+                    ICollection<IDbDataParameter> parameters = surgery.GetSqlParameters();
                     foreach (IDbDataParameter param in parameters)
                     {
                         cmd.Parameters.Add(param);
                     }
 
                     cmd.ExecuteNonQuery();
-                    //since we updated the surgery, it no longer needs an update
+                    // Since we updated the surgery, it no longer needs to be updated
                     surgery.NeedsUpdate = false;
                 }
                 catch (Exception ex) when (ex is SqliteException)
                 {
                     Debug.LogError(ex.Message);
+                    return false;
                 }
                 finally
                 {
-                    //ensure the connection is closed, no matter what
-                    if (con != null)
+                    CloseConnection(con);
+                }
+            }
+            Debug.Log($"{nameof(WriteSurgeries)}: Successfully wrote all surgery records for the user.");
+            return true;
+        }
+
+        /// <summary>
+        /// <see cref="WriteOrUpdateUserPreferences"/> writes or updates the user preferences in the database.
+        /// If the preference exists, it updates the existing preferences using UPDATE query, else
+        /// it creates a new preference for this user
+        /// </summary>
+        /// <returns><see langword="true"/> if preferences were written or updated successfully, <see langword="false"/> otherwise.</returns>
+        private bool WriteOrUpdateUserPreferences()
+        {
+            try
+            {
+                IDbConnection con = OpenConnection();
+
+                //checks if preferences exist
+                const string CHECK_QUERY = "SELECT COUNT(*) FROM user_preferences WHERE username = @username";
+                using (IDbCommand checkCmd = con.CreateCommand())
+                {
+                    checkCmd.CommandText = CHECK_QUERY;
+                    checkCmd.Parameters.Add(CreateParameter(checkCmd, "@username", CurrentUser.Username));
+
+                    long count = (long)checkCmd.ExecuteScalar();
+                    
+                    //if pref existed, update it
+                    if (count > 0)
                     {
-                        CloseConnection(con);
+                        const string UPDATE_QUERY = @"
+                UPDATE user_preferences
+                SET language = @language,
+                    volume = @volume
+                WHERE username = @username";
+
+                        using IDbCommand updateCmd = con.CreateCommand();
+                        updateCmd.CommandText = UPDATE_QUERY;
+                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@username", CurrentUser.Username));
+                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@language",
+                                                                 CurrentUser.Preferences.PreferredLanguage));
+                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@volume",
+                                                                 CurrentUser.Preferences.PreferredVolume));
+                        updateCmd.ExecuteNonQuery();
+
+                        Debug.Log($"{nameof(WriteOrUpdateUserPreferences)}: Preferences for " +
+                                  $"user {CurrentUser.Clearname} ({CurrentUser.Username}) updated successfully.");
+                    }
+                    //else add a new pref for this user
+                    else
+                    {
+                        const string INSERT_QUERY = @"
+                INSERT INTO user_preferences (username, language, volume)
+                VALUES (@username, @language, @volume)";
+
+                        using IDbCommand insertCmd = con.CreateCommand();
+                        insertCmd.CommandText = INSERT_QUERY;
+                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@username", CurrentUser.Username));
+                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@language",
+                                                                 CurrentUser.Preferences.PreferredLanguage));
+                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@volume",
+                                                                 CurrentUser.Preferences.PreferredVolume));
+                        insertCmd.ExecuteNonQuery();
+
+                        Debug.Log($"{nameof(WriteOrUpdateUserPreferences)}: Preferences for " +
+                                  $"user {CurrentUser.Clearname} ({CurrentUser.Username}) inserted successfully.");
                     }
                 }
             }
+            catch (Exception ex) when (ex is SqliteException)
+            {
+                Debug.LogError($"{nameof(WriteOrUpdateUserPreferences)}: Error updating or inserting " +
+                               $"preferences for user {CurrentUser.Username} ({CurrentUser.Username}): {ex.Message}");
+                return false;
+            }
+            
+            Debug.Log($"{nameof(WriteOrUpdateUserPreferences)} Successfully updated all user preferences.");
             return true;
         }
+
+
+        private IDbDataParameter CreateParameter(IDbCommand cmd, string name, object value)
+        {
+            IDbDataParameter param = cmd.CreateParameter();
+            param.ParameterName = name;
+            param.Value = value ?? DBNull.Value;
+            return param;
+        }
+
 
         public string FetchCuttingData(int surgeryId)
         {
@@ -406,7 +570,7 @@ namespace VR_Koni.UserData
                 WHERE surgery.surgeryid = {surgeryId};
             ");
 
-            return result.Read() ? result.GetString(0) : "";
+            return result.Read() ? result.GetString(0) : string.Empty;
         }
 
         /// <summary>
@@ -496,7 +660,7 @@ namespace VR_Koni.UserData
             //TODO: export all Surgeries as Excel
             Debug.Log($"ExportUserStats({user.Username}, {path})");
 
-           throw new NotImplementedException();
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -512,8 +676,8 @@ namespace VR_Koni.UserData
             List<Surgery> surgeries = GetAllSurgeries();
 
             //Export as Excel
-             ExportStrategy = ExportExcel.Export;
-             ExportStrategy(surgeries, path);
+            ExportStrategy = ExportExcel.Export;
+            ExportStrategy(surgeries, path);
 
             //Export as .csv
             ExportStrategy = ExportCSV.Export;
@@ -597,9 +761,8 @@ namespace VR_Koni.UserData
 
         public void OperationEnd()
         {
-
             operationEndTime = Time.time;
-            
+
             float maxDepth = cuttingData.Max(x => x.Item2);
 
             Surgery s = new(CurrentUser,
@@ -625,11 +788,12 @@ namespace VR_Koni.UserData
 
         public static void SaveBackup()
         {
-            var backupPath = GetBackupPath();
+            string backupPath = GetBackupPath();
             Directory.CreateDirectory(backupPath);
 
             string target =
-                Path.Combine(backupPath,@$"{DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.sqlite");
+                Path.Combine(backupPath,
+                             @$"{DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.sqlite");
 
             File.Copy(GetDbPath(), target, true);
             List<string> files = GetBackupFiles();
@@ -644,6 +808,7 @@ namespace VR_Koni.UserData
         {
             return Path.Combine(GetDbPath(false), DB_BACKUP_PATH);
         }
+
         public bool LoadBackup(string filepath)
         {
             bool success;

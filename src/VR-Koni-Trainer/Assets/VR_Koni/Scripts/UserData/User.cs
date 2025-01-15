@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 
 namespace VR_Koni.UserData
 {
@@ -32,6 +33,11 @@ namespace VR_Koni.UserData
         public bool NeedsUpdate;
 
         /// <summary>
+        /// Gets or sets the user preferences.
+        /// </summary>
+        public UserPreferences Preferences { get; set; }
+
+        /// <summary>
         /// <c>User</c> constructs an instance of the class User, could either be used manual or by creating an instance from the DB.
         /// </summary>
         /// <param name="clearname">Username.</param>
@@ -40,9 +46,18 @@ namespace VR_Koni.UserData
         /// <param name="surgeries">List of all Surgeries by the User.
         /// If the Surgeries don't exist at the moment of creation, use the default argument</param>
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
+        /// <param name="userPreference"> denotes the preferences of this user</param>
+        /// <param name="hasSeenOverlay"> determines if the user has seen the overlay</param>
         /// If created manually, use the default argument.</param>
-        public User(string clearname, string clearUserPassword, int privilege, List<Surgery> surgeries = null,
-                    bool needsUpdate = true, bool hasSeenOverlay = false)
+        public User(
+            string clearname,
+            string clearUserPassword,
+            int privilege,
+            List<Surgery> surgeries = null,
+            bool needsUpdate = true,
+            bool hasSeenOverlay = false,
+            [CanBeNull] UserPreferences userPreference = null
+        )
         {
             Privileges = (UserPrivileges)privilege;
             Username = new SecureString(clearname);
@@ -51,6 +66,7 @@ namespace VR_Koni.UserData
             Surgeries = surgeries ?? new List<Surgery>(); //if surgeries is null instantiate new one
             NeedsUpdate = needsUpdate;
             HasSeenOverlay = hasSeenOverlay;
+            Preferences = userPreference ?? new UserPreferences();
         }
 
 
@@ -59,7 +75,11 @@ namespace VR_Koni.UserData
         /// </summary>
         public static User CreateGuest()
         {
-            return new User("Guest", "Guest", (int)UserPrivileges.Guest);
+            return new User(
+                            "Guest",
+                            "Guest",
+                            (int)UserPrivileges.Guest,
+                            userPreference: null);
         }
 
         /// <summary>
