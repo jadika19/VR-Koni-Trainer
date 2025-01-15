@@ -34,7 +34,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     {
         GreenPixelData data;
         data.position = float2(id.xy) / float2(2048, 2048);
-        PixelBuffer[id.x + id.y * 2048] = data;
+        PixelBuffer[id.x + id.y * 2048] = data.position;
 
        
     }

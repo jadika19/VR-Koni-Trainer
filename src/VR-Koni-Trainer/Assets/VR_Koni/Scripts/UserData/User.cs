@@ -7,7 +7,6 @@ namespace VR_Koni.UserData
     /// <summary>
     /// Class <c>User</c> models a user that can train some surgeries in the simulator.
     /// </summary>
-
     [Serializable]
     public class User
     {
@@ -43,13 +42,13 @@ namespace VR_Koni.UserData
         /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
         /// If created manually, use the default argument.</param>
         public User(string clearname, string clearUserPassword, int privilege, List<Surgery> surgeries = null,
-            bool needsUpdate = true, bool hasSeenOverlay = false)
+                    bool needsUpdate = true, bool hasSeenOverlay = false)
         {
-            Privileges = (UserPrivileges) privilege;
+            Privileges = (UserPrivileges)privilege;
             Username = new SecureString(clearname);
             Clearname = clearname;
             UserPassword = new SecureString(clearUserPassword);
-            Surgeries = surgeries ?? new List<Surgery>();  //if surgeries is null instantiate new one
+            Surgeries = surgeries ?? new List<Surgery>(); //if surgeries is null instantiate new one
             NeedsUpdate = needsUpdate;
             HasSeenOverlay = hasSeenOverlay;
         }
@@ -60,7 +59,7 @@ namespace VR_Koni.UserData
         /// </summary>
         public static User CreateGuest()
         {
-            return new User("Guest", "Guest", (int) UserPrivileges.Guest);
+            return new User("Guest", "Guest", (int)UserPrivileges.Guest);
         }
 
         /// <summary>
@@ -70,11 +69,15 @@ namespace VR_Koni.UserData
         public void AddSurgery(Surgery surgery)
         {
             //TODO: encrypted username
-            surgery.Username = Clearname;
-            Surgeries.Add(surgery);
+            if (Privileges != UserPrivileges.Guest)
+            {
+                surgery.Username = Clearname;
+                Surgeries.Add(surgery);
+            }
         }
 
-        public bool NeedSurgeryUpdate() {
+        public bool NeedSurgeryUpdate()
+        {
             return Surgeries.Count(x => x.NeedsUpdate) > 0;
         }
 

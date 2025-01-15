@@ -31,7 +31,9 @@ SamplerState linearClampSampler;
 [numthreads(8, 8, 1)]
 void CSMain (uint3 id : SV_DispatchThreadID)
 {
-    uint2 textureDimensions = InputTexture.GetDimensions();
+    uint textureWidth;
+    uint textureHeight;
+    InputTexture.GetDimensions(textureWidth, textureHeight);
     
     
     // Get the UV coordinates from the buffer
