@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using NUnit.Framework.Internal;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
 
@@ -11,7 +12,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 {
     public class MainMenuStatisticsSurgeryDetailsSubView : IMainMenuView
     {
-        public string ViewName => string.Empty;
+        public LocalizedString ViewName => new LocalizedString();
+        private readonly LocalizedString noSurgeryText = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuStatisticsViewSurgeryDetailsSubViewNoSurgeryText" };
+
         public VisualElement RootElement { get; private set; }
         private TextElement summaryRightSide;
         private VisualElement imageFullscreen;
@@ -47,7 +50,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             }
             else
             {
-                summaryRightSide.text = "Es existiert kein Versuch der hier\ndargestellt werden könnte.";
+                summaryRightSide.text = noSurgeryText.GetLocalizedString();
             }
         }
 
@@ -71,7 +74,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             sb.AppendLine($"<size=120%><b>{surgery.Date.ToString(CultureInfo.CurrentCulture)}</b></size>");
             sb.AppendLine(surgery.LLETZ.ToString());
             sb.AppendLine(surgery.MaxDepth.ToString("F3") + " mm");
-            sb.AppendLine($"{surgery.NumOfCuts}");
             sb.AppendLine(surgery.ContactTime.ToString("F3") + " s");
             sb.AppendLine(surgery.Volume.ToString("F3") + " mm³");
             sb.AppendLine(surgery.OperationTime.ToString("F3") + " s"); //TODO: not correct time
@@ -94,7 +96,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         {
             if (surgery == null)
             {
-                summaryRightSide.text = "Es existiert kein Versuch der hier\ndargestellt werden könnte.";
+                summaryRightSide.text = noSurgeryText.GetLocalizedString();
                 imageFullscreen.style.backgroundImage = new StyleBackground((Texture2D)null);
                 return;
             }
@@ -111,7 +113,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             // TODO: use this after imagePath. is available in Surgery
             //Texture2D imageTexture = LoadImage(surgery.imagePath);
             //AddImage(imageTexture, surgery.imagePath);
-
 
             // TODO: Update the graph 
         }

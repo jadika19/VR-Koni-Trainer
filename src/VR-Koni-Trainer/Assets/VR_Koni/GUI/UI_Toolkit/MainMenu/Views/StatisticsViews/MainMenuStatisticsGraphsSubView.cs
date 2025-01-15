@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Graph;
 using VR_Koni.GUI.UI_Toolkit_Components.Charts;
@@ -11,7 +12,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 {
     public class MainMenuStatisticsGraphsSubView : IMainMenuView
     {
-        public string ViewName => string.Empty;
+        public LocalizedString ViewName => new LocalizedString();
         private VisualElement scrollViewElement;
         public VisualElement RootElement { get; private set; }
         private const int FONT_SIZE = 18;

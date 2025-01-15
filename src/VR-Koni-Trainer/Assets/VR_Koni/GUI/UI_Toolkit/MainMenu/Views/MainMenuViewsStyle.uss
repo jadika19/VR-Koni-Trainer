@@ -14,5 +14,30 @@
     margin-bottom: 20px;
     height: 60px;
 }
+.title{
+    margin-left: 10px;
+    width: 175px;
+} 
 
+.unity-button-group{
+    flex-direction: row;
+}
 
+.statistics-toggle-button-group-container{
+    top: -50px; 
+    flex-direction: row; 
+    justify-content: space-around; 
+    margin-left: 200px; 
+    position: absolute; 
+    right: 25px;
+}
+
+#SubViewContent{
+    flex-grow: 1; 
+    width: auto; 
+    height: auto;
+}
+
+.statistics-subview{
+    flex-grow: 1;
+}

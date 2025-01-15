@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
 
@@ -7,7 +9,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 {
     public class MainMenuStatisticsAllTriesSubView : IMainMenuView
     {
-        public string ViewName => string.Empty;
+        public LocalizedString ViewName => new LocalizedString();
         public VisualElement RootElement { get; private set; }
         private ScrollView scrollView;
         public event Action<Surgery> OnDetailsRequested;
@@ -19,7 +21,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             scrollView = rootElement.Q<ScrollView>("AllTriesListView");
 
             if (DataManager.Instance?.CurrentUser != null)
+            {
                 FillSurgeries(DataManager.Instance.CurrentUser.Surgeries);
+            }
         }
 
         public void SubscribeToEvents() {}
@@ -32,23 +36,24 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 scrollView.contentContainer.Remove(contentEntry);
             }
-
+            
+            // reverse the surgery list so that latest surgery will be shown on the top
+            surgeries.Reverse();
+            
             foreach (Surgery surgery in surgeries)
             {
                 VisualElement entry = new();
                 entry.AddToClassList("all-statistics-entry");
 
                 Label dateField = new(surgery.Date.ToString("dd.MM.y"));
-                dateField.style.width = new StyleLength(100);
+                dateField.style.width = new StyleLength(150);
 
-                Label timeField = new(surgery.Date.ToString("HH:mm"));
-                timeField.style.width = new StyleLength(50);
+                Label timeField = new(surgery.Date.ToString("HH:mm:ss"));
+                timeField.style.width = new StyleLength(75);
 
-                Label lletzField = new(surgery.LLETZ.ToString());
-                lletzField.style.width = new StyleLength(50);
-
-                Label removalField = new("all"); //TODO: implement correctly
-                removalField.style.width = new StyleLength(100);
+                // TO:DO CultureInfo.CurrentCulture might need to be edited when we use Localization
+                Label maxDepthField = new(surgery.MaxDepth.ToString(CultureInfo.CurrentCulture));
+                maxDepthField.style.width = new StyleLength(150);
 
                 VisualElement spacer = new();
                 spacer.AddToClassList("spacer");
@@ -62,8 +67,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 
                 entry.Add(dateField);
                 entry.Add(timeField);
-                entry.Add(lletzField);
-                entry.Add(removalField);
+                entry.Add(maxDepthField);
                 entry.Add(spacer);
                 entry.Add(detailsButton);
                 scrollView.Add(entry);

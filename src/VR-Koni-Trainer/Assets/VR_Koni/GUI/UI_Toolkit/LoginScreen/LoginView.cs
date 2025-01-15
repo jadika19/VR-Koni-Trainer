@@ -1,6 +1,9 @@
 using System;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
+using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
@@ -14,9 +17,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private Label errorLabel;
         private Label linkToRegisterScreenLabel;
         
-        // Placeholders.
-        private const string USERNAMEPLACEHOLDER = "Enter Username";
-        private const string PASSWORDPLACEHOLDER = "Enter Password";
+        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "UsernamePlaceholder" };
+        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "PasswordPlaceholder" };
+        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "EmptyFieldsError" };
+        private readonly LocalizedString loginErrorInvalidCredentials = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "LoginErrorInvalidCredentials" };
         
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -46,6 +50,9 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             
             // Register click event for label
             linkToRegisterScreenLabel.RegisterCallback<ClickEvent>(ShowRegisterScreen);
+            
+            // Subscribe to locale change
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
 
         public void UnsubscribeFromEvents()
@@ -62,38 +69,85 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             
             // Unregister Click events for label
             linkToRegisterScreenLabel.UnregisterCallback<ClickEvent>(ShowRegisterScreen);
+            
+            // Subscribe to locale change
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         }
 
         public void ResetViewSelections()
         {
-            usernameTextField.value = USERNAMEPLACEHOLDER;
-            passwordTextField.value = PASSWORDPLACEHOLDER;
+            UpdatePlaceholders();
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
             errorLabel.SetIsVisible(false);
+        }
+        
+        /// <summary>
+        /// Updates the placeholder text in the username and password text fields.
+        /// Retrieves the localized placeholder values for the username and password fields 
+        /// and sets them as the text field values to reflect the current language settings.
+        /// </summary>
+        private  void UpdatePlaceholders()
+        {
+            usernameTextField.value =  usernamePlaceholder.GetLocalizedString();
+            passwordTextField.value =  passwordPlaceholder.GetLocalizedString();
+        }
+        
+        private void OnLocaleChanged(Locale newLocale)
+        {
+            // Update placeholders when the locale changes
+            UpdatePlaceholders();
         }
 
         private void TogglePasswordVisibility() => passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
 
         private void GuestLogin()
         {
-            DataManager.Instance.LogInGuest();
-            ApplicationManager.SwitchToMainMenu();
+            //TODO: Rework to get translation per key value pair
+            string header, description, leftText, rightText;
+            if (LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
+            {
+                header = "Continue as Guest";
+                description = "No data will be saved if you login in as guest. Please register to save the surgery data.";
+                leftText = "Register";
+                rightText = "Continue as Guest";
+            }
+            else
+            {
+                header = "Als Gast fortfahren";
+                description = "Keine Daten werden gespeichert, wenn Sie sich als Gast anmelden. Bitte registrieren Sie sich, um die Satistiken zu speichern.";
+                leftText = "Registrieren";
+                rightText = "Als Gast fortfahren";
+            }
+            
+            //shows a popup screen to warn user that no surgery data will be saved if user logs in as guest
+            //with left button (left text) user lands to register page
+            //with right button (right text) user logins as guest and lands to Mainmenu
+            PopupScreenManager.Show(header, description,
+                                    leftText, () =>
+                                    {
+                                        LoginRegisterScreenManager.LoginScreenSelected?.Invoke(false);
+                                    },
+                                    rightText, () =>
+                                    {
+                                        DataManager.Instance.LogInGuest();
+                                        ApplicationManager.SwitchToMainMenu();
+                                    });
         }
 
         private void Login()
         {
             errorLabel.SetIsVisible(false);
 
-            if (string.IsNullOrWhiteSpace(usernameTextField.value) || string.IsNullOrWhiteSpace(passwordTextField.value))
+            if (string.Equals(passwordTextField.value, passwordPlaceholder.GetLocalizedString()) || string.Equals(usernameTextField.value, usernamePlaceholder.GetLocalizedString()))
             {
-                errorLabel.text = "Please enter your name and password";
+                errorLabel.text = emptyFieldsError.GetLocalizedString();
                 errorLabel.SetIsVisible(true);
                 return;
             }
 
             if (!DataManager.Instance.LogInUser(usernameTextField.value, passwordTextField.value))
             {
-                errorLabel.text = "Invalid username or password. Please try again.";
+                errorLabel.text = loginErrorInvalidCredentials.GetLocalizedString();
                 errorLabel.SetIsVisible(true);
                 return;
             }
@@ -102,10 +156,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         }
         
         // Methods to handle focus events.
-        private void OnUsernameFocusIn(FocusInEvent evt) => ClearUsernamePlaceholder(usernameTextField, USERNAMEPLACEHOLDER);
-        private void OnUsernameFocusOut(FocusOutEvent evt) => RestoreUsernamePlaceholder(usernameTextField, USERNAMEPLACEHOLDER);
-        private void OnPasswordFocusIn(FocusInEvent evt) => ClearPasswordPlaceholder(passwordTextField, PASSWORDPLACEHOLDER);
-        private void OnPasswordFocusOut(FocusOutEvent evt) => RestorePasswordPlaceholder(passwordTextField, PASSWORDPLACEHOLDER);
+        private void OnUsernameFocusIn(FocusInEvent evt) => ClearUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
+        private void OnUsernameFocusOut(FocusOutEvent evt) => RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
+        private void OnPasswordFocusIn(FocusInEvent evt) => ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+        private void OnPasswordFocusOut(FocusOutEvent evt) => RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
 
         // Clears username-placeholder.
         private void ClearUsernamePlaceholder(TextField textField, string placeholder)
@@ -117,7 +171,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private void ClearPasswordPlaceholder(TextField textField, string placeholder)
         {
             ClearPlaceholder(textField, placeholder);
-            if (textField.value is PASSWORDPLACEHOLDER or "")
+            if (IsTextFieldEmptyOrPlaceholder(textField, placeholder))
             {
                 TogglePasswordVisibility();
             }
@@ -133,7 +187,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private void RestorePasswordPlaceholder(TextField textField, string placeholder)
         {
             RestorePlaceholder(textField, placeholder);
-            if (textField.value is PASSWORDPLACEHOLDER or "")
+            if (IsTextFieldEmptyOrPlaceholder(textField, placeholder))
             {
                 TogglePasswordVisibility();
             }
@@ -161,6 +215,17 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private void ShowRegisterScreen(ClickEvent evt)
         {
             LoginRegisterScreenManager.LoginScreenSelected?.Invoke(false);
+        }
+        
+        /// <summary>
+        /// Checks if the text field is either empty or contains the specified placeholder text.
+        /// </summary>
+        /// <param name="textField">The text field to check.</param>
+        /// <param name="placeholder">The placeholder text to compare against.</param>
+        /// <returns>Returns true if the text field is empty or contains the placeholder text; otherwise, false.</returns>
+        private bool IsTextFieldEmptyOrPlaceholder(TextField textField, string placeholder)
+        {
+            return string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(textField.value);
         }
     }
 }
