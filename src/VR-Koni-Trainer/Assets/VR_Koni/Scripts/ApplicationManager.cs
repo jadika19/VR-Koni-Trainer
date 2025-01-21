@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
@@ -86,7 +87,15 @@ namespace VR_Koni
                                     rightText, () =>
                                     {
                                         DataManager.Instance.Shutdown();
-                                        Application.Quit();
+                                        #if UNITY_EDITOR
+                                            // If the application is running in the Unity Editor, exit play mode.
+                                            // This prevents abrupt termination of the editor and mimics the behavior of quitting in a standalone build.
+                                        EditorApplication.isPlaying = false;
+                                        #else
+                                            // If the application is running as a standalone build, quit the application.
+                                            // This will close the app completely and terminate its process.
+                                            Application.Quit();
+                                        #endif      
                                     }
                                    );
         }
