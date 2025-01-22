@@ -86,16 +86,16 @@
 }
 
 .table-header {
-    width: 100px; 
+    width: 150px; 
     -unity-text-align: upper-center;
 }
 
 #TimeLabel{
-    width: 50px;
+    width: 75px;
 }
 
-#LLETZLabel{
-    width: 50px;
+#MaxDepthLabel{
+    width: 150px;
 }
 
 .fullscreen-button {

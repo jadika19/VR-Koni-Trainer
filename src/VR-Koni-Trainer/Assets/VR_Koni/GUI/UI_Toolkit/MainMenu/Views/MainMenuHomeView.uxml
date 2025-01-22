@@ -1,7 +1,11 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <Style src="MainMenuViewsStyle.uss" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
         <ui:Label text="Koni-Trainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
-        <ui:Label text="This VR simulation is a serious game designed to train aspiring medical professionals. From a technical perspective, it serves as a simulator for practicing diagnostic procedures (PAP smear, colposcopy with vinegar and iodine test, physical examination, endocervical curettage) as well as therapeutic maneuvers (LLETZ/LEEP)." parse-escape-sequences="true" display-tooltip-when-elided="true" style="white-space: normal;" />
+        <ui:Label parse-escape-sequences="true" display-tooltip-when-elided="true" style="white-space: normal;">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuHomeViewDescriptionText"/>
+                </Bindings>
+        </ui:Label>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,23 +1,35 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/StatisticsViews/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <Style src="MainMenuViewsStyle.uss" />
+    <Style src="MainMenuStatisticsSubViewsStyle.uss" />
     <ui:VisualElement name="Content" style="flex-grow: 1;">
         <ui:VisualElement style="flex-grow: 1;">
             <ui:VisualElement name="SummaryContainer" class="panel-background sub-panel statistics-sub-panel" style="flex-direction: row; flex-grow: 0;">
-                <ui:Label text="&lt;size=120%&gt;&lt;b&gt;Date &amp; Time:&lt;/b&gt;&lt;/size&gt;&#10;LLETZ-Wert:&#10;Maximale Tiefe:&#10;Anzahl Schnit:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide" style="-unity-text-align: middle-right; width: 50%; -unity-paragraph-spacing: 30px;" />
+                <ui:Label text="&lt;size=120%&gt;&lt;b&gt;Date &amp; Time:&lt;/b&gt;&lt;/size&gt;&#10;LLETZ-Wert:&#10;Maximale Tiefe:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide" style="-unity-text-align: middle-right; width: 50%; -unity-paragraph-spacing: 30px;">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewLeftSideSummaryText"/>
+                    </Bindings>
+                </ui:Label>
                 <ui:Label tabindex="-1" text="&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryRightSide" style="width: 50%; -unity-paragraph-spacing: 30px; -unity-text-align: middle-left;" />
             </ui:VisualElement>
             <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 325px;">
                 <ui:VisualElement name="CutoutImageContainer" class="panel-background sub-panel statistics-sub-panel" style="width: 50%;">
                     <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
-                        <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel" />
+                        <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
+                            </Bindings>
+                        </ui:Label>
                         <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageFullscreenButton"/>
                     </ui:VisualElement>
                     <ui:VisualElement name="CutoutImage" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Cone%20Image.png?fileID=2800000&amp;guid=4dd3addfdf80e43409eb043eee705708&amp;type=3#Cone Image&quot;); -unity-background-scale-mode: scale-to-fit;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="CutoutGraphContainer" class="panel-background sub-panel statistics-sub-panel" style="width: 50%;">
                     <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
-                        <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel" />
+                        <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
+                            </Bindings>
+                        </ui:Label>
                         <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutGraphFullscreenButton" />
                     </ui:VisualElement>
                     <ui:VisualElement name="CutoutGraph" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; -unity-background-scale-mode: scale-to-fit; background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=2800000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;);" />

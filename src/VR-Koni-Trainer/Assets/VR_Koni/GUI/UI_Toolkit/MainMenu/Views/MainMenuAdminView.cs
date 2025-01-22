@@ -1,3 +1,4 @@
+using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
 using VR_Koni.UserData.Export;
@@ -7,7 +8,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuAdminView : IMainMenuView
     {
-        public string ViewName => "Administrator";
+        public LocalizedString ViewName => new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuAdminViewName" };
         public VisualElement RootElement { get; private set; }
         
         private Button exportStatisticsButton;

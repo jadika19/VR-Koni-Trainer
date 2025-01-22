@@ -1,10 +1,11 @@
+using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuTutorialsView : IMainMenuView
     {
-        public string ViewName => "Tutorials";
+        public LocalizedString ViewName => new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuTutorialViewName" };
         public VisualElement RootElement { get; private set; }
         private Button openTutorialsScreenButton;
 

@@ -50,6 +50,195 @@ MonoBehaviour:
     m_Localized: depth (mm)
     m_Metadata:
       m_Items: []
+  - m_Id: 7425135911018496
+    m_Localized: This VR simulation is a serious game designed to train aspiring
+      medical professionals. From a technical perspective, it serves as a simulator
+      for practicing diagnostic procedures (PAP smear, colposcopy with vinegar and
+      iodine test, physical examination, endocervical curettage) as well as therapeutic
+      maneuvers (LLETZ).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7427768835022848
+    m_Localized: Username
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429521643053056
+    m_Localized: Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7430696664735744
+    m_Localized: Login
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7431011724075008
+    m_Localized: Continue as Guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7432055745060864
+    m_Localized: Statistics are only saved when logged in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7433111799504896
+    m_Localized: Not registered?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7433366557335552
+    m_Localized: Register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7434678405603328
+    m_Localized: Repeat Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7435780404453376
+    m_Localized: Register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7436036055670784
+    m_Localized: Password cannot be changed later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7436214460391424
+    m_Localized: Already Registered?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7436688651624448
+    m_Localized: Login
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7638516203298816
+    m_Localized: All Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7639204253704192
+    m_Localized: Graphs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7640190024196096
+    m_Localized: Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7640265001574400
+    m_Localized: Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7640331535818752
+    m_Localized: Max Depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642059362574336
+    m_Localized: Cutout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462073661530112
+    m_Localized: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462174807171072
+    m_Localized: Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462387550658560
+    m_Localized: Guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462599170072576
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8463111940513792
+    m_Localized: Logout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8463161835954176
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8488452331446272
+    m_Localized: Enter Username
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8488549979037696
+    m_Localized: Enter Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8488627292643328
+    m_Localized: Repeat Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8827807503785984
+    m_Localized: '<size=120%><b>Date & Time:</b></size>
+
+      LLETZ-Value:
+
+      Maximum
+      Depth:
+
+      Contact Time:
+
+      Volume:
+
+      Time the noose was on:
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9952967220830208
+    m_Localized: Please enter your name and password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9953039039897600
+    m_Localized: 'Invalid username or password. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9957426072166400
+    m_Localized: The passwords don't match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9957756855951360
+    m_Localized: This user already exists
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10908288072327168
+    m_Localized: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10908958619901952
+    m_Localized: Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10909064756764672
+    m_Localized: Guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10909138048032768
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10909254377054208
+    m_Localized: Tutorials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11016678815604736
+    m_Localized: Admin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11018303865135104
+    m_Localized: Export all Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11018887695474688
+    m_Localized: Export
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11018544056147968
+    m_Localized: Export all the statistics to the desktop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11029057444028416
+    m_Localized: "There is no attempt that \ncould be shown here."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

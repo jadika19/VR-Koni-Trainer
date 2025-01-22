@@ -117,7 +117,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
                 view.RootElement.SetIsVisible(false);
             }
 
-            viewHeader.text = selectedView.ViewName;
+            viewHeader.text = selectedView.ViewName.GetLocalizedString();
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
             
@@ -140,14 +140,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             if (LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
             {
                 header = "Start Operation";
-                description = "You are about to start the Operation Simulation.";
+                description = "You are about to start the Operation Simulation. Make sure your VR headset is on and ready before proceeding.";
                 leftText = "Cancel";
                 rightText = "Start";
             }
             else
             {
                 header = "Operation starten";
-                description = "Sie können nun die Operation starten.";
+                description = "Sie können nun die Operation starten. Stellen Sie sicher, dass Ihr VR-Headset eingeschaltet und bereit ist, bevor Sie fortfahren.";
                 leftText = "Abbrechen";
                 rightText = "Starten";
             }
