@@ -17,13 +17,13 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         
         private Label  linkToLoginScreenLabel;
         
-        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "UsernamePlaceholder" };
-        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "PasswordPlaceholder" };
-        private readonly LocalizedString passwordRepeatPlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "PasswordRepeatPlaceholder" };
+        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference = ProjectConstants.LocalizationTableName, TableEntryReference = "UsernamePlaceholder" };
+        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference = ProjectConstants.LocalizationTableName, TableEntryReference = "PasswordPlaceholder" };
+        private readonly LocalizedString passwordRepeatPlaceholder = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "PasswordRepeatPlaceholder" };
         
-        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "EmptyFieldsError" };
-        private readonly LocalizedString passwordNotMatchingError = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "RegisterErrorPasswordNotMatching" };
-        private readonly LocalizedString userAlreadyExistsError = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "RegisterErrorUserAlreadyExists" };
+        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "EmptyFieldsError" };
+        private readonly LocalizedString passwordNotMatchingError = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "RegisterErrorPasswordNotMatching" };
+        private readonly LocalizedString userAlreadyExistsError = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "RegisterErrorUserAlreadyExists" };
 
         public void SetupVisualElements(VisualElement rootElement)
         {

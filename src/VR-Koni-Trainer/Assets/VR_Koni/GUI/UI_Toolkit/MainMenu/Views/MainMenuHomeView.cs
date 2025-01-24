@@ -5,7 +5,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuHomeView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuHomeViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "MainMenuHomeViewName" };
         public VisualElement RootElement { get; private set; }
 
         public void SetupVisualElements(VisualElement rootElement) => RootElement = rootElement;
