@@ -8,7 +8,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuAdminView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuAdminViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "MainMenuAdminViewName" };
         public VisualElement RootElement { get; private set; }
         
         private Button exportStatisticsButton;

@@ -17,10 +17,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private Label errorLabel;
         private Label linkToRegisterScreenLabel;
         
-        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "UsernamePlaceholder" };
-        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "PasswordPlaceholder" };
-        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "EmptyFieldsError" };
-        private readonly LocalizedString loginErrorInvalidCredentials = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "LoginErrorInvalidCredentials" };
+        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "UsernamePlaceholder" };
+        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "PasswordPlaceholder" };
+        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "EmptyFieldsError" };
+        private readonly LocalizedString loginErrorInvalidCredentials = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "LoginErrorInvalidCredentials" };
         
         public void SetupVisualElements(VisualElement rootElement)
         {

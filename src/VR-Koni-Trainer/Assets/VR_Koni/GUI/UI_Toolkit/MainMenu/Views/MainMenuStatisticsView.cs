@@ -8,7 +8,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuStatisticsView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuStatisticsViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "MainMenuStatisticsViewName" };
         public VisualElement RootElement { get; private set; }
 
         private IMainMenuView[] allSubViews;

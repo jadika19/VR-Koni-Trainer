@@ -13,7 +13,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     public class MainMenuStatisticsSurgeryDetailsSubView : IMainMenuView
     {
         public LocalizedString ViewName => new LocalizedString();
-        private readonly LocalizedString noSurgeryText = new LocalizedString { TableReference = "UIToolkitStringTableCollection", TableEntryReference = "MainMenuStatisticsViewSurgeryDetailsSubViewNoSurgeryText" };
+        private readonly LocalizedString noSurgeryText = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "MainMenuStatisticsViewSurgeryDetailsSubViewNoSurgeryText" };
 
         public VisualElement RootElement { get; private set; }
         private TextElement summaryRightSide;
