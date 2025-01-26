@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="MainMenuViewsStyle.uss" />
+    <Style src="../Views/MainMenuViewsStyle.uss" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
         <ui:VisualElement name="VolumeSliderRow" class="row">
             <ui:VisualElement style="justify-content: center; flex-grow: 1;">

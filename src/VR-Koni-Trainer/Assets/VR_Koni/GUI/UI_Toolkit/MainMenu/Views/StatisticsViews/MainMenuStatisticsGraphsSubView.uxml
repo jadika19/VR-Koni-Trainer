@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
-    <Style src="MainMenuViewsStyle.uss"/>
-    <Style src="MainMenuStatisticsSubViewsStyle.uss"/>
+    <Style src="../MainMenuViewsStyle.uss"/>
+    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss"/>
     <Style src="../../../Tutorials/Stylesheets/ScrollView.uss"/>
     
     <ui:VisualElement name="Content" class="graph-container">

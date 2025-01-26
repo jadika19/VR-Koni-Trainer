@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="MainMenuViewsStyle.uss" />
-    <Style src="MainMenuStatisticsSubViewsStyle.uss" />
+    <Style src="../MainMenuViewsStyle.uss" />
+    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss" />
     <ui:VisualElement name="Content" style="flex-grow: 1;">
         <ui:VisualElement name="table-header-container">
             <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header">
