@@ -1,8 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="LoginView" src="LoginView.uxml" />
-    <ui:Template name="RegisterView" src="RegisterView.uxml" />
-    <Style src="Stylesheets/KoniDefaultRuntimeTheme.tss" />
-    <Style src="LoginRegisterScreenStyle.uss" />
+    <ui:Template name="LoginView" src="../LoginScreen/LoginView.uxml" />
+    <ui:Template name="RegisterView" src="../LoginScreen/RegisterView.uxml" />
+    <Style src="../Stylesheets/KoniDefaultRuntimeTheme.tss" />
+    <Style src="../LoginScreen/LoginRegisterScreenStyle.uss" />
     <ui:VisualElement name="Screen" class="screen">
         <ui:VisualElement name="UI" class="ui" style="flex-direction: column;">
             <ui:VisualElement name="MainPanel" class="panel-background" style="width: 900px; height: 900px;">

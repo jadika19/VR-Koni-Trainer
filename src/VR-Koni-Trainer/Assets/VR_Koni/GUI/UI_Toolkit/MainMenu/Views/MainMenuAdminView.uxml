@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="True">
-    <Style src="MainMenuAdminStyle.uss" />
-    <Style src="MainMenuViewsStyle.uss" />
+    <Style src="../Views/MainMenuAdminStyle.uss" />
+    <Style src="../Views/MainMenuViewsStyle.uss" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
         <ui:VisualElement name="ExportStatisticsRow" class="row row1" style="height: 98px;">
             <ui:VisualElement class="export-info">

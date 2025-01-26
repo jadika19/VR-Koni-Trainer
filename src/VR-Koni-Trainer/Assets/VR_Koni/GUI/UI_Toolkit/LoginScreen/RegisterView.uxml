@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="LoginRegisterScreenStyle.uss" />
+    <Style src="../LoginScreen/LoginRegisterScreenStyle.uss" />
     <ui:VisualElement name="Content" style="flex-grow: 1;">
         <ui:Label name="ErrorLabel" />
         <ui:TextField label="Benutzername" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field" style="padding-bottom: 30px;">

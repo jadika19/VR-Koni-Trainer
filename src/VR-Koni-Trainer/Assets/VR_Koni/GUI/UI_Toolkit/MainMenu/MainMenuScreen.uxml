@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:localize="UnityEngine.Localization" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="MainMenuHomeView" src="Views/MainMenuHomeView.uxml" />
-    <ui:Template name="MainMenuStatisticsView" src="Views/MainMenuStatisticsView.uxml" />
-    <ui:Template name="MainMenuGuideView" src="Views/MainMenuGuideView.uxml" />
-    <ui:Template name="MainMenuSettingsView" src="Views/MainMenuSettingsView.uxml" />
-    <ui:Template name="MainMenuTutorialsView" src="Views/MainMenuTutorialsView.uxml" />
-    <ui:Template name="MainMenuAdminView" src="Views/MainMenuAdminView.uxml" />
+    <ui:Template name="MainMenuHomeView" src="../MainMenu/Views/MainMenuHomeView.uxml" />
+    <ui:Template name="MainMenuStatisticsView" src="../MainMenu/Views/MainMenuStatisticsView.uxml" />
+    <ui:Template name="MainMenuGuideView" src="../MainMenu/Views/MainMenuGuideView.uxml" />
+    <ui:Template name="MainMenuSettingsView" src="../MainMenu/Views/MainMenuSettingsView.uxml" />
+    <ui:Template name="MainMenuTutorialsView" src="../MainMenu/Views/MainMenuTutorialsView.uxml" />
+    <ui:Template name="MainMenuAdminView" src="../MainMenu/Views/MainMenuAdminView.uxml" />
     <Style src="../Stylesheets/KoniDefaultRuntimeTheme.tss" />
-    <Style src="MainMenuStyle.uss" />
+    <Style src="../MainMenu/MainMenuStyle.uss" />
     <ui:VisualElement name="Screen" class="screen">
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="SideBar" class="panel-background">
