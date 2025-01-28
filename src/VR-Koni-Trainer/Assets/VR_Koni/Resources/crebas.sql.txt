@@ -1,14 +1,13 @@
+-- Note: Comments start with '--'
+
 -- Enable Foreign Key Support
 PRAGMA FOREIGN_KEYS = ON;
 
 -- Drop Tables
-
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS surgery;
-DROP TABLE IF EXISTS mesh;
+DROP TABLE IF EXISTS tutorial_progress;
 
-
--- Create Table User
 CREATE TABLE IF NOT EXISTS user (
     username    VARCHAR(512)    PRIMARY KEY,
     password    VARCHAR(512)    NOT NULL,
@@ -40,16 +39,30 @@ CREATE TABLE IF NOT EXISTS surgery (
     CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
--- admin accounts
+-- Each User will get an entry in this table, tutorial is the serialized class Tutorial, tutorial_platform_type will be either VR or 2D to differentiate the tutorial platforms
+CREATE TABLE IF NOT EXISTS tutorial_progress (
+    username                                   VARCHAR(512)    NOT NULL,
+    tutorial_platform_type                     VARCHAR(50)     NOT NULL,
+    last_attempt_completed_unit_id             INTEGER                 ,
+    last_attempt_completed_units               VARCHAR(512)            ,
+    last_attempt_completed_lesson_id           INTEGER                 ,
+    last_attempt_completed_lessons             VARCHAR(512)            ,
+    last_attempt_access_time                   DATETIME                ,
+    tutorial                                   TEXT                    ,
+    PRIMARY KEY (username, tutorial_platform_type, last_attempt_access_time)                     ,
+    CONSTRAINT fk_user_progress FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
+);
+
+-- add admin accounts
 INSERT OR IGNORE INTO user (username, password, privilege)
 VALUES
     ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 2),
     ('9baf3a40312f39849f46dad1040f2f039f1cffa1238c41e9db675315cfad39b6', '9baf3a40312f39849f46dad1040f2f039f1cffa1238c41e9db675315cfad39b6', 2),
+    ('50ae0bd1947491d79dbf2fb431e66decb3ed8a1d5c819a95623563ca633a79fb', '50ae0bd1947491d79dbf2fb431e66decb3ed8a1d5c819a95623563ca633a79fb', 2),
     ('38e51422ad0b656c60bbb1441fcfd2fcc18b1f7b7d3d8a03c7057d43e155cdc0', '7857afe20170f373cee227e461a46a5d9df448d196c8dd32bdf7fc61afa3155c', 2);
     
 
--- Insert Values
-
+-- add user accounts
 INSERT INTO user (username, password, privilege)
 VALUES
     ('CAD7C68157A25E8911821279B8E82746D6C0F710B558FCCB826948DC636A40CD', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2),
