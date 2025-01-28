@@ -8,11 +8,20 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuAdminView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "MainMenuAdminViewName" };
+        public LocalizedString ViewName => new LocalizedString
+        {
+            TableReference = "UIToolkitStringTableCollection",
+            TableEntryReference = "MainMenuAdminViewName"
+        };
+
         public VisualElement RootElement { get; private set; }
         
         private Button exportStatisticsButton;
         private Toggle adminConfirmToggle;
+        private LocalizedString popupHeaderLocalized;
+        private LocalizedString popupDescriptionLocalized;
+        private LocalizedString popupLeftButtonText;
+        private LocalizedString popupRightButtonText;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -20,6 +29,27 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             exportStatisticsButton = rootElement.Q<Button>("ExportStatisticsButton");
             adminConfirmToggle = rootElement.Q<Toggle>("AdminConfirmToggle");
+
+            popupHeaderLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupHeader"
+            };
+            popupDescriptionLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupWarning"
+            };
+            popupLeftButtonText = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupLeftButtonText"
+            };
+            popupRightButtonText = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupRightButtonText"
+            };
         }
 
         public void SubscribeToEvents()
@@ -39,12 +69,11 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private void ShowConfirmationPopup()
         {
             PopupScreenManager.Show(
-                                    header: "Statistiken exportieren",
-                                    description: "Ich bin damit einverstanden, dass die exportierten Daten nur für" +
-                                                 " akademische Zwecke und nicht für die Benotung verwendet werden sollen.",
-                                    leftButtonText: "Abbrechen",
-                                    actionLeft: () => { },
-                                    rightButtonText: "Zustimmen",
+                                    headerLocalized: popupHeaderLocalized,
+                                    descriptionLocalized: popupDescriptionLocalized,
+                                    leftButtonTextLocalized: popupLeftButtonText,
+                                    actionLeft: () => {},
+                                    rightButtonTextLocalized: popupRightButtonText,
                                     actionRight: OnConfirmExport,
                                     headerFontSize:40,
                                     descriptionFontSize:22

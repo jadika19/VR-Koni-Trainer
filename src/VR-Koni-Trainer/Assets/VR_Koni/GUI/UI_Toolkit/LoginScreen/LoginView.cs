@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
+using VR_Koni.GUI;
 
 namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 {
@@ -16,12 +17,53 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private TextField usernameTextField, passwordTextField;
         private Label errorLabel;
         private Label linkToRegisterScreenLabel;
+
+#region  LocalizationStrings
+        private readonly LocalizedString usernamePlaceholder = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName, 
+            TableEntryReference = "UsernamePlaceholder" 
+        };
         
-        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "UsernamePlaceholder" };
-        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "PasswordPlaceholder" };
-        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "EmptyFieldsError" };
-        private readonly LocalizedString loginErrorInvalidCredentials = new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "LoginErrorInvalidCredentials" };
+        private readonly LocalizedString passwordPlaceholder = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName, 
+            TableEntryReference = "PasswordPlaceholder" 
+        };
         
+        private readonly LocalizedString emptyFieldsError = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName, 
+            TableEntryReference = "EmptyFieldsError" 
+        };
+        
+        private readonly LocalizedString loginErrorInvalidCredentials = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName, 
+            TableEntryReference = "LoginErrorInvalidCredentials"
+        };
+        
+        private readonly LocalizedString popupHeaderLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "LoginViewPopupHeaderText"
+        };
+        private readonly  LocalizedString popupDescriptionLocalized= new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "LoginViewPopupDescriptionText"
+        };
+        private readonly LocalizedString popupLeftButtonText= new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "LoginViewPopupLeftButtonText"
+        };
+        private readonly LocalizedString popupRightButtonText = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "LoginViewPopupRightButtonText"
+        };
+#endregion
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
@@ -103,31 +145,15 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private void GuestLogin()
         {
             //TODO: Rework to get translation per key value pair
-            string header, description, leftText, rightText;
-            if (LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
-            {
-                header = "Continue as Guest";
-                description = "No data will be saved if you login in as guest. Please register to save the surgery data.";
-                leftText = "Register";
-                rightText = "Continue as Guest";
-            }
-            else
-            {
-                header = "Als Gast fortfahren";
-                description = "Keine Daten werden gespeichert, wenn Sie sich als Gast anmelden. Bitte registrieren Sie sich, um die Satistiken zu speichern.";
-                leftText = "Registrieren";
-                rightText = "Als Gast fortfahren";
-            }
-            
-            //shows a popup screen to warn user that no surgery data will be saved if user logs in as guest
-            //with left button (left text) user lands to register page
-            //with right button (right text) user logins as guest and lands to Mainmenu
-            PopupScreenManager.Show(header, description,
-                                    leftText, () =>
+            PopupScreenManager.Show(headerLocalized:popupHeaderLocalized,
+                                    descriptionLocalized:popupDescriptionLocalized,
+                                    rightButtonTextLocalized:popupLeftButtonText, 
+                                    actionRight:() =>
                                     {
                                         LoginRegisterScreenManager.LoginScreenSelected?.Invoke(false);
                                     },
-                                    rightText, () =>
+                                    leftButtonTextLocalized:popupRightButtonText,
+                                    actionLeft:() =>
                                     {
                                         DataManager.Instance.LogInGuest();
                                         ApplicationManager.SwitchToMainMenu();

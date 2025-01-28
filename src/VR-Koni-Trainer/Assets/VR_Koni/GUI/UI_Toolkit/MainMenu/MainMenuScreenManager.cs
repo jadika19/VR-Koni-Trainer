@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
@@ -28,7 +29,63 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
         private Button lastSelectedViewButton;
-        
+
+#region LocalizedStringsEnterVR
+
+        private readonly LocalizedString popupHeaderEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRPopupHeader"
+        };
+
+        private readonly LocalizedString popupDescriptionEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRPopupDescription"
+        };
+
+        private readonly LocalizedString popupLeftButtonTextEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpLeftButtonText"
+        };
+
+        private readonly LocalizedString popupRightButtonTextEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpRightButtonText"
+        };
+
+#endregion
+
+#region LocalizedStringsLogOut
+
+        private readonly LocalizedString popupHeaderLogOutLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerLogOutPopupHeader"
+        };
+
+        private readonly LocalizedString popupDescriptionLogOutLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerLogOutPopupDescription"
+        };
+
+        private readonly LocalizedString popupLeftButtonTextLogOutLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerLogOutPopUpLeftButtonText"
+        };
+
+        private readonly LocalizedString popupRightButtonTextLogOutLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerLogOutPopUpRightButtonText"
+        };
+
+#endregion
+
         public override void SetupVisualElements(VisualElement rootElement)
         {
             allViews = new IMainMenuView[]
@@ -60,7 +117,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             viewHeader = rootElement.Q<TextElement>("ContentName");
 
             SetAdminButtonVisibility();
-
             SwitchToView(null, homeView);
         }
 
@@ -120,7 +176,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             viewHeader.text = selectedView.ViewName.GetLocalizedString();
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
-            
+
             // Based on currently shown views sets the parameter for "AddClassToSelectedButton" method
             AddClassToSelectedButton(
                                      selectedView == homeView ? switchHomeViewButton :
@@ -136,58 +192,32 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private void EnterVR()
         {
             //TODO: Rework to get translation per key value pair
-            string header, description, leftText, rightText;
-            if (LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
-            {
-                header = "Start Operation";
-                description = "You are about to start the Operation Simulation. Make sure your VR headset is on and ready before proceeding.";
-                leftText = "Cancel";
-                rightText = "Start";
-            }
-            else
-            {
-                header = "Operation starten";
-                description = "Sie können nun die Operation starten. Stellen Sie sicher, dass Ihr VR-Headset eingeschaltet und bereit ist, bevor Sie fortfahren.";
-                leftText = "Abbrechen";
-                rightText = "Starten";
-            }
 
-            PopupScreenManager.Show(header, description,
-                                    leftText, null,
-                                    rightText, () =>
+            PopupScreenManager.Show(headerLocalized: popupHeaderEnterVRLocalized,
+                                    descriptionLocalized: popupDescriptionEnterVRLocalized,
+                                    leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
+                                    actionLeft: null,
+                                    rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
+                                    actionRight: () =>
                                     {
                                         UnsubscribeFromEvents(); // So no button can be pressed while loading
                                         ApplicationManager.SwitchToVROperation();
                                     });
         }
 
-        private static void Logout()
+        private void Logout()
         {
-            //TODO: Rework to get translation per key value pair
-            string header, description, leftText, rightText;
-            if (LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
-            {
-                header = "Logout";
-                description = "You are about to log out of your account.";
-                leftText = "Cancel";
-                rightText = "Logout";
-            }
-            else
-            {
-                header = "Abmelden";
-                description = "Sie können sich nun von ihrem Account abmelden.";
-                leftText = "Abbrechen";
-                rightText = "Abmelden";
-            }
-
-            PopupScreenManager.Show(header, 
-                                    description,
-                                    leftText, 
-                                    null,
-                                    rightText, 
-                                    ApplicationManager.SwitchToLoginRegister);
+            PopupScreenManager.Show(headerLocalized: popupHeaderLogOutLocalized,
+                                    descriptionLocalized: popupDescriptionLogOutLocalized,
+                                    leftButtonTextLocalized: popupLeftButtonTextLogOutLocalized,
+                                    actionLeft: null,
+                                    rightButtonTextLocalized: popupRightButtonTextLogOutLocalized,
+                                    actionRight: ApplicationManager.SwitchToLoginRegister,
+                                    //invert the colors because in this case, logging out is the "red" action
+                                    leftButtonColor:PopupScreenManager.defaultRightButtonColor,
+                                    rightButtonColor:PopupScreenManager.defaultLeftButtonColor);
         }
-        
+
         /// <summary>
         /// Sets the visibility of the admin view button based on the current user's privilege.
         /// </summary>
@@ -198,13 +228,15 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         {
             if (switchAdminViewButton == null)
             {
-                throw new ArgumentNullException(nameof(switchAdminViewButton), $"{nameof(switchAdminViewButton)} cannot be null.");
+                throw new ArgumentNullException(nameof(switchAdminViewButton),
+                                                $"{nameof(switchAdminViewButton)} cannot be null.");
             }
+
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
-            switchAdminViewButton.style.display = 
-                DataManager.Instance?.CurrentUser?.IsAdmin() ?? false 
-                    ? DisplayStyle.Flex 
+            switchAdminViewButton.style.display =
+                DataManager.Instance?.CurrentUser?.IsAdmin() ?? false
+                    ? DisplayStyle.Flex
                     : DisplayStyle.None;
         }
 
