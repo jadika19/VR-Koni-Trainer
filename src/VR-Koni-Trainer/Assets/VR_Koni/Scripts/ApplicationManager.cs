@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
+using VR_Koni.GUI;
 using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
 
@@ -32,9 +34,11 @@ namespace VR_Koni
             instance.StartCoroutine(SceneHelper.LoadScene("UI_LoginRegister", LoadSceneMode.Single));
         }
 
-        public static void SwitchToMainMenu() => instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
+        public static void SwitchToMainMenu() =>
+            instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
 
-        public static void SwitchToTutorials() => instance.StartCoroutine(SceneHelper.LoadScene("UI_Tutorials", LoadSceneMode.Single));
+        public static void SwitchToTutorials() =>
+            instance.StartCoroutine(SceneHelper.LoadScene("UI_Tutorials", LoadSceneMode.Single));
 
         public static void SwitchToVROperation()
         {
@@ -65,37 +69,45 @@ namespace VR_Koni
 
         public static void AskToQuit()
         {
-            //TODO: Rework to get translation per key value pair
-            string header, description, leftText, rightText;
-            if (LocalizationSettings.SelectedLocale.Identifier.Code.ToLower().Equals("en"))
+            LocalizedString popupHeaderQuitLocalized = new()
             {
-                header = "Close Application";
-                description = "You are about to close the Application.\nThank you for using the VR KoniTrainer!";
-                leftText = "Cancel";
-                rightText = "Close";
-            }
-            else
-            {
-                header = "Beenden der Anwendung";
-                description = "Sie können nun den VR Koni Trainer beenden.\nVielen dank für die Nutzung des Trainers!";
-                leftText = "Abbrechen";
-                rightText = "Beenden";
-            }
+                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+                TableEntryReference = "MainMenuScreenLogOutPopupHeaderText"
+            };
 
-            PopupScreenManager.Show(header, description,
-                                    leftText, null,
-                                    rightText, () =>
+            LocalizedString popupDescriptionQuitLocalized = new()
+            {
+                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+                TableEntryReference = "MainMenuScreenLogOutPopupDescriptionText"
+            };
+
+            LocalizedString popupLeftButtonTextQuitLocalized = new()
+            {
+                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+                TableEntryReference = "MainMenuScreenLogOutPopupLeftButtonText"
+            };
+
+            LocalizedString popupRightButtonTextQuitLocalized = new()
+            {
+                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+                TableEntryReference = "MainMenuScreenLogOutPopupRightButtonText"
+            };
+
+            PopupScreenManager.Show(headerLocalized: popupHeaderQuitLocalized,
+                                    descriptionLocalized: popupDescriptionQuitLocalized,
+                                    leftButtonTextLocalized: popupLeftButtonTextQuitLocalized,
+                                    actionLeft: null,
+                                    rightButtonTextLocalized: popupRightButtonTextQuitLocalized,
+                                    actionRight: () =>
                                     {
                                         DataManager.Instance.Shutdown();
-                                        #if UNITY_EDITOR
-                                            // If the application is running in the Unity Editor, exit play mode.
-                                            // This prevents abrupt termination of the editor and mimics the behavior of quitting in a standalone build.
+#if UNITY_EDITOR
+                                        //If the application is running in the Unity Editor, exit play mode.
                                         EditorApplication.isPlaying = false;
-                                        #else
-                                            // If the application is running as a standalone build, quit the application.
-                                            // This will close the app completely and terminate its process.
+#else
+                                            //If the application is running as a standalone build, quit the application.
                                             Application.Quit();
-                                        #endif      
+#endif
                                     }
                                    );
         }

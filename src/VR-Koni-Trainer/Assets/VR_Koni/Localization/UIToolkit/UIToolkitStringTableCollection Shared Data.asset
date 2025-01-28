@@ -219,6 +219,86 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewNoSurgeryText
     m_Metadata:
       m_Items: []
+  - m_Id: 13180677743857664
+    m_Key: MainMenuAdminViewExportPopupHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13180800825708544
+    m_Key: MainMenuAdminViewExportPopupWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13181925004038144
+    m_Key: MainMenuAdminViewExportPopupLeftButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13181990644895744
+    m_Key: MainMenuAdminViewExportPopupRightButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325656507797504
+    m_Key: MainMenuScreenManagerEnterVRPopupHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325895444713472
+    m_Key: MainMenuScreenManagerEnterVRPopupDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325960347373568
+    m_Key: MainMenuScreenManagerEnterVRPopUpLeftButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14326314396962816
+    m_Key: MainMenuScreenManagerEnterVRPopUpRightButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327427162591232
+    m_Key: MainMenuScreenManagerLogOutPopupHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327511019311104
+    m_Key: MainMenuScreenManagerLogOutPopupDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327629797806080
+    m_Key: MainMenuScreenManagerLogOutPopUpLeftButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327671371747328
+    m_Key: MainMenuScreenManagerLogOutPopUpRightButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14333651895603200
+    m_Key: LoginViewPopupHeaderText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14333801070219264
+    m_Key: LoginViewPopupDescriptionText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14333972290097152
+    m_Key: LoginViewPopupLeftButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14334034680369152
+    m_Key: LoginViewPopupRightButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682611743084544
+    m_Key: MainMenuScreenLogOutPopupHeaderText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682820258713600
+    m_Key: MainMenuScreenLogOutPopupDescriptionText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682985988247552
+    m_Key: MainMenuScreenLogOutPopupLeftButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14683097279909888
+    m_Key: MainMenuScreenLogOutPopupRightButtonText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

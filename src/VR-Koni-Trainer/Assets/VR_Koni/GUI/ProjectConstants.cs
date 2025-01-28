@@ -18,6 +18,6 @@ namespace VR_Koni.GUI
     /// </remarks>
     public static class ProjectConstants
     {
-        public static readonly TableReference LocalizationTableName = "UIToolkitStringTableCollection";
+        public static readonly TableReference UiToolKitLocalizationTableName = "UIToolkitStringTableCollection";
     }
 }

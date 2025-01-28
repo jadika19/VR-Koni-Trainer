@@ -239,6 +239,89 @@ MonoBehaviour:
     m_Localized: "There is no attempt that \ncould be shown here."
     m_Metadata:
       m_Items: []
+  - m_Id: 13180677743857664
+    m_Localized: Export Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13180800825708544
+    m_Localized: I agree, that the exported data is to only be used for academic
+      purposes and not to grade any Individual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13181925004038144
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13181990644895744
+    m_Localized: Agree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325656507797504
+    m_Localized: Start Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325895444713472
+    m_Localized: You are about to start the Operation Simulation. Make sure your
+      VR headset is on and ready before proceeding.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325960347373568
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14326314396962816
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327427162591232
+    m_Localized: Log Out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327511019311104
+    m_Localized: You are about to log out of your account.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327629797806080
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327671371747328
+    m_Localized: Logout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14333651895603200
+    m_Localized: Continue As Guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14333801070219264
+    m_Localized: No data will be saved if you login in as guest. Please consider
+      registering  to save the surgery data.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14333972290097152
+    m_Localized: Register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14334034680369152
+    m_Localized: Continue as Guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682611743084544
+    m_Localized: Close Application
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682820258713600
+    m_Localized: You are about to close the Application. Thank you for using VR KoniTrainer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682985988247552
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14683097279909888
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

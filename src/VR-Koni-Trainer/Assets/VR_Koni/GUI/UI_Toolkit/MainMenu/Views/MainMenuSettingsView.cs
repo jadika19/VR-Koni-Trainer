@@ -12,7 +12,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
     public class MainMenuSettingsView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.LocalizationTableName, TableEntryReference = "MainMenuSettingsViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuSettingsViewName" };
         public VisualElement RootElement { get; private set; }
         private Slider volumeSlider;
         private AudioSourceFade volumeTestPlayer;
