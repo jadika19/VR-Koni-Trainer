@@ -8,6 +8,8 @@ using System.Linq;
 using JetBrains.Annotations;
 using Mono.Data.Sqlite;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using VR_Koni.ElectroSnare;
 using VR_Koni.UserData.Export;
 
@@ -160,8 +162,8 @@ namespace VR_Koni.UserData
                 {
                     cmd.CommandText = PREF_INSERT_QUERY;
                     cmd.Parameters.Add(CreateParameter(cmd, "@username", new SecureString(username)));
-                    cmd.Parameters.Add(CreateParameter(cmd, "@language", "de"));
-                    cmd.Parameters.Add(CreateParameter(cmd, "@volume", 100.0));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@language", "en"));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@volume", 1.0));
 
                     cmd.ExecuteNonQuery();
                 }
@@ -211,26 +213,27 @@ namespace VR_Koni.UserData
 
                     if (loginSuccess)
                     {
-                        CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay);
-
-                        FetchUserSurgeries();
                         IDataReader preferencesResult = ExecuteQuery(con, $@"
                             SELECT language, volume
                             FROM user_preferences
                             WHERE user_preferences.username = '{new SecureString(username)}';
                         ");
 
+                        string preferredLanguage = "en";
+                        float preferredVolume = 1.0f;
                         if (preferencesResult.Read())
                         {
-                            string preferredLanguage = preferencesResult.GetString(0);
-                            double preferredVolume = preferencesResult.GetDouble(1);
-
-                            CurrentUser.Preferences = new UserPreferences(preferredVolume, preferredLanguage);
+                            preferredLanguage = preferencesResult.GetString(0);
+                            preferredVolume = preferencesResult.GetFloat(1);
                         }
                         else
                         {
                             Debug.LogWarning($"Preferences not found for user {username}. Using defaults.");
                         }
+                        UserPreferences preferences= new UserPreferences(preferredVolume, preferredLanguage);
+                        CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay, userPreference: preferences);
+                        FetchUserSurgeries();
+                        UpdatePreferencesInGame(preferences);
                     }
                 }
 
@@ -254,6 +257,19 @@ namespace VR_Koni.UserData
             }
 
             return loginSuccess;
+        }
+
+        /// <summary>
+        /// Updates in-game user preferences, including language and volume settings.
+        /// </summary>
+        /// <param name="preferences">The user preferences containing language and volume settings.</param>
+        private void UpdatePreferencesInGame(UserPreferences preferences)
+        {
+            Locale currentLocale = Locale.CreateLocale(preferences.PreferredLanguage);
+            CultureInfo.CurrentCulture = currentLocale.Identifier.CultureInfo;
+            LocalizationSettings.SelectedLocale = currentLocale;
+
+            AudioListener.volume = (float)preferences.PreferredVolume;
         }
 
         private List<Surgery> FetchSurgeries(string query, bool useDBName = false)
@@ -339,6 +355,7 @@ namespace VR_Koni.UserData
             //TODO: check if username is in DataBase. If so, check that password is valid. If valid return User, if invalid return null
             if (CurrentUser != null && CurrentUser.IsGuest()) return;
             CurrentUser = User.CreateGuest();
+            UpdatePreferencesInGame(CurrentUser?.Preferences);
         }
 
         /// <summary>
@@ -483,7 +500,7 @@ namespace VR_Koni.UserData
         /// it creates a new preference for this user
         /// </summary>
         /// <returns><see langword="true"/> if preferences were written or updated successfully, <see langword="false"/> otherwise.</returns>
-        private bool WriteOrUpdateUserPreferences()
+        public bool WriteOrUpdateUserPreferences()
         {
             try
             {

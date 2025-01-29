@@ -6,6 +6,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Audio;
+using VR_Koni.UserData;
 using Object = UnityEngine.Object;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
@@ -26,6 +27,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             volumeSlider = rootElement.Q<Slider>("VolumeSlider");
             languageSelector = rootElement.Q<DropdownField>("LanguageDropdownSelector");
             languageSelector.choices = LocalizationSettings.AvailableLocales.Locales.Select(x => x.LocaleName).ToList();
+            languageSelector.value = LocalizationSettings.SelectedLocale.LocaleName;
         }
 
         public void SubscribeToEvents()
@@ -62,8 +64,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 evt.StopPropagation();
                 return;
             }
-
             AudioListener.volume = volumeSlider.value;
+
+            if (DataManager.Instance.CurrentUser == null
+                || DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
+            {
+                Debug.Log("Failed to update DB. No User preference update for guests");
+                return;
+            }
+            DataManager.Instance.CurrentUser.Preferences.PreferredVolume = AudioListener.volume;
+            DataManager.Instance.WriteOrUpdateUserPreferences();
         }
 
         private void VolumeSliderMouseDown(MouseDownEvent _) => volumeTestPlayer.Play();
@@ -74,8 +84,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         {
             Locale culture = LocalizationSettings.AvailableLocales.Locales[languageSelector.index];
             CultureInfo.CurrentCulture = culture.Identifier.CultureInfo;
-            
             LocalizationSettings.SelectedLocale = culture;
+
+            if (DataManager.Instance.CurrentUser == null
+                || DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
+            {
+                Debug.Log("Failed to update DB. No User preference update for guests");
+                return;
+            }
+            DataManager.Instance.CurrentUser.Preferences.PreferredLanguage = culture.Identifier.Code;
+            DataManager.Instance.WriteOrUpdateUserPreferences();
         }
     }
 }

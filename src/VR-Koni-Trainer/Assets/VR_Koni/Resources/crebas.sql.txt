@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS user (
 CREATE TABLE IF NOT EXISTS user_preferences (
     username    VARCHAR(512)    PRIMARY KEY, 
     language    VARCHAR(50)     DEFAULT 'en', 
-    volume      REAL            DEFAULT 100.0, 
+    volume      REAL            DEFAULT 1.0, 
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
