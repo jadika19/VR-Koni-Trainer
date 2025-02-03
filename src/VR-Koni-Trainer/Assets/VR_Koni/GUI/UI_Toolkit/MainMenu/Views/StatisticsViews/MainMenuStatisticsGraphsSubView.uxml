@@ -4,7 +4,7 @@
     <Style src="../../../Tutorials/Stylesheets/ScrollView.uss"/>
     
     <ui:VisualElement name="Content" class="graph-container">
-        <ui:ScrollView name="graphScrollView" scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" width="100%" style="height: 100%; width: 827px;">
+        <ui:ScrollView name="graphScrollView" scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" width="100%">
             <VR_Koni.GUI.UI_Toolkit_Components.Charts.LineChart name="DepthLineChart">
                 <Bindings>
                     <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphTitle" />
@@ -16,19 +16,19 @@
                 <ui:Label text="Depth Graph" class="graph-header" />
                 <ui:Label text="Label" name="label1Depth" />
                 <ui:Label text="Label" name="label2Depth" />
-                <ui:VisualElement name="depthGraph" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="depthGraph" class="bigGraph"/>
             </ui:VisualElement>
-            <ui:VisualElement name="velocityGraphContainer" class="chart-container" style="display: none;">
+            <ui:VisualElement name="velocityGraphContainer" class="chart-container">
                 <ui:Label text="Velocity Graph" class="graph-header" />
                 <ui:Label text="Label" name="label1Velocity" />
                 <ui:Label text="Label" name="label2Velocity" />
-                <ui:VisualElement name="velocityGraph" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="velocityGraph" class="bigGraph"/>
             </ui:VisualElement>
             <ui:VisualElement name="WinLossPieChartContainer" class="chart-container">
                 <ui:Label text="Win Loss PieChart" class="graph-header" />
                 <ui:Label text="Label" name="label1WinLoss" />
                 <ui:Label text="Label" name="label2WinLoss" />
-                <ui:VisualElement name="WinLossPieChart" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="WinLossPieChart" class="bigGraph"/>
             </ui:VisualElement>
             <ui:VisualElement name="PointsPieChartContainer" class="chart-container">
                 <ui:Label text="Points PieChart" class="graph-header" />
@@ -36,7 +36,7 @@
                 <ui:Label text="Label" name="label2Points" />
                 <ui:Label text="Label" name="label3Points" />
                 <ui:Label text="Label" name="label4Points" />
-                <ui:VisualElement name="PointsPieChart" style="-unity-background-scale-mode: scale-to-fit; width: 782px; height: 100%;" />
+                <ui:VisualElement name="PointsPieChart" class="bigGraph"/>
             </ui:VisualElement>
         </ui:ScrollView>
     </ui:VisualElement>

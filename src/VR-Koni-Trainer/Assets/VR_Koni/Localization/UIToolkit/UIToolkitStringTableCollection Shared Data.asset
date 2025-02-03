@@ -299,6 +299,14 @@ MonoBehaviour:
     m_Key: MainMenuScreenLogOutPopupRightButtonText
     m_Metadata:
       m_Items: []
+  - m_Id: 15977187164442624
+    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutFrontImageLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15977598290120704
+    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutBackImageLabelText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

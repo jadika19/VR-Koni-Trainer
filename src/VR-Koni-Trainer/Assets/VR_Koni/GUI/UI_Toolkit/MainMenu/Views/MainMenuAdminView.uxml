@@ -2,7 +2,7 @@
     <Style src="../Views/MainMenuAdminStyle.uss" />
     <Style src="../Views/MainMenuViewsStyle.uss" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        <ui:VisualElement name="ExportStatisticsRow" class="row row1" style="height: 98px;">
+        <ui:VisualElement name="ExportStatisticsRow" class="row row1">
             <ui:VisualElement class="export-info">
                 <ui:Label text="Alle Statistiken exportieren" class="title export-title">
                     <Bindings>

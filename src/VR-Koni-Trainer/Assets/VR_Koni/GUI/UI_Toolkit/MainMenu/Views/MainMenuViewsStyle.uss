@@ -24,7 +24,7 @@
 }
 
 .statistics-toggle-button-group-container{
-    top: -50px; 
+    top: -60px; 
     flex-direction: row; 
     justify-content: space-around; 
     margin-left: 200px; 
@@ -40,4 +40,62 @@
 
 .statistics-subview{
     flex-grow: 1;
+}
+
+#ExportStatisticsRow{
+    height: 98px;
+}
+
+#GuideImageContainer{
+    flex-grow: 1; 
+    background-image: url("project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Controller_Scematic_beschriftet_PNG_transparent.png");
+}
+
+#HomeViewDescriptionText{
+    white-space: normal;
+}
+
+#VolumeSliderLabelContainer{
+    justify-content: center;
+    flex-grow: 1;
+}
+
+#VolumeSliderExplanationLabel{
+    font-size: 20px;
+    margin: 0;
+}
+
+#VolumeSlider{
+    width: 350px;
+}
+
+#VolumeSliderLabel{
+    font-size: 18px;
+    margin: 0;
+}
+
+#LanguageSelectorLabelContainer{
+    justify-content: center;
+    flex-grow: 1;
+}
+
+#LanguageLabel{
+    font-size: 18px;
+    margin: 0;
+}
+
+#LanguageDropdownSelector{
+    width: 350px;
+}
+
+#TutorialContent{
+    align-items: center; 
+    justify-content: center;
+}
+
+#OpenTutorialsScreenButton{
+    width: 450px; 
+    height: 100px; 
+    font-size: 30px; 
+    -unity-font-style: bold;
 }

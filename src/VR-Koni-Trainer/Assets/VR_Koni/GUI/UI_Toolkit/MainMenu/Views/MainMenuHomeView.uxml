@@ -2,7 +2,7 @@
     <Style src="../Views/MainMenuViewsStyle.uss" />
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
         <ui:Label text="Koni-Trainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
-        <ui:Label parse-escape-sequences="true" display-tooltip-when-elided="true" style="white-space: normal;">
+        <ui:Label name="HomeViewDescriptionText" parse-escape-sequences="true" display-tooltip-when-elided="true">
                 <Bindings>
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuHomeViewDescriptionText"/>
                 </Bindings>
