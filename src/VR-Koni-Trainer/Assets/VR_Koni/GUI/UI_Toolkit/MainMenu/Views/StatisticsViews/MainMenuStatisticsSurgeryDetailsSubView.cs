@@ -2,7 +2,6 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using NUnit.Framework.Internal;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
@@ -14,56 +13,82 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
     {
         public LocalizedString ViewName => new LocalizedString();
         private readonly LocalizedString noSurgeryText = new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuStatisticsViewSurgeryDetailsSubViewNoSurgeryText" };
+        private const string DEMO_IMAGE_PATH = "Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Cone Image.png";
 
         public VisualElement RootElement { get; private set; }
         private TextElement summaryRightSide;
-        private VisualElement imageFullscreen;
-        private VisualElement graphFullscreen;
-        private Button imageFullscreenButton;
-        private Button graphFullscreenButton;
+        private VisualElement frontImageFullscreen;
+        private VisualElement backImageFullscreen;
+        private VisualElement depthGraphFullscreen;
+        private VisualElement velocityGraphFullscreen;
+        private Button frontImageFullscreenButton;
+        private Button backImageFullscreenButton;
+        private Button depthGraphFullscreenButton;
+        private Button velocityGraphFullscreenButton;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
 
             summaryRightSide = rootElement.Q<TextElement>("SummaryRightSide");
-            imageFullscreen = rootElement.Q("CutoutImage");
-            graphFullscreen = rootElement.Q("CutoutGraph");
-            imageFullscreenButton = rootElement.Q<Button>("CutoutImageFullscreenButton");
-            graphFullscreenButton = rootElement.Q<Button>("CutoutGraphFullscreenButton");
-
+            frontImageFullscreen = rootElement.Q("CutoutFrontImage");
+            backImageFullscreen = rootElement.Q("CutoutBackImage");
+            depthGraphFullscreen = rootElement.Q("CutoutDepthGraph");
+            velocityGraphFullscreen = rootElement.Q("CutoutVelocityGraph");
+            frontImageFullscreenButton = rootElement.Q<Button>("CutoutImageFrontFullscreenButton");
+            backImageFullscreenButton = rootElement.Q<Button>("CutoutImageBackFullscreenButton");
+            
+            depthGraphFullscreenButton = rootElement.Q<Button>("DepthGraphFullscreenButton");
+            velocityGraphFullscreenButton = rootElement.Q<Button>("VelocityGraphFullscreenButton");
+            
             if (DataManager.Instance == null)
             {
                 Debug.LogError("Instance is null");
                 return;
             }
-
-            if (DataManager.Instance.CurrentUser?.Surgeries == null)
+            
+            Surgery lastSurgery = DataManager.Instance?.CurrentUser?.Surgeries?.LastOrDefault();
+            if (lastSurgery != null)
             {
-                Debug.LogError("Surgeries is null");
-                return;
-            }
-
-            if(DataManager.Instance.CurrentUser.Surgeries.Any())
-            {
-                FillSummary(DataManager.Instance.CurrentUser.Surgeries.Last());
+                FillSurgeryContent(DataManager.Instance.CurrentUser.Surgeries.Last());
             }
             else
             {
                 summaryRightSide.text = noSurgeryText.GetLocalizedString();
+                AddImage(frontImageFullscreen,DEMO_IMAGE_PATH);
+                AddImage(backImageFullscreen,DEMO_IMAGE_PATH);
             }
+        }
+
+        /// <summary>
+        /// Populates the surgery content with summary details of surgery and iamges of cutouts.
+        /// Currently, image paths are not available in the database.
+        /// </summary>
+        /// <param name="surgery">The surgery object containing details to be displayed.</param>
+        private void FillSurgeryContent(Surgery surgery)
+        {
+            FillSummary(surgery);
+
+            // no image paths yet in DB
+            //AddImage(frontImageFullscreen, surgery.ImagePaths[0]);
+            //AddImage(backImageFullscreen, surgery.ImagePaths[1]);
+            Debug.Log("No surgery Paths available yet");
         }
 
         public void SubscribeToEvents()
         {
-            imageFullscreenButton.RegisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen, imageFullscreen);
-            graphFullscreenButton.RegisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen, graphFullscreen);
+            frontImageFullscreenButton.RegisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen, frontImageFullscreen);
+            backImageFullscreenButton.RegisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen, backImageFullscreen);
+            depthGraphFullscreenButton.RegisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen, depthGraphFullscreen);
+            velocityGraphFullscreenButton.RegisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen, velocityGraphFullscreen);
         }
 
         public void UnsubscribeFromEvents()
         {
-            imageFullscreenButton.UnregisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen);
-            graphFullscreenButton.UnregisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen);
+            frontImageFullscreenButton.UnregisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen);
+            backImageFullscreenButton.UnregisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen);
+            depthGraphFullscreenButton.UnregisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen);
+            velocityGraphFullscreenButton.UnregisterCallback<ClickEvent, VisualElement>(OpenImageFullscreen);
         }
 
         public void ResetViewSelections() {}
@@ -97,43 +122,30 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             if (surgery == null)
             {
                 summaryRightSide.text = noSurgeryText.GetLocalizedString();
-                imageFullscreen.style.backgroundImage = new StyleBackground((Texture2D)null);
+                AddImage(frontImageFullscreen,DEMO_IMAGE_PATH);
+                AddImage(backImageFullscreen,DEMO_IMAGE_PATH);
                 return;
             }
-
-            FillSummary(surgery);
-
-            // example image path
-            const string IMAGE_PATH =
-                "Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Cone Image.png";
-
-            Texture2D imageTexture = LoadImage(IMAGE_PATH);
-            AddImage(imageTexture, IMAGE_PATH);
-
-            // TODO: use this after imagePath. is available in Surgery
-            //Texture2D imageTexture = LoadImage(surgery.imagePath);
-            //AddImage(imageTexture, surgery.imagePath);
-
-            // TODO: Update the graph 
+            FillSurgeryContent(surgery);
         }
 
         /// <summary>
-        /// Sets the background image for the `imageFullscreen` element. 
-        /// If the provided texture is null, it clears the background and logs an error with the specified image path.
+        /// Sets the background image for Image fullscreen.
+        /// If the texture is null, it clears the background and logs an error with the specified image path.
         /// </summary>
-        /// <param name="imageTexture">The texture to be applied as the background image. If null, the background will be cleared.</param>
+        /// <param name="imageScreen">the element where image is added</param>
         /// <param name="imagePath">The path of the image file, used for error logging if the texture is null.</param>
-        private void AddImage(Texture2D imageTexture, string imagePath)
+        private void AddImage(VisualElement imageScreen, string imagePath)
         {
+            Texture2D imageTexture = LoadImage(imagePath);
             if (imageTexture == null)
             {
                 Debug.LogError($"Failed to load image at path: {imagePath}");
                 // Clear background if loading fails
-                imageFullscreen.style.backgroundImage = new StyleBackground((Texture2D)null);
+                imageScreen.style.backgroundImage = new StyleBackground((Texture2D)null);
                 return;
             }
-
-            imageFullscreen.style.backgroundImage = new StyleBackground(imageTexture);
+            imageScreen.style.backgroundImage = new StyleBackground(imageTexture);
         }
         
         /// <summary>

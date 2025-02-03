@@ -10,60 +10,60 @@
     <ui:VisualElement name="Screen" class="screen">
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="SideBar" class="panel-background">
-                <ui:VisualElement name="ProgramTitle" style="flex-direction: row;">
-                    <ui:Label tabindex="-1" text="h_da " parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitlePrefix" class="title top-bar-buttons-text" style="color: rgb(16, 102, 181); font-size: 30px;" />
-                    <ui:Label tabindex="-1" text="KoniTrainer" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitleName" class="title top-bar-buttons-text" style="font-size: 30px;" />
+                <ui:VisualElement name="ProgramTitle">
+                    <ui:Label tabindex="-1" text="h_da " parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitlePrefix" class="title top-bar-buttons-text"/>
+                    <ui:Label tabindex="-1" text="KoniTrainer" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitleName" class="title top-bar-buttons-text"/>
                 </ui:VisualElement>
                 <ui:ToggleButtonGroup class="main-menu-toggle-button-group">
                     <ui:Button name="HomeButton" text="Home" display-tooltip-when-elided="true" class="button title sidebar-button">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenHomeButtonLabelText"/>
                         </Bindings>
-                        <ui:VisualElement name="HomeButtonIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_home.png?fileID=2800000&amp;guid=5f904cbb22997304abcc138a557c2d24&amp;type=3#icon_home&quot;);" />
+                        <ui:VisualElement name="HomeButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="StatisticsButton" text="Statistiken" display-tooltip-when-elided="true" class="button title sidebar-button">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenStatisticsButtonLabelText"/>
                         </Bindings>
-                        <ui:VisualElement name="StatisticsButtonIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_assessment.png?fileID=2800000&amp;guid=ecdb1ef98e91cc143bfbd4c2f138fa3a&amp;type=3#icon_assessment&quot;);" />
+                        <ui:VisualElement name="StatisticsButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="GuideButton" text="Starthilfe" display-tooltip-when-elided="true" class="button title sidebar-button">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenGuideButtonLabelText"/>
                         </Bindings>
-                        <ui:VisualElement name="HomeIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_book.png?fileID=2800000&amp;guid=78c9692af05676d44a9281b68c850d7e&amp;type=3#icon_book&quot;);" />
+                        <ui:VisualElement name="GuideIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="SettingsButton" text="Einstellungen" display-tooltip-when-elided="true" class="button title sidebar-button">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenSettingsButtonLabelText"/>
                         </Bindings>
-                        <ui:VisualElement name="SettingsButtonIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_settings.png?fileID=2800000&amp;guid=0e8db484f17e0ee4b90d5129fdd8161f&amp;type=3#icon_settings&quot;);" />
+                        <ui:VisualElement name="SettingsButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="TutorialsButton" text="Tutorials" display-tooltip-when-elided="true" class="button title sidebar-button">
-                        <ui:VisualElement name="TutorialsButtonIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_school.png?fileID=2800000&amp;guid=d76aa21a37d828b4680afc90adc5a910&amp;type=3#icon_school&quot;);" />
+                        <ui:VisualElement name="TutorialsButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="AdminButton" text="Admin" display-tooltip-when-elided="true" class="button title sidebar-button">
-                        <ui:VisualElement name="AdminButtonIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_star_purple500.png?fileID=2800000&amp;guid=9324be5912803874da81ad15716e0690&amp;type=3#icon_star_purple500&quot;);" />
+                        <ui:VisualElement name="AdminButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                 </ui:ToggleButtonGroup>
                 <ui:VisualElement name="Spacer" class="spacer" />
-                <ui:Button name="UserButton" text="InsertName" display-tooltip-when-elided="true" class="button title sidebar-button" style="background-color: rgba(38, 38, 38, 0); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; margin-bottom: 4px;">
-                    <ui:VisualElement name="UserButtonIcon" class="sidebar-button-icon" style="background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_person.png?fileID=2800000&amp;guid=0f90ce238502f4243bff99397ecf6f96&amp;type=3#icon_person&quot;);" />
+                <ui:Button name="UserButton" text="InsertName" display-tooltip-when-elided="true" class="button title sidebar-button">
+                    <ui:VisualElement name="UserButtonIcon" class="sidebar-button-icon"/>
                 </ui:Button>
             </ui:VisualElement>
-            <ui:VisualElement name="MainPanel" style="width: 900px; height: 675px;">
+            <ui:VisualElement name="MainPanel">
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
                     <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title" />
-                    <ui:VisualElement name="Content" class="panel-background" style="flex-grow: 1; background-color: rgb(30, 30, 30); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
-                        <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" style="flex-grow: 1;" />
-                        <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" style="flex-grow: 1;" />
-                        <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" style="flex-grow: 1;" />
-                        <ui:Instance template="MainMenuSettingsView" name="MainMenuSettingsView" style="flex-grow: 1;" />
-                        <ui:Instance template="MainMenuTutorialsView" name="MainMenuTutorialsView" style="flex-grow: 1;" />
-                        <ui:Instance template="MainMenuAdminView" name="MainMenuAdminView" style="flex-grow: 1;" />
+                    <ui:VisualElement name="Content" class="panel-background">
+                        <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="main-menu-view"/>
+                        <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="main-menu-view"/>
+                        <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="main-menu-view"/>
+                        <ui:Instance template="MainMenuSettingsView" name="MainMenuSettingsView" class="main-menu-view"/>
+                        <ui:Instance template="MainMenuTutorialsView" name="MainMenuTutorialsView" class="main-menu-view"/>
+                        <ui:Instance template="MainMenuAdminView" name="MainMenuAdminView" class="main-menu-view"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="BottomActionBar" class="panel-background actionbar" style="top: 700px; width: 900px; height: 100px; position: absolute;">
+                <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
                     <ui:Button name="StartVRButton" text="Start VR" display-tooltip-when-elided="true" class="button title bottom-actionbar-button" />
                     <ui:VisualElement name="Spacer" class="spacer" />
                     <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button title bottom-actionbar-button">

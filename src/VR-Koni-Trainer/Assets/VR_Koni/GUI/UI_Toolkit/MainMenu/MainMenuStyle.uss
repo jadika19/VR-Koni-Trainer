@@ -18,14 +18,14 @@
 }
 
 #MainContentContainer {
-    width: 900px;
+    width: 1130px;
     height: 675px;
 }
 
 #BottomActionBar {
     position: absolute;
     top: 700px;
-    width: 900px;
+    width: 1130px;
     height: 100px;
 }
 
@@ -56,4 +56,70 @@
     align-self: auto; 
     justify-content: space-between;
     background-color: black;
+}
+
+
+#ProgramTitle{
+    flex-direction: row;
+}
+
+#ProgramTitlePrefix{
+    color: rgb(16, 102, 181); 
+    font-size: 30px;
+}
+#ProgramTitleName{
+    font-size: 30px;
+}
+
+#HomeButtonIcon{
+    background-image: url("Images/icon_home.png")
+}
+
+#StatisticsButtonIcon{
+    background-image: url("Images/icon_assessment.png");
+}
+
+#GuideIcon{
+    background-image: url("Images/icon_book.png");
+}
+
+#SettingsButtonIcon{
+    background-image: url("Images/icon_settings.png");
+}
+
+#TutorialsButtonIcon{
+    background-image: url("Images/icon_school.png");
+}
+
+#AdminButtonIcon{
+    background-image: url("Images/icon_star_purple500.png");
+}
+
+#UserButton{
+    background-color: rgba(38, 38, 38, 0);
+    border-radius: 0;
+    border-top-width: 0; 
+    border-right-width: 0;
+    border-bottom-width: 0; 
+    border-left-width: 0; 
+    margin-bottom: 4px;
+}
+
+#UserButtonIcon{
+    background-image: url("Images/icon_person.png");
+}
+
+#MainPanel{
+    width: 20%; 
+    height: 100%;
+}
+
+#Content{
+    flex-grow: 1; 
+    background-color: rgb(30, 30, 30);
+    padding: 10px;
+}
+
+.main-menu-view{
+    flex-grow: 1;
 }

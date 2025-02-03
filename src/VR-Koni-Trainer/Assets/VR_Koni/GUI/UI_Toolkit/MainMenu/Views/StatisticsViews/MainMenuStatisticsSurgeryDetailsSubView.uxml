@@ -1,38 +1,60 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="../MainMenuViewsStyle.uss" />
     <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss" />
-    <ui:VisualElement name="Content" style="flex-grow: 1;">
-        <ui:VisualElement style="flex-grow: 1;">
-            <ui:VisualElement name="SummaryContainer" class="panel-background sub-panel statistics-sub-panel" style="flex-direction: row; flex-grow: 0;">
-                <ui:Label text="&lt;size=120%&gt;&lt;b&gt;Date &amp; Time:&lt;/b&gt;&lt;/size&gt;&#10;LLETZ-Wert:&#10;Maximale Tiefe:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide" style="-unity-text-align: middle-right; width: 50%; -unity-paragraph-spacing: 30px;">
+    <ui:VisualElement name="ContentContainer">
+        <ui:VisualElement name="SurgeryDetailsContent">
+            <ui:VisualElement name="SummaryContainer" class="panel-background sub-panel statistics-sub-panel">
+                <ui:Label text="&lt;size=120%&gt;&lt;b&gt;Date &amp; Time:&lt;/b&gt;&lt;/size&gt;&#10;LLETZ-Wert:&#10;Maximale Tiefe:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide">
                     <Bindings>
                         <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewLeftSideSummaryText"/>
                     </Bindings>
                 </ui:Label>
-                <ui:Label tabindex="-1" text="&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryRightSide" style="width: 50%; -unity-paragraph-spacing: 30px; -unity-text-align: middle-left;" />
+                <ui:Label tabindex="-1" text="&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryRightSide"/>
             </ui:VisualElement>
-            <ui:VisualElement style="flex-grow: 1; flex-direction: row; height: 325px;">
-                <ui:VisualElement name="CutoutImageContainer" class="panel-background sub-panel statistics-sub-panel" style="width: 50%;">
-                    <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
-                        <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
+            <ui:VisualElement name="BottomContainer">
+                <ui:VisualElement name="CutoutFrontImageContainer" class="panel-background sub-panel statistics-sub-panel">
+                    <ui:VisualElement class="cutoutHeader">
+                        <ui:Label tabindex="-1" text="Cutout Front" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
                             <Bindings>
-                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
+                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutFrontImageLabelText"/>
                             </Bindings>
                         </ui:Label>
-                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageFullscreenButton"/>
+                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageFrontFullscreenButton"/>
                     </ui:VisualElement>
-                    <ui:VisualElement name="CutoutImage" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Cone%20Image.png?fileID=2800000&amp;guid=4dd3addfdf80e43409eb043eee705708&amp;type=3#Cone Image&quot;); -unity-background-scale-mode: scale-to-fit;" />
+                    <ui:VisualElement name="CutoutFrontImage"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="CutoutGraphContainer" class="panel-background sub-panel statistics-sub-panel" style="width: 50%;">
-                    <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
-                        <ui:Label tabindex="-1" text="Herausgeschnitten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
+                <ui:VisualElement name="CutoutBackImageContainer" class="panel-background sub-panel statistics-sub-panel">
+                    <ui:VisualElement class="cutoutHeader">
+                        <ui:Label tabindex="-1" text="Cutout Back" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutBackImageLabelText"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageBackFullscreenButton"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="CutoutBackImage"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="CutoutDepthGraphContainer" class="panel-background sub-panel statistics-sub-panel">
+                    <ui:VisualElement class="cutoutHeader">
+                        <ui:Label tabindex="-1" text="Depth Graph" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
                             </Bindings>
                         </ui:Label>
-                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutGraphFullscreenButton" />
+                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DepthGraphFullscreenButton" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="CutoutGraph" style="flex-grow: 1; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; -unity-background-scale-mode: scale-to-fit; background-image: url(&quot;project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Graph%20Image.png?fileID=2800000&amp;guid=a098597dd9388064f86197202d14f5af&amp;type=3#Graph Image&quot;);" />
+                    <ui:VisualElement name="CutoutDepthGraph"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="CutoutVelocityGraphContainer" class="panel-background sub-panel statistics-sub-panel">
+                    <ui:VisualElement class="cutoutHeader">
+                        <ui:Label tabindex="-1" text="Velocity Graph" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="VelocityGraphFullscreenButton" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="CutoutVelocityGraph"/>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

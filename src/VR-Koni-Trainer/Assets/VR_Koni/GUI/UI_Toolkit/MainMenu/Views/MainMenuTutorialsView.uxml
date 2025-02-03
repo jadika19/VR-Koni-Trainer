@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="../Views/MainMenuViewsStyle.uss" />
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel" style="align-items: center; justify-content: center;">
-        <ui:Button text="Starte Tutorial-Modus" name="OpenTutorialsScreenButton" class="button button-blue" style="width: 450px; height: 100px; font-size: 30px; -unity-font-style: bold;" />
+    <ui:VisualElement name="TutorialContent" class="panel-background main-menu-panel">
+        <ui:Button text="Starte Tutorial-Modus" name="OpenTutorialsScreenButton" class="button button-blue"/>
     </ui:VisualElement>
 </ui:UXML>

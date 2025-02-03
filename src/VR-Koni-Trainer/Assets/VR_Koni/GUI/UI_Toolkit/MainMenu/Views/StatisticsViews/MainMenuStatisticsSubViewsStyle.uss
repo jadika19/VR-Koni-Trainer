@@ -105,6 +105,129 @@
     border-right-width: 0;
     border-bottom-width: 0;
     border-left-width: 0;
-    background-image: url("project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/icon_fullscreen.png");
+    background-image: url("../../Images/icon_fullscreen.png");
     background-color: rgba(188, 188, 188, 0);
+}
+
+#SummaryLeftSide{
+    -unity-text-align: middle-right; 
+    width: 50%; 
+    -unity-paragraph-spacing: 30px;
+}
+
+#Content{
+    background-color: rgb(32, 32, 32);
+    flex-grow: 1;
+}
+
+#SummaryContainer{
+    background-color: rgb(41,41,41);
+    flex-direction: row; 
+    flex-grow: 0;
+}
+
+#SummaryRightSide{
+    width: 50%; 
+    -unity-paragraph-spacing: 30px; 
+    -unity-text-align: middle-left;
+}
+
+#BottomContainer{
+    flex-grow: 1; 
+    flex-direction: row; 
+    height: 325px;
+}
+
+#CutoutFrontImageContainer, #CutoutBackImageContainer, #CutoutDepthGraphContainer, #CutoutVelocityGraphContainer{
+    background-color: rgb(41,41,41);
+    width: 50%;
+}
+
+.cutoutHeader{
+    flex-direction: row; 
+    justify-content: space-between;
+}
+
+#CutoutFrontImage, #CutoutBackImage{
+    flex-grow: 1;
+    margin: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+#CutoutDepthGraph{
+    flex-grow: 1;
+    margin: 10px;
+    -unity-background-scale-mode: scale-to-fit; 
+    background-image: url("../../Images/Graph Image.png");
+}
+
+.graph-container{
+    width: 988px; 
+    height: 669px;
+}
+
+#graphScrollView{
+    height: 669px; 
+    width: 1020px;
+}
+
+#depthGraphContainer{
+    width: auto;
+}
+
+#velocityGraphContainer{
+    display: none;
+}
+
+.bigGraph{
+    -unity-background-scale-mode: scale-to-fit; 
+    width: auto; 
+    height: 100%;
+}
+
+.chart-container{
+    width: auto;
+}
+
+#SurgeryDetailsContent, #AllTriesContent, #AllTriesListView{
+    flex-grow: 1;
+}
+
+#SummaryContainer{
+    flex-direction: row; 
+    flex-grow: 0;
+}
+
+#SummaryLeftSide{
+    -unity-text-align: middle-right; 
+    width: 50%; 
+    -unity-paragraph-spacing: 30px;
+}
+
+#SummaryRightSide{
+    width: 50%; 
+    -unity-paragraph-spacing: 30px; 
+    -unity-text-align: middle-left;
+}
+
+#CutoutDepthGraphContainer{
+    width: 50%;
+}
+
+#CutoutVelocityGraphContainer{
+    display: none; 
+    width: 50%;
+}
+
+#CutoutVelocityGraph{
+    flex-grow: 1;
+    margin: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-image: url("../../Images/Graph Image.png");
+    display: none;
+}
+
+#graphScrollView{
+    height: 100%; 
+    width: 110%;
 }
