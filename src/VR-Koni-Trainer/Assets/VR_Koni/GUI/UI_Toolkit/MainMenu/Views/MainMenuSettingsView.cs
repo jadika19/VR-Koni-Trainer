@@ -83,7 +83,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private void LanguageSelectorChanged(ChangeEvent<string> _)
         {
             Locale culture = LocalizationSettings.AvailableLocales.Locales[languageSelector.index];
-            CultureInfo.CurrentCulture = culture.Identifier.CultureInfo;
+            //CultureInfo.CurrentCulture = culture.Identifier.CultureInfo; //this line is dangerous sine changing current culture can break other parts of the application
             LocalizationSettings.SelectedLocale = culture;
 
             if (DataManager.Instance.CurrentUser == null

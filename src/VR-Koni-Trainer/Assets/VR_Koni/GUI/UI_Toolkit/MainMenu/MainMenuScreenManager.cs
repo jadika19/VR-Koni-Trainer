@@ -234,10 +234,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
 
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
-            switchAdminViewButton.style.display =
-                DataManager.Instance?.CurrentUser?.IsAdmin() ?? false
-                    ? DisplayStyle.Flex
-                    : DisplayStyle.None;
+            switchAdminViewButton.SetIsVisible(DataManager.Instance?.CurrentUser?.IsAdmin() ?? false);
         }
 
         /// <summary>

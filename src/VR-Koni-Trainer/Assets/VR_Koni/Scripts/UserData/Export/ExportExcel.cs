@@ -31,16 +31,13 @@ namespace VR_Koni.UserData.Export
             {
                 filePath = InitializeExportDirectory(exportDirectory);
                 Dictionary<int, List<Surgery>> userMapping = CreateUserMapping(groupedSurgeries);
-
                 if (!ValidateWorksheetLimit(userMapping))
                 {
                     return null;
                 }
-
                 using ExcelPackage excel = new();
                 ProcessUserData(excel, userMapping);
                 SaveExcelFile(excel, filePath);
-
                 return filePath;
             }
             catch (Exception ex)
@@ -102,10 +99,8 @@ namespace VR_Koni.UserData.Export
             string statsSheetName = $"{localUniqueId:00}_DataStatistics";
             Debug.Log($"statsSheetName:{statsSheetName}");
             ExcelWorksheet statsSheet = excel.Workbook.Worksheets.Add(statsSheetName);
-
             InitializeStatsHeaders(statsSheet);
             PopulateStatsData(statsSheet, surgeries);
-
             statsSheet.Cells[statsSheet.Dimension.Address].AutoFitColumns();
         }
 
@@ -248,21 +243,23 @@ namespace VR_Koni.UserData.Export
 
         private static void AddImageToChart(ExcelWorksheet graphSheet, Surgery surgery, int dataRow)
         {
-            string imagePath = File.Exists(surgery.ImagePath)
-                ? surgery.ImagePath
-                : "Assets/VR_Koni/Resources/image-not-found.png";
+            int yOffSet = 200; 
+            const int IMAGE_WIDTH = 500;
+            const int IMAGE_HEIGHT = 500;
+            const int INCREMENT = IMAGE_HEIGHT + 100; //so 100 px gap between images since height is 500
 
-            if (File.Exists(imagePath))
+            foreach (string path in surgery.ImagePaths)
             {
-                ExcelPicture picture = graphSheet.Drawings.AddPicture(
-                                                                      $"Image_Surgery_{surgery.SurgeryId}",
-                                                                      new FileInfo(imagePath));
-                picture.SetPosition(dataRow, 200, 19, 0);
-                picture.SetSize(456, 456);
-            }
-            else
-            {
-                Debug.LogWarning($"Image not found for SurgeryID: {surgery.SurgeryId}. Using placeholder.");
+                if (File.Exists(path))
+                {
+                    ExcelPicture picture = graphSheet.Drawings.AddPicture(
+                                                                          $"Image_Surgery_{surgery.SurgeryId}_{Path.GetFileNameWithoutExtension(path)}",
+                                                                          new FileInfo(path));
+
+                    picture.SetPosition(dataRow, yOffSet, 19, 0);
+                    picture.SetSize(IMAGE_WIDTH, IMAGE_HEIGHT);
+                    yOffSet += INCREMENT;
+                }
             }
         }
 
@@ -401,6 +398,7 @@ namespace VR_Koni.UserData.Export
 #region LoadingFile
 
             string filePath = await ValidateRequiredFileExistence();
+            filePath = filePath.Replace("\\", "/");
             if (string.IsNullOrEmpty(filePath))
             {
                 Debug.LogError($"Export Operation was cancelled because a valid file was not found/provided by the user.");
