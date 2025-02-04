@@ -258,7 +258,7 @@ namespace VR_Koni.UserData
 
             return loginSuccess;
         }
-
+        
         /// <summary>
         /// Updates in-game user preferences, including language and volume settings.
         /// </summary>
@@ -266,13 +266,12 @@ namespace VR_Koni.UserData
         private void UpdatePreferencesInGame(UserPreferences preferences)
         {
             Locale currentLocale = Locale.CreateLocale(preferences.PreferredLanguage);
-            CultureInfo.CurrentCulture = currentLocale.Identifier.CultureInfo;
             LocalizationSettings.SelectedLocale = currentLocale;
 
             AudioListener.volume = (float)preferences.PreferredVolume;
         }
 
-        private List<Surgery> FetchSurgeries(string query, bool useDBName = false)
+        private List<Surgery> FetchSurgeriesWithoutCuttingData(string query, bool useDBName = false)
         {
             List<Surgery> surgeryList = new();
 
@@ -281,6 +280,7 @@ namespace VR_Koni.UserData
 
             while (result.Read())
             {
+//query = "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, meshdata, imagepath, surgeryid"
                 string name = useDBName ? result.GetString(0) : CurrentUser?.Clearname;
                 surgeryList.Add(new Surgery(username: name,
                                             depth: result.GetFloat(1),
@@ -292,7 +292,7 @@ namespace VR_Koni.UserData
                                                                       CultureInfo.InvariantCulture),
                                             numOfCuts: result.GetInt16(7),
                                             serializedGameObject: result.GetString(8),
-                                            imagePath: result.GetString(9),
+                                            imagePaths: result.GetString(9).Split(','),
                                             surgeryId: result.GetInt16(10)
                                            ));
             }
@@ -313,7 +313,7 @@ namespace VR_Koni.UserData
         public List<List<Surgery>> GetSurgeriesGroupedByUser(List<Surgery>? externalSurgeries = null)
         {
             //fetch surgeries using SQLDepthHeader to include depth-related data
-            List<Surgery> surgeries = externalSurgeries ?? FetchSurgeries($@"
+            List<Surgery> surgeries = externalSurgeries ?? FetchSurgeriesWithoutCuttingData($@"
                 SELECT {Surgery.SQLDepthHeader()}, surgeryid
                 FROM surgery
                 ORDER BY username;", true);
@@ -328,7 +328,7 @@ namespace VR_Koni.UserData
             if (CurrentUser == null)
                 return false;
 
-            List<Surgery> surgeries = FetchSurgeries($@"
+            List<Surgery> surgeries = FetchSurgeriesWithoutCuttingData($@"
                 SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
                 WHERE surgery.username = '{CurrentUser.Clearname}'
@@ -635,7 +635,7 @@ namespace VR_Koni.UserData
         public List<Surgery> GetAllSurgeries()
         {
             return CurrentUser?.Privileges == User.UserPrivileges.Admin
-                ? FetchSurgeries($@"
+                ? FetchSurgeriesWithoutCuttingData($@"
                 SELECT {Surgery.SQLHeader()}, surgeryid
                 FROM surgery
                 ORDER BY username;")

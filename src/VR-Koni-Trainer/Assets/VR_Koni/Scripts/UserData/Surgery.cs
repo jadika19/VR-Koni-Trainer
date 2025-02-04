@@ -39,7 +39,7 @@ namespace VR_Koni.UserData
         public string SerializedCancerCutoutString { get; set; }
         public bool NeedsUpdate { get; set; }
         
-        internal string ImagePath { get; set; }
+        public ICollection<string> ImagePaths  = new List<string>();
         
         /// <summary>
         /// Constructor of the class Surgery, could either be used manual or by creating an instance from the DB.
@@ -57,7 +57,7 @@ namespace VR_Koni.UserData
         /// <param name="date"></param>
         /// <param name="numOfCuts"></param>
         /// <param name="serializedGameObject">The Gameobject representing the Cancer Cutout of that surgery</param>
-        /// <param name="imagePath"> path to the image for this surgery</param>
+        /// <param name="imagePaths"> path to the images for this surgery</param>
         public Surgery(string username, 
                        float depth, 
                        int lletz, 
@@ -68,7 +68,7 @@ namespace VR_Koni.UserData
                        int numOfCuts, 
                        string serializedGameObject, 
                        int surgeryId = -1,
-                       string imagePath ="")// imagePath is empty so that we don't have to adjust the current codebase
+                       params string[] imagePaths)// imagePath is empty so that we don't have to adjust the current codebase
         {
             SurgeryId = surgeryId;
             NeedsUpdate = false;
@@ -81,11 +81,14 @@ namespace VR_Koni.UserData
             Date = date;
             NumOfCuts = numOfCuts;
             SerializedCancerCutoutString = serializedGameObject;
-            ImagePath = imagePath;
+            foreach (string path in imagePaths)
+            {
+                this.ImagePaths.Add(path);
+            }
         }
 
         public Surgery(User user, float operationTime, float contactTime, float maxDepth, double volume,
-                       List<Tuple<float, float>> data, string serializedCancerCutoutString, string imagePath = "") // imagePath is empty so that we dont have to adjust the current codebase
+                       List<Tuple<float, float>> data, string serializedCancerCutoutString, params string[] imagePaths) // imagePath is empty so that we dont have to adjust the current codebase
         {
             SurgeryId = -1;
             Username = user.Clearname;
@@ -97,7 +100,11 @@ namespace VR_Koni.UserData
             Date = DateTime.Now;
 
             CuttingData = data.Select(x => new Tuple<float, float>(x.Item1, x.Item2)).ToList();
-            ImagePath = imagePath;
+            
+            foreach (string path in imagePaths)
+            {
+                this.ImagePaths.Add(path);
+            }
 
             NumOfCuts = 0;
             for (int i = 0; i < CuttingData.Count; i++)
@@ -149,8 +156,7 @@ namespace VR_Koni.UserData
             string formattedCuttingData = string.Join(",", CuttingData.Select(tuple => $"<{tuple.Item1.ToString("F7", usCultureInfo)},{tuple.Item2.ToString("F7", usCultureInfo)}>"));
             parameters.Add(new SqliteParameter("@depthdata", formattedCuttingData));
             parameters.Add(new SqliteParameter("@meshdata", SerializedCancerCutoutString));
-            //not checked to be null here because it does not matter if a surgery does not have a picture
-            parameters.Add(new SqliteParameter("@imagePath", ImagePath));
+            parameters.Add(new SqliteParameter("@imagePath", string.Join(",", ImagePaths)));
 
             return parameters;
         }
@@ -279,9 +285,19 @@ namespace VR_Koni.UserData
                     //will be retrieved in the surgery class itself
                     //string depthDataBase64 = reader.GetString(9);
                     string? meshData = reader.IsDBNull(10) ? null : reader.GetString(10);
-
-                    Surgery surgery = new(username, depth, lletz, contactTime, (float)volume, operationTime,
-                                          operationDate, numOfCuts, meshData, surgeryId);
+                    string[] imagePaths = reader.GetString(11).Split(',');
+                    Surgery surgery = new(username:username, 
+                                          depth:depth, 
+                                          lletz:lletz, 
+                                          contactTime:contactTime,
+                                          volume:(float)volume, 
+                                          operationTime:operationTime,
+                                          date: operationDate, 
+                                          numOfCuts:numOfCuts, 
+                                          serializedGameObject:meshData, 
+                                          surgeryId:surgeryId,
+                                          imagePaths:imagePaths);
+                    
                     List<Tuple<float, float>> cuttingData = surgery.FetchCuttingDataFromDB();
                     sanitizer.SanitizeData(ref cuttingData);
                     
