@@ -324,6 +324,10 @@ MonoBehaviour:
     m_Localized: Beenden
     m_Metadata:
       m_Items: []
+  - m_Id: 15972805410353152
+    m_Localized: LLETZ Punktzahl
+    m_Metadata:
+      m_Items: []
   - m_Id: 15977187164442624
     m_Localized: Herausgeschnitten Vorderseite
     m_Metadata:

@@ -2,7 +2,7 @@ using Unity.Properties;
 using UnityEngine.UIElements;
 using UnityEngine;
 
-namespace VR_Koni.GUI.UI_Toolkit_Components.Charts
+namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
 {
     [UxmlElement]
     public abstract partial class Chart : VisualElement
