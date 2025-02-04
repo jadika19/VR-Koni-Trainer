@@ -14,88 +14,90 @@
     margin-bottom: 20px;
     height: 60px;
 }
-.title{
+
+.title {
     margin-left: 10px;
     width: 175px;
-} 
+}
 
-.unity-button-group{
+.unity-button-group {
     flex-direction: row;
 }
 
-.statistics-toggle-button-group-container{
-    top: -60px; 
-    flex-direction: row; 
-    justify-content: space-around; 
-    margin-left: 200px; 
-    position: absolute; 
+.statistics-toggle-button-group-container {
+    top: -60px;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-left: 200px;
+    position: absolute;
     right: 25px;
 }
 
-#SubViewContent{
-    flex-grow: 1; 
-    width: auto; 
+#SubViewContent {
+    flex-grow: 1;
+    width: auto;
     height: auto;
 }
 
-.statistics-subview{
+.statistics-subview {
     flex-grow: 1;
 }
 
-#ExportStatisticsRow{
+#ExportStatisticsRow {
     height: 98px;
 }
 
-#GuideImageContainer{
-    flex-grow: 1; 
+#GuideImageContainer {
+    flex-grow: 1;
     background-image: url("project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Controller_Scematic_beschriftet_PNG_transparent.png");
 }
 
-#HomeViewDescriptionText{
+#HomeViewDescriptionText {
     white-space: normal;
 }
 
-#VolumeSliderLabelContainer{
+#VolumeSliderLabelContainer {
     justify-content: center;
     flex-grow: 1;
 }
 
-#VolumeSliderExplanationLabel{
+#VolumeSliderExplanationLabel {
     font-size: 20px;
     margin: 0;
 }
 
-#VolumeSlider{
+#VolumeSlider {
     width: 350px;
 }
 
-#VolumeSliderLabel{
+#VolumeSliderLabel {
     font-size: 18px;
     margin: 0;
 }
 
-#LanguageSelectorLabelContainer{
+#LanguageSelectorLabelContainer {
     justify-content: center;
     flex-grow: 1;
 }
 
-#LanguageLabel{
+#LanguageLabel {
     font-size: 18px;
     margin: 0;
 }
 
-#LanguageDropdownSelector{
+#LanguageDropdownSelector {
     width: 350px;
 }
 
-#TutorialContent{
-    align-items: center; 
+#TutorialContent {
+    align-items: center;
     justify-content: center;
 }
 
-#OpenTutorialsScreenButton{
-    width: 450px; 
-    height: 100px; 
-    font-size: 30px; 
+#OpenTutorialsScreenButton {
+    width: 450px;
+    height: 100px;
+    font-size: 30px;
     -unity-font-style: bold;
 }
+

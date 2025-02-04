@@ -12,6 +12,11 @@
     margin-bottom: 12px;
 }
 
+.sidebar-button:selected {
+    background-color: rgb(16, 70, 161);
+    color: white;
+}
+
 .sidebar-button-icon {
     width: 30px;
     height: 30px;
@@ -37,89 +42,91 @@
 }
 
 #Description {
-    white-space: normal; 
+    white-space: normal;
 }
 
-.unity-button-group{
+.unity-button-group {
     background-color: black;
     flex-direction: column;
 }
 
-.selected{
+.selected {
     background-color: rgb(16, 70, 161);
     color: white;
 }
 
-.main-menu-toggle-button-group{
-    flex-direction: column; 
-    align-items: center; 
-    align-self: auto; 
+.main-menu-toggle-button-group {
+    flex-direction: column;
+    align-items: center;
+    align-self: auto;
     justify-content: space-between;
     background-color: black;
 }
 
 
-#ProgramTitle{
+#ProgramTitle {
     flex-direction: row;
 }
 
-#ProgramTitlePrefix{
-    color: rgb(16, 102, 181); 
-    font-size: 30px;
-}
-#ProgramTitleName{
+#ProgramTitlePrefix {
+    color: rgb(16, 102, 181);
     font-size: 30px;
 }
 
-#HomeButtonIcon{
+#ProgramTitleName {
+    font-size: 30px;
+}
+
+#HomeButtonIcon {
     background-image: url("Images/icon_home.png")
 }
 
-#StatisticsButtonIcon{
+#StatisticsButtonIcon {
     background-image: url("Images/icon_assessment.png");
 }
 
-#GuideIcon{
+#GuideIcon {
     background-image: url("Images/icon_book.png");
 }
 
-#SettingsButtonIcon{
+#SettingsButtonIcon {
     background-image: url("Images/icon_settings.png");
 }
 
-#TutorialsButtonIcon{
+#TutorialsButtonIcon {
     background-image: url("Images/icon_school.png");
 }
 
-#AdminButtonIcon{
+#AdminButtonIcon {
     background-image: url("Images/icon_star_purple500.png");
 }
 
-#UserButton{
+#UserButton {
     background-color: rgba(38, 38, 38, 0);
     border-radius: 0;
-    border-top-width: 0; 
+    border-top-width: 0;
     border-right-width: 0;
-    border-bottom-width: 0; 
-    border-left-width: 0; 
+    border-bottom-width: 0;
+    border-left-width: 0;
     margin-bottom: 4px;
 }
 
-#UserButtonIcon{
+#UserButtonIcon {
     background-image: url("Images/icon_person.png");
 }
 
-#MainPanel{
-    width: 20%; 
+#MainPanel {
+    width: 20%;
     height: 100%;
 }
 
-#Content{
-    flex-grow: 1; 
+#Content {
+    flex-grow: 1;
     background-color: rgb(30, 30, 30);
     padding: 10px;
 }
 
-.main-menu-view{
+.main-menu-view {
     flex-grow: 1;
 }
+
