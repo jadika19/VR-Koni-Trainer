@@ -28,7 +28,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private Button userNameButton;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
-        private Button lastSelectedViewButton;
 
 #region LocalizedStringsEnterVR
 
@@ -176,17 +175,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             viewHeader.text = selectedView.ViewName.GetLocalizedString();
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
-
-            // Based on currently shown views sets the parameter for "AddClassToSelectedButton" method
-            AddClassToSelectedButton(
-                                     selectedView == homeView ? switchHomeViewButton :
-                                     selectedView == adminView ? switchAdminViewButton :
-                                     selectedView == statisticsView ? switchStatisticsViewButton :
-                                     selectedView == guideView ? switchGuideViewButton :
-                                     selectedView == settingsView ? switchSettingsViewButton :
-                                     selectedView == tutorialsView ? switchTutorialsViewButton :
-                                     null
-                                    );
         }
 
         private void EnterVR()
@@ -235,17 +223,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
             switchAdminViewButton.SetIsVisible(DataManager.Instance?.CurrentUser?.IsAdmin() ?? false);
-        }
-
-        /// <summary>
-        /// Adds the "selected" class to the provided button and removes it from the previously selected button.
-        /// </summary>
-        /// <param name="selectedButton">The button to which the "selected" class will be added.</param>
-        private void AddClassToSelectedButton(Button selectedButton)
-        {
-            lastSelectedViewButton?.RemoveFromClassList("selected");
-            selectedButton?.AddToClassList("selected");
-            lastSelectedViewButton = selectedButton;
         }
     }
 }
