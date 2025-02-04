@@ -2,13 +2,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace VR_Koni.GUI.UI_Toolkit_Components.Charts.LineChartExample
+namespace VR_Koni.GUI.UI_Toolkit.Components.Charts.ChartExamples
+
+    // demonstrate how to use the LineChart component in the scene playground/componenttest
+    // check/uncheck the component to be tested on the right hand side of the uidocument game object
+
 {
     /// <summary>
     /// Simple script to be attached to a GameObject with a UIDocument component to add lines to a LineChart.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public class LineChartComponent : MonoBehaviour
+    public class LineChartExample : MonoBehaviour
     {
         private LineChart lineChart;
 

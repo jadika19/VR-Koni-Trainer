@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Color = UnityEngine.Color;
 
-namespace VR_Koni.GUI.UI_Toolkit_Components.Charts
+namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
 {
     [UxmlElement]
     public partial class LineChart : Chart

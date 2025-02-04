@@ -5,39 +5,25 @@
     
     <ui:VisualElement name="Content" class="graph-container">
         <ui:ScrollView name="graphScrollView" scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" width="100%">
-            <VR_Koni.GUI.UI_Toolkit_Components.Charts.LineChart name="DepthLineChart">
+            <VR_Koni.GUI.UI_Toolkit.Components.Charts.LineChart name="DepthLineChart">
                 <Bindings>
                     <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphTitle" />
                     <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphXAxisLabel" />
                     <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel" />
                 </Bindings>
-            </VR_Koni.GUI.UI_Toolkit_Components.Charts.LineChart>
-            <ui:VisualElement name="depthGraphContainer" class="chart-container">
-                <ui:Label text="Depth Graph" class="graph-header" />
-                <ui:Label text="Label" name="label1Depth" />
-                <ui:Label text="Label" name="label2Depth" />
-                <ui:VisualElement name="depthGraph" class="bigGraph"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="velocityGraphContainer" class="chart-container">
-                <ui:Label text="Velocity Graph" class="graph-header" />
-                <ui:Label text="Label" name="label1Velocity" />
-                <ui:Label text="Label" name="label2Velocity" />
-                <ui:VisualElement name="velocityGraph" class="bigGraph"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="WinLossPieChartContainer" class="chart-container">
-                <ui:Label text="Win Loss PieChart" class="graph-header" />
-                <ui:Label text="Label" name="label1WinLoss" />
-                <ui:Label text="Label" name="label2WinLoss" />
-                <ui:VisualElement name="WinLossPieChart" class="bigGraph"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="PointsPieChartContainer" class="chart-container">
-                <ui:Label text="Points PieChart" class="graph-header" />
-                <ui:Label text="Label" name="label1Points" />
-                <ui:Label text="Label" name="label2Points" />
-                <ui:Label text="Label" name="label3Points" />
-                <ui:Label text="Label" name="label4Points" />
-                <ui:VisualElement name="PointsPieChart" class="bigGraph"/>
-            </ui:VisualElement>
+            </VR_Koni.GUI.UI_Toolkit.Components.Charts.LineChart>
+            <VR_Koni.GUI.UI_Toolkit.Components.Charts.PieChart name="WinLossPieChart">
+                <Bindings>
+                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ" />
+                </Bindings>
+            </VR_Koni.GUI.UI_Toolkit.Components.Charts.PieChart>
+            
+            <VR_Koni.GUI.UI_Toolkit.Components.Charts.PieChart name="LLETZScorePieChart">
+                <Bindings>
+                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ" />
+                </Bindings>
+            </VR_Koni.GUI.UI_Toolkit.Components.Charts.PieChart>
+            
         </ui:ScrollView>
     </ui:VisualElement>
 </ui:UXML>

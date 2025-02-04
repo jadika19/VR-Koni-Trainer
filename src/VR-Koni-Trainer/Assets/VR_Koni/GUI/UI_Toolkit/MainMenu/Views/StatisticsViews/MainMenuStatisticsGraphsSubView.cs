@@ -4,8 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.Graph;
-using VR_Koni.GUI.UI_Toolkit_Components.Charts;
+using VR_Koni.GUI.UI_Toolkit.Components.Charts;
 using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
@@ -15,64 +14,69 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public LocalizedString ViewName => new LocalizedString();
         private VisualElement scrollViewElement;
         public VisualElement RootElement { get; private set; }
-        private const int FONT_SIZE = 18;
-        private const String TESTWERTE = "Testwerte";
         private LineChart depthLineChart;
+        private PieChart winLossPieChart;
+        private PieChart lletzScorePieChart;
         
-        
+        private void AddDataToPieChart(PieChart chart, string legend, float value, Color color)
+        {
+            chart.AddData(legend, value, color);
+        }
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
             scrollViewElement = rootElement.Query<ScrollView>("graphScrollView");
             
-            VisualElement depthGraphContainer = scrollViewElement.Q<VisualElement>("depthGraphContainer");
-            VisualElement velocityGraphContainer = scrollViewElement.Q<VisualElement>("velocityGraphContainer");
-            VisualElement winLossGraphContainer = scrollViewElement.Q<VisualElement>("WinLossPieChartContainer");
-            VisualElement pointsGraphContainer = scrollViewElement.Q<VisualElement>("PointsPieChartContainer");
             depthLineChart = scrollViewElement.Q<LineChart>("DepthLineChart");
-
-            SetUpLabelsDepthContainer(depthGraphContainer);
-            SetUpLabelsWinLossContainer(winLossGraphContainer);
-            SetUpLabelsPointsContainer(pointsGraphContainer);
+            winLossPieChart = scrollViewElement.Q<PieChart>("WinLossPieChart");
+            lletzScorePieChart = scrollViewElement.Q<PieChart>("LLETZScorePieChart");
             
-            
-            
-            
-            Graph depthGraph = SetupDepthChart();
-            depthGraphContainer.Add(depthGraph);
-            
-            /*
-            MyUILibrary.Graph velocityGraph = SetupVelocityChart();
-            // Add the graph to the root visual element
-            velocityGraphContainer.Add(velocityGraph);
-            */
-            
-            PieChart pieChart = new()
-            {
-                style = {
-                    left = new StyleLength(new Length(40, LengthUnit.Percent)), // Setze Breite auf 30%,
-                    top = new StyleLength(new Length(-85, LengthUnit.Percent)) // Setze Breite auf -85%,
-                }
-            };
-            winLossGraphContainer.Add(pieChart);
-
-            
-            PieChartLLETZ pieChartLLETZ = new()
-            {
-                style = {
-                    left = new StyleLength(new Length(40, LengthUnit.Percent)), // Setze Breite auf 30%,
-                    top = new StyleLength(new Length(-85, LengthUnit.Percent)) // Setze Breite auf -85%,
-                }
-            };
-            pointsGraphContainer.Add(pieChartLLETZ);
             AddDataToLineCharts();
+            AddDataToPieCharts();
+        }
+
+        private void AddDataToPieCharts()
+        {
+            const string TESTWERTE = "Testwerte";
+            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
+            {
+                List<Surgery> surgeries = DataManager.Instance.CurrentUser.Surgeries;
+                
+                    int LLETZScore1 = surgeries.Count(s => s.LLETZ >= 0 && s.LLETZ < 4);
+                    int LLETZScore2 = surgeries.Count(s => s.LLETZ >= 4 && s.LLETZ < 6);
+                    int LLETZScore3 = surgeries.Count(s => s.LLETZ >= 6 && s.LLETZ < 8);
+                    int LLETZScore4 = surgeries.Count(s => s.LLETZ >= 8);
+
+                    //Count how often a certain score was reached and then add the data to the corresponding PieChart
+                    AddDataToPieChart(lletzScorePieChart, LLETZScore1 + "x " + "LLETZScore(0-4)", LLETZScore1, Color.red);
+                    AddDataToPieChart(lletzScorePieChart, LLETZScore2 + "x " + "LLETZScore(4-6)", LLETZScore2, Color.blue);
+                    AddDataToPieChart(lletzScorePieChart, LLETZScore3 + "x " + "LLETZScore(6-8)", LLETZScore3, Color.green);
+                    AddDataToPieChart(lletzScorePieChart, LLETZScore4 + "x " + "LLETZScore(>8)", LLETZScore4, Color.yellow);
+               
+                    //This part has yet to be implemented since we currently don't have access to the information on
+                    //whether the surgery was a win or loss. Therefore we still use fake data
+                    AddDataToPieChart(winLossPieChart, "3x " + TESTWERTE, 3, Color.green);
+                    AddDataToPieChart(winLossPieChart, "5x " + TESTWERTE, 5, Color.red);
+                
+            }
+            else
+            {
+                AddDataToPieChart(lletzScorePieChart, "3x " + TESTWERTE, 3, Color.red);
+                AddDataToPieChart(lletzScorePieChart, "7x " + TESTWERTE, 7, Color.blue);
+                AddDataToPieChart(lletzScorePieChart, "2x " + TESTWERTE, 2, Color.green);
+                AddDataToPieChart(lletzScorePieChart, "5x " + TESTWERTE, 5, Color.yellow);
+                
+                AddDataToPieChart(winLossPieChart, "3x " + TESTWERTE, 3, Color.green);
+                AddDataToPieChart(winLossPieChart, "5x " + TESTWERTE, 5, Color.red);
+            }
         }
 
         private void AddDataToLineCharts()
         {
             if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
-                List<Tuple<float, float>>  cuttingData = DataManager.Instance.CurrentUser.Surgeries.Last().FetchCuttingDataFromDB();
+                // the first surgery is the most recent one
+                List<Tuple<float, float>>  cuttingData = DataManager.Instance.CurrentUser.Surgeries.First().FetchCuttingDataFromDB();
                 List<Vector2> points = new ();
                 // prepare the data: scale to mm, remove the data before and after the real cut
                 int indexStartCutting = cuttingData.FindIndex(0, t => t.Item2 > 0);
@@ -87,197 +91,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 }
                 depthLineChart.AddData(points, "Cutting Data", Color.blue);
             }
-        }
-
-        private void SetUpLabelsDepthContainer(VisualElement container)
-        {
-            Label label1 = container.Q<Label>("label1Depth");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
-            {
-                label1.text = "Letzter Versuch";
-            }
+            //Added this part in case the User isn't logged in but still wants to see a graph
             else
             {
-                label1.text = TESTWERTE;
-            }
-            label1.style.color = new StyleColor(new Color(255f / 255f, 0f / 255f, 0f / 255f, 255f / 255f));
-            label1.style.fontSize = FONT_SIZE;
-            label1.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
-            label1.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
-            
-            Label label2 = container.Q<Label>("label2Depth");
-            label2.text = "Idealer Graph";
-            label2.style.color = new StyleColor(new Color(0f / 255f, 255f / 255f, 0f / 255f, 255f / 255f));
-            label2.style.fontSize = FONT_SIZE;
-            label2.style.left = new StyleLength(new Length(2, LengthUnit.Percent));
-            label2.style.top = new StyleLength(new Length(73, LengthUnit.Percent));
-        }
-
-        private void SetUpLabelsWinLossContainer(VisualElement container)
-        {
-            Label label1 = container.Q<Label>("label1WinLoss");
-            if (DataManager.Instance.CurrentUser != null)
-            {
-                //label1.text = "Wins";
-                //Has to be adjusted as soon as we actually get to access the win/loss values
-                label1.text = TESTWERTE;
-            }
-            else
-            {
-                label1.text = TESTWERTE;
-            }
-            label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
-            label1.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
-            label1.style.top = new StyleLength(new Length(30, LengthUnit.Percent));
-            
-            Label label2 = container.Q<Label>("label2WinLoss");
-            if (DataManager.Instance.CurrentUser != null)
-            {
-                //label2.text = "Losses";
-                //Has to be adjusted as soon as we actually get to access the win/loss values
-                label2.text = TESTWERTE;
-            }
-            else
-            {
-                label2.text = TESTWERTE;
-            }
-            
-            label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
-            label2.style.left = new StyleLength(new Length(10, LengthUnit.Percent));
-            label2.style.top = new StyleLength(new Length(40, LengthUnit.Percent));
-        }
-
-        private void SetUpLabelsPointsContainer(VisualElement container)
-        {
-            Label label1 = container.Q<Label>("label1Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
-            {
-                label1.text = "Weniger als 4 Punkte";
-            }
-            else
-            {
-                label1.text = TESTWERTE;
-            }
-            label1.style.color = new StyleColor(new Color(182f / 255f, 235f / 255f, 122f / 255f, 255f / 255f));
-            label1.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
-            label1.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
-            
-            Label label2 = container.Q<Label>("label2Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
-            {
-                label2.text = "Zwischen 4 bis 6 Punkten";
-            }
-            else
-            {
-                label2.text = TESTWERTE;
-            }
-            label2.style.color = new StyleColor(new Color(251f / 255f, 120f / 255f, 19f / 255f, 255f / 255f));
-            label2.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
-            label2.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
-            
-            Label label3 = container.Q<Label>("label3Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
-            {
-                label3.text = "Zwischen 6 bis 8 Punkten";
-            }
-            else
-            {
-                label3.text = TESTWERTE;
-            }
-            label3.style.color = new StyleColor(new Color(100f / 255f, 120f / 255f, 255f / 255f, 255f / 255f));
-            label3.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
-            label3.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
-            
-            Label label4 = container.Q<Label>("label4Points");
-            if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
-            {
-                label4.text = "Über 8 Punkten";
-            }
-            else
-            {
-                label4.text = TESTWERTE;
-            }
-            label4.style.color = new StyleColor(new Color(250f / 255f, 120f / 255f, 200f / 255f, 255f / 255f));
-            label4.style.left = new StyleLength(new Length(5, LengthUnit.Percent));
-            label4.style.top = new StyleLength(new Length(25, LengthUnit.Percent));
-        }
-        
-        private Graph SetupDepthChart()
-        {
-        
-            Graph depthGraph;
-            DataPoints<Tuple<float, float>> dp = new();
-            //Ggf. die Werte von s.CuttingData auslesen und dann einen Trennwert mit dp.AddDataPoint(new Tuple<float,float>>(9999f,9999f)); erstellen
-            //Dann in Graph.cs Klasse gucken ob der Schwellwert erreicht wurde und dann die Farbe wechseln und neue Linie zeichnen
-            dp.AddDataPoint(new Tuple<float, float>(0f, 0f));
-            dp.AddDataPoint(new Tuple<float, float>(1f, 1f));
-            dp.AddDataPoint(new Tuple<float, float>(2f, 2f));
-            dp.AddDataPoint(new Tuple<float, float>(3f, 4f));
-            dp.AddDataPoint(new Tuple<float, float>(4f, 4f));
-            dp.AddDataPoint(new Tuple<float, float>(5f, 5f));
-            dp.AddDataPoint(new Tuple<float, float>(6f, 4f));
-            dp.AddDataPoint(new Tuple<float, float>(7f, 4f));
-            dp.AddDataPoint(new Tuple<float, float>(8f, 2f));
-            dp.AddDataPoint(new Tuple<float, float>(9f, 1f));
-            dp.AddDataPoint(new Tuple<float, float>(10f, 0f));
-            
-            
-            List<Surgery> surgeries2 = new();
-            //Very important to check whether the CurrentUser is null.
-            //If we simply access the Surgeries of a User that is null, the program will get a NullPointerException
-            //Since this method will be called a second time after logging in, there aren't any problems with accessing the Surgeries a second time.
-            if (DataManager.Instance.CurrentUser != null)
-            {
-               surgeries2 = DataManager.Instance.CurrentUser.Surgeries;
-            }
-            if(surgeries2.Count == 0)
-            {
-                Debug.LogWarning("Surgeries could not be loaded and therefore are currently empty (not null but empty)");
-            }
-        
-            depthGraph = new Graph()
-            {
-                style = {
-                    position = Position.Absolute,
-                    left = new StyleLength(new Length(25, LengthUnit.Percent)), // Setze Breite auf 50%,
-                    top = new StyleLength(new Length(11, LengthUnit.Percent)), // Setze Breite auf 50%,
-                    width = new StyleLength(new Length(65, LengthUnit.Percent)), // Setze Breite auf 50%
-                    height = new StyleLength(new Length(65, LengthUnit.Percent)) // Setze Höhe auf 50%
-                }
+                List<Vector2> points = new ();
+                depthLineChart.AddData(points, "no data", Color.red);
                 
-            };
-            
-            
-            
-            if (surgeries2.Any())
-            {
-                Surgery s = surgeries2.Last();
-                dp = new DataPoints<Tuple<float, float>>(s.FetchCuttingDataFromDB());
             }
-            
-            IReadOnlyCollection<Tuple<float, float>> readOnlyDataPoints = null;
-            if (dp.GetDataPointsAsReadOnly().Count >= 1)
-            {
-                readOnlyDataPoints = dp.GetDataPointsAsReadOnly();
-            }
-            else
-            {
-                Debug.LogWarning("DataPoints could not be parsed into readOnly version");
-            }
-            foreach (Tuple<float, float> point in readOnlyDataPoints)
-            {
-                depthGraph.AddDataPoint(point.Item1, point.Item2);
-            }
-        
-            depthGraph.XMax = dp.GetMinMaxX().Item2;
-            depthGraph.YMax = dp.GetMinMaxY().Item2;
-        
-            return depthGraph;
-        }
-        
-        private Graph SetupVelocityChart() {
-            Graph velocityGraph = null;
-            return velocityGraph;
         }
 
         public void SubscribeToEvents() {}

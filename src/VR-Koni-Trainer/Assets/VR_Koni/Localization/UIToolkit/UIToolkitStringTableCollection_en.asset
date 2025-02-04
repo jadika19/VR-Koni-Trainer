@@ -322,6 +322,10 @@ MonoBehaviour:
     m_Localized: Quit
     m_Metadata:
       m_Items: []
+  - m_Id: 15972805410353152
+    m_Localized: LLETZ Score
+    m_Metadata:
+      m_Items: []
   - m_Id: 15977187164442624
     m_Localized: Cutout Front
     m_Metadata:
