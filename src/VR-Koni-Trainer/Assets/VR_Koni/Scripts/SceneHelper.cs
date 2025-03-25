@@ -36,8 +36,8 @@ namespace VR_Koni
 
         public static IEnumerator ReloadScene(string reloadScene)
         {
-            yield return UnloadScene(reloadScene);
-            yield return LoadScene(reloadScene);
+            yield return LoadScene(reloadScene,LoadSceneMode.Single);
+            //yield return UnloadScene(reloadScene);
         }
     }
 }

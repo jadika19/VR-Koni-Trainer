@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using VR_Koni.ElectroSnare;
+using VR_Koni.OperationRoom;
 using VR_Koni.UserData.Export;
 
 namespace VR_Koni.UserData
@@ -41,6 +42,7 @@ namespace VR_Koni.UserData
         private float contactTime;
         private double volume;
         private GameObject cancerCutout;
+        private GameObject cervixCutout;
 
         private const string DB_BACKUP_PATH = "_backup";
 
@@ -50,7 +52,7 @@ namespace VR_Koni.UserData
 
         public delegate void SurgeryEnded(Surgery s);
 
-        public static event SurgeryEnded OnSurgeryEnded;
+        public static event SurgeryEnded? OnSurgeryEnded;
         public ExportDelegate ExportStrategy { get; private set; }
 
         /// <summary>
@@ -230,7 +232,7 @@ namespace VR_Koni.UserData
                         {
                             Debug.LogWarning($"Preferences not found for user {username}. Using defaults.");
                         }
-                        UserPreferences preferences= new UserPreferences(preferredVolume, preferredLanguage);
+                        UserPreferences preferences = new UserPreferences(preferredVolume, preferredLanguage);
                         CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay, userPreference: preferences);
                         FetchUserSurgeries();
                         UpdatePreferencesInGame(preferences);
@@ -258,7 +260,7 @@ namespace VR_Koni.UserData
 
             return loginSuccess;
         }
-        
+
         /// <summary>
         /// Updates in-game user preferences, including language and volume settings.
         /// </summary>
@@ -280,7 +282,7 @@ namespace VR_Koni.UserData
 
             while (result.Read())
             {
-//query = "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, meshdata, imagepath, surgeryid"
+                //query = "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, meshdata, imagepath, surgeryid"
                 string name = useDBName ? result.GetString(0) : CurrentUser?.Clearname;
                 surgeryList.Add(new Surgery(username: name,
                                             depth: result.GetFloat(1),
@@ -422,11 +424,11 @@ namespace VR_Koni.UserData
                           $"{CurrentUser?.NeedSurgeryUpdate()}");
                 return false;
             }
-            
+
             //if both succeeded, return true else return false indicating smth didnt go as planned
-            return 
-                WriteSurgeries() 
-                && 
+            return
+                WriteSurgeries()
+                &&
                 WriteOrUpdateUserPreferences();
         }
 
@@ -514,7 +516,7 @@ namespace VR_Koni.UserData
                     checkCmd.Parameters.Add(CreateParameter(checkCmd, "@username", CurrentUser.Username));
 
                     long count = (long)checkCmd.ExecuteScalar();
-                    
+
                     //if pref existed, update it
                     if (count > 0)
                     {
@@ -563,7 +565,7 @@ namespace VR_Koni.UserData
                                $"preferences for user {CurrentUser.Username} ({CurrentUser.Username}): {ex.Message}");
                 return false;
             }
-            
+
             Debug.Log($"{nameof(WriteOrUpdateUserPreferences)} Successfully updated all user preferences.");
             return true;
         }
@@ -713,7 +715,9 @@ namespace VR_Koni.UserData
             Timer.OnTimeChange -= ReceiveCuttingTime;
             ElectroSnareVR.onVolumeChange -= ReceiveVolume;
             GameManager.OnGameStateChanged -= UpdateGameState;
-            ElectroSnareVR.onCuttingLengthChange -= ReceiveCuttingDepth;
+            ToolBehaviour.onCuttingLengthChange -= ReceiveCuttingDepth;
+            CutOutGenerator.OnCutOutGenerated -= ReceiveCutOutObjects;
+            OperationRecorder.OnOperationDone -= ReceiveSurgeryData;
         }
 
         public void OperationStart()
@@ -725,16 +729,22 @@ namespace VR_Koni.UserData
                 Timer.OnTimeChange += ReceiveCuttingTime;
                 ElectroSnareVR.onVolumeChange += ReceiveVolume;
                 GameManager.OnGameStateChanged += UpdateGameState;
-                ElectroSnareVR.onCuttingLengthChange += ReceiveCuttingDepth;
-                CuttingAndGeneration.OnCutoutGenerated += ReceiveCancerCutout;
+                ToolBehaviour.onCuttingLengthChange += ReceiveCuttingDepth;
+                CutOutGenerator.OnCutOutGenerated += ReceiveCutOutObjects;
+                OperationRecorder.OnOperationDone += ReceiveSurgeryData;
             }
+        }
+
+        private void ReceiveSurgeryData(SurgeryRecording surgeryRecording)
+        {
+            //TODO: Information like cuttingDepth, cuttingVolume, cuttingTime etc. can be extracted from the surgeryRecording, not necessarily needed to track all of that during the cutting process using all the other events before surgery is done...
         }
 
         private void UpdateGameState(GameManager.GameState newState)
         {
             if (newState is GameManager.GameState.Victory or GameManager.GameState.Loose)
             {
-                OperationEnd();
+                //OperationEnd();
                 GameManager.OnGameStateChanged -= UpdateGameState;
             }
         }
@@ -754,10 +764,12 @@ namespace VR_Koni.UserData
             CurrentUser.HasSeenOverlay = true;
         }
 
-
-        private void ReceiveCancerCutout(GameObject cutout)
+        private void ReceiveCutOutObjects(GameObject cancer, GameObject cervix)
         {
-            cancerCutout = cutout;
+            Debug.Log("Recieved CutoutObject DataManaer");
+            cervixCutout = cervix;
+            cancerCutout = cancer;
+            OperationEnd();
         }
 
         private void ReceiveCuttingTime(float cuttingTime)
@@ -778,6 +790,7 @@ namespace VR_Koni.UserData
 
         public void OperationEnd()
         {
+            Debug.Log("Operation End DataManager");
             operationEndTime = Time.time;
 
             float maxDepth = cuttingData.Max(x => x.Item2);
@@ -790,15 +803,17 @@ namespace VR_Koni.UserData
                             cuttingData,
                             GameObjectSerializer.SerializeGameObject(cancerCutout)
                            );
-
-            CurrentUser.AddSurgery(s);
-            if (CurrentUser.IsAdmin() || CurrentUser.IsUser())
+            if (CurrentUser != null)
             {
-                WriteCurrentUser();
-                FetchUserSurgeries();
+                CurrentUser.AddSurgery(s);
+                if (CurrentUser.IsAdmin() || CurrentUser.IsUser())
+                {
+                    WriteCurrentUser();
+                    FetchUserSurgeries();
+                }
             }
 
-            OnSurgeryEnded(s);
+            OnSurgeryEnded?.Invoke(s);
 
             OperationReset();
         }

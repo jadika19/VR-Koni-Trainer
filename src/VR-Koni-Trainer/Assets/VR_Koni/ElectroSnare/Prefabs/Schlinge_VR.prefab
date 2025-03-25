@@ -646,23 +646,24 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8110655550381261405}
+  - {fileID: 1601063223945871003}
   - {fileID: 4749666153852951487}
   - {fileID: 5224858378599610274}
   - {fileID: 5224858378940501234}
   - {fileID: 7547539479982598689}
   - {fileID: 7393152638009731729}
   - {fileID: 7155299397316797211}
+  - {fileID: 2889428972645542999}
   - {fileID: 2197152148488773588}
-  - {fileID: 7903750573448649328}
-  - {fileID: 8110655550381261405}
-  - {fileID: 1601063223945871003}
-  - {fileID: 4143726690150820254}
-  - {fileID: 3357691403852006558}
   - {fileID: 8689249090517343802}
-  - {fileID: 1904183912159843732}
   - {fileID: 5717969648917680851}
-  - {fileID: 8494276440788016526}
   - {fileID: 6793859450878728838}
+  - {fileID: 4143726690150820254}
+  - {fileID: 8494276440788016526}
+  - {fileID: 1904183912159843732}
+  - {fileID: 3357691403852006558}
+  - {fileID: 7903750573448649328}
   m_Father: {fileID: 5695035368365135662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4918780521900723604
@@ -675,13 +676,13 @@ GameObject:
   m_Component:
   - component: {fileID: 5695035368365135662}
   - component: {fileID: 3001440982184757374}
-  - component: {fileID: -4231480822230013146}
   - component: {fileID: 1972442517199673313}
-  - component: {fileID: 5741893114701659635}
   - component: {fileID: -7313164045478065349}
   - component: {fileID: 2128302819609200582}
   - component: {fileID: 5008610441223824858}
   - component: {fileID: 3796637516922109264}
+  - component: {fileID: 6862501378362002698}
+  - component: {fileID: 1638178516349941204}
   m_Layer: 0
   m_Name: Schlinge_VR
   m_TagString: Untagged
@@ -732,37 +733,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!114 &-4231480822230013146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4918780521900723604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7f8045c2c5dc204dbdb61984cdfa2a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ObjectToHit: koniUVEdited
-  CancerTissueThresholdColor: {r: 0.95, g: 0.95, b: 0.95, a: 1}
-  DefaultNoHitColor: {r: 0, g: 0, b: 0, a: 1}
-  cuttingColor: {r: 0, g: 1, b: 0, a: 1}
-  brushSize: 1
-  cancerTissue: {r: 0.9411765, g: 0.7058824, b: 0.9019608, a: 1}
-  healthyTissue: {r: 0.78431374, g: 0.50980395, b: 0.7058824, a: 1}
-  contactFizzleSound: {fileID: 3933499685953868525}
-  activeSlingSound: {fileID: 3261804861659198929}
-  mainRayCast: {fileID: 7547539479982598689}
-  textureToColor: {fileID: 0}
-  canvasMaterial: {fileID: 0}
-  cervixTransform: {fileID: 0}
-  canvasMesh: {fileID: 0}
-  canvasMeshRenderer: {fileID: 0}
-  computeShader: {fileID: 7200000, guid: c15e95e78260dde4ab438ee0e30d1c89, type: 3}
-  allDrawnPixel: []
-  currentLeftHitIndex: -1
-  currentRightHitIndex: -1
 --- !u!114 &1972442517199673313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -775,29 +745,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0560dd67203184347bd2a87486c1bd70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5741893114701659635
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4918780521900723604}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68514050dd03ff245852a41a002e48a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  electroSnareVR: {fileID: 0}
-  dilationShader: {fileID: 7200000, guid: 3e1c41cadf4ca7143b0c0785598be01f, type: 3}
-  erosionShader: {fileID: 7200000, guid: fa2162abe45aaa34e9191a1b5aa2f916, type: 3}
-  splittingShader: {fileID: 7200000, guid: cbada30c2edaafb48b040fe7404a30d9, type: 3}
-  drawLines: {fileID: 7200000, guid: 4703871175c00a3489e29941daedab19, type: 3}
-  countingPixels: {fileID: 7200000, guid: de155bd9f3a3cf0458eca9b4290d5ff9, type: 3}
-  cutAccuracy: 5
-  cancerCellsObject: {fileID: 0}
-  cervixObject: {fileID: 0}
-  cancerCutoutPreparation: {fileID: 0}
-  objectToDestroy: {fileID: 0}
 --- !u!114 &-7313164045478065349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -879,7 +826,7 @@ MonoBehaviour:
   m_LastSelectExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: -4231480822230013146}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.ElectroSnareVR, Assembly-CSharp
         m_MethodName: SetActiveState
         m_Mode: 6
@@ -924,7 +871,7 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: -4231480822230013146}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.ElectroSnareVR, Assembly-CSharp
         m_MethodName: SetActiveState
         m_Mode: 6
@@ -939,7 +886,7 @@ MonoBehaviour:
   m_Deactivated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: -4231480822230013146}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.ElectroSnareVR, Assembly-CSharp
         m_MethodName: SetActiveState
         m_Mode: 6
@@ -1038,6 +985,8 @@ MonoBehaviour:
   snapToInitialPosition: 0
   snapTime: 2
   speed: 2
+  applyTranslation: 1
+  applyRotation: 1
 --- !u!135 &3796637516922109264
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1059,6 +1008,68 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.001
   m_Center: {x: 0, y: 0, z: 0.0009}
+--- !u!114 &6862501378362002698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918780521900723604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330004acdc682a040917de626d5b4cb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentWireDepth: 0
+  contactFizzleSound: {fileID: 3933499685953868525}
+  activeSlingSound: {fileID: 3261804861659198929}
+  _wirePointTransforms:
+  - {fileID: 2197152148488773588}
+  - {fileID: 8689249090517343802}
+  - {fileID: 5717969648917680851}
+  - {fileID: 6793859450878728838}
+  - {fileID: 4143726690150820254}
+  - {fileID: 8494276440788016526}
+  - {fileID: 1904183912159843732}
+  - {fileID: 3357691403852006558}
+  - {fileID: 7903750573448649328}
+  _handelPointTransform: {fileID: 2889428972645542999}
+  _tipPointTransform: {fileID: 4143726690150820254}
+  Active: 0
+  Inside: 0
+  CutPoints: []
+  CutPointInside: 
+  SurfacePoints: []
+  HandlePoint: {x: 0, y: 0, z: 0}
+  LowerEntryPoint: {x: Infinity, y: Infinity, z: Infinity}
+  UpperEntryPoint: {x: Infinity, y: Infinity, z: Infinity}
+  TipPoint: {x: 0, y: 0, z: 0}
+  OperationObject: {fileID: 0}
+--- !u!114 &1638178516349941204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918780521900723604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7f8045c2c5dc204dbdb61984cdfa2a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ObjectToHit: koniUVEdited
+  CancerTissueThresholdColor: {r: 0.95, g: 0.95, b: 0.95, a: 1}
+  DefaultNoHitColor: {r: 0, g: 0, b: 0, a: 1}
+  cuttingColor: {r: 0, g: 1, b: 0, a: 1}
+  brushSize: 1
+  cancerTissue: {r: 0.9411765, g: 0.7058824, b: 0.9019608, a: 1}
+  healthyTissue: {r: 0.78431374, g: 0.50980395, b: 0.7058824, a: 1}
+  mainRayCast: {fileID: 2889428972645542999}
+  canvasMaterial: {fileID: 0}
+  canvasMesh: {fileID: 0}
+  computeShader: {fileID: 7200000, guid: c15e95e78260dde4ab438ee0e30d1c89, type: 3}
+  currentLeftHitIndex: -1
+  currentRightHitIndex: -1
 --- !u!1 &5224858378599610277
 GameObject:
   m_ObjectHideFlags: 0
@@ -1342,3 +1353,34 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1777967, y: 0.118600994, z: 0.21517332}
   m_Center: {x: 0.5351683, y: -0.021557417, z: 0.012592361}
+--- !u!1 &9028272481326151463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2889428972645542999}
+  m_Layer: 0
+  m_Name: HandlePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2889428972645542999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9028272481326151463}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.0017477}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7717767147276732878}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

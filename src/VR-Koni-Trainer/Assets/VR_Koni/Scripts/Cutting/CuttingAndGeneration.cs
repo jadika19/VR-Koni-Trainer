@@ -1,4 +1,4 @@
-using System;
+/*using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,13 +19,10 @@ using VR_Koni;
 /// TODO:
 /// </summary>
 
-
 public class ListWrapper<T>
 {
-    public List<T> value { get; set; }
+    public List<T> Value { get; set; }
 }
-
-
 public class CuttingAndGeneration : MonoBehaviour
 {
     // Event invoked after Surgery is successfully finished
@@ -73,6 +70,19 @@ public class CuttingAndGeneration : MonoBehaviour
         [FormerlySerializedAs("timestamp")] public float Timestamp;
     }
 
+    private void visualizeCutoutSegments()
+    {
+        List<Vector3> segmentVertices = new List<Vector3>();
+        foreach (var cutoutSegment in cutoutSegments)
+        {
+            segmentVertices.AddRange(cutoutSegment.LeftSegmentedVertices);
+            segmentVertices.Add(cutoutSegment.LeftHit.point);
+            segmentVertices.AddRange(cutoutSegment.RightSegmentedVertices);
+            segmentVertices.Add(cutoutSegment.RightHit.point);
+            Debug.Log($"{cutoutSegment.LeftHit.point}");
+        }
+        DebugVertices(segmentVertices, Color.cyan);
+    }
     private struct UVCutoutSegment
     {
         public List<Vector2> LeftSegmentedVertices;
@@ -1641,9 +1651,9 @@ public class CuttingAndGeneration : MonoBehaviour
                     ref hullVerticesHashSet, 
                     ref intersectionVerticesHashSet);
                 */
-
+/*
                 ListWrapper<int> listWrapper = new ListWrapper<int>();
-                listWrapper.value = new List<int>();
+                listWrapper.Value = new List<int>();
                 
                 
                 StartCoroutine(CreateSingleDelaunayTriangleUVCoroutine(true,
@@ -1657,7 +1667,7 @@ public class CuttingAndGeneration : MonoBehaviour
                     )
                         );
                 
-                cancerTriangles.AddRange(listWrapper.value);
+                cancerTriangles.AddRange(listWrapper.Value);
             }
 
             
@@ -1682,9 +1692,9 @@ public class CuttingAndGeneration : MonoBehaviour
                     */
             
                 //cervixTriangles.AddRange(cervixTrianglesToAdd);
-               
+               /*
                 ListWrapper<int> listWrapper = new ListWrapper<int>();
-                listWrapper.value = new List<int>();
+                listWrapper.Value = new List<int>();
                 
                 
                 StartCoroutine(CreateSingleDelaunayTriangleUVCoroutine(false,
@@ -1698,7 +1708,7 @@ public class CuttingAndGeneration : MonoBehaviour
                     )
                 );
                 
-                cervixTriangles.AddRange(listWrapper.value);
+                cervixTriangles.AddRange(listWrapper.Value);
             }
             
         }
@@ -1823,7 +1833,7 @@ public class CuttingAndGeneration : MonoBehaviour
             }
             DebugVertices(s, Color.green);
             */
-            
+            /*
             List<Vector2> sortedPolygonCopy = new List<Vector2>(polygonUVs);
             sortedPolygonCopy.Sort(CompareByYCoordinate);
             
@@ -1872,7 +1882,7 @@ public class CuttingAndGeneration : MonoBehaviour
             }
         }
 
-        listWrapper.value = trianglesToAdd;
+        listWrapper.Value = trianglesToAdd;
         
         yield return null;
     }
@@ -3010,7 +3020,7 @@ public class CuttingAndGeneration : MonoBehaviour
             //GameObject sphere = Instantiate(spherePrefab); //Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);//Instantiate(spherePrefab); //Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);
             GameObject sphere = Instantiate(spherePrefab, electroSnareVR.cervixTransform.TransformPoint(vertexPosition), Quaternion.identity);
             
-            sphere.transform.position = electroSnareVR.cervixTransform.TransformPoint(vertexPosition);
+            sphere.transform.position = vertexPosition;
             //sphere.transform.position = vertexPosition;
             
             // Set the scale of the sphere
@@ -3049,3 +3059,4 @@ public class CuttingAndGeneration : MonoBehaviour
         }
     }
 }
+*/

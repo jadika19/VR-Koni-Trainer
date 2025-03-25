@@ -7,12 +7,12 @@ namespace VR_Koni.ElectroSnare
 {
     public class MoveToPoint : MonoBehaviour
     {
-        [SerializeField] private Transform snapToTransform;
-        [SerializeField] private bool snapToInitialPosition;
-        [SerializeField] private float snapTime = 2;
-        [SerializeField] private float speed = 2;
-        [SerializeField] private bool applyTranslation = true;
-        [SerializeField] private bool applyRotation = true;
+        [SerializeField] public Transform snapToTransform;
+        [SerializeField] public bool snapToInitialPosition;
+        [SerializeField] public float snapTime = 2;
+        [SerializeField] public float speed = 2;
+        [SerializeField] public bool applyTranslation = true;
+        [SerializeField] public bool applyRotation = true;
         
         private float dropTimer;
         private Vector3 snapPosition;

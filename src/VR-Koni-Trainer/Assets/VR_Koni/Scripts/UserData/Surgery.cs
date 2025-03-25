@@ -91,7 +91,7 @@ namespace VR_Koni.UserData
                        List<Tuple<float, float>> data, string serializedCancerCutoutString, params string[] imagePaths) // imagePath is empty so that we dont have to adjust the current codebase
         {
             SurgeryId = -1;
-            Username = user.Clearname;
+            Username = user!=null? user.Clearname:"TESTING";
             NeedsUpdate = true;
             MaxDepth = maxDepth;
             OperationTime = operationTime;
