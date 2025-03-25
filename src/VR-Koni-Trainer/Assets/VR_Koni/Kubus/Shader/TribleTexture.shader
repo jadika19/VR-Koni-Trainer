@@ -50,7 +50,8 @@ Shader "Custom/TribleTexture"
             // Use the opacity from the second texture to determine if the pixel is opaque
             if (secondColor.a > 0)
             {
-                thirdColor = secondColor;
+                //thirdColor = secondColor; Removed this line because the actual texture was often overwritten by blank black or white (which obviously have an alpha level greater than 0)
+                //I think this Shader is actually just for cosmetic reasons so it should be fine if it just always displays the cosmetic texture
             }
             
             o.Albedo = thirdColor.rgb;

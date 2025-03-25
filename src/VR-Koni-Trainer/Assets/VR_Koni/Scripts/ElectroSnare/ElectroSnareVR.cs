@@ -23,10 +23,6 @@ namespace VR_Koni.ElectroSnare
 
         public static event Action<bool> onWireStateChange;
 
-
-        // event for cutting
-        public static event Action<bool> onRayCastFire;
-
         // ===== ===== =====
 
         // ===== Serialized Fields =====
@@ -72,12 +68,6 @@ namespace VR_Koni.ElectroSnare
         // Define the color thresholds for Area1 and Area2
         public Color cancerTissue = new Color(240 / 255f, 180 / 255f, 230 / 255f);
         public Color healthyTissue = new Color(200 / 255f, 130 / 255f, 180 / 255f);
-
-        [SerializeField]
-        private AudioSourceFade contactFizzleSound;
-
-        [SerializeField]
-        private AudioSourceFade activeSlingSound;
 
         // ===== References to Components =====
 
@@ -206,27 +196,17 @@ namespace VR_Koni.ElectroSnare
         //private Texture2D textureToColor = null;
 
         // TODO: public is not pretty, should be private. But other script nees it and access it again is more performant
-        public RenderTexture textureToColor = null;
+        private RenderTexture textureToColor = null;
         private Texture2D textureToRead = null;
 
         //
         public Material canvasMaterial;
-        public Transform cervixTransform;
 
         public Mesh canvasMesh;
-
-        public MeshRenderer canvasMeshRenderer;
-
-        private Renderer koniRenderer;
 
         public ComputeShader computeShader;
 
         private int kernelID;
-
-        public List<Vector2> allDrawnPixel;
-        public List<RaycastHit> allLeftHits;
-        public List<RaycastHit> allRightHits;
-        public Dictionary<Vector2, RaycastHit> hullRaycastHits;
 
 
         // structs and bool to store position Vectors for area calculations
@@ -260,10 +240,6 @@ namespace VR_Koni.ElectroSnare
 
         private void Awake()
         {
-            allDrawnPixel = new List<Vector2>();
-            allLeftHits = new List<RaycastHit>();
-            allRightHits = new List<RaycastHit>();
-            hullRaycastHits = new Dictionary<Vector2, RaycastHit>();
         }
 
         // Start is called before the first frame update
@@ -350,7 +326,7 @@ namespace VR_Koni.ElectroSnare
                 if (hit.collider.gameObject.name == ObjectToHit)
                 {
                     // set textureToColor and textureToRead
-                    if (textureToColor == null || textureToRead == null)
+                    if (textureToRead == null)
                         SetTextures(hit);
 
                     // get wire depth
@@ -429,11 +405,6 @@ namespace VR_Koni.ElectroSnare
             if (state)
             {
                 DataManager.Instance.OperationStart();
-                activeSlingSound.Play();
-            }
-            else
-            {
-                activeSlingSound.Stop();
             }
         }
         
@@ -591,14 +562,6 @@ namespace VR_Koni.ElectroSnare
                 onFirstTimeCutChanges?.Invoke(cuttingState);
             }
 
-            if (cuttingState != previousCuttingState)
-            {
-                if (cuttingState != CuttingState.NonCutting)
-                    contactFizzleSound.Play();
-                else
-                    contactFizzleSound.Stop();
-            }
-
             // set previousCuttingState to current State for next comparison
             previousCuttingState = cuttingState;
         }
@@ -654,26 +617,12 @@ namespace VR_Koni.ElectroSnare
         private void SetTextures(RaycastHit hit)
         {
             MeshRenderer rend = hit.collider.GetComponent<MeshRenderer>();
-            canvasMeshRenderer = rend;
+            textureToRead = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
+            textureToColor = rend.sharedMaterial.GetTexture("_SecondTex") as RenderTexture;
 
-            canvasMesh = hit.collider.GetComponent<MeshFilter>().mesh;
-            canvasMesh.MarkDynamic();
-
-            koniRenderer = hit.collider.GetComponent<Renderer>();
             canvasMaterial = rend.material;
-
-            cervixTransform = hit.collider.gameObject.transform;
-
-            //Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
-            Texture2D tex = rend.sharedMaterial.GetTexture("_MainTex") as Texture2D;
-
-            RenderTexture tex2 = rend.sharedMaterial.GetTexture("_SecondTex") as RenderTexture;
-
-            textureToRead = tex;
-            textureToColor = tex2;
-
             // setting the input texture for the compute shader coloring the cut itself
-            computeShader.SetTexture(kernelID, "InputTexture", tex2);
+            computeShader.SetTexture(kernelID, "InputTexture", textureToColor);
         }
 
 
@@ -741,8 +690,7 @@ namespace VR_Koni.ElectroSnare
             }
 
             // for cutting
-            if (lh && rh)
-                onRayCastFire?.Invoke(true);
+            if (lh && rh) ;
 
             return rayCastPair;
         }
@@ -821,66 +769,6 @@ namespace VR_Koni.ElectroSnare
         }
 
         /// <summary>
-        /// This Method estimates the average color around a RayCast Hit. This is used to estimate if the hit is
-        /// in the cancer are or the healthy tissue.
-        /// This creates Perfomance Problems and is currently not used
-        /// </summary>
-        /// <param name="hit"></param>
-        /// <param name="radius"></param>
-        /// <returns></returns>
-        private Color RecognizeColorHitArea(ref RaycastHit hit, float radius)
-        {
-            MeshCollider meshCollider = hit.collider as MeshCollider;
-            Renderer rend = hit.collider.GetComponent<MeshRenderer>();
-
-            if (rend == null || rend.sharedMaterial == null || rend.sharedMaterial.mainTexture == null || meshCollider == null)
-                return DefaultNoHitColor;
-
-            Texture2D tex = rend.sharedMaterial.mainTexture as Texture2D;
-            Vector2 pixelUV = hit.textureCoord;
-
-            // Calculate the texture coordinates within the radius
-            float texCoordX = pixelUV.x * tex.width;
-            float texCoordY = pixelUV.y * tex.height;
-
-            // Calculate the min and max bounds for sampling within the radius
-            int startX = Mathf.FloorToInt(texCoordX - radius);
-            int endX = Mathf.CeilToInt(texCoordX + radius);
-            int startY = Mathf.FloorToInt(texCoordY - radius);
-            int endY = Mathf.CeilToInt(texCoordY + radius);
-
-            // Get all pixels within the sample area
-            Color32[] colors = tex.GetPixels32();
-
-            // Accumulate the color samples
-            Color accumulatedColor = Color.black;
-            int sampleCount = 0;
-
-            // Iterate through the sampled colors and average them
-            for (int y = startY; y < endY; y++)
-            {
-                for (int x = startX; x < endX; x++)
-                {
-                    // Calculate the index within the colors array
-                    int index = y * tex.width + x;
-
-                    // Check if the index is within the array bounds
-                    if (index >= 0 && index < colors.Length)
-                    {
-                        Color32 sampleColor = colors[index];
-                        accumulatedColor += sampleColor;
-                        sampleCount++;
-                    }
-                }
-            }
-
-            // Calculate the average color
-            Color averageColor = accumulatedColor / sampleCount;
-
-            return averageColor;
-        }
-
-        /// <summary>
         ///
         /// </summary>
         /// <param name="rayCastPair"></param>
@@ -888,10 +776,6 @@ namespace VR_Koni.ElectroSnare
         {
             DrawHit(rayCastPair._leftHit);
             DrawHit(rayCastPair._rightHit);
-
-            // store hit information for adding vertices in CuttingAndGeneration
-            allLeftHits.Add(rayCastPair._leftHit);
-            allRightHits.Add(rayCastPair._rightHit);
 
             canvasMaterial.SetTexture("_SecondTex", textureToColor);
         }
@@ -909,35 +793,8 @@ namespace VR_Koni.ElectroSnare
             // iterate over square region centered around the pixel coordinate
             uvCoordinates.Add(pixelUV);
 
-            /*
-        int halfBrushSize = brushSize;
-        for (int x = (int)pixelUV.x - halfBrushSize; x < (int)pixelUV.x + halfBrushSize; x++)
-        {
-            for (int y = (int)pixelUV.y - halfBrushSize; y < (int)pixelUV.y + halfBrushSize; y++)
-            {
-                // Ensure the pixel is within the texture bounds
-                if (x >= 0 && x < textureToColor.width && y >= 0 && y < textureToColor.height)
-                {
-                    // Add pixel coordinate to list
-                    uvCoordinates.Add(new Vector2(x , y ));
-                }
-            }
-        }
-        */
-
             // determine size for creating the Compute Buffer
             int numberOfUVs = uvCoordinates.Count;
-
-        /*
-            // put into dict for later usage
-            if (!hullRaycastHits.ContainsKey(pixelUV))
-            {
-                hullRaycastHits.Add(pixelUV, hit);
-
-                // add uvs to allDrawnPixels for calc GiftWrapping in CuttingAndGenerationClass
-                allDrawnPixel.AddRange(uvCoordinates);
-            }
-        */
 
             uvCoordinates.ToArray();
 

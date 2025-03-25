@@ -1,0 +1,45 @@
+{
+    "name": "OperationInputActions",
+    "maps": [
+        {
+            "name": "Tool",
+            "id": "e1bdea25-ba3c-47a9-9f0d-89de69b5d438",
+            "actions": [
+                {
+                    "name": "ActivateWire",
+                    "type": "PassThrough",
+                    "id": "27fd6e00-1903-4d83-b908-7d23066579ed",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fbf544ed-2cbd-44eb-9a7e-90b16234164c",
+                    "path": "<XRController>{LeftHand}/{PrimaryTrigger}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ActivateWire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "68ccb71e-ce6e-42c7-ac3f-0974b07e27e3",
+                    "path": "<XRController>{RightHand}/{PrimaryTrigger}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ActivateWire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

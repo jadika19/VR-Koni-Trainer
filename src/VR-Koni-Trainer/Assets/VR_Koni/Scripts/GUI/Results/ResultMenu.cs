@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using VR_Koni.GUI.HeightAdjustment;
+using VR_Koni.OperationRoom;
 
 namespace VR_Koni.GUI.Results
 {
@@ -13,6 +14,9 @@ namespace VR_Koni.GUI.Results
         [SerializeField] private Button buttonRepeatOperation;
         [SerializeField] private Button buttonBackToMenu;
 
+        [SerializeField] private OperationRecorder operationRecorder;
+        [SerializeField] private CutOutGenerator cutOutGenerator;
+
         private void Start()
         {
             HideMenu(true);
@@ -20,8 +24,29 @@ namespace VR_Koni.GUI.Results
             buttonBackToMenu.onClick.AddListener(ApplicationManager.SwitchToMainMenu);
         }
 
-        private void OnEnable() => GameManager.OnGameStateChanged += OnGameStateChanged;
-        private void OnDisable() => GameManager.OnGameStateChanged -= OnGameStateChanged;
+        private void OnOperationDone(SurgeryRecording surgeryRecording)
+        {
+            ShowMenu();
+            resultsLoose.HideMenu(true);
+            resultsVictory.ShowMenu();
+            surgeryRecording.CalculationDone += DisplaySurgeryData;
+        }
+
+        private void DisplaySurgeryData(SurgeryRecording surgeryRecording) {}
+        private void DisplayCutout(GameObject cutout, GameObject remainingObject) {}
+
+        private void OnEnable() {
+        GameManager.OnGameStateChanged += OnGameStateChanged;
+        OperationRecorder.OnOperationDone += OnOperationDone;
+        CutOutGenerator.OnCutOutGenerated += DisplayCutout;
+    }
+
+        private void OnDisable()
+        {
+            GameManager.OnGameStateChanged -= OnGameStateChanged;
+            OperationRecorder.OnOperationDone -= OnOperationDone;
+            CutOutGenerator.OnCutOutGenerated -= DisplayCutout;
+        }
 
         private void OnGameStateChanged(GameManager.GameState newState)
         {

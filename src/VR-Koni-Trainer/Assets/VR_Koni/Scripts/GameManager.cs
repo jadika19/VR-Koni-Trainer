@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using VR_Koni.ElectroSnare;
+using VR_Koni.OperationRoom;
 using VR_Koni.UserData;
 
 namespace VR_Koni
@@ -39,20 +40,22 @@ namespace VR_Koni
             // TODO: Change to Select Screen when further in development
             UpdateGameState(GameState.Operation);
 
-            CuttingAndGeneration.OnVictory += UpdateGameState;
-
-            ElectroSnareVR.onChangingState += ReceiveCuttingCondition;
+            OperationRecorder.OnOperationDone += OperationDone;
 
             Timer.OnTimeChange += ReceiveCuttingTime;
 
             _ = DataManager.Instance; // Creates singleton
         }
 
+        private void OperationDone(SurgeryRecording surgeryRecording)
+        {
+            if(surgeryRecording.FailureReasons.Count == 0) UpdateGameState(GameState.Victory);
+            else UpdateGameState(GameState.Loose);
+        }
+
         private void OnDisable()
         {
-            CuttingAndGeneration.OnVictory -= UpdateGameState;
-
-            ElectroSnareVR.onChangingState -= ReceiveCuttingCondition;
+            OperationRecorder.OnOperationDone -= OperationDone;
 
             Timer.OnTimeChange -= ReceiveCuttingTime;
         }
