@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace VR_Koni.Cutting
         ///     1 -&gt; clockwise ;
         ///     2 -&gt; counterclockwise
         /// </returns>
-        private static int IsCcw(Vector2 p0, Vector2 p1, Vector2 p2)
+        public static int IsCcw(Vector2 p0, Vector2 p1, Vector2 p2)
         {
             //Calculate Cross Product
             float crossProduct = CrossProduct(p0, p1, p2);
@@ -27,7 +28,9 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        ///     Initialize p as leftmost point.
+        ///     Giftwrapping algorithm, starting from the deepest point (lowest y value).
+        ///     OLD, OVERLY DETAILED SUMMARY:
+        ///     Initialize p as lowermost point.
         ///     Do following while we don’t come back to the first (or leftmost) point.
         ///     The next point q is the point, such that the triplet (p, q, r) is counter clockwise for any other point r.
         ///     To find this, we simply initialize q as next point, then we traverse through all points.
@@ -37,11 +40,14 @@ namespace VR_Koni.Cutting
         ///     next[p] = q (Store q as next of p in the output convex hull).
         ///     p = q (Set p as q for next iteration).
         /// </summary>
+        /// <returns>A list with all points that make up the outer hull of the point cloud</returns>
         /// <param name="points"></param>
         public static List<Vector2> GiftwrappingAlgorithm(List<Vector2> points)
         {
             int numberOfPoints = points.Count;
             if (numberOfPoints < 3) return null;
+            
+            points.Sort(CompareByYCoordinate);
 
             // hull list
             List<Vector2> hull = new();
@@ -193,6 +199,9 @@ namespace VR_Koni.Cutting
             float pixelX = Mathf.Clamp01(uv.x) * (textureWidth - 1);
             float pixelY = Mathf.Clamp01(uv.y) * (textureHeight - 1);
 
+            pixelX = Mathf.RoundToInt(pixelX);
+            pixelY = Mathf.RoundToInt(pixelY);
+
             return new Vector2(pixelX, pixelY);
         }
 
@@ -246,6 +255,10 @@ namespace VR_Koni.Cutting
         /// <returns>Triangles List in reversed order, for example (1;2;3;4;5;6) will be (3;2;1;6;5;4)</returns>
         public static List<int> ConvertToCwOrder(List<int> ccwTriangles)
         {
+            if (ccwTriangles.Count % 3 != 0)
+            {
+                throw new ArgumentException("ccwTriangles must be divisible by 3");
+            }
             List<int> cwTriangles = new();
 
             for (int i = 0; i < ccwTriangles.Count; i += 3)
@@ -282,29 +295,42 @@ namespace VR_Koni.Cutting
         public static bool IsPointInsideTriangle(Vector2 point, Vector2 p0, Vector2 p1, Vector2 p2)
         {
             const float EPSILON = 0.0001f;
+            
+            //Catch the case where the "triangle" is just a point. If "point" has the same value it is considered inside, else it must be outside. Without this check we will divide by zero in the next step...
+
 
             // Calculate barycentric coordinates
             float denominator = (p1.y - p2.y) * (p0.x - p2.x) + (p2.x - p1.x) * (p0.y - p2.y);
-            float alpha = ((p1.y - p2.y) * (point.x - p2.x) + (p2.x - p1.x) * (point.y - p2.y)) / denominator;
-            float beta = ((p2.y - p0.y) * (point.x - p2.x) + (p0.x - p2.x) * (point.y - p2.y)) / denominator;
-            float gamma = 1 - alpha - beta;
 
-            // Check if the point is inside the triangle (including edges)
-            return alpha >= -EPSILON && beta >= -EPSILON && gamma >= -EPSILON;
+            //This is the normal case
+            if (!Mathf.Approximately(denominator,0))
+            {
+                float alpha = ((p1.y - p2.y) * (point.x - p2.x) + (p2.x - p1.x) * (point.y - p2.y)) / denominator;
+                float beta = ((p2.y - p0.y) * (point.x - p2.x) + (p0.x - p2.x) * (point.y - p2.y)) / denominator;
+                float gamma = 1 - alpha - beta;
+                return alpha >= -EPSILON && beta >= -EPSILON && gamma >= -EPSILON;
+            }
+
+            //Collinear or degnerate Triangle
+            if (Mathf.Approximately(p0.x, p1.x) && Mathf.Approximately(p1.x, p2.x) &&
+                Mathf.Approximately(p0.y, p1.y) && Mathf.Approximately(p1.y, p2.y))
+            {
+                //Degenerate triangle, if point is the same as all others, return true
+                if (Mathf.Approximately(point.x, p0.x) && Mathf.Approximately(point.y, p0.y)) 
+                    return true;
+                
+                return false;
+            }
+
+            //Collinear triangle, find out if point is on the line
+            if (Mathf.Min(p0.x, p1.x, p2.x) <= point.x && Mathf.Max(p0.x, p1.x, p2.x) >= point.x &&
+                Mathf.Min(p0.y, p1.y, p2.y) <= point.y && Mathf.Max(p0.y, p1.y, p2.y) >= point.y)
+            {
+                return true;
+            }
+
+            return false;
         }
-
-        /// <summary>
-        /// Calculates the normal
-        /// </summary>
-        /// <param name="normal1"></param>
-        /// <param name="normal2"></param>
-        /// <param name="t"></param>
-        /// <returns></returns>
-        public static Vector3 CalcNormal(Vector3 normal1, Vector3 normal2, float t)
-        {
-            return Vector3.Slerp(normal1, normal2, t).normalized;
-        }
-
 
         /// <summary>
         /// Checks if number is a multiple of three
@@ -407,7 +433,7 @@ namespace VR_Koni.Cutting
 
             // Interpolate the 3D vertex using the parameter t
             Vector3 intersection3D = Vector3.Lerp(vertex1, vertex2, t);
-            Vector3 normal = CalcNormal(normal1, normal2, t);
+            Vector3 normal = Vector3.Slerp(normal1, normal2, t).normalized;
 
             return (intersection3D, normal);
         }
