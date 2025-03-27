@@ -1030,10 +1030,8 @@ namespace VR_Koni.Cutting
 
             if (!VectorMathHelperMethods.IsConvex(polygonUVs) && !intersecting)
             {
-                List<Vector2> sortedPolygonCopy = new(polygonUVs);
-                sortedPolygonCopy.Sort(VectorMathHelperMethods.CompareByYCoordinate);
 
-                List<Vector2> h = VectorMathHelperMethods.GiftwrappingAlgorithm(sortedPolygonCopy);
+                List<Vector2> h = VectorMathHelperMethods.GiftwrappingAlgorithm(polygonUVs);
 
                 ExpandHull(h, polygonEdgeUVs);
             }
