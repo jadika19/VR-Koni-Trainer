@@ -437,5 +437,25 @@ namespace VR_Koni.Cutting
 
             return (intersection3D, normal);
         }
+
+        /// <summary>
+        /// Calculates the average distance of each point in A to its counterpart in B. Example: Distance of a[0] to b[0] + Distance of a[1] to a[1] + Distance of a[2] to b[2], etc...
+        /// </summary>
+        /// <param name="pointsA"></param>
+        /// <param name="pointsB"></param>
+        /// <returns>Summed distance of points of a to points of b</returns>
+        /// <exception cref="ArgumentException"></exception>
+        public static float AverageDistanceElementwise(List<Vector3> pointsA, List<Vector3> pointsB)
+        {
+            if (pointsA.Count != pointsB.Count) throw new ArgumentException("Both Lists have to be of the same size!");
+
+            float distance = 0;
+            for (int i = 0; i < pointsA.Count; i++)
+            {
+                distance += Vector3.Distance(pointsA[i], pointsB[i]);
+            }
+
+            return distance/pointsA.Count;
+        }
     }
 }
