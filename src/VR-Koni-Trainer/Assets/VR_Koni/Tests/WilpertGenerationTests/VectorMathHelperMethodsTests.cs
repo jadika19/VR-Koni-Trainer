@@ -482,5 +482,75 @@ namespace VR_Koni.Tests.WilpertGenerationTests
             Assert.That(normal.y, Is.EqualTo(normalizedX).Within(0.0001f));
             Assert.That(normal.z, Is.EqualTo(normalizedX).Within(0.0001f));
         }
+
+        [Test]
+        public void TestAverageDistanceElementwise()
+        {
+            Assert.AreEqual(1, AverageDistanceElementwise(new List<Vector3>()
+            {
+                new Vector3(1,0,0),
+                new Vector3(1,0,0),
+                new Vector3(1,0,0),
+                new Vector3(1,0,0),
+            }, new List<Vector3>()
+            {
+                
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+            }));
+            Assert.AreEqual(0, AverageDistanceElementwise(new List<Vector3>()
+            {
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+            }, new List<Vector3>()
+            {
+                
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+            }));
+            Assert.AreEqual(1, AverageDistanceElementwise(new List<Vector3>()
+            {
+                new Vector3(-1,0,0),
+                new Vector3(-1,0,0),
+                new Vector3(-1,0,0),
+                new Vector3(0,0,-1)
+            }, new List<Vector3>()
+            {
+                
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+                new Vector3(0,0,0),
+            }));
+            Assert.AreEqual(3, AverageDistanceElementwise(new List<Vector3>()
+            {
+                new Vector3(0,0.5f,0),
+                new Vector3(1,0,0),
+                new Vector3(0,-5,0),
+                new Vector3(0,0,-3),
+            }, new List<Vector3>()
+            {
+                
+                new Vector3(0,0,0),
+                new Vector3(1,3,0),
+                new Vector3(0,-2,0),
+                new Vector3(0,-5.5f,-3),
+            }));
+            ArgumentException exception = Assert.Throws<ArgumentException>(() => AverageDistanceElementwise(new List<Vector3>()
+            {
+                new Vector3(0, 0, 0)
+            }, new List<Vector3>()
+            {
+                new Vector3(1, 4, 5),
+                new Vector3(5, 6, 7)
+            }));
+            Assert.AreEqual(exception.Message, "Both Lists have to be of the same size!");
+        }
     }
 }

@@ -17,11 +17,17 @@ namespace VR_Koni.Cutting
     public static class WilpertGeneration
     {
         /// <summary>
-        ///     Defines the Accuracy of the cuts. The higher, the lower the amount of cuts. Determines how many Cutout Segments
-        ///     will
-        ///     be skipped
+        ///     Defines the Accuracy of the cuts. The higher it is, the more surgeryFrames will be kept. If the Distance
+        ///     between the cutPoints of a surgeryFrame and its previous surgeryFrame is smaller than 1 divided by CUT_ACCURACY,
+        ///     the frame will not be used for the calculations. This is really effective in speeding up calculation times.
+        ///     Before, we just threw out every n-th frame which had the downside of quick and fast movements having really
+        ///     bad precision because in those cases every frame would be needed and really slow and long cuts would result
+        ///     in a huge amount of frames which would be so close to each other that the triangulation have trouble
+        ///     generating triangles in such a small space. Values greater than 1000 seem to be accurate enough, but
+        ///     using 10000 is still fast and more precise. When the accuracy is too high, unity can freeze
+        ///     (point of failure not yet known)
         /// </summary>
-        private const int CUT_ACCURACY = 5;
+        private const int CUT_ACCURACY = 10000;
 
         /// <summary>
         ///     These constants define the width and height of the renderTexture which is used to draw the surface cut
@@ -44,23 +50,72 @@ namespace VR_Koni.Cutting
         {
             List<CutoutSegment> cutoutSegments = new();
             bool firstFound = false;
+            List<Vector3> lastCutPointsPositions = surgeryRecording.FrameData[0].CutPoints;
+            int skippedFrames = 0;
+            int convertedFrames = 0;
+            
+            SurgeryFrameData lastFrame = surgeryRecording.FrameData[0];
+            bool lastFrameSkipped = false;
+            
             foreach (SurgeryFrameData frame in surgeryRecording.FrameData)
             {
+                CutoutSegment cutoutSegment;
+                if (frame is null) continue;
                 if (frame == surgeryRecording.FirstInsideFrame)
+                {
+                    //Always Add first inside frame
+                    cutoutSegment = ConvertSurgeryFrameToCutoutSegment(frame);
+                    lastFrameSkipped = false;
+                    convertedFrames++;
+                    cutoutSegments.Add(cutoutSegment);
                     firstFound = true;
+                    continue;
+                }
 
                 //until the first relevant frame was found, we can just skip the frames because they do not yet interact with the object
-                if (!firstFound) continue;
+                if (!firstFound)
+                    continue;
+
+                //Exclude frames where not both sides of the wire enter the cervix because this case is not handled (yet?)
+                if (frame.LowerHit.collider is null || frame.UpperHit.collider is null)
+                    continue;
+
+                //We can only have one continuous cut, so if no points are inside, we already added the last frame and can ignore the rest
+                if (!frame.Inside) break;
+                
+                lastFrame = frame;
+                
+                //Check if the movement distance between the frames was sufficiently high, to discard some frames in an attempt to optimize runtime
+                float distance =
+                    VectorMathHelperMethods.AverageDistanceElementwise(lastCutPointsPositions, frame.CutPoints);
+                if (distance < 1f / CUT_ACCURACY)
+                {
+                    //Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: Skipped conversion of SurgeryFrame because Distance to previous Frame was: {distance:F8}");
+                    lastFrameSkipped = true;
+                    skippedFrames++;
+                    continue;
+                }
+
+                lastCutPointsPositions = frame.CutPoints;
 
                 //========== Convert frameData to CutOutSegment =========//
 
-                CutoutSegment cutoutSegment = ConvertSurgeryFrameToCutoutSegment(frame);
-
-                if (!(cutoutSegment.RightHit.collider is null ||
-                      cutoutSegment.LeftHit.collider is null))
-                    cutoutSegments.Add(cutoutSegment);
+                cutoutSegment = ConvertSurgeryFrameToCutoutSegment(frame);
+                lastFrameSkipped = false;
+                convertedFrames++;
+                cutoutSegments.Add(cutoutSegment);
             }
 
+            //Remember to always add last Frame to get best possible entry point geometry
+            if (lastFrameSkipped)
+            {
+                CutoutSegment cutoutSegment = ConvertSurgeryFrameToCutoutSegment(lastFrame);
+                convertedFrames++;
+                cutoutSegments.Add(cutoutSegment);
+            }
+
+            float conversionRate = (float)skippedFrames / (skippedFrames + convertedFrames) * 100f;
+            Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames where discarded during Conversion to CutoutSegment");
             return cutoutSegments;
         }
 
@@ -118,9 +173,7 @@ namespace VR_Koni.Cutting
                 };
             textureToColor.Create();
 
-            List<CutoutSegment> adaptedSegments = DiscardSomeSegments(cutoutSegments, CUT_ACCURACY);
-
-            List<Vector2> hull = GetPixelCoordsCircular(adaptedSegments, textureToColor.width, textureToColor.height);
+            List<Vector2> hull = GetPixelCoordsCircular(cutoutSegments, textureToColor.width, textureToColor.height);
 
 
             // determine the two sides of the sliced object. 
@@ -143,7 +196,7 @@ namespace VR_Koni.Cutting
                  textureToColor,
                  objectToDestroy,
                  hull,
-                 adaptedSegments,
+                 cutoutSegments,
                  hullVerticesHashSet,
                  originalMesh,
                  out List<Vector3> additionalVertices, out List<(int, int)> edgeTriangleVertexIndicesPairList,
@@ -162,9 +215,8 @@ namespace VR_Koni.Cutting
             textureToColor.Release();
 
             // generates and triangulates the cutout surface
-            GenerateCutouts(cervixObject, cancerCellsObject, position, adaptedSegments);
+            GenerateCutouts(cervixObject, cancerCellsObject, position, cutoutSegments);
             return (cervixObject, cancerCellsObject);
-
         }
 
         private static void DrawCutOutAreaPolygon(List<Vector2> hull, RenderTexture textureToColor)
@@ -1030,7 +1082,6 @@ namespace VR_Koni.Cutting
 
             if (!VectorMathHelperMethods.IsConvex(polygonUVs) && !intersecting)
             {
-
                 List<Vector2> h = VectorMathHelperMethods.GiftwrappingAlgorithm(polygonUVs);
 
                 ExpandHull(h, polygonEdgeUVs);
@@ -1192,29 +1243,6 @@ namespace VR_Koni.Cutting
 
 
         /// <summary>
-        ///     Thins out the List by the factor of cutAccuracyFactor, for example if cutAccuracyFactor = 5 then only every fifth
-        ///     element will be kept.
-        /// </summary>
-        /// <param name="cutAccuracyFactor"></param>
-        /// <param name="cutoutSegments"></param>
-        /// <returns>A List which contains only 1/cutAccuracyFactor times the original elements</returns>
-        private static List<CutoutSegment> DiscardSomeSegments(List<CutoutSegment> cutoutSegments,
-                                                               int cutAccuracyFactor)
-        {
-            List<CutoutSegment> adaptedSegments = new();
-
-            for (int i = 0; i < cutoutSegments.Count - (1 + cutAccuracyFactor); i += cutAccuracyFactor)
-            {
-                adaptedSegments.Add(cutoutSegments[i]);
-            }
-
-            adaptedSegments.Add(cutoutSegments[^1]);
-
-            return adaptedSegments;
-        }
-
-
-        /// <summary>
         ///     Generates the cut-out part of the Object and the remaining part with the newly cut hole inside it.
         /// </summary>
         /// <param name="cervixObject"></param>
@@ -1222,10 +1250,10 @@ namespace VR_Koni.Cutting
         /// <param name="middlePoint">The MiddlePoint of the</param>
         /// <param name="cutoutSegmentsInput"></param>
         /// <returns></returns>
-        private static (GameObject cervix, GameObject cutoff) GenerateCutouts(GameObject cervixObject,
-                                                                            GameObject cancerCellsObject,
-                                                                            Vector3 middlePoint,
-                                                                            List<CutoutSegment> cutoutSegmentsInput)
+        private static void GenerateCutouts(GameObject cervixObject,
+                                                                              GameObject cancerCellsObject,
+                                                                              Vector3 middlePoint,
+                                                                              List<CutoutSegment> cutoutSegmentsInput)
         {
             List<Vector3> vertices = new();
             List<Vector3> normals = new();
@@ -1427,7 +1455,6 @@ namespace VR_Koni.Cutting
             // set as child
             cervixCutout.transform.SetParent(cervixObject.transform);
             cancerCutout.transform.SetParent(cancerCellsObject.transform);
-            return (cervixObject, cancerCellsObject);
         }
 
 
