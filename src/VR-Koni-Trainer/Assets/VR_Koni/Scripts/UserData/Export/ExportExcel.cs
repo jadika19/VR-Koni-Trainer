@@ -131,8 +131,8 @@ namespace VR_Koni.UserData.Export
         {
             statsSheet.Cells[$"A{row}"].Value = surgery.SurgeryId;
             statsSheet.Cells[$"B{row}"].Value = surgery.Username ?? "N/A";
-            statsSheet.Cells[$"C{row}"].Value = surgery.Date.ToString("dd.MM.yyyy HH:mm:ss");
-            statsSheet.Cells[$"D{row}"].Value = surgery.MaxDepth;
+            statsSheet.Cells[$"C{row}"].Value = surgery.OperationDate.ToString("dd.MM.yyyy HH:mm:ss");
+            statsSheet.Cells[$"D{row}"].Value = surgery.MaxDepthInMM;
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTime).ToString(@"hh\:mm\:ss");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.OperationTime).ToString(@"hh\:mm\:ss");

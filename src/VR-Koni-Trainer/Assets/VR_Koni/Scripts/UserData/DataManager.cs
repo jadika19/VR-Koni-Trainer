@@ -13,6 +13,10 @@ using UnityEngine.Localization.Settings;
 using VR_Koni.ElectroSnare;
 using VR_Koni.OperationRoom;
 using VR_Koni.UserData.Export;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
+using System.Threading;
+using System.Security.Cryptography;
 
 namespace VR_Koni.UserData
 {
@@ -36,23 +40,15 @@ namespace VR_Koni.UserData
 
         [CanBeNull]
         public User CurrentUser { get; private set; }
-
-        private float operationStartTime;
-        private float operationEndTime;
-        private float contactTime;
-        private double volume;
-        private GameObject cancerCutout;
-        private GameObject cervixCutout;
+        public Surgery LastSurgery { get; private set; }
 
         private const string DB_BACKUP_PATH = "_backup";
-
-        private readonly List<Tuple<float, float>> cuttingData = new();
+        public const string DEBUG_USER_NAME = "debug";
 
         public delegate bool ExportDelegate(List<Surgery> surgeries, string filename);
+        public event Action<Surgery> OnSurgeryEnded;
+        private AutoResetEvent waitForSurgeryWrite = new AutoResetEvent(false);
 
-        public delegate void SurgeryEnded(Surgery s);
-
-        public static event SurgeryEnded? OnSurgeryEnded;
         public ExportDelegate ExportStrategy { get; private set; }
 
         /// <summary>
@@ -70,6 +66,8 @@ namespace VR_Koni.UserData
         {
             if (instance == null)
             {
+                Debug.Log("Persistent Data Path: " + Application.persistentDataPath);
+
                 instance = new DataManager();
                 //if the koni.sqlite file is missing, then instantiate the database structure using crebas.sql
                 if (!File.Exists(GetDbPath()))
@@ -80,6 +78,11 @@ namespace VR_Koni.UserData
                     ExecuteQuery(con, crebas);
                     instance.CloseConnection(con);
                     SaveBackup();
+                }
+                if (!Directory.Exists(GetSurgeryDataFolderPath()))
+                {
+                    Debug.LogWarning($"Folder {GetSurgeryDataFolderPath()} did not exist. Previous Surgeries might be partially unavailable");
+                    Directory.CreateDirectory(GetSurgeryDataFolderPath());
                 }
             }
         }
@@ -92,6 +95,10 @@ namespace VR_Koni.UserData
             }
 
             return Application.persistentDataPath;
+        }
+        private static string GetSurgeryDataFolderPath()
+        {
+            return Path.Combine(Application.persistentDataPath, "surgeries");
         }
 
         // TODO: think of a better solution for this mess
@@ -234,7 +241,7 @@ namespace VR_Koni.UserData
                         }
                         UserPreferences preferences = new UserPreferences(preferredVolume, preferredLanguage);
                         CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay, userPreference: preferences);
-                        FetchUserSurgeries();
+                        TryLoadCurrentUserSurgeries();
                         UpdatePreferencesInGame(preferences);
                     }
                 }
@@ -273,8 +280,14 @@ namespace VR_Koni.UserData
             AudioListener.volume = (float)preferences.PreferredVolume;
         }
 
-        private List<Surgery> FetchSurgeriesWithoutCuttingData(string query, bool useDBName = false)
+        private List<Surgery> FetchSurgeriesForUser(User user, bool useDBName = false)
         {
+            string query = $@"
+                SELECT {Surgery.SQLHeader()}
+                FROM surgery
+                WHERE surgery.username = '{user.Clearname}'
+                ORDER BY operationdate ASC;
+            ";
             List<Surgery> surgeryList = new();
 
             IDbConnection con = OpenConnection();
@@ -282,25 +295,41 @@ namespace VR_Koni.UserData
 
             while (result.Read())
             {
-                //query = "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, meshdata, imagepath, surgeryid"
-                string name = useDBName ? result.GetString(0) : CurrentUser?.Clearname;
-                surgeryList.Add(new Surgery(username: name,
-                                            depth: result.GetFloat(1),
-                                            lletz: result.GetInt32(2),
-                                            contactTime: result.GetFloat(3),
-                                            volume: result.GetFloat(4),
-                                            operationTime: result.GetFloat(5),
-                                            date: DateTime.ParseExact(result.GetString(6), "dd.MM.yyyy HH:mm:ss",
-                                                                      CultureInfo.InvariantCulture),
-                                            numOfCuts: result.GetInt16(7),
-                                            serializedGameObject: result.GetString(8),
-                                            imagePaths: result.GetString(9).Split(','),
-                                            surgeryId: result.GetInt16(10)
+                //"surgeryid, username, operationdate, depth, lletz, contacttime, operationtime, volume, numofcuts, depthdata, failureReasons, surgeryRecordingID"
+                string name = useDBName ? result.GetString(1) : CurrentUser?.Clearname;
+                surgeryList.Add(new Surgery(
+                                            surgeryId: result.GetInt16(0),
+                                            username: name,
+                                            operationDate: DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture),
+                                            depthInMM: result.GetFloat(3),
+                                            lletz: result.GetInt32(4),
+                                            contactTime: result.GetFloat(5),
+                                            operationTime: result.GetFloat(6),
+                                            volume: result.GetFloat(7),
+                                            numOfCuts: result.GetInt16(8),
+                                            depthdata: result.GetString(9),
+                                            failureReasons: result.GetString(10),
+                                            surgeryRecordingID: result.GetInt32(11)
                                            ));
             }
 
             CloseConnection(con);
             return surgeryList;
+        }
+        private List<User> FetchAllUsersNoPW()
+        {
+            List<User> users = new List<User>();
+            string query = "SELECT username, privilege, has_seen_overlay FROM user ORDER BY username";
+            IDbConnection connection = OpenConnection();
+            IDataReader result = ExecuteQuery(connection, query);
+
+            while (result.Read())
+            {
+                User newUser = new User(result.GetString(0), "****", result.GetInt32(1), hasSeenOverlay: result.GetBoolean(2));
+                users.Add(newUser);
+            }
+            CloseConnection(connection);
+            return users;
         }
 
         /// <summary>
@@ -312,30 +341,25 @@ namespace VR_Koni.UserData
         /// </summary>
         /// <returns></returns>
         [CanBeNull]
-        public List<List<Surgery>> GetSurgeriesGroupedByUser(List<Surgery>? externalSurgeries = null)
+        public List<List<Surgery>> GetSurgeriesGroupedByUser(List<Surgery> externalSurgeries = null)
         {
-            //fetch surgeries using SQLDepthHeader to include depth-related data
-            List<Surgery> surgeries = externalSurgeries ?? FetchSurgeriesWithoutCuttingData($@"
-                SELECT {Surgery.SQLDepthHeader()}, surgeryid
-                FROM surgery
-                ORDER BY username;", true);
+            List<List<Surgery>> result = new();
+            List<User> allUsers = FetchAllUsersNoPW();
 
-            return surgeries?.GroupBy(surgery => surgery.Username)
-                            .Select(group => group.ToList())
-                            .ToList();
+            foreach (User user in allUsers)
+            {
+                result.Add(FetchSurgeriesForUser(user));
+            }
+            return result;
+
         }
 
-        private bool FetchUserSurgeries()
+        private bool TryLoadCurrentUserSurgeries()
         {
             if (CurrentUser == null)
                 return false;
 
-            List<Surgery> surgeries = FetchSurgeriesWithoutCuttingData($@"
-                SELECT {Surgery.SQLHeader()}, surgeryid
-                FROM surgery
-                WHERE surgery.username = '{CurrentUser.Clearname}'
-                ORDER BY operationdate ASC;
-            ");
+            List<Surgery> surgeries = FetchSurgeriesForUser(CurrentUser);
 
             CurrentUser.Surgeries.Clear();
 
@@ -344,7 +368,7 @@ namespace VR_Koni.UserData
                 CurrentUser.AddSurgery(s);
             }
 
-            CurrentUser.Surgeries = CurrentUser.Surgeries.OrderBy(x => x.Date).ToList();
+            CurrentUser.Surgeries = CurrentUser.Surgeries.OrderBy(x => x.OperationDate).ToList();
 
             return true;
         }
@@ -367,7 +391,7 @@ namespace VR_Koni.UserData
         /// </summary>
         public void LogInDebugUser()
         {
-            const string DEBUG_USER_NAME = "debug";
+
             if (CurrentUser != null && CurrentUser.Clearname.Equals(DEBUG_USER_NAME))
             {
                 return;
@@ -425,7 +449,7 @@ namespace VR_Koni.UserData
                 return false;
             }
 
-            //if both succeeded, return true else return false indicating smth didnt go as planned
+            //if both succeeded, return true else return false indicating something didnt go as planned
             return
                 WriteSurgeries()
                 &&
@@ -453,9 +477,9 @@ namespace VR_Koni.UserData
                  operationtime,
                  volume, 
                  numofcuts,
-                 depthdata, 
-                 meshdata, 
-                 imagePath)
+                 depthdata,
+                 failureReasons,
+                 surgeryRecordingID)
             VALUES
                 (@username, 
                  @operationdate, 
@@ -465,8 +489,8 @@ namespace VR_Koni.UserData
                  @volume,
                  @numofcuts,
                  @depthdata,
-                 @meshdata,
-                 @imagePath)";
+                 @failureReasons,
+                 @surgeryRecordingID)";
 
                     using IDbCommand cmd = con.CreateCommand();
                     cmd.CommandText = QUERY;
@@ -636,12 +660,8 @@ namespace VR_Koni.UserData
         [CanBeNull]
         public List<Surgery> GetAllSurgeries()
         {
-            return CurrentUser?.Privileges == User.UserPrivileges.Admin
-                ? FetchSurgeriesWithoutCuttingData($@"
-                SELECT {Surgery.SQLHeader()}, surgeryid
-                FROM surgery
-                ORDER BY username;")
-                : null;
+            if (CurrentUser?.Privileges != User.UserPrivileges.Admin) return null;
+            return GetSurgeriesGroupedByUser().SelectMany(x => x).ToList();
         }
 
         public List<int> GetLastLletz(int amount)
@@ -707,48 +727,6 @@ namespace VR_Koni.UserData
             return true;
         }
 
-        public void OperationReset()
-        {
-            cuttingData.Clear();
-            operationStartTime = 0f;
-            operationEndTime = 0f;
-            Timer.OnTimeChange -= ReceiveCuttingTime;
-            ElectroSnareVR.onVolumeChange -= ReceiveVolume;
-            GameManager.OnGameStateChanged -= UpdateGameState;
-            ToolBehaviour.onCuttingLengthChange -= ReceiveCuttingDepth;
-            CutOutGenerator.OnCutOutGenerated -= ReceiveCutOutObjects;
-            OperationRecorder.OnOperationDone -= ReceiveSurgeryData;
-        }
-
-        public void OperationStart()
-        {
-            if (operationStartTime == 0f)
-            {
-                operationStartTime = Time.time;
-                Debug.Log("Operation Start");
-                Timer.OnTimeChange += ReceiveCuttingTime;
-                ElectroSnareVR.onVolumeChange += ReceiveVolume;
-                GameManager.OnGameStateChanged += UpdateGameState;
-                ToolBehaviour.onCuttingLengthChange += ReceiveCuttingDepth;
-                CutOutGenerator.OnCutOutGenerated += ReceiveCutOutObjects;
-                OperationRecorder.OnOperationDone += ReceiveSurgeryData;
-            }
-        }
-
-        private void ReceiveSurgeryData(SurgeryRecording surgeryRecording)
-        {
-            //TODO: Information like cuttingDepth, cuttingVolume, cuttingTime etc. can be extracted from the surgeryRecording, not necessarily needed to track all of that during the cutting process using all the other events before surgery is done...
-        }
-
-        private void UpdateGameState(GameManager.GameState newState)
-        {
-            if (newState is GameManager.GameState.Victory or GameManager.GameState.Loose)
-            {
-                //OperationEnd();
-                GameManager.OnGameStateChanged -= UpdateGameState;
-            }
-        }
-
         public void UpdateHasSeenOverlay()
         {
             if (CurrentUser == null) return;
@@ -764,60 +742,99 @@ namespace VR_Koni.UserData
             CurrentUser.HasSeenOverlay = true;
         }
 
-        private void ReceiveCutOutObjects(GameObject cancer, GameObject cervix)
-        {
-            Debug.Log("Recieved CutoutObject DataManaer");
-            cervixCutout = cervix;
-            cancerCutout = cancer;
-            OperationEnd();
-        }
 
-        private void ReceiveCuttingTime(float cuttingTime)
-        {
-            contactTime = cuttingTime;
-        }
-
-        private void ReceiveVolume(double newVolume)
-        {
-            volume = newVolume;
-        }
-
-        private void ReceiveCuttingDepth(float depth)
-        {
-            if (depth != 0 || cuttingData.Any())
-                cuttingData.Add(new Tuple<float, float>(Time.time, depth));
-        }
-
-        public void OperationEnd()
+        public void SaveNewSurgery(SurgeryRecording surgeryRecording)
         {
             Debug.Log("Operation End DataManager");
-            operationEndTime = Time.time;
 
-            float maxDepth = cuttingData.Max(x => x.Item2);
-
-            Surgery s = new(CurrentUser,
-                            operationEndTime - operationStartTime,
-                            contactTime,
-                            maxDepth * 1000f,
-                            volume,
-                            cuttingData,
-                            GameObjectSerializer.SerializeGameObject(cancerCutout)
-                           );
-            if (CurrentUser != null)
+            //Task save = Task.Run(() =>
             {
-                CurrentUser.AddSurgery(s);
-                if (CurrentUser.IsAdmin() || CurrentUser.IsUser())
+                Debug.Log("Start Saving in DB");
+                //waitForSurgeryWrite.Reset();
+                Surgery s = new(CurrentUser, surgeryRecording);
+                s.SurgeryRecordingID = SaveSurgeryRecordingToDisc(surgeryRecording);
+                if (CurrentUser != null)
                 {
-                    WriteCurrentUser();
-                    FetchUserSurgeries();
+                    CurrentUser.AddSurgery(s);
+                    if (!CurrentUser.IsGuest())
+                    {
+                        WriteCurrentUser();
+
+                        TryLoadCurrentUserSurgeries();
+                    }
                 }
+                LastSurgery = s;
+                Debug.Log("Surgery Saved in DB");
+                //waitForSurgeryWrite.Set();
+                OnSurgeryEnded?.Invoke(s);
+            }
+            //);
+        }
+        private int SaveSurgeryRecordingToDisc(SurgeryRecording recording)
+        {
+            RandomNumberGenerator rng = RandomNumberGenerator.Create();
+
+            int folderID = RandomNumberGenerator.GetInt32(int.MaxValue);
+            string path = Path.Combine(GetSurgeryDataFolderPath(), folderID.ToString());
+            while (Directory.Exists(path))
+            {
+                folderID = RandomNumberGenerator.GetInt32(int.MaxValue);
+                path = Path.Combine(GetSurgeryDataFolderPath(), folderID.ToString());
             }
 
-            OnSurgeryEnded?.Invoke(s);
+            JsonObject toSave = recording.SerializeData();
+            Directory.CreateDirectory(path);
+            File.WriteAllText(Path.Combine(path, "data.json"), toSave.ToString());
 
-            OperationReset();
+            return folderID;
+        }
+        public void SaveSurgeryRecordingObjectsToDisc(SurgeryRecording recording)
+        {
+            string path = Path.Combine(GetSurgeryDataFolderPath(), LastSurgery.SurgeryRecordingID.ToString());
+
+            JsonObject toSave = recording.SerializeGameobjects();
+            Directory.CreateDirectory(path);
+            File.WriteAllText(Path.Combine(path, "gameObjects.json"), toSave.ToString());
         }
 
+        public SurgeryRecording LoadSurgeryRecordingFromDisc(int surgeryRecordingID)
+        {
+            string dataPath = Path.Combine(GetSurgeryDataFolderPath(), surgeryRecordingID.ToString(), "data.json");
+            if (!File.Exists(dataPath))
+            {
+                Debug.LogError($"No Surgery Data for Surgery {surgeryRecordingID}");
+                return null;
+            }
+
+            JsonObject gameObjectJson = null;
+            string gameObjectPath = Path.Combine(GetSurgeryDataFolderPath(), surgeryRecordingID.ToString(), "gameObjects.json");
+            if (!File.Exists(gameObjectPath))
+            {
+                Debug.LogWarning($"No GameObject Data for Surgery {surgeryRecordingID}");
+            }
+            else
+            {
+                string gameObjectJsonString = File.ReadAllText(gameObjectPath);
+                gameObjectJson = JsonNode.Parse(gameObjectJsonString) as JsonObject;
+            }
+
+
+            string dataJsonString = File.ReadAllText(dataPath);
+            JsonObject dataJson = JsonNode.Parse(dataJsonString) as JsonObject;
+
+
+            SurgeryRecording recording;
+            if (gameObjectJson != null)
+            {
+                recording = SurgeryRecording.Deserialize(dataJson, gameObjectJson);
+            }
+            else
+            {
+                recording = SurgeryRecording.Deserialize(dataJson);
+            }
+
+            return recording;
+        }
         public static void SaveBackup()
         {
             string backupPath = GetBackupPath();

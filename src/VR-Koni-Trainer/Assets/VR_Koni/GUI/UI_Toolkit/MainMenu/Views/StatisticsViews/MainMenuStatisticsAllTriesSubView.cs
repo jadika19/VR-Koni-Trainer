@@ -45,14 +45,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 VisualElement entry = new();
                 entry.AddToClassList("all-statistics-entry");
 
-                Label dateField = new(surgery.Date.ToString("dd.MM.y"));
+                Label dateField = new(surgery.OperationDate.ToString("dd.MM.y"));
                 dateField.style.width = new StyleLength(150);
 
-                Label timeField = new(surgery.Date.ToString("HH:mm:ss"));
+                Label timeField = new(surgery.OperationDate.ToString("HH:mm:ss"));
                 timeField.style.width = new StyleLength(75);
 
                 // TO:DO CultureInfo.CurrentCulture might need to be edited when we use Localization
-                Label maxDepthField = new(surgery.MaxDepth.ToString(CultureInfo.CurrentCulture));
+                Label maxDepthField = new(surgery.MaxDepthInMM.ToString(CultureInfo.CurrentCulture));
                 maxDepthField.style.width = new StyleLength(150);
 
                 VisualElement spacer = new();

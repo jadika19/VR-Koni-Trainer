@@ -29,23 +29,27 @@ namespace VR_Koni.GUI.Results
             ShowMenu();
             resultsLoose.HideMenu(true);
             resultsVictory.ShowMenu();
-            surgeryRecording.CalculationDone += DisplaySurgeryData;
+            surgeryRecording.OnCalculationDone += DisplaySurgeryData;
         }
 
-        private void DisplaySurgeryData(SurgeryRecording surgeryRecording) {}
-        private void DisplayCutout(GameObject cutout, GameObject remainingObject) {}
+        private void DisplaySurgeryData(SurgeryRecording surgeryRecording) { }
+        private void DisplayCutout(SurgeryRecording surgeryRecording) { }
 
-        private void OnEnable() {
-        GameManager.OnGameStateChanged += OnGameStateChanged;
-        OperationRecorder.OnOperationDone += OnOperationDone;
-        CutOutGenerator.OnCutOutGenerated += DisplayCutout;
-    }
+        private void OnEnable()
+        {
+            GameManager.OnGameStateChanged += OnGameStateChanged;
+            GameObject opeartionRoomManager = GameObject.Find("OpeartionRoomManager");
+            opeartionRoomManager.GetComponent<OperationRecorder>().OnOperationDone += OnOperationDone;
+            opeartionRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += DisplayCutout;
+        }
 
         private void OnDisable()
         {
             GameManager.OnGameStateChanged -= OnGameStateChanged;
-            OperationRecorder.OnOperationDone -= OnOperationDone;
-            CutOutGenerator.OnCutOutGenerated -= DisplayCutout;
+            GameManager.OnGameStateChanged += OnGameStateChanged;
+            GameObject opeartionRoomManager = GameObject.Find("OpeartionRoomManager");
+            opeartionRoomManager.GetComponent<OperationRecorder>().OnOperationDone += OnOperationDone;
+            opeartionRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += DisplayCutout;
         }
 
         private void OnGameStateChanged(GameManager.GameState newState)

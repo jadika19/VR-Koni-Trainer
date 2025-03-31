@@ -1,4 +1,5 @@
 using System;
+using System.Security.Cryptography;
 using UnityEngine;
 using VR_Koni.Cutting;
 using VR_Koni.UserData;
@@ -7,68 +8,85 @@ namespace VR_Koni.OperationRoom
 {
     public class OperationRecorder : MonoBehaviour
     {
-        [SerializeField] private ToolBehaviour _tool;
+        [SerializeField] private ToolBehaviour tool;
 
-        public static event Action<SurgeryRecording>? OnOperationDone;
+        public event Action<SurgeryRecording> OnOperationDone;
 
 
-        private SurgeryRecording _currentSurgery;
-        bool _lastToolState = false;
-        bool _operationFinished = false;
-        public const string FAILURE_TOOL_STILL_INSIDE ="Tool Still Inside";
-        
+        private SurgeryRecording currentSurgery;
+        private bool lastToolState = false;
+        private bool operationFinished = false;
+        public const string FAILURE_TOOL_STILL_INSIDE = "Tool Still Inside";
+
         private void Start()
         {
-            _tool.OnPointPositionsUpdateDone += OnToolPositionUpdate;
+
+            GameManager gameManager = GetComponent<GameManager>();
+            if(gameManager == null)
+            {
+                gameManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManager>();
+            }
+            gameManager.RegisterNewOperationRecorder(this);
+
+
+            tool.OnPointPositionsUpdateDone += OnToolPositionUpdate;
+            DataManager dataManager = DataManager.Instance;
+            if (dataManager.CurrentUser == null)
+            {
+                dataManager.LogInDebugUser();
+            }
+            byte[] b = new byte[4];
+
         }
 
 
         private void OnToolPositionUpdate()
         {
-            if (!_operationFinished)
+            if (!operationFinished)
             {
-                if (_lastToolState != _tool.Active)
+                if (lastToolState != tool.Active)
                 {
                     ToolStateSwitch();
                 }
-                if (!_operationFinished && _tool.Active)
+                if (!operationFinished && tool.Active)
                 {
-                    _currentSurgery.RecordFrame(_tool);
+                    currentSurgery.RecordFrame(tool);
                 }
-                _lastToolState = _tool.Active;
+                lastToolState = tool.Active;
             }
         }
         private void ToolStateSwitch()
         {
             Debug.Log("Tool State Switch");
-            if (_tool.Active)
+            if (tool.Active)
             {
-                    _currentSurgery = new();
-                    _currentSurgery.StartTimer();
+                currentSurgery = new();
+                currentSurgery.StartTimer();
                 //DataManager.Instance.OperationStart();
-                if (_tool.Inside)
+                if (tool.Inside)
                 {
-                    _currentSurgery.AddFailureReason(SurgeryRecording.FAILURE_INSIDE_WHEN_TURNED_ON);
+                    currentSurgery.AddFailureReason(SurgeryRecording.FAILURE_INSIDE_WHEN_TURNED_ON);
                 }
             }
-            else if (_currentSurgery.AtLeastOneInside)
+            else if (currentSurgery.AtLeastOneInside)
             {
                 Debug.Log("Turned Off");
-                if (_currentSurgery.AtLeastOneInside)
+                if (currentSurgery.AtLeastOneInside)
                 {
-                    if (_tool.Inside)
+                    if (tool.Inside)
                     {
                         Debug.Log(FAILURE_TOOL_STILL_INSIDE);
-                        _currentSurgery.AddFailureReason(FAILURE_TOOL_STILL_INSIDE);
+                        currentSurgery.AddFailureReason(FAILURE_TOOL_STILL_INSIDE);
                     }
-                    _operationFinished = true;
+                    operationFinished = true;
 #if DEBUG
-                    Debug.Log(_currentSurgery.ToString());
+                    Debug.Log(currentSurgery.ToString());
 #endif
-                    OnOperationDone?.Invoke(_currentSurgery);
-                    _currentSurgery.CaclulateDeepestPoint();
+                    DataManager.Instance.SaveNewSurgery(currentSurgery);
+                    OnOperationDone?.Invoke(currentSurgery);
+                    currentSurgery.CaclulateDeepestPoint();
                 }
-                _operationFinished = true;
+                operationFinished = true;
             }
         }
     }

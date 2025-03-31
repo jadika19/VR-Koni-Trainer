@@ -96,9 +96,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         private void FillSummary(Surgery surgery)
         {
             StringBuilder sb = new();
-            sb.AppendLine($"<size=120%><b>{surgery.Date.ToString(CultureInfo.CurrentCulture)}</b></size>");
+            sb.AppendLine($"<size=120%><b>{surgery.OperationDate.ToString(CultureInfo.CurrentCulture)}</b></size>");
             sb.AppendLine(surgery.LLETZ.ToString());
-            sb.AppendLine(surgery.MaxDepth.ToString("F3") + " mm");
+            sb.AppendLine(surgery.MaxDepthInMM.ToString("F3") + " mm");
             sb.AppendLine(surgery.ContactTime.ToString("F3") + " s");
             sb.AppendLine(surgery.Volume.ToString("F3") + " mm³");
             sb.AppendLine(surgery.OperationTime.ToString("F3") + " s"); //TODO: not correct time

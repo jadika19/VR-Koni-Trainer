@@ -3011,7 +3011,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50adc86b1bad0cc4592ebda3e9790fd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _tool: {fileID: 2064165555}
+  tool: {fileID: 2064165555}
 --- !u!4 &1245765167
 Transform:
   m_ObjectHideFlags: 0
@@ -3039,8 +3039,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71507ca4343c7ec4ebc7ce5ab18ff072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _generatedCutout: {fileID: 0}
-  _remainingObject: {fileID: 0}
+  generatedCutout: {fileID: 0}
+  remainingObject: {fileID: 0}
 --- !u!114 &1245765169
 MonoBehaviour:
   m_ObjectHideFlags: 0

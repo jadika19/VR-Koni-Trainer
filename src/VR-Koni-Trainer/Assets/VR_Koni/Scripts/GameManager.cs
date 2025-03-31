@@ -40,11 +40,15 @@ namespace VR_Koni
             // TODO: Change to Select Screen when further in development
             UpdateGameState(GameState.Operation);
 
-            OperationRecorder.OnOperationDone += OperationDone;
 
             Timer.OnTimeChange += ReceiveCuttingTime;
 
             _ = DataManager.Instance; // Creates singleton
+        }
+        public void RegisterNewOperationRecorder(OperationRecorder operationRecorder)
+        {
+            operationRecorder.OnOperationDone += OperationDone;
+
         }
 
         private void OperationDone(SurgeryRecording surgeryRecording)
@@ -55,7 +59,6 @@ namespace VR_Koni
 
         private void OnDisable()
         {
-            OperationRecorder.OnOperationDone -= OperationDone;
 
             Timer.OnTimeChange -= ReceiveCuttingTime;
         }

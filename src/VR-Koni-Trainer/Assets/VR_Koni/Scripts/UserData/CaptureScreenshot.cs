@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using VR_Koni.OperationRoom;
 
 namespace VR_Koni.UserData
 {
@@ -23,7 +24,7 @@ namespace VR_Koni.UserData
 
         private void Start()
         {
-            CutOutGenerator.OnCutOutGenerated += TakeCutoutPicture;
+            GameObject.Find("OpeartionRoomManager").GetComponent<CutOutGenerator>().OnCutOutGenerated += TakeCutoutPicture;
             // Ensure the camera has a render texture
             Camera.targetTexture = new RenderTexture(1920, 1080, 0);
 
@@ -42,7 +43,7 @@ namespace VR_Koni.UserData
                 Capture();
             }
         }
-        private void TakeCutoutPicture(GameObject cutOutObject,GameObject remainingObject)
+        private void TakeCutoutPicture(SurgeryRecording surgeryRecording)
         {
 
         }

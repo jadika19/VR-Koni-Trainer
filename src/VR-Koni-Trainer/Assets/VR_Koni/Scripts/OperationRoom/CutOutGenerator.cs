@@ -3,41 +3,42 @@ using System.Threading.Tasks;
 using UnityEngine;
 using VR_Koni.Cutting;
 using VR_Koni.OperationRoom;
+using VR_Koni.UserData;
 
 public class CutOutGenerator : MonoBehaviour
 {
-    public static event Action<GameObject,GameObject>? OnCutOutGenerated;
-    [SerializeField]private GameObject _generatedCutout;
-    [SerializeField] private GameObject _remainingObject;
+    public event Action<SurgeryRecording> OnCutOutGenerated;
+    [SerializeField] private GameObject generatedCutout;
+    [SerializeField] private GameObject remainingObject;
 
     private void Start()
     {
-        OperationRecorder.OnOperationDone += GenerateCutout;
+        GetComponent<OperationRecorder>().OnOperationDone += StartGeneratingCutout;
     }
 
     private void OnDisable()
     {
-        OperationRecorder.OnOperationDone -= GenerateCutout;
+        GetComponent<OperationRecorder>().OnOperationDone -= StartGeneratingCutout;
     }
 
     public void StartGeneratingCutout(SurgeryRecording surgeryData)
     {
-        Task.Run(() =>
-        {
             try
             {
                 GenerateCutout(surgeryData);
             }
             catch (Exception ex)
             {
-                Debug.Log($"Error in GenerateCutout: {ex.Message}\n{ex.StackTrace}");
+                Debug.LogError($"Error in GenerateCutout: {ex.Message}\n{ex.StackTrace}");
             }
-        });
+            DataManager.Instance.SaveSurgeryRecordingObjectsToDisc(surgeryData);
+            OnCutOutGenerated?.Invoke(surgeryData);
     }
     private void GenerateCutout(SurgeryRecording surgeryData)
     {
-        (_remainingObject, _generatedCutout) = WilpertGeneration.MainCuttingAndGeneration(surgeryData);
-        Destroy(surgeryData.OperationObject);
-        OnCutOutGenerated?.Invoke(_generatedCutout,_remainingObject);
+        (remainingObject, generatedCutout) = WilpertGeneration.MainCuttingAndGeneration(surgeryData);
+        surgeryData.OperationObject.SetActive(false);
+        surgeryData.CutOut = generatedCutout;
+        surgeryData.Remainings = remainingObject;
     }
 }
