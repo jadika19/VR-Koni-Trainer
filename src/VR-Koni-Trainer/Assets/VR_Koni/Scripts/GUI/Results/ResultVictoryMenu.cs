@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.ElectroSnare;
+using VR_Koni.OperationRoom;
 using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.Results
@@ -15,13 +16,32 @@ namespace VR_Koni.GUI.Results
 
         private GameObject cutoutObject;
 
-        private void OnEnable() => DataManager.OnSurgeryEnded += SetResults;
-
-        private void OnDisable() => DataManager.OnSurgeryEnded -= SetResults;
-
-        private void SetResults(Surgery s)
+        private void OnEnable()
         {
-            cutoutObject = GameObject.Find("CancerObject_CUT");
+            GameObject opeartionRoomManager = GameObject.Find("OpeartionRoomManager");
+            opeartionRoomManager.GetComponent<OperationRecorder>().OnOperationDone += SetResults;
+            opeartionRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += SetCutout;
+        }
+
+        private void OnDisable()
+        {
+            GameObject opeartionRoomManager = GameObject.Find("OpeartionRoomManager");
+            opeartionRoomManager.GetComponent<OperationRecorder>().OnOperationDone -= SetResults;
+            opeartionRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated -= SetCutout;
+
+        }
+
+        private void SetResults(SurgeryRecording sr)
+        {
+            Surgery s = DataManager.Instance.LastSurgery;
+
+            labelLletzScore.text = s.LLETZ.ToString();
+            labelMaxDepth.text = s.MaxDepthInMM.ToString("F3") + " mm";
+            labelContactDuration.text = s.ContactTime.ToString("F3") + " s";
+        }
+        private void SetCutout(SurgeryRecording sr)
+        {
+            cutoutObject = sr.CutOut;
             cutoutObject.transform.eulerAngles = new Vector3(0f, 0f, 0f);
             cutoutObject.transform.localScale = new Vector3(cutoutScale, cutoutScale, cutoutScale);
             //cutoutObject.GetComponent<XRGrabInteractable>().enabled = true;
@@ -30,9 +50,6 @@ namespace VR_Koni.GUI.Results
             mtp.snapToInitialPosition = false;
             mtp.applyRotation = false;
 
-            labelLletzScore.text = s.LLETZ.ToString();
-            labelMaxDepth.text = s.MaxDepth.ToString("F3") + " mm";
-            labelContactDuration.text = s.ContactTime.ToString("F3") + " s";
         }
 
         private void Update()

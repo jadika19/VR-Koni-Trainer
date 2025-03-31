@@ -18,7 +18,7 @@ namespace VR_Koni.OperationRoom
     {
         public static event Action<float> onCuttingLengthChange;
         private const float raylength = 0.0186f;
-        public float currentWireDepth;
+        public float CurrentWireDepth;
         
         [SerializeField]
         private AudioSourceFade contactFizzleSound;
@@ -109,8 +109,7 @@ namespace VR_Koni.OperationRoom
                 float hitpointDistance = hit.distance;
 
                 // calc actual depth of wire
-                currentWireDepth = raylength - hitpointDistance;
-                onCuttingLengthChange?.Invoke(currentWireDepth);
+                CurrentWireDepth = raylength - hitpointDistance;
             }
         }
 

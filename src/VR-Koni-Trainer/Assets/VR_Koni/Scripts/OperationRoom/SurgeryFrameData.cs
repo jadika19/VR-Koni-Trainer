@@ -11,28 +11,28 @@ namespace VR_Koni.OperationRoom
 {
     public class SurgeryFrameData
     {
-        public bool Inside = false;
-        public List<Vector3> CutPoints = new List<Vector3>();
-        public List<bool> CutPointInside = new List<bool>();
-        public List<Vector3> SurfacePoints = new List<Vector3>();
-        public Vector3 HandlePoint = Vector3.zero;
-        public long Timestamp = 0;
+        public bool Inside { get; set; } = false;
+        public List<Vector3> CutPoints { get; set; } = new List<Vector3>();
+        public List<bool> CutPointInside { get; set; } = new List<bool>();
+        public List<Vector3> SurfacePoints { get; set; } = new List<Vector3>();
+        public Vector3 HandlePoint { get; set; } = Vector3.zero;
+        public long Timestamp { get; set; } = 0;
 
         //LowerBound and UpperBound are the points on the surface between ToolPoits which are inside and outside
-        public Vector3 LowerEntryPoint = Vector3.zero;
-        public Vector3 UpperEntryPoint = Vector3.zero;
-        public Vector3 TipPoint = Vector3.zero;
+        public Vector3 LowerEntryPoint { get; set; } = Vector3.zero;
+        public Vector3 UpperEntryPoint { get; set; } = Vector3.zero;
+        public Vector3 TipPoint { get; set; } = Vector3.zero;
 
-        public RaycastHit LowerHit = new();
-        public RaycastHit UpperHit = new();
+        public RaycastHit LowerHit { get; set; } = new();
+        public RaycastHit UpperHit { get; set; } = new();
 
         //Calculatet Later
-        public Vector3 DeepestPoint = Vector3.positiveInfinity;
-        public float WireDepth = 0;
+        public Vector3 DeepestPoint { get; set; } = Vector3.positiveInfinity;
+        public float CutDepth { get; set; } = 0;
 
-        public Vector3 Offset = Vector3.zero;
-        public Quaternion XRotation = Quaternion.identity;
-        public Quaternion YRotation = Quaternion.identity;
+        public Vector3 Offset { get; set; } = Vector3.zero;
+        public Quaternion XRotation { get; set; } = Quaternion.identity;
+        public Quaternion YRotation { get; set; } = Quaternion.identity;
 
         public void CalculateDeepestPoint()
         {

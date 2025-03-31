@@ -35,13 +35,13 @@ namespace VR_Koni.Debugging
         {
             LoginUser();
             StartCoroutine(LoadScenes());
-            DataManager.OnSurgeryEnded += HandleSurgeryEnded;
+            DataManager.Instance.OnSurgeryEnded += HandleSurgeryEnded;
             ToolBehaviour.onCuttingLengthChange += HandleCuttingDepthChange;
         }
 
         private void OnDestroy()
         {
-            DataManager.OnSurgeryEnded -= HandleSurgeryEnded;
+            DataManager.Instance.OnSurgeryEnded -= HandleSurgeryEnded;
             ToolBehaviour.onCuttingLengthChange -= HandleCuttingDepthChange;
         }
 

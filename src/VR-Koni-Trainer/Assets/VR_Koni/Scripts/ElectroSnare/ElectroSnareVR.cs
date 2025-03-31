@@ -404,7 +404,7 @@ namespace VR_Koni.ElectroSnare
             onWireStateChange?.Invoke(state);
             if (state)
             {
-                DataManager.Instance.OperationStart();
+                //DataManager.Instance.OperationStart();
             }
         }
         
