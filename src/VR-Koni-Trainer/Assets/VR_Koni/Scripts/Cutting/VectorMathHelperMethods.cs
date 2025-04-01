@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Game.Utils.Math;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace VR_Koni.Cutting
@@ -350,7 +353,7 @@ namespace VR_Koni.Cutting
         /// <param name="s2">point 1 of Line 2</param>
         /// <param name="e2">point 2 of Line 2</param>
         /// <param name="intersectionPoint">The point where the two lines intersect</param>
-        /// <returns>true if the lines intersect, false if not</returns>
+        /// <returns>true if the lines intersect, false if they just "touch" in an end point or are parallel, or do not intersect at all</returns>
         public static bool CalcIntersectionPoint(Vector2 s1, Vector2 e1, Vector2 s2, Vector2 e2, out Vector2 intersectionPoint)
         {
                 
@@ -379,6 +382,9 @@ namespace VR_Koni.Cutting
             {
                 // Calculate and return the intersection point
                 intersectionPoint = s1 + t1 * dir1;
+                if (intersectionPoint.Equals(s1) || intersectionPoint.Equals(e1) || intersectionPoint.Equals(s2) ||
+                    intersectionPoint.Equals(e2))
+                    return false;
                 return true;
             }
 
@@ -456,6 +462,458 @@ namespace VR_Koni.Cutting
             }
 
             return distance/pointsA.Count;
+        }
+        
+        
+
+        /// <summary>
+        /// Creates a Mesh, consisting of the triangles.
+        /// </summary>
+        /// <param name="triangles"></param>
+        /// <returns>A Unity Mesh</returns>
+        public static Mesh CreateMeshFromTriangles(List<Triangle2D> triangles)
+        {
+            List<Vector3> vertices = new(triangles.Count * 3);
+            List<int> indices = new(triangles.Count * 3);
+
+            for (int i = 0; i < triangles.Count; ++i)
+            {
+                vertices.Add(triangles[i].p0);
+                vertices.Add(triangles[i].p1);
+                vertices.Add(triangles[i].p2);
+                indices.Add(i * 3 + 2); // Changes order
+                indices.Add(i * 3 + 1);
+                indices.Add(i * 3);
+            }
+
+            Mesh mesh = new()
+            {
+                subMeshCount = 1
+            };
+            mesh.SetVertices(vertices);
+            mesh.SetIndices(indices, MeshTopology.Triangles, 0);
+            return mesh;
+        }
+        
+        /// <summary>
+        /// Calculates if any of the edges of the polygon intersect
+        /// </summary>
+        /// <param name="polygon"></param>
+        /// <returns>true if at least two lines intersect, false if no lines intersect</returns>
+        public static bool IsIntersecting(List<Vector2> polygon)
+        {
+            List<(int, int)> vertexPairs = new();
+
+            // Iterate over pairs of vertices and store their indices
+
+            for (int i = 0; i < polygon.Count; i++)
+            {
+                int nextIndex = (i + 1) % polygon.Count; // Circular iteration
+                vertexPairs.Add((i, nextIndex));
+            }
+
+            // Iterate over the stored edge pairs
+            foreach ((int, int) edgePair1 in vertexPairs)
+            {
+                int indexA1 = edgePair1.Item1;
+                int indexB1 = edgePair1.Item2;
+
+                Vector2 startA = polygon[indexA1];
+                Vector2 endA = polygon[indexB1];
+
+                foreach ((int, int) edgePair2 in vertexPairs)
+                {
+                    int indexA2 = edgePair2.Item1;
+                    int indexB2 = edgePair2.Item2;
+
+                    Vector2 startB = polygon[indexA2];
+                    Vector2 endB = polygon[indexB2];
+
+                    // Check for intersection
+
+                    if (CalcIntersectionPoint(startA, endA, startB, endB,
+                                                                      out Vector2 intersection))
+                    {
+                        if (Vector2.Distance(endA, intersection) < 0.00001 &&
+                            Vector2.Distance(startB, intersection) < 0.00001)
+                            return false;
+
+                        return true;
+                    }
+                }
+            }
+
+            // No intersections found
+            return false;
+        }
+        
+        /// <summary>
+        /// Paints the pixels of textureToColor at the positions of hull (containing UVs), and fills the area they represent with color, so a polygon will be the result
+        /// </summary>
+        /// <param name="hull">List of UV Coordinates</param>
+        /// <param name="textureToColor">RanderTexture which will be painted during the process</param>
+        public static void DrawPolygon(List<Vector2> hull, RenderTexture textureToColor)
+        {
+            int numThreadsX = Mathf.CeilToInt(textureToColor.width / 8.0f);
+            int numThreadsY = Mathf.CeilToInt(textureToColor.height / 8.0f);
+
+
+            // transform vector2 to float2
+            List<float2> listToBuffer = new();
+            foreach (Vector2 vector in hull)
+            {
+                float2 f = new(vector.x, vector.y);
+                listToBuffer.Add(f);
+            }
+
+            // send listToBuffer to Shader and draw hull
+            ComputeBuffer computeBuffer = new(listToBuffer.Count, sizeof(float) * 2); // Each float2 is 2 floats
+            computeBuffer.SetData(listToBuffer
+                                      .ToArray()); // Convert the List<float2> to an array and set it on the buffer
+            // fill inside of polygon with color
+            ComputeShader splittingShader = Resources.Load<ComputeShader>("ComputeShaders/InsidePolygon");
+            splittingShader.SetInt(Shader.PropertyToID("texWidth"), textureToColor.width);
+            splittingShader.SetInt(Shader.PropertyToID("texHeight"), textureToColor.height);
+            splittingShader.SetInt(Shader.PropertyToID("pixelBufferLength"), listToBuffer.Count);
+            splittingShader.SetBuffer(splittingShader.FindKernel("CSMain"), Shader.PropertyToID("PixelBuffer"),
+                                      computeBuffer);
+            splittingShader.SetTexture(splittingShader.FindKernel("CSMain"), Shader.PropertyToID("Result"),
+                                       textureToColor);
+            splittingShader.Dispatch(splittingShader.FindKernel("CSMain"), numThreadsX, numThreadsY, 1);
+            computeBuffer.Release();
+        }
+        
+        
+        /// <summary>
+        ///     Iterate through hull, find ALL! intersections between hull edges and triangles. remember intersection with triangle
+        ///     Indices
+        /// </summary>
+        /// <param name="renderTexture"></param>
+        /// <param name="hull"></param>
+        /// <param name="originalMesh"></param>
+        /// <param name="additionalVertices"></param>
+        /// <param name="updatedEdgeTriangleVertexIndicesPairList"></param>
+        /// <param name="edgeSorting"></param>
+        public static void InsertIntersectionInformation
+        (
+            RenderTexture renderTexture,
+            List<Vector2> hull,
+            ListMesh originalMesh,
+            out List<int> additionalVertices,
+            out List<(int, int)> updatedEdgeTriangleVertexIndicesPairList,
+            out List<List<int>> edgeSorting
+        )
+        {
+            // keep track of intended indices
+
+            // Create HashSet for efficient duplicate checking
+            HashSet<Vector3> tvertexSet = new(originalMesh.Vertices, new WilpertGeneration.Vector3EqualityComparer());
+
+            // sample all found intersections along the two hullpoints
+            // sort found intersections along the vector
+            // only then insert vertices?
+
+            List<int> hullMapping = new();
+            for (int i = originalMesh.Vertices.Count - hull.Count(); i < originalMesh.Vertices.Count; i++)
+            {
+                hullMapping.Add(i);
+            }
+
+            List<int> edgeMapping = hullMapping;
+
+
+            //List<List<Vector2>> edges = new List<List<Vector2>>();
+            List<List<int>> indexEdges = new();
+
+            // iterate every hull edge
+            for (int hullIndex = 0; hullIndex < hull.Count; hullIndex++)
+            {
+                int startIndex = hullIndex;
+                int endIndex = (hullIndex + 1) % hull.Count;
+
+                int realStartIndex = hullMapping[startIndex];
+                int realEndIndex = hullMapping[endIndex];
+
+                int currentIndexToChoose = realEndIndex;
+
+                if (realStartIndex >= realEndIndex)
+                    currentIndexToChoose = realStartIndex + 1;
+
+                int currentNewVertexIndex = currentIndexToChoose;
+
+
+                // get hull edge in Pixel Coordinates
+                Vector2 startPoint = hull[hullIndex];
+                Vector2 endPoint = hull[(hullIndex + 1) % hull.Count];
+
+                // convert to UV coordinates
+                Vector2 startUV = new(startPoint.x / (renderTexture.width - 1),
+                                      startPoint.y / (renderTexture.height - 1));
+                Vector2 endUV = new(endPoint.x / (renderTexture.width - 1), endPoint.y / (renderTexture.height - 1));
+
+
+                List<int> indexForTriangle = new();
+
+                // iterate through every triangle edge
+                // should always include two triangles
+                for (int j = 0; j < originalMesh.Triangles.Count; j += 3)
+                {
+                    // find vertices of original triangle
+                    int vertex0Index = originalMesh.Triangles[j];
+                    int vertex1Index = originalMesh.Triangles[j + 1];
+                    int vertex2Index = originalMesh.Triangles[j + 2];
+
+                    // Get the UV coordinates of the vertices
+                    Vector2 uv0 = originalMesh.UV[vertex0Index];
+                    Vector2 uv1 = originalMesh.UV[vertex1Index];
+                    Vector2 uv2 = originalMesh.UV[vertex2Index];
+
+                    // get vertices
+                    Vector3 v0 = originalMesh.Vertices[vertex0Index];
+                    Vector3 v1 = originalMesh.Vertices[vertex1Index];
+                    Vector3 v2 = originalMesh.Vertices[vertex2Index];
+
+                    // get normals
+                    Vector3 n0 = originalMesh.Normals[vertex0Index];
+                    Vector3 n1 = originalMesh.Normals[vertex1Index];
+                    Vector3 n2 = originalMesh.Normals[vertex2Index];
+
+                    // find ALL intersections between hull edge and triangle edge. Between 1 - 3 intersections.
+                    // remember which edge: 
+                    // v0-v1, v0-v2, v1-2
+
+                    // V0-V1
+                    if (CalcIntersectionPoint(uv0, uv1, startUV, endUV, out Vector2 inP0))
+                    {
+                        (Vector3 newVertexToAdd0, Vector3 newNormalToAdd0) =
+                            GenerateVertex(inP0, uv0, uv1, v0,
+                                                                   v1,
+                                                                   n0, n1);
+
+                        // Check if the vertex is already in the Tvertices
+                        if (!tvertexSet.Contains(newVertexToAdd0))
+                        {
+                            originalMesh.Vertices.Insert(currentNewVertexIndex, newVertexToAdd0);
+                            originalMesh.Normals.Insert(currentNewVertexIndex, newNormalToAdd0);
+                            originalMesh.UV.Insert(currentNewVertexIndex, inP0);
+
+                            indexForTriangle.Add(currentNewVertexIndex);
+
+                            tvertexSet.Add(newVertexToAdd0);
+
+                            // adjust hullmappings
+                            int index = edgeMapping.IndexOf(currentNewVertexIndex);
+
+                            if (index != -1)
+                            {
+                                edgeMapping = edgeMapping.Select((value, i) => i >= index ? value + 1 : value).ToList();
+
+                                // insert new 
+                                edgeMapping.Insert(index, currentNewVertexIndex);
+                            }
+                            else
+                                edgeMapping.Add(currentNewVertexIndex);
+
+                            // change values of map:
+                            hullMapping = hullMapping.Select((value, i) => i >= endIndex ? value + 1 : value).ToList();
+
+                            currentNewVertexIndex++;
+                        }
+                    }
+
+                    if (CalcIntersectionPoint(uv0, uv2, startUV, endUV, out Vector2 inP1))
+                    {
+                        Vector3 newVertexToAdd1;
+                        Vector3 newNormalToAdd1;
+                        (newVertexToAdd1, newNormalToAdd1) = GenerateVertex(inP1, uv0, uv2, v0,
+                                                                                                    v2,
+                                                                                                    n0, n2);
+
+                        // Check if the vertex is already in the Tvertices with a small error margin
+                        if (!tvertexSet.Contains(newVertexToAdd1))
+                        {
+                            originalMesh.Vertices.Insert(currentNewVertexIndex, newVertexToAdd1);
+                            originalMesh.Normals.Insert(currentNewVertexIndex, newNormalToAdd1);
+                            originalMesh.UV.Insert(currentNewVertexIndex, inP1);
+
+                            indexForTriangle.Add(currentNewVertexIndex);
+
+                            tvertexSet.Add(newVertexToAdd1);
+
+                            // adjust hullmappings
+                            int index = edgeMapping.IndexOf(currentNewVertexIndex);
+
+                            if (index != -1)
+                            {
+                                edgeMapping = edgeMapping.Select((value, i) => i >= index ? value + 1 : value).ToList();
+
+                                // insert new 
+                                edgeMapping.Insert(index, currentNewVertexIndex);
+                            }
+                            else
+                                edgeMapping.Add(currentNewVertexIndex);
+
+                            // change values of map:
+                            hullMapping = hullMapping.Select((value, i) => i >= endIndex ? value + 1 : value).ToList();
+
+                            currentNewVertexIndex++;
+                        }
+                    }
+
+                    if (VectorMathHelperMethods.CalcIntersectionPoint(uv1, uv2, startUV, endUV, out Vector2 inP2))
+                    {
+                        Vector3 newNormalToAdd2;
+                        Vector3 newVertexToAdd2;
+                        (newVertexToAdd2, newNormalToAdd2) = VectorMathHelperMethods.GenerateVertex(inP2, uv1, uv2, v1,
+                                                                                                    v2,
+                                                                                                    n1, n2);
+
+                        // Check if the vertex is already in the Tvertices with a small error margin
+                        if (!tvertexSet.Contains(newVertexToAdd2))
+                        {
+                            originalMesh.Vertices.Insert(currentNewVertexIndex, newVertexToAdd2);
+                            originalMesh.Normals.Insert(currentNewVertexIndex, newNormalToAdd2);
+                            originalMesh.UV.Insert(currentNewVertexIndex, inP2);
+
+                            indexForTriangle.Add(currentNewVertexIndex);
+
+                            tvertexSet.Add(newVertexToAdd2);
+
+                            // adjust hull mappings
+                            int index = edgeMapping.IndexOf(currentNewVertexIndex);
+
+                            if (index != -1)
+                            {
+                                edgeMapping = edgeMapping.Select((value, i) => i >= index ? value + 1 : value).ToList();
+
+                                // insert new 
+                                edgeMapping.Insert(index, currentNewVertexIndex);
+                            }
+                            else
+                                edgeMapping.Add(currentNewVertexIndex);
+
+                            // change values of map:
+                            //hullMapping[endIndex] = currentNewVertexIndex + 1;
+                            hullMapping = hullMapping.Select((value, i) => i >= endIndex ? value + 1 : value).ToList();
+
+                            currentNewVertexIndex++;
+                        }
+                    }
+                }
+
+
+                if (realStartIndex >= realEndIndex)
+                {
+                    indexForTriangle.Insert(0, realStartIndex);
+                    indexForTriangle.Add(realEndIndex);
+                }
+                else
+                {
+                    indexForTriangle.Insert(0, realStartIndex);
+                    indexForTriangle.Add(currentNewVertexIndex);
+                }
+
+                indexEdges.Add(indexForTriangle);
+            }
+
+            // make copy to sort
+            List<List<int>> indexEdgesCopy = indexEdges;
+
+            List<Vector3> verticesC = new(originalMesh.Vertices);
+            List<Vector3> normalsC = new(originalMesh.Normals);
+            List<Vector2> uvsC = new(originalMesh.UV);
+
+
+            // till here everything looks ok. Edges has every vertex in vertices but is not sorted
+
+            List<List<int>> indexEdgesCopy2 = new();
+            // what to do: sort edge after uv order to start
+            foreach (List<int> indexEdge in indexEdgesCopy)
+            {
+                // get uvs of edge
+                List<Vector2> uvsToSort = indexEdge.Select(index => uvsC[index]).ToList();
+
+                // sort uvs
+                int firstIndex = 0;
+
+                // Get the sorting order based on the distance to the first element
+                List<int> sortingOrder = Enumerable.Range(0, uvsToSort.Count)
+                                                   .OrderBy(index => Vector2.Distance(uvsToSort[index],
+                                                                                      uvsToSort[firstIndex]))
+                                                   .ToList();
+
+                // Apply the same sorting order to indexEdge
+                List<int> indexEdgeC = sortingOrder.Select(index => indexEdge[index]).ToList();
+
+                indexEdgesCopy2.Add(indexEdgeC);
+            }
+
+            // indexEdgesCopy2 now has ALL hull vertices in the correct order
+            // replace values with values of indexEdgesCopy2 in correct order
+            // delete at vertices.Count -hull.Count, then just iterate and add
+
+            HashSet<int> uniqueIndices = new();
+            List<int> newIndices = new();
+
+            foreach (List<int> listE in indexEdgesCopy2)
+            {
+                foreach (int index in listE)
+                {
+                    if (uniqueIndices.Add(index)) // If the index is added to the HashSet (i.e., it's unique)
+                        newIndices.Add(index); // Add it to the list
+                }
+            }
+
+
+            List<int> updatedAdditionalVertices = new();
+            int indexCounter = verticesC.Count - newIndices.Count;
+            foreach (int index in newIndices)
+            {
+                updatedAdditionalVertices.Add(indexCounter);
+
+                originalMesh.Vertices[indexCounter] = verticesC[index];
+                originalMesh.Normals[indexCounter] = normalsC[index];
+                originalMesh.UV[indexCounter] = uvsC[index];
+                indexCounter++;
+            }
+
+            // now, the values are updated to the sorted way.
+            // create additional vertices
+            // and triangle pairing
+            updatedEdgeTriangleVertexIndicesPairList = new List<(int, int)>();
+
+            // iterate over all triangles, find out of completeAdditionalVertices the 
+            for (int j = 0; j < originalMesh.Triangles.Count; j += 3)
+            {
+                // get triangleIndex based on startingVertex. 
+                int currentTriangleIndex = j / 3;
+
+                // find vertices of original triangle
+                int vertex0Index = originalMesh.Triangles[j];
+                int vertex1Index = originalMesh.Triangles[j + 1];
+                int vertex2Index = originalMesh.Triangles[j + 2];
+
+                // Get the UV coordinates of the vertices
+                Vector2 uv0 = originalMesh.UV[vertex0Index];
+                Vector2 uv1 = originalMesh.UV[vertex1Index];
+                Vector2 uv2 = originalMesh.UV[vertex2Index];
+
+                foreach (int additionalIndex in updatedAdditionalVertices)
+                {
+                    Vector2 additionalUV = originalMesh.UV[additionalIndex];
+
+                    // if additionalUV is On the edges/inside the triangle, add currentTriangleIndex to list
+                    // Check if additionalUV is inside the current triangle
+                    if (VectorMathHelperMethods.IsPointInsideTriangle(additionalUV, uv0, uv1, uv2))
+                    {
+                        // additionalUV is inside the current triangle, add currentTriangleIndex to the list
+                        updatedEdgeTriangleVertexIndicesPairList.Add((currentTriangleIndex, additionalIndex));
+                    }
+                }
+            }
+
+            additionalVertices = updatedAdditionalVertices;
+            edgeSorting = indexEdgesCopy2;
         }
     }
 }
