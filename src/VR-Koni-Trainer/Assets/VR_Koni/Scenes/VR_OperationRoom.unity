@@ -2993,7 +2993,7 @@ GameObject:
   - component: {fileID: 1245765168}
   - component: {fileID: 1245765169}
   m_Layer: 0
-  m_Name: OpeartionRoomManager
+  m_Name: OperationRoomManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

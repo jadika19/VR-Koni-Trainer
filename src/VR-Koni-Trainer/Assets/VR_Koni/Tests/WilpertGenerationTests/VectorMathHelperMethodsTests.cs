@@ -404,6 +404,9 @@ namespace VR_Koni.Tests.WilpertGenerationTests
             
             Assert.False(CalcIntersectionPoint(new Vector2(0,0),new Vector2(0,3),new Vector2(0,-1),new Vector2(0,3.4f),out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
+            
+            Assert.False(CalcIntersectionPoint(new Vector2(0,0),new Vector2(0,1),new Vector2(0,0),new Vector2(1,0), out intersectionPoint));
+            Assert.AreEqual(intersectionPoint, new Vector2(0,0));
         }
 
         [Test]
@@ -551,6 +554,55 @@ namespace VR_Koni.Tests.WilpertGenerationTests
                 new Vector3(5, 6, 7)
             }));
             Assert.AreEqual(exception.Message, "Both Lists have to be of the same size!");
+        }
+
+        [Test]
+        public void TestIsIntersecting()
+        {
+            
+            Assert.False(IsIntersecting(new List<Vector2>()
+            {
+                new Vector2(0,0),
+                new Vector2(0,0),
+                new Vector2(0,0)
+            }));
+            Assert.False(IsIntersecting(new List<Vector2>()
+            {
+                new Vector2(0,0),
+                new Vector2(0,2),
+                new Vector2(0,0)
+            }));
+            Assert.False(IsIntersecting(new List<Vector2>()
+            {
+                new Vector2(0,0),
+                new Vector2(0,2),
+                new Vector2(2,0),
+                new Vector2(1,1)
+            }));
+            Assert.False(IsIntersecting(new List<Vector2>()
+            {
+                new Vector2(-2,0),
+                new Vector2(-4,-2),
+                new Vector2(-4,2)
+            }));
+            Assert.True(IsIntersecting(new List<Vector2>()
+            {
+                new Vector2(5,0),
+                new Vector2(5,3),
+                new Vector2(7,2),
+                new Vector2(4,2),
+                new Vector2(6,1)
+            }));
+            Assert.True(IsIntersecting(new List<Vector2>()
+            {
+                new Vector2(2,-2),
+                new Vector2(0,-6),
+                new Vector2(-2,-6),
+                new Vector2(-1,-5.5f),
+                new Vector2(-2,-7),
+                new Vector2(-3,-6),
+                new Vector2(-2,-2)
+            }));
         }
     }
 }

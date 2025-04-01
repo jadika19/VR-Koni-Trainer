@@ -636,9 +636,6 @@ namespace VR_Koni.ElectroSnare
         {
             RayCastPair rayCastPair = new RayCastPair();
 
-            bool rh = false;
-            bool lh = false;
-
             // Left raycasts
             for ( int leftHitIndex = leftRayCastList.Count - 1; leftHitIndex > 0; leftHitIndex--)
             {
@@ -659,8 +656,6 @@ namespace VR_Koni.ElectroSnare
                     // TODO: cleaner way to send hit to CuttingAndGeneration
                     currentLeftHit = hit;
                     currentLeftHitIndex = leftHitIndex;
-
-                    lh = true;
                 }
             }
 
@@ -684,13 +679,8 @@ namespace VR_Koni.ElectroSnare
                     // TODO: cleaner way to send hit to CuttingAndGeneration
                     currentRightHit = hit;
                     currentRightHitIndex = rightHitIndex;
-
-                    rh = true;
                 }
             }
-
-            // for cutting
-            if (lh && rh) ;
 
             return rayCastPair;
         }
