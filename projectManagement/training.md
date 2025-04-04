@@ -18,9 +18,9 @@ Create an issue, assign yourself and track time spent and progress.
   - [ ] [Head First C# - Unity Labs, Rider Edition](https://github.com/head-first-csharp/fourth-edition/blob/master/Unity_Labs/Unity_Labs_Rider_Edition.pdf)
 
 - Familiarization with Unity (approx. 3h)
-  - [ ] [Unity book](https://resources.unity.com/games/unity-game-dev-field-guide?ungated=true), just read across for orientation
+  - [ ] [Unity Essentials](https://learn.unity.com/pathway/unity-essentials), this gets you started with the Unitor Editor
+  - [ ] [Creating a Clock](https://catlikecoding.com/unity/tutorials/basics/game-objects-and-scripts/), getting a hang on Game Objects, MonoBehaviour, Transforms, Update etc.
   - [ ] :video_camera: [Your first unity game](https://www.youtube-nocookie.com/embed/XtQMytORBmM)
-  - [ ] [Unity Essentials](https://learn.unity.com/pathway/unity-essentials)
   
 - Explore Examples (approx. 2h)
   - [ ] [QuizU](https://assetstore.unity.com/packages/essentials/tutorial-projects/quizu-a-ui-toolkit-sample-268492) and :video_camera: [Walkthrough](https://www.youtube.com/watch?v=XlDdBUyI8fE)
