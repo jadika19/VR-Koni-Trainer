@@ -17,6 +17,8 @@ namespace VR_Koni.GUI.Results
         [SerializeField] private OperationRecorder operationRecorder;
         [SerializeField] private CutOutGenerator cutOutGenerator;
 
+        private GameObject operationRoomManager;
+
         private void Start()
         {
             HideMenu(true);
@@ -38,18 +40,24 @@ namespace VR_Koni.GUI.Results
         private void OnEnable()
         {
             GameManager.OnGameStateChanged += OnGameStateChanged;
-            GameObject operationRoomManager = GameObject.Find("OperationRoomManager");
-            operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone += OnOperationDone;
-            operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += DisplayCutout;
+            operationRoomManager = GameObject.Find("OperationRoomManager");
+            if (operationRoomManager != null)
+            {
+                operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone += OnOperationDone;
+                operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += DisplayCutout;
+            }
         }
 
         private void OnDisable()
         {
             GameManager.OnGameStateChanged -= OnGameStateChanged;
-            GameManager.OnGameStateChanged += OnGameStateChanged;
-            GameObject operationRoomManager = GameObject.Find("OperationRoomManager");
-            operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone += OnOperationDone;
-            operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += DisplayCutout;
+            
+            if (operationRoomManager != null)
+            {
+                operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone -= OnOperationDone;
+                operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated -= DisplayCutout;
+            }
+
         }
 
         private void OnGameStateChanged(GameManager.GameState newState)

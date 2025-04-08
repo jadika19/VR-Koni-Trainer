@@ -65,7 +65,7 @@ namespace VR_Koni.OperationRoom
         /// <summary>
         /// Triggered when all Point Vectors have been calculated
         /// </summary>
-        public event Action? OnPointPositionsUpdateDone;
+        public event Action OnPointPositionsUpdateDone;
 
 
         private void Start()
@@ -111,6 +111,7 @@ namespace VR_Koni.OperationRoom
                 // calc actual depth of wire
                 CurrentWireDepth = raylength - hitpointDistance;
             }
+            onCuttingLengthChange?.Invoke(CurrentWireDepth);
         }
 
 
@@ -205,7 +206,7 @@ namespace VR_Koni.OperationRoom
                 }
             }
         }
-
+        //Input handled by XRGrabInteractable Component on Tool
         public void TurnOn()
         {
             Active = true;

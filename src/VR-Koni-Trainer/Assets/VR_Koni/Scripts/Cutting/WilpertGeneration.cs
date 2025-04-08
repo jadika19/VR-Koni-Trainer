@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Utils.Math;
@@ -52,10 +53,10 @@ namespace VR_Koni.Cutting
             List<Vector3> lastCutPointsPositions = surgeryRecording.FrameData[0].CutPoints;
             int skippedFrames = 0;
             int convertedFrames = 0;
-            
+
             SurgeryFrameData lastFrame = surgeryRecording.FrameData[0];
             bool lastFrameSkipped = false;
-            
+
             foreach (SurgeryFrameData frame in surgeryRecording.FrameData)
             {
                 CutoutSegment cutoutSegment;
@@ -81,9 +82,9 @@ namespace VR_Koni.Cutting
 
                 //We can only have one continuous cut, so if no points are inside, we already added the last frame and can ignore the rest
                 if (!frame.Inside) break;
-                
+
                 lastFrame = frame;
-                
+
                 //Check if the movement distance between the frames was sufficiently high, to discard some frames in an attempt to optimize runtime
                 float distance =
                     VectorMathHelperMethods.AverageDistanceElementwise(lastCutPointsPositions, frame.CutPoints);
@@ -219,8 +220,6 @@ namespace VR_Koni.Cutting
         }
 
 
-
-
         /// <summary>
         ///     Stores all Pixel Coordinates of the segments into a list which is sorted in a circular way,
         ///     which means that after the last vector of the left segment texture coordinates the right segment texture
@@ -332,9 +331,10 @@ namespace VR_Koni.Cutting
 
             // insert the mesh information created by the intersections
             VectorMathHelperMethods.InsertIntersectionInformation(renderTexture, hull, originalMesh,
-                                          out List<int> additionalVertices2,
-                                          out List<(int, int)> updatedEdgeTriangleVertexIndicesPairList,
-                                          out List<List<int>> sortedEdgesOutput);
+                                                                  out List<int> additionalVertices2,
+                                                                  out List<(int, int)>
+                                                                      updatedEdgeTriangleVertexIndicesPairList,
+                                                                  out List<List<int>> sortedEdgesOutput);
 
             edgeTriangleVertexIndicesPairList = updatedEdgeTriangleVertexIndicesPairList;
 
@@ -393,7 +393,6 @@ namespace VR_Koni.Cutting
                                         hullVerticesHashSet);
             }
         }
-
 
 
         /// <summary>
@@ -735,7 +734,7 @@ namespace VR_Koni.Cutting
             ListMesh listMeshConverted = ConvertDelaunayResult(listMeshDelaunay);
 
             // remap indices to input. Now, projectedIndices has the indices mapped to the unique UV input.
-            List<int> uniqueIndices = MapDelaunayIndicesV2(listMeshConverted, polygonUVs);
+            List<int> uniqueIndices = MapDelaunayIndicesWithTolerance(listMeshConverted, polygonUVs);
 
             // last step: map unique UV input to original indices, access the corresponding vertices
             List<int> trianglesToAdd = new();
@@ -791,6 +790,7 @@ namespace VR_Koni.Cutting
             return convertedListMesh;
         }
 
+        [Obsolete ("MapDelaunayIndicesV2 is deprecated. Use MapDelaunayIndicesV2_Tolerant instead")]
         private static List<int> MapDelaunayIndicesV2(ListMesh listMesh, List<Vector2> projectedVertices)
         {
             List<int> projectedIndices = new();
@@ -815,6 +815,75 @@ namespace VR_Koni.Cutting
                 {
                     // Handle the case where the mapping is not found (e.g., vertex is missing in projectedVertices)
                     projectedIndices.Add(-1);
+                }
+            }
+
+            return projectedIndices;
+        }
+
+        /// <summary>
+        /// Maps the indices of the Vertices in projectedVertices to the listMesh, using a small tolerance to account for floating point errors
+        /// </summary>
+        /// <param name="listMesh"></param>
+        /// <param name="projectedVertices"></param>
+        /// <param name="tolerance"></param>
+        /// <returns></returns>
+        private static List<int> MapDelaunayIndicesWithTolerance(
+            ListMesh listMesh,
+            List<Vector2> projectedVertices,
+            float tolerance = 0.0001f)
+        {
+            List<int> projectedIndices = new();
+            float toleranceSq = tolerance * tolerance; // Use squared distance for efficiency
+
+            if (projectedVertices.Count == 0)
+            {
+                // Handle empty input case if necessary, maybe return empty list or throw
+                Debug.LogError($"{nameof(MapDelaunayIndicesWithTolerance)} called with empty projectedVertices list.");
+                return projectedIndices;
+            }
+
+            // Loop through the triangle indices from the Delaunay mesh
+            foreach (int indexInListMesh in listMesh.Triangles)
+            {
+                if (indexInListMesh < 0 || indexInListMesh >= listMesh.Vertices.Count)
+                {
+                    Debug.LogError($"Invalid index {indexInListMesh} encountered in listMesh.Triangles.");
+                    projectedIndices.Add(-1); // Add -1 for invalid index from source
+                    continue;
+                }
+
+                // Get the vertex UV from the Delaunay result
+                // Since listMesh.Vertices is Vector3, take only x,y
+                Vector2 vFromDelaunay = new(listMesh.Vertices[indexInListMesh].x, listMesh.Vertices[indexInListMesh].y);
+
+                int bestMatchIndex = -1;
+                float minDistanceSq = float.MaxValue;
+
+                // Find the closest vertex in the original projectedVertices list
+                for (int i = 0; i < projectedVertices.Count; i++)
+                {
+                    // Calculate squared distance (more efficient than Sqrt)
+                    float distSq = Vector2.SqrMagnitude(projectedVertices[i] - vFromDelaunay);
+
+                    if (distSq < minDistanceSq)
+                    {
+                        minDistanceSq = distSq;
+                        bestMatchIndex = i;
+                    }
+
+                    // Optional early exit if an exact match is found
+                    if (distSq == 0f) break;
+                }
+
+                // Check if the best match found is within the allowed tolerance
+                if (bestMatchIndex != -1 && minDistanceSq <= toleranceSq)
+                    projectedIndices.Add(bestMatchIndex);
+                else
+                {
+                    // No vertex in the original list was close enough
+                    projectedIndices.Add(-1);
+                    Debug.LogError($"{nameof(MapDelaunayIndicesWithTolerance)}: Could not find a vertex in projectedVertices close enough to {vFromDelaunay}. Closest index: {bestMatchIndex}, distSq: {minDistanceSq}, toleranceSq: {toleranceSq}");
                 }
             }
 
@@ -862,9 +931,9 @@ namespace VR_Koni.Cutting
         /// <param name="cutoutSegmentsInput"></param>
         /// <returns></returns>
         private static void GenerateCutouts(GameObject cervixObject,
-                                                                              GameObject cancerCellsObject,
-                                                                              Vector3 middlePoint,
-                                                                              List<CutoutSegment> cutoutSegmentsInput)
+                                            GameObject cancerCellsObject,
+                                            Vector3 middlePoint,
+                                            List<CutoutSegment> cutoutSegmentsInput)
         {
             List<Vector3> vertices = new();
             List<Vector3> normals = new();

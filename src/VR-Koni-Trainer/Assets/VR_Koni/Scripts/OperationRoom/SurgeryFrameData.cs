@@ -38,6 +38,7 @@ namespace VR_Koni.OperationRoom
         {
             Debug.LogWarning("This Function does not Work");
             return;
+            /*
             if (!Inside) return;
             if (LowerEntryPoint == Vector3.positiveInfinity || UpperEntryPoint == Vector3.positiveInfinity) return;
 
@@ -108,7 +109,7 @@ namespace VR_Koni.OperationRoom
                     delta[i] = cutPolynomial[i] - surfacePolynomial[i];
                 }
             }
-
+*/
         }
         public string ToCSVEntry()
         {

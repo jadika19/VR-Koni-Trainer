@@ -160,8 +160,8 @@ namespace VR_Koni.OperationRoom
             {
                 Task.Run(() => { frameData.CalculateDeepestPoint(); });
 
-            }
-            CalculationDone?.Invoke(this);*/
+            }*/
+            OnCalculationDone?.Invoke(this);
         }
 
         public JsonObject SerializeData()

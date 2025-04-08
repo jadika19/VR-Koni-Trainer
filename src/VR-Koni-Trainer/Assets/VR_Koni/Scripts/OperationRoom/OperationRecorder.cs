@@ -24,7 +24,11 @@ namespace VR_Koni.OperationRoom
             GameManager gameManager = GetComponent<GameManager>();
             if(gameManager == null)
             {
-                gameManager = GameObject.FindGameObjectWithTag("GameController").GetComponent<GameManager>();
+                GameObject[] list = GameObject.FindGameObjectsWithTag("GameController");
+                foreach(GameObject item in list)
+                {
+                    if (item.TryGetComponent<GameManager>(out gameManager)) break;
+                }
             }
             gameManager.RegisterNewOperationRecorder(this);
 
