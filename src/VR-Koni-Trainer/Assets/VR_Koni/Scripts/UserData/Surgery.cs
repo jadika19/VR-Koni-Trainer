@@ -92,7 +92,7 @@ namespace VR_Koni.UserData
         }
 
         private List<SurgeryFrameData> surgeryFrameData = new();
-        private SurgeryRecording? surgeryRecording;
+        private SurgeryRecording surgeryRecording;
         private List<string> failureReasons = new();
         #endregion
         public ICollection<string> ImagePaths = new List<string>();
@@ -175,7 +175,7 @@ namespace VR_Koni.UserData
             MaxDepthInMM = MaxDepth * 1000f;
             OperationTime = recording.SurgeryTime;
             Volume = recording.Volume;
-            ContactTime = recording.LastInsideFrame.Timestamp - recording.FirstInsideFrame.Timestamp / 1000f;
+            ContactTime = (recording.LastInsideFrame.Timestamp - recording.FirstInsideFrame.Timestamp) / 1000f;
             OperationDate = DateTime.Now;
             Debug.Log("Starting conversion to CuttingData");
             SurgeryFrameData = new(recording.FrameData);
@@ -346,7 +346,7 @@ namespace VR_Koni.UserData
 
                 while (reader.Read())
                 {
-                    string? username = reader.IsDBNull(1) ? null : Hashing.ToSHA256(reader.GetString(1));
+                    string username = reader.IsDBNull(1) ? null : Hashing.ToSHA256(reader.GetString(1));
                     Surgery surgery = new Surgery(
                     surgeryId: reader.GetInt16(0),
                                             username: username,

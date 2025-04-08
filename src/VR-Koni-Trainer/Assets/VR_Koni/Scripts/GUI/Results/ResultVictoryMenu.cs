@@ -16,18 +16,25 @@ namespace VR_Koni.GUI.Results
 
         private GameObject cutoutObject;
 
+        private GameObject operationRoomManager;
+
         private void OnEnable()
         {
-            GameObject operationRoomManager = GameObject.Find("OperationRoomManager");
-            operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone += SetResults;
-            operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += SetCutout;
+            operationRoomManager = GameObject.Find("OperationRoomManager");
+            if (operationRoomManager != null)
+            {
+                operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone += SetResults;
+                operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated += SetCutout;
+            }
         }
 
         private void OnDisable()
         {
-            GameObject operationRoomManager = GameObject.Find("OperationRoomManager");
-            operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone -= SetResults;
-            operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated -= SetCutout;
+            if (operationRoomManager != null)
+            {
+                operationRoomManager.GetComponent<OperationRecorder>().OnOperationDone -= SetResults;
+                operationRoomManager.GetComponent<CutOutGenerator>().OnCutOutGenerated -= SetCutout;
+            }
 
         }
 

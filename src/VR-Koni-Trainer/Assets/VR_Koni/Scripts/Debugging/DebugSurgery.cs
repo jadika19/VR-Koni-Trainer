@@ -155,6 +155,7 @@ namespace VR_Koni.Debugging
 
         private void HandleSurgeryEnded(Surgery surgery)
         {
+            ToolBehaviour.onCuttingLengthChange -= HandleCuttingDepthChange;
             Debug.Log(surgery.ContactTime);
             Debug.Log("Surgery ended");
         } 
