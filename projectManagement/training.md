@@ -17,7 +17,6 @@ Create an issue, assign yourself and track time spent and progress.
 - Familiarization with Unity (approx. 3h)
   - [ ] [Unity Essentials](https://learn.unity.com/pathway/unity-essentials), this gets you started with the Unitor Editor
   - [ ] [Creating a Clock](https://catlikecoding.com/unity/tutorials/basics/game-objects-and-scripts/), getting a hang on Game Objects, MonoBehaviour, Transforms, Update etc.
-  - [ ] :video_camera: [Your first unity game](https://www.youtube-nocookie.com/embed/XtQMytORBmM)
   
 - Understand the following concepts (approx. 2h)
   - C# events in Unity 
