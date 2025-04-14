@@ -14,9 +14,13 @@
 13:30 end
 
 ## 225-04-16
-- planned and moderated by Ute Trapp
-- 10:15 Build 2 teams (2d/VR)
-- 10:30 Breakfast
-- 12:00 Intro Unity Toolkit / Cut&Generation
-- 13:00 Discuss Homework, see [training.md](training.md)
+- 10:15 Vocabulary 
+- 10:45 Agile Breakfast 
+- 11:15 Discuss learnings
+- 11:45 Break
+- 12:00 Marcel gives an introduction into VR
+- 12:30 Ute gives an introduction into UI Toolkit
+- 12:50 Fabian shows debugging
+- 13:00 Todos Training VR/UI Toolkit
+- 13:15 Ute Workflow Issue, Board, Time Tracking
 13:30 end
