@@ -55,6 +55,7 @@ Create an issue, assign yourself and track time spent and progress.
       - [ ] [Custom Controls](https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-create-custom-controls.html)
     - [ ]  Analyze the login and mainmenu scene of our project
     - [ ]  Understand the issues labeled with 2d and the [epcis](epics.md) related to 2d
+    - [ ]. Implement one reasonable improvement (small is ok, but get started)
 
 ### Further Reading/Links
 - [Unity best practices](https://unity.com/how-to)
