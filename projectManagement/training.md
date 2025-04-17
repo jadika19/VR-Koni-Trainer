@@ -19,46 +19,42 @@ Create an issue, assign yourself and track time spent and progress.
   - [ ] [Creating a Clock](https://catlikecoding.com/unity/tutorials/basics/game-objects-and-scripts/), getting a hang on Game Objects, MonoBehaviour, Transforms, Update etc.
   
 - Understand the following concepts (approx. 2h)
-  - C# events in Unity 
-  - asynchronous programming in Unity
-  - debugging in Unity and Rider
-  - Structure of Unity Projects, basic concepts like scene, game object, prefab
-	- RigidBody, Collider, Trigger
-	- Meshes: Vertices, ...
-	- Ray cast
-  - ScriptableObject and MonoBehaviour
+  - Shader
+  - Texture, Mesh, Vertices, Triangle, Material
+  - Prefab
+  - [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html) and [6 ways ScriptableObjects can benefit your team and your code](https://unity.com/blog/engine-platform/6-ways-scriptableobjects-can-benefit-your-team-and-your-code)
+  - MonoBehaviour
+  - RayCast
+  - RigidBody, Trigger, Collider
+  - Awake, Update
+  - Camera
+  - world space, Transform
+  - [SerializedField] Transform hoursPivot;
+  - event, Action delegate, Invoke, public static event Action<int,String> SurgeryFailed;
+  - Lambda
+  - ExtensionMethod
+  - interface vs. abstract class
   - Gitlab conventions of the project 
   - Coding Conventions of the project 
 
-## 2. Week: 2024-10-23 - 2024-10-30
+## 2. Week: 2025-04-16 - 2025-04-23
 Create an issue, assign yourself and track time spent and progress.
-- Team VR
-  - all: Get started with VR (approx. 5h)
-    - [ ] [create with vr](https://learn.unity.com/course/create-with-vr)  1.3, 2.2, 2.3, 2.4
-  - PO & Scrum Master (approx. 2,5h)
-    - [ ] Check issues, docs including nextcloud
-    - [ ] Understand your role
-    - [ ] Discuss and define milestones, send them as email to Trapp (Monday 2024-10-28, 11 am)
-  - Developer (approx. 2,5h)
-    -  understand the issues of the vr team, identify possible problems and suggest solutions
+- VR
+    - [ ]  Read and understand the docs of [XR Interaction Toolkit](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/index.html)
+    - [ ]  Analyze and understand the concepts of the [samples](https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples), especially stations 2,3,4,5, 8 -- play with the project and make small adaptations
+    - [ ]  Analyze the VR scene of our project
+    - [ ]  Understand the issues labeled with VR and the [epcis](epics.md) related to VR
 
-- Team 2D
-  - all: Get started with Unity UI Toolkit (approx. 5h)
-    - [ ] [Working with UI Toolkit](https://www.youtube-nocookie.com/embed/6DcwHPxCE54)
-    - [ ] [Playlist Unity UI Toolkit](https://www.youtube.com/playlist?list=PLosiZFS_rnz5pjWsiFKPmf-n_hbCW2m8B)
+- 2D
+  - Get started with Unity UI Toolkit
+    - [ ] 📹 [Working with UI Toolkit](https://www.youtube-nocookie.com/embed/6DcwHPxCE54)
+    - [ ] 📹 [Playlist Unity UI Toolkit](https://www.youtube.com/playlist?list=PLosiZFS_rnz5pjWsiFKPmf-n_hbCW2m8B)
     - [ ] Understand 
       - [ ] [Layout](https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-LayoutEngine.html)
-      - [ ] [USS Variables/Custom Properties](https://docs.unity3d.com/2023.2/Documentation/Manual/UIE-USS-CustomProperties.html)
-      - [ ] [BEM](https://docs.unity3d.com/2023.2/Documentation/Manual/UIE-USS-WritingStyleSheets.html)
-      - [ ] [MVP](https://discussions.unity.com/t/quizu-the-model-view-presenter-pattern/311043) and [Data Binding](https://docs.unity3d.com/2023.2/Documentation/Manual/UIE-data-binding.html) -- unfortunately there is no command binding, i.e. you need to register events
-        - [ ] [Serialized Object Data Binding](https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-Binding.html)
+      - [ ] [Best practices for USS and BEM](https://docs.unity3d.com/2023.2/Documentation/Manual/UIE-USS-WritingStyleSheets.html)
       - [ ] [Custom Controls](https://docs.unity3d.com/6000.0/Documentation/Manual/UIE-create-custom-controls.html)
-  - PO & Scrum Master (approx. 2,5h)
-    - [ ] Check issues, docs including nextcloud
-    - [ ] Understand your role
-    - [ ] Discuss and define milestones, send them as email to Trapp (Monday 2024-10-28, 11 am)
-  - Developer (approx. 2,5h)
-    - understand the issues of the 2d team, identify possible problems and suggest solutions
+    - [ ]  Analyze the login and mainmenu scene of our project
+    - [ ]  Understand the issues labeled with 2d and the [epcis](epics.md) related to 2d
 
 ### Further Reading/Links
 - [Unity best practices](https://unity.com/how-to)
@@ -70,4 +66,6 @@ Create an issue, assign yourself and track time spent and progress.
       - [Playlist VR Basics](https://www.youtube.com/playlist?list=PLX8u1QKl_yPD4IQhcPlkqxMt35X2COvm0)
 - 2D: Unity Toolkit 
   - [Welcome to the new UI Toolkit sample project QuizU](https://discussions.unity.com/t/welcome-to-the-new-ui-toolkit-sample-project-quizu/308607)
+  - [MVP](https://discussions.unity.com/t/quizu-the-model-view-presenter-pattern/311043) and [Data Binding](https://docs.unity3d.com/2023.2/Documentation/Manual/UIE-data-binding.html) -- unfortunately there is no command binding, i.e. you need to register events
+      
 
