@@ -1,12 +1,38 @@
 # 📆 Schedule SoSe 25 (25-04-09 - 25-???)
 
+## Teams
+- Team Sunday
+    - VR Justin, Luca, Julian
+    - 2d Richard, Philipp, Anne, Quan, Pierre
+- Team Monday
+    - VR Adriana, Benjo, Nika, Zsolt, Liutauras
+    - 2d Till, Nicolas, Elian
+
+## 2025-04-30
+- planned and moderated by Anne and Till
+- 10:15 Sync Anne, Ute, Till, PO
+    - team merges
+- 10:45 ???
+    - Ute talks to each team member
+
 ## 2025-04-23
 - 10:15 Intro Team work (Ute)
-- 10:30 Team Rules
+- 10:25 Team Rules
+    - The team reflects on the collaboration and insights gained from the Agile Simulation Breakfast. They agree on rules for collaboration and communication, including 
+        - way of communication, communication channel, timeframes for responding to messages?
+        - handling and communication when something cannot be implemented as expected, No-blame problem solving?
+        - how can quieter voices be heard and all strengths in the team be valued and utilized?
+        - constructive feedback and continuous, specific praise?
+        - responsibilities of each team member?
+        - expectation scrum master, Ute, PO
+        - communication with other team?
+        - decision making?
+        - pairs?
     - Parallel: Ute, Anne, Till discuss their roles, possible dates for milestones and sprint goals
-- 11:00 Discuss Team Rules with Scrum Master
-- 11:15 Present/discuss communication between teams and with Ute
-- 11:30 Fabian, Ute and one of each team cleanup gitlab and discuss gitlab handling
+- 10:55 Discuss Team Rules with Scrum Master
+- 11:10 Present/discuss communication between teams and with Ute
+    - PO?
+- 11:35 Fabian, Ute and one of each team cleanup gitlab and discuss gitlab handling
     - Parallel: VR people and 2d people discuss the issues good first issue and the epics; questions? Who is interested in what?
 - 12:00 Break
 - 12:15 Plan first sprint
@@ -37,5 +63,6 @@
 - 12:45 Input/Discuss Learning Outcome and Grading, see [team.md](team.md)
 - 13:00 Discuss Homework, see [training.md](training.md)
 13:30 end
+
 
 
