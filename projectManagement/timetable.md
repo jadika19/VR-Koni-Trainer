@@ -37,6 +37,7 @@
 - 12:00 Break
 - 12:15 Plan first sprint
 - 13:10 Discuss possible Merge Conflicts, organize work between the teams
+    - Access to VR Headset(s)
 - 13:30 end.
 
 ## 2025-04-16
