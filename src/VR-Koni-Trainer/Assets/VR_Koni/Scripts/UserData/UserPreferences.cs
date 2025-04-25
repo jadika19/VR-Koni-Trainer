@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace VR_Koni.UserData
 {
@@ -8,6 +9,21 @@ namespace VR_Koni.UserData
     [Serializable]
     public class UserPreferences
     {
+        /// <summary>
+        /// <see cref="PersonHeight"/> gets or sets the users height.
+        /// </summary>
+        public float PersonHeight { get; set; }
+        
+        /// <summary>
+        /// <see cref="PatientHeight"/> gets or sets the patient height.
+        /// </summary>
+        public float PatientHeight { get; set; }
+        
+        /// <summary>
+        /// <see cref="MagnifierZoom"/> gets or sets the magnifier zoom level.
+        /// </summary>
+        public int MagnifierZoom { get; set; }
+        
         /// <summary>
         /// <see cref="PreferredVolume"/> gets or sets the desired volume of the user.
         /// </summary>
@@ -24,7 +40,10 @@ namespace VR_Koni.UserData
         public UserPreferences()
         {
             PreferredVolume = 100.0; 
-            PreferredLanguage = "en"; 
+            PreferredLanguage = "en";
+            PatientHeight = 0.0f;
+            PersonHeight = 0.0f;
+            MagnifierZoom = 0;
         }
 
         /// <summary>
@@ -32,10 +51,16 @@ namespace VR_Koni.UserData
         /// </summary>
         /// <param name="preferredVolume">The desired volume of the user.</param>
         /// <param name="preferredLanguage">The local language of the user.</param>
-        public UserPreferences(double preferredVolume, string preferredLanguage)
+         /// <param name="personHeight">The desired height of the person.</param>
+        /// <param name="patientHeight">The desired height of the patient.</param>
+        /// /// <param name="magnifierZoom">The desired zoom of the magnifier</param>
+        public UserPreferences(double preferredVolume, string preferredLanguage, float patientHeight, float personHeight, int magnifierZoom)
         {
             PreferredVolume = preferredVolume;
             PreferredLanguage = preferredLanguage;
+            PatientHeight = patientHeight;
+            PersonHeight = personHeight;
+            MagnifierZoom = magnifierZoom;
         }
     }
 }
