@@ -2,6 +2,7 @@ using System;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.HeightAdjustment
 {
@@ -11,8 +12,16 @@ namespace VR_Koni.GUI.HeightAdjustment
         [SerializeField] private float speed = 0.01f;
         [SerializeField] private string direction;
 
+        private UserPreferences userPreferences;
+
         private bool isButtonHeld;
         private GameObject[] gameObjectsToMove = Array.Empty<GameObject>();
+
+
+        /// <summary>
+        /// <see cref="currrentOffset"/> The current offset relative to the scene object.
+        /// </summary>
+        private float currrentOffset;
 
         private void Update()
         {
@@ -27,13 +36,26 @@ namespace VR_Koni.GUI.HeightAdjustment
                     GameObject cameraOffset = obj.GetNamedChild("Camera Offset");
 
                     charController.height += (speed * Time.deltaTime * 1);
-                    charController.center = new Vector3(charController.center.x, charController.center.y - charController.height / 2, charController.center.z);
+                    charController.center = new Vector3(charController.center.x,
+                                                        charController.center.y - charController.height / 2,
+                                                        charController.center.z);
                     cameraOffset.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
                 }
                 else
                 {
                     obj.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
                 }
+            }
+            
+            switch (direction)
+            {
+                case "up":
+                    currrentOffset += (speed * Time.deltaTime * 1);
+                    break;
+                    
+                case "down":
+                    currrentOffset -= (speed * Time.deltaTime * 1);
+                    break;
             }
         }
 
@@ -46,6 +68,21 @@ namespace VR_Koni.GUI.HeightAdjustment
         public void OnPointerUp(PointerEventData eventData)
         {
             isButtonHeld = false;
+            
+            switch (tagToMove)
+            {
+                case "Player":
+                    DataManager.Instance.CurrentUser.Preferences.PersonHeight += currrentOffset;
+                    DataManager.Instance.WriteOrUpdateUserPreferences();
+                    break;
+                
+                case "Patient":
+                    DataManager.Instance.CurrentUser.Preferences.PatientHeight += currrentOffset;
+                    DataManager.Instance.WriteOrUpdateUserPreferences();
+                    break;
+            }
+
+            currrentOffset = 0.0f;
         }
     }
 }

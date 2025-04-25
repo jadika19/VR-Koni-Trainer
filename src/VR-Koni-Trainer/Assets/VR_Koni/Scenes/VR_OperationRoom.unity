@@ -2992,6 +2992,7 @@ GameObject:
   - component: {fileID: 1245765166}
   - component: {fileID: 1245765168}
   - component: {fileID: 1245765169}
+  - component: {fileID: 1245765170}
   m_Layer: 0
   m_Name: OperationRoomManager
   m_TagString: Untagged
@@ -3053,6 +3054,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a14d48e114795645a52a39e1b38c8c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1245765170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245765165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f62d58364c748ca43a9bac900ebfa4c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  zoomAdjustment: {fileID: 1417956473}
 --- !u!1001 &1252398121
 PrefabInstance:
   m_ObjectHideFlags: 0
