@@ -10,10 +10,22 @@
 
 ## 2025-04-30
 - planned and moderated by Anne and Till
-- 10:15 Sync Anne, Ute, Till, PO
-    - team merges
-- 10:45 ???
+- 10:15 Arrival
+- 10:20 Standup
+    - Talk about progress and Problems
+    - how was the estimate
+- 10:50 Parallel:
+    - Merging
+    - PO/SM Sync: talk about excursion
+- 10:20 Parallel:
+    - Deep Work
+    - DB Sync with other Team
+        - only persons that are assigned to a story that involves some db work
+    - Pair Programming
+    - Testing
+    - Other arrangements in small groups
     - Ute talks to each team member
+- 13:10 Outro
 
 ## 2025-04-23
 - 10:15 Intro Team work (Ute)
