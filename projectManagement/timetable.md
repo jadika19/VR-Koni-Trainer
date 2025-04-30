@@ -15,9 +15,12 @@
     - Talk about progress and Problems
     - how was the estimate
 - 10:50 Parallel:
-    - Merging
-    - PO/SM Sync: talk about excursion
-- 10:20 Parallel:
+    - Reviewing
+    - Ute/PO/SM Sync: talk about excursion
+- 11:20 Presentaion: Database (Pierre, Richard)
+- 11:35 Break
+- 11:50 Parallel:
+    - Merging 
     - Deep Work
     - DB Sync with other Team
         - only persons that are assigned to a story that involves some db work
