@@ -311,6 +311,26 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutBackImageLabelText
     m_Metadata:
       m_Items: []
+  - m_Id: 47834288282918912
+    m_Key: DsgvoViewLinkToRegisterScreenLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47834767679283200
+    m_Key: DsgvoViewPrivacyPolicyText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47836179872079872
+    m_Key: RegisterViewShowPrivacyPolicyLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47845162028621824
+    m_Key: RegisterErrorDSGVONotAccepted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48647439140249600
+    m_Key: RegisterViewPrivacyPolicyLabelText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

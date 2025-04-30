@@ -334,6 +334,34 @@ MonoBehaviour:
     m_Localized: Cutout Back
     m_Metadata:
       m_Items: []
+  - m_Id: 47834288282918912
+    m_Localized: "\u2190 Back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47834767679283200
+    m_Localized: "When you register an account, the information you provide is stored
+      and processed exclusively locally. Your data is used to support medical care,
+      ensure quality assurance, and further develop our services.\n\nAccess to your
+      data is limited to treating physicians, medical staff, administrators, and
+      \u2013 in certain cases \u2013 chief physicians. All individuals involved are
+      bound by confidentiality obligations.\n\nYour data is processed in accordance
+      with applicable data protection laws. Disclosure to third parties only occurs
+      if required by law or if you have given your explicit consent.\n\nBy creating
+      an account, you agree to the described use and processing of your data."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47836179872079872
+    m_Localized: Open Privacy Policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47845162028621824
+    m_Localized: Please agree to the privacy policy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48647439140249600
+    m_Localized: I have read and accepted the privacy policy
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

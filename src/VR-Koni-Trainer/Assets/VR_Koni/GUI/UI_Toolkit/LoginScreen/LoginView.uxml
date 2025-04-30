@@ -1,19 +1,19 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="../LoginScreen/LoginRegisterScreenStyle.uss" />
-    <ui:VisualElement name="Content" style="flex-grow: 1;">
+    <ui:VisualElement name="Content" class="Content">
         <ui:Label name="ErrorLabel" />
-        <ui:TextField label="Username" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field" style="padding-bottom: 30px;">
+        <ui:TextField label="Username" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="LoginRegisterViewUsernameTextfieldLabelText"/>
             </Bindings>
         </ui:TextField>
-        <ui:TextField label="Password" tabindex="1" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field" style="padding-bottom: 10px;">
+        <ui:TextField label="Password" tabindex="1" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field password-field" >
             <Bindings>
                 <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="LoginRegisterViewPasswordTextfieldLabelText"/>
             </Bindings>
             <ui:Button name="TogglePasswordVisibilityButton" tabindex="2" class="icon eye-icon" />
         </ui:TextField>
-        <ui:Button name="LoginButton" text="Anmelden" tabindex="2" class="button main-content-big-button title button-blue" style="margin-bottom: 30px; margin-top: 20px;">
+        <ui:Button name="LoginButton" text="Anmelden" tabindex="2" class="button main-content-big-button title button-blue">
             <Bindings>
                 <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="LoginViewLoginButtonLabelText"/>
             </Bindings>
@@ -23,18 +23,18 @@
                 <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="LoginViewGuestLoginButtonLabelText"/>
             </Bindings>
         </ui:Button>
-        <ui:Label tabindex="-1" text="Statistiken werden nur angemeldet gespeichert." parse-escape-sequences="true" display-tooltip-when-elided="true" name="GuestButtonHint" style="align-self: center; color: rgb(140, 140, 140); padding-left: 2px;">
+        <ui:Label tabindex="-1" text="Statistiken werden nur angemeldet gespeichert." parse-escape-sequences="true" display-tooltip-when-elided="true" name="GuestButtonHint" class="button-hint">
             <Bindings>
                 <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="LoginViewHintLabelText"/>
             </Bindings>
         </ui:Label>
-        <ui:VisualElement name="BottomContainerLogin" style="flex-grow: 1; flex-direction: row; justify-content: space-around; align-self: auto; align-items: center; margin-top: 8px;">
-            <ui:Label tabindex="-1" text="Not Registered yet?" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NotRegisteredLabel" style="height: 26px; width: 132px;">
+        <ui:VisualElement name="BottomContainerLogin" class="login_register__bottomcontainer">
+            <ui:Label tabindex="-1" text="Not Registered yet?" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NotRegisteredLabel" class="login_register__bottomcontainer__label">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="LoginViewNotRegisteredLabelText"/>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="LoginViewNotRegisteredLabelText" />
                 </Bindings>
             </ui:Label>
-            <ui:Label tabindex="-1" text="Register" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LinkToRegisterScreenLabel" style="height: 27px; width: 90px; color: rgb(135, 206, 235);">
+            <ui:Label tabindex="-1" text="Register" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LinkToRegisterScreenLabel" class="login_register__bottomcontainer__link" >
                 <Bindings>
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="LoginViewLinkToRegisterScreenLabelText"/>
                 </Bindings>

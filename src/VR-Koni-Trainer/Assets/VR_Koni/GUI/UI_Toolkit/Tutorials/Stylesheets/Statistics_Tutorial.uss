@@ -1,0 +1,24 @@
+.statisticstutorial__lesson1{
+    display: none;
+    padding-top: 30px;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.statisticstutorial__lesson {
+    flex-grow: 0; 
+    flex-shrink: 0; 
+    width: auto;
+    padding-top: 30px;
+    padding-right: 30px;
+    padding-bottom: 30px; 
+    padding-left: 30px;
+    display: none;
+}
+
+.statisticstutorial__endbutton {
+    display: none;
+}
+
+
+

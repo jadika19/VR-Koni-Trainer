@@ -6,3 +6,6 @@
 @import url("ScrollView.uss");
 @import url("TabMenu.uss");
 @import url("Video.uss");
+@import url("Statistics_Tutorial.uss");
+@import url("MainPanelTemplate.uss");
+@import url("TutorialMenuVisualTree.uss");

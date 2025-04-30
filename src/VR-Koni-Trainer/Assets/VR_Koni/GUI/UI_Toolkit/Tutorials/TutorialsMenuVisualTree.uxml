@@ -5,24 +5,24 @@
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
     <ui:VisualElement name="Screen" class="screen">
         <ui:VisualElement name="UI" class="ui">
-            <ui:VisualElement name="Navbar" class="panel-background" style="margin-right: 50px; width: 308px; height: 675px;">
-                <ui:VisualElement name="Header" style="flex-grow: 1; flex-direction: row; justify-content: center; border-bottom-width: 1px; border-bottom-color: rgb(255, 255, 255); border-top-width: 0; border-right-width: 0; border-left-width: 0; background-color: rgba(0, 0, 0, 0); border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); align-self: auto; align-items: center;">
+            <ui:VisualElement name="Navbar" class="panel-background navtree__navbar" >
+                <ui:VisualElement name="Header" class="navtree__navbar__header">
                     <ui:Label tabindex="-1" text="KoniTrainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="logo-text" />
                 </ui:VisualElement>
-                <ui:VisualElement name="Body" style="flex-grow: 6; margin-top: 10px;">
-                    <ui:Label tabindex="-1" text="Tutorials" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" style="color: rgb(255, 255, 255); -unity-font-style: bold; font-size: 20px;" />
-                    <ui:Button text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StartInVRButton" class="button-navbar" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
-                    <ui:Button text="Simulation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SimulationButton" class="button-navbar" style="border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
-                    <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatisticsButton" class="button-navbar" style="display: none;" />
+                <ui:VisualElement name="Body" class="navtree__navbar__body" >
+                    <ui:Label tabindex="-1" text="Tutorials" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title navtree__navbar__body__title"  />
+                    <ui:Button text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StartInVRButton" class="button-navbar navtree__navbar__body__startbutton" />
+                    <ui:Button text="Simulation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SimulationButton" class="button-navbar navtree__navbar__body__startbutton"  />
+                    <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatisticsButton" class="button-navbar navtree__navbar__body__statbutton"  />
                 </ui:VisualElement>
-                <ui:VisualElement name="Footer" style="flex-grow: 1; justify-content: center;">
+                <ui:VisualElement name="Footer" class="navtree__navbar__footer" >
                     <ui:Button text="Hauptmenü" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MainMenuButton" class="button-navbar" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="MainPanel" class="panel-background" style="width: 900px; height: 675px;">
-                <ui:Instance template="StartInVRMainPanelTemplate" name="StartInVRMainPanelTemplate" style="position: relative; height: 100%; width: 100%; display: flex;" />
-                <ui:Instance template="SimulationMainPanelTemplate" name="SimulationMainPanelTemplate" style="display: none; width: 100%; height: 100%;" />
-                <ui:Instance template="StatisticsMainPanelTemplate" name="StatisticsMainPanelTemplate" style="display: none; width: 100%; height: 100%;" />
+            <ui:VisualElement name="MainPanel" class="panel-background navtree__navbar__mainpanel" >
+                <ui:Instance template="StartInVRMainPanelTemplate" name="StartInVRMainPanelTemplate"  class="navtree__navbar__mainpanel__startvr"/>
+                <ui:Instance template="SimulationMainPanelTemplate" name="SimulationMainPanelTemplate"  class="navtree__navbar__mainpanel__instance"/>
+                <ui:Instance template="StatisticsMainPanelTemplate" name="StatisticsMainPanelTemplate"  class="navtree__navbar__mainpanel__instance"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

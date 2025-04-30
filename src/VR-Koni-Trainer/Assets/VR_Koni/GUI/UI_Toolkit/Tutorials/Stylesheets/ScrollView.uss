@@ -1,5 +1,6 @@
 .scroll-view{
     margin: 10px;
+    height: 100%
 }
 
 .unity-base-slider__input {
