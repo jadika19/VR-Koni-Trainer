@@ -1,0 +1,26 @@
+.mainpanel-template {
+    flex-grow: 1;
+    align-items: stretch;
+    justify-content: flex-start;
+    align-self: stretch;
+    height: auto;
+    width: auto; 
+}
+
+
+.mainpanel__tab-content {
+    flex-grow: 1;
+}
+
+.mainpanel__tab-content__template {
+    display: none;
+}
+
+#LearningObjectivesTabContentTemplate {
+    width: 100%; 
+    height: 100%;
+}
+
+#LessonsTabContentTemplate__TabBar {
+    align-items: center;
+}

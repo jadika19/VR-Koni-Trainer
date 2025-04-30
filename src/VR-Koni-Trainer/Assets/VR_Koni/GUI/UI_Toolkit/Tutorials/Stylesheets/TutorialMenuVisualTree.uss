@@ -1,0 +1,67 @@
+.navtree__navbar {
+    margin-right: 50px;
+    width: 308px;
+    height: 675px;
+}
+
+.navtree__navbar__header {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: center;
+    border-bottom-width: 1px; 
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-left-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    align-self: auto;
+    align-items: center;
+}
+
+.navtree__navbar__body {
+    flex-grow: 6; 
+    margin-top: 10px;
+}
+
+.navtree__navbar__body__title {
+    color: rgb(255, 255, 255); 
+    -unity-font-style: bold;
+    font-size: 20px;
+}
+
+.navtree__navbar__body__startbutton {
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px; 
+    border-left-width: 1px;
+}
+
+.navtree__navbar__body__statbutton {
+    display: none;
+}
+
+.navtree__navbar__footer {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.navtree__navbar__mainpanel {
+    width: 900px;
+    height: 675px;
+}
+
+.navtree__navbar__mainpanel__startvr {
+    position: relative;
+    height: 100%;
+    width: 100%; 
+    display: flex;
+}
+
+.navtree__navbar__mainpanel__instance {
+    display: none; 
+    width: 100%; 
+    height: 100%;
+}

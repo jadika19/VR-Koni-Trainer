@@ -8,13 +8,16 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
     {
         private readonly LoginView loginView = new();
         private readonly RegisterView registerView = new();
+        private readonly DsgvoView dsgvoView = new();
         private Button quitButton;
+        public static Action<bool> PrivacyPolicyIsOpen;
         public static Action<bool> LoginScreenSelected;
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
             loginView.SetupVisualElements(rootElement.Q("LoginView"));
-            registerView.SetupVisualElements(rootElement.Q("RegisterView"));
+            registerView.SetupVisualElements(rootElement.Q("RegisterView")); 
+            dsgvoView.SetupVisualElements(rootElement.Q("DsgvoView"));
             quitButton = rootElement.Q<Button>("QuitButton");
             SwitchToLoginView();
         }
@@ -22,9 +25,11 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         public override void SubscribeToEvents()
         {
             LoginScreenSelected += ToggleScreens;
+            PrivacyPolicyIsOpen += ShowPrivacyPolicy;
             quitButton.clicked += ApplicationManager.AskToQuit;
             loginView.SubscribeToEvents();
             registerView.SubscribeToEvents();
+            dsgvoView.SubscribeToEvents();
         }
 
         public override void UnsubscribeFromEvents()
@@ -32,7 +37,9 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             quitButton.clicked -= ApplicationManager.AskToQuit;
             loginView.UnsubscribeFromEvents();
             registerView.UnsubscribeFromEvents();
+            dsgvoView.UnsubscribeFromEvents();
             LoginScreenSelected -= ToggleScreens;
+            PrivacyPolicyIsOpen -= ShowPrivacyPolicy;
         }
 
         public override void ResetViewSelections()
@@ -64,6 +71,12 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
                 return;
             }
             SwitchToRegisterView();
+        }
+        
+        private void ShowPrivacyPolicy(bool showPrivacyPolicy)
+        {
+            registerView.RootElement.SetIsVisible(!showPrivacyPolicy);
+            dsgvoView.RootElement.SetIsVisible(showPrivacyPolicy);
         }
     }
 }

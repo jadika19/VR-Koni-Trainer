@@ -24,6 +24,8 @@
     margin-bottom: 10px;
 }
 
+
+
 .tab-bar-item {
     background-color: rgb(38, 38, 38);
     color: rgb(255, 255, 255);

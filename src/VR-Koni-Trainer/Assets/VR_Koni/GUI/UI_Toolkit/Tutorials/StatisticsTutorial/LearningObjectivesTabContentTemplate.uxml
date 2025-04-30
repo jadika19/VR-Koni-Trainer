@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
-    <ui:VisualElement name="LearningObjectivesTabContentTemplate" class="text-container" style="flex-grow: 1; width: 100%; height: 100%; display: flex;">
+    <ui:VisualElement name="LearningObjectivesTabContentTemplate" class="text-container learningobjectivestabcontenttemplate" >
         <ui:Label tabindex="-1" text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="tab-content-title title" />
         <ui:Label tabindex="-1" text="Am Ende der Lektion werden Sie folgendes gelernt haben:&#10;- ...&#10;- ...&#10;- ..." parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="text-medium" />
     </ui:VisualElement>

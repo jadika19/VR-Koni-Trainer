@@ -10,26 +10,26 @@
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
                 <ui:VisualElement name="MainPanel" class="main-panel">
-                    <ui:Instance template="Lesson1" name="Lesson1" style="height: 100%; display: none;" />
-                    <ui:Instance template="Lesson2" name="Lesson2" style="display: none; height: 100%;" />
-                    <ui:Instance template="Lesson3" name="Lesson3" style="display: none; height: 100%;" />
-                    <ui:Instance template="Lesson4" name="Lesson4" style="display: none; height: 100%;" />
-                    <ui:Instance template="Lesson5" name="Lesson5" style="display: none; height: 100%;" />
-                    <ui:Instance template="Lesson6" name="Lesson6" style="display: none; height: 100%;" />
+                    <ui:Instance template="Lesson1" name="Lesson1" class="lesson__interface" />
+                    <ui:Instance template="Lesson2" name="Lesson2" class="lesson__interface" />
+                    <ui:Instance template="Lesson3" name="Lesson3" class="lesson__interface"/>
+                    <ui:Instance template="Lesson4" name="Lesson4" class="lesson__interface" />
+                    <ui:Instance template="Lesson5" name="Lesson5" class="lesson__interface" />
+                    <ui:Instance template="Lesson6" name="Lesson6" class="lesson__interface" />
                 </ui:VisualElement>
-                <ui:VisualElement name="BottomPanel" class="bottom-panel" style="flex-grow: 0; flex-shrink: 0; height: 10%; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-bottom-left-radius: 12px;">
-                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLessonButton" class="button-bottombar" style="display: none; visibility: visible;" />
-                    <ui:Button text="Vorherige Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevTaskButton" class="button-bottombar" style="display: flex; visibility: visible;" />
-                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLessonButton" class="button button-bottom-panel button-bottombar" style="display: none;" />
-                    <ui:Button text="Nächste Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextTaskButton" class="button button-bottom-panel button-bottombar" />
-                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorialButton" class="button button-bottom-panel button-bottombar" style="display: none;" />
+                <ui:VisualElement name="BottomPanel" class="bottom-panel" >
+                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevLessonButton" class="button-bottombar lesson__bottom-panel__prev"  />
+                    <ui:Button text="Vorherige Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PrevTaskButton" class="button-bottombar lesson__bottom-panel__prev"  />
+                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextLessonButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next"/>
+                    <ui:Button text="Nächste Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NextTaskButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next" />
+                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="EndTutorialButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="Sidepanel" class="side-panel">
-                <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; height: 10%; border-bottom-color: rgb(255, 255, 255); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
+                <ui:VisualElement  name="SidePanelContent"/>
                 <ui:Label tabindex="-1" text="Status:" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title" />
-                <ui:VisualElement style="flex-grow: 1;">
-                    <ui:Label tabindex="-1" text="abgeschlossen" parse-escape-sequences="true" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255);" />
+                <ui:VisualElement class="lesson__task_flex">
+                    <ui:Label tabindex="-1" text="abgeschlossen" parse-escape-sequences="true" display-tooltip-when-elided="true"  />
                 </ui:VisualElement>
                 <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsOverviewButton" class="button button-bottom-panel" />
             </ui:VisualElement>

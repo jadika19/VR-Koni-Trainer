@@ -13,9 +13,11 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
         private Button registerButton, togglePasswordVisibilityButton, togglePasswordRepeatVisibilityButton;
         private TextField usernameTextField, passwordTextField, passwordRepeatTextField;
+        private Toggle dsgvoToggle;
         private Label errorLabel;
         
-        private Label  linkToLoginScreenLabel;
+        private Label showPrivacyPolicyLabel;
+        private Label linkToLoginScreenLabel;
         
         private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "UsernamePlaceholder" };
         private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "PasswordPlaceholder" };
@@ -23,6 +25,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         
         private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "EmptyFieldsError" };
         private readonly LocalizedString passwordNotMatchingError = new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "RegisterErrorPasswordNotMatching" };
+        private readonly LocalizedString dsgvoNotAcceptedError = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "RegisterErrorDSGVONotAccepted" };
         private readonly LocalizedString userAlreadyExistsError = new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "RegisterErrorUserAlreadyExists" };
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -33,9 +36,11 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             usernameTextField = rootElement.Q<TextField>("UsernameTextField");
             passwordTextField = rootElement.Q<TextField>("PasswordTextField");
             passwordRepeatTextField = rootElement.Q<TextField>("PasswordRepeatTextField");
+            dsgvoToggle = rootElement.Q<Toggle>("DSGVOToggle");
             errorLabel = rootElement.Q<Label>("ErrorLabel");
             togglePasswordVisibilityButton = rootElement.Q<Button>("TogglePasswordVisibilityButton");
             togglePasswordRepeatVisibilityButton = rootElement.Q<Button>("TogglePasswordRepeatVisibilityButton");
+            showPrivacyPolicyLabel = rootElement.Q<Label>("ShowPrivacyPolicyLabel");
             linkToLoginScreenLabel = rootElement.Q<Label>("LinkToLoginScreenLabel");
             ResetViewSelections();
         }
@@ -55,6 +60,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             passwordRepeatTextField.RegisterCallback<FocusOutEvent>(OnPasswordRepeatFocusOut);
             
             //Register Click event for Label
+            showPrivacyPolicyLabel.RegisterCallback<ClickEvent>(ShowPrivacyPolicyScreen);
             linkToLoginScreenLabel.RegisterCallback<ClickEvent>(ShowLoginScreen);
             
             // Subscribe to locale change
@@ -66,6 +72,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             registerButton.clicked -= Register;
             togglePasswordVisibilityButton.clicked -= TogglePasswordVisibility;
             togglePasswordRepeatVisibilityButton.clicked -= TogglePasswordRepeatVisibility;
+            dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
             
             //Unregister focus events for placeholders
             usernameTextField.UnregisterCallback<FocusInEvent>(OnUsernameFocusIn);
@@ -76,6 +83,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             passwordRepeatTextField.UnregisterCallback<FocusOutEvent>(OnPasswordRepeatFocusOut);
             
             //Unregister Click event for label
+            showPrivacyPolicyLabel.UnregisterCallback<ClickEvent>(ShowPrivacyPolicyScreen);
             linkToLoginScreenLabel.UnregisterCallback<ClickEvent>(ShowLoginScreen);
             
             // Subscribe to locale change
@@ -110,8 +118,29 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private void TogglePasswordVisibility() => passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
         private void TogglePasswordRepeatVisibility() => passwordRepeatTextField.TogglePasswordVisibility(togglePasswordRepeatVisibilityButton);
 
+        private void UpdateBorderColor(ChangeEvent<bool> evt)
+        {
+            dsgvoToggle.RemoveFromClassList("dsgvo-toggle-error-state");
+            if (!evt.newValue)
+            {
+                dsgvoToggle.AddToClassList("dsgvo-toggle-error-state");
+            }
+        }
+        
         private void Register()
         {
+            //Unset border color for the dsgvo toggle
+            dsgvoToggle.RemoveFromClassList("dsgvo-toggle-error-state");
+            dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
+            if (dsgvoToggle.value == false)
+            {
+                dsgvoToggle.RegisterValueChangedCallback(UpdateBorderColor);
+                
+                dsgvoToggle.AddToClassList("dsgvo-toggle-error-state");
+                errorLabel.text = dsgvoNotAcceptedError.GetLocalizedString();
+                errorLabel.SetIsVisible(true);
+                return;
+            }
             if (string.Equals(passwordTextField.value, passwordPlaceholder.GetLocalizedString()) || string.Equals(usernameTextField.value, usernamePlaceholder.GetLocalizedString()))
             {
                 errorLabel.text = emptyFieldsError.GetLocalizedString();
@@ -222,7 +251,13 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
                 textField.value = string.Empty;
             }
         }
-
+        
+        /// Handles the event to display the Privacy Policy.
+        private void ShowPrivacyPolicyScreen(ClickEvent evt)
+        {
+            LoginRegisterScreenManager.PrivacyPolicyIsOpen?.Invoke(true);
+        }
+        
         /// Handles the event to display the Login screen.
         private void ShowLoginScreen(ClickEvent evt)
         {
