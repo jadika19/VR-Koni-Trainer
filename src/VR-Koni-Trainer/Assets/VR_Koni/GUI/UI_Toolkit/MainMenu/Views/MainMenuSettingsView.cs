@@ -18,6 +18,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private Slider volumeSlider;
         private AudioSourceFade volumeTestPlayer;
         private DropdownField languageSelector;
+        private Button leftHandedButton;
+        private Button rightHandedButton;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -28,6 +30,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             languageSelector = rootElement.Q<DropdownField>("LanguageDropdownSelector");
             languageSelector.choices = LocalizationSettings.AvailableLocales.Locales.Select(x => x.LocaleName).ToList();
             languageSelector.value = LocalizationSettings.SelectedLocale.LocaleName;
+            
+            leftHandedButton = rootElement.Q<Button>("LeftHandedButton");
+            rightHandedButton = rootElement.Q<Button>("RightHandedButton");
+            
+            // initialize the handedness buttons
+            if (DataManager.Instance.CurrentUser == null) return;
+            bool isRightHanded = DataManager.Instance.CurrentUser.Preferences.Handedness;
+            UpdateHandednessUI(isRightHanded);
         }
 
         public void SubscribeToEvents()
@@ -40,6 +50,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             volumeSlider.Q("unity-drag-container").RegisterCallback<MouseUpEvent>(VolumeSliderMouseUp);
 
             languageSelector.RegisterValueChangedCallback(LanguageSelectorChanged);
+
+            leftHandedButton.RegisterCallback<ClickEvent>(evt => HandednessButtonClicked(false));
+            rightHandedButton.RegisterCallback<ClickEvent>(evt => HandednessButtonClicked(true));
         }
 
         public void UnsubscribeFromEvents()
@@ -49,6 +62,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             volumeSlider.Q("unity-drag-container").UnregisterCallback<MouseUpEvent>(VolumeSliderMouseUp);
 
             languageSelector.UnregisterValueChangedCallback(LanguageSelectorChanged);
+            
+            leftHandedButton.UnregisterCallback<ClickEvent>(evt => HandednessButtonClicked(false));
+            rightHandedButton.UnregisterCallback<ClickEvent>(evt => HandednessButtonClicked(true));
         }
 
         public void ResetViewSelections()
@@ -94,6 +110,39 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredLanguage = culture.Identifier.Code;
             DataManager.Instance.WriteOrUpdateUserPreferences();
+        }
+        
+        private void HandednessButtonClicked(bool isRightHanded)
+        {
+            UpdateHandednessUI(isRightHanded);
+
+            if (DataManager.Instance.CurrentUser == null)
+            {
+                Debug.Log("Failed update User Preferences. No current User");
+                return;
+            }
+
+            // update the handedness in the user preferences
+            DataManager.Instance.CurrentUser.Preferences.Handedness = isRightHanded;
+
+            if (DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
+            {
+                Debug.Log("Failed to update DB. No User preference update for guests");
+                return;
+            }
+            
+            DataManager.Instance.WriteOrUpdateUserPreferences();
+        }
+
+        private void UpdateHandednessUI(bool isRightHanded)
+        {
+            leftHandedButton.RemoveFromClassList("selected");
+            rightHandedButton.RemoveFromClassList("selected");
+
+            if (isRightHanded)
+                rightHandedButton.AddToClassList("selected");
+            else
+                leftHandedButton.AddToClassList("selected");
         }
     }
 }

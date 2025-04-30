@@ -26,5 +26,26 @@
             </ui:VisualElement>
             <ui:DropdownField name="LanguageDropdownSelector"/>
         </ui:VisualElement>
+        <ui:VisualElement name="HandednessSelectorRow" class="row">
+            <ui:VisualElement name="HandednessSelectorLabelContainer">
+                <ui:Label name="HandednessLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewHandednessLabelText" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="HandednessButtonGroup" class="horizontal-toggle-group">
+                <ui:Button name="LeftHandedButton" class="button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewLeftHandedText" />
+                    </Bindings>
+                </ui:Button>
+                <ui:Button name="RightHandedButton" class="button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewRightHandedText" />
+                    </Bindings>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

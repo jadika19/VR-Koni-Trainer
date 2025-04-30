@@ -1020,7 +1020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 330004acdc682a040917de626d5b4cb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentWireDepth: 0
+  CurrentWireDepth: 0
   contactFizzleSound: {fileID: 3933499685953868525}
   activeSlingSound: {fileID: 3261804861659198929}
   _wirePointTransforms:
@@ -1057,6 +1057,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7f8045c2c5dc204dbdb61984cdfa2a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  collisionHapticDuration: 0.1
+  collisionHapticAmplitude: 0.5
   ObjectToHit: koniUVEdited
   CancerTissueThresholdColor: {r: 0.95, g: 0.95, b: 0.95, a: 1}
   DefaultNoHitColor: {r: 0, g: 0, b: 0, a: 1}

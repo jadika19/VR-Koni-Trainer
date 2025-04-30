@@ -1,0 +1,84 @@
+using UnityEngine;
+using VR_Koni.UserData;
+
+namespace VR_Koni.OperationRoom
+{
+    /// <summary>
+    /// a handler to perform mirroring based on the handedness preference provided by the DataManager and Currentclient.
+    /// The initial transformation of a gameobject is mirrored. As a default the initial transformation should be on
+    /// the righthand side
+    /// </summary>
+    public class HandednessHandler : MonoBehaviour
+    {   
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        public Transform mirrorTransform;
+        public bool scaleMirror = true;
+        public bool rotateMirror = false;
+        private bool handedness = true;
+        
+        /// <summary>
+        /// calculate the bounds of a given transformation
+        /// </summary>
+        /// <param name="root">the transformation which bounds should be calculated</param>
+        /// <returns>the bounds of a transformation</returns>
+        private Bounds CalculateBounds(Transform root)
+        {
+            Renderer[] renderers = root.GetComponentsInChildren<Renderer>();
+            if (renderers.Length == 0)
+                return new Bounds(root.position, Vector3.zero);
+
+            Bounds bounds = renderers[0].bounds;
+            foreach (Renderer r in renderers)
+            {
+                bounds.Encapsulate(r.bounds);
+            }
+            return bounds;
+        }
+
+        private void Awake()
+        {
+            
+            if (DataManager.Instance.CurrentUser == null)
+                return;
+        
+            handedness = DataManager.Instance.CurrentUser.Preferences.Handedness;
+
+            if (handedness) return;
+            
+            if (mirrorTransform == null)
+            {
+                Debug.LogError("mirrorTransform ist nicht gesetzt!");
+                return;
+            }
+
+            // Calculate the middlepoint of the z-axis of the gameobject
+            Bounds bounds = CalculateBounds(mirrorTransform);
+            float centerZ = bounds.center.z;
+
+            // current position
+            Vector3 pos = transform.position;
+
+            // mirror on z-axis
+            float distanceToCenterZ = pos.z - centerZ;
+            pos.z = centerZ - distanceToCenterZ;
+
+            transform.position = pos;
+            
+            if(rotateMirror)
+            {
+                Vector3 forward = transform.forward;
+                forward.z *= -1;
+                transform.rotation = Quaternion.LookRotation(forward, transform.up);
+            }
+            
+            if(scaleMirror){            // mirror scale on z-axis
+                Vector3 scale = transform.localScale;
+                scale.z *= -1;  
+                transform.localScale = scale;}
+        }
+        
+    
+    }
+    
+    
+}

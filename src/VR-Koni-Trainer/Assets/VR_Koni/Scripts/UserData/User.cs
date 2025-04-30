@@ -75,7 +75,7 @@ namespace VR_Koni.UserData
         /// </summary>
         public static User CreateGuest()
         {
-            UserPreferences guestPreferences = new UserPreferences(1.0f, "en", 0.0f, 0.0f, 0);
+            UserPreferences guestPreferences = new UserPreferences(1.0f, "en", true, 0.0f, 0.0f, 0);
             return new User(
                             "Guest",
                             "Guest",
