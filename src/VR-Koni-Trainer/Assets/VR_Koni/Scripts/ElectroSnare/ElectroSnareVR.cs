@@ -1,10 +1,17 @@
 // ReSharper disable All
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Inputs;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using VR_Koni.Audio;
 using VR_Koni.UserData;
 using Color = UnityEngine.Color;
+using Range = UnityEngine.RangeAttribute;
 
 namespace VR_Koni.ElectroSnare
 {
@@ -26,6 +33,12 @@ namespace VR_Koni.ElectroSnare
         // ===== ===== =====
 
         // ===== Serialized Fields =====
+        
+        [Header("Collision Haptic Feedback")]
+        [Range(0.0f, 1.0f)]
+        public float collisionHapticDuration = 0.1f;
+        [Range(0.0f, 1.0f)]
+        public float collisionHapticAmplitude = 0.5f;
 
         [Header("Name of Koni Object")]
         [Tooltip("Use this to decide wich object the Elektroschlinge should interact with")]
@@ -198,6 +211,9 @@ namespace VR_Koni.ElectroSnare
         // TODO: public is not pretty, should be private. But other script nees it and access it again is more performant
         private RenderTexture textureToColor = null;
         private Texture2D textureToRead = null;
+        
+        // interactor object depending which controller is holding the surgery tool
+        private IXRSelectInteractor interactor;
 
         //
         public Material canvasMaterial;
@@ -280,6 +296,14 @@ namespace VR_Koni.ElectroSnare
             mRigidbody.MovePosition(mRigidbody.position);
             mRigidbody.MoveRotation(mRigidbody.rotation);
             mRigidbody.isKinematic = true;
+        }
+
+        private void OnTriggerStay(Collider otherCollider)
+        {
+            if (otherCollider.transform.name != ObjectToHit)
+            {
+                TriggerHapticFeedbackOnSelectedController();
+            }
         }
 
         /// <summary>
@@ -1016,9 +1040,45 @@ namespace VR_Koni.ElectroSnare
             return 0;
         }
 
+        private void TriggerHapticFeedbackOnSelectedController()
+        {
+            var interactorHapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
+            interactorHapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
+        }
+
+        private void OnEnable()
+        {
+            XRGrabInteractable grabInteractable = GetComponent<XRGrabInteractable>();
+            
+            if (grabInteractable != null)
+            {
+                grabInteractable.selectEntered.AddListener(OnSelectEntered);
+                grabInteractable.selectExited.AddListener(OnSelectExited);
+            }
+        }
+
         private void OnDisable()
         {
+            XRGrabInteractable grabInteractable = GetComponent<XRGrabInteractable>();
+            
+            if (grabInteractable != null)
+            {
+                grabInteractable.selectEntered.RemoveListener(OnSelectEntered);
+                grabInteractable.selectExited.RemoveListener(OnSelectExited);
+            }
+        }
 
+        private void OnSelectEntered(SelectEnterEventArgs args)
+        {
+            if (args.interactorObject != null)
+            {
+                interactor = args.interactorObject;
+            }
+        }
+
+        private void OnSelectExited(SelectExitEventArgs args)
+        {
+            interactor = null;
         }
     }
 }
