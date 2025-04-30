@@ -3530,7 +3530,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f62d58364c748ca43a9bac900ebfa4c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  zoomAdjustment: {fileID: 1417956473}
 --- !u!1001 &1252398121
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6439,6 +6438,10 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4918780521900723604, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2064165556}
     - targetCorrespondingSourceObject: {fileID: 4851332561623145541, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
       insertIndex: -1
@@ -6462,6 +6465,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 330004acdc682a040917de626d5b4cb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2064165556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064165554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mirrorTransform: {fileID: 1775751137}
+  scaleMirror: 0
+  rotateMirror: 1
 --- !u!1 &2096270795 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6542832918330174697, guid: a362b9dfb3ad9c24092ee68bf905cacb,

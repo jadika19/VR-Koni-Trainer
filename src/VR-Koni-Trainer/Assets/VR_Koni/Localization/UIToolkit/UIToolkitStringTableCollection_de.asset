@@ -38,6 +38,18 @@ MonoBehaviour:
     m_Localized: Sprache
     m_Metadata:
       m_Items: []
+  - m_Id: 6149532114945
+    m_Localized: "H\xE4ndigkeit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114946
+    m_Localized: "Rechts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114947
+    m_Localized: "Links"
+    m_Metadata:
+      m_Items: []
   - m_Id: 1484068242677760
     m_Localized: Tiefe
     m_Metadata:

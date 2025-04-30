@@ -35,6 +35,18 @@ MonoBehaviour:
     m_Key: MainMenuSettingsViewLanguageLabelText
     m_Metadata:
       m_Items: []
+  - m_Id: 6149532114945
+    m_Key: MainMenuSettingsViewHandednessLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114946
+    m_Key: MainMenuSettingsViewRightHandedText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114947
+    m_Key: MainMenuSettingsViewLeftHandedText
+    m_Metadata:
+      m_Items: []
   - m_Id: 1484068242677760
     m_Key: MainMenuStatisticsGraphsSubViewDepthGraphTitle
     m_Metadata:

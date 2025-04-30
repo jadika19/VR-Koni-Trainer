@@ -17,9 +17,10 @@ CREATE TABLE IF NOT EXISTS user (
 
 -- Create Table User Preferences
 CREATE TABLE IF NOT EXISTS user_preferences (
-    username       VARCHAR(512)    PRIMARY KEY, 
-    language       VARCHAR(50)     DEFAULT 'en', 
-    volume         REAL            DEFAULT 1.0, 
+    username    VARCHAR(512)    PRIMARY KEY, 
+    language    VARCHAR(50)     DEFAULT 'en', 
+    volume      REAL            DEFAULT 1.0, 
+    handedness  BOOLEAN         DEFAULT 1,  -- 0: left / 1: right
     patient_height REAL            DEFAULT 0.0,
     person_height  REAL            DEFAULT 0.0,
     magnifier_zoom INTEGER         DEFAULT 0,

@@ -163,8 +163,8 @@ namespace VR_Koni.UserData
                 }
 
                 const string PREF_INSERT_QUERY = @"
-            INSERT INTO user_preferences (username, language, volume)
-            VALUES (@username, @language, @volume);
+            INSERT INTO user_preferences (username, language, volume, handedness)
+            VALUES (@username, @language, @volume, @handedness);
         ";
 
                 using (IDbCommand cmd = con.CreateCommand())
@@ -173,6 +173,7 @@ namespace VR_Koni.UserData
                     cmd.Parameters.Add(CreateParameter(cmd, "@username", new SecureString(username)));
                     cmd.Parameters.Add(CreateParameter(cmd, "@language", "en"));
                     cmd.Parameters.Add(CreateParameter(cmd, "@volume", 1.0));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@handedness", true));
 
                     cmd.ExecuteNonQuery();
                 }
@@ -224,13 +225,14 @@ namespace VR_Koni.UserData
                     if (loginSuccess)
                     {
                         IDataReader preferencesResult = ExecuteQuery(con, $@"
-                            SELECT language, volume, patient_height, person_height, magnifier_zoom
+                            SELECT language, volume, handedness, patient_height, person_height, magnifier_zoom
                             FROM user_preferences
                             WHERE user_preferences.username = '{new SecureString(username)}';
                         ");
                         
                         string preferredLanguage = "en";
                         float preferredVolume = 1.0f;
+                        bool handedness = true;
                         float patientHeight = 0.0f;
                         float personHeight = 0.0f;
                         int magnifierZoom = 0;
@@ -239,15 +241,16 @@ namespace VR_Koni.UserData
                         {
                             preferredLanguage = preferencesResult.GetString(0);
                             preferredVolume = preferencesResult.GetFloat(1);
-                            patientHeight = preferencesResult.GetFloat(2);
-                            personHeight = preferencesResult.GetFloat(3);
-                            magnifierZoom = preferencesResult.GetInt32(4);
+                            handedness = preferencesResult.GetBoolean(2);
+                            patientHeight = preferencesResult.GetFloat(3);
+                            personHeight = preferencesResult.GetFloat(4);
+                            magnifierZoom = preferencesResult.GetInt32(5);
                         }
                         else
                         {
                             Debug.LogWarning($"Preferences not found for user {username}. Using defaults.");
                         }
-                        UserPreferences preferences = new UserPreferences(preferredVolume, preferredLanguage, patientHeight, personHeight,  magnifierZoom);
+                        UserPreferences preferences = new UserPreferences(preferredVolume, preferredLanguage, handedness, patientHeight, personHeight,  magnifierZoom);
                         CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay, userPreference: preferences);
                         TryLoadCurrentUserSurgeries();
                         UpdatePreferencesInGame(preferences);
@@ -556,6 +559,7 @@ namespace VR_Koni.UserData
                 UPDATE user_preferences
                 SET language = @language,
                     volume = @volume,
+                    handedness = @handedness,
                     patient_height = @patient_height,
                     person_height = @person_height, 
                     magnifier_zoom = @magnifier_zoom
@@ -568,6 +572,8 @@ namespace VR_Koni.UserData
                                                                  CurrentUser.Preferences.PreferredLanguage));
                         updateCmd.Parameters.Add(CreateParameter(updateCmd, "@volume",
                                                                  CurrentUser.Preferences.PreferredVolume));
+                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@handedness",
+                                                                 CurrentUser.Preferences.Handedness));
                         updateCmd.Parameters.Add(CreateParameter(updateCmd, "@patient_height",
                                                                  CurrentUser.Preferences.PatientHeight));
                         updateCmd.Parameters.Add(CreateParameter(updateCmd, "@person_height",
@@ -583,8 +589,8 @@ namespace VR_Koni.UserData
                     else
                     {
                         const string INSERT_QUERY = @"
-                INSERT INTO user_preferences (username, language, volume, patient_height, person_height, magnifier_zoom)
-                VALUES (@username, @language, @volume, @patient_height, @person_height, @magnifier_zoom";
+                 INSERT INTO user_preferences (username, language, volume, handedness, patient_height, person_height, magnifier_zoom)
+                 VALUES (@username, @language, @volume, @handedness, @patient_height, @person_height, @magnifier_zoom";
 
                         using IDbCommand insertCmd = con.CreateCommand();
                         insertCmd.CommandText = INSERT_QUERY;
@@ -593,6 +599,8 @@ namespace VR_Koni.UserData
                                                                  CurrentUser.Preferences.PreferredLanguage));
                         insertCmd.Parameters.Add(CreateParameter(insertCmd, "@volume",
                                                                  CurrentUser.Preferences.PreferredVolume));
+                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@handedness",
+                                                                 CurrentUser.Preferences.Handedness));
                         insertCmd.Parameters.Add(CreateParameter(insertCmd, "@patient_height",
                                                                  CurrentUser.Preferences.PatientHeight));
                         insertCmd.Parameters.Add(CreateParameter(insertCmd, "@person_height",
