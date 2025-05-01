@@ -8,6 +8,17 @@
     - VR Adriana, Benjo, Nika, Zsolt, Liutauras
     - 2d Till, Nicolas, Elian
 
+## 2025-05-07
+- 10:15 Arrival
+- 10:20 Spirnt Review
+- 10:50 Who worked with who?
+- 11:00 Retro
+- 11:55 Break
+- 12:10 Reduced Standup
+    - technical issues or problems
+- 12:25 Sprint Planning
+- 13:25 Outro
+
 ## 2025-04-30
 - planned and moderated by Anne and Till
 - 10:15 Arrival
