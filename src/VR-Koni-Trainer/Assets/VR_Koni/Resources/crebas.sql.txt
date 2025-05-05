@@ -38,6 +38,8 @@ CREATE TABLE IF NOT EXISTS surgery (
     volume          REAL            NOT NULL,
     numofcuts       INTEGER         NOT NULL,
     depthdata       BLOB            NOT NULL,
+    imagefront      VARCHAR(512),
+    imageprofile    VARCHAR(512),
     failureReasons  BLOB, 
     surgeryRecordingID INTEGER,
     CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE

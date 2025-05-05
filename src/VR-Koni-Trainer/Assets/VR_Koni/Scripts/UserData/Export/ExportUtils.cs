@@ -1,39 +1,39 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using MathNet.Numerics.Random;
 
 namespace VR_Koni.UserData.Export
 {
     public static class ExportUtils
     {
-        public static Dictionary<string,string> CreateEmojis(List<Surgery> surgeries)
-        {
-            string[] emojiAnimal = {
+        /// <summary>
+        /// Obfuscates Usernames using emojis and an increasing index.
+        /// Emojis are only used, if the Username is longer than 2 characters.
+        /// </summary>
+        /// <param name="surgeries">A list of surgeries which needs to be obfuscated.</param>
+        /// <returns>Dictionary that maps username to obfuscated username.</returns>
+        public static Dictionary<string,string> CreateEmojis(List<Surgery> surgeries) {
+            string[] animals = { //? should this ideally be named 動物?
                 "🐉", "🐱", "🐳", "🦀", "🦖", "🦋", "🐛", "🐜",
                 "🐝", "🐢", "🐶", "🦎", "🐍", "🦈", "🐚", "🦭",
-                "🦜", "🐧", "🦉", "🐦", "🐙", "🐙", "🦗", "🐞",
+                "🦜", "🐧", "🦉", "🐦", "🐙", "🦗", "🐞", "🐻",
             };
 
-            string[] emojiPlant = {
+            string[] fruits = {
                 "🌸", "💮", "🪷", "🏵️", "🌵", "🪻", "🌺", "🏝️",
                 "🗻", "🫛", "🍒", "🥥", "🥝", "🫐", "🍈", "🍍",
                 "🍊", "🫑", "🌽", "🥕", "🍏", "🌶️", "🍇", "🥑",
             };
 
-            System.Random random = new();
-            List<int> choices = new ();
             Dictionary<string, string> nameMap = new();
+            int counter = 0;
+            Random rand = new Random();
 
-            foreach(string n in surgeries.Select(x => x.Username).Distinct().ToList())
-            {
-                int animal, plant;
-                do
-                {
-                    animal = random.Next(0, 24);
-                    plant = random.Next(0, 24);
-                } while (choices.Contains(animal + plant * 2));
-                choices.Add(animal + plant * 2);
-
-                nameMap.Add(n, emojiPlant[plant] + emojiAnimal[animal]);
+            foreach(string n in surgeries.Select(x => x.Username).Distinct()) {
+                int first = (n.Length >= 2 ? n[0] : rand.Next()) % animals.Length;
+                int secnd = (n.Length >= 2 ? n[0] : rand.Next()) % fruits.Length;
+                nameMap.Add(n, fruits[first] + animals[secnd] + "#" + ++counter);
             }
 
             return nameMap;
