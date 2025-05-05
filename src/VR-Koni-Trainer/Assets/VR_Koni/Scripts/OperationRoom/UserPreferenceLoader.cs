@@ -27,14 +27,8 @@ namespace VR_Koni.OperationRoom
 
             foreach (GameObject player in PlayerArray)
             {
-                CharacterController charController = player.GetComponent<CharacterController>();
                 GameObject cameraOffset = player.GetNamedChild("Camera Offset");
                 XROrigin xrOrigin = player.GetComponent<XROrigin>();
-
-                charController.height += DataManager.Instance.CurrentUser.Preferences.PersonHeight;
-                charController.center = new Vector3(charController.center.x,
-                                                    charController.center.y - charController.height / 2,
-                                                    charController.center.z);
 
                 cameraOffset.transform.position = new Vector3(cameraOffset.transform.position.x,
                                                               cameraOffset.transform.position.y + 
