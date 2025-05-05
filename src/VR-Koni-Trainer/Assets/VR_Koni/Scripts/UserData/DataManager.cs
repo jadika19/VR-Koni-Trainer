@@ -291,12 +291,11 @@ namespace VR_Koni.UserData
             AudioListener.volume = (float)preferences.PreferredVolume;
         }
 
-        private List<Surgery> FetchSurgeriesForUser(User user, bool useDBName = false)
-        {
+        private List<Surgery> FetchSurgeriesForUser(User user, bool useDBName = false) {
             string query = $@"
                 SELECT {Surgery.SQLHeader()}
                 FROM surgery
-                WHERE surgery.username = '{user.Clearname}'
+                WHERE surgery.username = '{user.Username}'
                 ORDER BY operationdate ASC;
             ";
             List<Surgery> surgeryList = new();
@@ -304,43 +303,40 @@ namespace VR_Koni.UserData
             IDbConnection con = OpenConnection();
             IDataReader result = ExecuteQuery(con, query);
 
-            while (result.Read())
-            {
-                //"surgeryid, username, operationdate, depth, lletz, contacttime, operationtime, volume, numofcuts, depthdata, failureReasons, surgeryRecordingID"
-                string name = useDBName ? result.GetString(1) : CurrentUser?.Clearname;
+            while (result.Read()) {
                 surgeryList.Add(new Surgery(
-                                            surgeryId: result.GetInt16(0),
-                                            username: name,
-                                            operationDate: DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture),
-                                            depthInMM: result.GetFloat(3),
-                                            lletz: result.GetInt32(4),
-                                            contactTime: result.GetFloat(5),
-                                            operationTime: result.GetFloat(6),
-                                            volume: result.GetFloat(7),
-                                            numOfCuts: result.GetInt16(8),
-                                            depthdata: result.GetString(9),
-                                            failureReasons: result.GetString(10),
-                                            surgeryRecordingID: result.GetInt32(11)
-                                           ));
+                    surgeryId: result.GetInt16(0),
+                    username: result.GetString(1),
+                    operationDate: DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture),
+                    depthInMM: result.GetFloat(3),
+                    lletz: result.GetInt32(4),
+                    contactTime: result.GetFloat(5),
+                    operationTime: result.GetFloat(6),
+                    volume: result.GetFloat(7),
+                    numOfCuts: result.GetInt16(8),
+                    depthdata: result.GetString(9),
+                    failureReasons: result.GetString(10),
+                    surgeryRecordingID: result.GetInt32(11)
+                ));
             }
 
             CloseConnection(con);
             return surgeryList;
         }
-        private List<User> FetchAllUsersNoPW()
-        {
-            List<User> users = new List<User>();
+
+
+        private List<User> FetchAllUsersNoPW() {
+            List<User> tempUsers = new List<User>();
             string query = "SELECT username, privilege, has_seen_overlay FROM user ORDER BY username";
             IDbConnection connection = OpenConnection();
             IDataReader result = ExecuteQuery(connection, query);
 
-            while (result.Read())
-            {
-                User newUser = new User(result.GetString(0), "****", result.GetInt32(1), hasSeenOverlay: result.GetBoolean(2));
-                users.Add(newUser);
+            while (result.Read()) {
+                User tempUser = new User(result.GetString(0));
+                tempUsers.Add(tempUser);
             }
             CloseConnection(connection);
-            return users;
+            return tempUsers;
         }
 
         /// <summary>
@@ -357,8 +353,7 @@ namespace VR_Koni.UserData
             List<List<Surgery>> result = new();
             List<User> allUsers = FetchAllUsersNoPW();
 
-            foreach (User user in allUsers)
-            {
+            foreach (User user in allUsers) {
                 result.Add(FetchSurgeriesForUser(user));
             }
             return result;

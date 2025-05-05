@@ -69,6 +69,18 @@ namespace VR_Koni.UserData
             Preferences = userPreference ?? new UserPreferences();
         }
 
+        public User(string username)
+        {
+            Privileges = UserPrivileges.Guest;
+            Username = new SecureString(username, true);
+            Clearname = "temp user";
+            UserPassword = new SecureString("****", true);
+            Surgeries = new List<Surgery>();
+            NeedsUpdate = false;
+            HasSeenOverlay = true;
+            Preferences = new UserPreferences();
+        }
+
 
         /// <summary>
         /// <c>Guest</c> creates a new User with Guest-role.
@@ -92,7 +104,7 @@ namespace VR_Koni.UserData
             //TODO: encrypted username
             if (Privileges != UserPrivileges.Guest)
             {
-                surgery.Username = Clearname;
+                surgery.Username = Username.ToString();
                 Surgeries.Add(surgery);
             }
         }
