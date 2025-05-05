@@ -32,13 +32,7 @@ namespace VR_Koni.GUI.HeightAdjustment
                 Vector3 dirVec = direction == "up" ? Vector3.up : Vector3.down;
                 if (tagToMove == "Player")
                 {
-                    CharacterController charController = obj.GetComponent<CharacterController>();
                     GameObject cameraOffset = obj.GetNamedChild("Camera Offset");
-
-                    charController.height += (speed * Time.deltaTime * 1);
-                    charController.center = new Vector3(charController.center.x,
-                                                        charController.center.y - charController.height / 2,
-                                                        charController.center.z);
                     cameraOffset.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
                 }
                 else
