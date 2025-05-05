@@ -9,10 +9,10 @@ namespace VR_Koni.GUI.Results
     public class ResultMenu : FadingMenu
     {
         [SerializeField] private ResultVictoryMenu resultsVictory;
-        [SerializeField] private ResultLooseMenu resultsLoose;
+        [SerializeField] private ResultLoseMenu resultsLose;
 
-        [SerializeField] private Button buttonRepeatOperation;
-        [SerializeField] private Button buttonBackToMenu;
+        [SerializeField] private Button[] repeatOperationButtons = new Button[2];
+        [SerializeField] private Button[] backToMenuButtons = new Button[2];
 
         [SerializeField] private OperationRecorder operationRecorder;
         [SerializeField] private CutOutGenerator cutOutGenerator;
@@ -22,14 +22,26 @@ namespace VR_Koni.GUI.Results
         private void Start()
         {
             HideMenu(true);
-            buttonRepeatOperation.onClick.AddListener(GameManager.RestartOperation);
-            buttonBackToMenu.onClick.AddListener(ApplicationManager.SwitchToMainMenu);
+            BindButtons();
+        }
+
+        private void BindButtons()
+        {
+            foreach (Button button in repeatOperationButtons)
+            {
+                button.onClick.AddListener(GameManager.RestartOperation);
+            }
+
+            foreach (Button button in backToMenuButtons)
+            {
+                button.onClick.AddListener(ApplicationManager.SwitchToMainMenu);
+            }
         }
 
         private void OnOperationDone(SurgeryRecording surgeryRecording)
         {
             ShowMenu();
-            resultsLoose.HideMenu(true);
+            resultsLose.HideMenu(true);
             resultsVictory.ShowMenu();
             surgeryRecording.OnCalculationDone += DisplaySurgeryData;
         }
@@ -77,12 +89,12 @@ namespace VR_Koni.GUI.Results
             switch (newState)
             {
                 case GameManager.GameState.Victory:
-                    resultsLoose.HideMenu(true);
+                    resultsLose.HideMenu(true);
                     resultsVictory.ShowMenu();
                     return;
                 case GameManager.GameState.Loose:
                     resultsVictory.HideMenu(true);
-                    resultsLoose.ShowMenu();
+                    resultsLose.ShowMenu();
                     return;
                 default:
                     throw new ArgumentException($"{nameof(newState)} was not of type Victory or Loose");

@@ -4,7 +4,7 @@ using VR_Koni.OperationRoom;
 
 namespace VR_Koni.GUI.Results
 {
-    public class ResultLooseMenu : FadingMenu
+    public class ResultLoseMenu : FadingMenu
     {
         [SerializeField] private TextMeshProUGUI[] MistakeTitles = new TextMeshProUGUI[5];
         [SerializeField] private TextMeshProUGUI[] MistakeDescriptions = new TextMeshProUGUI[5];
