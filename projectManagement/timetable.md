@@ -16,7 +16,8 @@
 - 11:55 Break
 - 12:10 Reduced Standup
     - technical issues or problems
-- 12:25 Sprint Planning
+- 12:25 Fabian presents changes on main
+- 12:40 Sprint Planning
 - 13:25 Outro
 
 ## 2025-04-30
