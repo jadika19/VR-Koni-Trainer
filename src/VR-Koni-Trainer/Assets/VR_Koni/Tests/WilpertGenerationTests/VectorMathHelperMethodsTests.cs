@@ -193,12 +193,12 @@ namespace VR_Koni.Tests.WilpertGenerationTests
         [Test]
         public void TestUVToPixel()
         {
-            Assert.AreEqual(new Vector2(0, 0), UVToPixel(new Vector2(1, 1), 1, 1));
-            Assert.AreEqual(new Vector2(0, 0), UVToPixel(new Vector2(0, 0), 1, 1));
-            Assert.AreEqual(new Vector2(4, 7), UVToPixel(new Vector2(0.5f, 0.8f), 10, 10));
-            Assert.AreEqual(new Vector2(4, 15), UVToPixel(new Vector2(0.5f, 0.8f), 10, 20));
-            Assert.AreEqual(new Vector2(2, 15), UVToPixel(new Vector2(0.25f, 0.8f), 10, 20));
-            Assert.AreEqual(new Vector2(3, 15), UVToPixel(new Vector2(0.3f, 0.8f), 10, 20));
+            Assert.AreEqual((0, 0), UVToPixel(new Vector2(1, 1), 1, 1));
+            Assert.AreEqual((0, 0), UVToPixel(new Vector2(0, 0), 1, 1));
+            Assert.AreEqual((4, 7), UVToPixel(new Vector2(0.5f, 0.8f), 10, 10));
+            Assert.AreEqual((4, 15), UVToPixel(new Vector2(0.5f, 0.8f), 10, 20));
+            Assert.AreEqual((2, 15), UVToPixel(new Vector2(0.25f, 0.8f), 10, 20));
+            Assert.AreEqual((3, 15), UVToPixel(new Vector2(0.3f, 0.8f), 10, 20));
         }
 
         [Test]
@@ -300,13 +300,13 @@ namespace VR_Koni.Tests.WilpertGenerationTests
         [Test]
         public void TestIsOnLine()
         {
-            Assert.True(IsOnLine(new Vector2(0,0), new Vector2(1,0), new Vector2(0.5f,0)));
-            Assert.True(IsOnLine(new Vector2(1,1), new Vector2(2,1), new Vector2(1,1)));
-            Assert.True(IsOnLine(new Vector2(-1,1), new Vector2(2,1), new Vector2(2,1)));
-            Assert.True(IsOnLine(new Vector2(0,0), new Vector2(10,10), new Vector2(5,5)));
-            Assert.False(IsOnLine(new Vector2(1,1), new Vector2(2,1), new Vector2(1,2)));
-            Assert.False(IsOnLine(new Vector2(0,0), new Vector2(10,10), new Vector2(5,5.5f)));
-            Assert.False(IsOnLine(new Vector2(-4,0), new Vector2(10,10), new Vector2(5,5.5f)));
+            Assert.True(IsOnSegment2D(new Vector2(0,0), new Vector2(1,0), new Vector2(0.5f,0)));
+            Assert.True(IsOnSegment2D(new Vector2(1,1), new Vector2(2,1), new Vector2(1,1)));
+            Assert.True(IsOnSegment2D(new Vector2(-1,1), new Vector2(2,1), new Vector2(2,1)));
+            Assert.True(IsOnSegment2D(new Vector2(0,0), new Vector2(10,10), new Vector2(5,5)));
+            Assert.False(IsOnSegment2D(new Vector2(1,1), new Vector2(2,1), new Vector2(1,2)));
+            Assert.False(IsOnSegment2D(new Vector2(0,0), new Vector2(10,10), new Vector2(5,5.5f)));
+            Assert.False(IsOnSegment2D(new Vector2(-4,0), new Vector2(10,10), new Vector2(5,5.5f)));
         }
 
         [Test]
@@ -382,30 +382,30 @@ namespace VR_Koni.Tests.WilpertGenerationTests
             Vector2 g = new Vector2(-4, 6);
             Vector2 h = new Vector2(-4, 5);
             
-            Assert.True(CalcIntersectionPoint(new Vector2(-1,-1), new Vector2(1,1), new Vector2(0,1), new Vector2(0,-1), out intersectionPoint));
+            Assert.True(CalcIntersectionPoint2D(new Vector2(-1,-1), new Vector2(1,1), new Vector2(0,1), new Vector2(0,-1), out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
             
-            Assert.False(CalcIntersectionPoint(a,b,g,h,out intersectionPoint));
+            Assert.False(CalcIntersectionPoint2D(a,b,g,h,out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
             
-            Assert.True(CalcIntersectionPoint(d,c,e,f,out intersectionPoint));
+            Assert.True(CalcIntersectionPoint2D(d,c,e,f,out intersectionPoint));
             Assert.That(intersectionPoint.x, Is.EqualTo(-6.106856450636f).Within(0.01));
             Assert.That(intersectionPoint.y, Is.EqualTo(-5.8434130224107f).Within(0.01f));
             
-            Assert.True(CalcIntersectionPoint(a,b,e,f,out intersectionPoint));
+            Assert.True(CalcIntersectionPoint2D(a,b,e,f,out intersectionPoint));
             Assert.That(intersectionPoint.x, Is.EqualTo(3.3770781048957f).Within(0.01));
             Assert.That(intersectionPoint.y, Is.EqualTo(1.7593105468999f).Within(0.01f));
             
-            Assert.False(CalcIntersectionPoint(a,b,a,b,out intersectionPoint));
+            Assert.False(CalcIntersectionPoint2D(a,b,a,b,out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
             
-            Assert.False(CalcIntersectionPoint(new Vector2(0,0),new Vector2(0,3),new Vector2(0,-1),new Vector2(0,2),out intersectionPoint));
+            Assert.False(CalcIntersectionPoint2D(new Vector2(0,0),new Vector2(0,3),new Vector2(0,-1),new Vector2(0,2),out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
             
-            Assert.False(CalcIntersectionPoint(new Vector2(0,0),new Vector2(0,3),new Vector2(0,-1),new Vector2(0,3.4f),out intersectionPoint));
+            Assert.False(CalcIntersectionPoint2D(new Vector2(0,0),new Vector2(0,3),new Vector2(0,-1),new Vector2(0,3.4f),out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
             
-            Assert.False(CalcIntersectionPoint(new Vector2(0,0),new Vector2(0,1),new Vector2(0,0),new Vector2(1,0), out intersectionPoint));
+            Assert.False(CalcIntersectionPoint2D(new Vector2(0,0),new Vector2(0,1),new Vector2(0,0),new Vector2(1,0), out intersectionPoint));
             Assert.AreEqual(intersectionPoint, new Vector2(0,0));
         }
 
@@ -557,35 +557,34 @@ namespace VR_Koni.Tests.WilpertGenerationTests
         }
 
         [Test]
-        public void TestIsIntersecting()
+        public void TestPolygonIntersectsItself()
         {
-            
-            Assert.False(IsIntersecting(new List<Vector2>()
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
             {
                 new Vector2(0,0),
                 new Vector2(0,0),
                 new Vector2(0,0)
             }));
-            Assert.False(IsIntersecting(new List<Vector2>()
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
             {
                 new Vector2(0,0),
                 new Vector2(0,2),
                 new Vector2(0,0)
             }));
-            Assert.False(IsIntersecting(new List<Vector2>()
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
             {
                 new Vector2(0,0),
                 new Vector2(0,2),
                 new Vector2(2,0),
                 new Vector2(1,1)
             }));
-            Assert.False(IsIntersecting(new List<Vector2>()
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
             {
                 new Vector2(-2,0),
                 new Vector2(-4,-2),
                 new Vector2(-4,2)
             }));
-            Assert.True(IsIntersecting(new List<Vector2>()
+            Assert.True(PolygonIntersectsItself(new List<Vector2>
             {
                 new Vector2(5,0),
                 new Vector2(5,3),
@@ -593,7 +592,7 @@ namespace VR_Koni.Tests.WilpertGenerationTests
                 new Vector2(4,2),
                 new Vector2(6,1)
             }));
-            Assert.True(IsIntersecting(new List<Vector2>()
+            Assert.True(PolygonIntersectsItself(new List<Vector2>
             {
                 new Vector2(2,-2),
                 new Vector2(0,-6),
@@ -603,6 +602,134 @@ namespace VR_Koni.Tests.WilpertGenerationTests
                 new Vector2(-3,-6),
                 new Vector2(-2,-2)
             }));
+        }
+
+        [Test]
+        public void TestPolygonIntersectsItselfWithParameters()
+        {
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
+            {
+                new(0, 0),
+                new(0, 0),
+                new(0, 0)
+            }, out List<Vector2> intersectionPoints, out List<(int, int)> indicesOfIntersectingEdges));
+            Assert.AreEqual(0, intersectionPoints.Count);
+            Assert.AreEqual(0, indicesOfIntersectingEdges.Count);
+
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
+            {
+                new(0, 0),
+                new(0, 2),
+                new(0, 0)
+            }, out intersectionPoints, out indicesOfIntersectingEdges));
+            Assert.AreEqual(0, intersectionPoints.Count);
+            Assert.AreEqual(0, indicesOfIntersectingEdges.Count);
+
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
+            {
+                new(0, 0),
+                new(0, 2),
+                new(2, 0),
+                new(1, 1)
+            }, out intersectionPoints, out indicesOfIntersectingEdges));
+            Assert.AreEqual(0, intersectionPoints.Count);
+            Assert.AreEqual(0, indicesOfIntersectingEdges.Count);
+
+            Assert.False(PolygonIntersectsItself(new List<Vector2>
+            {
+                new(-2, 0),
+                new(-4, -2),
+                new(-4, 2)
+            }, out intersectionPoints, out indicesOfIntersectingEdges));
+            Assert.AreEqual(0, intersectionPoints.Count);
+            Assert.AreEqual(0, indicesOfIntersectingEdges.Count);
+
+            Assert.True(PolygonIntersectsItself(new List<Vector2>
+            {
+                new(5, 0),
+                new(5, 3),
+                new(7, 2),
+                new(4, 2),
+                new(6, 1)
+            }, out intersectionPoints, out indicesOfIntersectingEdges));
+            Assert.AreEqual(2, intersectionPoints.Count);
+            Assert.AreEqual(2, indicesOfIntersectingEdges.Count);
+            Assert.AreEqual((0, 2), indicesOfIntersectingEdges[0]);
+            Assert.AreEqual(new Vector2(5, 2), intersectionPoints[0]);
+            Assert.AreEqual((0, 3), indicesOfIntersectingEdges[1]);
+            Assert.AreEqual(new Vector2(5, 1.5f), intersectionPoints[1]);
+
+            Assert.True(PolygonIntersectsItself(new List<Vector2>
+            {
+                new(2, -2),
+                new(0, -6),
+                new(-2, -6),
+                new(-1, -5.5f),
+                new(-2, -7),
+                new(-3, -6),
+                new(-2, -2)
+            }, out intersectionPoints, out indicesOfIntersectingEdges));
+            Assert.AreEqual(1, intersectionPoints.Count);
+            Assert.AreEqual(1, indicesOfIntersectingEdges.Count);
+            Assert.AreEqual((1, 3), indicesOfIntersectingEdges[0]);
+        }
+
+        [Test]
+        public void TestIntersectsTriangle3D()
+        {
+            Vector3 intersectionPoint;
+            Assert.True(IntersectsTriangle3D(new Vector3(0,0,0), new Vector3(0,0,1),new Vector3(-1,-1,0.5f),new Vector3(1,-1,0.5f),new Vector3(0,1,0.5f), out intersectionPoint));
+            Assert.True(intersectionPoint == new Vector3(0,0,0.5f));
+            
+            Assert.True(IntersectsTriangle3D(new Vector3(0,-1,0), new Vector3(0,-1,1),new Vector3(-1,-1,0.5f),new Vector3(1,-1,0.5f),new Vector3(0,1,0.5f), out intersectionPoint));
+            Assert.True(intersectionPoint == new Vector3(0,-1,0.5f));
+            
+            Assert.True(IntersectsTriangle3D(new Vector3(0,-0.2f,0), new Vector3(0,0,1),new Vector3(-1,-1,0.5f),new Vector3(1,-1,0.5f),new Vector3(0,1,0.5f), out intersectionPoint));
+            Assert.True(intersectionPoint == new Vector3(0,-0.1f,0.5f));
+            
+            Assert.False(IntersectsTriangle3D(new Vector3(0,0,0), new Vector3(0,0,-1),new Vector3(-1,-1,0.5f),new Vector3(1,-1,0.5f),new Vector3(0,1,0.5f), out intersectionPoint));
+            Assert.True(intersectionPoint == new Vector3(0,0,0));
+            
+            Assert.False(IntersectsTriangle3D(new Vector3(0,-1,0), new Vector3(0,-1.1f,1),new Vector3(-1,-1,0.5f),new Vector3(1,-1,0.5f),new Vector3(0,1,0.5f), out intersectionPoint));
+            Assert.True(intersectionPoint == new Vector3(0,0,0));
+            
+            
+            Assert.False(IntersectsTriangle3D(new Vector3(0,0,0), new Vector3(0,1,0),new Vector3(-1,0,0),new Vector3(1,0,0),new Vector3(0,1,0), out intersectionPoint));
+            Assert.True(intersectionPoint == new Vector3(0,0,0));
+        }
+
+        [Test]
+        public void TestCalculateLineLineIntersection()
+        {
+            Vector3 outPoint1, outPoint2;
+            CalculateLineLineIntersection(new Vector3(0, 0, 0), new Vector3(0, 0, 10), new Vector3(0, -5, 5),
+                                          new Vector3(0, 5, 5), out outPoint1, out outPoint2);
+            Assert.LessOrEqual(Vector3.Distance(outPoint1, outPoint2), 0.0001f);
+            Assert.True(outPoint1==new Vector3(0,0,5));
+            
+            CalculateLineLineIntersection(new Vector3(0, 0, 0), new Vector3(0, 0, 10), new Vector3(5, -5, 5),
+                                          new Vector3(5, 5, 5), out outPoint1, out outPoint2);
+            Assert.LessOrEqual(Vector3.Distance(outPoint1, outPoint2), 5.1f);
+            Assert.GreaterOrEqual(Vector3.Distance(outPoint1, outPoint2), 4.9f);
+            Assert.True(outPoint1==new Vector3(0,0,5));
+            
+            CalculateLineLineIntersection(new Vector3(0, 0, 3), new Vector3(0, 0, 10), new Vector3(0, 5, 0), new Vector3(0, 0, 10), out outPoint1, out outPoint2);
+            Assert.LessOrEqual(Vector3.Distance(outPoint1, outPoint2), 0.000001f);
+            Assert.True(outPoint1==outPoint2);
+            
+            CalculateLineLineIntersection(new Vector3(0, 0, 0), new Vector3(0, 0, 0), new Vector3(0, 0, 2), new Vector3(0, 0, 2), out outPoint1, out outPoint2);
+            Assert.True(outPoint1==new Vector3(0,0,0) && outPoint2==outPoint1);
+            
+            CalculateLineLineIntersection(new Vector3(0, 0, 0), new Vector3(1, 0, 1), new Vector3(0, -2, 0), new Vector3(0, -2, 1), out outPoint1, out outPoint2);
+            Assert.LessOrEqual(Vector3.Distance(outPoint1, outPoint2), 2.1f);
+            Assert.GreaterOrEqual(Vector3.Distance(outPoint1, outPoint2), 1.9f);
+            Assert.True(outPoint1==new Vector3(0,0,0));
+            Assert.True(outPoint2==new Vector3(0,-2,0));
+            
+            
+            CalculateLineLineIntersection(new Vector3(5, 5, 5), new Vector3(5, 5, 5), new Vector3(8, 8, 8), new Vector3(8, 8, 8), out outPoint1, out outPoint2);
+            Assert.True(outPoint1==new Vector3(0,0,0) && outPoint2==outPoint1);
+            
         }
     }
 }

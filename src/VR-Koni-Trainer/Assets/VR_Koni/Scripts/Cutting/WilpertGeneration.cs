@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using andywiecko.BurstTriangulator;
 using Game.Utils.Math;
 using Game.Utils.Triangulation;
+using Unity.Collections;
 using UnityEngine;
 using VR_Koni.OperationRoom;
 using Color = UnityEngine.Color;
@@ -38,6 +40,12 @@ namespace VR_Koni.Cutting
         ///     will not be affected.
         /// </summary>
         private const int RENDERTEXTURE_WIDTH = 2048, RENDERTEXTURE_HEIGHT = 2048;
+
+        /// <summary>
+        ///     Set to true if you want to see the debug information of the algorithm (triangles, vertices, etc. drawn into the
+        ///     scene)
+        /// </summary>
+        private static readonly bool debugMode = false;
 
         /// <summary>
         ///     Generates a List of valid CutoutSegments starting with the first frame where the tool has contact with the Object
@@ -77,7 +85,7 @@ namespace VR_Koni.Cutting
                     continue;
 
                 //Exclude frames where not both sides of the wire enter the cervix because this case is not handled (yet?)
-                if (frame.LowerHit.collider is null || frame.UpperHit.collider is null)
+                if (frame.LowerEntryPoints.Count == 0 || frame.UpperEntryPoints.Count == 0)
                     continue;
 
                 //We can only have one continuous cut, so if no points are inside, we already added the last frame and can ignore the rest
@@ -90,7 +98,9 @@ namespace VR_Koni.Cutting
                     VectorMathHelperMethods.AverageDistanceElementwise(lastCutPointsPositions, frame.CutPoints);
                 if (distance < 1f / CUT_ACCURACY)
                 {
-                    //Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: Skipped conversion of SurgeryFrame because Distance to previous Frame was: {distance:F8}");
+                    if (debugMode)
+                        Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: Skipped conversion of SurgeryFrame because Distance to previous Frame was: {distance:F8}");
+
                     lastFrameSkipped = true;
                     skippedFrames++;
                     continue;
@@ -115,7 +125,11 @@ namespace VR_Koni.Cutting
             }
 
             float conversionRate = (float)skippedFrames / (skippedFrames + convertedFrames) * 100f;
-            Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames where discarded during Conversion to CutoutSegment");
+
+            if (debugMode)
+                Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames where discarded during Conversion to CutoutSegment");
+
+            cutoutSegments.RemoveAll(item => item == null);
             return cutoutSegments;
         }
 
@@ -128,27 +142,38 @@ namespace VR_Koni.Cutting
         {
             CutoutSegment cutoutSegment = new()
             {
-                Timestamp = frame.Timestamp,
-                LeftSegmentedVertices = new List<Vector3>(),
-                RightSegmentedVertices = new List<Vector3>()
+                SegmentedVertices = new List<Vector3>(),
+                LeftHits = frame.LowerEntryPoints,
+                RightHits = frame.UpperEntryPoints
             };
 
-            cutoutSegment.LeftSegmentedVertices.Add(frame.LowerHit.point);
-            cutoutSegment.RightSegmentedVertices.Add(frame.UpperHit.point);
+            if (cutoutSegment.LeftHits.Count != cutoutSegment.RightHits.Count) return null;
 
-            cutoutSegment.LeftHit = frame.LowerHit;
-            cutoutSegment.RightHit = frame.UpperHit;
+            bool previousInside = false;
 
-            for (int i = 0; i <= frame.CutPoints.Count / 2; i++)
+            for (int i = 0; i < frame.CutPoints.Count; i++)
             {
-                if (frame.CutPointInside[i])
-                    cutoutSegment.LeftSegmentedVertices.Add(frame.CutPoints[i]);
-            }
+                //If they are not equal, there was a hitpoint in between that must be added first
+                if (previousInside != frame.CutPointInside[i])
+                {
+                    foreach (RaycastHit hit in frame.LowerEntryPoints)
+                    {
+                        if (VectorMathHelperMethods.IsOnSegment3D(frame.CutPoints[i - 1], frame.CutPoints[i],
+                                                                  hit.point))
+                            cutoutSegment.SegmentedVertices.Add(hit.point);
+                    }
 
-            for (int i = frame.CutPoints.Count - 1; i >= frame.CutPoints.Count / 2; i--)
-            {
+                    foreach (RaycastHit hit in frame.UpperEntryPoints)
+                    {
+                        if (VectorMathHelperMethods.IsOnSegment3D(frame.CutPoints[i - 1], frame.CutPoints[i],
+                                                                  hit.point))
+                            cutoutSegment.SegmentedVertices.Add(hit.point);
+                    }
+                }
+
                 if (frame.CutPointInside[i])
-                    cutoutSegment.RightSegmentedVertices.Add(frame.CutPoints[i]);
+                    cutoutSegment.SegmentedVertices.Add(frame.CutPoints[i]);
+                previousInside = frame.CutPointInside[i];
             }
 
             return cutoutSegment;
@@ -162,7 +187,26 @@ namespace VR_Koni.Cutting
         /// <returns>The two GameObjects that are created by cutting through a GameObject</returns>
         public static (GameObject main, GameObject cutOff) MainCuttingAndGeneration(SurgeryRecording surgeryRecording)
         {
-            List<CutoutSegment> cutoutSegments = GenerateWilpertSegmentsFromSurgeryRecording(surgeryRecording);
+            List<CutoutSegment> cutoutSegments =
+                GenerateWilpertSegmentsFromSurgeryRecording(surgeryRecording);
+
+            if (debugMode)
+            {
+                foreach (CutoutSegment segment in cutoutSegments)
+                {
+                    for (int i = 0; i < segment.SegmentedVertices.Count - 1; i++)
+                    {
+                        Debug.DrawLine(segment.SegmentedVertices[i], segment.SegmentedVertices[i + 1],
+                                       new Color(0, 0, (float)i / segment.SegmentedVertices.Count), 60);
+                    }
+                }
+            }
+
+            int layers = 0;
+            foreach (CutoutSegment segment in cutoutSegments)
+            {
+                layers = Math.Max(layers, segment.LeftHits.Count);
+            }
 
             GameObject objectToDestroy = surgeryRecording.OperationObject;
 
@@ -173,99 +217,437 @@ namespace VR_Koni.Cutting
                 };
             textureToColor.Create();
 
-            List<Vector2> hull = GetPixelCoordsCircular(cutoutSegments, textureToColor.width, textureToColor.height);
-
-
-            // determine the two sides of the sliced object. 
-            // for that, dispatch a compute shader that determines all uv coordinates and their corresponding vertices
-            // "inside" the polygon drawn by the raycasts on the renderTexture.
-            VectorMathHelperMethods.DrawPolygon(hull, textureToColor);
-
-            // list with all affected "edge triangles" with the corresponding vertex indices
-            HashSet<Vector2> hullVerticesHashSet = new(new List<Vector2>(), new Vector2EqualityComparer());
 
             ListMesh originalMesh = new(objectToDestroy.GetComponent<MeshFilter>().mesh);
+            ListMesh workingMesh = originalMesh.Clone();
+
+            List<Hull> hulls = new();
+            for (int layer = 0; layer < layers; layer++)
+            {
+                Hull hull = new(cutoutSegments, layer, textureToColor.width, textureToColor.height,
+                                objectToDestroy.transform);
+                hulls.Add(hull);
+
+
+                // determine the two sides of the sliced object. 
+                // for that, dispatch a compute shader that determines all uv coordinates and their corresponding vertices
+                // "inside" the polygon drawn by the raycasts on the renderTexture.
+                VectorMathHelperMethods.DrawPolygon(hull.PixelCoords, textureToColor,
+                                                    new Color(1f, 0, 0, (layer + 1) % 2));
+                if (debugMode)
+                {
+                    //This variable only exists so you can inspect the triangles and drawn polygon on top of the texture if you create a breakpoint here
+                    RenderTexture rt = VectorMathHelperMethods.GenerateProcessedTexture(originalMesh.UV, originalMesh.Triangles, hull.Uvs);
+                }
+            }
 
             Vector3 position = objectToDestroy.transform.position;
-            Vector3 rotation = objectToDestroy.transform.rotation.eulerAngles;
-            Vector3 scale = objectToDestroy.transform.localScale;
 
-            // Creates and Inserts new vertices into the surface mesh part
-            InsertNewMeshInformation
-                (
-                 textureToColor,
-                 objectToDestroy,
-                 hull,
-                 cutoutSegments,
-                 hullVerticesHashSet,
-                 originalMesh,
-                 out List<Vector3> additionalVertices, out List<(int, int)> edgeTriangleVertexIndicesPairList,
-                 out List<List<int>> sortedEdges);
 
-            // generates the triangles and separates the two cut halves
-            (GameObject cervixObject, GameObject cancerCellsObject) = GenerateMeshes
-                (
-                 objectToDestroy,
-                 textureToColor,
-                 originalMesh,
-                 additionalVertices,
-                 edgeTriangleVertexIndicesPairList,
-                 sortedEdges
-                );
+            foreach (Hull hull in hulls)
+            {
+                /*TODO: maybe preprocess hull to get rid of intersections somehow. Does not work yet.
+                if (VectorMathHelperMethods.PolygonIntersectsItself(hull.Uvs))
+                {
+                    InsertNewVerticesAtIntersections(hull); 
+                }*/
+
+                //insert the Hull Data into the Mesh and generate new data at intersections
+                InsertHullDataAndGenerateIntersections(hull, workingMesh);
+                
+                if (debugMode)
+                {
+                    hull.DebugDrawSortedEdges(new Vector3(0,-3,0), 1000);
+                }
+            }
+
+            (ListMesh cervixListMesh, ListMesh cancerListMesh) = SplitVertices(textureToColor, workingMesh, hulls);
             textureToColor.Release();
+
+            if (debugMode)
+            {
+                workingMesh.DebugDrawEverything(new Vector3(-0.5f, 5, 0), 1000, drawNormals: false);
+                cervixListMesh.DebugDrawEverything(new Vector3(0, 5, 0), 1000, drawNormals: false);
+                cancerListMesh.DebugDrawEverything(new Vector3(0.5f, 5, 0), 1000, drawNormals: false);
+            }
+            
+            
+            foreach (Hull hull in hulls)
+            {
+                if (!VectorMathHelperMethods.PolygonIntersectsItself(hull.Uvs))
+                {
+                    TriangulateHull(cancerListMesh, hull);
+                    TriangulateHull(cervixListMesh, hull);
+                }
+                else
+                {
+                    Debug.LogError("The cut intersects itself, cannot triangulate new Triangles.");
+                }
+            }
+
+            if (debugMode)
+            {
+                cancerListMesh.DebugDrawTriangles(new Vector3(0.5f, 4.5f, 0), 1000);
+                cervixListMesh.DebugDrawTriangles(new Vector3(0,4.5f,0),1000);
+            }
+
+            (GameObject cervixObject, GameObject cancerCellsObject) =
+                CreateNewGameObjects(cervixListMesh, cancerListMesh, objectToDestroy);
 
             // generates and triangulates the cutout surface
             GenerateCutouts(cervixObject, cancerCellsObject, position, cutoutSegments);
+
             return (cervixObject, cancerCellsObject);
         }
 
 
         /// <summary>
-        ///     Stores all Pixel Coordinates of the segments into a list which is sorted in a circular way,
-        ///     which means that after the last vector of the left segment texture coordinates the right segment texture
-        ///     coordinates will be added but in reverse order, so all the coordinates are relatively close to their neighbors
-        ///     and represent a circle when connected with their neighbors
+        ///     Work in progress, might remove this method again, because the approach itself might be wrong... DO NOT USE, DOES
+        ///     NOT WORK YET
         /// </summary>
-        /// <returns>A sorted list</returns>
-        private static List<Vector2> GetPixelCoordsCircular(List<CutoutSegment> segments, int width, int height)
+        /// <param name="hull"></param>
+        private static void InsertNewVerticesAtIntersections(Hull hull)
         {
-            List<Vector2> hull = new();
-
-            // leftUV forward, rightUV backward
-            foreach (CutoutSegment segment in segments)
+            if (VectorMathHelperMethods.PolygonIntersectsItself(hull.Uvs, out List<Vector2> intersectionPoints,
+                                                                out List<(int edge1, int edge2)>
+                                                                    indicesOfIntersectingEdges))
             {
-                Vector2 pixelCoords = VectorMathHelperMethods.UVToPixel(segment.LeftUV, width, height);
-                hull.Add(pixelCoords);
+                List<(Vector3 vertex, Vector3 normal, Vector2 uv)> newVertices = new();
+                for (int i = 0; i < indicesOfIntersectingEdges.Count; i++)
+                {
+                    int index1 = indicesOfIntersectingEdges[i].edge1;
+                    int index2 = (index1 + 1) % hull.VertexCount;
+                    (Vector3 vertex, Vector3 normal) = VectorMathHelperMethods.GenerateVertex(intersectionPoints[i],
+                                                                                              hull.Uvs
+                                                                                                  [index1],
+                                                                                              hull.Uvs
+                                                                                                  [index2],
+                                                                                              hull.Vertices
+                                                                                                  [index1],
+                                                                                              hull.Vertices
+                                                                                                  [index2],
+                                                                                              hull.Normals
+                                                                                                  [index1],
+                                                                                              hull.Normals
+                                                                                                  [index2]);
+                    newVertices.Add((vertex, normal, intersectionPoints[i]));
+                }
+
+                //Insert the intersection Points into the hull Lists at the correct positions. Adding +i*2 at each iteration, because the following indices increment twice after inserting the intersection point into both edges
+                for (int i = 0; i < indicesOfIntersectingEdges.Count; i++)
+                {
+                    int insertionIndex = indicesOfIntersectingEdges[i].edge1 + 1 + i * 2;
+                    hull.Vertices.Insert(insertionIndex, newVertices[i].vertex);
+                    hull.Normals.Insert(insertionIndex, newVertices[i].normal);
+                    hull.Uvs.Insert(insertionIndex, newVertices[i].uv);
+
+                    insertionIndex = indicesOfIntersectingEdges[i].edge2 + 1 + i * 2;
+                    hull.Vertices.Insert(insertionIndex, newVertices[i].vertex);
+                    hull.Normals.Insert(insertionIndex, newVertices[i].normal);
+                    hull.Uvs.Insert(insertionIndex, newVertices[i].uv);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Triangulates new Triangles for listMeshToTriangulate to connect the boundary vertices to the vertices of hull to close the gap.
+        /// </summary>
+        /// <param name="listMeshToTriangulate">The Mesh Data that gets new triangles</param>
+        /// <param name="hull">The Data structure containing the hull vertices and UVs</param>
+        private static void TriangulateHull(ListMesh listMeshToTriangulate, Hull hull)
+        {
+            // Create a HashSet to efficiently check for duplicate vertices
+            List<Vector2> triangulationVertices = new();
+            List<int> constraintEdgesList = new();
+            Dictionary<int, int> localToTriangulationMeshIndex = new();
+
+            int index = 0;
+            foreach (Vector2 uv in hull.Uvs)
+            {
+                triangulationVertices.Add(uv);
+
+                //Always add the edge between this and the next point to list for Triangulator to use
+                constraintEdgesList.Add(index);
+                constraintEdgesList.Add((index + 1) % hull.VertexCount);
+                localToTriangulationMeshIndex.Add(index, listMeshToTriangulate.UV.IndexOf(uv));
+
+                if (debugMode)
+                {
+                    DebugDrawVertex(listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[index]] * 1000 + Vector3.up * 2,
+                                    Color.red, 0.005f);
+                }
+
+                index++;
             }
 
-            // rightUV backward
-            for (int i = segments.Count - 1; i >= 0; i--)
+            int firstEdgeIndex = index;
+
+            List<Vector2> edgeVerticesToConnectHullTo = hull.GetEdgeUVsForListMesh(listMeshToTriangulate);
+            
+            if(debugMode)
             {
-                CutoutSegment segment = segments[i];
-                Vector2 pixelCoords = VectorMathHelperMethods.UVToPixel(segment.RightUV, width, height);
-                hull.Add(pixelCoords);
+                foreach (Vector2 edgeUV in edgeVerticesToConnectHullTo)
+                {
+                    DebugDrawVertex(listMeshToTriangulate.Vertices[listMeshToTriangulate.UV.IndexOf(edgeUV)] * 1000 + Vector3.up * 2,
+                                    Color.magenta, 0.005f);
+                }
             }
 
-            return hull;
+            if(edgeVerticesToConnectHullTo.Count>3) //until count==3 the order is obvious and does not need to be determined
+                edgeVerticesToConnectHullTo = VectorMathHelperMethods.GetBoundaryVerticesInCorrectOrder(listMeshToTriangulate, edgeVerticesToConnectHullTo);
+
+            for (int i = 0; i < edgeVerticesToConnectHullTo.Count; i++)
+            {
+                if (edgeVerticesToConnectHullTo.Count >= 3) //only add constraints if there actually was a triangle present
+                {
+                    constraintEdgesList.Add(index);
+                    if (i < edgeVerticesToConnectHullTo.Count - 1)
+                        constraintEdgesList.Add(index + 1);
+                    else
+                        constraintEdgesList.Add(firstEdgeIndex);
+                }
+
+                Vector2 vector2 = edgeVerticesToConnectHullTo[i];
+                triangulationVertices.Add(vector2);
+                localToTriangulationMeshIndex.Add(index, listMeshToTriangulate.UV.IndexOf(vector2));
+
+                if (debugMode)
+                {
+
+                    DebugDrawVertex(listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[index]] * 1000 + Vector3.up * 2,
+                                    Color.green, 0.005f);
+                }
+
+                index++;
+            }
+
+            if (debugMode)
+            {
+                for (int i = 0; i < constraintEdgesList.Count; i += 2)
+                {
+                    Debug.DrawLine(listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[constraintEdgesList[i]]] * 1000 + Vector3.up * 2,
+                                   listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[constraintEdgesList[i+1]]] * 1000 + Vector3.up * 2, Color.yellow, 1000);
+                }
+            }
+
+
+            List<Vector2> holePositions = new();
+
+            if (edgeVerticesToConnectHullTo.Count >=
+                3) //if the edgevertices can't form at least one triangle, then there is logically no hole in the middle
+            {
+                //Find out which middle point shall be used to prevent triangulation between original vertices which already have their triangles
+                Vector2 lowestHullPoint = VectorMathHelperMethods.GetLowestPoint(hull.Uvs);
+                Vector2 lowestEdgePoint = VectorMathHelperMethods.GetLowestPoint(edgeVerticesToConnectHullTo);
+
+                if (lowestHullPoint.y < lowestEdgePoint.y)
+                {
+                    Vector2 middlePoint = FindApproximateMiddlePoint(edgeVerticesToConnectHullTo);
+                    holePositions.Add(middlePoint);
+                }
+                else
+                {
+                    Vector2 middlePoint = FindApproximateMiddlePoint(hull.Uvs);
+                    holePositions.Add(middlePoint);
+                }
+            }
+
+            using NativeArray<int> constraintEdges = new NativeArray<int>(constraintEdgesList.ToArray(), Allocator.Persistent);
+            using NativeArray<Vector2> positions = new(triangulationVertices.ToArray(), Allocator.Persistent);
+            using NativeArray<Vector2> holes = new(holePositions.ToArray(), Allocator.Persistent);
+
+            if (debugMode)
+            {
+                foreach (Vector2 position in positions)
+                {
+                    DebugDrawVertex((Vector3)position + Vector3.down * 2, Color.red, 0.002f);
+                }
+
+                foreach (Vector2 hole in holes)
+                {
+                    DebugDrawVertex((Vector3)hole + Vector3.down * 2, Color.cyan,0.005f);
+                }
+
+                for (int i = 0; i < constraintEdgesList.Count; i += 2)
+                {
+                    Debug.DrawLine((Vector3)positions[constraintEdgesList[i]] + Vector3.down * 2,
+                                   (Vector3)positions[constraintEdgesList[i + 1]] + Vector3.down * 2, Color.yellow, 1000);
+                }
+            }
+            using Triangulator<Vector2> triangulator = new Triangulator<Vector2>(Allocator.Persistent)
+            {
+                Input = { 
+                    Positions = positions,
+                    ConstraintEdges = constraintEdges,
+                    HoleSeeds = holes
+                },
+                Settings =
+                {
+                    RestoreBoundary = false
+                }
+            };
+
+            triangulator.Run();
+
+            NativeList<int> triangles = triangulator.Output.Triangles;
+            
+            for (int i = 0; i < triangles.Length; i++)
+            {
+                listMeshToTriangulate.Triangles.Add(localToTriangulationMeshIndex[triangles[i]]);
+            }
+        }
+
+        
+        /// <summary>
+        /// Calculates the Average of all vertices
+        /// </summary>
+        /// <param name="vertices"></param>
+        /// <returns>A Point which is the Average of vertices</returns>
+        private static Vector2 FindApproximateMiddlePoint(List<Vector2> vertices)
+        {
+            Vector2 addedTogether = Vector2.zero;
+            foreach (Vector2 vertex in vertices)
+            {
+                addedTogether += vertex;
+            }
+
+            return addedTogether / vertices.Count;
+        }
+
+
+        /// <summary>
+        /// Splits the vertices of a mesh into two separate mesh lists based on the texture and UV mappings. Adds additional vertices from all hulls into both meshes.
+        /// </summary>
+        /// <param name="textureToColor">The texture used to determine the region classification (e.g., cancer or cervix).</param>
+        /// <param name="workingMesh">The mesh being divided into two separate lists based on UV mappings.</param>
+        /// <param name="hulls">A list of hull objects used to aid in the vertex classification process. Contains additional Vertices that belong to both cancer and cervix</param>
+        /// <returns>A tuple containing two meshes: one representing the cervix region and the other representing the cancer region.</returns>
+        private static (ListMesh cervixListMesh, ListMesh cancerListMesh) SplitVertices(
+            RenderTexture textureToColor, ListMesh workingMesh, List<Hull> hulls)
+        {
+            List<Vector3> additionalVertices = new();
+            foreach (Hull hull in hulls)
+            {
+                additionalVertices.AddRange(hull.Vertices);
+            }
+
+            ListMesh cancerListMesh = new();
+            List<int> vertexIndicesCancerMesh = new();
+
+            ListMesh cervixListMesh = new();
+            List<int> vertexIndicesCervixMesh = new();
+
+            List<(int, int)> edgeTriangleVertexIndicesPairList = new();
+            foreach (Hull hull in hulls)
+            {
+                edgeTriangleVertexIndicesPairList.AddRange(hull.EdgeTriangleVertexIndicesPairList);
+            }
+
+            // ===== Divide =====
+
+            // Ensure the RenderTexture is active
+            RenderTexture.active = textureToColor;
+
+            // Create a new Texture2D to store the pixels
+            Texture2D texture = new(textureToColor.width, textureToColor.height);
+
+            // Read pixels from the RenderTexture into the Texture2D
+            texture.ReadPixels(new Rect(0, 0, textureToColor.width, textureToColor.height), 0, 0);
+            texture.Apply(); // Apply changes to the Texture2D
+
+            // Now, 'texture' contains the pixel data from the RenderTexture
+
+            // Reset the active RenderTexture
+            RenderTexture.active = null;
+
+            // store the indices of the original order in the two lists. Necessary for later accessing the correct indices
+            int i = 0;
+
+            // iterate over every uv in the BuildMesh to divide vertices into cancer and cervix
+            foreach (Vector2 uv in workingMesh.UV)
+            {
+                Color pixelColor = texture.GetPixelBilinear(uv.x, uv.y);
+
+                // add to both meshes if in additionalVertices
+                if (additionalVertices.Contains(workingMesh.Vertices[i]))
+                {
+                    cervixListMesh.AddOne(workingMesh.Vertices[i], workingMesh.UV[i], workingMesh.Normals[i]);
+                    cancerListMesh.AddOne(workingMesh.Vertices[i], workingMesh.UV[i], workingMesh.Normals[i]);
+
+                    vertexIndicesCancerMesh.Add(i);
+                }
+
+                //belongs to cancer
+                else if (pixelColor == Color.red)
+                {
+                    // add corresponding vertex to the list
+                    cancerListMesh.AddOne(workingMesh.Vertices[i], workingMesh.UV[i], workingMesh.Normals[i]);
+
+                    vertexIndicesCancerMesh.Add(i);
+                }
+
+                //belongs to cervix
+                else
+                {
+                    // add corresponding vertex to the list
+                    cervixListMesh.AddOne(workingMesh.Vertices[i], workingMesh.UV[i], workingMesh.Normals[i]);
+
+                    vertexIndicesCervixMesh.Add(i);
+                }
+
+                i++;
+            }
+
+            for (int j = 0; j < workingMesh.Triangles.Count; j += 3)
+            {
+                int triangleIndex = j / 3;
+
+                // first check that the triangle is not part of any hitpoints or intersections
+                if (edgeTriangleVertexIndicesPairList.Any(pair => pair.Item1 == triangleIndex)) continue;
+
+                int vertexIndex0 = workingMesh.Triangles[j];
+                int vertexIndex1 = workingMesh.Triangles[j + 1];
+                int vertexIndex2 = workingMesh.Triangles[j + 2];
+
+                // Check if all three vertices of the triangle belong to the cancer or cervix mesh
+                if (vertexIndicesCancerMesh.Contains(vertexIndex0) &&
+                    vertexIndicesCancerMesh.Contains(vertexIndex1) &&
+                    vertexIndicesCancerMesh.Contains(vertexIndex2))
+                {
+                    cancerListMesh.AddTriangleIndices(vertexIndicesCancerMesh.IndexOf(vertexIndex0),
+                                                      vertexIndicesCancerMesh.IndexOf(vertexIndex1),
+                                                      vertexIndicesCancerMesh.IndexOf(vertexIndex2));
+                }
+                else if (vertexIndicesCervixMesh.Contains(vertexIndex0) &&
+                         vertexIndicesCervixMesh.Contains(vertexIndex1) &&
+                         vertexIndicesCervixMesh.Contains(vertexIndex2))
+                {
+                    cervixListMesh.AddTriangleIndices(vertexIndicesCervixMesh.IndexOf(vertexIndex0),
+                                                      vertexIndicesCervixMesh.IndexOf(vertexIndex1),
+                                                      vertexIndicesCervixMesh.IndexOf(vertexIndex2));
+                }
+            }
+
+            return (cervixListMesh, cancerListMesh);
         }
 
         /// <summary>
         ///     Initialize game objects. They are empty but with a mesh filter and the cutout also has a MeshRenderer
         /// </summary>
         private static (GameObject main, GameObject cutOff) CreateNewGameObjects(
-            ListMesh cervixListMesh, ListMesh cancerListMesh, Transform cervixTransform)
+            ListMesh cervixListMesh, ListMesh cancerListMesh, GameObject objectToDestroy)
         {
-            GameObject cancerCellsObject = new("CancerObject_CUT");
+            GameObject cancerCellsObject = new(objectToDestroy.name + "_CUTOUT");
             cancerCellsObject.AddComponent<MeshFilter>();
-            GameObject cervixObject = new("CervixObject_CUT");
+            GameObject cervixObject = new(objectToDestroy.name + "_CUT");
             cervixObject.AddComponent<MeshFilter>();
 
             cervixObject.GetComponent<MeshFilter>().mesh = cervixListMesh.ToUnityMesh();
             cancerCellsObject.GetComponent<MeshFilter>().mesh = cancerListMesh.ToUnityMesh();
 
-            Vector3 pos = cervixTransform.position;
-            Quaternion qua = cervixTransform.rotation;
-            Vector3 scale = cervixTransform.localScale;
+            Vector3 pos = objectToDestroy.transform.position;
+            Quaternion qua = objectToDestroy.transform.rotation;
+            Vector3 scale = objectToDestroy.transform.localScale;
 
             cervixObject.transform.position = pos;
             cervixObject.transform.rotation = qua;
@@ -289,470 +671,55 @@ namespace VR_Koni.Cutting
             return (cervixObject, cancerCellsObject);
         }
 
-
         /// <summary>
-        ///     Generates new vertices/UVs and normals from the ray cast hit and from the intersections between
-        ///     existing triangle edges and connections between the new vertices.
-        ///     Inserts new vertices and triangles, returns the modified mesh information.
-        ///     We have technically three new information blocks:
-        ///     1: The vertices and triangles from the points creating the seam of the cut.
-        ///     2: The vertices and triangles from the intersection of the cut with existing triangles
-        ///     3: The new vertices generated by the 3d nature of the cut, where the vertices are generated by the position of
-        ///     the raycast origins of the electrosnare
+        /// Inserts vertex, normal, and UV information from a given hull into the working mesh while avoiding duplicates.
         /// </summary>
-        /// <param name="renderTexture"></param>
-        /// <param name="objectToDestroy"></param>
-        /// <param name="hull"></param>
-        /// <param name="cutoutSegments"></param>
-        /// <param name="hullVerticesHashSet"></param>
-        /// <param name="originalMesh"></param>
-        /// <param name="additionalVertices"></param>
-        /// <param name="edgeTriangleVertexIndicesPairList"></param>
-        /// <param name="sortedEdges"></param>
-        private static void InsertNewMeshInformation
-        (
-            RenderTexture renderTexture,
-            GameObject objectToDestroy,
-            List<Vector2> hull,
-            List<CutoutSegment> cutoutSegments,
-            HashSet<Vector2> hullVerticesHashSet,
-            ListMesh originalMesh,
-            out List<Vector3> additionalVertices,
-            out List<(int, int)> edgeTriangleVertexIndicesPairList,
-            out List<List<int>> sortedEdges)
-        {
-            List<int> tempAdditionalVertices = new();
-
-            // insert the mesh information created by the seam
-            // after this, the created vertices are inserted into the original mesh but in the order of creation, starting on the left side
-            // and then iterating the right side backwards. Thus, the order is some sort of circle
-            InsertHullInformation(cutoutSegments, originalMesh, tempAdditionalVertices, objectToDestroy,
-                                  hullVerticesHashSet);
-
-            // insert the mesh information created by the intersections
-            VectorMathHelperMethods.InsertIntersectionInformation(renderTexture, hull, originalMesh,
-                                                                  out List<int> additionalVertices2,
-                                                                  out List<(int, int)>
-                                                                      updatedEdgeTriangleVertexIndicesPairList,
-                                                                  out List<List<int>> sortedEdgesOutput);
-
-            edgeTriangleVertexIndicesPairList = updatedEdgeTriangleVertexIndicesPairList;
-
-            // fill add vertices
-            additionalVertices = new List<Vector3>();
-            foreach (int index in additionalVertices2)
-            {
-                additionalVertices.Add(originalMesh.Vertices[index]);
-            }
-
-            sortedEdges = sortedEdgesOutput;
-        }
-
-
-        /// <summary>
-        ///     inserts the mesh information created by the seam
-        /// </summary>
-        /// <param name="cutoutSegments"></param>
-        /// <param name="originalMesh"></param>
-        /// <param name="additionalVertices"></param>
-        /// <param name="objectToDestroy"></param>
-        /// <param name="hullVerticesHashSet"></param>
+        /// <param name="hull">The source hull containing vertices, normals, and UVs to be added.</param>
+        /// <param name="workingMesh">The target mesh structure where the hull information will be inserted.</param>
         private static void InsertHullInformation
         (
-            List<CutoutSegment> cutoutSegments,
-            ListMesh originalMesh,
-            List<int> additionalVertices,
-            GameObject objectToDestroy,
-            HashSet<Vector2> hullVerticesHashSet
+            Hull hull,
+            ListMesh workingMesh
         )
         {
-            // create temp triangleList for safe deletion
-            List<(int, Vector3)> trianglesToInsertTo = new();
-
             // Create a HashSet to efficiently check for duplicate vertices
-            HashSet<Vector3> vertexSet = new(originalMesh.Vertices, new Vector3EqualityComparer());
+            HashSet<Vector3> vertexSet = new(workingMesh.Vertices, new Vector3EqualityComparer());
 
             // iterate through every Edge point. Currently, this is the result of the Giftwrapping Algorithm, but it could 
             // later be every point forming a line of every drawn pixel in the correct order for more accurate results
 
 
-            // first left, then backwards right
-            foreach (CutoutSegment segment in cutoutSegments)
+            for (int i = 0; i < hull.VertexCount; i++)
             {
-                InsertSingleSegmentInfo(segment.LeftHit, trianglesToInsertTo,
-                                        originalMesh, additionalVertices, objectToDestroy, vertexSet,
-                                        hullVerticesHashSet);
-            }
+                // generate vertex at correct position
+                Vector3 vertex = hull.Vertices[i];
 
-            // rightUV backward
-            for (int i = cutoutSegments.Count - 1; i >= 0; i--)
-            {
-                CutoutSegment segment = cutoutSegments[i];
-                InsertSingleSegmentInfo(segment.RightHit, trianglesToInsertTo,
-                                        originalMesh, additionalVertices, objectToDestroy, vertexSet,
-                                        hullVerticesHashSet);
-            }
-        }
+                // copy normal (could potentially not be perfectly accurate but good enough. For maybe better results triangulate with other normals )
+                Vector3 normal = hull.Normals[i];
 
+                // get UV coordinate of hullPixel
+                Vector2 hullUV = hull.Uvs[i];
 
-        /// <summary>
-        /// </summary>
-        /// <param name="hit"></param>
-        /// <param name="trianglesToInsertTo"></param>
-        /// <param name="originalMesh"></param>
-        /// <param name="additionalVertices"></param>
-        /// <param name="objectToDestroy"></param>
-        /// <param name="vertexSet"></param>
-        /// <param name="hullVerticesHashSet"></param>
-        private static void InsertSingleSegmentInfo
-        (RaycastHit hit,
-         List<(int, Vector3)> trianglesToInsertTo,
-         ListMesh originalMesh,
-         List<int> additionalVertices,
-         GameObject objectToDestroy,
-         HashSet<Vector3> vertexSet,
-         HashSet<Vector2> hullVerticesHashSet)
-        {
-            // generate vertex at correct position
-            Vector3 vertex = objectToDestroy.transform.InverseTransformPoint(hit.point);
+                // Check if the vertex is already in the vertices
+                if (!vertexSet.Contains(vertex))
+                {
+                    workingMesh.Vertices.Add(vertex);
+                    workingMesh.Normals.Add(normal);
+                    workingMesh.UV.Add(hullUV);
 
-            // copy normal (could potentially not be perfectly accurate but good enough. For maybe better results triangulate with other normals )
-            Vector3 normal = hit.normal;
-
-            // get UV coordinate of hullPixel
-
-            Vector2 hullUV = hit.textureCoord;
-
-            // get triangle index
-            int triangleIndex = hit.triangleIndex;
-
-            // Check if the vertex is already in the vertices
-            if (!vertexSet.Contains(vertex))
-            {
-                // Add the original triangle index to the list of triangles to delete
-                trianglesToInsertTo.Add((triangleIndex, vertex));
-
-                int newIndex = originalMesh.Vertices.Count;
-
-                originalMesh.Vertices.Add(vertex);
-                originalMesh.Normals.Add(normal);
-                originalMesh.UV.Add(hullUV);
-
-                // list for checking which vertices are new
-                additionalVertices.Add(newIndex);
-
-                // Add the vertex to the HashSet
-                vertexSet.Add(vertex);
-                hullVerticesHashSet.Add(hullUV);
+                    // Add the vertex to the HashSet
+                    vertexSet.Add(vertex);
+                }
             }
         }
 
 
         /// <summary>
-        ///     Generates the Seam Meshes of the Cut, so essentially the path of the electroSnare
+        /// Converts the result of a Delaunay triangulation into a unique ListMesh by removing duplicate vertices
+        /// and remapping the indices accordingly.
         /// </summary>
-        /// <param name="objectToDestroy"></param>
-        /// <param name="textureToColor"></param>
-        /// <param name="originalMesh"></param>
-        /// <param name="additionalVertices"></param>
-        /// <param name="edgeTriangleVertexIndicesPairList"></param>
-        /// <param name="sortedEdges"></param>
-        /// <returns></returns>
-        private static (GameObject cervixObject, GameObject cancerCellsObject) GenerateMeshes
-        (
-            GameObject objectToDestroy,
-            RenderTexture textureToColor,
-            ListMesh originalMesh,
-            List<Vector3> additionalVertices,
-            List<(int, int)> edgeTriangleVertexIndicesPairList,
-            List<List<int>> sortedEdges
-        )
-        {
-            ListMesh cancerListMesh = new();
-            List<int> vertexIndicesCancerMesh = new();
-
-            ListMesh cervixListMesh = new();
-            List<int> vertexIndicesCervixMesh = new();
-
-            // ===== Divide =====
-
-            // Ensure the RenderTexture is active
-            RenderTexture.active = textureToColor;
-
-            // Create a new Texture2D to store the pixels
-            Texture2D texture = new(textureToColor.width, textureToColor.height);
-
-            // Read pixels from the RenderTexture into the Texture2D
-            texture.ReadPixels(new Rect(0, 0, textureToColor.width, textureToColor.height), 0, 0);
-            texture.Apply(); // Apply changes to the Texture2D
-
-            // Now, 'texture' contains the pixel data from the RenderTexture
-
-            // Reset the active RenderTexture
-            RenderTexture.active = null;
-
-            // store the indices of the original order in the two lists. Necessary for later accessing the correct indices
-            int i = 0;
-
-            // iterate over every uv in the BuildMesh to divide vertices into cancer and cervix
-            foreach (Vector2 uv in originalMesh.UV)
-            {
-                Color pixelColor = texture.GetPixelBilinear(uv.x, uv.y);
-
-                // add to both meshes if in additionalVertices
-                if (additionalVertices.Contains(originalMesh.Vertices[i]))
-                {
-                    cervixListMesh.AddOne(originalMesh.Vertices[i], originalMesh.UV[i], originalMesh.Normals[i]);
-                    cancerListMesh.AddOne(originalMesh.Vertices[i], originalMesh.UV[i], originalMesh.Normals[i]);
-
-                    vertexIndicesCancerMesh.Add(i);
-                }
-
-                //belongs to cancer
-                else if (pixelColor == Color.red)
-                {
-                    // add corresponding vertex to the list
-                    cancerListMesh.AddOne(originalMesh.Vertices[i], originalMesh.UV[i], originalMesh.Normals[i]);
-
-                    vertexIndicesCancerMesh.Add(i);
-                }
-
-                //belongs to cervix
-                else
-                {
-                    // add corresponding vertex to the list
-                    cervixListMesh.AddOne(originalMesh.Vertices[i], originalMesh.UV[i], originalMesh.Normals[i]);
-
-                    vertexIndicesCervixMesh.Add(i);
-                }
-
-                i++;
-            }
-
-            for (int j = 0; j < originalMesh.Triangles.Count; j += 3)
-            {
-                int triangleIndex = j / 3;
-
-                // first check that the triangle is not part of any hitpoints or intersections
-                if (edgeTriangleVertexIndicesPairList.Any(pair => pair.Item1 == triangleIndex)) continue;
-
-                int vertexIndex0 = originalMesh.Triangles[j];
-                int vertexIndex1 = originalMesh.Triangles[j + 1];
-                int vertexIndex2 = originalMesh.Triangles[j + 2];
-
-                // Check if all three vertices of the triangle belong to the cancer or cervix mesh
-                if (vertexIndicesCancerMesh.Contains(vertexIndex0) &&
-                    vertexIndicesCancerMesh.Contains(vertexIndex1) &&
-                    vertexIndicesCancerMesh.Contains(vertexIndex2))
-                {
-                    cancerListMesh.AddTriangleIndices(vertexIndicesCancerMesh.IndexOf(vertexIndex0),
-                                                      vertexIndicesCancerMesh.IndexOf(vertexIndex1),
-                                                      vertexIndicesCancerMesh.IndexOf(vertexIndex2));
-                }
-                else if (vertexIndicesCervixMesh.Contains(vertexIndex0) &&
-                         vertexIndicesCervixMesh.Contains(vertexIndex1) &&
-                         vertexIndicesCervixMesh.Contains(vertexIndex2))
-                {
-                    cervixListMesh.AddTriangleIndices(vertexIndicesCervixMesh.IndexOf(vertexIndex0),
-                                                      vertexIndicesCervixMesh.IndexOf(vertexIndex1),
-                                                      vertexIndicesCervixMesh.IndexOf(vertexIndex2));
-                }
-            }
-
-            // Triangulation of new triangles
-            CircleTriangleCreationUV
-                (
-                 edgeTriangleVertexIndicesPairList,
-                 originalMesh,
-                 cancerListMesh,
-                 cervixListMesh,
-                 sortedEdges
-                );
-
-            return CreateNewGameObjects(cervixListMesh, cancerListMesh, objectToDestroy.transform);
-        }
-
-
-        private static void CircleTriangleCreationUV
-        (
-            List<(int, int)> edgeTriangleVertexIndicesPairList,
-            ListMesh originalMesh,
-            ListMesh cancerListMesh,
-            ListMesh cervixListMesh,
-            List<List<int>> sortedEdges
-        )
-        {
-            // Group the items by triangleIndex
-            IEnumerable<IGrouping<int, (int, int)>> groupedPairs =
-                edgeTriangleVertexIndicesPairList.GroupBy(pair => pair.Item1);
-
-            // iterate through every triangle index in edgeTriangleVertexIndicesPairList (combination of new and destroyed triangles)
-            foreach (IGrouping<int, (int, int)> group in groupedPairs)
-            {
-                int triangleIndex = group.Key; // This is the common triangleIndex shared by the pairs in this group.
-
-                // get all vertices for this deleted triangle
-                // first, the original ones
-                List<int> cancerPolygonIndices = new();
-                List<int> cancerPolygonEdgeIndices = new();
-
-                List<int> origCancerPolygonIndices = new();
-
-                List<int> cervixPolygonIndices = new();
-                List<int> cervixPolygonEdgeIndices = new();
-
-                List<int> origCervixPolygonIndices = new();
-
-                // get original vertices from the triangle index
-                int startIndex = triangleIndex * 3; // Each triangle uses 3 consecutive vertices
-
-                int[] indices =
-                {
-                    originalMesh.Triangles[startIndex], originalMesh.Triangles[startIndex + 1],
-                    originalMesh.Triangles[startIndex + 2]
-                };
-
-                Vector2[] vertices =
-                {
-                    originalMesh.UV[indices[0]], originalMesh.UV[indices[1]], originalMesh.UV[indices[2]]
-                };
-
-
-                // check if original three vertices are inside the cancer or cervix mesh
-
-                for (int i = 0; i < 3; i++)
-                {
-                    if (cancerListMesh.UV.Contains(vertices[i]))
-                    {
-                        cancerPolygonIndices.Add(indices[i]);
-                        origCancerPolygonIndices.Add(indices[i]);
-                    }
-
-                    if (cervixListMesh.UV.Contains(vertices[i]))
-                    {
-                        cervixPolygonIndices.Add(indices[i]);
-                        origCervixPolygonIndices.Add(indices[i]);
-                    }
-                }
-
-                // now get the additional vertices for this triangle
-                foreach ((int, int) pair in group)
-                {
-                    // first, take original vertexIndex and take original vertex
-                    int vertexIndex = pair.Item2; // This is the vertexIndex from the pair.
-
-                    Vector2 uv = originalMesh.UV[vertexIndex];
-
-                    // now, search for the "new" vertexIndex in the two seperated meshes
-                    if (cancerListMesh.UV.Contains(uv))
-                    {
-                        cancerPolygonIndices.Add(vertexIndex);
-                        cancerPolygonEdgeIndices.Add(vertexIndex);
-                    }
-
-                    if (cervixListMesh.UV.Contains(uv))
-                    {
-                        cervixPolygonIndices.Add(vertexIndex);
-                        cervixPolygonEdgeIndices.Add(vertexIndex);
-                    }
-                }
-
-
-                if (cancerPolygonIndices.Count >= 3) // && origCancerPolygonIndices.Count < 3)
-                {
-                    List<int> completePolygon =
-                        SortPolygonIndices(origCancerPolygonIndices, cancerPolygonEdgeIndices, sortedEdges,
-                                           originalMesh.UV);
-
-
-                    List<int> cervixTrianglesToAdd = CreateSingleDelaunayTriangleUV(true,
-                                                                                    completePolygon,
-                                                                                    cancerPolygonEdgeIndices,
-                                                                                    originalMesh.UV,
-                                                                                    cancerListMesh.UV);
-
-                    cancerListMesh.Triangles.AddRange(cervixTrianglesToAdd);
-                }
-
-
-                if (cervixPolygonIndices.Count >= 3) //&& origCervixPolygonIndices.Count < 3)
-                {
-                    List<int> completePolygon =
-                        SortPolygonIndices(origCervixPolygonIndices, cervixPolygonEdgeIndices, sortedEdges,
-                                           originalMesh.UV);
-
-                    List<int> cervixTrianglesToAdd = CreateSingleDelaunayTriangleUV(false,
-                                                                                    completePolygon,
-                                                                                    cervixPolygonEdgeIndices,
-                                                                                    originalMesh.UV,
-                                                                                    cervixListMesh.UV);
-                    cervixListMesh.Triangles.AddRange(cervixTrianglesToAdd);
-                }
-            }
-        }
-
-
-        private static List<int> CreateSingleDelaunayTriangleUV
-        (
-            bool isCancer,
-            List<int> polygonIndices,
-            List<int> polygonEdgeIndices,
-            List<Vector2> uvs,
-            List<Vector2> seperatedMeshUvs)
-        {
-            if (!isCancer)
-            {
-                polygonIndices.Reverse();
-                polygonEdgeIndices.Reverse();
-            }
-
-            // create the polygon and the edge
-            List<Vector2> polygonUVs = polygonIndices.Select(index => uvs[index]).ToList();
-
-            List<Vector2> polygonEdgeUVs = polygonEdgeIndices.Select(index => uvs[index]).ToList();
-
-
-            // Delaunay
-            List<Triangle2D> tmOutputTriangles = new();
-            DelaunayTriangulation tmTriangulation = new();
-
-            bool intersecting = VectorMathHelperMethods.IsIntersecting(polygonUVs);
-
-            if (!VectorMathHelperMethods.IsConvex(polygonUVs) && !intersecting)
-            {
-                List<Vector2> h = VectorMathHelperMethods.GiftwrappingAlgorithm(polygonUVs);
-
-                ExpandHull(h, polygonEdgeUVs);
-            }
-
-            tmTriangulation.Triangulate(polygonUVs);
-            tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
-
-            ListMesh listMeshDelaunay = new(VectorMathHelperMethods.CreateMeshFromTriangles(tmOutputTriangles));
-
-            // reduce duplicates and get unique lists
-            ListMesh listMeshConverted = ConvertDelaunayResult(listMeshDelaunay);
-
-            // remap indices to input. Now, projectedIndices has the indices mapped to the unique UV input.
-            List<int> uniqueIndices = MapDelaunayIndicesWithTolerance(listMeshConverted, polygonUVs);
-
-            // last step: map unique UV input to original indices, access the corresponding vertices
-            List<int> trianglesToAdd = new();
-
-            // iterate over indices
-            foreach (int uniqueIndex in uniqueIndices)
-            {
-                if (uniqueIndex != -1)
-                {
-                    Vector2 uv = polygonUVs[uniqueIndex];
-
-                    trianglesToAdd.Add(seperatedMeshUvs.IndexOf(uv));
-                }
-            }
-
-            return trianglesToAdd;
-        }
-
+        /// <param name="listMesh">The input ListMesh from Delaunay triangulation containing vertices and triangles.</param>
+        /// <returns>A new ListMesh with only unique vertices and updated triangle indices.</returns>
         private static ListMesh ConvertDelaunayResult(ListMesh listMesh)
         {
             Dictionary<int, int> indexDictionary = new();
@@ -790,140 +757,10 @@ namespace VR_Koni.Cutting
             return convertedListMesh;
         }
 
-        [Obsolete ("MapDelaunayIndicesV2 is deprecated. Use MapDelaunayIndicesV2_Tolerant instead")]
-        private static List<int> MapDelaunayIndicesV2(ListMesh listMesh, List<Vector2> projectedVertices)
-        {
-            List<int> projectedIndices = new();
-
-            // Create a dictionary to map 2D representations of vertices to their corresponding indices in projectedVertices
-            Dictionary<Vector2, int> vertexIndexMapping = new();
-
-            for (int i = 0; i < projectedVertices.Count; i++)
-            {
-                // Use the 2D representation (ignoring the Z coordinate) as the key
-                vertexIndexMapping[projectedVertices[i]] = i;
-            }
-
-            foreach (int index in listMesh.Triangles)
-            {
-                // Use the 2D representation of the converted vertex to find the corresponding index in projectedVertices
-                Vector2 v = new(listMesh.Vertices[index].x, listMesh.Vertices[index].y);
-
-                if (vertexIndexMapping.TryGetValue(v, out int projectedIndex))
-                    projectedIndices.Add(projectedIndex);
-                else
-                {
-                    // Handle the case where the mapping is not found (e.g., vertex is missing in projectedVertices)
-                    projectedIndices.Add(-1);
-                }
-            }
-
-            return projectedIndices;
-        }
 
         /// <summary>
-        /// Maps the indices of the Vertices in projectedVertices to the listMesh, using a small tolerance to account for floating point errors
-        /// </summary>
-        /// <param name="listMesh"></param>
-        /// <param name="projectedVertices"></param>
-        /// <param name="tolerance"></param>
-        /// <returns></returns>
-        private static List<int> MapDelaunayIndicesWithTolerance(
-            ListMesh listMesh,
-            List<Vector2> projectedVertices,
-            float tolerance = 0.0001f)
-        {
-            List<int> projectedIndices = new();
-            float toleranceSq = tolerance * tolerance; // Use squared distance for efficiency
-
-            if (projectedVertices.Count == 0)
-            {
-                // Handle empty input case if necessary, maybe return empty list or throw
-                Debug.LogError($"{nameof(MapDelaunayIndicesWithTolerance)} called with empty projectedVertices list.");
-                return projectedIndices;
-            }
-
-            // Loop through the triangle indices from the Delaunay mesh
-            foreach (int indexInListMesh in listMesh.Triangles)
-            {
-                if (indexInListMesh < 0 || indexInListMesh >= listMesh.Vertices.Count)
-                {
-                    Debug.LogError($"Invalid index {indexInListMesh} encountered in listMesh.Triangles.");
-                    projectedIndices.Add(-1); // Add -1 for invalid index from source
-                    continue;
-                }
-
-                // Get the vertex UV from the Delaunay result
-                // Since listMesh.Vertices is Vector3, take only x,y
-                Vector2 vFromDelaunay = new(listMesh.Vertices[indexInListMesh].x, listMesh.Vertices[indexInListMesh].y);
-
-                int bestMatchIndex = -1;
-                float minDistanceSq = float.MaxValue;
-
-                // Find the closest vertex in the original projectedVertices list
-                for (int i = 0; i < projectedVertices.Count; i++)
-                {
-                    // Calculate squared distance (more efficient than Sqrt)
-                    float distSq = Vector2.SqrMagnitude(projectedVertices[i] - vFromDelaunay);
-
-                    if (distSq < minDistanceSq)
-                    {
-                        minDistanceSq = distSq;
-                        bestMatchIndex = i;
-                    }
-
-                    // Optional early exit if an exact match is found
-                    if (distSq == 0f) break;
-                }
-
-                // Check if the best match found is within the allowed tolerance
-                if (bestMatchIndex != -1 && minDistanceSq <= toleranceSq)
-                    projectedIndices.Add(bestMatchIndex);
-                else
-                {
-                    // No vertex in the original list was close enough
-                    projectedIndices.Add(-1);
-                    Debug.LogError($"{nameof(MapDelaunayIndicesWithTolerance)}: Could not find a vertex in projectedVertices close enough to {vFromDelaunay}. Closest index: {bestMatchIndex}, distSq: {minDistanceSq}, toleranceSq: {toleranceSq}");
-                }
-            }
-
-            return projectedIndices;
-        }
-
-        private static List<int> MapCutoutDelaunayIndices(ListMesh listMesh,
-                                                          List<Vector2> projectedVertices)
-        {
-            List<int> projectedIndices = new();
-
-            // Create a dictionary to map 2D representations of vertices to their corresponding indices in projectedVertices
-            Dictionary<Vector2, int> vertexIndexMapping = new();
-
-            for (int i = 0; i < projectedVertices.Count; i++)
-            {
-                // Use the 2D representation (ignoring the Z coordinate) as the key
-                vertexIndexMapping[projectedVertices[i]] = i;
-            }
-
-            foreach (int index in listMesh.Triangles)
-            {
-                // Use the 2D representation of the converted vertex to find the corresponding index in projectedVertices
-                Vector2 v = new(listMesh.Vertices[index].x, listMesh.Vertices[index].y);
-
-                if (vertexIndexMapping.TryGetValue(v, out int projectedIndex))
-                    projectedIndices.Add(projectedIndex);
-                else
-                {
-                    // Handle the case where the mapping is not found (e.g., vertex is missing in projectedVertices)
-                    projectedIndices.Add(-1);
-                }
-            }
-
-            return projectedIndices;
-        }
-
-
-        /// <summary>
-        ///     Generates the cut-out part of the Object and the remaining part with the newly cut hole inside it.
+        ///     Generates the seam created by the cutpoints that were inside the cervix. Creates two gameObejcts with that mesh and
+        ///     assigns one as a child of the cervix and the other as the child of cancer
         /// </summary>
         /// <param name="cervixObject"></param>
         /// <param name="cancerCellsObject"></param>
@@ -938,157 +775,75 @@ namespace VR_Koni.Cutting
             List<Vector3> vertices = new();
             List<Vector3> normals = new();
             List<Vector2> uvs = new();
-            List<int> triangles = new();
+            List<List<Vector2>> hullVerticesInUvSpaceLists = new();
 
-
-            // to generate the cutout, take the first and last element and iterate all CutAccuracy
-            // number of segments.
-            // build triangle segment with segment+1
-
-            // create normals and uvs
-            int currentSegment = 0;
-
-
-            float uSegmentationStep = 1.0f / cutoutSegmentsInput.Count;
-
-
-            List<UVCutoutSegment> uvSegments = new();
-
-
+            float totalLength = 0f;
+            List<float> segmentLengths = new();
             foreach (CutoutSegment segment in cutoutSegmentsInput)
             {
-                UVCutoutSegment uvS = new()
+                float segmentLength = 0f;
+                for (int i = 0; i < segment.SegmentedVertices.Count - 1; i++)
                 {
-                    LeftSegmentedVertices = new List<Vector2>(),
-                    RightSegmentedVertices = new List<Vector2>()
-                };
-
-                // add vertices
-                float vertexStepSize =
-                    1.0f / (segment.LeftSegmentedVertices.Count + segment.RightSegmentedVertices.Count);
-
-                // uvs are calculated the following way: UV coordinates range from 0.0 to 1.1.
-                // every segment is a vertical "strip" along the uv space. 
-                // divide the x coordinate by the number of hullSegments. every uv of the same segment has the 
-                // same x coordiante. 
-                // divide the y coordinate by the number of vertices in the segment. 
-                // Calculate UVs
-
-                int currentLeftVertex = 0;
-                foreach (Vector3 vertex in segment.LeftSegmentedVertices)
-                {
-                    vertices.Add(vertex);
-
-                    // normal is normalized vector from vertex to middle point
-                    Vector3 normal = (vertex - middlePoint).normalized;
-                    normals.Add(normal);
-
-                    // u = stepsize * currentSegment
-                    float u = uSegmentationStep * currentSegment;
-
-                    // v = vertexStepSize * currentVertex
-                    float v = vertexStepSize * currentLeftVertex;
-
-                    Vector2 newUV = new(u, v);
-
-                    uvs.Add(newUV);
-
-                    uvS.LeftSegmentedVertices.Add(newUV);
-
-                    currentLeftVertex++;
+                    segmentLength += Vector3.Distance(segment.SegmentedVertices[i], segment.SegmentedVertices[i + 1]);
                 }
 
-                // start from highest to lowest
-                int currentRightVertex = currentLeftVertex + segment.RightSegmentedVertices.Count;
-                foreach (Vector3 vertex in segment.RightSegmentedVertices)
-                {
-                    vertices.Add(vertex);
-
-                    // normal is normalized vector from vertex to middle point
-                    Vector3 normal = (vertex - middlePoint).normalized;
-                    normals.Add(normal);
-
-                    // uvs are calculated the following way: UV coordinates range from 0.0 to 1.1.
-                    // every segment is a vertical "strip" along the uv space. 
-                    // divide the x coordinate by the number of hullSegments. every uv of the same segment has the 
-                    // same x coordinate. 
-                    // divide the y coordinate by the number of vertices in the segment. 
-                    // Calculate UVs
-
-                    // u = stepsize * currentSegment
-                    float u = uSegmentationStep * currentSegment;
-
-                    // v = vertexStepSize * currentVertex
-                    float v = vertexStepSize * currentRightVertex;
-
-                    Vector2 newUV = new(u, v);
-
-                    uvs.Add(newUV);
-
-                    uvS.RightSegmentedVertices.Add(newUV);
-
-                    currentRightVertex--;
-                }
-
-                currentSegment++;
-                uvSegments.Add(uvS);
+                segmentLengths.Add(segmentLength);
+                totalLength += segmentLength;
             }
 
-
-            for (int i = 0; i < cutoutSegmentsInput.Count - 1; i++)
+            float cumulativeULength = 0f;
+            for (int index = 0; index < cutoutSegmentsInput.Count; index++)
             {
-                CutoutSegment current = cutoutSegmentsInput[i];
-                CutoutSegment next = cutoutSegmentsInput[i + 1];
+                CutoutSegment segment = cutoutSegmentsInput[index];
+                float segmentLength = segmentLengths[index];
 
-                // find all uvs 
-                List<Vector2> leftUVList = new();
-                List<Vector2> rightUVList = new();
-
-
-                foreach (Vector3 vertex in current.LeftSegmentedVertices)
+                float cumulativeVLength = 0f;
+                for (int i = 0; i < segment.SegmentedVertices.Count; i++)
                 {
-                    Vector2 uv = uvs[vertices.IndexOf(vertex)];
-                    leftUVList.Add(uv);
+                    float u = totalLength > 0 ? cumulativeULength / totalLength
+                        : (float)index / cutoutSegmentsInput.Count;
+
+                    float v;
+                    if (segmentLength > 0)
+                    {
+                        if (i > 0)
+                        {
+                            cumulativeVLength +=
+                                Vector3.Distance(segment.SegmentedVertices[i - 1], segment.SegmentedVertices[i]);
+                        }
+
+                        v = cumulativeVLength / segmentLength;
+                    }
+                    else
+                        v = (float)i / segment.SegmentedVertices.Count; // Fallback, if the segment length is invalid
+
+
+                    Vector3 vertex = segment.SegmentedVertices[i];
+                    vertices.Add(vertex);
+
+                    // normal is normalized vector from vertex to middle point
+                    Vector3 normal = (vertex - middlePoint).normalized;
+                    normals.Add(normal);
+
+                    uvs.Add(new Vector2(u, v));
+
+                    for (int layer = 0; layer < segment.LeftHits.Count; layer++)
+                    {
+                        if (layer > hullVerticesInUvSpaceLists.Count - 1)
+                            hullVerticesInUvSpaceLists.Add(new List<Vector2>());
+                        if (segment.LeftHits[layer].point == vertex || segment.RightHits[layer].point == vertex)
+                            hullVerticesInUvSpaceLists[layer].Add(new Vector2(u, v));
+                    }
                 }
 
-                foreach (Vector3 vertex in next.LeftSegmentedVertices)
-                {
-                    Vector2 uv = uvs[vertices.IndexOf(vertex)];
-                    leftUVList.Add(uv);
-                }
-
-                List<int> leftTrianglesToAdd = CreateSingleDelaunayTriangleUVCutout(uvs, leftUVList);
-
-                if (VectorMathHelperMethods.IsMultipleOfThree(leftTrianglesToAdd.Count))
-                    triangles.AddRange(leftTrianglesToAdd);
-
-
-                foreach (Vector3 vertex in current.RightSegmentedVertices)
-                {
-                    Vector2 uv = uvs[vertices.IndexOf(vertex)];
-                    rightUVList.Add(uv);
-                }
-
-                foreach (Vector3 vertex in next.RightSegmentedVertices)
-                {
-                    Vector2 uv = uvs[vertices.IndexOf(vertex)];
-                    rightUVList.Add(uv);
-                }
-
-                List<int> rightTrianglesToAdd = CreateSingleDelaunayTriangleUVCutout(uvs, rightUVList);
-
-                if (VectorMathHelperMethods.IsMultipleOfThree(rightTrianglesToAdd.Count))
-                    triangles.AddRange(rightTrianglesToAdd);
+                cumulativeULength += segmentLength;
             }
 
-            // create triangles for the first and last segment to "close" the hull
-
-            List<int> firstTrianglesToAdd = CreateSideHullTrianglesV2(uvSegments, uvs);
-            triangles.AddRange(firstTrianglesToAdd);
+            List<int> triangles = TriangulateVertices(uvs, hullVerticesInUvSpaceLists);
 
 
-            // create two gameobjects
-            GameObject cervixCutout = new("cervixCutout");
+            // create two gameObjects
+            GameObject cervixCutout = new(cervixObject.name + "_CUT");
             MeshFilter cervixCutoutMeshFilter = cervixCutout.AddComponent<MeshFilter>();
             cervixCutoutMeshFilter.mesh = new Mesh();
 
@@ -1103,7 +858,7 @@ namespace VR_Koni.Cutting
             // make triangles cw of cervixCutout
             List<int> cervixTriangles = VectorMathHelperMethods.ConvertToCwOrder(triangles);
 
-            GameObject cancerCutout = new("cancerCutout");
+            GameObject cancerCutout = new(cervixObject.name + "_CUTOUT");
             MeshFilter cancerCutoutMeshFilter = cancerCutout.AddComponent<MeshFilter>();
             cancerCutoutMeshFilter.mesh = new Mesh();
 
@@ -1137,340 +892,301 @@ namespace VR_Koni.Cutting
             cancerCutout.transform.SetParent(cancerCellsObject.transform);
         }
 
-
-        private static List<int> CreateSideHullTrianglesV2(List<UVCutoutSegment> uvSegments, List<Vector2> uvs)
-        {
-            List<int> firstTrianglesToAdd = new();
-            List<Vector2> leftToTriangulate = new();
-
-            // for the "front" of the cutout
-            foreach (UVCutoutSegment segment in uvSegments)
-            {
-                // Check if there are at least 3 UV points forming a triangle with an area larger than 0
-                if (!VectorMathHelperMethods.CouldFormTriangle(leftToTriangulate))
-                {
-                    // add to vertices to Triangulate
-                    foreach (Vector2 vertex in segment.LeftSegmentedVertices)
-                    {
-                        leftToTriangulate.Add(vertex);
-                    }
-
-                    foreach (Vector2 vertex in segment.RightSegmentedVertices)
-                    {
-                        leftToTriangulate.Add(vertex);
-                    }
-                }
-                else
-                    break;
-            }
-
-            // triangulate over uvs
-            List<int> leftTrianglesToAdd = CreateSingleDelaunayTriangleUVCutoutV2(leftToTriangulate, uvs);
-
-            firstTrianglesToAdd.AddRange(leftTrianglesToAdd);
-            leftTrianglesToAdd.Reverse();
-            firstTrianglesToAdd.AddRange(leftTrianglesToAdd);
-
-            // for the "back" of the hull
-            List<Vector2> rightToTriangulate = new();
-
-            for (int i = uvSegments.Count - 1; i >= 0; i--)
-            {
-                UVCutoutSegment segment = uvSegments[i];
-
-                // Check if there are at least 3 UV points forming a triangle with an area larger than 0
-                if (!VectorMathHelperMethods.CouldFormTriangle(rightToTriangulate))
-                {
-                    // add to vertices to Triangulate
-                    rightToTriangulate.AddRange(segment.LeftSegmentedVertices);
-
-                    rightToTriangulate.AddRange(segment.RightSegmentedVertices);
-                }
-                else
-                    break;
-            }
-
-            // triangulate over uvs
-            List<int> rightTrianglesToAdd = CreateSingleDelaunayTriangleUVCutoutV2(rightToTriangulate, uvs);
-
-            firstTrianglesToAdd.AddRange(rightTrianglesToAdd);
-            rightTrianglesToAdd.Reverse();
-            firstTrianglesToAdd.AddRange(rightTrianglesToAdd);
-
-            return firstTrianglesToAdd;
-        }
-
-
         /// <summary>
-        ///     Sort Polygon list
+        /// Performs triangulation of vertices based on the given UV coordinates and hull constraints.
         /// </summary>
-        /// <param name="polygonIndices"></param>
-        /// <param name="polygonEdges"></param>
-        /// <param name="sortedEdges"></param>
-        /// <param name="uvs"></param>
-        private static List<int> SortPolygonIndices(List<int> polygonIndices, List<int> polygonEdges,
-                                                    List<List<int>> sortedEdges, List<Vector2> uvs)
+        /// <param name="uvs">A list of 2D UV coordinates representing the vertices to be triangulated.</param>
+        /// <param name="hullCoordinates">A list of lists containing the constraints for the triangulation, represented as 2D hull coordinates.</param>
+        /// <returns>A list of integer indices representing the resulting triangulated vertices.</returns>
+        private static List<int> TriangulateVertices(List<Vector2> uvs, List<List<Vector2>> hullCoordinates)
         {
-            // Check if there is at least one value in sortedEdges[0] and another in sortedEdges[^1]
-            bool needsSpecialSorting = polygonEdges.Any(index => sortedEdges[0].Contains(index)) &&
-                                       polygonEdges.Any(index => sortedEdges[^1].Contains(index));
+            List<int> trianglesToAdd = new();
+            List<List<Vector2>> constraints = new();
 
-            if (!needsSpecialSorting)
-                polygonEdges.Sort();
-            else
+            DelaunayTriangulation delaunayTriangulation = new();
+            // sort vertices
+            List<Vector2> sortedUVs = VectorMathHelperMethods.SortCcw(uvs);
+            for (int i = 1; i < hullCoordinates.Count; i += 2)
             {
-                List<int> sE = new(sortedEdges[^1]);
-                sE.RemoveAt(sE.Count - 1);
-                sE.AddRange(sortedEdges[0]);
-
-                // Filter out indices not present in PolygonIndices
-                sE = sE.Where(polygonEdges.Contains).ToList();
-
-                // Sort PolygonIndices in the order they appear in the combinedStartEnd list
-                polygonEdges.Sort((a, b) =>
-                {
-                    int indexA = sE.IndexOf(a);
-                    int indexB = sE.IndexOf(b);
-                    return indexA.CompareTo(indexB);
-                });
+                constraints.Add(VectorMathHelperMethods.SortCcw(hullCoordinates[i]));
             }
 
-            // Sort Original dependent on edge
-            if (polygonIndices.Count > 1)
-            {
-                Vector2 firstVector = uvs[polygonEdges[0]];
-                Vector2 lastVector = uvs[polygonEdges[^1]];
+            delaunayTriangulation.Triangulate(sortedUVs, 0, constraints);
+            List<Triangle2D> delaunayOutput = new();
+            delaunayTriangulation.GetTrianglesDiscardingHoles(delaunayOutput);
 
-                // direction vector
-                Vector2 directionVector = lastVector - firstVector;
-                directionVector.Normalize();
-
-                // sort uvs of PolygonOriginalIndices along direction vector
-                polygonIndices.Sort((index1, index2) =>
-                {
-                    Vector2 uv1 = uvs[index1];
-                    Vector2 uv2 = uvs[index2];
-
-                    // Compare projections onto the direction vector
-                    float dotProduct1 = Vector2.Dot(uv1 - firstVector, directionVector);
-                    float dotProduct2 = Vector2.Dot(uv2 - firstVector, directionVector);
-
-                    return dotProduct1.CompareTo(dotProduct2);
-                });
-
-                // reverse ordering
-                polygonIndices.Reverse();
-
-                List<int> completePolygon = new(polygonIndices);
-                completePolygon.AddRange(polygonEdges);
-
-                return completePolygon;
-            }
-            else
-            {
-                List<int> completePolygon = new(polygonIndices);
-                completePolygon.AddRange(polygonEdges);
-
-                return completePolygon;
-            }
-        }
-
-
-        private static List<int> CreateSingleDelaunayTriangleUVCutoutV2(List<Vector2> polygonUVs, List<Vector2> allUVs)
-        {
-            // sort
-            List<Vector2> sortedUVs = VectorMathHelperMethods.SortCcw(polygonUVs);
-
-            List<Triangle2D> tmOutputTriangles = new();
-            DelaunayTriangulation tmTriangulation = new();
-
-            tmTriangulation.Triangulate(sortedUVs);
-            tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
-
-            ListMesh delaunayListMesh = new(VectorMathHelperMethods.CreateMeshFromTriangles(tmOutputTriangles));
+            ListMesh delaunayListMesh = new(VectorMathHelperMethods.CreateMeshFromTriangles(delaunayOutput));
 
             // reduce duplicates and get unique lists
             ListMesh convertedListMesh = ConvertDelaunayResult(delaunayListMesh);
 
-            // remap indices to input. Now, projectedIndices has the indices mapped to the unique UV input.
-            List<int> uniqueIndices = MapCutoutDelaunayIndices(convertedListMesh, sortedUVs);
-
-            // last step: map unique UV input to original indices, access the corresponding vertices
-            List<int> trianglesToAdd = new();
-
-            // iterate over indices
-            foreach (int uniqueIndex in uniqueIndices)
+            foreach (int index in convertedListMesh.Triangles)
             {
-                Vector2 uv = polygonUVs[uniqueIndex];
+                Vector2 v2 = new(convertedListMesh.Vertices[index].x, convertedListMesh.Vertices[index].y);
 
-                int index = allUVs.IndexOf(uv);
-                if (index != -1)
-                    trianglesToAdd.Add(allUVs.IndexOf(uv));
+                float tolerance = 0.001f;
+                int closestIndex = VectorMathHelperMethods.FindClosestUVIndex(v2, uvs, tolerance);
+
+                trianglesToAdd.Add(closestIndex);
             }
-
-            return trianglesToAdd;
-        }
-
-
-        private static List<int> CreateSingleDelaunayTriangleUVCutout(List<Vector2> allUVs, List<Vector2> origUVs)
-        {
-            // filter out duplicates of origUVs, only triangulate with uniques
-            List<Vector2> uniqueUVs = new();
-            HashSet<Vector2> uvSet = new(uniqueUVs, new Vector2EqualityComparer());
-
-            List<int> trianglesToAdd = new();
-
-            foreach (Vector2 uv in origUVs.Where(uv => !uvSet.Contains(uv)))
-            {
-                uniqueUVs.Add(uv);
-                uvSet.Add(uv);
-            }
-
-            // throw error if uniques are less then three
-            if (uniqueUVs.Count >= 3)
-            {
-                // sort vertices
-                List<Vector2> sortedUVs = VectorMathHelperMethods.SortCcw(uniqueUVs);
-
-                List<Triangle2D> tmOutputTriangles = new();
-                DelaunayTriangulation tmTriangulation = new();
-
-                tmTriangulation.Triangulate(sortedUVs);
-                tmTriangulation.GetTrianglesDiscardingHoles(tmOutputTriangles);
-
-                ListMesh delaunayListMesh = new(VectorMathHelperMethods.CreateMeshFromTriangles(tmOutputTriangles));
-
-                // reduce duplicates and get unique lists
-                ListMesh convertedListMesh = ConvertDelaunayResult(delaunayListMesh);
-
-
-                foreach (int index in convertedListMesh.Triangles)
-                {
-                    Vector3 v = convertedListMesh.Vertices[index];
-                    Vector2 v2 = new(v.x, v.y);
-
-                    float tolerance = 0.001f;
-                    int closestIndex = VectorMathHelperMethods.FindClosestUVIndex(v2, origUVs, tolerance);
-
-                    trianglesToAdd.Add(closestIndex);
-                }
-
-
-                // not index of instead use approx
-                foreach (int index in convertedListMesh.Triangles)
-                {
-                    Vector3 v3 = convertedListMesh.Vertices[index];
-                    Vector2 v = new(v3.x, v3.y);
-
-                    //trianglesToAdd.Add(allUVs.IndexOf(v));
-                    float tolerance = 0.001f;
-
-                    // Find the closest UV coordinate in allUVs based on proximity
-                    int closestIndex = VectorMathHelperMethods.FindClosestUVIndex(v, allUVs, tolerance);
-
-                    trianglesToAdd.Add(closestIndex);
-                }
-            }
-            else
-                Debug.LogWarning("Less than 3 unique UV coordinates");
 
             return trianglesToAdd;
         }
 
 
         /// <summary>
+        /// Inserts the mesh information created by intersections into the hull and working mesh,
+        /// sorts and updates vertex and edge mappings, and modifies the original mesh accordingly.
         /// </summary>
-        /// <param name="h"></param>
-        /// <param name="outerEdge"></param>
-        private static void ExpandHull(List<Vector2> h, List<Vector2> outerEdge)
+        /// <param name="hull">The hull object containing vertex and edge information to process and update.</param>
+        /// <param name="workingMesh">The working mesh where intersections and updates are applied.</param>
+        private static void InsertHullDataAndGenerateIntersections
+        (
+            Hull hull,
+            ListMesh workingMesh
+        )
         {
-            // iterate over the outer Edge indices and check if any of those that are not 
-            // included in h are on an edge in h
-            // if so, insert it
+            int lastIndexBeforeInsertion = workingMesh.Vertices.Count;
+            // insert the mesh information created by the seam
+            // after this, the created vertices are inserted into the original mesh but in the order of creation, starting on the left side
+            // and then iterating the right side backwards. Thus, the order is some sort of circle
+            InsertHullInformation(hull, workingMesh);
+            
 
-            foreach (Vector2 edgeVector in outerEdge)
+            // keep track of intended indices
+            List<int> additionalIndices = new();
+
+            // Create HashSet for efficient duplicate checking
+            HashSet<Vector3> vertexSet = new(workingMesh.Vertices, new Vector3EqualityComparer());
+            HashSet<Vector2> uvSet = new(new Vector2EqualityComparer());
+            
+            ListMesh newDataToInsertIntoWorkingMesh = new();
+            Dictionary<int, List<int>> hullEdgeIndexToNewDataIndexMap = new();
+            
+            
+
+            // iterate every hull edge
+            for (int hullEdgeIndex = 0; hullEdgeIndex < hull.VertexCount; hullEdgeIndex++)
             {
-                if (h.Contains(edgeVector)) continue;
-                // iterate every hull edge
-                for (int i = 0; i < h.Count; i++)
+                additionalIndices.Add(hullEdgeIndex+lastIndexBeforeInsertion);
+                
+                int startIndex = hullEdgeIndex;
+                int endIndex = (hullEdgeIndex + 1) % hull.VertexCount;
+
+
+                // get hull edge in UV Space
+                Vector2 startUV = hull.Uvs[startIndex];
+                Vector2 endUV = hull.Uvs[endIndex];
+
+                // iterate through every triangle edge
+                // should always include two triangles
+                for (int j = 0; j < workingMesh.Triangles.Count; j += 3)
                 {
-                    int startIndex = i;
-                    int endIndex = (i + 1) % h.Count;
+                    // find vertices of original triangle
+                    int vertex0Index = workingMesh.Triangles[j];
+                    int vertex1Index = workingMesh.Triangles[j + 1];
+                    int vertex2Index = workingMesh.Triangles[j + 2];
 
-                    Vector2 currentValue = h[startIndex];
-                    Vector2 nextValue = h[endIndex];
-
-                    // check if edgeVector is on the line of current and next
-                    if (VectorMathHelperMethods.IsOnLine(currentValue, nextValue, edgeVector))
+                    // Get the UV coordinates of the vertices
+                    Vector2[] uvs =
                     {
-                        // if so, insert between them the edgeVector
-                        h.Insert(endIndex, edgeVector);
-                        break;
+                        workingMesh.UV[vertex0Index], workingMesh.UV[vertex1Index], workingMesh.UV[vertex2Index]
+                    };
+
+                    // get vertices
+                    Vector3[] vertices =
+                    {
+                        workingMesh.Vertices[vertex0Index], workingMesh.Vertices[vertex1Index],
+                        workingMesh.Vertices[vertex2Index]
+                    };
+
+                    // get normals
+                    Vector3[] normals =
+                    {
+                        workingMesh.Normals[vertex0Index], workingMesh.Normals[vertex1Index],
+                        workingMesh.Normals[vertex2Index]
+                    };
+
+                    // find ALL intersections between hull edge and triangle edge. Between 1 - 3 intersections.
+                    // remember which edge: 
+                    // v0-v1, v0-v2, v1-2
+
+                    (int edgeStart, int edgeEnd)[] edges =
+                    {
+                        (0, 1), (0, 2), (1, 2)
+                    };
+
+                    for (int triangleEdge = 0; triangleEdge < 3; triangleEdge++)
+                    {
+                        if (VectorMathHelperMethods.CalcIntersectionPoint2D(uvs[edges[triangleEdge].edgeStart],
+                                                                            uvs[edges[triangleEdge].edgeEnd],
+                                                                            startUV, endUV,
+                                                                            out Vector2 intersectionPoint))
+                        {
+                            //Add all vertex indices of the intersected triangle
+                            foreach (Vector2 uv in uvs)
+                            {
+                                if (uvSet.Add(uv))
+                                    hull.EdgeUVs.Add(uv);
+                            }
+
+                            (Vector3 newVertexToAdd, Vector3 newNormalToAdd) =
+                                VectorMathHelperMethods.GenerateVertex(intersectionPoint,
+                                                                       uvs[edges[triangleEdge].edgeStart],
+                                                                       uvs[edges[triangleEdge].edgeEnd],
+                                                                       vertices[edges[triangleEdge].edgeStart],
+                                                                       vertices[edges[triangleEdge].edgeEnd],
+                                                                       normals[edges[triangleEdge].edgeStart],
+                                                                       normals[edges[triangleEdge].edgeEnd]);
+
+                            // Check if the vertex is already in the Tvertices
+                            if (!vertexSet.Contains(newVertexToAdd))
+                            {
+                                additionalIndices.Add(-1);
+                                newDataToInsertIntoWorkingMesh.AddOne(newVertexToAdd, intersectionPoint, newNormalToAdd);
+                                if (!hullEdgeIndexToNewDataIndexMap.ContainsKey(hullEdgeIndex))
+                                {
+                                    hullEdgeIndexToNewDataIndexMap.Add(hullEdgeIndex, new List<int>());
+                                }
+                                hullEdgeIndexToNewDataIndexMap[hullEdgeIndex].Add(newDataToInsertIntoWorkingMesh.Vertices.Count - 1);
+
+                                vertexSet.Add(newVertexToAdd);
+                            }
+                        }
                     }
                 }
             }
+
+            ListMesh newDataSorted = SortNewVertexIndicesForEachEdge(newDataToInsertIntoWorkingMesh, hullEdgeIndexToNewDataIndexMap, hull);
+
+            for (int i = 0; i < newDataSorted.Vertices.Count; i++)
+            {
+                //Add new generated Vertices at the end of the list
+                Vector3 vertex = newDataSorted.Vertices[i];
+                Vector3 normal = newDataSorted.Normals[i];
+                Vector2 uv = newDataSorted.UV[i];
+                workingMesh.AddOne(vertex, uv, normal);
+                
+                //Replace the placeholder value (-1) with the index that the new vertex was inserted at
+                int index = additionalIndices.FindIndex(x => x == -1);
+                additionalIndices[index] = workingMesh.Vertices.Count-1;
+            }
+            
+            
+            
+
+            // now, the values are updated to the sorted way.
+            // create additional vertices
+            // and triangle pairing
+
+            // iterate over all triangles
+            for (int j = 0; j < workingMesh.Triangles.Count; j += 3)
+            {
+                // get triangleIndex based on startingVertex. 
+                int currentTriangleIndex = j / 3;
+
+                // find vertices of original triangle
+                int vertex0Index = workingMesh.Triangles[j];
+                int vertex1Index = workingMesh.Triangles[j + 1];
+                int vertex2Index = workingMesh.Triangles[j + 2];
+
+                // Get the UV coordinates of the vertices
+                Vector2 uv0 = workingMesh.UV[vertex0Index];
+                Vector2 uv1 = workingMesh.UV[vertex1Index];
+                Vector2 uv2 = workingMesh.UV[vertex2Index];
+
+                foreach (int additionalIndex in additionalIndices)
+                {
+                    Vector2 additionalUV = workingMesh.UV[additionalIndex];
+
+                    // if additionalUV is On the edges/inside the triangle, add currentTriangleIndex to list
+                    // Check if additionalUV is inside the current triangle
+                    if (VectorMathHelperMethods.IsPointInsideTriangle(additionalUV, uv0, uv1, uv2))
+                    {
+                        // additionalUV is inside the current triangle, add currentTriangleIndex to the list
+                        hull.EdgeTriangleVertexIndicesPairList.Add((currentTriangleIndex, additionalIndex));
+                    }
+                }
+            }
+            
+            // fill add vertices
+            hull.Uvs.Clear();
+            hull.Vertices.Clear();
+            hull.Normals.Clear();
+            foreach (int index in additionalIndices)
+            {
+                if (!hull.Uvs.Contains(workingMesh.UV[index]))
+                {
+                    hull.ExternalToLocalIndexMap.Add(index, hull.Vertices.Count);
+                    hull.LocalToExternalIndexMap.Add(hull.Vertices.Count, index);
+                    hull.Vertices.Add(workingMesh.Vertices[index]);
+                    hull.Uvs.Add(workingMesh.UV[index]);
+                    hull.Normals.Add(workingMesh.Normals[index]);
+                }
+            }
+            
+            hull.SortedEdges.Clear();
+            
+            for (int i = 0; i < hull.VertexCount; i++)
+            {
+                hull.SortedEdges.Add(new List<int>()
+                {
+                    hull.LocalToExternalIndexMap[i],
+                    hull.LocalToExternalIndexMap[(i + 1) % hull.VertexCount]
+                });
+            }
         }
 
-
-        private class CutoutSegment
+        private static ListMesh SortNewVertexIndicesForEachEdge(ListMesh newDataToInsertIntoWorkingMesh, Dictionary<int, List<int>> hullEdgeIndexToNewDataIndexMap, Hull hull)
         {
-            public RaycastHit LeftHit;
-            public List<Vector3> LeftSegmentedVertices;
 
-            public RaycastHit RightHit;
-            public List<Vector3> RightSegmentedVertices;
+            ListMesh sortedListMesh = new();
+            
+            for (int edgeIndex = 0; edgeIndex < hull.VertexCount; edgeIndex++)
+            {
+                if (hullEdgeIndexToNewDataIndexMap.TryGetValue(edgeIndex, out List<int> newIndices))
+                {
 
-            // needed for analyzing
-            public float Timestamp;
+                    Vector2 startUV = hull.Uvs[edgeIndex];
+                    Vector2 endUV = hull.Uvs[(edgeIndex + 1) % hull.VertexCount];
 
-            // needed for possible sorting of cuttingSegments
-            public Vector2 MiddlePoint => (LeftUV + RightUV) * 0.5f;
+                    Vector2 hullEdge = endUV - startUV;
 
-            public Vector2 LeftUV => LeftHit.textureCoord;
-            public Vector2 RightUV => RightHit.textureCoord;
+                    newIndices.Sort((pointA, pointB) =>
+                    {
+                        // Calculate the vector from the startUV to each point's UV
+                        Vector2 vectorToA = newDataToInsertIntoWorkingMesh.UV[pointA] - startUV;
+                        Vector2 vectorToB = newDataToInsertIntoWorkingMesh.UV[pointB] - startUV;
+
+                        // Calculate the scalar projection value for each point using the dot product
+                        float projectionA = Vector2.Dot(vectorToA, hullEdge);
+                        float projectionB = Vector2.Dot(vectorToB, hullEdge);
+
+                        // Compare the projection values to sort
+                        return projectionA.CompareTo(projectionB);
+                    });
+                    
+                    foreach (int newIndex in newIndices)
+                    {
+                        Vector3 vertex = newDataToInsertIntoWorkingMesh.Vertices[newIndex];
+                        Vector3 normal = newDataToInsertIntoWorkingMesh.Normals[newIndex];
+                        Vector2 uv = newDataToInsertIntoWorkingMesh.UV[newIndex];
+                        sortedListMesh.AddOne(vertex, uv, normal);
+                    }
+                }
+            }
+
+            return sortedListMesh;
         }
 
-        private class UVCutoutSegment
+        private static void DebugDrawVertex(Vector3 vertex, Color color, float size = 0.1f)
         {
-            public List<Vector2> LeftSegmentedVertices;
-            public List<Vector2> RightSegmentedVertices;
-        }
-
-        /// <summary>
-        ///     Vector2EqualityComparer class to handle comparisons with tolerance
-        /// </summary>
-        public class Vector2EqualityComparer : IEqualityComparer<Vector2>
-        {
-            public bool Equals(Vector2 v1, Vector2 v2)
-            {
-                // Compare each component with tolerance
-                return Mathf.Approximately(v1.x, v2.x) &&
-                       Mathf.Approximately(v1.y, v2.y);
-            }
-
-            public int GetHashCode(Vector2 v)
-            {
-                return v.GetHashCode();
-            }
-        }
-
-        /// <summary>
-        ///     Vector3EqualityComparer class to handle comparisons with tolerance
-        /// </summary>
-        public class Vector3EqualityComparer : IEqualityComparer<Vector3>
-        {
-            public bool Equals(Vector3 v1, Vector3 v2)
-            {
-                // Compare each component with tolerance
-                return Mathf.Approximately(v1.x, v2.x) &&
-                       Mathf.Approximately(v1.y, v2.y) &&
-                       Mathf.Approximately(v1.z, v2.z);
-            }
-
-            public int GetHashCode(Vector3 v)
-            {
-                return v.GetHashCode();
-            }
+            Debug.DrawRay(vertex, Vector3.up * size, color, 1000);
+            Debug.DrawRay(vertex, Vector3.down * size, color, 1000);
+            Debug.DrawRay(vertex, Vector3.left * size, color, 1000);
+            Debug.DrawRay(vertex, Vector3.right * size, color, 1000);
+            Debug.DrawRay(vertex, Vector3.forward * size, color, 1000);
+            Debug.DrawRay(vertex, Vector3.back * size, color, 1000);
         }
     }
 }

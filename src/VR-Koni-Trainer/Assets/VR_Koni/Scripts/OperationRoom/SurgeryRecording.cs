@@ -75,11 +75,9 @@ namespace VR_Koni.OperationRoom
             frame.CutPointInside = new List<bool>(tool.CutPointInside);
             frame.SurfacePoints = new List<Vector3>(tool.SurfacePoints);
             frame.HandlePoint = tool.HandlePoint;
-            frame.LowerEntryPoint = tool.LowerEntryPoint;
-            frame.UpperEntryPoint = tool.UpperEntryPoint;
+            frame.LowerEntryPoints = tool.LowerEntryPoints;
+            frame.UpperEntryPoints = tool.UpperEntryPoints;
             frame.TipPoint = tool.TipPoint;
-            frame.LowerHit = tool.LowerHit;
-            frame.UpperHit = tool.UpperHit;
             frame.CutDepth = tool.CurrentWireDepth;
             FrameData.Add(frame);
 
@@ -110,19 +108,11 @@ namespace VR_Koni.OperationRoom
             {
                 AddFailureReason(FAILURE_OVERTIME);
             }
-
-            bool allInsideCheck = true;
-            foreach (bool inside in frame.CutPointInside)
-            {
-                if (!inside) allInsideCheck = false;
-            }
-            if (allInsideCheck)
+            
+            //If any of the points to the wire sides is inside, the snare is too deep inside
+            if (frame.CutPointInside[0]||frame.CutPointInside[^1])
             {
                 AddFailureReason(FAILURE_ALL_TO_DEEP);
-            }
-            if (frame.LowerEntryPoint == Vector3.positiveInfinity || frame.UpperEntryPoint == Vector3.positiveInfinity)
-            {
-                AddFailureReason(FAILURE_PARTIAL_TO_DEEP);
             }
         }
 

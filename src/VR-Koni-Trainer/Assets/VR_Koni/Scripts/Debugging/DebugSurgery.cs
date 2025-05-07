@@ -150,7 +150,7 @@ namespace VR_Koni.Debugging
 
         private void HandleCuttingDepthChange(float depth)
         {
-            Debug.Log($"{nameof(HandleCuttingDepthChange)}: Cutting depth: {depth:F4}");
+            //Debug.Log($"{nameof(HandleCuttingDepthChange)}: Cutting depth: {depth:F4}");
         }
 
         private void HandleSurgeryEnded(Surgery surgery)
