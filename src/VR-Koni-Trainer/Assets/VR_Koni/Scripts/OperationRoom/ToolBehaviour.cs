@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.Audio;
+using VR_Koni.Cutting;
 using VR_Koni.ElectroSnare;
 
 namespace VR_Koni.OperationRoom
@@ -50,10 +51,8 @@ namespace VR_Koni.OperationRoom
         /// FixPoint on Handle
         /// </summary>
         public Vector3 HandlePoint = Vector3.positiveInfinity;
-        public Vector3 LowerEntryPoint = Vector3.positiveInfinity;
-        public Vector3 UpperEntryPoint = Vector3.positiveInfinity;
-        public RaycastHit LowerHit = new();
-        public RaycastHit UpperHit = new();
+        public List<RaycastHit> LowerEntryPoints = new List<RaycastHit>();
+        public List<RaycastHit> UpperEntryPoints = new List<RaycastHit>();
         /// <summary>
         /// CutPoint at Apex of Wire
         /// </summary>
@@ -123,8 +122,6 @@ namespace VR_Koni.OperationRoom
 
         private void UpdatePoints()
         {
-            Inside = false;
-
             for (int i = 0; i < CutPoints.Count; i++)
             {
                 CutPoints[i] = _wirePointTransforms[i].position;
@@ -132,16 +129,9 @@ namespace VR_Koni.OperationRoom
                 Vector3 inVector = CutPoints[i] - HandlePoint;
                 if (Physics.Raycast(HandlePoint, inVector, out RaycastHit hitInfo, inVector.magnitude, onlyKoniObjectMask))
                 {
-                    CutPointInside[i] = true;
                     SurfacePoints[i] = hitInfo.point;
 
                 }
-                else
-                {
-                    CutPointInside[i] = false;
-
-                }
-                Inside = Inside || CutPointInside[i];
             }
         }
         /// <summary>
@@ -149,35 +139,46 @@ namespace VR_Koni.OperationRoom
         /// </summary>
         private void EntryCheck()
         {
-            LowerEntryPoint = Vector3.positiveInfinity;
-            UpperEntryPoint = Vector3.positiveInfinity;
-            LowerHit = new(); 
-            UpperHit = new();
+            Inside = false;
+            
+            LowerEntryPoints = new List<RaycastHit>();
+            UpperEntryPoints = new List<RaycastHit>();
 
+            CutPointInside[0] = false; //This can be assumed, because if it was true that (either) endpoint was inside,
+                                       //the operation is Lost immediatly, not cutout shall be generated.
+                                       //The needs to be checked differently though (best way would probably be OnTriggerEnter for the Endpoints).
+                                       
             for (int i = 1; i < CutPointInside.Count; i++)
             {
-                bool prevInside = CutPointInside[i - 1];
-                bool curInside = CutPointInside[i];
-                if (!prevInside && curInside)
+                int hits = 0;
+                Vector3 direction = CutPoints[i] - CutPoints[i - 1];
+                if (Physics.Raycast(CutPoints[i - 1], direction, out RaycastHit lowerHit, direction.magnitude, onlyKoniObjectMask))
                 {
-                    Vector3 direction = CutPoints[i] - CutPoints[i - 1];
-                    Physics.Raycast(CutPoints[i - 1], direction, out LowerHit, direction.magnitude, onlyKoniObjectMask);
-                    LowerEntryPoint = LowerHit.point;
-                    break;
+                    LowerEntryPoints.Add(lowerHit);
+                    Inside = true;
+                    hits++;
+                }
+
+                if (Physics.Raycast(CutPoints[i - 1] + direction, direction * (-1), out RaycastHit upperHit, direction.magnitude,
+                                    onlyKoniObjectMask))
+                {
+                    UpperEntryPoints.Add(upperHit);
+                    Inside = true;
+                    hits++;
+                }
+
+                if (hits % 2 == 0)
+                {
+                    CutPointInside[i] = CutPointInside[i - 1];
+                }
+                else
+                {
+                    CutPointInside[i] = !CutPointInside[i-1];
                 }
             }
-            for (int i = CutPointInside.Count - 2; i > 0; i--)
-            {
-                bool prevInside = CutPointInside[i + 1];
-                bool curInside = CutPointInside[i];
-                if (!prevInside && curInside)
-                {
-                    Vector3 direction = CutPoints[i] - CutPoints[i + 1];
-                    Physics.Raycast(CutPoints[i + 1], direction, out UpperHit, direction.magnitude, onlyKoniObjectMask);
-                    UpperEntryPoint = UpperHit.point;
-                    break;
-                }
-            }
+            
+            //Reverse the List because the direction is the opposite
+            UpperEntryPoints.Reverse();
         }
         private void PrintPointInformation()
         {
