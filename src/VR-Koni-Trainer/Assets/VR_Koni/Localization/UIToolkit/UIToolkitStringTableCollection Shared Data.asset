@@ -343,6 +343,46 @@ MonoBehaviour:
     m_Key: RegisterViewPrivacyPolicyLabelText
     m_Metadata:
       m_Items: []
+  - m_Id: 50751303813828608
+    m_Key: HeadsetCalibrationHeadline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50752590651461632
+    m_Key: HeadsetCalibrationExplanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50754981660594176
+    m_Key: HeadsetCalibrationLensSpace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50757340893679616
+    m_Key: HeadsetCalibrationNoDevice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50757795644313600
+    m_Key: HeadsetCalibrationPositionDetectionFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50758256581545984
+    m_Key: HeadsetCalibrationSceneSwitchHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50820372042461184
+    m_Key: MainMenuSettingsViewHeadsetCalibrationLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50820530364854272
+    m_Key: MainMenuSettingsViewHeadsetCalibrationButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50830070313496576
+    m_Key: MainMenuScreenManagerEnterHeadsetCalibrationVRPopupHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50830119646900224
+    m_Key: MainMenuScreenManagerEnterHeadsetCalibrationVRPopupDescription
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -43,11 +43,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114946
-    m_Localized: "Rechts"
+    m_Localized: Rechts
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114947
-    m_Localized: "Links"
+    m_Localized: Links
     m_Metadata:
       m_Items: []
   - m_Id: 1484068242677760
@@ -376,6 +376,49 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 48647439140249600
     m_Localized: "Ich habe die Datenschutzerkl\xE4rung gelesen und akzeptiert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50751303813828608
+    m_Localized: Passen Sie Ihre Linsen an
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50752590651461632
+    m_Localized: Bewegen Sie das Headset hoch und runter bis die horizontale Linie
+      klar sichtbar ist. Pressen Sie den Linsenregler ein und schieben Sie bis die
+      vertikale Linie klar ist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50754981660594176
+    m_Localized: Linsen Abstand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50757340893679616
+    m_Localized: "Kein Ger\xE4t gefunden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50757795644313600
+    m_Localized: Positionserkennung fehlgeschlagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50758256581545984
+    m_Localized: "Pressen Sie eine beliebige Test um in das Hauptmen\xFC zu wechseln"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50820372042461184
+    m_Localized: Headset Kalibrierung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50820530364854272
+    m_Localized: Starte VR Headset Kalibrierung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50830070313496576
+    m_Localized: Kalibrierung starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50830119646900224
+    m_Localized: "Sie k\xF6nnen nun die Kalibrierung starten. Stellen Sie sicher,
+      dass Ihr VR-Headset eingeschaltet und bereit ist, bevor Sie fortfahren."
     m_Metadata:
       m_Items: []
   references:

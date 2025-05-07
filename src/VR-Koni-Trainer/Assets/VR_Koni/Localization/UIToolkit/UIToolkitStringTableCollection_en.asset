@@ -374,6 +374,48 @@ MonoBehaviour:
     m_Localized: I have read and accepted the privacy policy
     m_Metadata:
       m_Items: []
+  - m_Id: 50751303813828608
+    m_Localized: Adjust Your Lenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50752590651461632
+    m_Localized: Move the headset up and down on your face until the horizontal line
+      is clear. Push in and shift the lens slider until the vertical line is clear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50754981660594176
+    m_Localized: Lens Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50757340893679616
+    m_Localized: no device found.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50757795644313600
+    m_Localized: position detection failed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50758256581545984
+    m_Localized: Press any button to return to Main Menu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50820372042461184
+    m_Localized: Headset Calibration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50820530364854272
+    m_Localized: Start VR Headset Calibration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50830070313496576
+    m_Localized: Start Calibration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 50830119646900224
+    m_Localized: You are about to start the Calibration. Make sure your VR headset
+      is on and ready before proceeding.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
