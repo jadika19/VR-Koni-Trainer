@@ -6,6 +6,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Audio;
+using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
 using Object = UnityEngine.Object;
 
@@ -20,6 +21,35 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private DropdownField languageSelector;
         private Button leftHandedButton;
         private Button rightHandedButton;
+        private Button headsetCalibrationButton;
+        
+#region LocalizedStringsEnterHeadsetCalibrationVR
+
+        private readonly LocalizedString popupHeaderEnterHeadsetCalibrationVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterHeadsetCalibrationVRPopupHeader" //to change
+        };
+
+        private readonly LocalizedString popupDescriptionEnterHeadsetCalibrationVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterHeadsetCalibrationVRPopupDescription" //to change
+        };
+
+        private readonly LocalizedString popupLeftButtonTextEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpLeftButtonText"
+        };
+
+        private readonly LocalizedString popupRightButtonTextEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpRightButtonText"
+        };
+
+#endregion
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -38,6 +68,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             if (DataManager.Instance.CurrentUser == null) return;
             bool isRightHanded = DataManager.Instance.CurrentUser.Preferences.Handedness;
             UpdateHandednessUI(isRightHanded);
+            
+            headsetCalibrationButton = rootElement.Q<Button>("HeadsetCalibrationButton");
         }
 
         public void SubscribeToEvents()
@@ -53,6 +85,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             leftHandedButton.RegisterCallback<ClickEvent>(evt => HandednessButtonClicked(false));
             rightHandedButton.RegisterCallback<ClickEvent>(evt => HandednessButtonClicked(true));
+            
+            headsetCalibrationButton.clicked += EnterHeadsetCalibrationVR;
         }
 
         public void UnsubscribeFromEvents()
@@ -65,6 +99,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             
             leftHandedButton.UnregisterCallback<ClickEvent>(evt => HandednessButtonClicked(false));
             rightHandedButton.UnregisterCallback<ClickEvent>(evt => HandednessButtonClicked(true));
+            
+            headsetCalibrationButton.clicked -= EnterHeadsetCalibrationVR;
         }
 
         public void ResetViewSelections()
@@ -143,6 +179,20 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 rightHandedButton.AddToClassList("selected");
             else
                 leftHandedButton.AddToClassList("selected");
+        }
+        
+        private void EnterHeadsetCalibrationVR()
+        { 
+            PopupScreenManager.Show(headerLocalized: popupHeaderEnterHeadsetCalibrationVRLocalized,
+                                  descriptionLocalized: popupDescriptionEnterHeadsetCalibrationVRLocalized,
+                                  leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
+                                  actionLeft: null,
+                                  rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
+                                  actionRight: () =>
+                                  {
+                                      UnsubscribeFromEvents(); // So no button can be pressed while loading
+                                      ApplicationManager.SwitchToVRCalibration();
+                                  });
         }
     }
 }

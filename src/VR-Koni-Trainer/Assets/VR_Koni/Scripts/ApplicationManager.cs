@@ -51,6 +51,9 @@ namespace VR_Koni
                 yield return SceneHelper.LoadScene("VR_OperationRoom");
             }
         }
+        
+        public static void SwitchToVRCalibration() =>
+            instance.StartCoroutine( SceneHelper.LoadScene("VR_HeadsetCalibration", mode: LoadSceneMode.Single));
 
         public static void SwitchToVRTutorial()
         {

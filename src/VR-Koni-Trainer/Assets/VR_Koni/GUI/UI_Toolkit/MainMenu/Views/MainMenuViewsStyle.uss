@@ -57,9 +57,18 @@
     white-space: normal;
 }
 
-#VolumeSliderLabelContainer {
+.labelContainer {
     justify-content: center;
     flex-grow: 1;
+}
+
+.label {
+    font-size: 18px;
+    margin: 0;
+}
+
+.action {
+    width: 350px;
 }
 
 #VolumeSliderExplanationLabel {
@@ -67,51 +76,14 @@
     margin: 0;
 }
 
-#VolumeSlider {
-    width: 350px;
-}
-
-#VolumeSliderLabel {
-    font-size: 18px;
-    margin: 0;
-}
-
-#LanguageSelectorLabelContainer {
-    justify-content: center;
-    flex-grow: 1;
-}
-
-#LanguageLabel {
-    font-size: 18px;
-    margin: 0;
-}
-
-#LanguageDropdownSelector {
-    width: 350px;
-}
-
-#HandednessSelectorLabelContainer {
-    justify-content: center;
-    flex-grow: 1;
-}
-
-#HandednessLabel {
-    font-size: 18px;
-    margin: 0;
-}
-
 #HandednessButtonGroup {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    width: 350px; /* same width VolumeSlider */
-    margin: 0 auto; /* centering the group */
 }
 
 #HandednessButtonGroup > .button {
     flex: 1; /* same width for buttons */
-    margin: 0 5px; /* distance between buttons */
-    text-align: center;
 }
 
 #TutorialContent {
