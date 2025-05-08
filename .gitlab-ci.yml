@@ -11,7 +11,7 @@ build:
     reports:
       dotenv: vars.env 
   rules:
-    - when: manual
+    - when: never
     - allow_failure: false
 
   # rules:
