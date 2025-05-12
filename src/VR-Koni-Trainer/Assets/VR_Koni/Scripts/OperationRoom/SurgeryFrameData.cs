@@ -19,6 +19,8 @@ namespace VR_Koni.OperationRoom
         public long Timestamp { get; set; } = 0;
         public List<RaycastHit> LowerEntryPoints { get; set; } = new List<RaycastHit>();
         public List<RaycastHit> UpperEntryPoints { get; set; } = new List<RaycastHit>();
+        public List<Vector2> LowerEntryPointUVs { get; set; } = new List<Vector2>();
+        public List<Vector2> UpperEntryPointUVs { get; set; } = new List<Vector2>();
         public Vector3 TipPoint { get; set; } = Vector3.zero;
         public float CutDepth { get; set; } = 0;
 

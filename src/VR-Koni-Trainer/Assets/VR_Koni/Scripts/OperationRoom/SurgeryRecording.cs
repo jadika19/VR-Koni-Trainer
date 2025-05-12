@@ -77,6 +77,14 @@ namespace VR_Koni.OperationRoom
             frame.HandlePoint = tool.HandlePoint;
             frame.LowerEntryPoints = tool.LowerEntryPoints;
             frame.UpperEntryPoints = tool.UpperEntryPoints;
+            foreach (RaycastHit hit in tool.LowerEntryPoints)
+            {
+                frame.LowerEntryPointUVs.Add(hit.textureCoord);
+            }
+            foreach (RaycastHit hit in tool.UpperEntryPoints)
+            {
+                frame.UpperEntryPointUVs.Add(hit.textureCoord);
+            }
             frame.TipPoint = tool.TipPoint;
             frame.CutDepth = tool.CurrentWireDepth;
             FrameData.Add(frame);
