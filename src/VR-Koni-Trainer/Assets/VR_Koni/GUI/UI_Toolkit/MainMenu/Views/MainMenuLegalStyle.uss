@@ -1,0 +1,34 @@
+.hidden{
+    display: none;
+}
+
+.heading {
+    font-size: 24px;
+    border-bottom-width: 2px;
+    border-bottom-color: white
+}
+
+.iconButtonLayout{
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: transparent;
+}
+
+.iconClose {
+    background-image: url("project:/Assets/VR_Koni/GUI/UI_Toolkit/Images/icon_close.png");
+}
+
+.iconMore {
+    background-image: url("project:/Assets/VR_Koni/GUI/UI_Toolkit/Images/icon_more.png");
+}
+
+#LicenseHeadElement {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+#LicenseTextLabel {
+    padding-bottom: 40px;
+}

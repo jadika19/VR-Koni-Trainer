@@ -18,6 +18,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private readonly MainMenuSettingsView settingsView = new();
         private readonly MainMenuTutorialsView tutorialsView = new();
         private readonly MainMenuAdminView adminView = new();
+        private readonly MainMenuLegalView legalView = new();
 
         private Button switchHomeViewButton;
         private Button switchStatisticsViewButton;
@@ -25,6 +26,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private Button switchSettingsViewButton;
         private Button switchTutorialsViewButton;
         private Button switchAdminViewButton;
+        private Button switchLegalViewButton;
         private Button userNameButton;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
@@ -89,7 +91,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         {
             allViews = new IMainMenuView[]
             {
-                homeView, statisticsView, guideView, settingsView, tutorialsView, adminView
+                homeView, statisticsView, guideView, settingsView, tutorialsView, adminView, legalView
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
@@ -98,14 +100,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             tutorialsView.SetupVisualElements(rootElement.Q("MainMenuTutorialsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
-
+            legalView.SetupVisualElements(rootElement.Q("MainMenuLegalView"));
+            
             switchHomeViewButton = rootElement.Q<Button>("HomeButton");
             switchStatisticsViewButton = rootElement.Q<Button>("StatisticsButton");
             switchGuideViewButton = rootElement.Q<Button>("GuideButton");
             switchSettingsViewButton = rootElement.Q<Button>("SettingsButton");
             switchTutorialsViewButton = rootElement.Q<Button>("TutorialsButton");
             switchAdminViewButton = rootElement.Q<Button>("AdminButton");
-
+            switchLegalViewButton = rootElement.Q<Button>("LegalButton");
+            
             userNameButton = rootElement.Q<Button>("UserButton");
             userNameButton.text = DataManager.Instance?.CurrentUser?.Clearname ?? "<ERROR>";
 
@@ -127,7 +131,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             switchSettingsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
             switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialsView);
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
-
+            switchLegalViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, legalView);
+            
             startVRButton.clicked += EnterVR;
             logoutButton.clicked += Logout;
             quitButton.clicked += ApplicationManager.AskToQuit;
@@ -146,7 +151,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             switchSettingsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchTutorialsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchAdminViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-
+            switchLegalViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            
             startVRButton.clicked -= EnterVR;
             logoutButton.clicked -= Logout;
             quitButton.clicked -= ApplicationManager.AskToQuit;
