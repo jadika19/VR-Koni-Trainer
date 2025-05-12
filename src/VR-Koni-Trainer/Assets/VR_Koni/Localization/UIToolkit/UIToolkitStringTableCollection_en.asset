@@ -416,6 +416,14 @@ MonoBehaviour:
       is on and ready before proceeding.
     m_Metadata:
       m_Items: []
+  - m_Id: 48624477877952512
+    m_Localized: License
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48624707625148416
+    m_Localized: License
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

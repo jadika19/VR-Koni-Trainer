@@ -383,6 +383,14 @@ MonoBehaviour:
     m_Key: MainMenuScreenManagerEnterHeadsetCalibrationVRPopupDescription
     m_Metadata:
       m_Items: []
+  - m_Id: 48624477877952512
+    m_Key: MainMenuScreenLegalButtonLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48624707625148416
+    m_Key: MainMenuLegalViewName
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

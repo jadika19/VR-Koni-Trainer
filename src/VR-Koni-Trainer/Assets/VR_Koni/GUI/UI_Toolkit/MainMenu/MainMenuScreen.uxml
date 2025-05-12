@@ -5,6 +5,7 @@
     <ui:Template name="MainMenuSettingsView" src="../MainMenu/Views/MainMenuSettingsView.uxml" />
     <ui:Template name="MainMenuTutorialsView" src="../MainMenu/Views/MainMenuTutorialsView.uxml" />
     <ui:Template name="MainMenuAdminView" src="../MainMenu/Views/MainMenuAdminView.uxml" />
+    <ui:Template name="MainMenuLegalView" src="../MainMenu/Views/MainMenuLegalView.uxml" />
     <Style src="../Stylesheets/KoniDefaultRuntimeTheme.tss" />
     <Style src="../MainMenu/MainMenuStyle.uss" />
     <ui:VisualElement name="Screen" class="screen">
@@ -45,6 +46,12 @@
                     <ui:Button name="AdminButton" text="Admin" display-tooltip-when-elided="true" class="button title sidebar-button">
                         <ui:VisualElement name="AdminButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
+                    <ui:Button name="LegalButton" text="Legal Notes" display-tooltip-when-elided="true" class="button title sidebar-button">
+                        <ui:VisualElement name="LegalButtonIcon" class="sidebar-button-icon"/>
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenLegalButtonLabelText"/>
+                        </Bindings>
+                    </ui:Button>
                 </ui:ToggleButtonGroup>
                 <ui:VisualElement name="Spacer" class="spacer" />
                 <ui:Button name="UserButton" text="InsertName" display-tooltip-when-elided="true" class="button title sidebar-button">
@@ -61,6 +68,7 @@
                         <ui:Instance template="MainMenuSettingsView" name="MainMenuSettingsView" class="main-menu-view"/>
                         <ui:Instance template="MainMenuTutorialsView" name="MainMenuTutorialsView" class="main-menu-view"/>
                         <ui:Instance template="MainMenuAdminView" name="MainMenuAdminView" class="main-menu-view"/>
+                        <ui:Instance template="MainMenuLegalView" name="MainMenuLegalView" class="main-menu-view"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">

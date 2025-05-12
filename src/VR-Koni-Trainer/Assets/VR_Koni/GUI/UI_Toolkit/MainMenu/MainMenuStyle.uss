@@ -101,6 +101,10 @@
     background-image: url("Images/icon_star_purple500.png");
 }
 
+#LegalButtonIcon{
+    background-image: url("Images/icon_license.png");    
+}
+
 #UserButton {
     background-color: rgba(38, 38, 38, 0);
     border-radius: 0;
