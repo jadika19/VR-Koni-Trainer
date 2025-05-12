@@ -129,7 +129,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             switchStatisticsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, statisticsView);
             switchGuideViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, guideView);
             switchSettingsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
-            switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialsView);
+            switchTutorialsViewButton.clicked += ApplicationManager.SwitchToTutorials;
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
             switchLegalViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, legalView);
             
@@ -149,7 +149,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             switchStatisticsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchGuideViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchSettingsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchTutorialsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchTutorialsViewButton.clicked -= ApplicationManager.SwitchToTutorials;
             switchAdminViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchLegalViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             
