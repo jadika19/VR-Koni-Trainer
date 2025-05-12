@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
-    <ui:VisualElement name="LessonsTabContentTemplate">
-        <ui:VisualElement name="LessonsTabContentTemplate">
+    <Style src="../../Stylesheets/KoniTutorialsRuntimeTheme.tss" />
+    <ui:VisualElement name="Lessons">
+        <ui:VisualElement name="Lessons">
             <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" mode="Vertical" class="scroll-view">
                 <ui:VisualElement name="Content" class="content__card">
                     <ui:VisualElement name="Lesson1" class="card">
