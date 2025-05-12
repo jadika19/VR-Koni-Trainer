@@ -626,6 +626,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7717767147276732878}
+  - component: {fileID: 4219195615177141436}
   m_Layer: 0
   m_Name: ElectroSnareBase
   m_TagString: Untagged
@@ -666,6 +667,28 @@ Transform:
   - {fileID: 7903750573448649328}
   m_Father: {fileID: 5695035368365135662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &4219195615177141436
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4851332561623145541}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3581085548509239868, guid: abd6c6d2e7e8c8646a5f668374522877, type: 3}
 --- !u!1 &4918780521900723604
 GameObject:
   m_ObjectHideFlags: 0
@@ -683,9 +706,10 @@ GameObject:
   - component: {fileID: 3796637516922109264}
   - component: {fileID: 6862501378362002698}
   - component: {fileID: 1638178516349941204}
+  - component: {fileID: 3234184649701863222}
   m_Layer: 0
   m_Name: Schlinge_VR
-  m_TagString: Untagged
+  m_TagString: Snare
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -823,6 +847,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 6862501378362002698}
+        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
+        m_MethodName: Grabed
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_LastSelectExited:
     m_PersistentCalls:
       m_Calls:
@@ -841,6 +877,18 @@ MonoBehaviour:
       - m_Target: {fileID: 5008610441223824858}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.MoveToPoint, Assembly-CSharp
         m_MethodName: SetSelected
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6862501378362002698}
+        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
+        m_MethodName: Grabed
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -883,6 +931,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 6862501378362002698}
+        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
+        m_MethodName: TurnOn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
       m_Calls:
@@ -890,6 +950,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.ElectroSnareVR, Assembly-CSharp
         m_MethodName: SetActiveState
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6862501378362002698}
+        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
+        m_MethodName: TurnOff
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -982,7 +1054,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   snapToTransform: {fileID: 0}
-  snapToInitialPosition: 0
+  snapToInitialPosition: 1
   snapTime: 2
   speed: 2
   applyTranslation: 1
@@ -1041,8 +1113,6 @@ MonoBehaviour:
   CutPointInside: 
   SurfacePoints: []
   HandlePoint: {x: 0, y: 0, z: 0}
-  LowerEntryPoint: {x: Infinity, y: Infinity, z: Infinity}
-  UpperEntryPoint: {x: Infinity, y: Infinity, z: Infinity}
   TipPoint: {x: 0, y: 0, z: 0}
   OperationObject: {fileID: 0}
 --- !u!114 &1638178516349941204
@@ -1059,7 +1129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisionHapticDuration: 0.1
   collisionHapticAmplitude: 0.5
-  ObjectToHit: koniUVEdited
+  ObjectToHit: koniUVEditRT
   CancerTissueThresholdColor: {r: 0.95, g: 0.95, b: 0.95, a: 1}
   DefaultNoHitColor: {r: 0, g: 0, b: 0, a: 1}
   cuttingColor: {r: 0, g: 1, b: 0, a: 1}
@@ -1072,6 +1142,21 @@ MonoBehaviour:
   computeShader: {fileID: 7200000, guid: c15e95e78260dde4ab438ee0e30d1c89, type: 3}
   currentLeftHitIndex: -1
   currentRightHitIndex: -1
+--- !u!114 &3234184649701863222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918780521900723604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mirrorTransform: {fileID: 0}
+  scaleMirror: 0
+  rotateMirror: 1
 --- !u!1 &5224858378599610277
 GameObject:
   m_ObjectHideFlags: 0
@@ -1172,7 +1257,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
