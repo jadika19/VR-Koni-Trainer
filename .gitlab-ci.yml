@@ -2,7 +2,7 @@ build:
   stage: build
   script:
     - .\.gitlab\workflows\build.bat
-    - '"BUILD_UUID=$CI_JOB_ID" > vars.env'
+    - "echo BUILD_UUID=$env:CI_JOB_ID > vars.env"
   tags: 
     - hda-vm-runner
   artifacts:
