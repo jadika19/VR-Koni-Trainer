@@ -11,9 +11,6 @@ build:
       - .\builds\
     reports:
       dotenv: vars.env 
-  rules:
-    - when: never
-    - allow_failure: false
 
   # rules:
   #   - if: $CI_PIPELINE_SOURCE == "schedule"
