@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     username    VARCHAR(512)    PRIMARY KEY, 
     language    VARCHAR(50)     DEFAULT 'en', 
     volume      REAL            DEFAULT 1.0, 
-    handedness  BOOLEAN         DEFAULT 1,  -- 0: left / 1: right
+    is_left_handed BOOLEAN      DEFAULT 0,
+    mirror_movement_controls BOOLEAN DEFAULT 0,
     patient_height REAL            DEFAULT 0.0,
     person_height  REAL            DEFAULT 0.0,
     magnifier_zoom INTEGER         DEFAULT 0,

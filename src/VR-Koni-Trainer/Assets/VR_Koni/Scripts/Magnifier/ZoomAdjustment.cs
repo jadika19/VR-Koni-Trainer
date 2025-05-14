@@ -14,16 +14,52 @@ namespace VR_Koni.Magnifier
             THREE
         }
 
-        [SerializeField] private InputActionReference zoomUpInput;
-        [SerializeField] private InputActionReference zoomDownInput;
+        [SerializeField] private InputActionReference leftZoomUpInput;
+        [SerializeField] private InputActionReference leftZoomDownInput;
+        [SerializeField] private InputActionReference rightZoomUpInput;
+        [SerializeField] private InputActionReference rightZoomDownInput;
 
         [SerializeField] private float firstZoomLevel = 1.0f;
         [SerializeField] private float secondZoomLevel = 2.0f;
         [SerializeField] private float thirdZoomLevel = 3.0f;
 
+        private InputActionReference zoomUpInput;
+        private InputActionReference zoomDownInput;
+
+        private bool isLeftHanded = false;
+
         private const float IPD_IN_MILLIMETERS = 22.0f;
         private Camera colposcopeCamera;
         private ZoomLevel currentZoomLevel;
+
+        private void Awake()
+        {
+            if (leftZoomDownInput == null || leftZoomUpInput == null || rightZoomUpInput == null ||
+                rightZoomDownInput == null)
+            {
+                Debug.LogError("InputActionReference not assigned");
+                return;
+            }
+            
+            if (DataManager.Instance.CurrentUser == null)
+            {
+                zoomUpInput = leftZoomUpInput;
+                zoomDownInput = leftZoomDownInput;
+                return;
+            }
+            
+            isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
+
+            if (!isLeftHanded)
+            {
+                zoomUpInput = leftZoomUpInput;
+                zoomDownInput = leftZoomDownInput;
+                return;
+            }
+            
+            zoomUpInput = rightZoomUpInput;
+            zoomDownInput = rightZoomDownInput;
+        }
 
         private void Start()
         {

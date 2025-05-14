@@ -35,9 +35,14 @@ namespace VR_Koni.UserData
         public string PreferredLanguage { get; set; }
         
         /// <summary>
-        /// <see cref="Handedness"/> gets or sets the handedness of the user.
+        /// <see cref="IsLeftHanded"/> gets or sets the handedness of the user.
         /// </summary>
-        public bool Handedness { get; set; }
+        public bool IsLeftHanded { get; set; }
+        
+        /// <summary>
+        /// <see cref="MirrorMovementControls"/> gets or sets the preference to mirror the movement controls.
+        /// </summary>
+        public bool MirrorMovementControls { get; set; }
 
         /// <summary>
         /// <see cref="UserPreferences"/> initializes a new instance of the <see cref="UserPreferences"/> class with default values.
@@ -46,7 +51,8 @@ namespace VR_Koni.UserData
         {
             PreferredVolume = 100.0; 
             PreferredLanguage = "en";
-            Handedness = false;
+            IsLeftHanded = false;
+            MirrorMovementControls = false;
             PatientHeight = 0.0f;
             PersonHeight = 0.0f;
             MagnifierZoom = 0;
@@ -57,15 +63,17 @@ namespace VR_Koni.UserData
         /// </summary>
         /// <param name="preferredVolume">The desired volume of the user.</param>
         /// <param name="preferredLanguage">The local language of the user.</param>
-        /// <param name="handedness">The handedness of the user. True is Righthanded</param>
+        /// <param name="isLeftHanded">The isLeftHanded of the user. True is right-handed</param>
+        /// <param name="mirrorMovementControls">option to mirror the Controller Layout if left-handed</param>
          /// <param name="personHeight">The desired height of the person.</param>
         /// <param name="patientHeight">The desired height of the patient.</param>
         /// /// <param name="magnifierZoom">The desired zoom of the magnifier</param>
-        public UserPreferences(double preferredVolume, string preferredLanguage, bool handedness, float patientHeight, float personHeight, int magnifierZoom)
+        public UserPreferences(double preferredVolume, string preferredLanguage, bool isLeftHanded, bool mirrorMovementControls, float patientHeight, float personHeight, int magnifierZoom)
         {
             PreferredVolume = preferredVolume;
             PreferredLanguage = preferredLanguage;
-            Handedness = handedness;
+            IsLeftHanded = isLeftHanded;
+            MirrorMovementControls = mirrorMovementControls;
             PatientHeight = patientHeight;
             PersonHeight = personHeight;
             MagnifierZoom = magnifierZoom;

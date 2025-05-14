@@ -47,6 +47,16 @@
                 </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name ="MirrorMovementControlsRow" class="row"> 
+            <ui:VisualElement name="MirrorMovementControlsLabelContainer" class="label-container">
+                <ui:Label name="MirrorMovementControlsLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewMirrorMovementControlsLabel" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:Toggle name="MirrorMovementControlsToggle"/>
+        </ui:VisualElement>
         <ui:VisualElement name="HeadsetCalibrationRow" class="row">
             <ui:VisualElement name="HeadsetCalibrationLabelContainer" class="labelContainer">
                 <ui:Label name="HeadsetCalibrationLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
