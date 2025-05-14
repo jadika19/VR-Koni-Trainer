@@ -4,7 +4,8 @@ build:
     - .\.gitlab\workflows\build.bat
     - '"BUILD_UUID=$CI_JOB_ID" > vars.env'
   tags: 
-    - hda-builder
+    - hda-vm-runner
+    - hda-lab-runner
   artifacts:
     paths:
       - .\builds\
@@ -24,7 +25,8 @@ test:
   script:
     - .\.gitlab\workflows\test.bat
   tags: 
-    - hda-builder
+    - hda-vm-runner
+    - hda-lab-runner
   artifacts:
     paths:
       - .\results\
@@ -44,7 +46,8 @@ deploy:
     - release-cli -v
     - release-cli create --name $CI_COMMIT_TAG --tag-name $CI_COMMIT_TAG --description $CI_COMMIT_TAG --assets-link $env:assetjson
   tags: 
-    - hda-builder
+    - hda-vm-runner
+    - hda-lab-runner
   rules:
     - if: $CI_COMMIT_TAG    
     - when: never
