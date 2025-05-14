@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -7,6 +6,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Audio;
 using VR_Koni.GUI.UI_Toolkit.Popup;
+using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.UserData;
 using Object = UnityEngine.Object;
 
@@ -21,6 +21,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private DropdownField languageSelector;
         private Button leftHandedButton;
         private Button rightHandedButton;
+        private Toggle mirrorMovementControlsToggle;
         private Button headsetCalibrationButton;
         
 #region LocalizedStringsEnterHeadsetCalibrationVR
@@ -63,11 +64,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             
             leftHandedButton = rootElement.Q<Button>("LeftHandedButton");
             rightHandedButton = rootElement.Q<Button>("RightHandedButton");
+            mirrorMovementControlsToggle = rootElement.Q<Toggle>("MirrorMovementControlsToggle");
             
-            // initialize the handedness buttons
+            // initialize the handedness/controllerMirrorToggle buttons
             if (DataManager.Instance.CurrentUser == null) return;
-            bool isRightHanded = DataManager.Instance.CurrentUser.Preferences.Handedness;
-            UpdateHandednessUI(isRightHanded);
+            bool isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
+            mirrorMovementControlsToggle.value = DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls;
+            UpdateHandednessUI(isLeftHanded);
             
             headsetCalibrationButton = rootElement.Q<Button>("HeadsetCalibrationButton");
         }
@@ -83,8 +86,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             languageSelector.RegisterValueChangedCallback(LanguageSelectorChanged);
 
-            leftHandedButton.RegisterCallback<ClickEvent>(evt => HandednessButtonClicked(false));
-            rightHandedButton.RegisterCallback<ClickEvent>(evt => HandednessButtonClicked(true));
+            leftHandedButton.RegisterCallback<ClickEvent>(_ => HandednessButtonClicked(true));
+            rightHandedButton.RegisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
+            mirrorMovementControlsToggle.RegisterValueChangedCallback(MirrorMovementControlsToggleClicked);
             
             headsetCalibrationButton.clicked += EnterHeadsetCalibrationVR;
         }
@@ -97,8 +101,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             languageSelector.UnregisterValueChangedCallback(LanguageSelectorChanged);
             
-            leftHandedButton.UnregisterCallback<ClickEvent>(evt => HandednessButtonClicked(false));
-            rightHandedButton.UnregisterCallback<ClickEvent>(evt => HandednessButtonClicked(true));
+            leftHandedButton.UnregisterCallback<ClickEvent>(_ => HandednessButtonClicked(true));
+            rightHandedButton.UnregisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
+            mirrorMovementControlsToggle.UnregisterValueChangedCallback(MirrorMovementControlsToggleClicked);
             
             headsetCalibrationButton.clicked -= EnterHeadsetCalibrationVR;
         }
@@ -148,9 +153,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             DataManager.Instance.WriteOrUpdateUserPreferences();
         }
         
-        private void HandednessButtonClicked(bool isRightHanded)
+        private void HandednessButtonClicked(bool isLeftHanded)
         {
-            UpdateHandednessUI(isRightHanded);
+            UpdateHandednessUI(isLeftHanded);
 
             if (DataManager.Instance.CurrentUser == null)
             {
@@ -159,7 +164,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             }
 
             // update the handedness in the user preferences
-            DataManager.Instance.CurrentUser.Preferences.Handedness = isRightHanded;
+            DataManager.Instance.CurrentUser.Preferences.IsLeftHanded = isLeftHanded;
 
             if (DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
             {
@@ -170,15 +175,34 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             DataManager.Instance.WriteOrUpdateUserPreferences();
         }
 
-        private void UpdateHandednessUI(bool isRightHanded)
+        private void UpdateHandednessUI(bool isLeftHanded)
         {
             leftHandedButton.RemoveFromClassList("selected");
             rightHandedButton.RemoveFromClassList("selected");
 
-            if (isRightHanded)
-                rightHandedButton.AddToClassList("selected");
-            else
+            if (isLeftHanded)
                 leftHandedButton.AddToClassList("selected");
+            else
+                rightHandedButton.AddToClassList("selected");
+        }
+
+        private void MirrorMovementControlsToggleClicked(ChangeEvent<bool> evt)
+        {
+            if (DataManager.Instance.CurrentUser == null)
+            {
+                Debug.Log("Failed update User Preferences. No current User");
+                return;
+            }
+
+            DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls = evt.newValue;
+
+            if (DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
+            {
+                Debug.Log("Failed to update DB. No User preference update for guests");
+                return;
+            }
+
+            DataManager.Instance.WriteOrUpdateUserPreferences();
         }
         
         private void EnterHeadsetCalibrationVR()
