@@ -5,7 +5,6 @@ build:
     - '"BUILD_UUID=$CI_JOB_ID" > vars.env'
   tags: 
     - hda-vm-runner
-    - hda-lab-runner
   artifacts:
     paths:
       - .\builds\
