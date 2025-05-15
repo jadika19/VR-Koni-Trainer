@@ -13,6 +13,5 @@
     "autoReferenced": true,
     "defineConstraints": [],
     "versionDefines": [],
-    "noEngineReferences": false,
-    "testAssemblies": true
+    "noEngineReferences": false
 }
