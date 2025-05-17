@@ -6,21 +6,22 @@ namespace VR_Koni.Cutting
 {
     public class Hull
     {
-        //These are the actual hull points
-        public List<Vector3> Vertices = new();
-        public List<Vector3> Normals = new();
-        public List<Vector2> Uvs = new();
-        
-        //mapping to find hull vertices in the original mesh and vice versa by index
-        public Dictionary<int, int> ExternalToLocalIndexMap = new();
-        public Dictionary<int, int> LocalToExternalIndexMap = new();
+        public List<(int, int)> EdgeTriangleVertexIndicesPairList = new();
 
         //indices of the vertices of the original mesh that make up the hole created by this hull after removing intersected triangles and before creation of new triangles. These are the vertices that need to be connected to the hull vertices
         public List<Vector2> EdgeUVs = new();
-        
-        public List<(int, int)> EdgeTriangleVertexIndicesPairList = new();
+
+        //mapping to find hull vertices in the original mesh and vice versa by index
+        public Dictionary<int, int> ExternalToLocalIndexMap = new();
+        public Dictionary<int, int> LocalToExternalIndexMap = new();
+        public List<Vector3> Normals = new();
         public List<(int xCoord, int yCoord)> PixelCoords = new();
         public List<List<int>> SortedEdges = new();
+
+        public List<Vector2> Uvs = new();
+
+        //These are the actual hull points
+        public List<Vector3> Vertices = new();
 
         public Hull(List<CutoutSegment> segments, int layer, int width, int height, Transform transform)
         {
@@ -57,18 +58,16 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        /// Removes irrelevant EdgeUVs (all UVs that are not also present in listMesh) from Hull.edgeUVs
+        ///     Removes irrelevant EdgeUVs (all UVs that are not also present in listMesh) from Hull.edgeUVs
         /// </summary>
         /// <param name="listMesh"></param>
         public List<Vector2> GetEdgeUVsForListMesh(ListMesh listMesh)
         {
-            List<Vector2> uvList = new List<Vector2>();
+            List<Vector2> uvList = new();
             for (int i = 0; i < EdgeUVs.Count; i++)
             {
                 if (listMesh.UV.Contains(EdgeUVs[i]))
-                {
                     uvList.Add(EdgeUVs[i]);
-                }
             }
 
             return uvList;
@@ -89,7 +88,7 @@ namespace VR_Koni.Cutting
             for (int index = 0; index < SortedEdges.Count; index++)
             {
                 List<int> edge = SortedEdges[index];
-                Color color = new(index% 3 / 2,(index+1)%3 / 2,(index+2)%3 / 2);
+                Color color = new(index % 3 / 2, (index + 1) % 3 / 2, (index + 2) % 3 / 2);
 
                 for (int i = 0; i < edge.Count - 1; i++)
                 {
