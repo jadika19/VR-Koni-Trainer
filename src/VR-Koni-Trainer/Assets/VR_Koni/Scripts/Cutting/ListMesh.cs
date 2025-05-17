@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
+using CSGV1;
 using UnityEngine;
 
 namespace VR_Koni.Cutting
 {
     public class ListMesh
     {
-        public readonly List<Vector3> Normals;
-        public readonly List<int> Triangles;
-        public readonly List<Vector2> UV;
-        public readonly List<Vector3> Vertices;
+        public List<Vector3> Normals;
+        public List<int> Triangles;
+        public List<Vector2> UV;
+        public List<Vector3> Vertices;
 
         public ListMesh(Mesh mesh)
         {
@@ -27,11 +28,65 @@ namespace VR_Koni.Cutting
             Triangles = new List<int>();
         }
 
+        public ListMesh(List<CSGPolygon> polygons) : this()
+        {
+            HashSet<Vector3> verts = new();
+            foreach (CSGPolygon csgPolygon in polygons)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    if (verts.Add(csgPolygon.vertices[i].pos.ToVector3()))
+                    {
+                        Triangles.Add(Vertices.Count);
+                        Vertices.Add(csgPolygon.vertices[i].pos.ToVector3());
+                        Normals.Add(csgPolygon.vertices[i].normal.ToVector3());
+                        UV.Add(csgPolygon.vertices[i].uv.ToVector3());
+                    }
+                    else
+                        Triangles.Add(Vertices.IndexOf(csgPolygon.vertices[i].pos.ToVector3()));
+                }
+            }
+        }
+
         public void AddOne(Vector3 vertex, Vector2 uv, Vector3 normal)
         {
             Normals.Add(normal);
             UV.Add(uv);
             Vertices.Add(vertex);
+        }
+
+        public void Scale(Vector3 scale)
+        {
+            for (int index = 0; index < Vertices.Count; index++)
+            {
+                Vector3 vector3 = Vertices[index];
+                vector3.x *= scale.x;
+                vector3.y *= scale.y;
+                vector3.z *= scale.z;
+                Vertices[index] = vector3;
+            }
+        }
+
+        public void Move(Vector3 delta)
+        {
+            for (int index = 0; index < Vertices.Count; index++)
+            {
+                Vector3 vector3 = Vertices[index];
+                vector3.x += delta.x;
+                vector3.y += delta.y;
+                vector3.z += delta.z;
+                Vertices[index] = vector3;
+            }
+        }
+
+        public void Rotate(Quaternion quaternion)
+        {
+            for (int index = 0; index < Vertices.Count; index++)
+            {
+                Vector3 vector3 = Vertices[index];
+                vector3 = quaternion * vector3;
+                Vertices[index] = vector3;
+            }
         }
 
         public void AddTriangleIndices(int p0, int p1, int p2)

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4410006055403460875}
   - component: {fileID: 8470628484027554194}
   - component: {fileID: 3474558119983986302}
-  - component: {fileID: 7291448744452186941}
   - component: {fileID: 2820155426286619959}
   m_Layer: 0
   m_Name: koniUVEditRT 1
@@ -66,7 +65,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b4edd66b4dea5cf4b91c1072dc04781e, type: 2}
+  - {fileID: 2100000, guid: ff1103bb611f74942ab8b8535e4567c0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -88,21 +87,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7291448744452186941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8299116650922152595}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aee8390a55e8fcb4f95006250119ec66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textureWidth: 2048
-  textureHeight: 2048
-  textureFormat: 0
 --- !u!64 &2820155426286619959
 MeshCollider:
   m_ObjectHideFlags: 0
