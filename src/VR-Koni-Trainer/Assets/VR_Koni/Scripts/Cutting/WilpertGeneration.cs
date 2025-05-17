@@ -69,7 +69,7 @@ namespace VR_Koni.Cutting
             {
                 CutoutSegment cutoutSegment;
                 if (frame is null) continue;
-                if (frame == surgeryRecording.FirstInsideFrame)
+                if (frame.Inside && !firstFound)
                 {
                     //Always Add first inside frame
                     cutoutSegment = ConvertSurgeryFrameToCutoutSegment(frame);
@@ -127,7 +127,7 @@ namespace VR_Koni.Cutting
             float conversionRate = (float)skippedFrames / (skippedFrames + convertedFrames) * 100f;
 
             if (debugMode)
-                Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames where discarded during Conversion to CutoutSegment");
+                Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames were discarded during Conversion to CutoutSegment");
 
             cutoutSegments.RemoveAll(item => item == null);
             return cutoutSegments;
@@ -140,8 +140,8 @@ namespace VR_Koni.Cutting
         /// <returns>A CutoutSegment which contains the necessary data from the frame that is needed for generating the cut</returns>
         private static CutoutSegment ConvertSurgeryFrameToCutoutSegment(SurgeryFrameData frame)
         {
-            CutoutSegment cutoutSegment = new(new List<Vector3>(), frame.LowerEntryPoints, frame.UpperEntryPoints);
-
+            CutoutSegment cutoutSegment = new(new List<Vector3>(), frame.LowerEntryPoints, frame.UpperEntryPoints,
+                                              frame.LowerEntryPointUVs, frame.UpperEntryPointUVs);
 
             if (cutoutSegment.LeftHits.Count != cutoutSegment.RightHits.Count) return null;
 

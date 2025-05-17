@@ -30,7 +30,7 @@ namespace VR_Koni.Cutting
                 if (layer > segments[i].LeftHits.Count - 1) continue;
                 RaycastHit hit = segments[i].LeftHits[layer];
                 Vertices.Add(transform.InverseTransformPoint(hit.point));
-                Uvs.Add(hit.textureCoord);
+                Uvs.Add(segments[i].LeftUVs[layer]);
                 Normals.Add(hit.normal);
                 PixelCoords.Add(VectorMathHelperMethods.UVToPixel(hit.textureCoord, width, height));
             }
@@ -40,7 +40,7 @@ namespace VR_Koni.Cutting
                 if (layer > segments[i].RightHits.Count - 1) continue;
                 RaycastHit hit = segments[i].RightHits[layer];
                 Vertices.Add(transform.InverseTransformPoint(hit.point));
-                Uvs.Add(hit.textureCoord);
+                Uvs.Add(segments[i].RightUVs[layer]);
                 Normals.Add(hit.normal);
                 PixelCoords.Add(VectorMathHelperMethods.UVToPixel(hit.textureCoord, width, height));
             }

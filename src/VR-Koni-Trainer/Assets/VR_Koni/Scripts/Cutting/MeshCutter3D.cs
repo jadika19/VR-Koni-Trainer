@@ -83,13 +83,16 @@ namespace VR_Koni.Cutting
                 continuousDirectionRanges.Add((startIndex, cutoutSegments.Count - 1));
 
 
-            CSG cut = ListMeshToCSG(GenerateCutMesh(cutoutSegments, continuousDirectionRanges[0].startIndex,
-                                                    continuousDirectionRanges[0].endIndex));
+            ListMesh cutMesh = GenerateCutMesh(cutoutSegments, continuousDirectionRanges[0].startIndex,
+                                                continuousDirectionRanges[0].endIndex);
+            CSG cut = ListMeshToCSG(cutMesh);
             for (int index = 1; index < continuousDirectionRanges.Count; index++)
             {
                 (int startIndex, int endIndex) range = continuousDirectionRanges[index];
-                cut.union(ListMeshToCSG(GenerateCutMesh(cutoutSegments, range.startIndex,
-                                                        range.endIndex)));
+
+                ListMesh newPart = GenerateCutMesh(cutoutSegments, range.startIndex,
+                                                                   range.endIndex);
+                cut = cut.union(ListMeshToCSG(newPart));
             }
 
             return cut;
@@ -253,12 +256,11 @@ namespace VR_Koni.Cutting
             for (int index = 0; index < surgeryRecording.FrameData.Count; index++)
             {
                 SurgeryFrameData frame = surgeryRecording.FrameData[index];
-                if (frame == surgeryRecording.FirstInsideFrame)
+                if (frame.Inside && firstFrameIndex == -1)
                     firstFrameIndex = index;
-                if (frame == surgeryRecording.LastInsideFrame)
+                if (frame.Inside)
                 {
                     lastFrameIndex = index;
-                    break;
                 }
             }
 
@@ -299,7 +301,7 @@ namespace VR_Koni.Cutting
 
         private static CutoutSegment ConvertSurgeryFrameToCutoutSegment(SurgeryFrameData frame)
         {
-            CutoutSegment segment = new(frame.CutPoints, frame.LowerEntryPoints, frame.UpperEntryPoints);
+            CutoutSegment segment = new(frame.CutPoints);
             return segment;
         }
 
