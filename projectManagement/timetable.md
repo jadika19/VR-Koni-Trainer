@@ -8,6 +8,28 @@
     - VR Adriana, Benjo, Nika, Zsolt, Liutauras
     - 2d Till, Nicolas, Elian
 
+
+## 2025-05-21
+- 10:15 Arrival
+- 10:20 Standup
+    - Talk about progress and Problems
+    - how was the estimate
+- 10:50 Share results form online Meeting with Würzburg
+    - Present results
+    - Questions and decisions
+- 11:30 Parallel:
+    - Reviewing/Coding/Talk/Merging
+    - Ute/PO/SM Sync: feedback first sprint
+- 11:50 Break
+- 12:05 Presentaion Fabi
+- 12:30 Reviewing/Coding/Talk
+    - (Merging/ resolving conflicts)
+    - Deep Work
+    - Pair Programming
+    - Testing
+    - Other arrangements in small groups
+- 13:20 Outro
+
 ## 2025-05-14
 - 10:15 Arrival
 - 10:20 Standup
