@@ -22,6 +22,7 @@ public class FileToCutoutGenerator : MonoBehaviour
 
     public int cutAccuracy = 1000;
 
+#if UNITY_EDITOR
     [Button]
     public void ChooseFileAndStartGeneration()
     {
@@ -31,6 +32,7 @@ public class FileToCutoutGenerator : MonoBehaviour
         MeshCutter3D.CutMesh(recording, cutAccuracy:cutAccuracy);
         //WilpertGeneration.MainCuttingAndGeneration(recording);
     }
+#endif
     
     private SurgeryRecording LoadSurgeryRecordingFromDisc(string jsonFilePath)
     {

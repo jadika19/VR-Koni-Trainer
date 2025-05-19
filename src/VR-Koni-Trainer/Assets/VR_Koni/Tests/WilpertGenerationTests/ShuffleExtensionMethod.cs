@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 
@@ -29,3 +30,4 @@ namespace VR_Koni.Tests.WilpertGenerationTests
         }
     }
 }
+#endif
