@@ -1,14 +1,13 @@
 build:
   stage: build
   script:
-    - mkdir build
     - .\.gitlab\workflows\build.bat
     - echo "BUILD_UUID=$env:CI_JOB_ID" | Out-File -Encoding ASCII vars.env
   tags: 
     - hda-runner
   artifacts:
     paths:
-      - vars.env
+      - .\build\
     reports:
       dotenv: vars.env 
 
