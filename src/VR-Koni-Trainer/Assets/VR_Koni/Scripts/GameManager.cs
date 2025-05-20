@@ -70,17 +70,6 @@ namespace VR_Koni
             DataManager.Instance.WriteCurrentUser();
         }
 
-        // TODO: extend functionality or conditions for loosing state and reenable
-        /// <summary>
-        /// Touching the speculum or vagina with the activated (i.e., energized) wire loop.
-        /// </summary>
-        /// <param name="cuttingState"></param>
-        private static void ReceiveCuttingCondition(ElectroSnareVR.CuttingState cuttingState)
-        {
-            /* if (cuttingState == ElectroSnareVR.CuttingState.CancerTissue)
-                UpdateGameState(GameState.Loose); */
-        }
-
         /// <summary>
         /// Activated wire loop remains in the tissue of the cervix for longer than 8 seconds
         /// (this way we want to avoid that participants guide the wire loop too slowly and thus cause the before mentioned problem).

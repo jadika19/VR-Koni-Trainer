@@ -27,6 +27,7 @@ _Link related issues below. Insert the issue link or reference after the word "C
 - [ ] code inspection shows no relevant warnings
 - [ ] Code review carried out with another person
 - [ ] ReadMe updated
+- [ ] If a change is related to the database, the change was coordinated with db architects
 
 ## Reviewer's checklist
 

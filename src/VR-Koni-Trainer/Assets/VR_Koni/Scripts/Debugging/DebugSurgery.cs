@@ -15,7 +15,9 @@ namespace VR_Koni.Debugging
         {
             DEFAULT,
             OVER_TUNNEL,
+            OVER_TUNNEL_REVERSE,
             HALFWAY_OVER_TUNNEL,
+            ZIG_ZAG,
             SLIT
         }
 
@@ -113,6 +115,15 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.003f, -0.004f, 0.024f),
                         startPoint + new Vector3(-0.005f, 0, 0.027f)
                     };
+                case TypeOfCut.OVER_TUNNEL_REVERSE:
+                    return new[]
+                    {
+                        startPoint + new Vector3(-0.005f, 0, 0.027f),
+                        startPoint + new Vector3(0.003f, -0.004f, 0.024f),
+                        startPoint + new Vector3(0.005f, -0.005f, 0.02f),
+                        startPoint + new Vector3(0.003f, -0.004f, 0.01f),
+                        startPoint
+                    };
                 case TypeOfCut.HALFWAY_OVER_TUNNEL:
                     return new[]
                     {
@@ -120,6 +131,15 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.003f, -0.004f, 0.01f),
                         startPoint + new Vector3(0.005f, -0.005f, 0.015f),
                         startPoint + new Vector3(-0.005f, -0.004f, 0.015f)
+                    };
+                case TypeOfCut.ZIG_ZAG:
+                    return new[]
+                    {
+                        startPoint, 
+                        startPoint + new Vector3(0.003f, -0.004f, 0.01f),
+                        startPoint + new Vector3(0.005f, -0.005f, 0.02f),
+                        startPoint + new Vector3(0.005f, -0.005f, 0.027f),
+                        startPoint
                     };
                 default:
                     return new[]
@@ -200,7 +220,6 @@ namespace VR_Koni.Debugging
             // ToDo: for the simulation of failure surgeries it might be necessary to enable physics
             snareRigidbody.isKinematic = true;
             snare.GetComponent<ToolBehaviour>().TurnOn();
-            snareElectroSnare.SetDebugWireState(true);
         }
 
         private void ResetSnareToNormal()
@@ -208,7 +227,6 @@ namespace VR_Koni.Debugging
             snare.GetComponent<ToolBehaviour>().TurnOff();
             snareRigidbody.isKinematic = false;
             snare.GetComponent<MoveToPoint>().enabled = true;
-            snareElectroSnare.SetDebugWireState(false);
         }
         
         

@@ -86,6 +86,16 @@
     flex: 1; /* same width for buttons */
 }
 
+.label-container {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.label {
+    font-size: 18px;
+    margin: 0;
+}
+
 #TutorialContent {
     align-items: center;
     justify-content: center;

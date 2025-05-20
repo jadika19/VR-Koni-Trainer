@@ -163,8 +163,8 @@ namespace VR_Koni.UserData
                 }
 
                 const string PREF_INSERT_QUERY = @"
-            INSERT INTO user_preferences (username, language, volume, handedness)
-            VALUES (@username, @language, @volume, @handedness);
+            INSERT INTO user_preferences (username, language, volume, is_left_handed, mirror_movement_controls)
+            VALUES (@username, @language, @volume, @is_left_handed, @mirror_movement_controls);
         ";
 
                 using (IDbCommand cmd = con.CreateCommand())
@@ -173,7 +173,8 @@ namespace VR_Koni.UserData
                     cmd.Parameters.Add(CreateParameter(cmd, "@username", new SecureString(username)));
                     cmd.Parameters.Add(CreateParameter(cmd, "@language", "en"));
                     cmd.Parameters.Add(CreateParameter(cmd, "@volume", 1.0));
-                    cmd.Parameters.Add(CreateParameter(cmd, "@handedness", true));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@is_left_handed", false));
+                    cmd.Parameters.Add(CreateParameter(cmd, "@mirror_movement_controls", false));
 
                     cmd.ExecuteNonQuery();
                 }
@@ -225,14 +226,15 @@ namespace VR_Koni.UserData
                     if (loginSuccess)
                     {
                         IDataReader preferencesResult = ExecuteQuery(con, $@"
-                            SELECT language, volume, handedness, patient_height, person_height, magnifier_zoom
+                            SELECT language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom
                             FROM user_preferences
                             WHERE user_preferences.username = '{new SecureString(username)}';
                         ");
                         
                         string preferredLanguage = "en";
                         float preferredVolume = 1.0f;
-                        bool handedness = true;
+                        bool isLeftHanded = false;
+                        bool mirrorMovementControls = false;
                         float patientHeight = 0.0f;
                         float personHeight = 0.0f;
                         int magnifierZoom = 0;
@@ -241,16 +243,17 @@ namespace VR_Koni.UserData
                         {
                             preferredLanguage = preferencesResult.GetString(0);
                             preferredVolume = preferencesResult.GetFloat(1);
-                            handedness = preferencesResult.GetBoolean(2);
-                            patientHeight = preferencesResult.GetFloat(3);
-                            personHeight = preferencesResult.GetFloat(4);
-                            magnifierZoom = preferencesResult.GetInt32(5);
+                            isLeftHanded = preferencesResult.GetBoolean(2);
+                            mirrorMovementControls = preferencesResult.GetBoolean(3);
+                            patientHeight = preferencesResult.GetFloat(4);
+                            personHeight = preferencesResult.GetFloat(5);
+                            magnifierZoom = preferencesResult.GetInt32(6);
                         }
                         else
                         {
                             Debug.LogWarning($"Preferences not found for user {username}. Using defaults.");
                         }
-                        UserPreferences preferences = new UserPreferences(preferredVolume, preferredLanguage, handedness, patientHeight, personHeight,  magnifierZoom);
+                        UserPreferences preferences = new UserPreferences(preferredVolume, preferredLanguage, isLeftHanded, mirrorMovementControls, patientHeight, personHeight, magnifierZoom);
                         CurrentUser = new User(username, password, privilege, hasSeenOverlay: hasSeenOverlay, userPreference: preferences);
                         TryLoadCurrentUserSurgeries();
                         UpdatePreferencesInGame(preferences);
@@ -554,7 +557,8 @@ namespace VR_Koni.UserData
                 UPDATE user_preferences
                 SET language = @language,
                     volume = @volume,
-                    handedness = @handedness,
+                    is_left_handed = @is_left_handed,
+                    mirror_movement_controls = @mirror_movement_controls,
                     patient_height = @patient_height,
                     person_height = @person_height, 
                     magnifier_zoom = @magnifier_zoom
@@ -567,8 +571,10 @@ namespace VR_Koni.UserData
                                                                  CurrentUser.Preferences.PreferredLanguage));
                         updateCmd.Parameters.Add(CreateParameter(updateCmd, "@volume",
                                                                  CurrentUser.Preferences.PreferredVolume));
-                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@handedness",
-                                                                 CurrentUser.Preferences.Handedness));
+                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@is_left_handed",
+                                                                 CurrentUser.Preferences.IsLeftHanded));
+                        updateCmd.Parameters.Add(CreateParameter(updateCmd, "@mirror_movement_controls",
+                                                                 CurrentUser.Preferences.MirrorMovementControls));
                         updateCmd.Parameters.Add(CreateParameter(updateCmd, "@patient_height",
                                                                  CurrentUser.Preferences.PatientHeight));
                         updateCmd.Parameters.Add(CreateParameter(updateCmd, "@person_height",
@@ -584,8 +590,8 @@ namespace VR_Koni.UserData
                     else
                     {
                         const string INSERT_QUERY = @"
-                 INSERT INTO user_preferences (username, language, volume, handedness, patient_height, person_height, magnifier_zoom)
-                 VALUES (@username, @language, @volume, @handedness, @patient_height, @person_height, @magnifier_zoom";
+                 INSERT INTO user_preferences (username, language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom)
+                 VALUES (@username, @language, @volume, @is_left_handed, @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom";
 
                         using IDbCommand insertCmd = con.CreateCommand();
                         insertCmd.CommandText = INSERT_QUERY;
@@ -594,8 +600,10 @@ namespace VR_Koni.UserData
                                                                  CurrentUser.Preferences.PreferredLanguage));
                         insertCmd.Parameters.Add(CreateParameter(insertCmd, "@volume",
                                                                  CurrentUser.Preferences.PreferredVolume));
-                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@handedness",
-                                                                 CurrentUser.Preferences.Handedness));
+                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@is_left_handed",
+                                                                 CurrentUser.Preferences.IsLeftHanded));
+                        insertCmd.Parameters.Add(CreateParameter(insertCmd, "@mirror_movement_controls",
+                                                                 CurrentUser.Preferences.MirrorMovementControls));
                         insertCmd.Parameters.Add(CreateParameter(insertCmd, "@patient_height",
                                                                  CurrentUser.Preferences.PatientHeight));
                         insertCmd.Parameters.Add(CreateParameter(insertCmd, "@person_height",

@@ -11,10 +11,10 @@ namespace VR_Koni.OperationRoom
     public class HandednessHandler : MonoBehaviour
     {   
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        public Transform mirrorTransform;
-        public bool scaleMirror = true;
-        public bool rotateMirror = false;
-        private bool handedness = true;
+        [SerializeField] private Transform gameObjektTransform;
+        [SerializeField] private bool scaleMirror = true;
+        [SerializeField] private bool rotateMirror = false;
+        private bool isLeftHanded = false;
         
         /// <summary>
         /// calculate the bounds of a given transformation
@@ -41,18 +41,18 @@ namespace VR_Koni.OperationRoom
             if (DataManager.Instance.CurrentUser == null)
                 return;
         
-            handedness = DataManager.Instance.CurrentUser.Preferences.Handedness;
+            isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
 
-            if (handedness) return;
+            if (!isLeftHanded) return;
             
-            if (mirrorTransform == null)
+            if (gameObjektTransform == null)
             {
-                Debug.LogError("mirrorTransform ist nicht gesetzt!");
+                Debug.LogError("No game object transform is set");
                 return;
             }
 
             // Calculate the middlepoint of the z-axis of the gameobject
-            Bounds bounds = CalculateBounds(mirrorTransform);
+            Bounds bounds = CalculateBounds(gameObjektTransform);
             float centerZ = bounds.center.z;
 
             // current position

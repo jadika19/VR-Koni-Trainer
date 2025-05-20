@@ -807,7 +807,7 @@ namespace VR_Koni.Cutting
             }
 
             int numDrawingVertices = preparedDrawingVertices.Count;
-            
+
 
             //Create Output RenderTexture
             RenderTexture resultTexture = new(baseTexture.width, baseTexture.height, 0, RenderTextureFormat.Default);
@@ -834,7 +834,7 @@ namespace VR_Koni.Cutting
                                           ComputeBufferType.Structured);
                     drawingVerticesBuffer.SetData(preparedDrawingVertices);
                 }
-                
+
                 int kernel = computeShader.FindKernel("CSMain");
 
                 computeShader.SetTexture(kernel, "BaseTexture", baseTexture);
@@ -878,9 +878,9 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        /// Interpolates Vertex attributes (Normal, UV) based on a 3D intersection point
-        /// lying on the segment defined by (vertexA, vertexB).
-        /// Assumes intersectionPoint lies on the line segment AB.
+        ///     Interpolates Vertex attributes (Normal, UV) based on a 3D intersection point
+        ///     lying on the segment defined by (vertexA, vertexB).
+        ///     Assumes intersectionPoint lies on the line segment AB.
         /// </summary>
         /// <param name="intersectionPoint"></param>
         /// <param name="vertexA"></param>
@@ -912,7 +912,7 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        /// Calculates if a line intersects a triangle in 3D space.
+        ///     Calculates if a line intersects a triangle in 3D space.
         /// </summary>
         /// <param name="origin"></param>
         /// <param name="pointB"></param>
@@ -968,7 +968,7 @@ namespace VR_Koni.Cutting
             Vector2 lowestPoint = Vector2.positiveInfinity;
             foreach (Vector2 point in points)
             {
-                if(point.y<lowestPoint.y)
+                if (point.y < lowestPoint.y)
                     lowestPoint = point;
             }
 
@@ -979,7 +979,7 @@ namespace VR_Koni.Cutting
         {
             // Create a set of the input vertices for efficient lookup
             HashSet<Vector2> inputVerticesSet = new(vertices);
-            
+
             Dictionary<int, Vector2> relevantIndexToOriginalUV = new();
 
             // Iterate through mesh UVs to find matches with input vertices
@@ -987,18 +987,14 @@ namespace VR_Koni.Cutting
             {
                 Vector2 meshUV = listMesh.UV[i];
                 if (inputVerticesSet.Contains(meshUV))
-                {
                     relevantIndexToOriginalUV.TryAdd(i, meshUV);
-                }
             }
 
             // Get the set of relevant mesh vertex indices
             HashSet<int> relevantIndices = new(relevantIndexToOriginalUV.Keys);
 
             if (relevantIndices.Count == 0)
-            {
                 return new List<Vector2>();
-            }
 
 
             // Identify Boundary Edges and Build Adjacency List for relevant vertices
@@ -1136,9 +1132,7 @@ namespace VR_Koni.Cutting
                 if (relevantIndexToOriginalUV.TryGetValue(index, out Vector2 originalUV))
                     sortedList.Add(originalUV);
                 else
-                {
                     Debug.LogError($"Relevant index {index} not found in relevantIndexToOriginalUV map during final list creation.");
-                }
             }
 
             return sortedList;

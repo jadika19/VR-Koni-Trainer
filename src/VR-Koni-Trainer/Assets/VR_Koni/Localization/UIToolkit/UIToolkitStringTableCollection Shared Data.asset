@@ -391,6 +391,10 @@ MonoBehaviour:
     m_Key: MainMenuLegalViewName
     m_Metadata:
       m_Items: []
+  - m_Id: 53642406183034880
+    m_Key: MainMenuSettingsViewMirrorMovementControlsLabel
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

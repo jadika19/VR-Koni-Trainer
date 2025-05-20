@@ -29,14 +29,14 @@ namespace VR_Koni.ElectroSnare
             }
         }
 
-        private void SetTimer(ElectroSnareVR.CuttingState cuttingState)
+        private void SetTimer(bool cuttingState)
         {
             // fist time cutting => start timer
-            if (cuttingState == ElectroSnareVR.CuttingState.HealthyTissue)
+            if (cuttingState)
                 timerRunning = true;
 
             // else possible but in case of the need of differentiation we leave it as if
-            if (cuttingState != ElectroSnareVR.CuttingState.HealthyTissue)
+            if (!cuttingState)
                 timerRunning = false;
         }
     }

@@ -3,13 +3,11 @@ Shader "Custom/TribleTexture"
     Properties
     {
         _Color ("Color", Color) = (1, 1, 1, 1)
-        _MainTex ("Albedo (RGB)", 2D) = "white" {}
-        _SecondTex ("Second Texture", 2D) = "white" {}
-        _ThirdTex ("Albedo (RGB)", 2D) = "white" {}
+        _MainTex ("Albedo (RGB) [0,1]", 2D) = "white" {}
+        _SecondTex ("Second Texture [-1,0]", 2D) = "white" {}
+        _ThirdTex ("Default Texture", 2D) = "white" {}
         _Glossiness ("Smoothness", Range(0, 1)) = 0.5
         _Metallic ("Metallic", Range(0, 1)) = 0.0
-        //custom property to allow input of multiple uv coordinates via a c# script
-        _CustomUVs ("Custom UV Coordinates", Vector) = (-1, -1, -1, -1)
     }
     SubShader
     {
@@ -23,43 +21,53 @@ Shader "Custom/TribleTexture"
 
         sampler2D _MainTex;
         sampler2D _SecondTex;
-        sampler2D _ThirdTex;
+        sampler2D _ThirdTex; // Now used for default
 
         struct Input
         {
             float2 uv_MainTex;
-            float2 uv_SecondTex;
-            float2 uv_ThirdTex;
         };
 
         half _Glossiness;
         half _Metallic;
         fixed4 _Color;
 
-        //float4 _CustomUVs; // Custom UV coordinates
-
         UNITY_INSTANCING_BUFFER_START(Props)
         UNITY_INSTANCING_BUFFER_END(Props)
-   
+
         void surf(Input IN, inout SurfaceOutputStandard o)
         {
-            //fixed4 mainColor = tex2D(_MainTex, IN.uv_MainTex) * _Color;
-            fixed4 secondColor = tex2D(_SecondTex, IN.uv_SecondTex);
-            fixed4 thirdColor = tex2D(_ThirdTex, IN.uv_ThirdTex); //* _Color;
+            float2 uv = IN.uv_MainTex;
+
+            fixed4 finalColor;
             
-            // Use the opacity from the second texture to determine if the pixel is opaque
-            if (secondColor.a > 0)
+            if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0)
             {
-                //thirdColor = secondColor; Removed this line because the actual texture was often overwritten by blank black or white (which obviously have an alpha level greater than 0)
-                //I think this Shader is actually just for cosmetic reasons so it should be fine if it just always displays the cosmetic texture
+                // If UV is in [0, 1], sample _MainTex
+                finalColor = tex2D(_MainTex, uv);
             }
             
-            o.Albedo = thirdColor.rgb;
+            else if (uv.x >= -1.0 && uv.x <= 0.0 && uv.y >= -1.0 && uv.y <= 0.0)
+            {
+                // If UV is in [0, 1], sample _SecondTex
+                finalColor = tex2D(_SecondTex, uv);
+            }
+            else
+            {
+                // Use _ThirdTex for any other UV values
+                 finalColor = tex2D(_ThirdTex, uv);
+            }
+
+            // Apply the global tint color
+            finalColor *= _Color;
+
+            // Set the final surface properties
+            o.Albedo = finalColor.rgb;
             o.Metallic = _Metallic;
             o.Smoothness = _Glossiness;
-            o.Alpha = thirdColor.a;
+            o.Alpha = finalColor.a; // Use the alpha of the chosen texture sample
         }
         ENDCG
     }
-    FallBack "Diffuse"
+    FallBack "Standard"
 }

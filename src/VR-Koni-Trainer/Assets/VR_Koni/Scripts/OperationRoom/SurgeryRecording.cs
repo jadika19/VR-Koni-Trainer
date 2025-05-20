@@ -74,9 +74,9 @@ namespace VR_Koni.OperationRoom
             frame.CutPoints = new List<Vector3>(tool.CutPoints);
             frame.CutPointInside = new List<bool>(tool.CutPointInside);
             frame.SurfacePoints = new List<Vector3>(tool.SurfacePoints);
+            frame.LowerEntryPoints = new List<RaycastHit>(tool.LowerEntryPoints);
+            frame.UpperEntryPoints = new List<RaycastHit>(tool.UpperEntryPoints);
             frame.HandlePoint = tool.HandlePoint;
-            frame.LowerEntryPoints = tool.LowerEntryPoints;
-            frame.UpperEntryPoints = tool.UpperEntryPoints;
             foreach (RaycastHit hit in tool.LowerEntryPoints)
             {
                 frame.LowerEntryPointUVs.Add(hit.textureCoord);

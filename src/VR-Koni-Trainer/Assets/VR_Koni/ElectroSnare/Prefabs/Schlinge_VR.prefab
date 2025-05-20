@@ -888,8 +888,8 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 6862501378362002698}
         m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
-        m_MethodName: Grabed
-        m_Mode: 6
+        m_MethodName: TurnOff
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1137,6 +1137,7 @@ MonoBehaviour:
   cancerTissue: {r: 0.9411765, g: 0.7058824, b: 0.9019608, a: 1}
   healthyTissue: {r: 0.78431374, g: 0.50980395, b: 0.7058824, a: 1}
   mainRayCast: {fileID: 2889428972645542999}
+  wireTop: {fileID: 4143726690150820254}
   canvasMaterial: {fileID: 0}
   canvasMesh: {fileID: 0}
   computeShader: {fileID: 7200000, guid: c15e95e78260dde4ab438ee0e30d1c89, type: 3}
@@ -1154,7 +1155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mirrorTransform: {fileID: 0}
+  gameObjektTransform: {fileID: 0}
   scaleMirror: 0
   rotateMirror: 1
 --- !u!1 &5224858378599610277

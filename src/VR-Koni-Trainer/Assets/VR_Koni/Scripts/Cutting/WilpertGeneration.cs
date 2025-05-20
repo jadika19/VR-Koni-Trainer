@@ -69,7 +69,7 @@ namespace VR_Koni.Cutting
             {
                 CutoutSegment cutoutSegment;
                 if (frame is null) continue;
-                if (frame == surgeryRecording.FirstInsideFrame)
+                if (frame.Inside && !firstFound)
                 {
                     //Always Add first inside frame
                     cutoutSegment = ConvertSurgeryFrameToCutoutSegment(frame);
@@ -127,7 +127,7 @@ namespace VR_Koni.Cutting
             float conversionRate = (float)skippedFrames / (skippedFrames + convertedFrames) * 100f;
 
             if (debugMode)
-                Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames where discarded during Conversion to CutoutSegment");
+                Debug.Log($"{nameof(GenerateWilpertSegmentsFromSurgeryRecording)}: {conversionRate}% of SurgeryFrames were discarded during Conversion to CutoutSegment");
 
             cutoutSegments.RemoveAll(item => item == null);
             return cutoutSegments;
@@ -140,12 +140,8 @@ namespace VR_Koni.Cutting
         /// <returns>A CutoutSegment which contains the necessary data from the frame that is needed for generating the cut</returns>
         private static CutoutSegment ConvertSurgeryFrameToCutoutSegment(SurgeryFrameData frame)
         {
-            CutoutSegment cutoutSegment = new()
-            {
-                SegmentedVertices = new List<Vector3>(),
-                LeftHits = frame.LowerEntryPoints,
-                RightHits = frame.UpperEntryPoints
-            };
+            CutoutSegment cutoutSegment = new(new List<Vector3>(), frame.LowerEntryPoints, frame.UpperEntryPoints,
+                                              frame.LowerEntryPointUVs, frame.UpperEntryPointUVs);
 
             if (cutoutSegment.LeftHits.Count != cutoutSegment.RightHits.Count) return null;
 
@@ -237,7 +233,9 @@ namespace VR_Koni.Cutting
                 if (debugMode)
                 {
                     //This variable only exists so you can inspect the triangles and drawn polygon on top of the texture if you create a breakpoint here
-                    RenderTexture rt = VectorMathHelperMethods.GenerateProcessedTexture(originalMesh.UV, originalMesh.Triangles, hull.Uvs);
+                    RenderTexture rt =
+                        VectorMathHelperMethods.GenerateProcessedTexture(originalMesh.UV, originalMesh.Triangles,
+                                                                         hull.Uvs);
                 }
             }
 
@@ -249,16 +247,14 @@ namespace VR_Koni.Cutting
                 /*TODO: maybe preprocess hull to get rid of intersections somehow. Does not work yet.
                 if (VectorMathHelperMethods.PolygonIntersectsItself(hull.Uvs))
                 {
-                    InsertNewVerticesAtIntersections(hull); 
+                    InsertNewVerticesAtIntersections(hull);
                 }*/
 
                 //insert the Hull Data into the Mesh and generate new data at intersections
                 InsertHullDataAndGenerateIntersections(hull, workingMesh);
-                
+
                 if (debugMode)
-                {
-                    hull.DebugDrawSortedEdges(new Vector3(0,-3,0), 1000);
-                }
+                    hull.DebugDrawSortedEdges(new Vector3(0, -3, 0), 1000);
             }
 
             (ListMesh cervixListMesh, ListMesh cancerListMesh) = SplitVertices(textureToColor, workingMesh, hulls);
@@ -270,8 +266,8 @@ namespace VR_Koni.Cutting
                 cervixListMesh.DebugDrawEverything(new Vector3(0, 5, 0), 1000, drawNormals: false);
                 cancerListMesh.DebugDrawEverything(new Vector3(0.5f, 5, 0), 1000, drawNormals: false);
             }
-            
-            
+
+
             foreach (Hull hull in hulls)
             {
                 if (!VectorMathHelperMethods.PolygonIntersectsItself(hull.Uvs))
@@ -280,15 +276,13 @@ namespace VR_Koni.Cutting
                     TriangulateHull(cervixListMesh, hull);
                 }
                 else
-                {
                     Debug.LogError("The cut intersects itself, cannot triangulate new Triangles.");
-                }
             }
 
             if (debugMode)
             {
                 cancerListMesh.DebugDrawTriangles(new Vector3(0.5f, 4.5f, 0), 1000);
-                cervixListMesh.DebugDrawTriangles(new Vector3(0,4.5f,0),1000);
+                cervixListMesh.DebugDrawTriangles(new Vector3(0, 4.5f, 0), 1000);
             }
 
             (GameObject cervixObject, GameObject cancerCellsObject) =
@@ -350,7 +344,8 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        /// Triangulates new Triangles for listMeshToTriangulate to connect the boundary vertices to the vertices of hull to close the gap.
+        ///     Triangulates new Triangles for listMeshToTriangulate to connect the boundary vertices to the vertices of hull to
+        ///     close the gap.
         /// </summary>
         /// <param name="listMeshToTriangulate">The Mesh Data that gets new triangles</param>
         /// <param name="hull">The Data structure containing the hull vertices and UVs</param>
@@ -383,8 +378,8 @@ namespace VR_Koni.Cutting
             int firstEdgeIndex = index;
 
             List<Vector2> edgeVerticesToConnectHullTo = hull.GetEdgeUVsForListMesh(listMeshToTriangulate);
-            
-            if(debugMode)
+
+            if (debugMode)
             {
                 foreach (Vector2 edgeUV in edgeVerticesToConnectHullTo)
                 {
@@ -393,12 +388,18 @@ namespace VR_Koni.Cutting
                 }
             }
 
-            if(edgeVerticesToConnectHullTo.Count>3) //until count==3 the order is obvious and does not need to be determined
-                edgeVerticesToConnectHullTo = VectorMathHelperMethods.GetBoundaryVerticesInCorrectOrder(listMeshToTriangulate, edgeVerticesToConnectHullTo);
+            if (edgeVerticesToConnectHullTo.Count >
+                3) //until count==3 the order is obvious and does not need to be determined
+            {
+                edgeVerticesToConnectHullTo =
+                    VectorMathHelperMethods.GetBoundaryVerticesInCorrectOrder(listMeshToTriangulate,
+                                                                              edgeVerticesToConnectHullTo);
+            }
 
             for (int i = 0; i < edgeVerticesToConnectHullTo.Count; i++)
             {
-                if (edgeVerticesToConnectHullTo.Count >= 3) //only add constraints if there actually was a triangle present
+                if (edgeVerticesToConnectHullTo.Count >=
+                    3) //only add constraints if there actually was a triangle present
                 {
                     constraintEdgesList.Add(index);
                     if (i < edgeVerticesToConnectHullTo.Count - 1)
@@ -413,7 +414,6 @@ namespace VR_Koni.Cutting
 
                 if (debugMode)
                 {
-
                     DebugDrawVertex(listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[index]] * 1000 + Vector3.up * 2,
                                     Color.green, 0.005f);
                 }
@@ -426,7 +426,9 @@ namespace VR_Koni.Cutting
                 for (int i = 0; i < constraintEdgesList.Count; i += 2)
                 {
                     Debug.DrawLine(listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[constraintEdgesList[i]]] * 1000 + Vector3.up * 2,
-                                   listMeshToTriangulate.Vertices[localToTriangulationMeshIndex[constraintEdgesList[i+1]]] * 1000 + Vector3.up * 2, Color.yellow, 1000);
+                                   listMeshToTriangulate.Vertices
+                                       [localToTriangulationMeshIndex[constraintEdgesList[i + 1]]] * 1000 +
+                                   Vector3.up * 2, Color.yellow, 1000);
                 }
             }
 
@@ -452,7 +454,7 @@ namespace VR_Koni.Cutting
                 }
             }
 
-            using NativeArray<int> constraintEdges = new NativeArray<int>(constraintEdgesList.ToArray(), Allocator.Persistent);
+            using NativeArray<int> constraintEdges = new(constraintEdgesList.ToArray(), Allocator.Persistent);
             using NativeArray<Vector2> positions = new(triangulationVertices.ToArray(), Allocator.Persistent);
             using NativeArray<Vector2> holes = new(holePositions.ToArray(), Allocator.Persistent);
 
@@ -465,18 +467,21 @@ namespace VR_Koni.Cutting
 
                 foreach (Vector2 hole in holes)
                 {
-                    DebugDrawVertex((Vector3)hole + Vector3.down * 2, Color.cyan,0.005f);
+                    DebugDrawVertex((Vector3)hole + Vector3.down * 2, Color.cyan, 0.005f);
                 }
 
                 for (int i = 0; i < constraintEdgesList.Count; i += 2)
                 {
                     Debug.DrawLine((Vector3)positions[constraintEdgesList[i]] + Vector3.down * 2,
-                                   (Vector3)positions[constraintEdgesList[i + 1]] + Vector3.down * 2, Color.yellow, 1000);
+                                   (Vector3)positions[constraintEdgesList[i + 1]] + Vector3.down * 2, Color.yellow,
+                                   1000);
                 }
             }
-            using Triangulator<Vector2> triangulator = new Triangulator<Vector2>(Allocator.Persistent)
+
+            using Triangulator<Vector2> triangulator = new(Allocator.Persistent)
             {
-                Input = { 
+                Input =
+                {
                     Positions = positions,
                     ConstraintEdges = constraintEdges,
                     HoleSeeds = holes
@@ -490,16 +495,16 @@ namespace VR_Koni.Cutting
             triangulator.Run();
 
             NativeList<int> triangles = triangulator.Output.Triangles;
-            
+
             for (int i = 0; i < triangles.Length; i++)
             {
                 listMeshToTriangulate.Triangles.Add(localToTriangulationMeshIndex[triangles[i]]);
             }
         }
 
-        
+
         /// <summary>
-        /// Calculates the Average of all vertices
+        ///     Calculates the Average of all vertices
         /// </summary>
         /// <param name="vertices"></param>
         /// <returns>A Point which is the Average of vertices</returns>
@@ -516,12 +521,19 @@ namespace VR_Koni.Cutting
 
 
         /// <summary>
-        /// Splits the vertices of a mesh into two separate mesh lists based on the texture and UV mappings. Adds additional vertices from all hulls into both meshes.
+        ///     Splits the vertices of a mesh into two separate mesh lists based on the texture and UV mappings. Adds additional
+        ///     vertices from all hulls into both meshes.
         /// </summary>
         /// <param name="textureToColor">The texture used to determine the region classification (e.g., cancer or cervix).</param>
         /// <param name="workingMesh">The mesh being divided into two separate lists based on UV mappings.</param>
-        /// <param name="hulls">A list of hull objects used to aid in the vertex classification process. Contains additional Vertices that belong to both cancer and cervix</param>
-        /// <returns>A tuple containing two meshes: one representing the cervix region and the other representing the cancer region.</returns>
+        /// <param name="hulls">
+        ///     A list of hull objects used to aid in the vertex classification process. Contains additional
+        ///     Vertices that belong to both cancer and cervix
+        /// </param>
+        /// <returns>
+        ///     A tuple containing two meshes: one representing the cervix region and the other representing the cancer
+        ///     region.
+        /// </returns>
         private static (ListMesh cervixListMesh, ListMesh cancerListMesh) SplitVertices(
             RenderTexture textureToColor, ListMesh workingMesh, List<Hull> hulls)
         {
@@ -672,7 +684,7 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        /// Inserts vertex, normal, and UV information from a given hull into the working mesh while avoiding duplicates.
+        ///     Inserts vertex, normal, and UV information from a given hull into the working mesh while avoiding duplicates.
         /// </summary>
         /// <param name="hull">The source hull containing vertices, normals, and UVs to be added.</param>
         /// <param name="workingMesh">The target mesh structure where the hull information will be inserted.</param>
@@ -715,8 +727,8 @@ namespace VR_Koni.Cutting
 
 
         /// <summary>
-        /// Converts the result of a Delaunay triangulation into a unique ListMesh by removing duplicate vertices
-        /// and remapping the indices accordingly.
+        ///     Converts the result of a Delaunay triangulation into a unique ListMesh by removing duplicate vertices
+        ///     and remapping the indices accordingly.
         /// </summary>
         /// <param name="listMesh">The input ListMesh from Delaunay triangulation containing vertices and triangles.</param>
         /// <returns>A new ListMesh with only unique vertices and updated triangle indices.</returns>
@@ -893,10 +905,13 @@ namespace VR_Koni.Cutting
         }
 
         /// <summary>
-        /// Performs triangulation of vertices based on the given UV coordinates and hull constraints.
+        ///     Performs triangulation of vertices based on the given UV coordinates and hull constraints.
         /// </summary>
         /// <param name="uvs">A list of 2D UV coordinates representing the vertices to be triangulated.</param>
-        /// <param name="hullCoordinates">A list of lists containing the constraints for the triangulation, represented as 2D hull coordinates.</param>
+        /// <param name="hullCoordinates">
+        ///     A list of lists containing the constraints for the triangulation, represented as 2D hull
+        ///     coordinates.
+        /// </param>
         /// <returns>A list of integer indices representing the resulting triangulated vertices.</returns>
         private static List<int> TriangulateVertices(List<Vector2> uvs, List<List<Vector2>> hullCoordinates)
         {
@@ -935,8 +950,8 @@ namespace VR_Koni.Cutting
 
 
         /// <summary>
-        /// Inserts the mesh information created by intersections into the hull and working mesh,
-        /// sorts and updates vertex and edge mappings, and modifies the original mesh accordingly.
+        ///     Inserts the mesh information created by intersections into the hull and working mesh,
+        ///     sorts and updates vertex and edge mappings, and modifies the original mesh accordingly.
         /// </summary>
         /// <param name="hull">The hull object containing vertex and edge information to process and update.</param>
         /// <param name="workingMesh">The working mesh where intersections and updates are applied.</param>
@@ -951,7 +966,7 @@ namespace VR_Koni.Cutting
             // after this, the created vertices are inserted into the original mesh but in the order of creation, starting on the left side
             // and then iterating the right side backwards. Thus, the order is some sort of circle
             InsertHullInformation(hull, workingMesh);
-            
+
 
             // keep track of intended indices
             List<int> additionalIndices = new();
@@ -959,17 +974,16 @@ namespace VR_Koni.Cutting
             // Create HashSet for efficient duplicate checking
             HashSet<Vector3> vertexSet = new(workingMesh.Vertices, new Vector3EqualityComparer());
             HashSet<Vector2> uvSet = new(new Vector2EqualityComparer());
-            
+
             ListMesh newDataToInsertIntoWorkingMesh = new();
             Dictionary<int, List<int>> hullEdgeIndexToNewDataIndexMap = new();
-            
-            
+
 
             // iterate every hull edge
             for (int hullEdgeIndex = 0; hullEdgeIndex < hull.VertexCount; hullEdgeIndex++)
             {
-                additionalIndices.Add(hullEdgeIndex+lastIndexBeforeInsertion);
-                
+                additionalIndices.Add(hullEdgeIndex + lastIndexBeforeInsertion);
+
                 int startIndex = hullEdgeIndex;
                 int endIndex = (hullEdgeIndex + 1) % hull.VertexCount;
 
@@ -1043,12 +1057,12 @@ namespace VR_Koni.Cutting
                             if (!vertexSet.Contains(newVertexToAdd))
                             {
                                 additionalIndices.Add(-1);
-                                newDataToInsertIntoWorkingMesh.AddOne(newVertexToAdd, intersectionPoint, newNormalToAdd);
+                                newDataToInsertIntoWorkingMesh.AddOne(newVertexToAdd, intersectionPoint,
+                                                                      newNormalToAdd);
                                 if (!hullEdgeIndexToNewDataIndexMap.ContainsKey(hullEdgeIndex))
-                                {
                                     hullEdgeIndexToNewDataIndexMap.Add(hullEdgeIndex, new List<int>());
-                                }
-                                hullEdgeIndexToNewDataIndexMap[hullEdgeIndex].Add(newDataToInsertIntoWorkingMesh.Vertices.Count - 1);
+                                hullEdgeIndexToNewDataIndexMap[hullEdgeIndex]
+                                    .Add(newDataToInsertIntoWorkingMesh.Vertices.Count - 1);
 
                                 vertexSet.Add(newVertexToAdd);
                             }
@@ -1057,7 +1071,8 @@ namespace VR_Koni.Cutting
                 }
             }
 
-            ListMesh newDataSorted = SortNewVertexIndicesForEachEdge(newDataToInsertIntoWorkingMesh, hullEdgeIndexToNewDataIndexMap, hull);
+            ListMesh newDataSorted =
+                SortNewVertexIndicesForEachEdge(newDataToInsertIntoWorkingMesh, hullEdgeIndexToNewDataIndexMap, hull);
 
             for (int i = 0; i < newDataSorted.Vertices.Count; i++)
             {
@@ -1066,14 +1081,12 @@ namespace VR_Koni.Cutting
                 Vector3 normal = newDataSorted.Normals[i];
                 Vector2 uv = newDataSorted.UV[i];
                 workingMesh.AddOne(vertex, uv, normal);
-                
+
                 //Replace the placeholder value (-1) with the index that the new vertex was inserted at
                 int index = additionalIndices.FindIndex(x => x == -1);
-                additionalIndices[index] = workingMesh.Vertices.Count-1;
+                additionalIndices[index] = workingMesh.Vertices.Count - 1;
             }
-            
-            
-            
+
 
             // now, the values are updated to the sorted way.
             // create additional vertices
@@ -1108,7 +1121,7 @@ namespace VR_Koni.Cutting
                     }
                 }
             }
-            
+
             // fill add vertices
             hull.Uvs.Clear();
             hull.Vertices.Clear();
@@ -1124,12 +1137,12 @@ namespace VR_Koni.Cutting
                     hull.Normals.Add(workingMesh.Normals[index]);
                 }
             }
-            
+
             hull.SortedEdges.Clear();
-            
+
             for (int i = 0; i < hull.VertexCount; i++)
             {
-                hull.SortedEdges.Add(new List<int>()
+                hull.SortedEdges.Add(new List<int>
                 {
                     hull.LocalToExternalIndexMap[i],
                     hull.LocalToExternalIndexMap[(i + 1) % hull.VertexCount]
@@ -1137,16 +1150,16 @@ namespace VR_Koni.Cutting
             }
         }
 
-        private static ListMesh SortNewVertexIndicesForEachEdge(ListMesh newDataToInsertIntoWorkingMesh, Dictionary<int, List<int>> hullEdgeIndexToNewDataIndexMap, Hull hull)
+        private static ListMesh SortNewVertexIndicesForEachEdge(ListMesh newDataToInsertIntoWorkingMesh,
+                                                                Dictionary<int, List<int>>
+                                                                    hullEdgeIndexToNewDataIndexMap, Hull hull)
         {
-
             ListMesh sortedListMesh = new();
-            
+
             for (int edgeIndex = 0; edgeIndex < hull.VertexCount; edgeIndex++)
             {
                 if (hullEdgeIndexToNewDataIndexMap.TryGetValue(edgeIndex, out List<int> newIndices))
                 {
-
                     Vector2 startUV = hull.Uvs[edgeIndex];
                     Vector2 endUV = hull.Uvs[(edgeIndex + 1) % hull.VertexCount];
 
@@ -1165,7 +1178,7 @@ namespace VR_Koni.Cutting
                         // Compare the projection values to sort
                         return projectionA.CompareTo(projectionB);
                     });
-                    
+
                     foreach (int newIndex in newIndices)
                     {
                         Vector3 vertex = newDataToInsertIntoWorkingMesh.Vertices[newIndex];
