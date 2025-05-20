@@ -6,6 +6,7 @@ build:
   tags: 
     - hda-runner
   artifacts:
+    name: "Build"
     paths:
       - .\build\
     reports:
@@ -23,6 +24,7 @@ test:
   tags: 
     - hda-runner
   artifacts:
+    name: "Results"
     paths:
       - .\results\
   dependencies: []
