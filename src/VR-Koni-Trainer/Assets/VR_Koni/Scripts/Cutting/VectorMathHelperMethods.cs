@@ -1137,5 +1137,73 @@ namespace VR_Koni.Cutting
 
             return sortedList;
         }
+
+        /// <summary>
+        /// Calculates which side of a plane the point to test is
+        /// </summary>
+        /// <param name="planePoint">a point on that plane</param>
+        /// <param name="planeNormal">the normal of the plane</param>
+        /// <param name="pointToTest">the point to test</param>
+        /// <param name="tolerance"></param>
+        /// <returns>1 or -1 if the point is on one or the other side, 0 if it is within the tolerance</returns>
+        public static int GetSideOfPlane(Vector3 planePoint, Vector3 planeNormal, Vector3 pointToTest, float tolerance = 1e-6f)
+        {
+            Vector3 vectorToPoint = pointToTest-planePoint;
+            float dotProduct = Vector3.Dot(vectorToPoint, planeNormal);
+            if (dotProduct > tolerance)
+            {
+                return 1;
+            }
+            else if (dotProduct < -tolerance)
+            {
+                return -1;
+            }
+            else return 0;
+        }
+
+        /// <summary>
+        /// Calculates the normal of the plane, created by three vectors
+        /// </summary>
+        /// <param name="p1"></param>
+        /// <param name="p2"></param>
+        /// <param name="p3"></param>
+        /// <returns>normal of the plane</returns>
+        public static Vector3 CalculatePlaneNormal(Vector3 p1, Vector3 p2, Vector3 p3)
+        {
+            Vector3 v1 = p2 - p1;
+            Vector3 v2 = p3 - p1;
+            Vector3 normal = Vector3.Cross(v1, v2).normalized; // Normalize to get a unit normal
+            return normal;
+        }
+
+        /// <summary>
+        /// Determines if all the points of a list are on the same side of a plane
+        /// </summary>
+        /// <param name="points">the points to test</param>
+        /// <param name="plane">the list of points on the plane (exactly the first three elements will be used)</param>
+        /// <param name="tolerance"></param>
+        /// <returns>true if all points are on the sime side of the plane, or false if not. If a point is within the tolerance, it will also return false</returns>
+        public static bool ArePointsOnSameSideOfPlane(List<Vector3> points, List<Vector3> plane, float tolerance = 1e-6f)
+        {
+            Vector3 planeNormal = CalculatePlaneNormal(plane[0], plane[1], plane[2]);
+            if (planeNormal == Vector3.zero)
+            {
+                Debug.LogWarning("Plane points are collinear, cannot determine result reliably.");
+                return false;
+            }
+
+            int firstSide = GetSideOfPlane(plane[0], planeNormal, points[0], tolerance);
+            if (firstSide == 0) return false;
+            for (int i = 1; i < points.Count; i++)
+            {
+                int currentSide = GetSideOfPlane(plane[0], planeNormal, points[i], tolerance);
+                if (currentSide == 0 || currentSide != firstSide)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
     }
 }

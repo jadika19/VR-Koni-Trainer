@@ -732,6 +732,73 @@ namespace VR_Koni.Tests.WilpertGenerationTests
             Assert.True(outPoint1==new Vector3(0,0,0) && outPoint2==outPoint1);
             
         }
+
+        [Test]
+        public void TestCalculatePlaneNormal()
+        {
+            Assert.AreEqual(new Vector3(-1,0,0), CalculatePlaneNormal(new Vector3(0,0,0), new Vector3(0,0,1), new Vector3(0,1,0)));
+            Assert.AreEqual(new Vector3(-1,0,0), CalculatePlaneNormal(new Vector3(0,0,0), new Vector3(0,0,0.5f), new Vector3(0,10,0)));
+            Assert.AreEqual(new Vector3(1,0,0), CalculatePlaneNormal(new Vector3(0,0,0), new Vector3(0,0,0.5f), new Vector3(0,-10,0)));
+            Assert.AreEqual(new Vector3(0,0,0), CalculatePlaneNormal(new Vector3(0,0,0), new Vector3(0,0,0), new Vector3(0,0,0)));
+        }
+
+        [Test]
+        public void TestArePointsOnSameSideOfPlane()
+        {
+            List<Vector3> plane = new List<Vector3>()
+                {
+                    new Vector3(0,0,0), 
+                    new Vector3(0,0,1), 
+                    new Vector3(0,1,0)};
+            Assert.AreEqual(true, ArePointsOnSameSideOfPlane(new List<Vector3>()
+            {
+                new Vector3(10,0,0),
+                new Vector3(8,0,0),
+                new Vector3(11,0,0),
+                new Vector3(0.1f,0,0)
+            }, plane));
+            Assert.AreEqual(false, ArePointsOnSameSideOfPlane(new List<Vector3>()
+            {
+                new Vector3(10,0,0),
+                new Vector3(-8,0,0),
+                new Vector3(11,0,0),
+                new Vector3(0.1f,0,0)
+            }, plane));
+            Assert.AreEqual(false, ArePointsOnSameSideOfPlane(new List<Vector3>()
+            {
+                new Vector3(10,0,0),
+                new Vector3(8,0,0),
+                new Vector3(11,0,0),
+                new Vector3(-0.1f,0,0)
+            }, plane));
+            Assert.AreEqual(true, ArePointsOnSameSideOfPlane(new List<Vector3>()
+            {
+                new Vector3(-10,0,0),
+                new Vector3(-8,0,0),
+                new Vector3(-11,0,0),
+                new Vector3(-0.1f,0,0)
+            }, plane));
+        }
+
+        [Test]
+        public void TestGetSideOfPlane()
+        {
+            List<Vector3> plane = new List<Vector3>()
+            {
+                new Vector3(0,0,0), 
+                new Vector3(0,0,1), 
+                new Vector3(0,1,0)};
+            Vector3 planePoint = plane[0];
+            Vector3 planeNormal = CalculatePlaneNormal(plane[0],plane[1],plane[2]);
+            
+            Assert.AreEqual(-1, GetSideOfPlane(planePoint,planeNormal, new Vector3(10,0,0)));
+            Assert.AreEqual(-1, GetSideOfPlane(planePoint,planeNormal, new Vector3(3,0,0)));
+            Assert.AreEqual(-1, GetSideOfPlane(planePoint,planeNormal, new Vector3(0.01f,0,0)));
+            Assert.AreEqual(1, GetSideOfPlane(planePoint,planeNormal, new Vector3(-10,0,0)));
+            Assert.AreEqual(1, GetSideOfPlane(planePoint,planeNormal, new Vector3(-3,0,0)));
+            Assert.AreEqual(1, GetSideOfPlane(planePoint,planeNormal, new Vector3(-0.01f,123,0)));
+            Assert.AreEqual(0, GetSideOfPlane(planePoint,planeNormal, new Vector3(0,0,0)));
+        }
     }
 }
 #endif
