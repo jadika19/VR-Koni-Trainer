@@ -6,5 +6,9 @@
     ],
     "includePlatforms": [
         "Editor"
-    ]
+    ],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "testAssemblies": true
 }
