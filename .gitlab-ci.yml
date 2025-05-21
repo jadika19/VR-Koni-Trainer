@@ -37,6 +37,12 @@ execute_tests:
     paths:
       - .\results\
   dependencies: []
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: always
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
+      when: always
+    - when: never
 
 # ----------------------------------------------------------------------------------------------------
 
