@@ -249,7 +249,6 @@ namespace VR_Koni.Cutting
             List<Vector3> lastCutPointsPositions = surgeryRecording.FrameData[0].CutPoints;
 
             SurgeryFrameData lastFrame = surgeryRecording.FrameData[0];
-            bool lastFrameSkipped = false;
             int firstFrameIndex = -1;
             int lastFrameIndex = -1;
 
@@ -270,30 +269,28 @@ namespace VR_Koni.Cutting
             for (int index = fromIndex; index < toIndex; index++)
             {
                 SurgeryFrameData frame = surgeryRecording.FrameData[index];
-                lastFrame = frame;
 
                 //Check if the movement distance between the frames was sufficiently high, to discard some frames in an attempt to optimize runtime
                 float distance =
                     VectorMathHelperMethods.AverageDistanceElementwise(lastCutPointsPositions, frame.CutPoints);
                 if (distance < 1f / cutAccuracy && index != fromIndex)
                 {
-                    lastFrameSkipped = true;
                     continue;
                 }
 
-                lastCutPointsPositions = frame.CutPoints;
-                lastFrameSkipped = false;
-
                 //========== Convert frameData to CutOutSegment =========//
+                List<Vector3> plane = new List<Vector3>()
+                {
+                    lastCutPointsPositions[0],
+                    lastCutPointsPositions[lastCutPointsPositions.Count/2],
+                    lastCutPointsPositions[^1]
+                };
+                if (VectorMathHelperMethods.ArePointsOnSameSideOfPlane(frame.CutPoints, plane, 1e-6f))
+                {
+                    cutoutSegments.Add(ConvertSurgeryFrameToCutoutSegment(frame));
 
-                cutoutSegments.Add(ConvertSurgeryFrameToCutoutSegment(frame));
-            }
-
-            //Remember to always add last Frame to get best possible entry point geometry
-            if (lastFrameSkipped)
-            {
-                CutoutSegment cutoutSegment = ConvertSurgeryFrameToCutoutSegment(lastFrame);
-                cutoutSegments.Add(cutoutSegment);
+                    lastCutPointsPositions = frame.CutPoints;
+                }
             }
 
             return cutoutSegments;

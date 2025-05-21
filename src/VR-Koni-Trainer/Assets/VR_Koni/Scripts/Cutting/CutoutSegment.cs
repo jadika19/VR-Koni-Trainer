@@ -46,8 +46,7 @@ namespace VR_Koni.Cutting
             Vector3 tip = SegmentedVertices[SegmentedVertices.Count / 2 + 1];
             Vector3 first = SegmentedVertices[0];
             Vector3 last = SegmentedVertices[^1];
-            Vector3 direction = Vector3.Cross(last - first, tip - first);
-            Vector3 normal = direction.normalized;
+            Vector3 normal = VectorMathHelperMethods.CalculatePlaneNormal(tip, first, last);
             return normal;
         }
 
