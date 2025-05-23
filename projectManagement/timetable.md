@@ -9,6 +9,16 @@
     - 2d Till, Nicolas, Elian
 
 
+## 2025-05-28 - End of Sprint 2
+- 10:15 Arrival
+- 10:20 Sprint Review
+- 10:50 Retro
+- 11:50 Break
+- 12:05 Sprint Planning
+- optional if time left: free work and discussions
+    - getting started with issues and ask questions that pop up
+- 13:25 Outro
+
 ## 2025-05-21
 - 10:15 Arrival
 - 10:20 Standup
