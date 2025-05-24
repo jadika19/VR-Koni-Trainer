@@ -5,19 +5,43 @@ stages:
 
 # ----------------------------------------------------------------------------------------------------
 
-create_build:
+# Creates a build which artifact won't expire (main)
+create_build_main:
   stage: build
   script:
     - .\.gitlab\workflows\build.bat
     - echo "BUILD_UUID=$env:CI_JOB_ID" | Out-File -Encoding ASCII vars.env
   tags: 
     - hda-runner
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
   artifacts:
     name: "Build"
     paths:
       - .\build\
     reports:
       dotenv: vars.env 
+
+# Creates a build which artifact will expire after certain time (feature-branches)
+create_build_branch:
+  stage: build
+  script:
+    - .\.gitlab\workflows\build.bat
+    - echo "BUILD_UUID=$env:CI_JOB_ID" | Out-File -Encoding ASCII vars.env
+  tags: 
+    - hda-runner
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: always
+  artifacts:
+    name: "Build"
+    expire_in: 3 days
+    paths:
+      - .\build\
+    reports:
+      dotenv: vars.env 
+
 
   # rules:
   #   - if: $CI_PIPELINE_SOURCE == "schedule"
@@ -49,7 +73,7 @@ execute_tests:
 deploy_build:
   stage: deploy
   needs:
-  - job: create_build
+  - job: create_build_main
     artifacts: true
   script:
     - $env:asset = "{`"name`":`"Windows`",`"url`":`"https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${BUILD_UUID}/artifacts/browse/build/`", `"link_type`":`"package`"}"
