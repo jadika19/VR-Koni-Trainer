@@ -36,7 +36,7 @@ create_build_branch:
       when: always
   artifacts:
     name: "Build"
-    expire_in: 3 days
+    expire_in: 2 hrs
     paths:
       - .\build\
     reports:
