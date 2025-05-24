@@ -5,7 +5,7 @@ stages:
 
 # ----------------------------------------------------------------------------------------------------
 
-# Creates a build which artifact won't expire (main)
+# Creates a build which artifact will expire after 3 days (main)
 create_build_main:
   stage: build
   script:
@@ -18,12 +18,13 @@ create_build_main:
       when: always
   artifacts:
     name: "Build"
+    expire_in: 3 days
     paths:
       - .\build\
     reports:
       dotenv: vars.env 
 
-# Creates a build which artifact will expire after certain time (feature-branches)
+# Creates a build which artifact will expire after 2 hours (feature-branches)
 create_build_branch:
   stage: build
   script:
