@@ -9,6 +9,7 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using VR_Koni.Audio;
+using VR_Koni.OperationRoom;
 using VR_Koni.UserData;
 using Color = UnityEngine.Color;
 using Range = UnityEngine.RangeAttribute;
@@ -45,6 +46,10 @@ namespace VR_Koni.ElectroSnare
 
         // ===== References to Components =====
 
+        // ref to handle/grip
+        [SerializeField]
+        private List<Transform> Grip;
+
         // ref to own rigidbody
         private Rigidbody mRigidbody;
 
@@ -73,7 +78,9 @@ namespace VR_Koni.ElectroSnare
         public List<Transform> leftRayCastList;
         [NonSerialized]
         public List<Transform> rightRayCastList;
-
+        
+        [SerializeField]
+        private OperationRecorder operationRecorder;
         // ===== ===== =====
 
         // struct to store CutInfo
@@ -203,6 +210,11 @@ namespace VR_Koni.ElectroSnare
             if (otherCollider.transform.name != ObjectToHit)
             {
                 TriggerHapticFeedbackOnSelectedController();
+            }
+            // trigger GameOver if hit cylinder when tool is active
+            if (isWireActive && otherCollider.gameObject.layer == LayerMask.NameToLayer("Cylinder")) 
+            {
+                operationRecorder.AddGameOverReasonToSurgery(7);
             }
         }
 
@@ -504,8 +516,11 @@ namespace VR_Koni.ElectroSnare
 
         private void TriggerHapticFeedbackOnSelectedController()
         {
-            var interactorHapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
-            interactorHapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
+            if (interactor != null)
+            {
+                HapticImpulsePlayer interactorHapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
+                interactorHapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
+            }
         }
 
         private void OnEnable()
@@ -541,6 +556,33 @@ namespace VR_Koni.ElectroSnare
         private void OnSelectExited(SelectExitEventArgs args)
         {
             interactor = null;
+        }
+        
+
+        /// <summary>
+        /// this method checks if the grip of the electrosnare is colliding with any object within a Layer
+        /// </summary>
+        /// <param name="layerMask"> Layer of Unity to be checked for collision</param>
+        /// <returns> boolean: whether collision occours or not</returns>
+        public bool OnGripColliding(LayerMask layerMask)
+        {
+            float collisionRadius = 0.001f; // equals 1mm
+
+            foreach (Transform t in Grip)
+            {
+                if (t == null)
+                    continue;
+
+                if (Physics.CheckSphere(t.position, collisionRadius, layerMask))
+                {
+#if DEBUG
+                    Debug.Log("Plastic part collided");
+#endif
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

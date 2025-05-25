@@ -47,7 +47,8 @@ public class CutOutGenerator : MonoBehaviour
     {
         try
         {
-            GenerateCutout(surgeryData);
+            if(surgeryData.GameOverReason == 0)
+             GenerateCutout(surgeryData);
         }
         catch (Exception ex)
         {

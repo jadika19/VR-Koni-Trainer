@@ -150,6 +150,10 @@ MonoBehaviour:
     m_Key: OperationResultLooseTitle
     m_Metadata:
       m_Items: []
+  - m_Id: 170220570907185152
+    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/TextOperationFailed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

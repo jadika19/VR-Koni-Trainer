@@ -428,6 +428,42 @@ MonoBehaviour:
     m_Localized: Mirror Movement Controls
     m_Metadata:
       m_Items: []
+  - m_Id: 55076147598594048
+    m_Localized: Surgery took too long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076280444784640
+    m_Localized: Tool was too deep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076444345602048
+    m_Localized: Tool handle was in contact with the donut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076636792852480
+    m_Localized: Tool was turned on inside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077004629118976
+    m_Localized: Tool was still inside, when turned off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077404333707264
+    m_Localized: Tool was dropped inside the cylinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077573993304064
+    m_Localized: Tool was in contact with the cylinder while active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56555828748513280
+    m_Localized: Tool was dropped while active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57414874228056064
+    m_Localized: Wire hits wrong object
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
