@@ -6,12 +6,15 @@ using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Debug = System.Diagnostics.Debug;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.Json;
 using VR_Koni.UserData;
 using System.Text.Json.Serialization;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using VR_Koni.GUI;
+using Debug = UnityEngine.Debug;
 
 namespace VR_Koni.OperationRoom
 {
@@ -42,17 +45,42 @@ namespace VR_Koni.OperationRoom
         public GameObject Remainings;
 
         private Stopwatch stopWatch = new();
-        public List<string> FailureReasons { get; set; } = new();
+        public List<int> FailureReasons { get; set; } = new();
+        public int GameOverReason { get; set; } = 0;
+        
+        
+        private OperationRecorder operationRecorder;
+        
+        /// <summary>
+        /// Map of gameover key as integer to localized string description
+        /// </summary>
+        private static readonly Dictionary<int, LocalizedString> gameOverDict = new()
+        {
+            { 1, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureSurgeryTookTooLong") },
+            { 2, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTooDeep") },
+            { 3, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolHandleContactWithDonut") },
+            { 4, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTurnedOnInside") },
+            { 5, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolStillInside") },
+            { 6, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedInside") },
+            { 7, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolContactWithCylinderWhileActive") },
+            { 8, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedWhileActive") },
+            { 9, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject") }
+        };
+        // Todo: add Failures
+        private static readonly Dictionary<int, LocalizedString> failureDict = new()
+        {
+            
+        };
         private const long MAX_MILLISECONDS = 8000;
-        public const string FAILURE_OVERTIME = "Surgery took to long";
-        public const string FAILURE_ALL_TO_DEEP = "Tool to deep inside object";
-        public const string FAILURE_PARTIAL_TO_DEEP = "Part of tool to deep inside object";
-        public const string FAILURE_INSIDE_WHEN_TURNED_ON = "Tool turned on while inside";
 
         private bool calculatedDeepestPoints = false;
 
         public event Action<SurgeryRecording> OnCalculationDone;
 
+        public SurgeryRecording(OperationRecorder operationRecorder)
+        {
+            this.operationRecorder = operationRecorder;
+        }
 
         public void AddPointsWirePoints(SurgeryFrameData points)
         {
@@ -114,13 +142,13 @@ namespace VR_Koni.OperationRoom
             SurgeryFrameData frame = FrameData.Last();
             if (FirstInsideFrame != null && frame.Timestamp > MAX_MILLISECONDS + FirstInsideFrame.Timestamp)
             {
-                AddFailureReason(FAILURE_OVERTIME);
+                AddGameOverReason(1);
             }
             
             //If any of the points to the wire sides is inside, the snare is too deep inside
             if (frame.CutPointInside[0]||frame.CutPointInside[^1])
             {
-                AddFailureReason(FAILURE_ALL_TO_DEEP);
+                AddGameOverReason(2);
             }
         }
 
@@ -133,12 +161,34 @@ namespace VR_Koni.OperationRoom
             stopWatch.Stop();
             SurgeryTime = stopWatch.ElapsedMilliseconds;
         }
-        public void AddFailureReason(string reason)
+        
+        /// <summary>
+        /// Sets the GameOverReason
+        /// </summary>
+        /// <param name="reason">integer key of gameover</param>
+        public void AddGameOverReason(int reason)
         {
-            lock (FailureReasons)
+            if (!operationRecorder.operationFinished)
             {
-                if (FailureReasons.Contains(reason)) return;
-                FailureReasons.Add(reason);
+                GameOverReason = reason;
+                Debug.LogError(GetGameOverReasonAsString());
+                operationRecorder.EndOperation();
+            }
+        }
+        
+        /// <summary>
+        /// Adds a failure to FailureReasons List
+        /// </summary>
+        /// <param name="reason">integer key of failure</param>
+        public void AddFailureReason(int reason)
+        {
+            if (!operationRecorder.operationFinished)
+            {
+                lock (FailureReasons)
+                {
+                    if (FailureReasons.Contains(reason)) return;
+                    FailureReasons.Add(reason);
+                }
             }
         }
 
@@ -172,9 +222,18 @@ namespace VR_Koni.OperationRoom
         public JsonObject SerializeGameobjects()
         {
             JsonObject gameObjectData = new JsonObject();
-            gameObjectData["OperationObject"] = GameObjectSerializer.SerializeGameObject(OperationObject);
-            gameObjectData["CutOutObject"] = GameObjectSerializer.SerializeGameObject(CutOut);
-            gameObjectData["RemainingObject"] = GameObjectSerializer.SerializeGameObject(Remainings);
+            if (OperationObject)
+                gameObjectData["OperationObject"] = GameObjectSerializer.SerializeGameObject(OperationObject);
+            else
+                gameObjectData["OperationObject"] = "";
+            if (CutOut)
+                gameObjectData["CutOutObject"] = GameObjectSerializer.SerializeGameObject(CutOut);
+            else
+                gameObjectData["CutOutObject"] = "";
+            if (Remainings)
+                gameObjectData["RemainingObject"] = GameObjectSerializer.SerializeGameObject(Remainings);
+            else
+                gameObjectData["RemainingObject"] = "";
             gameObjectData["Position"] = new JsonArray(Position.x, Position.y, Position.z);
             gameObjectData["Scale"] = new JsonArray(Scale.x, Scale.y, Scale.z);
             gameObjectData["Rotation"] = new JsonArray(Rotation.x, Rotation.y, Rotation.z, Rotation.w);
@@ -220,6 +279,29 @@ namespace VR_Koni.OperationRoom
             options.IgnoreReadOnlyFields = true;
             options.IncludeFields = true;
             return options;
+        }
+        
+        /// <summary>
+        /// Returns the Failure reason List as localized strings
+        /// </summary>
+        /// <returns>List of localized FailureReasons as strings</returns>
+        public List<string> GetFailureReasonsAsString()
+        {
+            List<string> failureReasonsString = new();
+            foreach (int failurekey in FailureReasons)
+            {
+                failureReasonsString.Add(failureDict[failurekey].GetLocalizedString());
+            }
+            return failureReasonsString;
+        }
+        
+        /// <summary>
+        /// Returns the Game Over reason as localized String
+        /// </summary>
+        /// <returns>localized GameOverReason as string</returns>
+        public string GetGameOverReasonAsString()
+        {
+            return gameOverDict[GameOverReason].GetLocalizedString();
         }
     }
 

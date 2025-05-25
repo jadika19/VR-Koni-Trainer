@@ -175,7 +175,15 @@ namespace VR_Koni.UserData
             MaxDepthInMM = MaxDepth * 1000f;
             OperationTime = recording.SurgeryTime;
             Volume = recording.Volume;
-            ContactTime = (recording.LastInsideFrame.Timestamp - recording.FirstInsideFrame.Timestamp) / 1000f;
+            if (recording.FirstInsideFrame != null && recording.LastInsideFrame != null)
+            {
+                ContactTime = (recording.LastInsideFrame.Timestamp - recording.FirstInsideFrame.Timestamp) / 1000f;
+            }
+            else
+            {
+                ContactTime = 0f;
+            }
+
             OperationDate = DateTime.Now;
             Debug.Log("Starting conversion to CuttingData");
             SurgeryFrameData = new(recording.FrameData);
@@ -209,7 +217,7 @@ namespace VR_Koni.UserData
             SurgeryRecording = DataManager.Instance.LoadSurgeryRecordingFromDisc(SurgeryRecordingID);
             if (SurgeryRecording == null) return;
             SurgeryFrameData = SurgeryRecording.FrameData;
-            FailureReasons = SurgeryRecording.FailureReasons;
+            FailureReasons = SurgeryRecording.GetFailureReasonsAsString();
 
 
             surgeryRecordingLoaded = true;

@@ -48,6 +48,7 @@ namespace VR_Koni.GUI.Results
         }
         private void SetCutout(SurgeryRecording sr)
         {
+            if (!sr.CutOut) return;
             cutoutObject = sr.CutOut;
             cutoutObject.transform.eulerAngles = new Vector3(0f, 0f, 0f);
             cutoutObject.transform.localScale = new Vector3(cutoutScale, cutoutScale, cutoutScale);

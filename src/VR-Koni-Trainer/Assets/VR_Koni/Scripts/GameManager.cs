@@ -53,8 +53,8 @@ namespace VR_Koni
 
         private void OperationDone(SurgeryRecording surgeryRecording)
         {
-            if(surgeryRecording.FailureReasons.Count == 0) UpdateGameState(GameState.Victory);
-            else UpdateGameState(GameState.Loose);
+            if(surgeryRecording.FailureReasons.Count != 0 || surgeryRecording.GameOverReason != 0 ) UpdateGameState(GameState.Loose);
+            else UpdateGameState(GameState.Victory);
         }
 
         private void OnDisable()

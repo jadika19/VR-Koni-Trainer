@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 67372482560
-    m_Localized: Ergebnis der Operation
+    m_Localized: Operationsergebnisse
     m_Metadata:
       m_Items: []
   - m_Id: 107541331968
@@ -152,6 +152,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 47070214840291328
     m_Localized: Debug Surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 170220570907185152
+    m_Localized: Operation Fehlgeschlagen
     m_Metadata:
       m_Items: []
   references:

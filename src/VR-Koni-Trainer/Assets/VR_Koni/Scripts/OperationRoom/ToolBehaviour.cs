@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+
 using System.Text;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
+
 using VR_Koni.Audio;
-using VR_Koni.Cutting;
+
 using VR_Koni.ElectroSnare;
 
 namespace VR_Koni.OperationRoom
@@ -30,8 +29,14 @@ namespace VR_Koni.OperationRoom
         [SerializeField] private List<Transform> _wirePointTransforms;
         [SerializeField] private Transform _handelPointTransform;
         [SerializeField] private Transform _tipPointTransform;
+        [SerializeField] private Transform _rayCastOriginTransform;
+        [SerializeField] private OperationRecorder operationRecorder;
 
         private LayerMask onlyKoniObjectMask;
+        private LayerMask cylinderMask;
+        private LayerMask slingMask;
+        private LayerMask tableMask;
+
         /// <summary>
         /// True if tool is Cutting
         /// </summary>
@@ -69,7 +74,7 @@ namespace VR_Koni.OperationRoom
 
         private void Start()
         {
-            onlyKoniObjectMask = LayerMask.GetMask("KoniObject");
+            SetLayerMasks();
             foreach (Transform t in _wirePointTransforms)
             {
                 CutPoints.Add(new());
@@ -78,10 +83,19 @@ namespace VR_Koni.OperationRoom
             }
         }
 
+        private void SetLayerMasks()
+        {
+            onlyKoniObjectMask = LayerMask.GetMask("KoniObject");
+            cylinderMask = LayerMask.GetMask("Cylinder");
+            slingMask = LayerMask.GetMask("Sling");
+            tableMask = LayerMask.GetMask("Table");
+        }
+
         private void Update()
         {
             UpdateFixPoints();
             UpdatePoints();
+            CheckWireCollisions();
             EntryCheck();
             CalculateWireDepth();
 #if DEBUG
@@ -229,5 +243,45 @@ namespace VR_Koni.OperationRoom
                 activeSlingSound.Stop();
             }
         }
+        
+        public void OnDrop()
+        {
+            bool activeTemp = Active;
+            TurnOff();
+            operationRecorder.OnSnareDrop(activeTemp);
+        }
+
+        /// <summary>
+        /// Helper function check if the handle of sling collides with the Koni layer mask,
+        /// this is called in OperationRecorder during updating tool position.
+        /// </summary>
+        public bool OnGripKoniColliding()
+        {
+            return GetComponent<ElectroSnareVR>().OnGripColliding(onlyKoniObjectMask);
+        }
+        
+        /// <summary>
+        /// Checks each wire point to see if there is any forbidden object between the raycast origin and the wire points.
+        /// If any such collision is detected (i.e., the ray hits something not in the allowed layers),
+        /// triggers a Game Over. When the first forbidden hit will trigger the Game Over and stop further checking.
+        /// </summary>
+        private void CheckWireCollisions()
+        {
+            foreach (Transform wirePoint in _wirePointTransforms)
+            {
+                Vector3 direction = wirePoint.position - _rayCastOriginTransform.position;
+                float distance = direction.magnitude;
+                LayerMask hitLayers =  onlyKoniObjectMask | cylinderMask | tableMask | slingMask ;
+                // The `~hitLayers` in the raycast inverts the mask: everything except allowed layers is counted for collisions.
+                if (Physics.Raycast(_rayCastOriginTransform.position, direction.normalized, out RaycastHit _,
+                                    distance, ~hitLayers))
+                {
+                    operationRecorder.AddGameOverReasonToSurgery(9);
+                }
+
+                return;
+            }
+        }
+        
     }
 }

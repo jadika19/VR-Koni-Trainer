@@ -395,6 +395,42 @@ MonoBehaviour:
     m_Key: MainMenuSettingsViewMirrorMovementControlsLabel
     m_Metadata:
       m_Items: []
+  - m_Id: 55076147598594048
+    m_Key: FailureSurgeryTookTooLong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076280444784640
+    m_Key: FailureToolTooDeep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076444345602048
+    m_Key: FailureToolHandleContactWithDonut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076636792852480
+    m_Key: FailureToolTurnedOnInside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077004629118976
+    m_Key: FailureToolStillInside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077404333707264
+    m_Key: FailureToolDroppedInside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077573993304064
+    m_Key: FailureToolContactWithCylinderWhileActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56555828748513280
+    m_Key: FailureToolDroppedWhileActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57414874228056064
+    m_Key: FailureWireHitWrongObject
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
