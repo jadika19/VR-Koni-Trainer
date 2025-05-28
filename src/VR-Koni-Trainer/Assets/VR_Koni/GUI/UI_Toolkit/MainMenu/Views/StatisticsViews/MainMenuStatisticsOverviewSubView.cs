@@ -7,7 +7,7 @@ using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 {
-    public class MainMenuStatisticsAllTriesSubView : IMainMenuView
+    public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
         public LocalizedString ViewName => new LocalizedString();
         public VisualElement RootElement { get; private set; }
@@ -18,11 +18,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         {
             RootElement = rootElement;
 
-            scrollView = rootElement.Q<ScrollView>("AllTriesListView");
+            scrollView = rootElement.Q<ScrollView>("OverviewListView");
 
-            if (DataManager.Instance?.CurrentUser != null)
+            User user = DataManager.Instance?.CurrentUser;
+
+            if (user is { Surgeries: { Count: > 0 } })
             {
-                FillSurgeries(DataManager.Instance.CurrentUser.Surgeries);
+                FillSurgeries(user.Surgeries);
             }
         }
 
@@ -30,49 +32,63 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         public void UnsubscribeFromEvents() {}
         public void ResetViewSelections() {}
 
+        
         private void FillSurgeries(List<Surgery> surgeries)
         {
+            // Clear existing entries in the ScrollView
             foreach (VisualElement contentEntry in scrollView.contentContainer.Children())
             {
                 scrollView.contentContainer.Remove(contentEntry);
             }
-            
-            // reverse the surgery list so that latest surgery will be shown on the top
+
+            // Show latest surgeries first
             surgeries.Reverse();
-            
+
             foreach (Surgery surgery in surgeries)
             {
                 VisualElement entry = new();
                 entry.AddToClassList("all-statistics-entry");
 
-                Label dateField = new(surgery.OperationDate.ToString("dd.MM.y"));
-                dateField.style.width = new StyleLength(150);
+                // Make the whole entry clickable
+                entry.RegisterCallback<ClickEvent>(_ => SwitchToDetailsView(surgery));
+                entry.AddToClassList("clickable-entry"); // Style für hover etc. (optional)
 
+                // Date column
+                Label dateField = new(surgery.OperationDate.ToString("dd.MM.yyyy"));
+                dateField.style.width = new StyleLength(150);
+                dateField.name = "DateField";
+                dateField.AddToClassList("table-entry");
+
+                // Time column
                 Label timeField = new(surgery.OperationDate.ToString("HH:mm:ss"));
                 timeField.style.width = new StyleLength(75);
+                timeField.name = "TimeField";
+                timeField.AddToClassList("table-entry");
 
-                // TO:DO CultureInfo.CurrentCulture might need to be edited when we use Localization
+                // LLETZ column
+                Label lletzField = new(surgery.LLETZ.ToString());
+                lletzField.style.width = new StyleLength(75);
+                lletzField.name = "LLETZField";
+                lletzField.AddToClassList("table-entry");
+
+                // Max Depth column
                 Label maxDepthField = new(surgery.MaxDepthInMM.ToString(CultureInfo.CurrentCulture));
                 maxDepthField.style.width = new StyleLength(150);
+                maxDepthField.name = "MaxDepthField";
+                maxDepthField.AddToClassList("table-entry");
 
-                VisualElement spacer = new();
-                spacer.AddToClassList("spacer");
-
-                Button detailsButton = new();
-                detailsButton.text = "Details";
-                detailsButton.SetEnabled(true);  // Make sure the button is enabled
-                detailsButton.RegisterCallback<ClickEvent>(_ => SwitchToDetailsView(surgery));
-                detailsButton.AddToClassList("button-blue");
-                detailsButton.AddToClassList("button");
-
+                // Assemble the row
                 entry.Add(dateField);
                 entry.Add(timeField);
+                entry.Add(lletzField);
                 entry.Add(maxDepthField);
-                entry.Add(spacer);
-                entry.Add(detailsButton);
+              
+                // Add to the scroll view
                 scrollView.Add(entry);
             }
         }
+
+     
         
         /// <summary>
         /// Invokes the OnDetailsRequested event with the provided surgery details.

@@ -1,62 +1,42 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="../MainMenuViewsStyle.uss" />
-    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss" />
-    <ui:VisualElement name="ContentContainer">
-        <ui:VisualElement name="SurgeryDetailsContent">
-            <ui:VisualElement name="SummaryContainer" class="panel-background sub-panel statistics-sub-panel">
-                <ui:Label text="&lt;size=120%&gt;&lt;b&gt;Date &amp; Time:&lt;/b&gt;&lt;/size&gt;&#10;LLETZ-Wert:&#10;Maximale Tiefe:&#10;Kontaktzeit:&#10;Volume:&#10;Zeit in der die Schlinge an war:" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryLeftSide">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
+    <ui:Template name="MainMenuStatisticsSurgeryDetailsDetailsSubView" src="StatisticsSubViews/MainMenuStatisticsSurgeryDetailsDetailsSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsDepthSubView" src="StatisticsSubViews/MainMenuStatisticsDepthSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsVelocitySubView" src="StatisticsSubViews/MainMenuStatisticsVelocitySubView.uxml" />
+    <ui:Template name="MainMenuStatisticsDeviationSubView" src="StatisticsSubViews/MainMenuStatisticsDeviationSubView.uxml" />
+    <Style src="../MainMenuViewsStyle.uss"/>
+    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss"/>
+    <Style src="../../../Tutorials/Stylesheets/ScrollView.uss"/>
+    
+    <ui:VisualElement name="Content" class="details-container">
+        <ui:VisualElement class="statistics-subview-toggle-button-group-container">
+            <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
+                <ui:Button text="Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDetailsButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewLeftSideSummaryText"/>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDetailsButtonLabel"/>
                     </Bindings>
-                </ui:Label>
-                <ui:Label tabindex="-1" text="&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;&#10;&lt;To Be Filled&gt;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SummaryRightSide"/>
-            </ui:VisualElement>
-            <ui:VisualElement name="BottomContainer">
-                <ui:VisualElement name="CutoutFrontImageContainer" class="panel-background sub-panel statistics-sub-panel">
-                    <ui:VisualElement class="cutoutHeader">
-                        <ui:Label tabindex="-1" text="Cutout Front" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
-                            <Bindings>
-                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutFrontImageLabelText"/>
-                            </Bindings>
-                        </ui:Label>
-                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageFrontFullscreenButton"/>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="CutoutFrontImage"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="CutoutBackImageContainer" class="panel-background sub-panel statistics-sub-panel">
-                    <ui:VisualElement class="cutoutHeader">
-                        <ui:Label tabindex="-1" text="Cutout Back" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
-                            <Bindings>
-                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutBackImageLabelText"/>
-                            </Bindings>
-                        </ui:Label>
-                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="CutoutImageBackFullscreenButton"/>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="CutoutBackImage"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="CutoutDepthGraphContainer" class="panel-background sub-panel statistics-sub-panel">
-                    <ui:VisualElement class="cutoutHeader">
-                        <ui:Label tabindex="-1" text="Depth Graph" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
-                            <Bindings>
-                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
-                            </Bindings>
-                        </ui:Label>
-                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DepthGraphFullscreenButton" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="CutoutDepthGraph"/>
-                </ui:VisualElement>
-                <ui:VisualElement name="CutoutVelocityGraphContainer" class="panel-background sub-panel statistics-sub-panel">
-                    <ui:VisualElement class="cutoutHeader">
-                        <ui:Label tabindex="-1" text="Velocity Graph" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title-sub-panel">
-                            <Bindings>
-                                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText"/>
-                            </Bindings>
-                        </ui:Label>
-                        <ui:Button class="fullscreen-button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="VelocityGraphFullscreenButton" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="CutoutVelocityGraph"/>
-                </ui:VisualElement>
-            </ui:VisualElement>
+                </ui:Button>
+                <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDepthButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsVelocityButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewVelocityButtonLabelText"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDeviationButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText"/>
+                    </Bindings>
+                </ui:Button>
+            </ui:ToggleButtonGroup>
+        </ui:VisualElement>
+        <ui:VisualElement name="DetailsSubViewContent">
+            <ui:Instance template="MainMenuStatisticsSurgeryDetailsDetailsSubView" class="statistics-subview" name="MainMenuStatisticsSurgeryDetailsDetailsSubView"/>
+            <ui:Instance template="MainMenuStatisticsDepthSubView" class="statistics-subview" name="MainMenuStatisticsDepthSubView"/>
+            <ui:Instance template="MainMenuStatisticsVelocitySubView" class="statistics-subview" name="MainMenuStatisticsVelocitySubView"/>
+            <ui:Instance template="MainMenuStatisticsDeviationSubView" class="statistics-subview" name="MainMenuStatisticsDeviationSubView"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
