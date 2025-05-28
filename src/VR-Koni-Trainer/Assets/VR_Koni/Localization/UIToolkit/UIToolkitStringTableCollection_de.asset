@@ -119,11 +119,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7638516203298816
-    m_Localized: Alle Statistiken
+    m_Localized: "\xDCbersicht"
     m_Metadata:
       m_Items: []
   - m_Id: 7639204253704192
-    m_Localized: Graphen
+    m_Localized: Trend
     m_Metadata:
       m_Items: []
   - m_Id: 7640190024196096
@@ -431,6 +431,49 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53642406183034880
     m_Localized: Bewegungssteuerung spiegeln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55090723261767680
+    m_Localized: "*Dies ist ein Simulationstool und nicht als Betriebstool konzipiert.
+      Die Software wird als Open-Source-Prototyp bereitgestellt und dient ausschlie\xDFlich
+      Test- und Evaluierungszwecken. Sie ist nicht f\xFCr den produktiven Einsatz
+      geeignet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109305676849152
+    m_Localized: Ergebnisse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109508668579840
+    m_Localized: Tiefe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109617397522432
+    m_Localized: Geschwindigkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55110082990432256
+    m_Localized: Deviation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58024059143708672
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58510965505777664
+    m_Localized: LLETZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511065883860992
+    m_Localized: Maximale Tiefe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511250856861696
+    m_Localized: Kontakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511364941930496
+    m_Localized: Volumen
     m_Metadata:
       m_Items: []
   - m_Id: 55076147598594048

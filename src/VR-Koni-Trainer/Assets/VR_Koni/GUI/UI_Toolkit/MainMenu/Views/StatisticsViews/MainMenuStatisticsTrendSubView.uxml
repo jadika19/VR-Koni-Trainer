@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
+    <ui:Template name="MainMenuStatisticsTrendOutcomeSubView" src="StatisticsSubViews/MainMenuStatisticsTrendOutcomeSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsDepthSubView" src="StatisticsSubViews/MainMenuStatisticsDepthSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsVelocitySubView" src="StatisticsSubViews/MainMenuStatisticsVelocitySubView.uxml" />
+    <ui:Template name="MainMenuStatisticsDeviationSubView" src="StatisticsSubViews/MainMenuStatisticsDeviationSubView.uxml" />
+    <Style src="../MainMenuViewsStyle.uss"/>
+    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss"/>
+    <Style src="../../../Tutorials/Stylesheets/ScrollView.uss"/>
+    
+    <ui:VisualElement name="Content" class="trend-container">
+        <ui:VisualElement class="statistics-subview-toggle-button-group-container">
+            <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
+                <ui:Button text="Outcome" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendOutcomeButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewOutcomeButtonLabel"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDepthButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendVelocityButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewVelocityButtonLabelText"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDeviationButton" class="button statistics-subview-toggle-button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText"/>
+                    </Bindings>
+                </ui:Button>
+            </ui:ToggleButtonGroup>
+        </ui:VisualElement>
+        <ui:VisualElement name="TrendSubViewContent">
+            <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" class="statistics-subview" name="MainMenuStatisticsTrendOutcomeSubView"/>
+            <ui:Instance template="MainMenuStatisticsDepthSubView" class="statistics-subview" name="MainMenuStatisticsDepthSubView"/>
+            <ui:Instance template="MainMenuStatisticsVelocitySubView" class="statistics-subview" name="MainMenuStatisticsVelocitySubView"/>
+            <ui:Instance template="MainMenuStatisticsDeviationSubView" class="statistics-subview" name="MainMenuStatisticsDeviationSubView"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

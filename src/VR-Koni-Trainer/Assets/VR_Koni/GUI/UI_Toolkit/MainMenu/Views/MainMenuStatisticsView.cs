@@ -13,39 +13,45 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
         private IMainMenuView[] allSubViews;
         private readonly MainMenuStatisticsSurgeryDetailsSubView surgeryDetailsSubView = new();
-        private readonly MainMenuStatisticsAllTriesSubView allTriesSubView = new();
-        private readonly MainMenuStatisticsGraphsSubView graphsSubView = new();
+        private readonly MainMenuStatisticsOverviewSubView overviewSubView = new();
+        private readonly MainMenuStatisticsTrendSubView trendSubView = new();
+
+        private Label statisticsDetailTimestampLabel;
+        
+        private ToggleButtonGroup statisticsToggleButtonGroup;
         private Button lastSelectedStatisticsViewButton;
-        private Button surgeryDetailsViewButton;
-        private Button allTriesViewButton;
-        private Button graphsViewButton;
+        private Button overviewButton;
+        private Button trendButton;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
             allSubViews = new IMainMenuView[]
             {
-                surgeryDetailsSubView, allTriesSubView, graphsSubView
+                overviewSubView, trendSubView, surgeryDetailsSubView
             };
 
             surgeryDetailsSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsSurgeryDetailsSubView"));
-            allTriesSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsAllTriesSubView"));
-            graphsSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsGraphsSubView"));
-
-            surgeryDetailsViewButton = rootElement.Q<Button>("SurgeryDetails");
-            allTriesViewButton = rootElement.Q<Button>("AllTriesViewButton");
-            graphsViewButton = rootElement.Q<Button>("GraphsViewButton");
+            overviewSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsOverviewSubView"));
+            trendSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsTrendSubView"));
             
-            SwitchToView(null, surgeryDetailsSubView);
+            statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
+            
+            statisticsToggleButtonGroup = rootElement.Q<ToggleButtonGroup>("StatisticsToggleButtonGroup");
+            statisticsToggleButtonGroup.allowEmptySelection = true;
+            
+            overviewButton = rootElement.Q<Button>("OverviewButton");
+            trendButton = rootElement.Q<Button>("TrendButton");
+            
+            SwitchToView(null, overviewSubView);
         }
 
         public void SubscribeToEvents()
         {
-            surgeryDetailsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, surgeryDetailsSubView);
-            allTriesViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, allTriesSubView);
-            graphsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, graphsSubView);
+            overviewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, overviewSubView);
+            trendButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, trendSubView);
 
-            allTriesSubView.OnDetailsRequested += SwitchToSurgeryDetailsWithSurgery;
+            overviewSubView.OnDetailsRequested += SwitchToSurgeryDetailsWithSurgery;
             foreach (IMainMenuView view in allSubViews)
             {
                 view.SubscribeToEvents();
@@ -54,11 +60,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
         public void UnsubscribeFromEvents()
         {
-            surgeryDetailsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            allTriesViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            graphsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            overviewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            trendButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
 
-            allTriesSubView.OnDetailsRequested -= SwitchToSurgeryDetailsWithSurgery;
+            overviewSubView.OnDetailsRequested -= SwitchToSurgeryDetailsWithSurgery;
             foreach (IMainMenuView view in allSubViews)
             {
                 view.UnsubscribeFromEvents();
@@ -83,12 +88,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
             
+            statisticsDetailTimestampLabel.text = null;
+            statisticsDetailTimestampLabel.RemoveFromClassList("selected");
+            
             AddClassToSelectedButton(
-                                     selectedView == surgeryDetailsSubView ? surgeryDetailsViewButton :
-                                     selectedView == allTriesSubView ? allTriesViewButton :
-                                     selectedView == graphsSubView ? graphsViewButton :
+                                     selectedView == overviewSubView ? overviewButton :
+                                     selectedView == trendSubView ? trendButton :
                                      null
                                      );
+
+           
         }
         
         /// <summary>
@@ -102,16 +111,26 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             lastSelectedStatisticsViewButton = selectedButton;
         }
 
+       
         private void SwitchToSurgeryDetailsWithSurgery(Surgery surgery)
         {
+           
             foreach (IMainMenuView view in allSubViews)
             {
                 view.RootElement.SetIsVisible(false);
             }
+            
             surgeryDetailsSubView.ResetViewSelections();
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
-            AddClassToSelectedButton(surgeryDetailsViewButton);
+            statisticsDetailTimestampLabel.text = surgery.OperationDate.ToString("dd.MM.yyyy HH:mm");
+            statisticsDetailTimestampLabel.AddToClassList("selected");
+            
+            lastSelectedStatisticsViewButton?.RemoveFromClassList("selected");
+            
+            overviewButton?.RemoveFromClassList("selected");
+       
+         
         }
     }
 }

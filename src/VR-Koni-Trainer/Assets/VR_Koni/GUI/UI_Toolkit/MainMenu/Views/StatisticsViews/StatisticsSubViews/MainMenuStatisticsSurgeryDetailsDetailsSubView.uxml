@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <Style src="../MainMenuViewsStyle.uss" />
+    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss" />
+    <ui:VisualElement name="ContentContainer">
+        <ui:VisualElement name="DetailsDetailsInformationContainer">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+                <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
+                <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsLLETZLabelText"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+                <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
+                <ui:Label text="Max depth" class="statistics-subview-surgery-details-information-box-label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsMaxDepthLabelText"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+                <ui:Label text="x" name="DetailsDetailContactValueLabel"/>
+                <ui:Label text="Contact" class="statistics-subview-surgery-details-information-box-label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsContactLabelText"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+                <ui:Label text="x" name="DetailsDetailsVolumeValueLabel"/>
+                <ui:Label text="Volume" class="statistics-subview-surgery-details-information-box-label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsVolumeLabelText"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        
+        <ui:VisualElement name="DetailsDetailsImageContainer">
+            
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -112,23 +112,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7638516203298816
-    m_Key: MainMenuStatisticsViewAllStatisticsButtonLabelText
+    m_Key: MainMenuStatisticsViewOverviewButtonLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7639204253704192
-    m_Key: MainMenuStatisticsViewGraphButtonLabelText
+    m_Key: MainMenuStatisticsViewTrendButtonLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7640190024196096
-    m_Key: MainMenuStatisticsViewAllTriesSubViewDateLabelText
+    m_Key: MainMenuStatisticsViewOverviewSubViewDateLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7640265001574400
-    m_Key: MainMenuStatisticsViewAllTriesSubViewTimeLabelText
+    m_Key: MainMenuStatisticsViewOverviewSubViewTimeLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7640331535818752
-    m_Key: MainMenuStatisticsViewAllTriesSubViewMaxDepthLabelText
+    m_Key: MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7642059362574336
@@ -393,6 +393,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53642406183034880
     m_Key: MainMenuSettingsViewMirrorMovementControlsLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55090723261767680
+    m_Key: MainMenuStatisticsViewOverviewSubViewFooterDisclaimerLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109305676849152
+    m_Key: MainMenuStatisticsSubViewOutcomeButtonLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109508668579840
+    m_Key: MainMenuStatisticsSubViewDepthButtonLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109617397522432
+    m_Key: MainMenuStatisticsViewVelocityButtonLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55110082990432256
+    m_Key: MainMenuStatisticsViewDeviationButtonLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58024059143708672
+    m_Key: MainMenuStatisticsSubViewDetailsButtonLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58510965505777664
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsLLETZLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511065883860992
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsMaxDepthLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511250856861696
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsContactLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511364941930496
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsVolumeLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 55076147598594048
