@@ -6,7 +6,6 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Audio;
 using VR_Koni.GUI.UI_Toolkit.Popup;
-using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.UserData;
 using Object = UnityEngine.Object;
 
@@ -64,15 +63,15 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             
             leftHandedButton = rootElement.Q<Button>("LeftHandedButton");
             rightHandedButton = rootElement.Q<Button>("RightHandedButton");
+            
             mirrorMovementControlsToggle = rootElement.Q<Toggle>("MirrorMovementControlsToggle");
-            
-            // initialize the handedness/controllerMirrorToggle buttons
-            if (DataManager.Instance.CurrentUser == null) return;
-            bool isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
-            mirrorMovementControlsToggle.value = DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls;
-            UpdateHandednessUI(isLeftHanded);
-            
+            mirrorMovementControlsToggle.value =
+                DataManager.Instance.CurrentUser?.Preferences.MirrorMovementControls ?? false;
+
             headsetCalibrationButton = rootElement.Q<Button>("HeadsetCalibrationButton");
+            
+            // initialize the handedness
+            UpdateHandednessUI(DataManager.Instance.CurrentUser?.Preferences.IsLeftHanded ?? false);
         }
 
         public void SubscribeToEvents()
@@ -206,8 +205,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         }
         
         private void EnterHeadsetCalibrationVR()
-        { 
-            PopupScreenManager.Show(headerLocalized: popupHeaderEnterHeadsetCalibrationVRLocalized,
+        {            
+            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderEnterHeadsetCalibrationVRLocalized,
                                   descriptionLocalized: popupDescriptionEnterHeadsetCalibrationVRLocalized,
                                   leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
                                   actionLeft: null,

@@ -8,13 +8,15 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.Views
 {
     public class TutorialsSimulationView : ITutorialsView
     {
-        public string ViewNameString { get; } = "SimulationView";
-        public LocalizedString ViewName => new LocalizedString
+        public string ViewNameString => "SimulationView";
+
+        public LocalizedString ViewName => new()
         {
             TableReference = "UIToolkitStringTableCollection",
             //TODO: Add to localization
             TableEntryReference = "TutorialsSimulationViewName"
         };
+        
         public VisualElement RootElement { get; private set; }
         private Button lessonsButton;
         private Button learningObjectivesButton;
@@ -48,7 +50,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.Views
         };
 
 #endregion
-
         
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -59,7 +60,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.Views
             learningObjectivesButton = rootElement.Q<Button>("LearningObjectivesButton");
             
             cards = rootElement.Q<ScrollView>().Q("Content");
-            
         }
         public void SubscribeToEvents()
         {
@@ -108,8 +108,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.Views
             PlayerPrefs.SetInt("lesson", lessonNumber);
 
             const string SCENE_NAME = "Tutorials_Simulation_Scene";
-            //TODO: Add PopupUIDocument to the scene to make this work
-            PopupScreenManager.Show(headerLocalized: popupHeaderEnterVRLocalized,
+            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderEnterVRLocalized,
                                     descriptionLocalized: popupDescriptionEnterVRLocalized,
                                     leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
                                     actionLeft: null,

@@ -25,9 +25,10 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials
                 startInVRView, simulationView, statisticsView
             };
             
-            startInVRView.SetupVisualElements(rootElement.Q("StartInVRView"));
-            simulationView.SetupVisualElements(rootElement.Q("SimulationView"));
-            statisticsView.SetupVisualElements(rootElement.Q("StatisticsView"));
+            foreach (ITutorialsView view in allViews)
+            {
+                view.SetupVisualElements(rootElement.Q(view.ViewNameString));
+            }
 
             startInVRButton = rootElement.Q<Button>("StartInVRButton");
             simulationButton = rootElement.Q<Button>("SimulationButton");
@@ -47,7 +48,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials
             simulationButton.RegisterCallback<ClickEvent, ITutorialsView>(SwitchToView, simulationView);
             statisticsButton.RegisterCallback<ClickEvent, ITutorialsView>(SwitchToView, statisticsView);
             
-            mainMenuButton.RegisterCallback<ClickEvent>(OnMainMenuButtonClick);
+            mainMenuButton.clicked += ApplicationManager.SwitchToMainMenu;
             foreach (ITutorialsView view in allViews)
             {
                 view.SubscribeToEvents();
@@ -60,7 +61,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials
             simulationButton.UnregisterCallback<ClickEvent, ITutorialsView>(SwitchToView);
             statisticsButton.UnregisterCallback<ClickEvent, ITutorialsView>(SwitchToView);
             
-            mainMenuButton.UnregisterCallback<ClickEvent>(OnMainMenuButtonClick);
+            mainMenuButton.clicked -= ApplicationManager.SwitchToMainMenu;
             
             foreach (ITutorialsView view in allViews)
             {
@@ -105,8 +106,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
         }
-        private void OnMainMenuButtonClick(ClickEvent evt) => ApplicationManager.SwitchToMainMenu();
-
+        
         private void LoadPreviousScene()
         {
             if (!PlayerPrefs.HasKey("PreviousScene"))

@@ -26,7 +26,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             LoginScreenSelected += ToggleScreens;
             PrivacyPolicyIsOpen += ShowPrivacyPolicy;
-            quitButton.clicked += ApplicationManager.AskToQuit;
+            quitButton.clicked +=  QuitButtonClicked;
             loginView.SubscribeToEvents();
             registerView.SubscribeToEvents();
             dsgvoView.SubscribeToEvents();
@@ -34,7 +34,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
         public override void UnsubscribeFromEvents()
         {
-            quitButton.clicked -= ApplicationManager.AskToQuit;
+            quitButton.clicked -=  QuitButtonClicked;
             loginView.UnsubscribeFromEvents();
             registerView.UnsubscribeFromEvents();
             dsgvoView.UnsubscribeFromEvents();
@@ -77,6 +77,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             registerView.RootElement.SetIsVisible(!showPrivacyPolicy);
             dsgvoView.RootElement.SetIsVisible(showPrivacyPolicy);
+        }
+        
+        private void QuitButtonClicked() {
+            ApplicationManager.AskToQuit(RootElement);
         }
     }
 }
