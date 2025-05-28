@@ -5,6 +5,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Helper
     public interface IUIView
     {
         VisualElement RootElement { get; }
+        void SetupVisualElements(VisualElement rootElement);
         void SubscribeToEvents();
         void UnsubscribeFromEvents();
 

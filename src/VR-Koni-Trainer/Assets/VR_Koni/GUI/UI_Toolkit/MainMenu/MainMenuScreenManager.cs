@@ -135,7 +135,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             
             startVRButton.clicked += EnterVR;
             logoutButton.clicked += Logout;
-            quitButton.clicked += ApplicationManager.AskToQuit;
+            quitButton.clicked += QuitButtonClicked;
 
             foreach (IMainMenuView view in allViews)
             {
@@ -155,7 +155,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             
             startVRButton.clicked -= EnterVR;
             logoutButton.clicked -= Logout;
-            quitButton.clicked -= ApplicationManager.AskToQuit;
+            quitButton.clicked -= QuitButtonClicked;
 
             foreach (IMainMenuView view in allViews)
             {
@@ -186,8 +186,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private void EnterVR()
         {
             //TODO: Rework to get translation per key value pair
-
-            PopupScreenManager.Show(headerLocalized: popupHeaderEnterVRLocalized,
+            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderEnterVRLocalized,
                                     descriptionLocalized: popupDescriptionEnterVRLocalized,
                                     leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
                                     actionLeft: null,
@@ -201,7 +200,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
 
         private void Logout()
         {
-            PopupScreenManager.Show(headerLocalized: popupHeaderLogOutLocalized,
+            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderLogOutLocalized,
                                     descriptionLocalized: popupDescriptionLogOutLocalized,
                                     leftButtonTextLocalized: popupLeftButtonTextLogOutLocalized,
                                     actionLeft: null,
@@ -210,6 +209,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
                                     //invert the colors because in this case, logging out is the "red" action
                                     leftButtonColor:PopupScreenManager.defaultRightButtonColor,
                                     rightButtonColor:PopupScreenManager.defaultLeftButtonColor);
+        }
+        
+        private void QuitButtonClicked() {
+            ApplicationManager.AskToQuit(RootElement);
         }
 
         /// <summary>

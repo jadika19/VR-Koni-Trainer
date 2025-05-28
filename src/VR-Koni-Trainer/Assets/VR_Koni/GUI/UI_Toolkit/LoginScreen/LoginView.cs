@@ -145,7 +145,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private void GuestLogin()
         {
             //TODO: Rework to get translation per key value pair
-            PopupScreenManager.Show(headerLocalized:popupHeaderLocalized,
+            PopupScreenManager.Instance.Show(headerLocalized:popupHeaderLocalized,
                                     descriptionLocalized:popupDescriptionLocalized,
                                     rightButtonTextLocalized:popupLeftButtonText, 
                                     actionRight:() =>

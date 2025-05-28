@@ -68,7 +68,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         
         private void ShowConfirmationPopup()
         {
-            PopupScreenManager.Show(
+            PopupScreenManager.Instance.Show(
                                     headerLocalized: popupHeaderLocalized,
                                     descriptionLocalized: popupDescriptionLocalized,
                                     leftButtonTextLocalized: popupLeftButtonText,
