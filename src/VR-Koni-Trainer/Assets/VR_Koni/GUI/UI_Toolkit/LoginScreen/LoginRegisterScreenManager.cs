@@ -19,6 +19,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             registerView.SetupVisualElements(rootElement.Q("RegisterView")); 
             dsgvoView.SetupVisualElements(rootElement.Q("DsgvoView"));
             quitButton = rootElement.Q<Button>("QuitButton");
+            quitButton.focusable = false;
             SwitchToLoginView();
         }
 
@@ -50,12 +51,14 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
         private void SwitchToLoginView()
         {
+            loginView.ClearAll();
             registerView.RootElement.SetIsVisible(false);
             loginView.RootElement.SetIsVisible(true);
         }
 
         private void SwitchToRegisterView()
         {
+            registerView.ClearAll();
             registerView.RootElement.SetIsVisible(true);
             loginView.RootElement.SetIsVisible(false);
         }

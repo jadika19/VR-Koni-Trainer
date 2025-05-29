@@ -114,7 +114,6 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells["F1"].Value = "Contact Time";
             statsSheet.Cells["G1"].Value = "Operation Time";
             statsSheet.Cells["H1"].Value = "Mass Volume";
-            statsSheet.Cells["I1"].Value = "Number of Cuts";
         }
 
         private static void PopulateStatsData(ExcelWorksheet statsSheet, List<Surgery> surgeries)
@@ -129,15 +128,14 @@ namespace VR_Koni.UserData.Export
 
         private static void AddSurgeryRow(ExcelWorksheet statsSheet, Surgery surgery, int row)
         {
-            statsSheet.Cells[$"A{row}"].Value = surgery.SurgeryId;
+            statsSheet.Cells[$"A{row}"].Value = surgery.Id;
             statsSheet.Cells[$"B{row}"].Value = surgery.Username ?? "N/A";
-            statsSheet.Cells[$"C{row}"].Value = surgery.OperationDate.ToString("dd.MM.yyyy HH:mm:ss");
+            statsSheet.Cells[$"C{row}"].Value = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm:ss");
             statsSheet.Cells[$"D{row}"].Value = surgery.MaxDepthInMM;
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTime).ToString(@"hh\:mm\:ss");
-            statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.OperationTime).ToString(@"hh\:mm\:ss");
+            statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTime).ToString(@"hh\:mm\:ss");
             statsSheet.Cells[$"H{row}"].Value = surgery.Volume;
-            statsSheet.Cells[$"I{row}"].Value = surgery.NumOfCuts;
         }
 
         private static void GenerateGraphWorksheet(ExcelPackage excel, int localUniqueId, List<Surgery> surgeries)
@@ -223,12 +221,12 @@ namespace VR_Koni.UserData.Export
             int dataRow,
             List<Tuple<float, float>> cuttingData)
         {
-            ExcelChart chart = graphSheet.Drawings.AddChart($"Chart_Surgery_{surgery.SurgeryId}", eChartType.Line);
+            ExcelChart chart = graphSheet.Drawings.AddChart($"Chart_Surgery_{surgery.Id}", eChartType.Line);
             chart.SetPosition(dataRow, 0, 4, 5);
             chart.SetSize(900, 700);
             chart.XAxis.Title.Text = "Time(seconds)";
             chart.YAxis.Title.Text = "Depth(mm)";
-            chart.Title.Text = $"Depth v/s Time for SurgeryID: {surgery.SurgeryId}";
+            chart.Title.Text = $"Depth v/s Time for SurgeryID: {surgery.Id}";
             chart.Font.Italic = true;
             chart.XAxis.LabelPosition = eTickLabelPosition.Low;
 
@@ -236,7 +234,7 @@ namespace VR_Koni.UserData.Export
                                                       graphSheet.Cells[dataRow + 1, 2, dataRow + cuttingData.Count, 2],
                                                       graphSheet.Cells[dataRow + 1, 1, dataRow + cuttingData.Count, 1]
                                                      );
-            series.Header = $"Depth(mm) for Surgery {surgery.SurgeryId}";
+            series.Header = $"Depth(mm) for Surgery {surgery.Id}";
 
             return chart;
         }
@@ -253,7 +251,7 @@ namespace VR_Koni.UserData.Export
                 if (File.Exists(path))
                 {
                     ExcelPicture picture = graphSheet.Drawings.AddPicture(
-                                                                          $"Image_Surgery_{surgery.SurgeryId}_{Path.GetFileNameWithoutExtension(path)}",
+                                                                          $"Image_Surgery_{surgery.Id}_{Path.GetFileNameWithoutExtension(path)}",
                                                                           new FileInfo(path));
 
                     picture.SetPosition(dataRow, yOffSet, 19, 0);
@@ -276,7 +274,7 @@ namespace VR_Koni.UserData.Export
                                                                   graphSheet.Cells[dataRow + 1, 1,
                                                                                    dataRow + cuttingData.Count, 1]
                                                                  );
-            masterSeries.Header = $"Surgery {surgery.SurgeryId}";
+            masterSeries.Header = $"Surgery {surgery.Id}";
         }
 
         private static int CalculateNextDataRow(int currentDataRow, int dataCount)
@@ -512,7 +510,6 @@ namespace VR_Koni.UserData.Export
                 row.AppendChild(AddCellWithText("volume"));
                 row.AppendChild(AddCellWithText("operationtime"));
                 row.AppendChild(AddCellWithText("operationdate"));
-                row.AppendChild(AddCellWithText("numofcuts"));
 
                 sheetData.AppendChild(row);
 

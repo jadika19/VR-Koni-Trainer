@@ -15,7 +15,7 @@ namespace VR_Koni.UserData.Export
             Directory.CreateDirectory(exportDirectory);
 
             Dictionary<string, string> nameMap = ExportUtils.CreateEmojis(surgeries);
-            string data = Surgery.SQLHeader() + "\n";
+            string data = Surgery.SQL_SELECT_HEADER + "\n";
             data += string.Join("\n", surgeries.Select(x => x.ToCSV(nameMap[x.Username])));
 
             using (StreamWriter outputFile = new StreamWriter(Path.Combine(exportDirectory, filename + ".csv")))

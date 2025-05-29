@@ -54,13 +54,13 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 entry.AddToClassList("clickable-entry"); // Style für hover etc. (optional)
 
                 // Date column
-                Label dateField = new(surgery.OperationDate.ToString("dd.MM.yyyy"));
+                Label dateField = new(surgery.Timestamp.ToString("dd.MM.yyyy"));
                 dateField.style.width = new StyleLength(150);
                 dateField.name = "DateField";
                 dateField.AddToClassList("table-entry");
 
                 // Time column
-                Label timeField = new(surgery.OperationDate.ToString("HH:mm:ss"));
+                Label timeField = new(surgery.Timestamp.ToString("HH:mm:ss"));
                 timeField.style.width = new StyleLength(75);
                 timeField.name = "TimeField";
                 timeField.AddToClassList("table-entry");
