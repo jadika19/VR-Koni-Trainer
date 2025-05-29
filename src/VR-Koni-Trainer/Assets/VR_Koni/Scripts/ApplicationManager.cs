@@ -103,7 +103,7 @@ namespace VR_Koni
                                     rightButtonTextLocalized: popupRightButtonTextQuitLocalized,
                                     actionRight: () =>
                                     {
-                                        DataManager.Instance.Shutdown();
+                                        DataManager.Instance.LogOutUser();
 #if UNITY_EDITOR
                                         //If the application is running in the Unity Editor, exit play mode.
                                         EditorApplication.isPlaying = false;

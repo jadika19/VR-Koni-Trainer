@@ -2,18 +2,18 @@
     <Style src="../LoginScreen/LoginRegisterScreenStyle.uss" />
     <ui:VisualElement name="Content" class="Content">
         <ui:Label name="ErrorLabel" />
-        <ui:TextField label="Benutzername" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field">
+        <ui:TextField label="Benutzername" tabindex="1" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="LoginRegisterViewUsernameTextfieldLabelText"/>
             </Bindings>
         </ui:TextField>
-        <ui:TextField label="Password" tabindex="1" name="PasswordTextField" tooltip="Password eingeben" class="main-content-password-field">
+        <ui:TextField label="Password" tabindex="2" name="PasswordTextField" tooltip="Password eingeben" class="main-content-password-field">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="LoginRegisterViewPasswordTextfieldLabelText"/>
             </Bindings>
             <ui:Button name="TogglePasswordVisibilityButton" tabindex="2" class="icon eye-icon" />
         </ui:TextField>
-        <ui:TextField label="Passwort wiederholen" tabindex="2" name="PasswordRepeatTextField" tooltip="Passwort wiederholen" class="main-content-password-field">
+        <ui:TextField label="Passwort wiederholen" tabindex="0" name="PasswordRepeatTextField" tooltip="Passwort wiederholen" class="main-content-password-field">
             <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="RegisterViewPasswordRepeatTextfieldLabelText"/>
             <ui:Button name="TogglePasswordRepeatVisibilityButton" tabindex="4" class="icon eye-icon" />
         </ui:TextField>

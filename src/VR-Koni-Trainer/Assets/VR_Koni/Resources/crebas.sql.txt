@@ -6,18 +6,17 @@ PRAGMA FOREIGN_KEYS = ON;
 -- Drop Tables
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS surgery;
-DROP TABLE IF EXISTS tutorial_progress;
 
 CREATE TABLE IF NOT EXISTS user (
-    username    VARCHAR(512)    PRIMARY KEY,
-    password    VARCHAR(512)    NOT NULL,
-    privilege   INTEGER         DEFAULT 0, -- 0: guest / 1: user / 2: admin
-    has_seen_overlay  BOOLEAN   DEFAULT 0 -- 0: not seen / 1: seen
+    username            VARCHAR(256)    PRIMARY KEY,
+    password            VARCHAR(256)    NOT NULL,
+    privilege           INTEGER         DEFAULT 0, -- 0: guest / 1: user / 2: admin
+    tutorial_progress   Integer         DEFAULT 0 
 );
 
 -- Create Table User Preferences
 CREATE TABLE IF NOT EXISTS user_preferences (
-    username    VARCHAR(512)    PRIMARY KEY, 
+    username    VARCHAR(256)    PRIMARY KEY, 
     language    VARCHAR(50)     DEFAULT 'en', 
     volume      REAL            DEFAULT 1.0, 
     is_left_handed BOOLEAN      DEFAULT 0,
@@ -29,35 +28,20 @@ CREATE TABLE IF NOT EXISTS user_preferences (
 );
 
 CREATE TABLE IF NOT EXISTS surgery (
-    surgeryid       INTEGER         PRIMARY KEY,
-    username        VARCHAR(512)    NOT NULL,
-    operationdate   DATETIME        NOT NULL,
-    depth           REAL            NOT NULL,
-    lletz           INTEGER         NOT NULL,
-    contacttime     REAL            NOT NULL,
-    operationtime   REAL            NOT NULL,
-    volume          REAL            NOT NULL,
-    numofcuts       INTEGER         NOT NULL,
-    depthdata       BLOB            NOT NULL,
-    imagefront      VARCHAR(512),
-    imageprofile    VARCHAR(512),
-    failureReasons  BLOB, 
-    surgeryRecordingID INTEGER,
-    CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
-);
-
--- Each User will get an entry in this table, tutorial is the serialized class Tutorial, tutorial_platform_type will be either VR or 2D to differentiate the tutorial platforms
-CREATE TABLE IF NOT EXISTS tutorial_progress (
-    username                                   VARCHAR(512)    NOT NULL,
-    tutorial_platform_type                     VARCHAR(50)     NOT NULL,
-    last_attempt_completed_unit_id             INTEGER                 ,
-    last_attempt_completed_units               VARCHAR(512)            ,
-    last_attempt_completed_lesson_id           INTEGER                 ,
-    last_attempt_completed_lessons             VARCHAR(512)            ,
-    last_attempt_access_time                   DATETIME                ,
-    tutorial                                   TEXT                    ,
-    PRIMARY KEY (username, tutorial_platform_type, last_attempt_access_time)                     ,
-    CONSTRAINT fk_user_progress FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
+    id                  INTEGER         PRIMARY KEY AUTOINCREMENT,
+    username            VARCHAR(256)    NOT NULL,
+    timestamp           DATETIME        NOT NULL,
+    max_depth           REAL,
+    lletz               INTEGER,
+    contact_time        REAL,
+    sling_on_time       REAL,
+    volume              REAL,
+    data                BLOB,
+    failure_reason      BLOB            NOT NULL,
+    game_over_reason    INTEGER,
+    sling_id            INTEGER         DEFAULT 1,
+    finding_id          INTEGER         DEFAULT 1,
+    CONSTRAINT fk_user  FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
 -- add admin accounts

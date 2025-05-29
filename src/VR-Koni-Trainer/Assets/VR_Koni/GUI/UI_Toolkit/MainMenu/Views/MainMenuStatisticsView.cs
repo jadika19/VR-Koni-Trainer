@@ -123,7 +123,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             surgeryDetailsSubView.ResetViewSelections();
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
-            statisticsDetailTimestampLabel.text = surgery.OperationDate.ToString("dd.MM.yyyy HH:mm");
+            statisticsDetailTimestampLabel.text = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm");
             statisticsDetailTimestampLabel.AddToClassList("selected");
             
             lastSelectedStatisticsViewButton?.RemoveFromClassList("selected");
