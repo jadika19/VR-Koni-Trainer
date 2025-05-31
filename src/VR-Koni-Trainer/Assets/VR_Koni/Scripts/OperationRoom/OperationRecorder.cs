@@ -1,99 +1,84 @@
 using System;
-using System.Security.Cryptography;
 using UnityEngine;
-using VR_Koni.Cutting;
 using VR_Koni.UserData;
 
 namespace VR_Koni.OperationRoom
 {
     public class OperationRecorder : MonoBehaviour
     {
-        [SerializeField] private ToolBehaviour tool;
+        // Serialized Fields
+        [SerializeField] private ToolBehaviour toolBehaviour;
 
+        // Events
         public event Action<SurgeryRecording> OnOperationDone;
 
-
+        // Private Fields
         private SurgeryRecording currentSurgery;
-        private bool lastToolState = false;
-        public bool operationFinished = false;
+        private bool lastToolState;
+        
+        // Public Fields
+        public bool operationFinished;
 
         private void Start()
         {
+            GameManager.Instance.RegisterNewOperationRecorder(this);
 
-            GameManager gameManager = GetComponent<GameManager>();
-            if(gameManager == null)
-            {
-                GameObject[] list = GameObject.FindGameObjectsWithTag("GameController");
-                foreach(GameObject item in list)
-                {
-                    if (item.TryGetComponent<GameManager>(out gameManager)) break;
-                }
-            }
-            gameManager.RegisterNewOperationRecorder(this);
-
-
-            tool.OnPointPositionsUpdateDone += OnToolPositionUpdate;
-            DataManager dataManager = DataManager.Instance;
-            if (dataManager.CurrentUser == null)
-            {
-                dataManager.LogInDebugUser();
-            }
-            byte[] b = new byte[4];
-
+            if (DataManager.Instance.CurrentUser == null)
+                DataManager.Instance.LogInDebugUser();
         }
 
+        private void Update()
+        {
+            OnToolPositionUpdate();
+        }
 
         private void OnToolPositionUpdate()
         {
-            if (!operationFinished)
-            {
-                if (lastToolState != tool.Active)
-                {
-                    ToolStateSwitch();
-                }
-                if (!operationFinished && tool.Active)
-                {
-                    currentSurgery.RecordFrame(tool);
-                }
-                lastToolState = tool.Active;
-            }
+            if (operationFinished) return;
+
+            if (lastToolState != toolBehaviour.Active)
+                HandleToolStateSwitch();
+
+            if (toolBehaviour.Active && toolBehaviour.Inside)
+                currentSurgery.RecordFrame();
+
+            lastToolState = toolBehaviour.Active;
             
             ValidateGripCollision();
         }
         
         private void ValidateGripCollision()
         {
-            if (tool.OnGripKoniColliding())
+            if (toolBehaviour.OnGripKoniColliding())
             {
                 AddGameOverReasonToSurgery(3);
             }
         }
         
-        private void ToolStateSwitch()
+        private void HandleToolStateSwitch()
         {
             Debug.Log("Tool State Switch");
-            if (tool.Active)
+
+            if (toolBehaviour.Active)
             {
-                currentSurgery ??= new SurgeryRecording(this); 
+                currentSurgery ??= new SurgeryRecording(); 
                 currentSurgery.StartTimer();
-                //DataManager.Instance.OperationStart();
-                if (tool.Inside)
-                {
+
+                if (toolBehaviour.Inside)
                     AddGameOverReasonToSurgery(4);
-                }
             }
             else if (currentSurgery.AtLeastOneInside)
             {
                 Debug.Log("Turned Off");
                 if (currentSurgery.AtLeastOneInside)
                 {
-                    if (tool.Inside)
+                    if (toolBehaviour.Inside)
                     {
                         AddGameOverReasonToSurgery(5);
                     }
-                    currentSurgery.CaclulateDeepestPoint();
                     EndOperation();
                 }
+                
                 operationFinished = true;
             }
         }
@@ -137,7 +122,7 @@ namespace VR_Koni.OperationRoom
         /// <param name="reason">integer key of GameOverReason</param>
         public void AddGameOverReasonToSurgery(int reason)
         {
-            currentSurgery ??= new SurgeryRecording(this);
+            currentSurgery ??= new SurgeryRecording();
             currentSurgery.AddGameOverReason(reason);
         }
     }

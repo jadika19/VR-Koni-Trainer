@@ -166,9 +166,9 @@ namespace VR_Koni.UserData
             MaxDepthInMM = MaxDepth * 1000f;
             SlingOnTime = recording.SurgeryTime;
             Volume = recording.Volume;
-            if (recording.FirstInsideFrame != null && recording.LastInsideFrame != null)
+            if (recording.FrameData.First() != null && recording.FrameData.Last() != null)
             {
-                ContactTime = (recording.LastInsideFrame.Timestamp - recording.FirstInsideFrame.Timestamp) / 1000f;
+                ContactTime = (recording.FrameData.Last().Timestamp - recording.FrameData.First().Timestamp) / 1000f;
             }
             else
             {

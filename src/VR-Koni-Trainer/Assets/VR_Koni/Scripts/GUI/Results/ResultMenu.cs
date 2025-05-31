@@ -43,10 +43,8 @@ namespace VR_Koni.GUI.Results
             ShowMenu();
             resultsLose.HideMenu(true);
             resultsVictory.ShowMenu();
-            surgeryRecording.OnCalculationDone += DisplaySurgeryData;
         }
-
-        private void DisplaySurgeryData(SurgeryRecording surgeryRecording) { }
+        
         private void DisplayCutout(SurgeryRecording surgeryRecording) { }
 
         private void OnEnable()
