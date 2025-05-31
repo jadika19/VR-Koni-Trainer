@@ -1,5 +1,4 @@
 using System;
-using Unity.XR.CoreUtils;
 using UnityEngine;
 using VR_Koni.UserData;
 
@@ -10,10 +9,8 @@ namespace VR_Koni.OperationRoom
         void Start()
         {
             GameObject[] PatientArray = Array.Empty<GameObject>();
-            GameObject[] PlayerArray = Array.Empty<GameObject>();
 
             PatientArray = GameObject.FindGameObjectsWithTag("Patient");
-            PlayerArray = GameObject.FindGameObjectsWithTag("Player");
 
             foreach (GameObject patient in PatientArray)
             {
@@ -23,19 +20,6 @@ namespace VR_Koni.OperationRoom
                 patient.transform.position = new Vector3(patient.transform.position.x,
                                                          yTransition,
                                                          patient.transform.position.z);
-            }
-
-            foreach (GameObject player in PlayerArray)
-            {
-                GameObject cameraOffset = player.GetNamedChild("Camera Offset");
-                XROrigin xrOrigin = player.GetComponent<XROrigin>();
-
-                cameraOffset.transform.position = new Vector3(cameraOffset.transform.position.x,
-                                                              cameraOffset.transform.position.y + 
-                                                              DataManager.Instance.CurrentUser.Preferences.PersonHeight,
-                                                              cameraOffset.transform.position.z);
-                
-                xrOrigin.CameraYOffset += DataManager.Instance.CurrentUser.Preferences.PersonHeight;
             }
         }
     }
