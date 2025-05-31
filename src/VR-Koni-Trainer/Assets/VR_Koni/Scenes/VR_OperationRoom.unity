@@ -1273,6 +1273,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1178791450436251564, guid: 7138dd309bec341489bb9b0217278824,
+        type: 3}
+      propertyPath: m_RequestedTrackingOriginMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503725, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_Name
@@ -5403,7 +5408,7 @@ PrefabInstance:
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}

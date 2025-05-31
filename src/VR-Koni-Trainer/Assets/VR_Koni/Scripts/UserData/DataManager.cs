@@ -307,10 +307,10 @@ namespace VR_Koni.UserData
                 const string UPSERT_QUERY = @"
                     INSERT INTO user_preferences (
                         username, language, volume, is_left_handed,
-                        mirror_movement_controls, patient_height, person_height, magnifier_zoom
+                        mirror_movement_controls, patient_height, magnifier_zoom
                     ) VALUES (
                         @username, @language, @volume, @is_left_handed,
-                        @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom
+                        @mirror_movement_controls, @patient_height, @magnifier_zoom
                     )
                     ON CONFLICT(username) DO UPDATE SET
                         language = excluded.language,
@@ -318,7 +318,6 @@ namespace VR_Koni.UserData
                         is_left_handed = excluded.is_left_handed,
                         mirror_movement_controls = excluded.mirror_movement_controls,
                         patient_height = excluded.patient_height,
-                        person_height = excluded.person_height,
                         magnifier_zoom = excluded.magnifier_zoom;
                 ";
 
@@ -330,7 +329,6 @@ namespace VR_Koni.UserData
                     ["@is_left_handed"] = CurrentUser.Preferences.IsLeftHanded,
                     ["@mirror_movement_controls"] = CurrentUser.Preferences.MirrorMovementControls,
                     ["@patient_height"] = CurrentUser.Preferences.PatientHeight,
-                    ["@person_height"] = CurrentUser.Preferences.PersonHeight,
                     ["@magnifier_zoom"] = CurrentUser.Preferences.MagnifierZoom
                 };
 
