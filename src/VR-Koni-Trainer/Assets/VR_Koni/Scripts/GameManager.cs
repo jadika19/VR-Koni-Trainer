@@ -11,6 +11,12 @@ namespace VR_Koni
     /// </summary>
     public class GameManager : MonoBehaviour
     {
+        [SerializeField] private ToolBehaviour toolBehaviour;
+        
+        public static GameManager Instance;
+        public static GameState CurrentGameState; 
+        public static event Action<GameState> OnGameStateChanged;
+        
         public enum GameState
         {
             SelectScreen,
@@ -18,21 +24,16 @@ namespace VR_Koni
             Victory,
             Loose
         }
-
-        private static GameManager instance;
-
-        public static GameState CurrentGameState;
-        public static event Action<GameState> OnGameStateChanged;
-
+        
         private void Awake()
         {
-            if (instance)
+            if (Instance)
             {
                 DestroyImmediate(this);
                 return;
             }
 
-            instance = this;
+            Instance = this;
         }
 
         private void OnEnable()
@@ -45,10 +46,10 @@ namespace VR_Koni
 
             _ = DataManager.Instance; // Creates singleton
         }
+        
         public void RegisterNewOperationRecorder(OperationRecorder operationRecorder)
         {
             operationRecorder.OnOperationDone += OperationDone;
-
         }
 
         private void OperationDone(SurgeryRecording surgeryRecording)
@@ -59,7 +60,6 @@ namespace VR_Koni
 
         private void OnDisable()
         {
-
             Timer.OnTimeChange -= ReceiveCuttingTime;
         }
 
@@ -85,7 +85,12 @@ namespace VR_Koni
         {
             //TODO: Check if game state is properly reset (not only the scene)
             UpdateGameState(GameState.Operation);
-            instance.StartCoroutine(SceneHelper.ReloadScene("VR_OperationRoom"));
+            Instance.StartCoroutine(SceneHelper.ReloadScene("VR_OperationRoom"));
+        }
+
+        public ToolBehaviour GetToolBehaviour()
+        {
+            return toolBehaviour;
         }
     }
 }

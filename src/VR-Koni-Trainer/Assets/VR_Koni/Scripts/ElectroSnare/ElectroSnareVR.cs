@@ -516,11 +516,11 @@ namespace VR_Koni.ElectroSnare
 
         private void TriggerHapticFeedbackOnSelectedController()
         {
-            if (interactor != null)
-            {
-                HapticImpulsePlayer interactorHapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
-                interactorHapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
-            }
+            if (interactor == null)
+                return;
+            
+            HapticImpulsePlayer interactorHapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
+            interactorHapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
         }
 
         private void OnEnable()
