@@ -30,7 +30,6 @@ namespace VR_Koni
 
         public static void SwitchToLoginRegister()
         {
-            DataManager.Instance.LogOutUser();
             Destroy(GameObject.Find("PlayerVariant")); // Remove duplicate PlayerVariant
             instance.StartCoroutine(SceneHelper.LoadScene("UI_LoginRegister", LoadSceneMode.Single));
         }
@@ -103,7 +102,6 @@ namespace VR_Koni
                                     rightButtonTextLocalized: popupRightButtonTextQuitLocalized,
                                     actionRight: () =>
                                     {
-                                        DataManager.Instance.LogOutUser();
 #if UNITY_EDITOR
                                         //If the application is running in the Unity Editor, exit play mode.
                                         EditorApplication.isPlaying = false;

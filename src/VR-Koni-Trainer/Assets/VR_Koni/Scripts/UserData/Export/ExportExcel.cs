@@ -20,7 +20,7 @@ namespace VR_Koni.UserData.Export
     {
         private const int WORK_SHEET_LIMIT = 200;
 
-        public static string CreateExcelFileForAllUsers(
+        public static void CreateExcelFileForAllUsers(
             List<List<Surgery>> groupedSurgeries,
             string exportDirectory = "C:/Koni_Exports")
         {
@@ -33,17 +33,15 @@ namespace VR_Koni.UserData.Export
                 Dictionary<int, List<Surgery>> userMapping = CreateUserMapping(groupedSurgeries);
                 if (!ValidateWorksheetLimit(userMapping))
                 {
-                    return null;
+                    return;
                 }
                 using ExcelPackage excel = new();
                 ProcessUserData(excel, userMapping);
                 SaveExcelFile(excel, filePath);
-                return filePath;
             }
             catch (Exception ex)
             {
                 HandleExportError(ex);
-                return default;
             }
         }
 
@@ -405,9 +403,9 @@ namespace VR_Koni.UserData.Export
 
             Debug.Log($"Selected file path: {filePath}");
 
-            List<Surgery> flattenedSurgeries = Surgery.ExtractSurgeryFromDatabase(filePath);
-            List<List<Surgery>> surgeriesGrouped = DataManager.Instance.GetSurgeriesGroupedByUser(flattenedSurgeries);
-            Debug.Log($"Total {surgeriesGrouped?.Count} grouped surgeries are present.");
+            // ! GetSurgeriesGroupedByUser
+            List<List<Surgery>> surgeriesGrouped = DataManager.Instance.GetAllSurgeriesGroupedByUsername();
+            //Debug.Log($"Total {surgeriesGrouped?.Count} grouped surgeries are present.");
 
 #endregion
 
@@ -420,7 +418,8 @@ namespace VR_Koni.UserData.Export
                 return;
             }
 
-            ExportExcel.CreateExcelFileForAllUsers(groupedSurgeries: surgeriesGrouped,
+            // ! GetSurgeriesGroupedByUser
+            CreateExcelFileForAllUsers(groupedSurgeries: surgeriesGrouped,
                                                    exportDirectory: folderPath);
 
             Debug.Log($"Data successfully exported to: {folderPath}");

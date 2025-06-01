@@ -129,7 +129,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 return;
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredVolume = AudioListener.volume;
-            DataManager.Instance.WriteOrUpdateUserPreferences();
+            DataManager.Instance.WriteCurrentUserPreferences();
         }
 
         private void VolumeSliderMouseDown(MouseDownEvent _) => volumeTestPlayer.Play();
@@ -149,7 +149,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 return;
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredLanguage = culture.Identifier.Code;
-            DataManager.Instance.WriteOrUpdateUserPreferences();
+            DataManager.Instance.WriteCurrentUserPreferences();
         }
         
         private void HandednessButtonClicked(bool isLeftHanded)
@@ -171,7 +171,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 return;
             }
             
-            DataManager.Instance.WriteOrUpdateUserPreferences();
+            DataManager.Instance.WriteCurrentUserPreferences();
         }
 
         private void UpdateHandednessUI(bool isLeftHanded)
@@ -201,7 +201,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 return;
             }
 
-            DataManager.Instance.WriteOrUpdateUserPreferences();
+            DataManager.Instance.WriteCurrentUserPreferences();
         }
         
         private void EnterHeadsetCalibrationVR()

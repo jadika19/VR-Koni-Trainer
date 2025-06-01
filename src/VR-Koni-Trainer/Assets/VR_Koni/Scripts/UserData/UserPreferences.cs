@@ -11,7 +11,23 @@ namespace VR_Koni.UserData {
         public bool IsLeftHanded;
         public bool MirrorMovementControls;
         public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, magnifier_zoom";
-
+        public const string UPSERT_QUERY = @"
+                    INSERT INTO user_preferences (
+                        username, language, volume, is_left_handed,
+                        mirror_movement_controls, patient_height, magnifier_zoom
+                    ) VALUES (
+                        @username, @language, @volume, @is_left_handed,
+                        @mirror_movement_controls, @patient_height, @magnifier_zoom
+                    )
+                    ON CONFLICT(username) DO UPDATE SET
+                        language = excluded.language,
+                        volume = excluded.volume,
+                        is_left_handed = excluded.is_left_handed,
+                        mirror_movement_controls = excluded.mirror_movement_controls,
+                        patient_height = excluded.patient_height,
+                        magnifier_zoom = excluded.magnifier_zoom;
+                ";
+        
         public UserPreferences()
         {
             PreferredVolume = 100.0;
