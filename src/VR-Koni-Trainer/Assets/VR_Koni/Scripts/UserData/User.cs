@@ -20,7 +20,7 @@ namespace VR_Koni.UserData
 
         public UserPrivileges Privileges { get; private set; }
         public string Clearname { get; private set; }
-        public SecureString Username { get; set; } // ! Temp fix for export
+        public SecureString Username { get; private set; }
         public List<Surgery> Surgeries;
 
         /// <summary>

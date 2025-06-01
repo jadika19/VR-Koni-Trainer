@@ -144,7 +144,7 @@ namespace VR_Koni.Magnifier
             currentZoomLevel = newZoomLevel;
 
             DataManager.Instance.CurrentUser.Preferences.MagnifierZoom = (int)currentZoomLevel;
-            DataManager.Instance.WriteOrUpdateUserPreferences();
+            DataManager.Instance.WriteCurrentUserPreferences();
         }
 
         private Matrix4x4 AdjustFovOnMatrix(Matrix4x4 originalMatrix, float newFoV, float aspect)

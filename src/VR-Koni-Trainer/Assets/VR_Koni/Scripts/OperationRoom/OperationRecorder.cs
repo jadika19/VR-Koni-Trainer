@@ -90,7 +90,7 @@ namespace VR_Koni.OperationRoom
 #if DEBUG
             Debug.Log(currentSurgery.ToString());
 #endif
-            DataManager.Instance.SaveNewSurgery(currentSurgery);
+            DataManager.Instance.PostSurgery(currentSurgery);
             OnOperationDone?.Invoke(currentSurgery);
         }
         

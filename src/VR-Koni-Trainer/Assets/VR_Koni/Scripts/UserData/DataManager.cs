@@ -45,8 +45,7 @@ namespace VR_Koni.UserData
                 return instance;
             }
         }
-
-        [CanBeNull]
+        
         public User CurrentUser { get; private set; }
         public Surgery LastSurgery { get; private set; }
         private const string DB_BACKUP_PATH = "_backup";
@@ -55,7 +54,6 @@ namespace VR_Koni.UserData
         private static readonly string dbDirectory = Application.persistentDataPath;
         private static readonly string backupPath = Path.Combine(dbDirectory, DB_BACKUP_PATH);
         private static readonly string surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
-        public event Action<Surgery> OnSurgeryEnded;
 
         private DataManager() { }
         
@@ -74,14 +72,8 @@ namespace VR_Koni.UserData
         }
 
 
-        /// <summary>
-        /// <c>CreateUser</c> creates a new User into the DataBase.
-        /// Returns <see langword="false"/> if the username is already in use.
-        /// </summary>
-        /// <param name="username">Username of the new User</param>
-        /// <param name="password">Password (unencrypted) of the new User</param>
-        /// <returns><see langword="true "/> if a new User is created, <see langword="false"/> if the new User can't be created,
-        /// either due to a DataBase failure or an invalid input.</returns>
+        // TODO: USER_INSERT_QUERY should be moved to the User class
+        // TODO: PREF_INSERT_QUERY should be moved to the UserPreferences class
         public bool CreateUser(string username, string password) {
             using IDbConnection con = OpenConnection();
             try {
@@ -125,15 +117,7 @@ namespace VR_Koni.UserData
                 return false;
             }
         }
-
-        /// <summary>
-        /// <c>LogInUser</c> fetches an existing User from the DataBase.
-        /// If the username or the password aren't correct, <c>LogInUser</c> returns false.
-        /// </summary>
-        /// <param name="clearname">Clearname of the User</param>
-        /// <param name="password">Password (not encrypted) of the User</param>
-        /// <returns>If the username and password (encrypted) match to a DataBase entry, true is returned.
-        /// If the User can't be retrieved from the DataBase, false is returned</returns>
+        
         public bool LogInUser(string clearname, string password) {
             using IDbConnection con = OpenConnection();
 
@@ -147,8 +131,7 @@ namespace VR_Koni.UserData
                 if (userResult.Read()) {
                     SecureString hashedPw = new(userResult.GetString(0), true);
                     User.UserPrivileges privilege = (User.UserPrivileges)userResult.GetInt16(1);
-
-                    // Loads the user preferences for a existing user by username
+                    
                     if (hashedPw.CheckString(password)) {
                         IDataReader preferencesResult = ExecuteQuery(con, $@"
                             SELECT {UserPreferences.SQL_SELECT_HEADER}
@@ -159,7 +142,8 @@ namespace VR_Koni.UserData
                         UserPreferences preferences = preferencesResult.Read() ? new UserPreferences(preferencesResult) : new();
                         CurrentUser = new User(clearname, privilege, preferences);
 
-                        CurrentUser.Surgeries = FetchSurgeriesForUser(CurrentUser).OrderBy(s => s.Timestamp).ToList();
+                        // TODO: Only sort once
+                        CurrentUser.Surgeries = FetchSurgeriesForUser(CurrentUser.Username.Hashed).OrderBy(s => s.Timestamp).ToList();
                         UpdatePreferencesInGame(preferences);
                     }
                     return true;
@@ -171,23 +155,19 @@ namespace VR_Koni.UserData
             return false;
         }
         
-
-
-        /// <summary>
-        /// Updates in-game user preferences, including language and volume settings.
-        /// </summary>
-        /// <param name="preferences">The user preferences containing language and volume settings.</param>
+        
         private void UpdatePreferencesInGame(UserPreferences preferences) {
             Locale currentLocale = Locale.CreateLocale(preferences.PreferredLanguage);
             LocalizationSettings.SelectedLocale = currentLocale;
             AudioListener.volume = (float)preferences.PreferredVolume;
         }
-
-        private List<Surgery> FetchSurgeriesForUser(User user) {
+        
+        
+        private List<Surgery> FetchSurgeriesForUser(string username) {
             string query = $@"
                 SELECT {Surgery.SQL_SELECT_HEADER}
                 FROM surgery
-                WHERE surgery.username = '{user.Username}'
+                WHERE surgery.username = '{username}'
                 ORDER BY timestamp ASC;
             ";
             List<Surgery> surgeryList = new();
@@ -201,69 +181,17 @@ namespace VR_Koni.UserData
 
             return surgeryList;
         }
-
-
-        private List<User> FetchAllUsersNoPW() { // ! remove this
-            List<User> tempUsers = new List<User>();
-            string query = "SELECT username FROM user ORDER BY username";
-            IDbConnection con = OpenConnection();
-            IDataReader result = ExecuteQuery(con, query);
-
-            while (result.Read()) {
-                User tempUser = new User(result.GetString(0), 0);
-                tempUser.Username = new SecureString(result.GetString(0), true); // ! Temp fix
-                tempUsers.Add(tempUser);
-            }
-            con.Close();
-            return tempUsers;
-        }
-
-        /// <summary>
-        /// gets the surgeries from the database but nests it in a List of List of Surgery for better visualization
-        /// and usage during the excel export.
-        /// Main difference from <see cref="GetAllSurgeries"/> is that we leverage LINQ to return a nested list and also
-        /// use <see cref="Surgery.SQLDepthHeader"/> to extract the surgery data including the
-        /// <see cref="Surgery.CuttingData"/>.
-        /// </summary>
-        /// <returns></returns>
-        [CanBeNull]
-        public List<List<Surgery>> GetSurgeriesGroupedByUser(List<Surgery> externalSurgeries = null)
-        {
-            List<List<Surgery>> result = new();
-            List<User> allUsers = FetchAllUsersNoPW();
-
-            foreach (User user in allUsers) {
-                result.Add(FetchSurgeriesForUser(user));
-            }
-            return result;
-
-        }
-
-        /// <summary>
-        /// <c>LogInGuest</c> enters the simulator with a guest-User.
-        /// </summary>
+        
+        
         public void LogInGuest()
         {
-            //TODO: check if username is in DataBase. If so, check that password is valid. If valid return User, if invalid return null
-            // ! why is there a TODO here??? -> is this condition met?
-            if (CurrentUser != null && CurrentUser.IsGuest()) return;
             CurrentUser = User.CreateGuest();
             UpdatePreferencesInGame(CurrentUser?.Preferences);
         }
 
-        /// <summary>
-        /// Creates a debug user if it doesn't exist and logs in with it.
-        /// Username: debug
-        /// Passsword: debug
-        /// </summary>
+
         public void LogInDebugUser()
         {
-
-            if (CurrentUser != null && CurrentUser.Clearname.Equals(DEBUG_USER_NAME))
-            {
-                return;
-            }
-
             if (!LogInUser(DEBUG_USER_NAME, DEBUG_USER_NAME))
             {
                 CreateUser(DEBUG_USER_NAME, DEBUG_USER_NAME);
@@ -271,55 +199,14 @@ namespace VR_Koni.UserData
 
             LogInUser(DEBUG_USER_NAME, DEBUG_USER_NAME);
         }
-
-        /// <summary>
-        /// <c>LogOutUser</c> logs out the currentUser and writes it's (new) data into the Database.
-        /// The data that needs to be written is detected using the "needsUpdate"-flag.
-        /// </summary>
-        public void LogOutUser() {
-            WriteCurrentUser();
-        }
-
-        /// <summary>
-        /// <see cref="WriteCurrentUser"/> writes new data of the User into the DataBase.
-        /// This includes all Surgeries that the user did.
-        /// The data that needs to be written is detected using the <see cref="Surgery.NeedsUpdate"/> flag.
-        /// </summary>
-        /// <returns><see langword="true"/> if update succeeded, <see langword="false"/> otherwise.</returns>
-        /// <exception cref="SqliteException"></exception>
-        public bool WriteCurrentUser() {
-            return WriteOrUpdateUserPreferences();
-        }
-
-        /// <summary>
-        /// <see cref="WriteOrUpdateUserPreferences"/> writes or updates the user preferences in the database.
-        /// If the preference exists, it updates the existing preferences using UPDATE query, else
-        /// it creates a new preference for this user
-        /// </summary>
-        /// <returns><see langword="true"/> if preferences were written or updated successfully, <see langword="false"/> otherwise.</returns>
-        public bool WriteOrUpdateUserPreferences() {
+        
+        // TODO: Dictionary<string, object> move to UserPreferences
+        public bool WriteCurrentUserPreferences() {
             if (CurrentUser == null) return false; // ! TODO Temp fix because for some reason this is part of WriteCurrentUser() which calls this is part of the GameManager::UpdateGameState ... why grrr
 
             try
             {
                 using IDbConnection con = OpenConnection();
-
-                const string UPSERT_QUERY = @"
-                    INSERT INTO user_preferences (
-                        username, language, volume, is_left_handed,
-                        mirror_movement_controls, patient_height, magnifier_zoom
-                    ) VALUES (
-                        @username, @language, @volume, @is_left_handed,
-                        @mirror_movement_controls, @patient_height, @magnifier_zoom
-                    )
-                    ON CONFLICT(username) DO UPDATE SET
-                        language = excluded.language,
-                        volume = excluded.volume,
-                        is_left_handed = excluded.is_left_handed,
-                        mirror_movement_controls = excluded.mirror_movement_controls,
-                        patient_height = excluded.patient_height,
-                        magnifier_zoom = excluded.magnifier_zoom;
-                ";
 
                 Dictionary<string, object> parameters = new Dictionary<string, object>
                 {
@@ -333,15 +220,12 @@ namespace VR_Koni.UserData
                 };
 
                 using IDbCommand cmd = con.CreateCommand();
-                cmd.CommandText = UPSERT_QUERY;
+                cmd.CommandText = UserPreferences.UPSERT_QUERY;
                 AddParams(cmd, parameters);
                 cmd.ExecuteNonQuery();
-
-                Debug.Log($"{nameof(WriteOrUpdateUserPreferences)}: Preferences for user {CurrentUser.Clearname} ({CurrentUser.Username}) upserted successfully.");
             }
             catch (Exception ex) when (ex is SqliteException)
             {
-                Debug.LogError($"{nameof(WriteOrUpdateUserPreferences)}: Error upserting preferences for {CurrentUser.Username}: {ex.Message}");
                 return false;
             }
             return true;
@@ -357,7 +241,7 @@ namespace VR_Koni.UserData
             }
         }
 
-
+        // TODO: Remove this method, we load the surgeries at login
         public string FetchCuttingData(int id)
         {
             IDbConnection con = OpenConnection();
@@ -370,82 +254,69 @@ namespace VR_Koni.UserData
             return result.Read() ? result.GetString(0) : string.Empty;
         }
 
-        /// <summary>
-        /// <c>GetAllSurgeries</c> get all Surgeries from the DataBase. This functionality is only available for Users with admin-privileges!
-        /// </summary>
-        /// <returns>Returns List of Surgeries. If none is found, the returned List is empty.
-        /// Calling the function without having admin-privileges returns null</returns>
-        [CanBeNull]
-        public List<Surgery> GetAllSurgeries()
+
+        public List<List<Surgery>> GetAllSurgeriesGroupedByUsername()
         {
-            if (CurrentUser?.Privileges != User.UserPrivileges.Admin) return null;
-            return GetSurgeriesGroupedByUser().SelectMany(x => x).ToList();
-        }
-
-        /// <summary>
-        /// <c>ExportAllStats</c> exports all stats (surgeries) that are stored in the DataBase into a file. This functionality is only available for Users with admin-privileges!
-        /// </summary>
-        /// <param name="path">Path of the desired output-file</param>
-        /// <returns>true if the export succeed, false if not</returns>
-        public bool ExportAllStats(string path = "surgeries")
-        {
-            if (CurrentUser?.Privileges != User.UserPrivileges.Admin)
-                return false;
-
-            List<Surgery> surgeries = GetAllSurgeries();
-
-            ExportExcel.Export(surgeries, path);
-            ExportCSV.Export(surgeries, path);
-
-            Debug.Log($"ExportAllStats({path})");
-
-            return true;
-        }
-
-        private int WriteSurgery(Surgery s) {
+            
+            List<List<Surgery>> allSurgeries = new();
             using IDbConnection con = OpenConnection();
-            try { // ! should not be hardcoded here
-                const string QUERY = @"
-                    INSERT INTO surgery (
-                        username, timestamp, max_depth, lletz, contact_time, sling_on_time,
-                        volume, data, failure_reason
-                    ) VALUES (
-                        @username, @timestamp, @max_depth, @lletz, @contact_time,
-                        @sling_on_time, @volume, @data, @failure_reason
-                    );";
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = $"SELECT DISTINCT username FROM surgery;";
+            IDataReader result = cmd.ExecuteReader();
 
+            while (result.Read())
+            {
+                string username = result.GetString(0);
+                Debug.Log($"Fetched username: {username}");
+                List<Surgery> surgeries = FetchSurgeriesForUser(username);
+                Debug.Log($"Surgeries count for {username}: {surgeries.Count}");
+                allSurgeries.Add(surgeries);
+            }
+            
+            return allSurgeries;
+        }
+        
+        // TODO: Remove Excel Part Redundant, CSV should be called elsewhere
+        public void ExportAllStats(string path = "surgeries")
+        {
+            if (CurrentUser?.Privileges == User.UserPrivileges.Admin)
+            {
+                List<Surgery> surgeries = new();
+
+                using IDbConnection con = OpenConnection();
                 using IDbCommand cmd = con.CreateCommand();
-                cmd.CommandText = QUERY;
+                cmd.CommandText = $"SELECT {Surgery.SQL_SELECT_HEADER} FROM surgery;";
+                IDataReader result = cmd.ExecuteReader();
+                
+                while (result.Read()) {
+                    surgeries.Add(new Surgery(result));
+                }
+                
+                ExportExcel.Export(surgeries, path);
+                ExportCSV.Export(surgeries, path);
+            }
+        }
 
+        public void PostSurgery(SurgeryRecording surgeryRecording) {
+            Surgery s = new (CurrentUser, surgeryRecording);
+
+            if (!CurrentUser.IsGuest()) {
+                using IDbConnection con = OpenConnection();
+                using IDbCommand cmd = con.CreateCommand();
+                cmd.CommandText = Surgery.SQLPostQuery();
+                
                 foreach (IDbDataParameter param in s.GetSqlParameters()) {
                     cmd.Parameters.Add(param);
                 }
-
+                
                 cmd.ExecuteNonQuery();
                 cmd.CommandText = "SELECT last_insert_rowid();";
-                return Convert.ToInt32(cmd.ExecuteScalar());
-            } catch (SqliteException ex) {
-                Debug.LogError(ex.Message);
-                return -1;
+                s.Id = Convert.ToInt32(cmd.ExecuteScalar());
+                SaveSurgeryRecordingToDisc(surgeryRecording, s.Id);
             }
-        }
-
-
-        public void SaveNewSurgery(SurgeryRecording surgeryRecording) {
-            Debug.Log("Saving Surgery ...");
-            Surgery s = new (CurrentUser, surgeryRecording);
-
-            if (CurrentUser != null) {
-                if (!CurrentUser.IsGuest()) {
-                    s.Id = WriteSurgery(s);
-                }
-                CurrentUser.AddSurgery(s);
-            }
-
+            
+            CurrentUser.AddSurgery(s);
             LastSurgery = s;
-            SaveSurgeryRecordingToDisc(surgeryRecording, s.Id);
-            Debug.Log("Surgery Saved in DB");
-            OnSurgeryEnded?.Invoke(s);
         }
 
 
@@ -468,6 +339,7 @@ namespace VR_Koni.UserData
             File.WriteAllText(Path.Combine(path, "gameObjects.json"), toSave.ToString());
         }
 
+        // TODO: Delete, we save the data in the database from now on
         public SurgeryRecording LoadSurgeryRecordingFromDisc(int surgeryID)
         {
             string dataPath = Path.Combine(surgeryDataPath, surgeryID.ToString(), "data.json");

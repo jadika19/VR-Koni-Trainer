@@ -67,7 +67,6 @@ namespace VR_Koni
         {
             OnGameStateChanged?.Invoke(newState);
             CurrentGameState = newState;
-            DataManager.Instance.WriteCurrentUser();
         }
 
         /// <summary>

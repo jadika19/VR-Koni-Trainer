@@ -62,7 +62,7 @@ namespace VR_Koni.GUI.HeightAdjustment
             {
                 case "Patient":
                     DataManager.Instance.CurrentUser.Preferences.PatientHeight += currrentOffset;
-                    DataManager.Instance.WriteOrUpdateUserPreferences();
+                    DataManager.Instance.WriteCurrentUserPreferences();
                     break;
             }
 
