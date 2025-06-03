@@ -37,14 +37,6 @@ namespace VR_Koni.Debugging
         {
             LoginUser();
             StartCoroutine(LoadScenes());
-            DataManager.Instance.OnSurgeryEnded += HandleSurgeryEnded;
-            ToolBehaviour.onCuttingLengthChange += HandleCuttingDepthChange;
-        }
-
-        private void OnDestroy()
-        {
-            DataManager.Instance.OnSurgeryEnded -= HandleSurgeryEnded;
-            ToolBehaviour.onCuttingLengthChange -= HandleCuttingDepthChange;
         }
 
         [Button]
@@ -168,18 +160,6 @@ namespace VR_Koni.Debugging
             yield return SceneManager.LoadSceneAsync("VR_OperationRoom", LoadSceneMode.Additive);
         }
 
-        private void HandleCuttingDepthChange(float depth)
-        {
-            //Debug.Log($"{nameof(HandleCuttingDepthChange)}: Cutting depth: {depth:F4}");
-        }
-
-        private void HandleSurgeryEnded(Surgery surgery)
-        {
-            ToolBehaviour.onCuttingLengthChange -= HandleCuttingDepthChange;
-            Debug.Log(surgery.ContactTime);
-            Debug.Log("Surgery ended");
-        } 
-        
         // ReSharper disable Unity.PerformanceAnalysis
         private IEnumerator DebugSurgeryRoutine()
         {

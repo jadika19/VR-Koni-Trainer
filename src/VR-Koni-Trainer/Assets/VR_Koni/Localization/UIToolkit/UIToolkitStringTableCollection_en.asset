@@ -119,11 +119,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7638516203298816
-    m_Localized: All Statistics
+    m_Localized: Overview
     m_Metadata:
       m_Items: []
   - m_Id: 7639204253704192
-    m_Localized: Graphs
+    m_Localized: Trend
     m_Metadata:
       m_Items: []
   - m_Id: 7640190024196096
@@ -426,6 +426,84 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53642406183034880
     m_Localized: Mirror Movement Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55090723261767680
+    m_Localized: '*This is a simulation tool and not designed as an operational tool.
+      The software is provided as an open-source prototype and is intended solely
+      for testing and evaluation purposes. It is not suitable for production use.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109305676849152
+    m_Localized: Outcome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109508668579840
+    m_Localized: Depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109617397522432
+    m_Localized: Velocity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55110082990432256
+    m_Localized: Deviation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58024059143708672
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58510965505777664
+    m_Localized: LLETZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511065883860992
+    m_Localized: Max depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511250856861696
+    m_Localized: Contact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511364941930496
+    m_Localized: Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076147598594048
+    m_Localized: Surgery took too long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076280444784640
+    m_Localized: Tool was too deep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076444345602048
+    m_Localized: Tool handle was in contact with the donut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076636792852480
+    m_Localized: Tool was turned on inside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077004629118976
+    m_Localized: Tool was still inside, when turned off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077404333707264
+    m_Localized: Tool was dropped inside the cylinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077573993304064
+    m_Localized: Tool was in contact with the cylinder while active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56555828748513280
+    m_Localized: Tool was dropped while active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57414874228056064
+    m_Localized: Wire hits wrong object
     m_Metadata:
       m_Items: []
   references:

@@ -34,7 +34,7 @@ public class CutOutGenerator : MonoBehaviour
 
     private void PreloadCSG()
     {
-        GameObject objectToCut = GameObject.FindGameObjectWithTag("Snare").GetComponent<ToolBehaviour>().OperationObject;
+        GameObject objectToCut = GameObject.FindGameObjectWithTag("Snare").GetComponent<ToolBehaviour>().operationObject;
         csg = MeshCutter3D.ConvertToCSGWithTransform(objectToCut);
     }
 
@@ -47,7 +47,8 @@ public class CutOutGenerator : MonoBehaviour
     {
         try
         {
-            GenerateCutout(surgeryData);
+            if(surgeryData.GameOverReason == 0)
+             GenerateCutout(surgeryData);
         }
         catch (Exception ex)
         {

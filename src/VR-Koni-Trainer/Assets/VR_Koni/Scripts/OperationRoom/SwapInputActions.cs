@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 using VR_Koni.UserData;
 
+/// <summary>
+/// Swaps the InputActions of controllers, if MirrorMovementControls is set
+/// </summary>
 public class SwapInputActions : MonoBehaviour
 {
     [SerializeField] private ControllerInputActionManager rightController;

@@ -112,23 +112,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7638516203298816
-    m_Key: MainMenuStatisticsViewAllStatisticsButtonLabelText
+    m_Key: MainMenuStatisticsViewOverviewButtonLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7639204253704192
-    m_Key: MainMenuStatisticsViewGraphButtonLabelText
+    m_Key: MainMenuStatisticsViewTrendButtonLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7640190024196096
-    m_Key: MainMenuStatisticsViewAllTriesSubViewDateLabelText
+    m_Key: MainMenuStatisticsViewOverviewSubViewDateLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7640265001574400
-    m_Key: MainMenuStatisticsViewAllTriesSubViewTimeLabelText
+    m_Key: MainMenuStatisticsViewOverviewSubViewTimeLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7640331535818752
-    m_Key: MainMenuStatisticsViewAllTriesSubViewMaxDepthLabelText
+    m_Key: MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 7642059362574336
@@ -393,6 +393,82 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 53642406183034880
     m_Key: MainMenuSettingsViewMirrorMovementControlsLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55090723261767680
+    m_Key: MainMenuStatisticsViewOverviewSubViewFooterDisclaimerLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109305676849152
+    m_Key: MainMenuStatisticsSubViewOutcomeButtonLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109508668579840
+    m_Key: MainMenuStatisticsSubViewDepthButtonLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55109617397522432
+    m_Key: MainMenuStatisticsViewVelocityButtonLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55110082990432256
+    m_Key: MainMenuStatisticsViewDeviationButtonLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58024059143708672
+    m_Key: MainMenuStatisticsSubViewDetailsButtonLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58510965505777664
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsLLETZLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511065883860992
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsMaxDepthLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511250856861696
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsContactLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58511364941930496
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsVolumeLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076147598594048
+    m_Key: FailureSurgeryTookTooLong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076280444784640
+    m_Key: FailureToolTooDeep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076444345602048
+    m_Key: FailureToolHandleContactWithDonut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55076636792852480
+    m_Key: FailureToolTurnedOnInside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077004629118976
+    m_Key: FailureToolStillInside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077404333707264
+    m_Key: FailureToolDroppedInside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55077573993304064
+    m_Key: FailureToolContactWithCylinderWhileActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56555828748513280
+    m_Key: FailureToolDroppedWhileActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57414874228056064
+    m_Key: FailureWireHitWrongObject
     m_Metadata:
       m_Items: []
   m_Metadata:

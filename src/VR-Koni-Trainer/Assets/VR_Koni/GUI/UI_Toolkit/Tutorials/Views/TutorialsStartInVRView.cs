@@ -7,7 +7,8 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.Views
 {
     public class TutorialsStartInVRView : ITutorialsView
     {
-        public string ViewNameString { get; } = "StartInVRView";
+        public string ViewNameString => "StartInVRView";
+
         public LocalizedString ViewName => new LocalizedString
         {
             TableReference = "UIToolkitStringTableCollection",

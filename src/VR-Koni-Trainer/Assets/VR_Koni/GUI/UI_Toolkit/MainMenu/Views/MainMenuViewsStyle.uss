@@ -20,13 +20,22 @@
     width: 175px;
 }
 
-
 .unity-button-group {
     flex-direction: row;
 }
 
+#StatisticsDetailTimestampLabel {
+    top: -59px;
+    position: absolute;
+    padding: 9px;
+    border-radius: 14px;
+    left: 250px;
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
 .statistics-toggle-button-group-container {
-    top: -60px;
+    top: -62px;
     flex-direction: row;
     justify-content: space-around;
     margin-left: 200px;

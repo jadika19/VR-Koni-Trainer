@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
@@ -29,7 +30,6 @@ namespace VR_Koni
 
         public static void SwitchToLoginRegister()
         {
-            DataManager.Instance.LogOutUser();
             Destroy(GameObject.Find("PlayerVariant")); // Remove duplicate PlayerVariant
             instance.StartCoroutine(SceneHelper.LoadScene("UI_LoginRegister", LoadSceneMode.Single));
         }
@@ -70,7 +70,7 @@ namespace VR_Koni
 
         public static void StartIEnumerator(IEnumerator coroutine) => instance.StartCoroutine(coroutine);
 
-        public static void AskToQuit()
+        public static void AskToQuit(VisualElement rootElement)
         {
             LocalizedString popupHeaderQuitLocalized = new()
             {
@@ -95,15 +95,13 @@ namespace VR_Koni
                 TableReference = ProjectConstants.UiToolKitLocalizationTableName,
                 TableEntryReference = "MainMenuScreenLogOutPopupRightButtonText"
             };
-
-            PopupScreenManager.Show(headerLocalized: popupHeaderQuitLocalized,
+            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderQuitLocalized,
                                     descriptionLocalized: popupDescriptionQuitLocalized,
                                     leftButtonTextLocalized: popupLeftButtonTextQuitLocalized,
                                     actionLeft: null,
                                     rightButtonTextLocalized: popupRightButtonTextQuitLocalized,
                                     actionRight: () =>
                                     {
-                                        DataManager.Instance.Shutdown();
 #if UNITY_EDITOR
                                         //If the application is running in the Unity Editor, exit play mode.
                                         EditorApplication.isPlaying = false;

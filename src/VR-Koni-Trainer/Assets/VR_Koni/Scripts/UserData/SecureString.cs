@@ -9,6 +9,7 @@ namespace VR_Koni.UserData
     public class SecureString
     {
         private string hashedString;
+        public string Hashed => hashedString;
 
         /// <summary>
         /// Constructor of the class Password.

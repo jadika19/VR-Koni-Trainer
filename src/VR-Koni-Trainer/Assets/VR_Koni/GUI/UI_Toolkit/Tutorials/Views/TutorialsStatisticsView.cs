@@ -7,7 +7,8 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.Views
 {
     public class TutorialsStatisticsView : ITutorialsView
     {
-        public string ViewNameString { get; } = "StatisticsView";
+        public string ViewNameString => "StatisticsView";
+
         public LocalizedString ViewName => new LocalizedString
         {
             TableReference = "UIToolkitStringTableCollection",

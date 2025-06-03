@@ -1,5 +1,4 @@
 using System;
-using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using VR_Koni.UserData;
@@ -30,23 +29,19 @@ namespace VR_Koni.GUI.HeightAdjustment
             foreach (GameObject obj in gameObjectsToMove)
             {
                 Vector3 dirVec = direction == "up" ? Vector3.up : Vector3.down;
-                if (tagToMove == "Player")
-                {
-                    GameObject cameraOffset = obj.GetNamedChild("Camera Offset");
-                    cameraOffset.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
-                }
-                else
+                
+                if (tagToMove == "Patient")
                 {
                     obj.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
                 }
             }
-            
+
             switch (direction)
             {
                 case "up":
                     currrentOffset += (speed * Time.deltaTime * 1);
                     break;
-                    
+
                 case "down":
                     currrentOffset -= (speed * Time.deltaTime * 1);
                     break;
@@ -62,17 +57,12 @@ namespace VR_Koni.GUI.HeightAdjustment
         public void OnPointerUp(PointerEventData eventData)
         {
             isButtonHeld = false;
-            
+
             switch (tagToMove)
             {
-                case "Player":
-                    DataManager.Instance.CurrentUser.Preferences.PersonHeight += currrentOffset;
-                    DataManager.Instance.WriteOrUpdateUserPreferences();
-                    break;
-                
                 case "Patient":
                     DataManager.Instance.CurrentUser.Preferences.PatientHeight += currrentOffset;
-                    DataManager.Instance.WriteOrUpdateUserPreferences();
+                    DataManager.Instance.WriteCurrentUserPreferences();
                     break;
             }
 

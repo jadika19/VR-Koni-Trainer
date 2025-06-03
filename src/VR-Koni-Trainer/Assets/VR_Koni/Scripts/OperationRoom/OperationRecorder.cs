@@ -1,97 +1,129 @@
 using System;
-using System.Security.Cryptography;
 using UnityEngine;
-using VR_Koni.Cutting;
 using VR_Koni.UserData;
 
 namespace VR_Koni.OperationRoom
 {
     public class OperationRecorder : MonoBehaviour
     {
-        [SerializeField] private ToolBehaviour tool;
+        // Serialized Fields
+        [SerializeField] private ToolBehaviour toolBehaviour;
 
+        // Events
         public event Action<SurgeryRecording> OnOperationDone;
 
-
+        // Private Fields
         private SurgeryRecording currentSurgery;
-        private bool lastToolState = false;
-        private bool operationFinished = false;
-        public const string FAILURE_TOOL_STILL_INSIDE = "Tool Still Inside";
+        private bool lastToolState;
+        
+        // Public Fields
+        public bool operationFinished;
 
         private void Start()
         {
+            GameManager.Instance.RegisterNewOperationRecorder(this);
 
-            GameManager gameManager = GetComponent<GameManager>();
-            if(gameManager == null)
-            {
-                GameObject[] list = GameObject.FindGameObjectsWithTag("GameController");
-                foreach(GameObject item in list)
-                {
-                    if (item.TryGetComponent<GameManager>(out gameManager)) break;
-                }
-            }
-            gameManager.RegisterNewOperationRecorder(this);
-
-
-            tool.OnPointPositionsUpdateDone += OnToolPositionUpdate;
-            DataManager dataManager = DataManager.Instance;
-            if (dataManager.CurrentUser == null)
-            {
-                dataManager.LogInDebugUser();
-            }
-            byte[] b = new byte[4];
-
+            if (DataManager.Instance.CurrentUser == null)
+                DataManager.Instance.LogInDebugUser();
         }
 
+        private void Update()
+        {
+            OnToolPositionUpdate();
+        }
 
         private void OnToolPositionUpdate()
         {
-            if (!operationFinished)
+            if (operationFinished) return;
+
+            if (lastToolState != toolBehaviour.Active)
+                HandleToolStateSwitch();
+
+            if (toolBehaviour.Active && toolBehaviour.Inside)
+                currentSurgery.RecordFrame();
+
+            lastToolState = toolBehaviour.Active;
+            
+            ValidateGripCollision();
+        }
+        
+        private void ValidateGripCollision()
+        {
+            if (toolBehaviour.OnGripKoniColliding())
             {
-                if (lastToolState != tool.Active)
-                {
-                    ToolStateSwitch();
-                }
-                if (!operationFinished && tool.Active)
-                {
-                    currentSurgery.RecordFrame(tool);
-                }
-                lastToolState = tool.Active;
+                AddGameOverReasonToSurgery(3);
             }
         }
-        private void ToolStateSwitch()
+        
+        private void HandleToolStateSwitch()
         {
             Debug.Log("Tool State Switch");
-            if (tool.Active)
+
+            if (toolBehaviour.Active)
             {
-                currentSurgery = new();
+                currentSurgery ??= new SurgeryRecording(); 
                 currentSurgery.StartTimer();
-                //DataManager.Instance.OperationStart();
-                if (tool.Inside)
-                {
-                    currentSurgery.AddFailureReason(SurgeryRecording.FAILURE_INSIDE_WHEN_TURNED_ON);
-                }
+
+                if (toolBehaviour.Inside)
+                    AddGameOverReasonToSurgery(4);
             }
             else if (currentSurgery.AtLeastOneInside)
             {
                 Debug.Log("Turned Off");
                 if (currentSurgery.AtLeastOneInside)
                 {
-                    if (tool.Inside)
+                    if (toolBehaviour.Inside)
                     {
-                        Debug.Log(FAILURE_TOOL_STILL_INSIDE);
-                        currentSurgery.AddFailureReason(FAILURE_TOOL_STILL_INSIDE);
+                        AddGameOverReasonToSurgery(5);
                     }
-                    operationFinished = true;
-#if DEBUG
-                    Debug.Log(currentSurgery.ToString());
-#endif
-                    DataManager.Instance.SaveNewSurgery(currentSurgery);
-                    OnOperationDone?.Invoke(currentSurgery);
-                    currentSurgery.CaclulateDeepestPoint();
+                    EndOperation();
                 }
+                
                 operationFinished = true;
             }
+        }
+
+        public void EndOperation()
+        {
+            if (operationFinished) return;
+            operationFinished = true;
+#if DEBUG
+            Debug.Log(currentSurgery.ToString());
+#endif
+            DataManager.Instance.PostSurgery(currentSurgery);
+            OnOperationDone?.Invoke(currentSurgery);
+        }
+        
+        /// <summary>
+        /// Triggers a GameOverReason when the Sling is dropped, depending on conditions
+        /// </summary>
+        /// <param name="isActive">Activation state of sling</param>
+        public void OnSnareDrop(bool isActive)
+        {
+            if (operationFinished) return;
+            
+            // When the sling is inside the donut
+            if (currentSurgery?.FrameData[^1] is {Inside : true })
+            {
+                AddGameOverReasonToSurgery(6);
+            }
+            
+            // When the sling is active
+            if (isActive)
+            {
+                AddGameOverReasonToSurgery(8);
+            }
+            
+        }
+
+        /// <summary>
+        /// Adds a GameOverReason to the current surgery. If current surgery is not set a new one is initialized
+        /// </summary>
+        /// <param name="reason">integer key of GameOverReason</param>
+        public void AddGameOverReasonToSurgery(int reason)
+        {
+            currentSurgery ??= new SurgeryRecording();
+            currentSurgery.AddGameOverReason(reason);
         }
     }
 }

@@ -6,58 +6,41 @@ PRAGMA FOREIGN_KEYS = ON;
 -- Drop Tables
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS surgery;
-DROP TABLE IF EXISTS tutorial_progress;
 
 CREATE TABLE IF NOT EXISTS user (
-    username    VARCHAR(512)    PRIMARY KEY,
-    password    VARCHAR(512)    NOT NULL,
-    privilege   INTEGER         DEFAULT 0, -- 0: guest / 1: user / 2: admin
-    has_seen_overlay  BOOLEAN   DEFAULT 0 -- 0: not seen / 1: seen
+    username            VARCHAR(256)    PRIMARY KEY,
+    password            VARCHAR(256)    NOT NULL,
+    privilege           INTEGER         DEFAULT 0, -- 0: guest / 1: user / 2: admin
+    tutorial_progress   Integer         DEFAULT 0 
 );
 
 -- Create Table User Preferences
 CREATE TABLE IF NOT EXISTS user_preferences (
-    username    VARCHAR(512)    PRIMARY KEY, 
+    username    VARCHAR(256)    PRIMARY KEY, 
     language    VARCHAR(50)     DEFAULT 'en', 
     volume      REAL            DEFAULT 1.0, 
     is_left_handed BOOLEAN      DEFAULT 0,
     mirror_movement_controls BOOLEAN DEFAULT 0,
     patient_height REAL            DEFAULT 0.0,
-    person_height  REAL            DEFAULT 0.0,
     magnifier_zoom INTEGER         DEFAULT 0,
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS surgery (
-    surgeryid       INTEGER         PRIMARY KEY,
-    username        VARCHAR(512)    NOT NULL,
-    operationdate   DATETIME        NOT NULL,
-    depth           REAL            NOT NULL,
-    lletz           INTEGER         NOT NULL,
-    contacttime     REAL            NOT NULL,
-    operationtime   REAL            NOT NULL,
-    volume          REAL            NOT NULL,
-    numofcuts       INTEGER         NOT NULL,
-    depthdata       BLOB            NOT NULL,
-    imagefront      VARCHAR(512),
-    imageprofile    VARCHAR(512),
-    failureReasons  BLOB, 
-    surgeryRecordingID INTEGER,
-    CONSTRAINT fk_user FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
-);
-
--- Each User will get an entry in this table, tutorial is the serialized class Tutorial, tutorial_platform_type will be either VR or 2D to differentiate the tutorial platforms
-CREATE TABLE IF NOT EXISTS tutorial_progress (
-    username                                   VARCHAR(512)    NOT NULL,
-    tutorial_platform_type                     VARCHAR(50)     NOT NULL,
-    last_attempt_completed_unit_id             INTEGER                 ,
-    last_attempt_completed_units               VARCHAR(512)            ,
-    last_attempt_completed_lesson_id           INTEGER                 ,
-    last_attempt_completed_lessons             VARCHAR(512)            ,
-    last_attempt_access_time                   DATETIME                ,
-    tutorial                                   TEXT                    ,
-    PRIMARY KEY (username, tutorial_platform_type, last_attempt_access_time)                     ,
-    CONSTRAINT fk_user_progress FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
+    id                  INTEGER         PRIMARY KEY AUTOINCREMENT,
+    username            VARCHAR(256)    NOT NULL,
+    timestamp           DATETIME        NOT NULL,
+    max_depth           REAL,
+    lletz               INTEGER,
+    contact_time        REAL,
+    sling_on_time       REAL,
+    volume              REAL,
+    data                BLOB,
+    failure_reason      BLOB            NOT NULL,
+    game_over_reason    INTEGER,
+    sling_id            INTEGER         DEFAULT 1,
+    finding_id          INTEGER         DEFAULT 1,
+    CONSTRAINT fk_user  FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
 -- add admin accounts
@@ -76,9 +59,9 @@ VALUES
     ('97ED506494EA4AEF7CD748812671F25855454C121CFCC6DA355157AC2ADE98A6', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2),
     ('FF05AFC78A6CBFDCD8243211E16C56CDC25D53E89745B0A7C55FBBFDFFD161C8', 'F43198DCE9826435300083473165846DA1BAC4F6340ECB842875A3B32D7366DB', 2);
     
-INSERT INTO user_preferences (username, language, volume, patient_height, person_height, magnifier_zoom)
+INSERT INTO user_preferences (username, language, volume, patient_height, magnifier_zoom)
 VALUES
-    ('CAD7C68157A25E8911821279B8E82746D6C0F710B558FCCB826948DC636A40CD', 'en', 100.0, 0.0, 0.0, 0),
-    ('E89F13FDD5AFA8692D17214E77976962A5BCAF92610F463DE1500B355ECC1CE2', 'en', 100.0, 0.0, 0.0, 0),
-    ('97ED506494EA4AEF7CD748812671F25855454C121CFCC6DA355157AC2ADE98A6', 'en', 100.0, 0.0, 0.0, 0),
-    ('FF05AFC78A6CBFDCD8243211E16C56CDC25D53E89745B0A7C55FBBFDFFD161C8', 'en', 100.0, 0.0, 0.0, 0);
+    ('CAD7C68157A25E8911821279B8E82746D6C0F710B558FCCB826948DC636A40CD', 'en', 1.0, 0.0, 0),
+    ('E89F13FDD5AFA8692D17214E77976962A5BCAF92610F463DE1500B355ECC1CE2', 'en', 1.0, 0.0, 0),
+    ('97ED506494EA4AEF7CD748812671F25855454C121CFCC6DA355157AC2ADE98A6', 'en', 1.0, 0.0, 0),
+    ('FF05AFC78A6CBFDCD8243211E16C56CDC25D53E89745B0A7C55FBBFDFFD161C8', 'en', 1.0, 0.0, 0);

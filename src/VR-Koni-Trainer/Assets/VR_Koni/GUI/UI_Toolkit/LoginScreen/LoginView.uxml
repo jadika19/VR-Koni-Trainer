@@ -2,12 +2,12 @@
     <Style src="../LoginScreen/LoginRegisterScreenStyle.uss" />
     <ui:VisualElement name="Content" class="Content">
         <ui:Label name="ErrorLabel" />
-        <ui:TextField label="Username" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field">
+        <ui:TextField label="Username" tabindex="1" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="LoginRegisterViewUsernameTextfieldLabelText"/>
             </Bindings>
         </ui:TextField>
-        <ui:TextField label="Password" tabindex="1" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field password-field" >
+        <ui:TextField label="Password" tabindex="0" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field password-field" >
             <Bindings>
                 <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="LoginRegisterViewPasswordTextfieldLabelText"/>
             </Bindings>

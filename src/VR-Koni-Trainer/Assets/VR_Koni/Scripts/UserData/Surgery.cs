@@ -27,33 +27,37 @@ namespace VR_Koni.UserData
     [Serializable]
     public class Surgery
     {
-        public int SurgeryId { get; set; }
-        public int NumOfCuts { get; }
+        public int Id { get; set; }
 
         [CanBeNull]
         public string Username { get; set; }
-        public DateTime OperationDate { get; }
+        public DateTime Timestamp { get; }
         public int LLETZ { get; }
-        public float OperationTime { get; }
+        public float SlingOnTime { get; }
         public float ContactTime { get; }
+
         /// <summary>
         /// Depth in millimeters
         /// </summary>
         public float MaxDepthInMM { get; }
+
         /// <summary>
         /// Depth in meters
         /// </summary>
         public float MaxDepth { get; }
+
         public double Volume { get; }
-        public bool NeedsUpdate { get; set; }
+        // public bool NeedsUpdate { get; set; }
         public bool SurgeryFailed { get; set; }
-        public int SurgeryRecordingID { get; set; }
 
         // (Unity) timestamp , depth in mm
         [Obsolete("Use SurgeryFrameData instead")]
         public List<Tuple<float, float>> CuttingData { get; set; } = new();
-        #region SurgeryRecording
+
+#region SurgeryRecording
+
         private bool surgeryRecordingLoaded = false;
+
         public List<SurgeryFrameData> SurgeryFrameData
         {
             get
@@ -62,10 +66,12 @@ namespace VR_Koni.UserData
                 {
                     LoadSurgeryRecording();
                 }
+
                 return surgeryFrameData;
             }
             set => surgeryFrameData = value;
         }
+
         public SurgeryRecording SurgeryRecording
         {
             get
@@ -74,10 +80,12 @@ namespace VR_Koni.UserData
                 {
                     LoadSurgeryRecording();
                 }
+
                 return surgeryRecording;
             }
             set => surgeryRecording = value;
         }
+
         public List<string> FailureReasons
         {
             get
@@ -86,6 +94,7 @@ namespace VR_Koni.UserData
                 {
                     LoadSurgeryRecording();
                 }
+
                 return failureReasons;
             }
             set => failureReasons = value;
@@ -94,15 +103,20 @@ namespace VR_Koni.UserData
         private List<SurgeryFrameData> surgeryFrameData = new();
         private SurgeryRecording surgeryRecording;
         private List<string> failureReasons = new();
-        #endregion
+
+#endregion
+
         public ICollection<string> ImagePaths = new List<string>();
+
+        public const string SQL_SELECT_HEADER =
+            "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
 
 
 
         /// <summary>
         /// Constructor of the class Surgery, could either be used manual or by creating an instance from the DB.
         /// </summary>
-        /// <param name="surgeryId">ID of the Surgery, set when inserting into DB.
+        /// <param name="id">ID of the Surgery, set when inserting into DB.
         /// If created manually, use the default argument.</param>
         /// <param name="username">username of the Users that's responsible for the Surgery.
         ///     This should be set when assigning an Surgery to an User and could be used to write LINQ-Queries.
@@ -111,72 +125,76 @@ namespace VR_Koni.UserData
         /// <param name="lletz"></param>
         /// <param name="contactTime"></param>
         /// <param name="volume"></param>
-        /// <param name="operationTime"></param>
-        /// <param name="operationDate"></param>
-        /// <param name="numOfCuts"></param>
+        /// <param name="slingOnTime"></param>
+        /// <param name="timestamp"></param>
         /// <param name="serializedGameObject">The Gameobject representing the Cancer Cutout of that surgery</param>
-        /// <param name="imagePaths"> path to the images for this surgery</param>
         /// 
-        //surgeryid, username, operationdate, depth, lletz, contacttime, operationtime, volume, numofcuts, depthdata, failureReasons, surgeryRecordingID
+        //id, username, timestamp, depth, lletz, contacttime, sling_on_time, volume, data, failureReasons
         public Surgery(
-                       string username,
-                       DateTime operationDate,
-                       float depthInMM,
-                       int lletz,
-                       float contactTime,
-                       float operationTime,
-                       float volume,
-                       int numOfCuts,
-                       string depthdata,
-                       string failureReasons,
-                       int surgeryRecordingID,
-                       int surgeryId = -1
-                      )
+            string username,
+            DateTime timestamp,
+            float depthInMM,
+            int lletz,
+            float contactTime,
+            float slingOnTime,
+            float volume,
+            string data,
+            string failureReasons,
+            int id = -1
+        )
         {
-            SurgeryId = surgeryId;
+            Id = id;
             Username = username;
-            OperationDate = operationDate;
+            Timestamp = timestamp;
             MaxDepthInMM = depthInMM;
             MaxDepth = MaxDepthInMM / 1000f;
             LLETZ = lletz;
             ContactTime = contactTime;
-            OperationTime = operationTime;
+            SlingOnTime = slingOnTime;
             Volume = volume;
-            NumOfCuts = numOfCuts;
 
             CultureInfo usCultureInfo = new CultureInfo("en-US");
-            string[] cuttingData = depthdata.Split(';');
+            string[] cuttingData = data.Split(';');
             CuttingData = cuttingData.Select(x =>
-            {
-                string[] split = x.Split(',');
-                Tuple<float, float> tup = new(float.Parse(split[0].Trim('<'), usCultureInfo), float.Parse(split[1].Trim('>'), usCultureInfo));
-                return tup;
-            }).ToList();
+                                     {
+                                         string[] split = x.Split(',');
+                                         Tuple<float, float> tup = new(float.Parse(split[0].Trim('<'), usCultureInfo),
+                                                                       float.Parse(split[1].Trim('>'), usCultureInfo));
+                                         return tup;
+                                     })
+                                     .ToList();
 
             FailureReasons = failureReasons.Split(',').ToList();
-            SurgeryRecordingID = surgeryRecordingID;
-            NeedsUpdate = false;
         }
-        public Surgery(User user, SurgeryRecording recording, params string[] imagePaths) // imagePath is empty so that we dont have to adjust the current codebase
+
+        public Surgery(User user, SurgeryRecording recording,
+                       params string[] imagePaths) // imagePath is empty so that we dont have to adjust the current codebase
         {
             surgeryRecordingLoaded = true;
             SurgeryRecording = recording;
-            SurgeryId = -1;
+            Id = -1;
             if (user == null)
             {
                 Username = "TESTING";
             }
             else
             {
-                Username = user.Clearname;
+                Username = user.Username.Hashed;
             }
-            NeedsUpdate = true;
             MaxDepth = recording.DeepestCut;
             MaxDepthInMM = MaxDepth * 1000f;
-            OperationTime = recording.SurgeryTime;
+            SlingOnTime = recording.SurgeryTime;
             Volume = recording.Volume;
-            ContactTime = (recording.LastInsideFrame.Timestamp - recording.FirstInsideFrame.Timestamp) / 1000f;
-            OperationDate = DateTime.Now;
+            if (recording.FrameData.First() != null && recording.FrameData.Last() != null)
+            {
+                ContactTime = (recording.FrameData.Last().Timestamp - recording.FrameData.First().Timestamp) / 1000f;
+            }
+            else
+            {
+                ContactTime = 0f;
+            }
+
+            Timestamp = DateTime.Now;
             Debug.Log("Starting conversion to CuttingData");
             SurgeryFrameData = new(recording.FrameData);
             CuttingData = SurgeryFrameData.Select(x => new Tuple<float, float>(x.Timestamp, x.CutDepth)).ToList();
@@ -185,31 +203,52 @@ namespace VR_Koni.UserData
                 ImagePaths.Add(path);
             }
 
-            NumOfCuts = 0;
-            for (int i = 0; i < SurgeryFrameData.Count; i++)
-            {
-                if (SurgeryFrameData[i].CutDepth < 0.001f)
-                {
-                    NumOfCuts++;
-                    for (++i; i < SurgeryFrameData.Count && SurgeryFrameData[i].CutDepth < 0.001f; i++) { }
-                }
-            }
-
             LLETZ = MaxDepthInMM switch
             {
-                < 8 => NumOfCuts + math.abs(8 - (int)MaxDepthInMM),
-                > 10 => NumOfCuts + math.abs(10 - ((int)MaxDepthInMM + 1)),
-                _ => NumOfCuts
+                < 8 => math.abs(8 - (int)MaxDepthInMM),
+                > 10 => math.abs(10 - ((int)MaxDepthInMM + 1)),
+                _ => 1
             };
-            LLETZ--;
         }
+
+        public Surgery(IDataReader result)
+        {
+            Id = result.GetInt16(0);
+            Username = result.GetString(1);
+            Timestamp = DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+            MaxDepthInMM = result.GetFloat(3);
+            MaxDepth = MaxDepthInMM / 1000f;
+            LLETZ = result.GetInt32(4);
+            ContactTime = result.GetFloat(5);
+            SlingOnTime = result.GetFloat(6);
+            Volume = result.GetFloat(7);
+
+            CultureInfo usCultureInfo = new CultureInfo("en-US");
+            string[] cuttingData = result.GetString(8).Split(';');
+            if (cuttingData?[0].Length > 0)
+            {
+                CuttingData = cuttingData.Select(x =>
+                     {
+                         string[] split = x.Split(',');
+                         Tuple<float, float> tup =
+                             new(float.Parse(split[0].Trim('<'), usCultureInfo),
+                                 float.Parse(split[1].Trim('>'), usCultureInfo));
+                         return tup;
+                     })
+                     .ToList();
+            }
+
+            FailureReasons = result.GetString(9).Split(',').ToList();
+        }
+
+
         private void LoadSurgeryRecording()
         {
             if (surgeryRecordingLoaded) return;
-            SurgeryRecording = DataManager.Instance.LoadSurgeryRecordingFromDisc(SurgeryRecordingID);
+            SurgeryRecording = DataManager.Instance.LoadSurgeryRecordingFromDisc(Id);
             if (SurgeryRecording == null) return;
             SurgeryFrameData = SurgeryRecording.FrameData;
-            FailureReasons = SurgeryRecording.FailureReasons;
+            FailureReasons = SurgeryRecording.GetFailureReasonsAsString();
 
 
             surgeryRecordingLoaded = true;
@@ -221,8 +260,10 @@ namespace VR_Koni.UserData
         /// <para>
         /// - Formats <see cref="CuttingData"/> into a string using the classic C# tuple format: "{Item1,Item2},{Item3,Item4},...".
         /// - Ensures numeric values (<see cref="MaxDepthInMM"/>, <see cref="LLETZ"/>, etc.) are represented with 7 decimal places for consistency.
-        /// - Handles date formatting (<see cref="OperationDate"/>) using DE culture ifno, outputting date in "dd.MM.yyyy HH:mm:ss" format.
-        /// - Includes additional fields like <see cref="Username"/>, <see cref="NumOfCuts"/>, and <see cref="SerializedCancerCutoutString"/>.
+        /// - Handles date formatting (<see cref="Timestamp"/>) using DE culture ifno, outputting date in "dd.MM.yyyy HH:mm:ss" format.
+        /// - Includes additional fields like <see cref="Username"/>, and <see cref="SerializedCancerCutoutString"/>.
+        /// - Handles date formatting (<see cref="Timestamp"/>) using DE culture ifno, outputting date in "dd.MM.yyyy HH:mm:ss" format.
+        /// - Includes additional fields like <see cref="Username"/>, and <see cref="SerializedCancerCutoutString"/>.
         /// - Returns the complete collection of <see cref="SqliteParameter"/> objects, which are ready to be added to a SQL command.
         /// </para>
         /// </summary>
@@ -234,19 +275,23 @@ namespace VR_Koni.UserData
             CultureInfo usCultureInfo = new CultureInfo("en-US");
 
             parameters.Add(new SqliteParameter("@username", Username));
-            parameters.Add(new SqliteParameter("@operationdate", OperationDate.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo)));
-            parameters.Add(new SqliteParameter("@depth", MaxDepthInMM.ToString("F7", usCultureInfo)));
+            parameters.Add(new SqliteParameter("@timestamp",
+                                               Timestamp.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo)));
+            parameters.Add(new SqliteParameter("@max_depth", MaxDepthInMM.ToString("F7", usCultureInfo)));
             parameters.Add(new SqliteParameter("@lletz", LLETZ));
-            parameters.Add(new SqliteParameter("@contacttime", ContactTime.ToString("F7", usCultureInfo)));
-            parameters.Add(new SqliteParameter("@operationtime", OperationTime.ToString("F7", usCultureInfo)));
+            parameters.Add(new SqliteParameter("@contact_time", ContactTime.ToString("F7", usCultureInfo)));
+            parameters.Add(new SqliteParameter("@sling_on_time", SlingOnTime.ToString("F7", usCultureInfo)));
+            parameters.Add(new SqliteParameter("@contact_time", ContactTime.ToString("F7", usCultureInfo)));
+            parameters.Add(new SqliteParameter("@sling_on_time", SlingOnTime.ToString("F7", usCultureInfo)));
             parameters.Add(new SqliteParameter("@volume", Volume.ToString("F7", usCultureInfo)));
 
             //use the classic c# tuple formatting "<x1,y1>,<x2,y2>,..." 
-            parameters.Add(new SqliteParameter("@numofcuts", NumOfCuts));
-            string formattedCuttingData = string.Join(";", CuttingData.Select(tuple => $"<{tuple.Item1.ToString("F7", usCultureInfo)},{tuple.Item2.ToString("F7", usCultureInfo)}>"));
-            parameters.Add(new SqliteParameter("@depthdata", formattedCuttingData));
-            parameters.Add(new SqliteParameter("@failureReasons", string.Join(',', failureReasons)));
-            parameters.Add(new SqliteParameter("@surgeryRecordingID", SurgeryRecordingID));
+            string formattedCuttingData =
+                string.Join(";",
+                            CuttingData.Select(tuple =>
+                                                   $"<{tuple.Item1.ToString("F7", usCultureInfo)},{tuple.Item2.ToString("F7", usCultureInfo)}>"));
+            parameters.Add(new SqliteParameter("@data", formattedCuttingData));
+            parameters.Add(new SqliteParameter("@failure_reason", string.Join(',', failureReasons)));
 
             return parameters;
         }
@@ -254,21 +299,23 @@ namespace VR_Koni.UserData
         public List<Tuple<float, float>> FetchCuttingDataFromDB()
         {
             List<Tuple<float, float>> result;
-            string data = DataManager.Instance.FetchCuttingData(SurgeryId);
+            string data = DataManager.Instance.FetchCuttingData(Id);
             if (string.IsNullOrEmpty(data))
             {
-                Debug.LogError($"{nameof(FetchCuttingDataFromDB)}: No cutting data found for surgeryId: {SurgeryId}.");
+                Debug.LogError($"{nameof(FetchCuttingDataFromDB)}: No cutting data found for Id: {Id}.");
                 return new List<Tuple<float, float>>();
             }
 
             CultureInfo usCultureInfo = new CultureInfo("en-US");
             string[] cuttingData = data.Split(';');
             result = cuttingData.Select(x =>
-            {
-                string[] split = x.Split(',');
-                Tuple<float, float> tup = new(float.Parse(split[0].Trim('<'), usCultureInfo), float.Parse(split[1].Trim('>'), usCultureInfo));
-                return tup;
-            }).ToList();
+                                {
+                                    string[] split = x.Split(',');
+                                    Tuple<float, float> tup = new(float.Parse(split[0].Trim('<'), usCultureInfo),
+                                                                  float.Parse(split[1].Trim('>'), usCultureInfo));
+                                    return tup;
+                                })
+                                .ToList();
 
             return result;
         }
@@ -280,22 +327,25 @@ namespace VR_Koni.UserData
             CultureInfo ci = new("en-us");
             return @$"{emoji ?? Username}, {MaxDepthInMM.ToString("F3", ci)}, " +
                    @$"{LLETZ.ToString("F3", ci)}, {ContactTime.ToString("F3", ci)}, " +
-                   @$"{Volume.ToString("F3", ci)}, {OperationTime.ToString("F3", ci)}, {OperationDate:yyyy-MM-dd}, {NumOfCuts}";
-        }
-
-        /// <summary>
-        /// <c>SQLHeader</c> headers the SQL
-        /// </summary>
-        /// <returns>surgeryid, username, operationdate, depth, lletz, contacttime, operationtime, volume, numofcuts, depthdata, failureReasons, surgeryRecordingID</returns>
-        public static string SQLHeader()
-        {
-            return "surgeryid, username, operationdate, depth, lletz, contacttime, operationtime, volume, numofcuts, depthdata, failureReasons, surgeryRecordingID";
+                   @$"{Volume.ToString("F3", ci)}, {SlingOnTime.ToString("F3", ci)}, {Timestamp:yyyy-MM-dd}";
         }
 
         public static string SQLDepthHeader()
         {
             return
-                "username, depth, lletz, contacttime, volume, operationtime, operationdate, numofcuts, depthdata, meshdata, imagePath";
+                "username, max_depth, lletz, contact_time, volume, sling_on_time, timestamp, data, meshdata";
+        }
+
+        public static string SQLPostQuery()
+        {
+            return @"
+                    INSERT INTO surgery (
+                        username, timestamp, max_depth, lletz, contact_time, sling_on_time,
+                        volume, data, failure_reason
+                    ) VALUES (
+                        @username, @timestamp, @max_depth, @lletz, @contact_time,
+                        @sling_on_time, @volume, @data, @failure_reason
+                    );";
         }
 
         public Row ToExcel(string emoji = null)
@@ -307,75 +357,10 @@ namespace VR_Koni.UserData
             row.AppendChild(ExportExcel.AddCellWithNumber(LLETZ));
             row.AppendChild(ExportExcel.AddCellWithNumber(ContactTime));
             row.AppendChild(ExportExcel.AddCellWithNumber(Volume));
-            row.AppendChild(ExportExcel.AddCellWithNumber(OperationTime));
-            row.AppendChild(ExportExcel.AddCellWithDate(OperationDate));
-            row.AppendChild(ExportExcel.AddCellWithNumber(NumOfCuts));
+            row.AppendChild(ExportExcel.AddCellWithNumber(SlingOnTime));
+            row.AppendChild(ExportExcel.AddCellWithDate(Timestamp));
 
             return row;
-        }
-
-        /// <summary>
-        /// <see cref="ExtractSurgeryFromDatabase"/> is supposed to extract all the data from the table surgery
-        /// from the sqlite file.
-        /// We expect the sqlite file to always have a table called "surgery" so we can safely call
-        /// <c>select * from surgery</c>, get the data in the form stored in the database, then convert it to c# types
-        /// so that we can get a collection of collection of <see cref="VR_Koni.UserData.Surgery"/>.
-        /// </summary>
-        /// <param name="sqliteFilePath"></param>
-        /// <exception cref="FileNotFoundException"></exception>
-        /// <exception cref="SqliteException"></exception>
-        public static List<Surgery> ExtractSurgeryFromDatabase(string sqliteFilePath)
-        {
-            if (!File.Exists(sqliteFilePath))
-            {
-                throw new
-                    FileNotFoundException($"{nameof(ExtractSurgeryFromDatabase)}: " +
-                                          $"The file '{sqliteFilePath}' does not exist.");
-            }
-
-            List<Surgery> surgeries = new();
-            string QUERY = $@"SELECT {SQLHeader()} FROM surgery";
-
-            try
-            {
-                using SqliteConnection connection = new($"URI=file:{sqliteFilePath}");
-                connection.Open();
-
-                using SqliteCommand command = new(QUERY, connection);
-                using SqliteDataReader reader = command.ExecuteReader();
-
-                while (reader.Read())
-                {
-                    string username = reader.IsDBNull(1) ? null : Hashing.ToSHA256(reader.GetString(1));
-                    Surgery surgery = new Surgery(
-                    surgeryId: reader.GetInt16(0),
-                                            username: username,
-                                            operationDate: DateTime.ParseExact(reader.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture),
-                                            depthInMM: reader.GetFloat(3),
-                                            lletz: reader.GetInt32(4),
-                                            contactTime: reader.GetFloat(5),
-                                            operationTime: reader.GetFloat(6),
-                                            volume: reader.GetFloat(7),
-                                            numOfCuts: reader.GetInt16(8),
-                                            depthdata: reader.GetString(9),
-                                            failureReasons: reader.GetString(10),
-                                            surgeryRecordingID: reader.GetInt32(11)
-                                           );
-                    surgeries.Add(surgery);
-                }
-            }
-            catch (SqliteException ex)
-            {
-                Debug.LogError($"SQLite Error: {ex.Message}\n{ex.StackTrace}");
-                throw;
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Error: {ex.Message}\n{ex.StackTrace}");
-                throw;
-            }
-
-            return surgeries;
         }
     }
 }
