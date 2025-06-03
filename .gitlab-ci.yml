@@ -5,7 +5,7 @@ stages:
 
 # ----------------------------------------------------------------------------------------------------
 
-# Creates a build which artifact will expire after 3 days (main)
+# Creates a build which artifact will expire after 1,5 days (main)
 create_build_main:
   stage: build
   script:
@@ -20,7 +20,7 @@ create_build_main:
       when: always
   artifacts:
     name: "Build"
-    expire_in: 3 days
+    expire_in: 1 day 12 hrs
     paths:
       - .\build\
     reports:
