@@ -1,7 +1,7 @@
 stages:
   - build
   - test
-  - deploy
+  - release
 
 # ----------------------------------------------------------------------------------------------------
 
@@ -95,8 +95,8 @@ execute_tests:
 
 # ----------------------------------------------------------------------------------------------------
 
-deploy_build:
-  stage: deploy
+create_release:
+  stage: release
   needs:
   - job: create_build_release
     artifacts: true
