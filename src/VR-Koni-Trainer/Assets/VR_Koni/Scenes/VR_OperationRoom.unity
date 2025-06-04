@@ -4865,19 +4865,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 6933091904582158269, guid: de8dcac3e22f9e54fba34dabe1518b3e,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1629120970}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: de8dcac3e22f9e54fba34dabe1518b3e, type: 3}
---- !u!4 &1501268991 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6933091904582158269, guid: de8dcac3e22f9e54fba34dabe1518b3e,
-    type: 3}
-  m_PrefabInstance: {fileID: 1501268990}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1506492551
 GameObject:
   m_ObjectHideFlags: 0
@@ -5341,37 +5331,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1604695577}
   m_CullTransparentMesh: 1
---- !u!1 &1629120969
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1629120970}
-  m_Layer: 0
-  m_Name: SnareDebugOperationSnap
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1629120970
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1629120969}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.6650981, y: 0.7392806, z: -0.068886094, w: 0.07977202}
-  m_LocalPosition: {x: -0.00035341014, y: -0.0011144817, z: 0.0007205432}
-  m_LocalScale: {x: 0.006756757, y: 0.006756757, z: 0.0067567565}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1501268991}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1655239218
 GameObject:
   m_ObjectHideFlags: 0
