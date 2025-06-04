@@ -30,7 +30,7 @@ namespace VR_Koni.UserData {
         
         public UserPreferences()
         {
-            PreferredVolume = 100.0;
+            PreferredVolume = 1.0;
             PreferredLanguage = "en";
             IsLeftHanded = false;
             MirrorMovementControls = false;

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using VR_Koni.ElectroSnare;
 using VR_Koni.OperationRoom;
+using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UserData;
 
 namespace VR_Koni.Debugging
@@ -27,8 +28,7 @@ namespace VR_Koni.Debugging
         private readonly float timeStep = 60;
         private int currentStep;
         private Vector3[] path;
-        private ToolBehaviour snare;
-        private ElectroSnareVR snareElectroSnare;
+        private SDFSling snare;
         private Rigidbody snareRigidbody;
         private Vector3 startPoint;
         private int steps;
@@ -42,27 +42,13 @@ namespace VR_Koni.Debugging
         [Button]
         public void StartOperation()
         {
-            ToolBehaviour[] snares = FindObjectsByType<ToolBehaviour>(FindObjectsSortMode.None);
-            if (snares.Length == 0)
-            {
-                Debug.LogError("No snare found");
-                return;
-            }
-            snare = snares[0];
-            ElectroSnareVR[] snares2 = FindObjectsByType<ElectroSnareVR>(FindObjectsSortMode.None);
-            if (snares.Length == 0)
-            {
-                Debug.LogError("No snare found");
-                return;
-            }
-            snareElectroSnare = snares2[0];
-            snareRigidbody = snare.GetComponent<Rigidbody>();
+            snare = FindObjectOfType<SDFSling>();
+            snareRigidbody = GameObject.Find("Schlinge_VR").GetComponentInParent<Rigidbody>();
             PrepareSnareForDebug();
-            GameObject snapPositionSnareOp = GameObject.Find("SnapPositionSnareOP");
+            GameObject snapPositionSnareOp = GameObject.Find("SnareDebugOperationSnap");
+            
+            snareRigidbody.transform.Rotate(Vector3.up,90f);
             Vector3 snareSnapStartPosition = snapPositionSnareOp.transform.position;
-            snareRigidbody.transform.rotation = snapPositionSnareOp.transform.rotation;
-            snareRigidbody.transform.position = snareSnapStartPosition;
-
 
             startPoint = snareSnapStartPosition;
             path = GetPath();
@@ -195,18 +181,18 @@ namespace VR_Koni.Debugging
         private void PrepareSnareForDebug()
         {
             // Make the snare controllable by this script
-            snare.GetComponent<MoveToPoint>().enabled = false;
+            snare.GetComponentInParent<MoveToPoint>().enabled = false;
             // ignore physics
             // ToDo: for the simulation of failure surgeries it might be necessary to enable physics
             snareRigidbody.isKinematic = true;
-            snare.GetComponent<ToolBehaviour>().TurnOn();
+            snare.StartRecording();
         }
 
         private void ResetSnareToNormal()
         {
-            snare.GetComponent<ToolBehaviour>().TurnOff();
+            snare.StopRecording();
             snareRigidbody.isKinematic = false;
-            snare.GetComponent<MoveToPoint>().enabled = true;
+            snare.GetComponentInParent<MoveToPoint>().enabled = true;
         }
         
         

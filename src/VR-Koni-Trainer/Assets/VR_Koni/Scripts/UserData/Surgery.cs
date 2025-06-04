@@ -2,22 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
-using System.IO;
-using System.Text;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using DocumentFormat.OpenXml.Spreadsheet;
-using JetBrains.Annotations;
-using Unity.Mathematics;
 using UnityEngine;
 using VR_Koni.UserData.Export;
 using Mono.Data.Sqlite;
-using VR_Koni.Graph;
-using VR_Koni.OperationRoom;
-using System.Text.Json.Nodes;
-using System.Text.Json;
-using DocumentFormat.OpenXml.Drawing;
-using DocumentFormat.OpenXml.Wordprocessing;
+using OfficeOpenXml.Packaging.Ionic.Zlib;
+using Unity.Mathematics;
+using VR_Koni.SDF.Raymarching.Scripts;
 
 namespace VR_Koni.UserData
 {
@@ -28,232 +20,67 @@ namespace VR_Koni.UserData
     public class Surgery
     {
         public int Id { get; set; }
-
-        [CanBeNull]
         public string Username { get; set; }
-        public DateTime Timestamp { get; }
-        public int LLETZ { get; }
-        public float SlingOnTime { get; }
-        public float ContactTime { get; }
-
-        /// <summary>
-        /// Depth in millimeters
-        /// </summary>
-        public float MaxDepthInMM { get; }
-
-        /// <summary>
-        /// Depth in meters
-        /// </summary>
-        public float MaxDepth { get; }
-
-        public double Volume { get; }
-        // public bool NeedsUpdate { get; set; }
-        public bool SurgeryFailed { get; set; }
-
-        // (Unity) timestamp , depth in mm
-        [Obsolete("Use SurgeryFrameData instead")]
-        public List<Tuple<float, float>> CuttingData { get; set; } = new();
-
-#region SurgeryRecording
-
-        private bool surgeryRecordingLoaded = false;
-
-        public List<SurgeryFrameData> SurgeryFrameData
-        {
-            get
-            {
-                if (!surgeryRecordingLoaded)
-                {
-                    LoadSurgeryRecording();
-                }
-
-                return surgeryFrameData;
-            }
-            set => surgeryFrameData = value;
-        }
-
-        public SurgeryRecording SurgeryRecording
-        {
-            get
-            {
-                if (!surgeryRecordingLoaded)
-                {
-                    LoadSurgeryRecording();
-                }
-
-                return surgeryRecording;
-            }
-            set => surgeryRecording = value;
-        }
-
-        public List<string> FailureReasons
-        {
-            get
-            {
-                if (!surgeryRecordingLoaded)
-                {
-                    LoadSurgeryRecording();
-                }
-
-                return failureReasons;
-            }
-            set => failureReasons = value;
-        }
-
-        private List<SurgeryFrameData> surgeryFrameData = new();
-        private SurgeryRecording surgeryRecording;
+        public DateTime Timestamp { get; private set; }
+        public int LLETZ { get; private set; }
+        public float SlingOnTime { get; private set; }
+        public float ContactTime { get; private set; }
+        public float MaxDepthInMM { get; private set; }
+        public double VolumeInMM { get; private set; }
+        
+        private List<SDFShapes.TransformData> frameData = new();
         private List<string> failureReasons = new();
 
-#endregion
-
-        public ICollection<string> ImagePaths = new List<string>();
+        public List<string> imagePaths = new List<string>();
 
         public const string SQL_SELECT_HEADER =
             "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
-
-
-
-        /// <summary>
-        /// Constructor of the class Surgery, could either be used manual or by creating an instance from the DB.
-        /// </summary>
-        /// <param name="id">ID of the Surgery, set when inserting into DB.
-        /// If created manually, use the default argument.</param>
-        /// <param name="username">username of the Users that's responsible for the Surgery.
-        ///     This should be set when assigning an Surgery to an User and could be used to write LINQ-Queries.
-        ///     If the User doesn't exists at the moment of creation, use the default argument.</param>
-        /// <param name="depthInMM"></param>
-        /// <param name="lletz"></param>
-        /// <param name="contactTime"></param>
-        /// <param name="volume"></param>
-        /// <param name="slingOnTime"></param>
-        /// <param name="timestamp"></param>
-        /// <param name="serializedGameObject">The Gameobject representing the Cancer Cutout of that surgery</param>
-        /// 
-        //id, username, timestamp, depth, lletz, contacttime, sling_on_time, volume, data, failureReasons
-        public Surgery(
-            string username,
-            DateTime timestamp,
-            float depthInMM,
-            int lletz,
-            float contactTime,
-            float slingOnTime,
-            float volume,
-            string data,
-            string failureReasons,
-            int id = -1
-        )
+        
+        //Constructor for SurgeryWriteToDB
+        public Surgery(List<SDFShapes.TransformData> frameData, float volume) 
         {
-            Id = id;
-            Username = username;
-            Timestamp = timestamp;
-            MaxDepthInMM = depthInMM;
-            MaxDepth = MaxDepthInMM / 1000f;
-            LLETZ = lletz;
-            ContactTime = contactTime;
-            SlingOnTime = slingOnTime;
-            Volume = volume;
-
-            CultureInfo usCultureInfo = new CultureInfo("en-US");
-            string[] cuttingData = data.Split(';');
-            CuttingData = cuttingData.Select(x =>
-                                     {
-                                         string[] split = x.Split(',');
-                                         Tuple<float, float> tup = new(float.Parse(split[0].Trim('<'), usCultureInfo),
-                                                                       float.Parse(split[1].Trim('>'), usCultureInfo));
-                                         return tup;
-                                     })
-                                     .ToList();
-
-            FailureReasons = failureReasons.Split(',').ToList();
-        }
-
-        public Surgery(User user, SurgeryRecording recording,
-                       params string[] imagePaths) // imagePath is empty so that we dont have to adjust the current codebase
-        {
-            surgeryRecordingLoaded = true;
-            SurgeryRecording = recording;
             Id = -1;
-            if (user == null)
-            {
-                Username = "TESTING";
-            }
-            else
-            {
-                Username = user.Username.Hashed;
-            }
-            MaxDepth = recording.DeepestCut;
-            MaxDepthInMM = MaxDepth * 1000f;
-            SlingOnTime = recording.SurgeryTime;
-            Volume = recording.Volume;
-            if (recording.FrameData.First() != null && recording.FrameData.Last() != null)
-            {
-                ContactTime = (recording.FrameData.Last().Timestamp - recording.FrameData.First().Timestamp) / 1000f;
-            }
-            else
-            {
-                ContactTime = 0f;
-            }
-
+            Username = DataManager.Instance.CurrentUser.Username.Hashed;
             Timestamp = DateTime.Now;
-            Debug.Log("Starting conversion to CuttingData");
-            SurgeryFrameData = new(recording.FrameData);
-            CuttingData = SurgeryFrameData.Select(x => new Tuple<float, float>(x.Timestamp, x.CutDepth)).ToList();
-            foreach (string path in imagePaths)
-            {
-                ImagePaths.Add(path);
-            }
-
+            
+          //  foreach (SDFShapes.TransformData frame in frameData)
+            //{
+          //      this.frameData.Add(new SDFShapes.TransformData(frame.position, frame.rotation,frame.depth*(-1000),frame.timestamp));
+           // }
+            this.frameData = frameData
+                             .Select(x =>
+                             {
+                                 var modified = x;
+                                 modified.depth = x.depth * -1000;
+                                 return modified;
+                             })
+                             .ToList();
+            MaxDepthInMM = this.frameData.Max(x=> x.depth);
             LLETZ = MaxDepthInMM switch
             {
                 < 8 => math.abs(8 - (int)MaxDepthInMM),
                 > 10 => math.abs(10 - ((int)MaxDepthInMM + 1)),
-                _ => 1
+                _ => 0
             };
+            ContactTime = frameData.Last().timestamp - frameData[0].timestamp;
+            SlingOnTime = frameData.Last().timestamp - frameData[0].timestamp; //TODO find more accurate solution
+            VolumeInMM = volume*1000;
         }
-
+        //Constructor for SurgeryLoadFromDB
         public Surgery(IDataReader result)
         {
             Id = result.GetInt16(0);
             Username = result.GetString(1);
             Timestamp = DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture);
             MaxDepthInMM = result.GetFloat(3);
-            MaxDepth = MaxDepthInMM / 1000f;
             LLETZ = result.GetInt32(4);
             ContactTime = result.GetFloat(5);
             SlingOnTime = result.GetFloat(6);
-            Volume = result.GetFloat(7);
-
+            VolumeInMM = result.GetFloat(7);
+            frameData = ParseTransformData(result.GetString(8)); //TODO implement correctly
             CultureInfo usCultureInfo = new CultureInfo("en-US");
-            string[] cuttingData = result.GetString(8).Split(';');
-            if (cuttingData?[0].Length > 0)
-            {
-                CuttingData = cuttingData.Select(x =>
-                     {
-                         string[] split = x.Split(',');
-                         Tuple<float, float> tup =
-                             new(float.Parse(split[0].Trim('<'), usCultureInfo),
-                                 float.Parse(split[1].Trim('>'), usCultureInfo));
-                         return tup;
-                     })
-                     .ToList();
-            }
-
-            FailureReasons = result.GetString(9).Split(',').ToList();
+            failureReasons = result.GetString(9).Split(',').ToList();
         }
-
-
-        private void LoadSurgeryRecording()
-        {
-            if (surgeryRecordingLoaded) return;
-            SurgeryRecording = DataManager.Instance.LoadSurgeryRecordingFromDisc(Id);
-            if (SurgeryRecording == null) return;
-            SurgeryFrameData = SurgeryRecording.FrameData;
-            FailureReasons = SurgeryRecording.GetFailureReasonsAsString();
-
-
-            surgeryRecordingLoaded = true;
-        }
-
 
         /// <summary>
         /// Prepares the current objects data as a collection of SQL parameters for database insertion.
@@ -267,31 +94,29 @@ namespace VR_Koni.UserData
         /// - Returns the complete collection of <see cref="SqliteParameter"/> objects, which are ready to be added to a SQL command.
         /// </para>
         /// </summary>
-        public ICollection<IDbDataParameter> GetSqlParameters()
-        {
-            ICollection<IDbDataParameter> parameters = new List<IDbDataParameter>();
-
+        public Dictionary<string, object> GetSqlParameters()
+        {            
             CultureInfo germanCultureInfo = new CultureInfo("de-DE");
             CultureInfo usCultureInfo = new CultureInfo("en-US");
-
-            parameters.Add(new SqliteParameter("@username", Username));
-            parameters.Add(new SqliteParameter("@timestamp",
-                                               Timestamp.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo)));
-            parameters.Add(new SqliteParameter("@max_depth", MaxDepthInMM.ToString("F7", usCultureInfo)));
-            parameters.Add(new SqliteParameter("@lletz", LLETZ));
-            parameters.Add(new SqliteParameter("@contact_time", ContactTime.ToString("F7", usCultureInfo)));
-            parameters.Add(new SqliteParameter("@sling_on_time", SlingOnTime.ToString("F7", usCultureInfo)));
-            parameters.Add(new SqliteParameter("@contact_time", ContactTime.ToString("F7", usCultureInfo)));
-            parameters.Add(new SqliteParameter("@sling_on_time", SlingOnTime.ToString("F7", usCultureInfo)));
-            parameters.Add(new SqliteParameter("@volume", Volume.ToString("F7", usCultureInfo)));
-
-            //use the classic c# tuple formatting "<x1,y1>,<x2,y2>,..." 
-            string formattedCuttingData =
-                string.Join(";",
-                            CuttingData.Select(tuple =>
-                                                   $"<{tuple.Item1.ToString("F7", usCultureInfo)},{tuple.Item2.ToString("F7", usCultureInfo)}>"));
-            parameters.Add(new SqliteParameter("@data", formattedCuttingData));
-            parameters.Add(new SqliteParameter("@failure_reason", string.Join(',', failureReasons)));
+           
+            string serializedFrameData = string.Join(";",frameData.Select(x =>
+                $"<{x.timestamp.ToString("F7", usCultureInfo)}," +
+                $"{x.position.ToString("F7", usCultureInfo)}," +
+                $"{x.rotation.ToString("F7", usCultureInfo)}," +
+                $"{x.depth.ToString("F7", usCultureInfo)}>"));
+            
+            Dictionary<string, object> parameters = new Dictionary<string, object>
+            {
+                ["@username"] = Username,
+                ["@timestamp"] = Timestamp.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo),
+                ["@max_depth"] = MaxDepthInMM.ToString("F7", usCultureInfo),
+                ["@lletz"] = LLETZ,
+                ["@contact_time"] = ContactTime.ToString("F7", usCultureInfo),
+                ["@sling_on_time"] = SlingOnTime.ToString("F7", usCultureInfo),
+                ["@volume"] = VolumeInMM.ToString("F7", usCultureInfo),
+                ["@data"] = serializedFrameData,
+                ["@failure_reason"] = string.Join(',', failureReasons),
+            };
 
             return parameters;
         }
@@ -327,7 +152,7 @@ namespace VR_Koni.UserData
             CultureInfo ci = new("en-us");
             return @$"{emoji ?? Username}, {MaxDepthInMM.ToString("F3", ci)}, " +
                    @$"{LLETZ.ToString("F3", ci)}, {ContactTime.ToString("F3", ci)}, " +
-                   @$"{Volume.ToString("F3", ci)}, {SlingOnTime.ToString("F3", ci)}, {Timestamp:yyyy-MM-dd}";
+                   @$"{VolumeInMM.ToString("F3", ci)}, {SlingOnTime.ToString("F3", ci)}, {Timestamp:yyyy-MM-dd}";
         }
 
         public static string SQLDepthHeader()
@@ -356,11 +181,85 @@ namespace VR_Koni.UserData
             row.AppendChild(ExportExcel.AddCellWithNumber(MaxDepthInMM));
             row.AppendChild(ExportExcel.AddCellWithNumber(LLETZ));
             row.AppendChild(ExportExcel.AddCellWithNumber(ContactTime));
-            row.AppendChild(ExportExcel.AddCellWithNumber(Volume));
+            row.AppendChild(ExportExcel.AddCellWithNumber(VolumeInMM));
             row.AppendChild(ExportExcel.AddCellWithNumber(SlingOnTime));
             row.AppendChild(ExportExcel.AddCellWithDate(Timestamp));
 
             return row;
         }
+        private List<SDFShapes.TransformData> ParseTransformData(string input){
+            var result = new List<SDFShapes.TransformData>();
+            var entries = input.Split(';');
+
+            foreach (var entry in entries)
+            {
+                var trimmed = entry.Trim();
+                if (string.IsNullOrEmpty(trimmed)) continue;
+
+                // Expecting format: <timestamp,(x,y,z),(x,y,z,w),depth>
+                trimmed = trimmed.Trim('<', '>');
+
+                // Split around top-level commas ignoring nested ones
+                var parts = SplitTopLevel(trimmed);
+
+                float timestamp = float.Parse(parts[0], CultureInfo.InvariantCulture);
+                Vector3 position = ParseVector3(parts[1]);
+                Quaternion rotation = ParseQuaternion(parts[2]);
+                float depth = float.Parse(parts[3], CultureInfo.InvariantCulture);
+
+                var data = new SDFShapes.TransformData
+                {
+                    timestamp = timestamp,
+                    position = position,
+                    rotation = rotation,
+                    depth = depth
+                };
+
+                result.Add(data);
+            }
+
+        return result;
+    }
+
+    private Vector3 ParseVector3(string s)
+    {
+        var nums = s.Trim('(', ')').Split(',');
+        return new Vector3(
+            float.Parse(nums[0], CultureInfo.InvariantCulture),
+            float.Parse(nums[1], CultureInfo.InvariantCulture),
+            float.Parse(nums[2], CultureInfo.InvariantCulture)
+        );
+    }
+
+    private Quaternion ParseQuaternion(string s)
+    {
+        var nums = s.Trim('(', ')').Split(',');
+        return new Quaternion(
+            float.Parse(nums[0], CultureInfo.InvariantCulture),
+            float.Parse(nums[1], CultureInfo.InvariantCulture),
+            float.Parse(nums[2], CultureInfo.InvariantCulture),
+            float.Parse(nums[3], CultureInfo.InvariantCulture)
+        );
+    }
+    private List<string> SplitTopLevel(string s)
+    {
+        var result = new List<string>();
+        int depth = 0;
+        int start = 0;
+
+        for (int i = 0; i < s.Length; i++)
+        {
+            if (s[i] == '(') depth++;
+            else if (s[i] == ')') depth--;
+            else if (s[i] == ',' && depth == 0)
+            {
+                result.Add(s.Substring(start, i - start));
+                start = i + 1;
+            }
+        }
+
+        result.Add(s.Substring(start));
+        return result;
+    }
     }
 }

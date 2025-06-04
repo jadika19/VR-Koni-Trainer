@@ -78,7 +78,7 @@ namespace VR_Koni.OperationRoom
         // Constructor
         public SurgeryRecording()
         {
-            toolBehaviour = GameManager.Instance.GetToolBehaviour();
+            // toolBehaviour = GameManager.Instance.GetToolBehaviour();
         }
 
         public SurgeryRecording(OperationRecorder operationRecorder)
