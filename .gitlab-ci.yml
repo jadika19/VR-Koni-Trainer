@@ -1,7 +1,23 @@
 stages:
+  - pre-checks
   - build
   - test
   - release
+
+# ----------------------------------------------------------------------------------------------------
+
+# Checks if the creator of an MR merged main
+check_main_merged:
+  stage: pre-checks
+  script:
+    - git fetch origin main
+    - git merge-base --is-ancestor origin/main HEAD || {
+        echo "❌ Dein Branch enthält nicht die aktuellen Änderungen aus main!";
+        exit 1;
+      }
+  rules:
+    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+      when: always
 
 # ----------------------------------------------------------------------------------------------------
 
