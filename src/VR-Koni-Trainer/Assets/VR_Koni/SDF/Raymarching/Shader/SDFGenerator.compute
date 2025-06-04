@@ -1,0 +1,252 @@
+#pragma kernel CSMain
+
+#define SHAPE_TYPE_SPHERE 0
+#define SHAPE_TYPE_BOX 1
+#define SHAPE_TYPE_CUT_SLING 2
+
+struct SphereParams {
+    float radius;
+};
+
+struct BoxParams {
+    float3 halfDimensions;
+};
+
+struct SlingParams
+{
+    float radius;
+    float xScale;
+    float boxHeight;
+    float extrusionHeight;
+};
+
+//StructuredBuffer<SphereParams> _SphereParams;
+//<BoxParams> _BoxParams;
+StructuredBuffer<SlingParams> _SlingParams;
+
+// Texture where we'll store our SDF
+RWTexture3D<float> Result;
+RWStructuredBuffer<uint> VolumeResult;
+float3 TextureDimensions;
+float3 VolumeMin;
+float3 VolumeMax;
+float VolumeSize;
+
+// Input data for SDF positions and rotations
+StructuredBuffer<float3> Positions;   // xyz = position
+StructuredBuffer<float4> Rotations;   // Quaternions for rotation
+uint NumSDFs;
+uint ShapeTypeID;
+
+float sdBox(float3 p, BoxParams params)
+{
+    float3 q = abs(p) - params.halfDimensions;
+    return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
+}
+
+float sdSphere(float3 p, SphereParams params) {
+    return length(p) - params.radius;
+}
+
+// Accurate ellipse SDF
+float sdEllipse(float2 p, float2 ab)
+{
+    p = abs(p); 
+    if(p.x > p.y) {
+        float2 temp = p;
+        p.x = temp.y; 
+        p.y = temp.x;
+        
+        temp = ab;
+        ab.x = temp.y; 
+        ab.y = temp.x;
+    }
+    
+    float l = ab.y*ab.y - ab.x*ab.x;
+    float m = ab.x*p.x/l;      float m2 = m*m; 
+    float n = ab.y*p.y/l;      float n2 = n*n; 
+    float c = (m2+n2-1.0)/3.0; float c3 = c*c*c;
+    float q = c3 + m2*n2*2.0;
+    float d = c3 + m2*n2;
+    float g = m + m*n2;
+    float co;
+    
+    if(d < 0.0)
+    {
+        float h = acos(q/c3)/3.0;
+        float s = cos(h);
+        float t = sin(h)*sqrt(3.0);
+        float rx = sqrt(-c*(s + t + 2.0) + m2);
+        float ry = sqrt(-c*(s - t + 2.0) + m2);
+        co = (ry+sign(l)*rx+abs(g)/(rx*ry)- m)/2.0;
+    }
+    else
+    {
+        float h = 2.0*m*n*sqrt(d);
+        float s = sign(q+h)*pow(abs(q+h), 1.0/3.0);
+        float u = sign(q-h)*pow(abs(q-h), 1.0/3.0);
+        float rx = -s - u - c*4.0 + 2.0*m2;
+        float ry = (s - u)*sqrt(3.0);
+        float rm = sqrt(rx*rx + ry*ry);
+        co = (ry/sqrt(rm-rx)+2.0*g/rm-m)/2.0;
+    }
+    
+    float2 r = ab * float2(co, sqrt(1.0-co*co));
+    return length(r-p) * sign(p.y-r.y);
+}
+
+float sdSling(float3 p, SlingParams params)
+{
+    // PART 1: ELLIPSE (proper ellipse SDF, not squished circle)
+    float absXScale = abs(params.xScale);
+    
+    // Set ellipse dimensions: [x-radius, y-radius]
+    // x-radius gets scaled by xScale parameter
+    float2 ellipseRadii = float2(params.radius * absXScale, params.radius);
+    
+    // Use the precise ellipse SDF
+    float ellipseSdf = sdEllipse(p.xy, ellipseRadii);
+    
+    // Cut off the bottom half of the ellipse (only keep +y portion)
+    float halfEllipseSdf = max(ellipseSdf, -p.y);
+    
+    // Extrude along z-axis
+    float2 w1 = float2(halfEllipseSdf, abs(p.z) - params.extrusionHeight);
+    float extrudedHalfEllipse = min(max(w1.x, w1.y), 0.0) + length(max(w1, 0.0));
+    
+    // PART 2: BOX UNDERNEATH
+    // Width of the ellipse at y=0 is exactly 2*a where a is the x-radius
+    float boxWidth = 2.0 * params.radius * absXScale;
+    float2 boxSize = float2(boxWidth * 0.5, params.boxHeight + 0.0004);
+    
+    // Position box so its top edge is exactly at y=0
+    float3 boxPos = float3(p.x, p.y + boxSize.y - 0.0004, p.z);
+    
+    // Calculate box SDF
+    float2 d = abs(boxPos.xy) - boxSize;
+    float boxSdf2D = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+    
+    // Extrude the box with the same height as the half-ellipse
+    float2 w2 = float2(boxSdf2D, abs(p.z) - params.extrusionHeight);
+    float extrudedBox = min(max(w2.x, w2.y), 0.0) + length(max(w2, 0.0));
+    
+    // Combine the two shapes (union)
+    return min(extrudedHalfEllipse, extrudedBox);
+}
+
+float smoothMax(float a, float b, float k) 
+{
+    // Same logic as smooth min, but with negated inputs and output
+    float h = max(k - abs(a - b), 0.0) / k;
+    return max(a, b) + h * h * k * 0.25;
+}
+
+float sdKoni(float3 p, float radius, float ySquish, float holeRadius, float blend)
+{
+    // Apply y-squish to the input position
+    float3 squishP = p;
+    squishP.y /= ySquish;
+                
+    // Basic hemisphere calculation with squished coordinates
+    float basicDist = length(squishP) - radius;
+                
+    // Cut off bottom for hemisphere (accounting for squish)
+    float hemisphereDist = max(basicDist, -squishP.y);
+
+    float cylinderDist = length(squishP.xz) - holeRadius;
+
+    hemisphereDist = smoothMax(hemisphereDist, -cylinderDist, blend);
+                
+    // Scale the distance to account for the y-squish transformation
+    // This correction is crucial for maintaining an exact SDF
+    float scaleFactor = min(1.0, ySquish);
+    hemisphereDist *= scaleFactor;
+                
+    return hemisphereDist;
+}
+
+// Apply quaternion rotation to a point
+float3 rotateWithQuaternion(float3 p, float4 q)
+{
+    float3 v = float3(q.x, q.y, q.z);
+    float s = q.w;
+    return p + 2.0 * cross(cross(p, v) + s * p, v);
+}
+
+
+float opSmoothUnion( float d1, float d2, float k )
+{
+    float h = clamp( 0.5 + 0.5*(d2-d1)/k, 0.0, 1.0 );
+    return lerp( d2, d1, h ) - k*h*(1.0-h);
+}
+
+// Calculate distance from point to all boxes
+float calculateSDFDistance(float3 p, uint shape)
+{
+    float dist = 1e10; // Initialize to a large value
+    bool voxelFound = false;
+    
+    for (uint i = 0; i < NumSDFs; i++)
+    {
+        float3 pos = Positions[i];
+        float4 rot = Rotations[i];
+        
+        // Transform point to box local space
+        float3 localP = p - pos.xyz;
+        
+        // Apply rotation
+        localP = rotateWithQuaternion(localP, rot);
+
+        float shapeDist;
+        
+        switch(shape)
+        {
+        case SHAPE_TYPE_SPHERE:
+            //shapeDist = sdSphere(localP, _SphereParams[0]);
+            break;
+        case SHAPE_TYPE_BOX:
+            //shapeDist = sdBox(localP, _BoxParams[0]);
+            break;
+        case SHAPE_TYPE_CUT_SLING:
+            shapeDist = sdSling(localP, _SlingParams[0]);
+            float koniDist = sdKoni(localP, 0.0285, 0.75, 0.00275, 0.0075);
+            float cutoutDist = max(shapeDist, koniDist);
+            //float3 voxelSize = (VolumeMax - VolumeMin) / TextureDimensions;
+            //float voxelVolume = voxelSize.x * voxelSize.y * voxelSize.z;
+            if (cutoutDist < 0.0)
+            {
+                voxelFound = true;
+            }
+            break;
+        default:
+            shapeDist = 1e10;
+            break;
+        }
+        
+        // Union operation
+        dist = min(dist, shapeDist);
+        //dist = opSmoothUnion(dist, shapeDist, 0.0025);
+    }
+    if (voxelFound)
+    {
+        InterlockedAdd(VolumeResult[0], 1);
+    }
+    
+    return dist;
+}
+
+[numthreads(8, 8, 8)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    uint shape = ShapeTypeID;
+    
+    // Convert from texture coordinates to world space
+    float3 normalizedPos = float3(id) / TextureDimensions;
+    float3 worldPos = lerp(VolumeMin, VolumeMax, normalizedPos);
+    
+    // Calculate the SDF value at this point
+    float distanceField = calculateSDFDistance(worldPos, shape);
+    
+    // Store the result
+    Result[id] = distanceField;
+}
