@@ -17,7 +17,7 @@ check_main_merged:
       }
   rules:
     - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
-      when: always
+      when: never
 
 # ----------------------------------------------------------------------------------------------------
 
@@ -63,11 +63,6 @@ create_build_branch:
   stage: build
   script:
     - .\.gitlab\workflows\build.bat
-    - mkdir build_release
-    - mkdir build_release\Build
-    - Copy-Item .\build\* -Recurse -Destination build_release\Build
-    - '& ''C:\Program Files (x86)\NSIS\makensis.exe'' .\installer\installer.nsi'
-    - Copy-Item .\installer\VR-Koni-Trainer-Installer.exe build_release\
     - echo "BUILD_UUID=$env:CI_JOB_ID" | Out-File -Encoding ASCII vars.env
   tags: 
     - hda-runner
@@ -78,7 +73,7 @@ create_build_branch:
     name: "Build"
     expire_in: 2 hrs
     paths:
-      - .\build_release\
+      - .\build\
     reports:
       dotenv: vars.env 
 
