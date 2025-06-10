@@ -9,6 +9,14 @@
     - 2d Till, Nicolas, Elian
 
 
+## 2025-06-10
+- 10:15 Arrival
+- 10:20 Standup
+- 10:30 Retro (Both Teams)
+- 11:15 Sync Teams (2D/VR)
+- 11:30 Free Work
+- 13:25 Outro
+
 ## 2025-06-03
 - 10:15 Arrival
 - 10:20 Presentation Ute: Evaluation and more
