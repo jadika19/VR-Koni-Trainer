@@ -5,7 +5,6 @@ using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
-using VR_Koni.GUI;
 using UnityEngine;
 
 namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
@@ -19,7 +18,8 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         private Label errorLabel;
         private Label linkToRegisterScreenLabel;
 
-        #region  LocalizationStrings
+#region LocalizationStrings
+
         private readonly LocalizedString usernamePlaceholder = new()
         {
             TableReference = ProjectConstants.UiToolKitLocalizationTableName,
@@ -49,22 +49,27 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             TableReference = ProjectConstants.UiToolKitLocalizationTableName,
             TableEntryReference = "LoginViewPopupHeaderText"
         };
+
         private readonly LocalizedString popupDescriptionLocalized = new()
         {
             TableReference = ProjectConstants.UiToolKitLocalizationTableName,
             TableEntryReference = "LoginViewPopupDescriptionText"
         };
+
         private readonly LocalizedString popupLeftButtonText = new()
         {
             TableReference = ProjectConstants.UiToolKitLocalizationTableName,
             TableEntryReference = "LoginViewPopupLeftButtonText"
         };
+
         private readonly LocalizedString popupRightButtonText = new()
         {
             TableReference = ProjectConstants.UiToolKitLocalizationTableName,
             TableEntryReference = "LoginViewPopupRightButtonText"
         };
-        #endregion
+
+#endregion
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
@@ -76,11 +81,6 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             errorLabel = rootElement.Q<Label>("ErrorLabel");
             togglePasswordVisibilityButton = rootElement.Q<Button>("TogglePasswordVisibilityButton");
             linkToRegisterScreenLabel = rootElement.Q<Label>("LinkToRegisterScreenLabel");
-
-            loginButton.focusable = false;
-            guestLoginButton.focusable = false;
-            togglePasswordVisibilityButton.focusable = false;
-            linkToRegisterScreenLabel.focusable = false;
 
             ResetViewSelections();
         }
@@ -94,8 +94,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             // Register focus events for placeholders.
             usernameTextField.RegisterCallback<FocusInEvent>(OnUsernameFocusIn);
             usernameTextField.RegisterCallback<FocusOutEvent>(OnUsernameFocusOut);
+            usernameTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
             passwordTextField.RegisterCallback<FocusInEvent>(OnPasswordFocusIn);
             passwordTextField.RegisterCallback<FocusOutEvent>(OnPasswordFocusOut);
+            passwordTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
 
             // Register click event for label
             linkToRegisterScreenLabel.RegisterCallback<ClickEvent>(ShowRegisterScreen);
@@ -113,8 +115,10 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             // Unregister focus events for placeholders.
             usernameTextField.UnregisterCallback<FocusInEvent>(OnUsernameFocusIn);
             usernameTextField.UnregisterCallback<FocusOutEvent>(OnUsernameFocusOut);
+            usernameTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
             passwordTextField.UnregisterCallback<FocusInEvent>(OnPasswordFocusIn);
             passwordTextField.UnregisterCallback<FocusOutEvent>(OnPasswordFocusOut);
+            passwordTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
 
             // Unregister Click events for label
             linkToRegisterScreenLabel.UnregisterCallback<ClickEvent>(ShowRegisterScreen);
@@ -148,31 +152,33 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             UpdatePlaceholders();
         }
 
-        private void TogglePasswordVisibility() => passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
+        private void TogglePasswordVisibility() =>
+            passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
 
         private void GuestLogin()
         {
             //TODO: Rework to get translation per key value pair
-            PopupScreenManager.Instance.Show(headerLocalized:popupHeaderLocalized,
-                                    descriptionLocalized:popupDescriptionLocalized,
-                                    rightButtonTextLocalized:popupLeftButtonText, 
-                                    actionRight:() =>
-                                    {
-                                        LoginRegisterScreenManager.LoginScreenSelected?.Invoke(false);
-                                    },
-                                    leftButtonTextLocalized: popupRightButtonText,
-                                    actionLeft: () =>
-                                    {
-                                        DataManager.Instance.LogInGuest();
-                                        ApplicationManager.SwitchToMainMenu();
-                                    });
+            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderLocalized,
+                                             descriptionLocalized: popupDescriptionLocalized,
+                                             rightButtonTextLocalized: popupLeftButtonText,
+                                             actionRight: () =>
+                                             {
+                                                 LoginRegisterScreenManager.LoginScreenSelected?.Invoke(false);
+                                             },
+                                             leftButtonTextLocalized: popupRightButtonText,
+                                             actionLeft: () =>
+                                             {
+                                                 DataManager.Instance.LogInGuest();
+                                                 ApplicationManager.SwitchToMainMenu();
+                                             });
         }
 
         private void Login()
         {
             errorLabel.SetIsVisible(false);
 
-            if (string.Equals(passwordTextField.value, passwordPlaceholder.GetLocalizedString()) || string.Equals(usernameTextField.value, usernamePlaceholder.GetLocalizedString()))
+            if (string.Equals(passwordTextField.value, passwordPlaceholder.GetLocalizedString()) ||
+                string.Equals(usernameTextField.value, usernamePlaceholder.GetLocalizedString()))
             {
                 errorLabel.text = emptyFieldsError.GetLocalizedString();
                 errorLabel.SetIsVisible(true);
@@ -190,10 +196,17 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         }
 
         // Methods to handle focus events.
-        private void OnUsernameFocusIn(FocusInEvent evt) => ClearUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
-        private void OnUsernameFocusOut(FocusOutEvent evt) => RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
-        private void OnPasswordFocusIn(FocusInEvent evt) => ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
-        private void OnPasswordFocusOut(FocusOutEvent evt) => RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+        private void OnUsernameFocusIn(FocusInEvent evt) =>
+            ClearUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
+
+        private void OnUsernameFocusOut(FocusOutEvent evt) =>
+            RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
+
+        private void OnPasswordFocusIn(FocusInEvent evt) =>
+            ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+
+        private void OnPasswordFocusOut(FocusOutEvent evt) =>
+            RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
 
         // Clears username-placeholder.
         private void ClearUsernamePlaceholder(TextField textField, string placeholder)
@@ -260,13 +273,27 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         /// <returns>Returns true if the text field is empty or contains the placeholder text; otherwise, false.</returns>
         private bool IsTextFieldEmptyOrPlaceholder(TextField textField, string placeholder)
         {
-            return string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(textField.value);
+            return string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase) ||
+                   string.IsNullOrEmpty(textField.value);
         }
 
+        // Clear all placeholders when switching to other screen.
         public void ClearAll()
         {
             UpdatePlaceholders();
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
+            errorLabel.text = string.Empty;
+            errorLabel.SetIsVisible(false);
+        }
+
+        // Handles Enter key press in the login input field.
+        private void InputFieldOnEnterPressed(KeyDownEvent evt)
+        {
+            if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
+            {
+                Login();
+                evt.StopPropagation();
+            }
         }
     }
 }

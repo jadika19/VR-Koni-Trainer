@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
@@ -10,24 +9,57 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 {
     public class RegisterView : IUIView
     {
-        public VisualElement RootElement { get; private set; }
+        private readonly LocalizedString dsgvoNotAcceptedError = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "RegisterErrorDSGVONotAccepted"
+        };
 
-        private Button registerButton, togglePasswordVisibilityButton, togglePasswordRepeatVisibilityButton;
-        private TextField usernameTextField, passwordTextField, passwordRepeatTextField;
+        private readonly LocalizedString emptyFieldsError = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "EmptyFieldsError"
+        };
+
+        private readonly LocalizedString passwordNotMatchingError = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "RegisterErrorPasswordNotMatching"
+        };
+
+        private readonly LocalizedString passwordPlaceholder = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "PasswordPlaceholder"
+        };
+
+        private readonly LocalizedString passwordRepeatPlaceholder = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "PasswordRepeatPlaceholder"
+        };
+
+        private readonly LocalizedString userAlreadyExistsError = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "RegisterErrorUserAlreadyExists"
+        };
+
+        private readonly LocalizedString usernamePlaceholder = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "UsernamePlaceholder"
+        };
+
         private Toggle dsgvoToggle;
         private Label errorLabel;
-
-        private Label showPrivacyPolicyLabel;
         private Label linkToLoginScreenLabel;
 
-        private readonly LocalizedString usernamePlaceholder = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "UsernamePlaceholder" };
-        private readonly LocalizedString passwordPlaceholder = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "PasswordPlaceholder" };
-        private readonly LocalizedString passwordRepeatPlaceholder = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "PasswordRepeatPlaceholder" };
+        private Button registerButton, togglePasswordVisibilityButton, togglePasswordRepeatVisibilityButton;
 
-        private readonly LocalizedString emptyFieldsError = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "EmptyFieldsError" };
-        private readonly LocalizedString passwordNotMatchingError = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "RegisterErrorPasswordNotMatching" };
-        private readonly LocalizedString dsgvoNotAcceptedError = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "RegisterErrorDSGVONotAccepted" };
-        private readonly LocalizedString userAlreadyExistsError = new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "RegisterErrorUserAlreadyExists" };
+        private Label showPrivacyPolicyLabel;
+        private TextField usernameTextField, passwordTextField, passwordRepeatTextField;
+        public VisualElement RootElement { get; private set; }
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -49,11 +81,8 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         public void SubscribeToEvents()
         {
             registerButton.clicked += Register;
-            registerButton.focusable = false;
             togglePasswordVisibilityButton.clicked += TogglePasswordVisibility;
-            togglePasswordVisibilityButton.focusable = false;
             togglePasswordRepeatVisibilityButton.clicked += TogglePasswordRepeatVisibility;
-            togglePasswordRepeatVisibilityButton.focusable = false;
 
             //Register focus events for placeholders
             usernameTextField.RegisterCallback<FocusInEvent>(OnUsernameFocusIn);
@@ -62,8 +91,6 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             passwordTextField.RegisterCallback<FocusOutEvent>(OnPasswordFocusOut);
             passwordRepeatTextField.RegisterCallback<FocusInEvent>(OnPasswordRepeatFocusIn);
             passwordRepeatTextField.RegisterCallback<FocusOutEvent>(OnPasswordRepeatFocusOut);
-
-            dsgvoToggle.focusable = false;
 
             //Register Click event for Label
             showPrivacyPolicyLabel.RegisterCallback<ClickEvent>(ShowPrivacyPolicyScreen);
@@ -131,9 +158,9 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         }
 
         /// <summary>
-        /// Updates the placeholder text in the username and password text fields.
-        /// Retrieves the localized placeholder values for the username, password and passwordRepeat fields 
-        /// and sets them as the text field values to reflect the current language settings.
+        ///     Updates the placeholder text in the username and password text fields.
+        ///     Retrieves the localized placeholder values for the username, password and passwordRepeat fields
+        ///     and sets them as the text field values to reflect the current language settings.
         /// </summary>
         private void UpdatePlaceholders()
         {
@@ -149,16 +176,21 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             UpdatePlaceholders();
         }
 
-        private void TogglePasswordVisibility() => passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
-        private void TogglePasswordRepeatVisibility() => passwordRepeatTextField.TogglePasswordVisibility(togglePasswordRepeatVisibilityButton);
+        private void TogglePasswordVisibility()
+        {
+            passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
+        }
+
+        private void TogglePasswordRepeatVisibility()
+        {
+            passwordRepeatTextField.TogglePasswordVisibility(togglePasswordRepeatVisibilityButton);
+        }
 
         private void UpdateBorderColor(ChangeEvent<bool> evt)
         {
             dsgvoToggle.RemoveFromClassList("dsgvo-toggle-error-state");
             if (!evt.newValue)
-            {
                 dsgvoToggle.AddToClassList("dsgvo-toggle-error-state");
-            }
         }
 
         private void Register()
@@ -175,7 +207,9 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
                 errorLabel.SetIsVisible(true);
                 return;
             }
-            if (string.Equals(passwordTextField.value, passwordPlaceholder.GetLocalizedString()) || string.Equals(usernameTextField.value, usernamePlaceholder.GetLocalizedString()))
+
+            if (string.Equals(passwordTextField.value, passwordPlaceholder.GetLocalizedString()) ||
+                string.Equals(usernameTextField.value, usernamePlaceholder.GetLocalizedString()))
             {
                 errorLabel.text = emptyFieldsError.GetLocalizedString();
                 errorLabel.SetIsVisible(true);
@@ -209,12 +243,35 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
         //Methods to handle focus events
         //TODO: check if it is necessary in unity 6
-        private void OnUsernameFocusIn(FocusInEvent evt) => ClearUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
-        private void OnUsernameFocusOut(FocusOutEvent evt) => RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
-        private void OnPasswordFocusIn(FocusInEvent evt) => ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
-        private void OnPasswordFocusOut(FocusOutEvent evt) => RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
-        private void OnPasswordRepeatFocusIn(FocusInEvent evt) => ClearPasswordRepeatPlaceholder(passwordRepeatTextField, passwordRepeatPlaceholder.GetLocalizedString());
-        private void OnPasswordRepeatFocusOut(FocusOutEvent evt) => RestorePasswordRepeatPlaceholder(passwordRepeatTextField, passwordRepeatPlaceholder.GetLocalizedString());
+        private void OnUsernameFocusIn(FocusInEvent evt)
+        {
+            ClearUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
+        }
+
+        private void OnUsernameFocusOut(FocusOutEvent evt)
+        {
+            RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
+        }
+
+        private void OnPasswordFocusIn(FocusInEvent evt)
+        {
+            ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+        }
+
+        private void OnPasswordFocusOut(FocusOutEvent evt)
+        {
+            RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+        }
+
+        private void OnPasswordRepeatFocusIn(FocusInEvent evt)
+        {
+            ClearPasswordRepeatPlaceholder(passwordRepeatTextField, passwordRepeatPlaceholder.GetLocalizedString());
+        }
+
+        private void OnPasswordRepeatFocusOut(FocusOutEvent evt)
+        {
+            RestorePasswordRepeatPlaceholder(passwordRepeatTextField, passwordRepeatPlaceholder.GetLocalizedString());
+        }
 
         // Clears the username-placeholder.
         private void ClearUsernamePlaceholder(TextField textField, string placeholder)
@@ -227,9 +284,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             ClearPlaceholder(textField, placeholder);
             if (IsTextFieldEmptyOrPlaceholder(textField, placeholder))
-            {
                 TogglePasswordVisibility();
-            }
         }
 
         // Clears the password-repeat-placeholder and toggles its visibility.
@@ -237,9 +292,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             ClearPlaceholder(textField, placeholder);
             if (IsTextFieldEmptyOrPlaceholder(textField, placeholder))
-            {
                 TogglePasswordRepeatVisibility();
-            }
         }
 
         // Restores the username-placeholder.
@@ -253,9 +306,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             RestorePlaceholder(textField, placeholder);
             if (IsTextFieldEmptyOrPlaceholder(textField, placeholder))
-            {
                 TogglePasswordVisibility();
-            }
         }
 
         // Restores the password-repeat-placeholder and toggles its visibility.
@@ -263,18 +314,14 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         {
             RestorePlaceholder(textField, placeholder);
             if (IsTextFieldEmptyOrPlaceholder(textField, placeholder))
-            {
                 TogglePasswordRepeatVisibility();
-            }
         }
 
         // Restores the placeholder if there is no input.
         private void RestorePlaceholder(TextField textField, string placeholder)
         {
             if (string.IsNullOrEmpty(textField.value))
-            {
                 textField.value = placeholder;
-            }
         }
 
         // Clears the placeholder to take input.
@@ -300,21 +347,28 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         }
 
         /// <summary>
-        /// Checks if the text field is either empty or contains the specified placeholder text.
+        ///     Checks if the text field is either empty or contains the specified placeholder text.
         /// </summary>
         /// <param name="textField">The text field to check.</param>
         /// <param name="placeholder">The placeholder text to compare against.</param>
         /// <returns>Returns true if the text field is empty or contains the placeholder text; otherwise, false.</returns>
         private bool IsTextFieldEmptyOrPlaceholder(TextField textField, string placeholder)
         {
-            return string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(textField.value);
+            return string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase) ||
+                   string.IsNullOrEmpty(textField.value);
         }
-        
+
+        // Clear all placeholders when switching to other screen.
         public void ClearAll()
         {
             UpdatePlaceholders();
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
             passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, true);
+            dsgvoToggle.value = false;
+            errorLabel.text = string.Empty;
+            errorLabel.SetIsVisible(false);
+            dsgvoToggle.RemoveFromClassList("dsgvo-toggle-error-state");
+            dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
         }
     }
 }
