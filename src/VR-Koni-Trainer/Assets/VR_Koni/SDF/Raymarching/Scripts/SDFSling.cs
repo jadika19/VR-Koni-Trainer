@@ -49,7 +49,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
         // Public accessor for the recorded data
         public List<SDFShapes.TransformData> RecordedFrames => recordedFrames;
-
+        
+        // Bool for GameStateCheck
+        private bool isOnGoing = false;
+        
         private void Awake()
         {
             _bakedEllipsePoints = SampleUpperEllipseInX(slingParams, numEllipsePoints);
@@ -63,6 +66,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 enabled = false;
             }
+            
+            GameManager.Instance.OnGameStateChanged += CheckGamestate;
+        }
+        
+        private void OnDestroy()
+        {
+            GameManager.Instance.OnGameStateChanged -= CheckGamestate;
         }
         
         private void OnValidate()
@@ -127,13 +137,26 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             _isRecording = isRecording;
             _frameCount = recordedFrames.Count;
         }
-    
+
+        /// <summary>
+        /// Checks the GameState
+        /// </summary>
+        private void CheckGamestate(GameManager.GameState gameState )
+        {
+            isOnGoing = gameState == GameManager.GameState.OperationOngoing;
+        }
+        
         /// <summary>
         /// Starts recording the target transform's position and rotation each frame.
         /// </summary>
         /// <param name="overwrite">If true, clears previous recording data.</param>
         public void StartRecording(bool overwrite = true)
         {
+            if (!isOnGoing)
+            {
+                return;
+            }
+            
             if (targetTransform == null)
             {
                 Debug.LogError("Cannot start recording: No target transform assigned.");
