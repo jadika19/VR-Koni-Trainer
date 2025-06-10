@@ -171,14 +171,20 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             }
         }
 
-        private void SwitchToView(ClickEvent _, IMainMenuView selectedView)
+        private async void SwitchToView(ClickEvent _, IMainMenuView selectedView)
         {
             foreach (IMainMenuView view in allViews)
             {
                 view.RootElement.SetIsVisible(false);
             }
 
-            viewHeader.text = selectedView.ViewName.GetLocalizedString();
+            await LocalizationSettings.InitializationOperation.Task;
+
+            var handle = selectedView.ViewName.GetLocalizedStringAsync();
+            string localizedViewName = await handle.Task;
+
+            viewHeader.text = localizedViewName;
+
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
         }

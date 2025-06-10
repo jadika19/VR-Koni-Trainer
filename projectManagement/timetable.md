@@ -9,6 +9,15 @@
     - 2d Till, Nicolas, Elian
 
 
+## 2025-06-03
+- 10:15 Arrival
+- 10:20 Presentation Ute: Evaluation and more
+- 10:50 Status Update Database?
+- 10:55 Standup
+- 11:10 Sync Teams (2D/VR)
+- 11:25 free work
+- 13:25 Outro
+
 ## 2025-05-28 - End of Sprint 2
 - 10:15 Arrival
 - 10:20 Sprint Review

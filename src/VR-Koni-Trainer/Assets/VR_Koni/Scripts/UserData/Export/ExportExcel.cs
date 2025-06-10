@@ -133,7 +133,7 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTime).ToString(@"hh\:mm\:ss");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTime).ToString(@"hh\:mm\:ss");
-            statsSheet.Cells[$"H{row}"].Value = surgery.Volume;
+            statsSheet.Cells[$"H{row}"].Value = surgery.VolumeInMM;
         }
 
         private static void GenerateGraphWorksheet(ExcelPackage excel, int localUniqueId, List<Surgery> surgeries)
@@ -177,25 +177,26 @@ namespace VR_Koni.UserData.Export
             List<List<Tuple<float, float>>> allTranslatedCuttingData,
             ref int dataRow)
         {
-            List<Tuple<float, float>> cuttingData = PrepareCuttingData(surgery, allTranslatedCuttingData);
-            AddDataToSheet(graphSheet, cuttingData, dataRow);
+            //!TODO  List<Tuple<float, float>> cuttingData = PrepareCuttingData(surgery, allTranslatedCuttingData);
+            //!TODO AddDataToSheet(graphSheet, cuttingData, dataRow);
 
-            _ = CreateSurgeryChart(graphSheet, surgery, dataRow, cuttingData);
+            //!TODO   _ = CreateSurgeryChart(graphSheet, surgery, dataRow, cuttingData);
 
             AddImageToChart(graphSheet, surgery, dataRow);
-            AddToMasterChart(masterChart, graphSheet, surgery, cuttingData, dataRow);
+            //!TODO AddToMasterChart(masterChart, graphSheet, surgery, cuttingData, dataRow);
 
-            dataRow = CalculateNextDataRow(dataRow, cuttingData.Count);
+            //!TODO dataRow = CalculateNextDataRow(dataRow, cuttingData.Count);
         }
 
         private static List<Tuple<float, float>> PrepareCuttingData(
             Surgery surgery,
             List<List<Tuple<float, float>>> allTranslatedCuttingData)
         {
-            DataPoints<Tuple<float, float>> currDataPoints = new(surgery.CuttingData);
-            List<Tuple<float, float>> cuttingData = currDataPoints.GetDataPointsCopy().ToList();
-            allTranslatedCuttingData.Add(cuttingData);
-            return cuttingData;
+            //!TODO DataPoints<Tuple<float, float>> currDataPoints = new(surgery.CuttingData);
+            //!TODO List<Tuple<float, float>> cuttingData = currDataPoints.GetDataPointsCopy().ToList();
+            //!TODO allTranslatedCuttingData.Add(cuttingData);
+            //!TODO return cuttingData;
+            return null;
         }
 
         private static void AddDataToSheet(
@@ -244,7 +245,7 @@ namespace VR_Koni.UserData.Export
             const int IMAGE_HEIGHT = 500;
             const int INCREMENT = IMAGE_HEIGHT + 100; //so 100 px gap between images since height is 500
 
-            foreach (string path in surgery.ImagePaths)
+            foreach (string path in surgery.imagePaths)
             {
                 if (File.Exists(path))
                 {

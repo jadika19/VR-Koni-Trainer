@@ -13,33 +13,24 @@ public class Clock : MonoBehaviour
 
     void Awake()
     {
-        DateTime time = DateTime.Now;
-        hoursPivot.localRotation =
-            Quaternion.Euler(0f, 0f, hoursToDegrees * time.Hour);
-        minutesPivot.localRotation =
-            Quaternion.Euler(0f, 0f, minutesToDegrees * time.Minute);
-        secondsPivot.localRotation =
-            Quaternion.Euler(0f, 0f, secondsToDegrees * time.Second);
-    }
-
-    void Rotate()
-    {
-        DateTime time = DateTime.Now;
-        hoursPivot.localRotation =
-            Quaternion.Euler(0f, 0f, hoursToDegrees * time.Hour);
-        minutesPivot.localRotation =
-            Quaternion.Euler(0f, 0f, minutesToDegrees * time.Minute);
-        secondsPivot.localRotation =
-            Quaternion.Euler(0f, 0f, secondsToDegrees * time.Second);
-    }
-
-    void Start()
-    {
- 
+        Rotate();
     }
 
     void Update()
     {
         Rotate();
+    }
+    
+    void Rotate()
+    {
+        DateTime time = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.Local);
+        float hour = time.Hour % 12 + time.Minute / 60f + time.Second / 3600f;
+
+        hoursPivot.localRotation =
+            Quaternion.Euler(0f, 0f, hoursToDegrees * hour);
+        minutesPivot.localRotation =
+            Quaternion.Euler(0f, 0f, minutesToDegrees * time.Minute);
+        secondsPivot.localRotation =
+            Quaternion.Euler(0f, 0f, secondsToDegrees * time.Second);
     }
 }

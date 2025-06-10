@@ -8,18 +8,18 @@ namespace VR_Koni.OperationRoom
     {
         void Start()
         {
-            GameObject[] PatientArray = Array.Empty<GameObject>();
-
-            PatientArray = GameObject.FindGameObjectsWithTag("Patient");
+            GameObject[] PatientArray = GameObject.FindGameObjectsWithTag("Patient");
 
             foreach (GameObject patient in PatientArray)
             {
                 float yTransition = patient.transform.position.y +
-                                    DataManager.Instance.CurrentUser.Preferences.PatientHeight;
+                    DataManager.Instance.CurrentUser.Preferences.PatientHeight;
 
-                patient.transform.position = new Vector3(patient.transform.position.x,
-                                                         yTransition,
-                                                         patient.transform.position.z);
+                patient.transform.position = new Vector3(
+                    patient.transform.position.x,
+                    yTransition,
+                    patient.transform.position.z
+                );
             }
         }
     }

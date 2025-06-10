@@ -1,0 +1,452 @@
+using System;
+using System.Collections.Generic;
+using Unity.Mathematics;
+using UnityEngine;
+using VR_Koni.Audio;
+
+namespace VR_Koni.SDF.Raymarching.Scripts
+{
+    [ExecuteInEditMode, RequireComponent(typeof(SDFDebugger))]
+    public class SDFSling : MonoBehaviour
+    {
+        [SerializeField] private Transform targetTransform;
+        [SerializeField] private Transform koniTransform;
+        [SerializeField] private SDFShapes.SlingParams slingParams;
+        [SerializeField] private int numEllipsePoints = 16;
+        [SerializeField] private AudioSourceFade activeSlingSound;
+        [SerializeField] private AudioSourceFade fleshContactSound;
+        [SerializeField] private SDFTextureGenerator sdfTextureGenerator;
+        
+        [Header("Recording Settings")]
+        [SerializeField] private bool autoSendToGenerator = true;
+        [SerializeField] private float maxDistancePerFrame = 0.1f; // Maximum distance before interpolation
+        [SerializeField] private float maxAnglePerFrame = 10f; // Maximum rotation angle before interpolation
+        [SerializeField] private int maxInterpolationSteps = 10;
+        
+        [Header("Recording Controls")]
+        [SerializeField] private bool _startRecording = false;
+        [SerializeField] private bool _stopRecording = false;
+        [SerializeField] private bool _clearRecording = false;
+        [SerializeField] private bool _sendToGenerator = false;
+        
+        [Header("Recording Status")]
+        [SerializeField] private bool _isRecording = false;
+        [SerializeField] private int _frameCount = 0;
+        [SerializeField] private bool _isInside = false;
+        
+        private List<Vector3> _bakedEllipsePoints = new List<Vector3>();
+        
+        private SDFDebugger debugger;
+        private float materialID = 0f;
+    
+        // The recorded transform data
+        private List<SDFShapes.TransformData> recordedFrames = new List<SDFShapes.TransformData>();
+    
+        // Tracking variables
+        private bool isRecording = false;
+        private SDFShapes.TransformData lastRecordedFrame;
+        private float recordingStartTime = 0f;
+    
+        // Public accessor for the recorded data
+        public List<SDFShapes.TransformData> RecordedFrames => recordedFrames;
+        
+        // Bool for GameStateCheck
+        private bool isOnGoing = false;
+        
+        private void Awake()
+        {
+            _bakedEllipsePoints = SampleUpperEllipseInX(slingParams, numEllipsePoints);
+            // Get and cache the reference to the SDFDebugger
+            debugger = GetComponent<SDFDebugger>();
+            if (debugger)
+            {
+                InitializeDebugger();
+            }
+            else
+            {
+                enabled = false;
+            }
+            
+            GameManager.Instance.OnGameStateChanged += CheckGamestate;
+        }
+        
+        private void OnDestroy()
+        {
+            GameManager.Instance.OnGameStateChanged -= CheckGamestate;
+        }
+        
+        private void OnValidate()
+        {
+            Debug.Log("SDFSling::OnValidate");
+            
+            // Handle inspector button presses
+            if (_startRecording)
+            {
+                _startRecording = false;
+                StartRecording(true);
+            }
+            
+            if (_stopRecording)
+            {
+                _stopRecording = false;
+                StopRecording();
+            }
+            
+            if (_clearRecording)
+            {
+                _clearRecording = false;
+                ClearRecording();
+            }
+            
+            if (_sendToGenerator)
+            {
+                _sendToGenerator = false;
+                SendDataToGenerator();
+            }
+            
+            UpdateSlingVisualization();
+            UpdateInspectorStatus();
+        }
+        
+        private void InitializeDebugger()
+        {
+            if (debugger)
+            {
+                Debug.Log("SDFSling::InitializeDebugger");
+                debugger.UpdateShape(slingParams, materialID);
+            }
+        }
+        
+        /// <summary>
+        /// Updates the SDF visualization with current parameters
+        /// </summary>
+        private void UpdateSlingVisualization()
+        {
+            if (debugger)
+            {
+                Debug.Log("SDFSling::UpdateSlingVisualization");
+                debugger.UpdateShape(slingParams, materialID);
+            }
+        }
+        
+        /// <summary>
+        /// Updates the inspector status fields
+        /// </summary>
+        private void UpdateInspectorStatus()
+        {
+            _isRecording = isRecording;
+            _frameCount = recordedFrames.Count;
+        }
+
+        /// <summary>
+        /// Checks the GameState
+        /// </summary>
+        private void CheckGamestate(GameManager.GameState gameState )
+        {
+            isOnGoing = gameState == GameManager.GameState.OperationOngoing;
+        }
+        
+        /// <summary>
+        /// Starts recording the target transform's position and rotation each frame.
+        /// </summary>
+        /// <param name="overwrite">If true, clears previous recording data.</param>
+        public void StartRecording(bool overwrite = true)
+        {
+            if (!isOnGoing)
+            {
+                return;
+            }
+            
+            if (targetTransform == null)
+            {
+                Debug.LogError("Cannot start recording: No target transform assigned.");
+                return;
+            }
+        
+            if (overwrite)
+            {
+                recordedFrames.Clear();
+            }
+        
+            recordingStartTime = Time.time;
+            isRecording = true;
+            float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
+            _isInside = (initialDepth < 0.0f);
+            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, initialDepth, recordingStartTime);
+            lastRecordedFrame = currentFrame;
+            if(_isInside)
+            {
+                recordedFrames.Add(currentFrame);
+            }
+            
+        
+            // Capture initial state
+            //lastRecordedFrame = new SDFShapes.TransformData(targetTransform, 0.0f, 0f);
+            //recordedFrames.Add(lastRecordedFrame);
+            
+            if (activeSlingSound != null && !activeSlingSound.IsPlaying)
+            {
+                activeSlingSound.Play();
+            }
+            Debug.Log($"Started recording transform: {targetTransform.name}");
+            UpdateInspectorStatus();
+        }
+
+        /// <summary>
+        /// Stops the transform recording process.
+        /// </summary>
+        public void StopRecording()
+        {
+            if (isRecording == false)
+            {
+                return;
+            }
+
+            isRecording = false;
+            if (activeSlingSound != null && activeSlingSound.IsPlaying)
+            {
+                activeSlingSound.Stop();
+            }
+            if (fleshContactSound != null && fleshContactSound.IsPlaying)
+            {
+                fleshContactSound.Stop();
+            }
+
+            Debug.Log($"Stopped recording. Captured {recordedFrames.Count} frames.");
+            UpdateInspectorStatus();
+
+            // Automatically send data to generator if enabled
+            if (autoSendToGenerator && recordedFrames.Count > 0)
+            {
+                SendDataToGenerator();
+            }
+
+            // String depthString = "";
+            // foreach (SDFShapes.TransformData transformData in recordedFrames)
+            // {
+            //     depthString += $"{transformData.depth * (-100)}.{transformData.timestamp} ";
+            // }
+            // Debug.Log(depthString);
+        }
+        
+        /// <summary>
+        /// Clears all recorded frame data.
+        /// </summary>
+        public void ClearRecording()
+        {
+            recordedFrames.Clear();
+            Debug.Log("Cleared all recorded frames.");
+            UpdateInspectorStatus();
+        }
+        
+        /// <summary>
+        /// Sends the recorded data to the SDFTextureGenerator.
+        /// </summary>
+        public void SendDataToGenerator()
+        {
+            if (sdfTextureGenerator == null)
+            {
+                Debug.LogError("Cannot send data: No SDFTextureGenerator assigned.");
+                return;
+            }
+            
+            if (recordedFrames.Count == 0)
+            {
+                Debug.LogWarning("Cannot send data: No recorded frames available.");
+                return;
+            }
+            
+            sdfTextureGenerator.SetSDFData(recordedFrames, slingParams);
+            Debug.Log($"Sent {recordedFrames.Count} frames and sling parameters to SDFTextureGenerator.");
+        }
+    
+        private void Update()
+        {
+            if (!isRecording || targetTransform == null)
+                return;
+            
+            _isInside = false;
+            float currentDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
+            if (currentDepth < 0.0f)
+            {
+                _isInside = true;
+                if (fleshContactSound != null && !fleshContactSound.IsPlaying)
+                {
+                    fleshContactSound.Play();
+                }
+            }
+            else
+            {
+                if (fleshContactSound != null && fleshContactSound.IsPlaying)
+                {
+                    fleshContactSound.Stop();
+                }
+            }
+            
+            float currentTime = Time.time - recordingStartTime;
+            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, currentDepth, currentTime);
+            
+            if (recordedFrames.Count == 0)
+            {
+                // First frame
+                //recordedFrames.Add(currentFrame);
+                //lastRecordedFrame = currentFrame;
+                //return;
+            }
+            
+            // Check if we need interpolation
+            float distance = Vector3.Distance(currentFrame.position, lastRecordedFrame.position);
+            float angle = Quaternion.Angle(currentFrame.rotation, lastRecordedFrame.rotation);
+            
+            if (distance > maxDistancePerFrame || angle > maxAnglePerFrame || _isInside != (lastRecordedFrame.depth < 0.0f))
+            {
+                // Interpolate between last and current frame
+                InterpolateBetweenFrames(lastRecordedFrame, currentFrame);
+            }
+            else if (HasTransformChanged(currentFrame, lastRecordedFrame) && _isInside)
+            {
+                // Normal recording
+                recordedFrames.Add(currentFrame);
+            }
+            
+            lastRecordedFrame = currentFrame;
+            UpdateInspectorStatus();
+        }
+
+        private float SampleDepth(Vector3 position, Quaternion rotation)
+        {
+            float maxDepth = 0;
+            foreach (Vector3 ellipsePoint in _bakedEllipsePoints)
+            {
+                float depth = SampleKoni(position + (rotation * ellipsePoint));
+                
+                //Color c = Color.cyan;
+                if (depth < .0f) {
+                    maxDepth = Mathf.Min(maxDepth, depth);
+                    //c = Color.red;
+                }
+                
+                //Debug.DrawRay(position, rotation * ellipsePoint, c);
+                //Debug.Log("Max Depth: " + maxDepth);
+            }
+            return maxDepth;
+        }
+        
+        private void InterpolateBetweenFrames(SDFShapes.TransformData startFrame, SDFShapes.TransformData endFrame)
+        {
+            // Debug.Log("Interpolating frames");
+            float distance = Vector3.Distance(endFrame.position, startFrame.position);
+            float angle = Quaternion.Angle(endFrame.rotation, startFrame.rotation);
+            
+            // Calculate how many interpolation steps we need
+            int positionSteps = Mathf.CeilToInt(distance / maxDistancePerFrame);
+            int rotationSteps = Mathf.CeilToInt(angle / maxAnglePerFrame);
+            int steps = Mathf.Max(positionSteps, rotationSteps);
+            
+            // Clamp to prevent too many interpolations
+            steps = Mathf.Min(steps, maxInterpolationSteps);
+            
+            if (steps <= 1)
+            {
+                // No interpolation needed
+                //recordedFrames.Add(endFrame);
+                //return;
+            }
+            
+            // Create interpolated frames
+            for (int i = 1; i <= steps; i++)
+            {
+                float t = (float)i / steps;
+                
+                Vector3 interpolatedPosition = Vector3.Lerp(startFrame.position, endFrame.position, t);
+                Quaternion interpolatedRotation = Quaternion.Slerp(startFrame.rotation, endFrame.rotation, t);
+                float interpolatedTime = Mathf.Lerp(startFrame.timestamp, endFrame.timestamp, t);
+                float interpolatedDepth = SampleDepth(interpolatedPosition, interpolatedRotation);
+                
+                SDFShapes.TransformData interpolatedFrame = new SDFShapes.TransformData
+                {
+                    position = interpolatedPosition,
+                    rotation = interpolatedRotation,
+                    depth = interpolatedDepth,
+                    timestamp = interpolatedTime
+                };
+                lastRecordedFrame = interpolatedFrame;
+                _isInside = (interpolatedDepth < 0.0f);
+                if (_isInside)
+                {
+                    recordedFrames.Add(interpolatedFrame);
+                }
+            }
+        }
+    
+        private bool HasTransformChanged(SDFShapes.TransformData current, SDFShapes.TransformData previous)
+        {
+            // Check position change
+            if (Vector3.SqrMagnitude(current.position - previous.position) > 0.0f)
+                return true;
+            
+            // Check rotation change
+            if (Quaternion.Angle(current.rotation, previous.rotation) > 0.0f)
+                return true;
+            
+            return false;
+        }
+        
+        public static List<Vector3> SampleUpperEllipseInX(SDFShapes.SlingParams s, int numPoints)
+        {
+            if (numPoints < 2)
+                throw new ArgumentException("numPoints must be at least 2 to sample an interval.");
+
+            // a = semi‐major radius in X (scaled by xScale), b = semi‐minor radius in Y
+            float a = math.abs(s.radius * s.xScale);
+            float b = s.radius;
+
+            var pts = new List<Vector3>(numPoints);
+
+            // Step in X from –a to +a, so Δx = (2a)/(numPoints−1)
+            for (int i = 0; i < numPoints; i++)
+            {
+                // t = 0→1 as i goes 0→(numPoints−1)
+                float t = i / (float)(numPoints - 1);
+                float x = math.lerp(-a, +a, t);
+
+                // Solve ellipse: (x/a)^2 + (y/b)^2 = 1  ⇒ y = + b * sqrt(1 – (x/a)^2)
+                float ratio = (x * x) / (a * a);
+                float sqArg = 1f - ratio;
+                sqArg = math.max(sqArg, 0f); // avoid small negative due to FP error
+                float y = b * math.sqrt(sqArg);
+
+                // z stays at 0 (mid-plane of extrusion)
+                pts.Add(new float3(x, y, 0f));
+            }
+
+            return pts;
+        }
+        
+        private float SampleKoni(Vector3 worldP)
+        {
+            Vector3 localP = koniTransform.worldToLocalMatrix.MultiplyPoint3x4(worldP);
+            return SdKoni(localP, .0285f, .75f, .00275f, .0075f);
+        }
+        
+        private static float SmoothMax(float a, float b, float k) {
+            float h = Mathf.Max(k - Mathf.Abs(a - b), 0f) / k;
+            return Mathf.Max(a, b) + h * h * k * 0.25f;
+        }
+
+        private float SdKoni(Vector3 p, float radius, float ySquish, float holeRadius, float blend) {
+            Vector3 squishP = p;
+            squishP.y /= ySquish;
+
+            float basicDist = squishP.magnitude - radius;
+            float hemisphereDist = Mathf.Max(basicDist, -squishP.y);
+            float cylinderDist = new Vector2(squishP.x, squishP.z).magnitude - holeRadius;
+            hemisphereDist = SmoothMax(hemisphereDist, -cylinderDist, blend);
+
+            float scaleFactor = Mathf.Min(1f, ySquish);
+            hemisphereDist *= scaleFactor;
+
+            return hemisphereDist;
+        }
+    }
+}

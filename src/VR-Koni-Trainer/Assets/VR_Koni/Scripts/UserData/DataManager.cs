@@ -297,22 +297,17 @@ namespace VR_Koni.UserData
             }
         }
 
-        public void PostSurgery(SurgeryRecording surgeryRecording) {
-            Surgery s = new (CurrentUser, surgeryRecording);
-
+        public void WriteSurgery(Surgery s)
+        {
             if (!CurrentUser.IsGuest()) {
                 using IDbConnection con = OpenConnection();
                 using IDbCommand cmd = con.CreateCommand();
                 cmd.CommandText = Surgery.SQLPostQuery();
-                
-                foreach (IDbDataParameter param in s.GetSqlParameters()) {
-                    cmd.Parameters.Add(param);
-                }
-                
+                AddParams(cmd, s.GetSqlParameters());
                 cmd.ExecuteNonQuery();
+                
                 cmd.CommandText = "SELECT last_insert_rowid();";
-                s.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                SaveSurgeryRecordingToDisc(surgeryRecording, s.Id);
+                s.Id = Convert.ToInt32(cmd.ExecuteScalar()); //TODO find better way to pass id to surgery
             }
             
             CurrentUser.AddSurgery(s);
