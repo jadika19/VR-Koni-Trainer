@@ -9,7 +9,7 @@
     - 2d Till, Nicolas, Elian
 
 
-## 2025-06-10
+## 2025-06-11
 - 10:15 Arrival
 - 10:20 Standup
 - 10:30 Retro (Both Teams)
