@@ -11,6 +11,8 @@ namespace VR_Koni
     {
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
+        
+        public Material rayMarchingMaterial;
 
         public enum GameState
         {
@@ -60,12 +62,14 @@ namespace VR_Koni
             DataManager.Instance.WriteSurgery(surgery);
         }
 
-        // public static void RestartOperation()
-        // {
-        //     //TODO: Check if game state is properly reset (not only the scene)
-        //     UpdateGameState(GameState.Operation);
-        //     Instance.StartCoroutine(SceneHelper.ReloadScene("VR_OperationRoom"));
-        // }
+        public void RestartOperation()
+        {
+            rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
+            rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
+
+            rayMarchingMaterial.SetTexture("_SDFTexture", null);
+            UpdateGameState(GameState.OperationOngoing);
+        }
 
         // public ToolBehaviour GetToolBehaviour()
         // {

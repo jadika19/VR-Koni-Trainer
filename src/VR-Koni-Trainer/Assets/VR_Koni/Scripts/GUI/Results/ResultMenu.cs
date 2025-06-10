@@ -1,8 +1,6 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 using VR_Koni.GUI.HeightAdjustment;
-using VR_Koni.OperationRoom;
 
 namespace VR_Koni.GUI.Results
 {
@@ -23,9 +21,8 @@ namespace VR_Koni.GUI.Results
         private void BindButtons()
         {
             foreach (Button button in repeatOperationButtons)
-            {
-                // TODO
-                // button.onClick.AddListener(GameManager.Instance.RestartOperation);
+            { 
+                button.onClick.AddListener(GameManager.Instance.RestartOperation);
             }
 
             foreach (Button button in backToMenuButtons)

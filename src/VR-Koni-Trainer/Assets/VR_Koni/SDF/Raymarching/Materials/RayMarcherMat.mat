@@ -109,8 +109,8 @@ Material:
     - _ObjectOneRot: {r: 1.0471978, g: 4.712389, b: 0, a: 0}
     - _ObjectTwoPos: {r: 0.4079, g: 1.5069, b: -0.1497, a: 0}
     - _ObjectTwoRot: {r: 0, g: 0, b: 0, a: 1}
-    - _SDFVolumeMax: {r: 0.86402464, g: 1.2347331, b: 0.023950515, a: 0}
-    - _SDFVolumeMin: {r: 0.8455812, g: 1.213051, b: -0.023849946, a: 0}
+    - _SDFVolumeMax: {r: 0.87093264, g: 1.9610707, b: 0.02415924, a: 0}
+    - _SDFVolumeMin: {r: 0.8399362, g: 1.9239221, b: -0.02804139, a: 0}
     - _Shininess: {r: 0, g: 0, b: 0, a: 6.14}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _TorusRadii: {r: 0.0015, g: 0.0014, b: 0, a: 0}
