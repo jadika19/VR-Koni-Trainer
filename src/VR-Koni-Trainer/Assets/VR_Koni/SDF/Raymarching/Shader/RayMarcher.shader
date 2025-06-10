@@ -1,10 +1,5 @@
 Shader "Custom/RayMarcher_WorldSpace" {
     Properties {
-        _ObjectOnePos("Object One Position", Vector) = (0, 0, 0, 0)
-        _ObjectOneRot("Object One Rotation", Vector) = (0, 0, 0, 0)
-        _ObjectTwoPos("Object Two Position", Vector) = (0, 0, 0, 0)
-        _ObjectTwoRot("Object Two Rotation", Vector) = (0, 0, 0, 0)
-
         _Albedo_1("Color of the Object", Color) = (.45, .37, .67, 1)
         _Albedo_2("Color of the Object", Color) = (0, 0, 0, 1)
         _SpecularColor("Specular color", Color) = (1, 1, 1, 1)
@@ -19,11 +14,6 @@ Shader "Custom/RayMarcher_WorldSpace" {
         _MetallicGlossMap("Metallic (R) + Smoothness (A)", 2D) = "white" {}
         _CutTex ("Cut Albedo (RGB)", 2D) = "white" {}
         _TriplanarBlend     ("Blend Sharpness",  Float) = 1
-        
-        // New properties for SDF volume
-        _SDFTexture ("SDF Volume Texture", 3D) = "white" {}
-        _SDFVolumeMin ("SDF Volume Min", Vector) = (-1, -1, -1, 0)
-        _SDFVolumeMax ("SDF Volume Max", Vector) = (1, 1, 1, 0)
     }
 
     SubShader {
