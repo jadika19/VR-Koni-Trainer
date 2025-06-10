@@ -584,6 +584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a14d48e114795645a52a39e1b38c8c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rayMarchingMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
 --- !u!4 &116225164
 Transform:
   m_ObjectHideFlags: 0
