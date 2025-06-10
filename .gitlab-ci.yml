@@ -1,14 +1,22 @@
 stages:
-  - pre-checks
+  - validate
   - build
   - test
   - release
 
 # ----------------------------------------------------------------------------------------------------
 
+# check if the project can be compiled without problems
+compile_check:
+  stage: validate
+  script:
+    - '"C:\Program Files\Unity\Hub\Editor\6000.0.45f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath .\src\VR-Koni-Trainer -logFile -'
+  tags: 
+    - hda-runner
+
 # Checks if the creator of an MR merged main
 check_main_merged:
-  stage: pre-checks
+  stage: validate
   script:
     - git fetch origin main
     - git merge-base --is-ancestor origin/main HEAD || {
@@ -16,9 +24,9 @@ check_main_merged:
         exit 1;
       }
   rules:
+    # For Merge Requests
     - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
       when: never
-
 # ----------------------------------------------------------------------------------------------------
 
 # Creates a build which artifact will expire after 1,5 days (main)
@@ -58,31 +66,6 @@ create_build_release:
     reports:
       dotenv: vars.env 
 
-# Creates a build which artifact will expire after 2 hours (feature-branches)
-create_build_branch:
-  stage: build
-  script:
-    - .\.gitlab\workflows\build.bat
-    - echo "BUILD_UUID=$env:CI_JOB_ID" | Out-File -Encoding ASCII vars.env
-  tags: 
-    - hda-runner
-  rules:
-    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_TAG == null'
-      when: always
-  artifacts:
-    name: "Build"
-    expire_in: 2 hrs
-    paths:
-      - .\build\
-    reports:
-      dotenv: vars.env 
-
-
-  # rules:
-  #   - if: $CI_PIPELINE_SOURCE == "schedule"
-  #   - if: $CI_COMMIT_TAG
-  #  - when: never
-
 # ----------------------------------------------------------------------------------------------------
 
 # Tests will be executed if
@@ -102,13 +85,15 @@ execute_tests:
       - .\results\
   dependencies: []
   rules:
-    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
-      when: always
+    # Never run for Merge Requests
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+    # Run when pushes on main
     - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
       when: always
+    # If Release
     - if: '$CI_COMMIT_TAG'
       when: always
-    - when: never
 
 # ----------------------------------------------------------------------------------------------------
 
@@ -127,7 +112,6 @@ create_release:
   rules:
     - if: '$CI_COMMIT_TAG'
       when: always
-    - when: never
 
 notify_discord:
   stage: release
