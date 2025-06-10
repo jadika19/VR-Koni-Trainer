@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.IO;
 using System.Linq;
-using DocumentFormat.OpenXml.Spreadsheet;
 using UnityEngine;
 using VR_Koni.UserData.Export;
 using Mono.Data.Sqlite;
-using OfficeOpenXml.Packaging.Ionic.Zlib;
 using Unity.Mathematics;
 using VR_Koni.SDF.Raymarching.Scripts;
 
@@ -23,7 +22,9 @@ namespace VR_Koni.UserData
         public string Username { get; set; }
         public DateTime Timestamp { get; private set; }
         public int LLETZ { get; private set; }
+        //The SlingOnTime is defined in milliseconds
         public float SlingOnTime { get; private set; }
+        //The ContactTime is defined in milliseconds
         public float ContactTime { get; private set; }
         public float MaxDepthInMM { get; private set; }
         public double VolumeInMM { get; private set; }
@@ -37,7 +38,7 @@ namespace VR_Koni.UserData
             "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
         
         //Constructor for SurgeryWriteToDB
-        public Surgery(List<SDFShapes.TransformData> frameData, float volume) 
+        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime) 
         {
             Id = -1;
             Username = DataManager.Instance.CurrentUser.Username.Hashed;
@@ -62,9 +63,10 @@ namespace VR_Koni.UserData
                 > 10 => math.abs(10 - ((int)MaxDepthInMM + 1)),
                 _ => 0
             };
-            ContactTime = frameData.Last().timestamp - frameData[0].timestamp;
-            SlingOnTime = frameData.Last().timestamp - frameData[0].timestamp; //TODO find more accurate solution
             VolumeInMM = volume*1000;
+
+            SlingOnTime = slingOnTime;
+            ContactTime = contactTime;
         }
         //Constructor for SurgeryLoadFromDB
         public Surgery(IDataReader result)
@@ -121,40 +123,6 @@ namespace VR_Koni.UserData
             return parameters;
         }
 
-        public List<Tuple<float, float>> FetchCuttingDataFromDB()
-        {
-            List<Tuple<float, float>> result;
-            string data = DataManager.Instance.FetchCuttingData(Id);
-            if (string.IsNullOrEmpty(data))
-            {
-                Debug.LogError($"{nameof(FetchCuttingDataFromDB)}: No cutting data found for Id: {Id}.");
-                return new List<Tuple<float, float>>();
-            }
-
-            CultureInfo usCultureInfo = new CultureInfo("en-US");
-            string[] cuttingData = data.Split(';');
-            result = cuttingData.Select(x =>
-                                {
-                                    string[] split = x.Split(',');
-                                    Tuple<float, float> tup = new(float.Parse(split[0].Trim('<'), usCultureInfo),
-                                                                  float.Parse(split[1].Trim('>'), usCultureInfo));
-                                    return tup;
-                                })
-                                .ToList();
-
-            return result;
-        }
-
-
-
-        public string ToCSV(string emoji = null)
-        {
-            CultureInfo ci = new("en-us");
-            return @$"{emoji ?? Username}, {MaxDepthInMM.ToString("F3", ci)}, " +
-                   @$"{LLETZ.ToString("F3", ci)}, {ContactTime.ToString("F3", ci)}, " +
-                   @$"{VolumeInMM.ToString("F3", ci)}, {SlingOnTime.ToString("F3", ci)}, {Timestamp:yyyy-MM-dd}";
-        }
-
         public static string SQLDepthHeader()
         {
             return
@@ -172,22 +140,9 @@ namespace VR_Koni.UserData
                         @sling_on_time, @volume, @data, @failure_reason
                     );";
         }
-
-        public Row ToExcel(string emoji = null)
+        
+        private List<SDFShapes.TransformData> ParseTransformData(string input)
         {
-            Row row = new();
-
-            row.AppendChild(ExportExcel.AddCellWithText(emoji ?? Username));
-            row.AppendChild(ExportExcel.AddCellWithNumber(MaxDepthInMM));
-            row.AppendChild(ExportExcel.AddCellWithNumber(LLETZ));
-            row.AppendChild(ExportExcel.AddCellWithNumber(ContactTime));
-            row.AppendChild(ExportExcel.AddCellWithNumber(VolumeInMM));
-            row.AppendChild(ExportExcel.AddCellWithNumber(SlingOnTime));
-            row.AppendChild(ExportExcel.AddCellWithDate(Timestamp));
-
-            return row;
-        }
-        private List<SDFShapes.TransformData> ParseTransformData(string input){
             var result = new List<SDFShapes.TransformData>();
             var entries = input.Split(';');
 
@@ -218,8 +173,8 @@ namespace VR_Koni.UserData
                 result.Add(data);
             }
 
-        return result;
-    }
+            return result;
+        }
 
     private Vector3 ParseVector3(string s)
     {
@@ -261,5 +216,19 @@ namespace VR_Koni.UserData
         result.Add(s.Substring(start));
         return result;
     }
+
+    public List<Tuple<float, float>> getDepthData() {
+        float initTimeStamp = frameData[0].timestamp;
+        return frameData.Select(x => Tuple.Create(x.timestamp - initTimeStamp, x.depth)).ToList();
+    }
+    
+    public string GetImagePath()
+        {
+            string path = Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
+            Debug.Log($"Path: {path}");
+            return path;
+
+        }
+    
     }
 }

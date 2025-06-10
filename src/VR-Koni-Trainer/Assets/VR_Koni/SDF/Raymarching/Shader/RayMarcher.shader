@@ -1,10 +1,5 @@
 Shader "Custom/RayMarcher_WorldSpace" {
     Properties {
-        _ObjectOnePos("Object One Position", Vector) = (0, 0, 0, 0)
-        _ObjectOneRot("Object One Rotation", Vector) = (0, 0, 0, 0)
-        _ObjectTwoPos("Object Two Position", Vector) = (0, 0, 0, 0)
-        _ObjectTwoRot("Object Two Rotation", Vector) = (0, 0, 0, 0)
-
         _Albedo_1("Color of the Object", Color) = (.45, .37, .67, 1)
         _Albedo_2("Color of the Object", Color) = (0, 0, 0, 1)
         _SpecularColor("Specular color", Color) = (1, 1, 1, 1)
@@ -15,14 +10,10 @@ Shader "Custom/RayMarcher_WorldSpace" {
 
         _MainTex ("Albedo (RGB)", 2D) = "white" {}
         _BumpMap("Normal Map", 2D) = "bump" {}
+        _CancerTex("Cancer Texture", 2D) = "cancer" {}
         _MetallicGlossMap("Metallic (R) + Smoothness (A)", 2D) = "white" {}
         _CutTex ("Cut Albedo (RGB)", 2D) = "white" {}
         _TriplanarBlend     ("Blend Sharpness",  Float) = 1
-        
-        // New properties for SDF volume
-        _SDFTexture ("SDF Volume Texture", 3D) = "white" {}
-        _SDFVolumeMin ("SDF Volume Min", Vector) = (-1, -1, -1, 0)
-        _SDFVolumeMax ("SDF Volume Max", Vector) = (1, 1, 1, 0)
     }
 
     SubShader {
@@ -66,6 +57,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
             float  _Roughness;
 
             sampler2D _MainTex;
+            sampler2D _CancerTex;
 #if defined(UNITY_HARDWARE_TIER3)
             sampler2D _BumpMap;
             sampler2D _MetallicGlossMap;
@@ -481,6 +473,17 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 return xProj * weights.x + yProj * weights.y + zProj * weights.z;
             }
 
+            float4 applyCancer(sampler2D tex, float3 p, float3 op, float4 or, float3 n) {
+                float3 stickyPoint = rotateWithQuaternion(p - op, or);
+                float mipmap = 0.0;
+                
+                // Apply offset BEFORE scaling
+                float2 texCoords = -stickyPoint.xz * 17. + .5;
+
+                float4 xProj = tex2Dlod(tex, float4(texCoords, 0, mipmap)).rgba;
+                return xProj * float4(1., 1., 1., .3);
+            }
+
             float TriplanarMapByChannel(sampler2D tex, float4 texST, int channel, float3 p, float3 op, float4 or, float3 n) {
                 float3 stickyPoint = rotateWithQuaternion(p - op, or);
                 float mipmap = 0.0;
@@ -599,6 +602,8 @@ Shader "Custom/RayMarcher_WorldSpace" {
 
                         if(d.y == Mat2) {
                             float4 albedo = float4(TriplanarMap(_MainTex, _MainTex_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N), 1.);
+                            float4 cancer = applyCancer(_CancerTex, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            albedo = albedo + cancer.a * cancer;
 #if defined(UNITY_HARDWARE_TIER3)
                             //N = TriplanarNormal(_BumpMap, p, N, 20., _TriplanarBlend);
                             N = TriplanarMapNormal(_BumpMap, _BumpMap_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N);
@@ -621,6 +626,8 @@ Shader "Custom/RayMarcher_WorldSpace" {
 
                         if(d.y == Mat3) {
                             float4 albedo = float4(TriplanarMap(_MainTex, _MainTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
+                            float4 cancer = applyCancer(_CancerTex, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            albedo = albedo + cancer.a * cancer;
 #if defined(UNITY_HARDWARE_TIER3)
                             //N = TriplanarNormal(_BumpMap, p, N, 20., _TriplanarBlend);
                             N = TriplanarMapNormal(_BumpMap, _BumpMap_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);

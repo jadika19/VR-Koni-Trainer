@@ -1,5 +1,6 @@
 # 📆 Schedule SoSe 25 (25-04-09 - 25-???)
 
+
 ## Teams
 - Team Sunday
     - VR Justin, Luca, Julian
@@ -9,7 +10,18 @@
     - 2d Till, Nicolas, Elian
 
 
-## 2025-06-03
+# 2025-07-09 - Final Presentaions
+# 2025-07-03 - Würzburg 
+
+### 2025-06-11
+- 10:15 Arrival
+- 10:20 Standup
+- 10:30 Retro (Both Teams)
+- 11:15 Sync Teams (2D/VR)
+- 11:30 Free Work
+- 13:25 Outro
+
+### 2025-06-03
 - 10:15 Arrival
 - 10:20 Presentation Ute: Evaluation and more
 - 10:50 Status Update Database?

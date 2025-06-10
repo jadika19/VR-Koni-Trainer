@@ -54,7 +54,7 @@ public class CutOutGenerator : MonoBehaviour
         {
             Debug.LogError($"Error in GenerateCutout: {ex.Message}\n{ex.StackTrace}");
         }
-        DataManager.Instance.SaveSurgeryRecordingObjectsToDisc(surgeryData);
+        // DataManager.Instance.SaveSurgeryRecordingObjectsToDisc(surgeryData);
         OnCutOutGenerated?.Invoke(surgeryData);
     }
     private void GenerateCutout(SurgeryRecording surgeryData)

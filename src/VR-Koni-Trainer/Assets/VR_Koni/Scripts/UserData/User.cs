@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using JetBrains.Annotations;
 
 namespace VR_Koni.UserData
 {
@@ -22,6 +20,9 @@ namespace VR_Koni.UserData
         public string Clearname { get; private set; }
         public SecureString Username { get; private set; }
         public List<Surgery> Surgeries;
+        public const string SQL_POST_QUERY = @"
+            INSERT INTO user (username, password, privilege)
+            VALUES (@username, @password, @privilege);";
 
         /// <summary>
         /// Gets or sets the user preferences.
@@ -31,20 +32,7 @@ namespace VR_Koni.UserData
         /// <summary>
         /// <c>User</c> constructs an instance of the class User, could either be used manual or by creating an instance from the DB.
         /// </summary>
-        /// <param name="clearname">Username.</param>
-        /// <param name="clearUserPassword">Password of the User.</param>
-        /// <param name="privilege">UserPrivileges of the User. Admin or normal User</param>
-        /// <param name="surgeries">List of all Surgeries by the User.
-        /// If the Surgeries don't exist at the moment of creation, use the default argument</param>
-        /// <param name="needsUpdate">Shows that local (unity) data isn't synced with the DataBase.
-        /// <param name="userPreference"> denotes the preferences of this user</param>
-        /// If created manually, use the default argument.</param>
-        public User(
-            string clearname,
-            UserPrivileges privilege,
-            [CanBeNull] UserPreferences userPreference = null
-        )
-        {
+        public User(string clearname, UserPrivileges privilege, UserPreferences userPreference = null) {
             Privileges = privilege;
             Username = new SecureString(clearname);
             Clearname = clearname;
@@ -62,7 +50,6 @@ namespace VR_Koni.UserData
         /// <summary>
         /// <c>AddSurgery</c> adds a new Surgery to the surgeries of the User.
         /// </summary>
-        /// <param name="surgery">Surgery that needs to be added.</param>
         public void AddSurgery(Surgery surgery)
         {
             if (Privileges != UserPrivileges.Guest)

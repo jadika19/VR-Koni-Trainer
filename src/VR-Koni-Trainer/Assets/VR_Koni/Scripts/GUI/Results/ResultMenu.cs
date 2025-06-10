@@ -27,7 +27,10 @@ namespace VR_Koni.GUI.Results
 
             foreach (Button button in backToMenuButtons)
             {
-                button.onClick.AddListener(ApplicationManager.SwitchToMainMenu);
+                button.onClick.AddListener(() => {
+                    GameManager.Instance.RestartOperation();
+                    ApplicationManager.SwitchToMainMenu();
+                });
             }
         }
 
