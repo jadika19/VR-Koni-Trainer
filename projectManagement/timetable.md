@@ -1,5 +1,6 @@
 # 📆 Schedule SoSe 25 (25-04-09 - 25-???)
 
+
 ## Teams
 - Team Sunday
     - VR Justin, Luca, Julian
@@ -8,6 +9,9 @@
     - VR Adriana, Benjo, Nika, Zsolt, Liutauras
     - 2d Till, Nicolas, Elian
 
+
+# 2025-07-09 - Final Presentaions
+# 2025-07-03 - Würzburg 
 
 ## 2025-06-11
 - 10:15 Arrival
