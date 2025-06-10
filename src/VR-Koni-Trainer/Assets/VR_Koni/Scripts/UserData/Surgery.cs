@@ -23,7 +23,9 @@ namespace VR_Koni.UserData
         public string Username { get; set; }
         public DateTime Timestamp { get; private set; }
         public int LLETZ { get; private set; }
+        //The SlingOnTime is defined in milliseconds
         public float SlingOnTime { get; private set; }
+        //The ContactTime is defined in milliseconds
         public float ContactTime { get; private set; }
         public float MaxDepthInMM { get; private set; }
         public double VolumeInMM { get; private set; }
@@ -37,7 +39,7 @@ namespace VR_Koni.UserData
             "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
         
         //Constructor for SurgeryWriteToDB
-        public Surgery(List<SDFShapes.TransformData> frameData, float volume) 
+        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime) 
         {
             Id = -1;
             Username = DataManager.Instance.CurrentUser.Username.Hashed;
@@ -62,9 +64,10 @@ namespace VR_Koni.UserData
                 > 10 => math.abs(10 - ((int)MaxDepthInMM + 1)),
                 _ => 0
             };
-            ContactTime = frameData.Last().timestamp - frameData[0].timestamp;
-            SlingOnTime = frameData.Last().timestamp - frameData[0].timestamp; //TODO find more accurate solution
             VolumeInMM = volume*1000;
+
+            SlingOnTime = slingOnTime;
+            ContactTime = contactTime;
         }
         //Constructor for SurgeryLoadFromDB
         public Surgery(IDataReader result)
