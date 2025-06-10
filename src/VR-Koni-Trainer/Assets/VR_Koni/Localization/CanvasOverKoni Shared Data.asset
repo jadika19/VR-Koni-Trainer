@@ -154,6 +154,14 @@ MonoBehaviour:
     m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/TextOperationFailed
     m_Metadata:
       m_Items: []
+  - m_Id: 175156484440580096
+    m_Key: FailureReason
+    m_Metadata:
+      m_Items: []
+  - m_Id: 175156799751577600
+    m_Key: FailureReaso
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

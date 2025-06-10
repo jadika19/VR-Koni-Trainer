@@ -7,7 +7,7 @@ public class TeleportPlayer : MonoBehaviour
 {
     [SerializeField] private TeleportationProvider teleporter;
     [SerializeField] private GameObject targObj;
-
+    [SerializeField] private GameObject startObj;
     void Start()
     {
         GameManager.Instance.OnGameStateChanged += GameStateChange;
@@ -29,16 +29,23 @@ public class TeleportPlayer : MonoBehaviour
     {
         if (state is GameManager.GameState.OperationFailed or GameManager.GameState.OperationDone)
         {
-            ForceTeleport();
+            ForceTeleport(targObj);
+        }
+        else if (state is GameManager.GameState.OperationOngoing)
+        {
+            ForceTeleport(startObj);
         }
     }
     
-    private void ForceTeleport()
+    private void ForceTeleport(GameObject target)
     {
-        TeleportRequest teleportRequest = new TeleportRequest();
-        teleportRequest.destinationPosition = targObj.transform.position;
-        teleportRequest.destinationRotation = targObj.transform.rotation;
-        teleportRequest.matchOrientation = MatchOrientation.TargetUpAndForward;
-        teleporter.QueueTeleportRequest(teleportRequest);
+        if (target)
+        {
+            TeleportRequest teleportRequest = new TeleportRequest();
+            teleportRequest.destinationPosition = target.transform.position;
+            teleportRequest.destinationRotation = target.transform.rotation;
+            teleportRequest.matchOrientation = MatchOrientation.TargetUpAndForward;
+            teleporter.QueueTeleportRequest(teleportRequest);
+        }
     }
 }

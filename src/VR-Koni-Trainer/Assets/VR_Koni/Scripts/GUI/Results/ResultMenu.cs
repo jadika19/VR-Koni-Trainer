@@ -9,8 +9,8 @@ namespace VR_Koni.GUI.Results
         [SerializeField] private ResultVictoryMenu resultsVictory;
         [SerializeField] private ResultLoseMenu resultsLose;
 
-        [SerializeField] private Button[] repeatOperationButtons = new Button[2];
-        [SerializeField] private Button[] backToMenuButtons = new Button[2];
+        [SerializeField] private Button repeatOperationButton;
+        [SerializeField] private Button backToMenuButton;
 
         private void Start()
         {
@@ -20,18 +20,12 @@ namespace VR_Koni.GUI.Results
 
         private void BindButtons()
         {
-            foreach (Button button in repeatOperationButtons)
-            { 
-                button.onClick.AddListener(GameManager.Instance.RestartOperation);
-            }
-
-            foreach (Button button in backToMenuButtons)
+            repeatOperationButton.onClick.AddListener(GameManager.Instance.RestartOperation);
+            backToMenuButton.onClick.AddListener(() => 
             {
-                button.onClick.AddListener(() => {
-                    GameManager.Instance.RestartOperation();
-                    ApplicationManager.SwitchToMainMenu();
-                });
-            }
+                GameManager.Instance.RestartOperation();
+                ApplicationManager.SwitchToMainMenu();
+            });
         }
 
         private void OnEnable()
