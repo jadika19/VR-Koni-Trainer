@@ -141,6 +141,10 @@ MonoBehaviour:
     m_Localized: Operation Failed
     m_Metadata:
       m_Items: []
+  - m_Id: 175156484440580096
+    m_Localized: Failure Reason
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
