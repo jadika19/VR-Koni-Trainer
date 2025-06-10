@@ -32,7 +32,7 @@ namespace VR_Koni
             Instance = this;
         }
 
-        private void OnEnable()
+        private void Start()
         {
             // TODO: Change to Select Screen when further in development
             UpdateGameState(GameState.OperationOngoing);
