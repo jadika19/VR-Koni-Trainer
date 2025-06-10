@@ -15,7 +15,7 @@ RequestExecutionLevel admin
 Section "Install"
 
   SetOutPath "$INSTDIR"
-  File /r "build_release\Build\*.*"
+  File /r "$EXEDIR\..\build_release\Build\*.*"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortCut "$DESKTOP\VR-Koni-Trainer.lnk" "$INSTDIR\vr-koni-trainer.exe"
