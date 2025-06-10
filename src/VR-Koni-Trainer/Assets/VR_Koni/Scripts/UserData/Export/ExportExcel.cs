@@ -1,578 +1,305 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Packaging;
-using DocumentFormat.OpenXml.Spreadsheet;
 using JetBrains.Annotations;
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using UnityEngine;
-using VR_Koni.Graph;
 
 namespace VR_Koni.UserData.Export
 {
     public static class ExportExcel
     {
-        private const int WORK_SHEET_LIMIT = 200;
+        private static int obfuscateCounter = 0;
+        
+        public static async Task InitializeExcelExport()
+        {
+            string targetDirectory = await CustomDialogBox.OpenSaveFolderDialogAsync();
+            if (string.IsNullOrEmpty(targetDirectory))
+            {
+                Debug.Log("Export cancelled.");
+                return;
+            }
 
-        public static void CreateExcelFileForAllUsers(
-            List<List<Surgery>> groupedSurgeries,
-            string exportDirectory = "C:/Koni_Exports")
+            string timestamp = DateTime.Now.ToString("dd_MM_yyyy__HH_mm_ss");
+            string fileName = $"KoniExport__{timestamp}.xlsx";
+            string filePath = Path.Combine(targetDirectory, fileName);
+
+            List<Surgery> surgeries = DataManager.Instance.GetAllSurgeries();
+            CreateExcelFileForAllUsers(surgeries, filePath);
+        }
+        
+        private static void CreateExcelFileForAllUsers(List<Surgery> surgeries, string filePath)
         {
             ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
-            string filePath = string.Empty;
 
             try
             {
-                filePath = InitializeExportDirectory(exportDirectory);
-                Dictionary<int, List<Surgery>> userMapping = CreateUserMapping(groupedSurgeries);
-                if (!ValidateWorksheetLimit(userMapping))
-                {
-                    return;
-                }
+                Dictionary<string, List<Surgery>> userMapping = CreateUserMapping(surgeries);
+
                 using ExcelPackage excel = new();
                 ProcessUserData(excel, userMapping);
                 SaveExcelFile(excel, filePath);
             }
             catch (Exception ex)
             {
-                HandleExportError(ex);
+                Debug.LogError($"Error creating Excel file: {ex.Message}");
             }
         }
-
-        private static string InitializeExportDirectory(string exportDirectory)
+        
+        private static Dictionary<string, List<Surgery>> CreateUserMapping(List<Surgery> surgeries)
         {
-            if (!Directory.Exists(exportDirectory))
-            {
-                Directory.CreateDirectory(exportDirectory);
-                Debug.LogWarning($"Directory {exportDirectory} was missing, created a new directory. " +
-                                 $"The exports will be placed at {exportDirectory}.");
-            }
+            Dictionary<string, string> obfuscateMapping = surgeries
+                                                          .Select(x => x.Username)
+                                                          .Distinct()
+                                                          .ToDictionary(x => x, x => obfuscate(x));
 
-            string timestamp = DateTime.Now.ToString("dd_MM_yyyy__HH_mm_ss");
-            string fileName = $"KoniExport__{timestamp}.xlsx";
-            return Path.Combine(exportDirectory, fileName);
-        }
+            Dictionary<string, List<Surgery>> userMapping = new();
 
-        private static Dictionary<int, List<Surgery>> CreateUserMapping(List<List<Surgery>> groupedSurgeries)
-        {
-            int userIdTmp = 1;
-            return groupedSurgeries
-                   .Where(surgeries => surgeries.Count > 0)
-                   .Select((surgeries, index) => new
-                   {
-                       Surgeries = surgeries,
-                       UserId = userIdTmp++
-                   })
-                   .ToDictionary(x => x.UserId, x => x.Surgeries);
-        }
-
-        private static bool ValidateWorksheetLimit(Dictionary<int, List<Surgery>> userMapping)
-        {
-            if (userMapping.Count * 2 > WORK_SHEET_LIMIT)
-            {
-                Debug.LogError($"Too many users to export in one Excel file. Limit: {WORK_SHEET_LIMIT} worksheets.");
-                return false;
-            }
-
-            return true;
-        }
-
-        private static void ProcessUserData(ExcelPackage excel, Dictionary<int, List<Surgery>> userMapping)
-        {
-            foreach (KeyValuePair<int, List<Surgery>> entry in userMapping)
-            {
-                GenerateStatsWorksheet(excel, entry.Key, entry.Value);
-                GenerateGraphWorksheet(excel, entry.Key, entry.Value);
-            }
-        }
-
-        private static void GenerateStatsWorksheet(ExcelPackage excel, int localUniqueId, List<Surgery> surgeries)
-        {
-            string statsSheetName = $"{localUniqueId:00}_DataStatistics";
-            Debug.Log($"statsSheetName:{statsSheetName}");
-            ExcelWorksheet statsSheet = excel.Workbook.Worksheets.Add(statsSheetName);
-            InitializeStatsHeaders(statsSheet);
-            PopulateStatsData(statsSheet, surgeries);
-            statsSheet.Cells[statsSheet.Dimension.Address].AutoFitColumns();
-        }
-
-        private static void InitializeStatsHeaders(ExcelWorksheet statsSheet)
-        {
-            statsSheet.Cells["A1"].Value = "SurgeryID";
-            statsSheet.Cells["B1"].Value = "Username";
-            statsSheet.Cells["C1"].Value = "Operation Date";
-            statsSheet.Cells["D1"].Value = "Depth";
-            statsSheet.Cells["E1"].Value = "LLETZ";
-            statsSheet.Cells["F1"].Value = "Contact Time";
-            statsSheet.Cells["G1"].Value = "Operation Time";
-            statsSheet.Cells["H1"].Value = "Mass Volume";
-        }
-
-        private static void PopulateStatsData(ExcelWorksheet statsSheet, List<Surgery> surgeries)
-        {
-            int row = 2;
             foreach (Surgery surgery in surgeries)
             {
-                AddSurgeryRow(statsSheet, surgery, row);
-                row++;
+                string obfuscatedUsername = obfuscateMapping[surgery.Username];
+
+                if (!userMapping.ContainsKey(obfuscatedUsername))
+                {
+                    userMapping[obfuscatedUsername] = new List<Surgery>();
+                }
+
+                surgery.Username =
+                    obfuscatedUsername; // Obfuscate the Username in the surgery object because it's used later
+                userMapping[obfuscatedUsername].Add(surgery);
             }
+
+            return userMapping;
+        }
+        
+        private static string obfuscate(string username)
+        {
+            string[] animals =
+            {
+                "🐉", "🐱", "🐳", "🦀", "🦖", "🦋", "🐛", "🐜", "🐝", "🐢", "🐶", "🦎", "🐍", "🦈", "🐚", "🦭", "🦜",
+                "🐧", "🦉", "🐦", "🐙", "🦗", "🐞", "🐻",
+            };
+
+            string[] fruits =
+            {
+                "🌸", "💮", "🪷", "🏵️", "🌵", "🪻", "🌺", "🏝️", "🗻", "🫛", "🍒", "🥥", "🥝", "🫐", "🍈", "🍍", "🍊",
+                "🫑", "🌽", "🥕", "🍏", "🌶️", "🍇", "🥑",
+            };
+
+            return fruits[username[0] % animals.Length] + animals[username[1] % fruits.Length] + '#' +
+                   ++obfuscateCounter;
+        }
+        
+        private static void ProcessUserData(ExcelPackage excel, Dictionary<string, List<Surgery>> userMapping)
+        {
+            generateStatsSheet(excel, userMapping.SelectMany(entry => entry.Value).ToList(), "Overview");
+            generateInformationSheet(excel);
+
+            foreach (KeyValuePair<string, List<Surgery>> entry in userMapping)
+            {
+                generateStatsSheet(excel, entry.Value, $"{entry.Key}_DataStatistics");
+                GenerateGraphWorksheet(excel, entry.Value, $"{entry.Key}_Graphs");
+            }
+        }
+        
+        private static void generateStatsSheet(ExcelPackage excel, List<Surgery> surgeries, string worksheetName)
+        {
+            ExcelWorksheet statsSheet = excel.Workbook.Worksheets.Add(worksheetName);
+
+            statsSheet.Cells["A1"].Value = "SurgeryID";
+            statsSheet.Cells["A1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["B1"].Value = "Username";
+            statsSheet.Cells["B1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["C1"].Value = "Operation Date";
+            statsSheet.Cells["C1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["D1"].Value = "Depth [mm]";
+            statsSheet.Cells["D1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["E1"].Value = "LLETZ";
+            statsSheet.Cells["E1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["F1"].Value = "Contact Time [hh:mm:ss]";
+            statsSheet.Cells["F1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["G1"].Value = "Operation Time [hh:mm:ss]";
+            statsSheet.Cells["G1"].Style.Font.Bold = true;
+
+            statsSheet.Cells["H1"].Value = "Mass Volume [mm³]";
+            statsSheet.Cells["H1"].Style.Font.Bold = true;
+
+
+            for (int i = 0; i < surgeries.Count; i++)
+            {
+                AddSurgeryRow(statsSheet, surgeries[i], i + 2);
+            }
+
+            statsSheet.Cells[statsSheet.Dimension.Address].AutoFitColumns();
+        }
+        
+        private static void generateInformationSheet(ExcelPackage excel)
+        {
+            ExcelWorksheet informationSheet = excel.Workbook.Worksheets.Add("Information");
+            informationSheet.Cells["A1"].Value = "Usage notes";
+            informationSheet.Cells["A1"].Style.Font.Bold = true;
+            informationSheet.Cells["A1"].Style.Font.Size = 14;
+
+            string[] usageHints =
+            {
+                "1. The data in this document originates from a simulation-based software tool developed as an open-source prototype. It is intended solely for testing and evaluation purposes and is not suitable for clinical or productive use.",
+                "2. This Excel document contains data on operations.",
+                "3. The data is organized in different spreadsheets, 2 for each user.",
+                "4. Hyperlinks in the Overview sheet provide direct access to detailed charts for each surgery or user.",
+                "5. To ensure data protection, all usernames have been obfuscated."
+            };
+
+            for (int i = 0; i < usageHints.Length; i++)
+            {
+                informationSheet.Cells[$"A{i + 3}"].Value = usageHints[i];
+            }
+
+            informationSheet.Cells[informationSheet.Dimension.Address].AutoFitColumns();
+        }
+        
+        private static void GenerateGraphWorksheet(ExcelPackage excel, List<Surgery> surgeries, string graphSheetName)
+        {
+            // TODO: Adapt the content
+            ExcelWorksheet graphSheet = excel.Workbook.Worksheets.Add(graphSheetName);
+            int dataRow = 1;
+            int graphRow = 1;
+            graphSheet.Cells[1, 32].Value = "Time [s]";
+            graphSheet.Cells[1, 32].Style.Font.Bold = true;
+            graphSheet.Cells[1, 33].Value = "Depth [mm]";
+            graphSheet.Cells[1, 33].Style.Font.Bold = true;
+            
+            ExcelChart depthOverviewChart = InitChart(graphSheet, null, graphRow, 1, "Depth");
+            ExcelChart deviationOverviewChart = InitChart(graphSheet, null, graphRow, 11, "Deviation");
+            ExcelChart velocityOverviewChart = InitChart(graphSheet, null, graphRow, 21, "Velocity");
+            graphRow += 21;
+
+            foreach (Surgery surgery in surgeries)
+            {
+                ProcessSurgeryData(graphSheet, surgery, ref dataRow, ref graphRow, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
+                dataRow += 2;
+                graphRow += 21;
+            }
+
+            graphSheet.Cells[graphSheet.Dimension?.Address].AutoFitColumns();
         }
 
         private static void AddSurgeryRow(ExcelWorksheet statsSheet, Surgery surgery, int row)
         {
+            string sheetName = $"'{surgery.Username}_DataStatistics'";
+            statsSheet.Cells[$"A{row}"].Hyperlink = new ExcelHyperLink($"#{sheetName}!A1", UriKind.RelativeOrAbsolute);
             statsSheet.Cells[$"A{row}"].Value = surgery.Id;
-            statsSheet.Cells[$"B{row}"].Value = surgery.Username ?? "N/A";
+            statsSheet.Cells[$"B{row}"].Hyperlink = new ExcelHyperLink($"#{sheetName}!A1", UriKind.RelativeOrAbsolute);
+            statsSheet.Cells[$"B{row}"].Value = surgery.Username;
             statsSheet.Cells[$"C{row}"].Value = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm:ss");
-            statsSheet.Cells[$"D{row}"].Value = surgery.MaxDepthInMM;
+            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMM, 2);
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTime).ToString(@"hh\:mm\:ss");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTime).ToString(@"hh\:mm\:ss");
-            statsSheet.Cells[$"H{row}"].Value = surgery.VolumeInMM;
+            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMM, 2);
         }
 
-        private static void GenerateGraphWorksheet(ExcelPackage excel, int localUniqueId, List<Surgery> surgeries)
+        private static void ProcessSurgeryData(ExcelWorksheet graphSheet, Surgery surgery, ref int dataRow,
+                                               ref int graphRow, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
         {
-            string graphSheetName = $"{localUniqueId:00}_Graphs";
-            ExcelWorksheet graphSheet = excel.Workbook.Worksheets.Add(graphSheetName);
+            AddChartToWorksheet(graphSheet, surgery, ref dataRow, ref graphRow, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
+            //AddImageToChart(graphSheet, surgery, ref graphRow);
+        }
 
-            ExcelChart masterChart = CreateMasterChart(graphSheet);
-            //temp work around for the perfect chart
-            List<List<Tuple<float, float>>> allTranslatedCuttingData = new();
-            int dataRow = 45;
+        
+        private static void AddChartToWorksheet(ExcelWorksheet graphSheet, Surgery s, ref int dataRow, ref int graphRow, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
+        {
+            ExcelChart depthChart = InitChart(graphSheet, s, graphRow, 1, "Depth");
+            ExcelChart deviationChart = InitChart(graphSheet, s, graphRow, 11, "Deviation");
+            ExcelChart velocityChart = InitChart(graphSheet, s, graphRow, 21, "Velocity");
 
-            foreach (Surgery surgery in surgeries)
+            int startRow = dataRow + 1;
+
+            foreach (Tuple<float, float> t in s.getDepthData().Where((item, index) => index % 3 == 0))
             {
-                ProcessSurgeryData(graphSheet, surgery, masterChart, allTranslatedCuttingData, ref dataRow);
+                graphSheet.Cells[++dataRow, 32].Value = t.Item1;
+                graphSheet.Cells[dataRow, 33].Value = t.Item2;
             }
 
-            CreatePerfectChart(graphSheet, allTranslatedCuttingData, dataRow, masterChart);
-            graphSheet.Cells[graphSheet.Dimension?.Address].AutoFitColumns();
+            
+            AddSeriesToChart(depthChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+            AddSeriesToChart(deviationChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+            AddSeriesToChart(velocityChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+            AddSeriesToChart(depthOverviewChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+            AddSeriesToChart(deviationOverviewChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+            AddSeriesToChart(velocityOverviewChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+
+            graphRow += 21;
         }
-
-        private static ExcelChart CreateMasterChart(ExcelWorksheet graphSheet)
+        
+        private static ExcelChart InitChart(ExcelWorksheet sheet, [CanBeNull] Surgery s, int row, int columnOffset, string label)
         {
-            ExcelChart masterChart = graphSheet.Drawings.AddChart("OverallChart", eChartType.Line);
-            masterChart.SetPosition(1, 0, 1, 0);
-            masterChart.SetSize(800, 650);
-            masterChart.Title.Text = "Summary Evaluation for all surgeries performed by this user.";
-            masterChart.XAxis.Title.Text = "Time(seconds)";
-            masterChart.YAxis.Title.Text = "Depth(mm)";
-            masterChart.Font.Italic = true;
-            masterChart.XAxis.LabelPosition = eTickLabelPosition.Low;
-            masterChart.XAxis.MinValue = 0.0;
-            masterChart.YAxis.MinValue = 0.0;
-            return masterChart;
-        }
+            ExcelChart chart = s == null ? sheet.Drawings.AddChart(label + "Overview", eChartType.Line) : sheet.Drawings.AddChart(label + "_Chart_Surgery_" + s.Id, eChartType.Line);
 
-        private static void ProcessSurgeryData(
-            ExcelWorksheet graphSheet,
-            Surgery surgery,
-            ExcelChart masterChart,
-            List<List<Tuple<float, float>>> allTranslatedCuttingData,
-            ref int dataRow)
-        {
-            //!TODO  List<Tuple<float, float>> cuttingData = PrepareCuttingData(surgery, allTranslatedCuttingData);
-            //!TODO AddDataToSheet(graphSheet, cuttingData, dataRow);
+            chart.SetPosition(row, 0, columnOffset, 0);
+            chart.SetSize(600, 400);
 
-            //!TODO   _ = CreateSurgeryChart(graphSheet, surgery, dataRow, cuttingData);
-
-            AddImageToChart(graphSheet, surgery, dataRow);
-            //!TODO AddToMasterChart(masterChart, graphSheet, surgery, cuttingData, dataRow);
-
-            //!TODO dataRow = CalculateNextDataRow(dataRow, cuttingData.Count);
-        }
-
-        private static List<Tuple<float, float>> PrepareCuttingData(
-            Surgery surgery,
-            List<List<Tuple<float, float>>> allTranslatedCuttingData)
-        {
-            //!TODO DataPoints<Tuple<float, float>> currDataPoints = new(surgery.CuttingData);
-            //!TODO List<Tuple<float, float>> cuttingData = currDataPoints.GetDataPointsCopy().ToList();
-            //!TODO allTranslatedCuttingData.Add(cuttingData);
-            //!TODO return cuttingData;
-            return null;
-        }
-
-        private static void AddDataToSheet(
-            ExcelWorksheet graphSheet,
-            List<Tuple<float, float>> cuttingData,
-            int dataRow)
-        {
-            graphSheet.Cells[dataRow, 1].Value = "Time(sec) [X- series]";
-            graphSheet.Cells[dataRow, 2].Value = "Depth(mm) [Y- series]";
-
-            for (int i = 0; i < cuttingData.Count; i++)
-            {
-                graphSheet.Cells[dataRow + i + 1, 1].Value = cuttingData[i].Item1;
-                graphSheet.Cells[dataRow + i + 1, 2].Value = cuttingData[i].Item2;
-            }
-        }
-
-        private static ExcelChart CreateSurgeryChart(
-            ExcelWorksheet graphSheet,
-            Surgery surgery,
-            int dataRow,
-            List<Tuple<float, float>> cuttingData)
-        {
-            ExcelChart chart = graphSheet.Drawings.AddChart($"Chart_Surgery_{surgery.Id}", eChartType.Line);
-            chart.SetPosition(dataRow, 0, 4, 5);
-            chart.SetSize(900, 700);
             chart.XAxis.Title.Text = "Time(seconds)";
+            chart.XAxis.Format = "0.00";
             chart.YAxis.Title.Text = "Depth(mm)";
-            chart.Title.Text = $"Depth v/s Time for SurgeryID: {surgery.Id}";
+            if (s != null) chart.Title.Text = label + " v/s Time for SurgeryID: " + s.Id;
+            else chart.Title.Text = label + " Overview";
             chart.Font.Italic = true;
             chart.XAxis.LabelPosition = eTickLabelPosition.Low;
-
-            ExcelChartSerie series = chart.Series.Add(
-                                                      graphSheet.Cells[dataRow + 1, 2, dataRow + cuttingData.Count, 2],
-                                                      graphSheet.Cells[dataRow + 1, 1, dataRow + cuttingData.Count, 1]
-                                                     );
-            series.Header = $"Depth(mm) for Surgery {surgery.Id}";
+            chart.XAxis.MajorUnit = 5;
 
             return chart;
         }
 
-        private static void AddImageToChart(ExcelWorksheet graphSheet, Surgery surgery, int dataRow)
+        private static void AddSeriesToChart(ExcelChart chart, ExcelWorksheet sheet, int startRow, int endRow, string header)
         {
-            int yOffSet = 200; 
-            const int IMAGE_WIDTH = 500;
-            const int IMAGE_HEIGHT = 500;
-            const int INCREMENT = IMAGE_HEIGHT + 100; //so 100 px gap between images since height is 500
+            ExcelChartSerie series = chart.Series.Add(
+                                                      sheet.Cells[startRow, 33, endRow, 33],
+                                                      sheet.Cells[startRow, 32, endRow, 32]
+                                                     );
+            series.Header = header;
+        }
 
-            foreach (string path in surgery.imagePaths)
+        private static void AddImageToChart(ExcelWorksheet graphSheet, Surgery surgery, ref int graphRow)
+        {
+            const int IMAGE_WIDTH = 400;
+            const int IMAGE_HEIGHT = 400;
+            const int COLUMN_INCREMENT = 7;
+
+            string path = surgery.GetImagePath();
+            string[] imagePaths =
             {
-                if (File.Exists(path))
-                {
-                    ExcelPicture picture = graphSheet.Drawings.AddPicture(
-                                                                          $"Image_Surgery_{surgery.Id}_{Path.GetFileNameWithoutExtension(path)}",
-                                                                          new FileInfo(path));
+                Path.Combine(path, "testImage1.png"), Path.Combine(path, "testImage2.png"),
+                Path.Combine(path, "testImage3.png"), Path.Combine(path, "testImage4.png")
+            };
 
-                    picture.SetPosition(dataRow, yOffSet, 19, 0);
-                    picture.SetSize(IMAGE_WIDTH, IMAGE_HEIGHT);
-                    yOffSet += INCREMENT;
-                }
-            }
-        }
-
-        private static void AddToMasterChart(
-            ExcelChart masterChart,
-            ExcelWorksheet graphSheet,
-            Surgery surgery,
-            List<Tuple<float, float>> cuttingData,
-            int dataRow)
-        {
-            ExcelChartSerie masterSeries = masterChart.Series.Add(
-                                                                  graphSheet.Cells[dataRow + 1, 2,
-                                                                                   dataRow + cuttingData.Count, 2],
-                                                                  graphSheet.Cells[dataRow + 1, 1,
-                                                                                   dataRow + cuttingData.Count, 1]
-                                                                 );
-            masterSeries.Header = $"Surgery {surgery.Id}";
-        }
-
-        private static int CalculateNextDataRow(int currentDataRow, int dataCount)
-        {
-            return Math.Max((currentDataRow + dataCount + 15), (currentDataRow + 45));
-        }
-
-        private static void CreatePerfectChart(
-            ExcelWorksheet graphSheet,
-            List<List<Tuple<float, float>>> allTranslatedCuttingData,
-            int dataRow,
-            ExcelChart masterChart)
-        {
-            float maxTime = allTranslatedCuttingData
-                            .SelectMany(data => data.Select(point => point.Item1))
-                            .Max();
-
-            List<Tuple<float, float>> perfectChartData = DemoDataGenerator.GenerateShapeData<Tuple<float, float>>(
-                                                                                                                  shape:
-                                                                                                                  Shapes
-                                                                                                                      .Parabola,
-                                                                                                                  maxDepth
-                                                                                                                  : 8.0f,
-                                                                                                                  totalTime
-                                                                                                                  : maxTime
-                                                                                                                 );
-
-            AddPerfectChartData(graphSheet, perfectChartData, dataRow);
-
-            _ = CreatePerfectChartVisual(graphSheet, dataRow, perfectChartData);
-
-            AddPerfectChartToMaster(masterChart, graphSheet, dataRow, perfectChartData);
-        }
-
-        private static void AddPerfectChartData(
-            ExcelWorksheet graphSheet,
-            List<Tuple<float, float>> perfectChartData,
-            int dataRow)
-        {
-            int perfectChartRow = dataRow + 6;
-            graphSheet.Cells[perfectChartRow, 1].Value = "Perfect X";
-            graphSheet.Cells[perfectChartRow, 2].Value = "Perfect Y";
-
-            for (int i = 0; i < perfectChartData.Count; i++)
+            for (int i = 0; i < imagePaths.Length; i++)
             {
-                graphSheet.Cells[perfectChartRow + i + 1, 1].Value = perfectChartData[i].Item1;
-                graphSheet.Cells[perfectChartRow + i + 1, 2].Value = perfectChartData[i].Item2;
+                string imagePath = imagePaths[i];
+
+                ExcelPicture picture = graphSheet.Drawings.AddPicture(imagePath, new FileInfo(imagePath));
+
+                int column = i * COLUMN_INCREMENT;
+                picture.SetPosition(graphRow, 0, column + 2, 0);
+                picture.SetSize(IMAGE_WIDTH, IMAGE_HEIGHT);
             }
-        }
 
-        private static ExcelChart CreatePerfectChartVisual(
-            ExcelWorksheet graphSheet,
-            int dataRow,
-            List<Tuple<float, float>> perfectChartData)
-        {
-            int perfectChartRow = dataRow + 6;
-            ExcelChart perfectChart = graphSheet.Drawings.AddChart("PerfectChart", eChartType.Line);
-            perfectChart.SetPosition(perfectChartRow + 1, 0, 5, 5);
-            perfectChart.SetSize(800, 800);
-            perfectChart.Title.Text = "Perfect Relation: Depth v/s Time (max Depth = 8.0, " +
-                                      "max Time = max Time taken from all the surgeries performed " +
-                                      "by this user.)";
-            perfectChart.XAxis.Title.Text = "Time(seconds)";
-            perfectChart.YAxis.Title.Text = "Depth(mm)";
-            perfectChart.Font.Bold = true;
-            perfectChart.Font.Italic = true;
-
-            ExcelChartSerie perfectSeries = perfectChart.Series.Add(
-                                                                    graphSheet.Cells[perfectChartRow + 1, 2,
-                                                                                     perfectChartRow +
-                                                                                     perfectChartData.Count, 2],
-                                                                    graphSheet.Cells[perfectChartRow + 1, 1,
-                                                                                     perfectChartRow +
-                                                                                     perfectChartData.Count, 1]
-                                                                   );
-            perfectSeries.Header = "Perfect Data Series";
-
-            return perfectChart;
-        }
-
-        private static void AddPerfectChartToMaster(
-            ExcelChart masterChart,
-            ExcelWorksheet graphSheet,
-            int dataRow,
-            List<Tuple<float, float>> perfectChartData)
-        {
-            int perfectChartRow = dataRow + 6;
-            ExcelChartSerie perfectMasterSeries = masterChart.Series.Add(
-                                                                         graphSheet.Cells[perfectChartRow + 1, 2,
-                                                                                          perfectChartRow +
-                                                                                          perfectChartData.Count,
-                                                                                          2],
-                                                                         graphSheet.Cells[perfectChartRow + 1, 1,
-                                                                                          perfectChartRow +
-                                                                                          perfectChartData.Count,
-                                                                                          1]
-                                                                        );
-            perfectMasterSeries.Header = "Perfect Data Series";
+            graphRow++;
         }
 
         private static void SaveExcelFile(ExcelPackage excel, string filePath)
         {
             excel.SaveAs(new FileInfo(filePath));
             Debug.Log($"Excel file created successfully at: {filePath}");
-        }
-
-        private static void HandleExportError(Exception ex)
-        {
-            Debug.LogError($"Error creating Excel file: {ex.Message}");
-        }
-
-        /// <summary>
-        /// <see cref="ProcessAndExportDataAsync"/> processes the SQLite file and exports the statistics.
-        /// It is assumed that the sqlite file always resides in <see cref="Application.persistentDataPath"/>.
-        /// If the sqlite is not found, then a load dialog box is opened to let the user select the file.
-        /// </summary>
-        public static async Task ProcessAndExportDataAsync()
-        {
-#region LoadingFile
-
-            string filePath = await ValidateRequiredFileExistence();
-            filePath = filePath.Replace("\\", "/");
-            if (string.IsNullOrEmpty(filePath))
-            {
-                Debug.LogError($"Export Operation was cancelled because a valid file was not found/provided by the user.");
-                return;
-            }
-
-            Debug.Log($"Selected file path: {filePath}");
-
-            // ! GetSurgeriesGroupedByUser
-            List<List<Surgery>> surgeriesGrouped = DataManager.Instance.GetAllSurgeriesGroupedByUsername();
-            //Debug.Log($"Total {surgeriesGrouped?.Count} grouped surgeries are present.");
-
-#endregion
-
-#region SavingFile
-
-            string folderPath = await CustomDialogBox.OpenSaveFolderDialogAsync();
-            if (string.IsNullOrEmpty(folderPath))
-            {
-                Debug.LogError("Save directory is invalid. Export cancelled.");
-                return;
-            }
-
-            // ! GetSurgeriesGroupedByUser
-            CreateExcelFileForAllUsers(groupedSurgeries: surgeriesGrouped,
-                                                   exportDirectory: folderPath);
-
-            Debug.Log($"Data successfully exported to: {folderPath}");
-
-#endregion
-        }
-
-        /// <summary>
-        /// <see cref="ValidateRequiredFileExistence"/> uses recursion to validate the existence of the required file.
-        /// If a valid file was not found, then it opens the dialog box to select a valid file, if that selected
-        /// file was not valid or somehow did not exist because of multithreaded operation on that file
-        /// or deletion of the file by another process, then it opens the dialog box again unless explicitly
-        /// told not to do so when the user presses the cancel button on the Dialog Box UI.
-        /// </summary>
-        private static async Task<string> ValidateRequiredFileExistence([CanBeNull] string filePath = null)
-        {
-            filePath ??= Path.Combine(Application.persistentDataPath, "koni.sqlite");
-            //serves as a double layer of security since its crucial that we get a valid sqlite file in form we expect
-            if (File.Exists(filePath) && Path.GetExtension(filePath).ToLowerInvariant().Equals(".sqlite"))
-            {
-                return filePath;
-            }
-
-            Debug.LogError($"File {filePath} does not exist.");
-            filePath = await CustomDialogBox.OpenSqLiteFileSelectionDialogAsync();
-
-            //handles cases for if the user presses "Cancel"
-            if (string.IsNullOrEmpty(filePath))
-            {
-                return string.Empty;
-            }
-
-            //if we did not find a valid file in the system, nor did the user provide a valid file,
-            //then call yourself again to request for a valid file
-            return await ValidateRequiredFileExistence(filePath);
-        }
-
-        public static bool Export(List<Surgery> surgeries, string filename)
-        {
-            // Pfad zum Ordner "Surgery Data" auf dem Desktop
-            string folderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-                                             "Surgery Data");
-
-            // Überprüfen, ob der Ordner existiert, und falls nicht, den Ordner erstellen
-            if (!Directory.Exists(folderPath))
-            {
-                Directory.CreateDirectory(folderPath);
-            }
-
-            // Vollständigen Dateipfad zusammensetzen
-            string fileName = Path.Combine(folderPath, filename + ".xlsx");
-
-            try
-            {
-                // Create a spreadsheet document by supplying the fileName.
-                using SpreadsheetDocument spreadsheetDocument =
-                    SpreadsheetDocument.Create(fileName, SpreadsheetDocumentType.Workbook);
-                // Add a WorkbookPart to the document.
-                WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
-                workbookPart.Workbook = new Workbook();
-
-                // Add a WorksheetPart to the WorkbookPart.
-                WorksheetPart worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
-                worksheetPart.Worksheet = new Worksheet(new SheetData());
-
-                // Add Sheets to the Workbook.
-                Sheets sheets = spreadsheetDocument.WorkbookPart.Workbook.AppendChild(new Sheets());
-
-                // Append a new worksheet and associate it with the workbook.
-                Sheet sheet = new()
-                {
-                    Id = spreadsheetDocument.WorkbookPart.GetIdOfPart(worksheetPart),
-                    SheetId = 1,
-                    Name = "VR Koni"
-                };
-
-                sheets.Append(sheet);
-                Worksheet worksheet = new Worksheet();
-                SheetData sheetData = new SheetData();
-
-                Row row = new Row();
-
-                row.AppendChild(AddCellWithText("username"));
-                row.AppendChild(AddCellWithText("depth"));
-                row.AppendChild(AddCellWithText("lletz"));
-                row.AppendChild(AddCellWithText("contacttime"));
-                row.AppendChild(AddCellWithText("volume"));
-                row.AppendChild(AddCellWithText("operationtime"));
-                row.AppendChild(AddCellWithText("operationdate"));
-
-                sheetData.AppendChild(row);
-
-                Dictionary<string, string> nameMap = ExportUtils.CreateEmojis(surgeries);
-                foreach (Row r in surgeries.Select(x => x.ToExcel(nameMap[x.Username])))
-                {
-                    sheetData.AppendChild(r);
-                }
-
-                worksheet.Append(sheetData);
-                worksheetPart.Worksheet = worksheet;
-                workbookPart.Workbook.Save();
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine("Fehler beim Erstellen oder Speichern der Excel-Datei: " + e.Message);
-                return false;
-            }
-
-            return true;
-        }
-
-        public static Cell AddCellWithDate(DateTime date)
-        {
-            Cell cell = new()
-            {
-                CellValue = new CellValue(date.ToString("yyyy-MM-dd")),
-                DataType = CellValues.Date
-            };
-
-            return cell;
-        }
-
-        public static Cell AddCellWithNumber(IFormattable number)
-        {
-            CultureInfo ci = new("en-us");
-            Cell cell = new()
-            {
-                CellValue = new CellValue(number.ToString("F3", ci)),
-                DataType = CellValues.Number
-            };
-
-            return cell;
-        }
-
-        public static Cell AddCellWithText(string text)
-        {
-            Cell cell = new()
-            {
-                DataType = CellValues.InlineString
-            };
-
-            Text t = new()
-            {
-                Text = text
-            };
-
-            InlineString inlineString = new InlineString();
-            inlineString.AppendChild(t);
-
-            cell.AppendChild(inlineString);
-
-            return cell;
         }
     }
 }

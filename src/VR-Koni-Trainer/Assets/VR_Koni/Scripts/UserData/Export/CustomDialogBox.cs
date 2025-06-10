@@ -49,28 +49,22 @@ namespace VR_Koni.UserData.Export
         /// Serves as a general purpose method, meaning it can be used in other places as well.
         /// </summary>
         /// <returns>The selected folder as a <see langword="string"/> or <see langword="null"/> if the selection was cancelled.</returns>
-        [ItemCanBeNull]
-        public static async Task<string> OpenSaveFolderDialogAsync()
-        {
+        public static async Task<string> OpenSaveFolderDialogAsync() {
             TaskCompletionSource<string> tcs = new();
             FileBrowser.ShowSaveDialog(
-                                       onSuccess: (paths) =>
-                                       {
-                                           if (!string.IsNullOrEmpty(paths?[0]))
-                                           {
-                                               tcs.TrySetResult(paths?[0]);
-                                           }
-                                           else
-                                           {
-                                               tcs.TrySetResult(null);
-                                           }
-                                       },
-                                       onCancel: () => tcs.TrySetResult(null),
-                                       pickMode: FileBrowser.PickMode.Folders,
-                                       allowMultiSelection: false,
-                                       title: "Save: Choose a Save directory",
-                                       saveButtonText: "Save"
-                                      );
+                onSuccess: (paths) => {
+                    if (!string.IsNullOrEmpty(paths?[0])) {
+                        tcs.TrySetResult(paths?[0]);
+                    } else {
+                        tcs.TrySetResult(null);
+                    }
+                },
+                onCancel: () => tcs.TrySetResult(null),
+                pickMode: FileBrowser.PickMode.Folders,
+                allowMultiSelection: false,
+                title: "Save: Choose a Save directory",
+                saveButtonText: "Save"
+            );
             //same as above, returns the selected folder path or null if cancelled
             return await tcs.Task;
         }

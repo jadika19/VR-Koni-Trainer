@@ -80,10 +80,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                                    );
         }
 
-        private void OnConfirmExport()
-        {
-            DataManager.Instance.ExportAllStats();
-            ExportExcel.ProcessAndExportDataAsync();
+        private void OnConfirmExport() {
+            ExportExcel.InitializeExcelExport();
         }
     }
 }
