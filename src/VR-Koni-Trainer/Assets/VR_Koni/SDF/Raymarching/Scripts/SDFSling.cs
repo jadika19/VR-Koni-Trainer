@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Unity.Mathematics;
 using UnityEngine;
 using VR_Koni.Audio;
+using Debug = UnityEngine.Debug;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {
@@ -46,7 +48,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private bool isRecording = false;
         private SDFShapes.TransformData lastRecordedFrame;
         private float recordingStartTime = 0f;
-    
+        private Stopwatch _contactStopwatch = new Stopwatch();
+        private Stopwatch _slingOnStopwatch = new Stopwatch();
+
         // Public accessor for the recorded data
         public List<SDFShapes.TransformData> RecordedFrames => recordedFrames;
         
@@ -116,6 +120,16 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 debugger.UpdateShape(slingParams, materialID);
             }
         }
+
+        public long GetContactTime()
+        {
+            return _contactStopwatch.ElapsedMilliseconds;
+        }
+        
+        public long GetSlingOnTime()
+        {
+            return _slingOnStopwatch.ElapsedMilliseconds;
+        }
         
         /// <summary>
         /// Updates the SDF visualization with current parameters
@@ -170,6 +184,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
             recordingStartTime = Time.time;
             isRecording = true;
+            GameManager.Instance.SetActiveSling(this);
             float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
             _isInside = (initialDepth < 0.0f);
             SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, initialDepth, recordingStartTime);
@@ -187,6 +202,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (activeSlingSound != null && !activeSlingSound.IsPlaying)
             {
                 activeSlingSound.Play();
+                _slingOnStopwatch.Start();
             }
             Debug.Log($"Started recording transform: {targetTransform.name}");
             UpdateInspectorStatus();
@@ -201,15 +217,17 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 return;
             }
-
+            
             isRecording = false;
             if (activeSlingSound != null && activeSlingSound.IsPlaying)
             {
                 activeSlingSound.Stop();
+                _slingOnStopwatch.Stop();
             }
             if (fleshContactSound != null && fleshContactSound.IsPlaying)
             {
                 fleshContactSound.Stop();
+                _contactStopwatch.Stop();
             }
 
             Debug.Log($"Stopped recording. Captured {recordedFrames.Count} frames.");
@@ -273,6 +291,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 if (fleshContactSound != null && !fleshContactSound.IsPlaying)
                 {
                     fleshContactSound.Play();
+                    _contactStopwatch.Start();
                 }
             }
             else
@@ -280,6 +299,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 if (fleshContactSound != null && fleshContactSound.IsPlaying)
                 {
                     fleshContactSound.Stop();
+                    _contactStopwatch.Stop();
                 }
             }
             

@@ -14,6 +14,13 @@ namespace VR_Koni
         
         public Material rayMarchingMaterial;
 
+        private SDFSling activeSling = null;
+
+        public void SetActiveSling(SDFSling sling)
+        {
+            activeSling = sling;
+        }
+        
         public enum GameState
         {
             OperationOngoing,
@@ -58,7 +65,7 @@ namespace VR_Koni
         public void PostSurgery(List<SDFShapes.TransformData> recording, float volume)
         {
             OnGameStateChanged?.Invoke(GameState.OperationDone);
-            Surgery surgery = new Surgery(recording, volume);
+            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime());
             DataManager.Instance.WriteSurgery(surgery);
         }
 
@@ -66,7 +73,6 @@ namespace VR_Koni
         {
             rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
             rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
-
             rayMarchingMaterial.SetTexture("_SDFTexture", null);
             UpdateGameState(GameState.OperationOngoing);
         }
