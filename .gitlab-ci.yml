@@ -1,18 +1,8 @@
 stages:
-  - validate
   - build
   - test
   - release
 
-# ----------------------------------------------------------------------------------------------------
-
-# check if the project can be compiled without problems
-compile_check:
-  stage: validate
-  script:
-    - '& "C:\Program Files\Unity\Hub\Editor\6000.0.45f1\Editor\Unity.exe" -batchmode -quit -nographics -projectPath .\src\VR-Koni-Trainer -logFile -'
-  tags: 
-    - hda-runner
 
 # ----------------------------------------------------------------------------------------------------
 
