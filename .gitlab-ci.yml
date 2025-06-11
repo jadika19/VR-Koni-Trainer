@@ -14,19 +14,6 @@ compile_check:
   tags: 
     - hda-runner
 
-# Checks if the creator of an MR merged main
-check_main_merged:
-  stage: validate
-  script:
-    - git fetch origin main
-    - git merge-base --is-ancestor origin/main HEAD || {
-        echo "❌ Dein Branch enthält nicht die aktuellen Änderungen aus main!";
-        exit 1;
-      }
-  rules:
-    # For Merge Requests
-    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
-      when: never
 # ----------------------------------------------------------------------------------------------------
 
 # Creates a build which artifact will expire after 1,5 days (main)
