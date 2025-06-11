@@ -16,27 +16,24 @@ namespace VR_Koni
 
         private SDFSling activeSling = null;
 
+        public GameManager()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+        }
+
         public void SetActiveSling(SDFSling sling)
         {
             activeSling = sling;
         }
-        
+
         public enum GameState
         {
             OperationOngoing,
             OperationDone,
             OperationFailed
-        }
-
-        private void Awake()
-        {
-            if (Instance)
-            {
-                DestroyImmediate(this);
-                return;
-            }
-
-            Instance = this;
         }
 
         private void Start()
