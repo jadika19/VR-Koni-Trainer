@@ -11,9 +11,10 @@ namespace VR_Koni.OperationRoom
     public class HandednessHandler : MonoBehaviour
     {   
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        [SerializeField] private Transform gameObjektTransform;
+        private Transform gameObjektTransform;
         [SerializeField] private bool scaleMirror = true;
         [SerializeField] private bool rotateMirror = false;
+        [SerializeField] private string mirrorGameObjectName = "Room";
         private bool isLeftHanded = false;
         
         /// <summary>
@@ -37,6 +38,11 @@ namespace VR_Koni.OperationRoom
 
         private void Awake()
         {
+            GameObject room = GameObject.Find(mirrorGameObjectName);
+            if (room == null)
+                return;
+            
+            gameObjektTransform = room.transform;
             
             if (DataManager.Instance.CurrentUser == null)
                 return;

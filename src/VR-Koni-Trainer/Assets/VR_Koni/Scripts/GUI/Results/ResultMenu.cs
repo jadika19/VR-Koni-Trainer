@@ -43,6 +43,20 @@ namespace VR_Koni.GUI.Results
             switch (newState)
             {
                 case GameManager.GameState.OperationDone:
+                    ShowMenu();
+                    if (GameManager.Instance.loseCriteria.Count > 0)
+                    {
+                        resultsVictory.HideMenu(true);
+                        resultsLose.ShowMenu();
+                    }
+                    else
+                    {
+                        resultsLose.HideMenu(true);
+                        resultsVictory.ShowMenu();
+                    }
+
+                    HeightAdjustmentMenu.Hide();
+                    break;
                 case GameManager.GameState.OperationFailed:
                     ShowMenu();
                     resultsVictory.HideMenu(true);
@@ -51,6 +65,7 @@ namespace VR_Koni.GUI.Results
                     break;
                 case GameManager.GameState.OperationOngoing:
                     HideMenu();
+                    HeightAdjustmentMenu.Show();
                     break;
             }
         }

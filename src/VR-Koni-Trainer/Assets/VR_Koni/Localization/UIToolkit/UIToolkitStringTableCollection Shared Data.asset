@@ -471,6 +471,10 @@ MonoBehaviour:
     m_Key: FailureWireHitWrongObject
     m_Metadata:
       m_Items: []
+  - m_Id: 62368564051841024
+    m_Key: ResultFailureGameOverReason
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
