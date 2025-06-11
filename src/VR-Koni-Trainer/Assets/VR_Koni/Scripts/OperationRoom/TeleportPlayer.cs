@@ -5,9 +5,12 @@ using VR_Koni;
 
 public class TeleportPlayer : MonoBehaviour
 {
+    [SerializeField] private GameObject cutoutTable;
     [SerializeField] private TeleportationProvider teleporter;
     [SerializeField] private GameObject targObj;
     [SerializeField] private GameObject startObj;
+    [SerializeField] private XRStateSelectFilter sling;
+    [SerializeField] private XRStateSelectFilter cutout;
     void Start()
     {
         GameManager.Instance.OnGameStateChanged += GameStateChange;
@@ -29,10 +32,16 @@ public class TeleportPlayer : MonoBehaviour
     {
         if (state is GameManager.GameState.OperationFailed or GameManager.GameState.OperationDone)
         {
+            sling.canSelect = false;
+            cutoutTable.SetActive(true);
+            cutout.canSelect = true;
             ForceTeleport(targObj);
         }
         else if (state is GameManager.GameState.OperationOngoing)
         {
+            sling.canSelect = true;
+            cutoutTable.SetActive(false);
+            cutout.canSelect = false;
             ForceTeleport(startObj);
         }
     }
