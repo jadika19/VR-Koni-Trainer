@@ -790,6 +790,7 @@ GameObject:
   - component: {fileID: 223875202958012378}
   - component: {fileID: 4435899818192119551}
   - component: {fileID: 6157638160140379253}
+  - component: {fileID: 1313198678692247010}
   m_Layer: 0
   m_Name: Schlinge_VR
   m_TagString: Snare
@@ -1032,7 +1033,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
+  m_StartingSelectFilters:
+  - {fileID: 1313198678692247010}
   m_StartingInteractionStrengthFilters: []
   m_AttachTransform: {fileID: 0}
   m_SecondaryAttachTransform: {fileID: 0}
@@ -1185,6 +1187,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisionHapticDuration: 0.1
   collisionHapticAmplitude: 0.5
+--- !u!114 &1313198678692247010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918780521900723604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea55c40ea5a79c469569ecb54da1e93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canSelect: 1
 --- !u!1 &5224858378599610277
 GameObject:
   m_ObjectHideFlags: 0
