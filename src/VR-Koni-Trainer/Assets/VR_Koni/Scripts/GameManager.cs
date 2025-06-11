@@ -11,7 +11,7 @@ namespace VR_Koni
     {
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
-        
+        public readonly List<FailureChecker.LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
         private SDFSling activeSling = null;
@@ -62,8 +62,17 @@ namespace VR_Koni
         public void PostSurgery(List<SDFShapes.TransformData> recording, float volume)
         {
             OnGameStateChanged?.Invoke(GameState.OperationDone);
-            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime());
+            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria);
             DataManager.Instance.WriteSurgery(surgery);
+        }
+
+        public void AddLoseCriteria(FailureChecker.LoseCriteria criteria)
+        {                
+            loseCriteria.Add(criteria);
+            if (criteria < 0)
+            {            
+                OnGameStateChanged?.Invoke(GameState.OperationFailed);
+            }
         }
 
         public void RestartOperation()
@@ -71,6 +80,7 @@ namespace VR_Koni
             rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
             rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
             rayMarchingMaterial.SetTexture("_SDFTexture", null);
+            loseCriteria.Clear();
             UpdateGameState(GameState.OperationOngoing);
         }
 

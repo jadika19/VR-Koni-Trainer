@@ -36,6 +36,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private int _frameCount = 0;
         [SerializeField] private bool _isInside = false;
         
+        public bool IsInside => _isInside;
+        public bool IsRecording => _isRecording;
+        public Action<bool> OnRecordingStateChanged;
+        public Action<bool> OnInsideStateChanged;
+
+        private bool _previousInsideState = false;
+        
         private List<Vector3> _bakedEllipsePoints = new List<Vector3>();
         
         private SDFDebugger debugger;
@@ -193,7 +200,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 recordedFrames.Add(currentFrame);
             }
-            
         
             // Capture initial state
             //lastRecordedFrame = new SDFShapes.TransformData(targetTransform, 0.0f, 0f);
@@ -203,6 +209,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 activeSlingSound.Play();
                 _slingOnStopwatch.Start();
+            }
+            
+            OnRecordingStateChanged?.Invoke(isRecording);
+
+            if (_previousInsideState != _isInside)
+            {
+                OnInsideStateChanged?.Invoke(_isInside);
+                _previousInsideState = _isInside;
             }
             Debug.Log($"Started recording transform: {targetTransform.name}");
             UpdateInspectorStatus();
@@ -231,6 +245,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
 
             Debug.Log($"Stopped recording. Captured {recordedFrames.Count} frames.");
+            OnRecordingStateChanged?.Invoke(isRecording);
             UpdateInspectorStatus();
 
             // Automatically send data to generator if enabled
@@ -280,7 +295,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
         private void Update()
         {
-            if (!isRecording || targetTransform == null)
+            if (targetTransform == null)
                 return;
             
             _isInside = false;
@@ -288,7 +303,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (currentDepth < 0.0f)
             {
                 _isInside = true;
-                if (fleshContactSound != null && !fleshContactSound.IsPlaying)
+                if (fleshContactSound != null && !fleshContactSound.IsPlaying && isRecording)
                 {
                     fleshContactSound.Play();
                     _contactStopwatch.Start();
@@ -302,6 +317,15 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     _contactStopwatch.Stop();
                 }
             }
+            
+            if (_previousInsideState != _isInside)
+            {
+                OnInsideStateChanged?.Invoke(_isInside);
+                _previousInsideState = _isInside;
+            }
+            
+            if(!isRecording)
+                return;
             
             float currentTime = Time.time - recordingStartTime;
             SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, currentDepth, currentTime);

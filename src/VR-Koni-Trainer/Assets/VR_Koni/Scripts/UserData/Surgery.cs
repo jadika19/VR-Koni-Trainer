@@ -9,6 +9,7 @@ using VR_Koni.UserData.Export;
 using Mono.Data.Sqlite;
 using Unity.Mathematics;
 using VR_Koni.SDF.Raymarching.Scripts;
+using VR_Koni.OperationRoom;
 
 namespace VR_Koni.UserData
 {
@@ -30,7 +31,7 @@ namespace VR_Koni.UserData
         public double VolumeInMM { get; private set; }
         
         private List<SDFShapes.TransformData> frameData = new();
-        private List<string> failureReasons = new();
+        private List<FailureChecker.LoseCriteria> loseCriteria = new();
 
         public List<string> imagePaths = new List<string>();
 
@@ -38,11 +39,12 @@ namespace VR_Koni.UserData
             "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
         
         //Constructor for SurgeryWriteToDB
-        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime) 
+        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria) 
         {
             Id = -1;
             Username = DataManager.Instance.CurrentUser.Username.Hashed;
             Timestamp = DateTime.Now;
+            this.loseCriteria = loseCriteria;
             
           //  foreach (SDFShapes.TransformData frame in frameData)
             //{
@@ -81,7 +83,7 @@ namespace VR_Koni.UserData
             VolumeInMM = result.GetFloat(7);
             frameData = ParseTransformData(result.GetString(8)); //TODO implement correctly
             CultureInfo usCultureInfo = new CultureInfo("en-US");
-            failureReasons = result.GetString(9).Split(',').ToList();
+            loseCriteria = FailureChecker.ParseLoseCriteria(result.GetString(9));
         }
 
         /// <summary>
@@ -117,7 +119,7 @@ namespace VR_Koni.UserData
                 ["@sling_on_time"] = SlingOnTime.ToString("F7", usCultureInfo),
                 ["@volume"] = VolumeInMM.ToString("F7", usCultureInfo),
                 ["@data"] = serializedFrameData,
-                ["@failure_reason"] = string.Join(',', failureReasons),
+                ["@failure_reason"] = string.Join(',', loseCriteria),
             };
 
             return parameters;
@@ -143,26 +145,26 @@ namespace VR_Koni.UserData
         
         private List<SDFShapes.TransformData> ParseTransformData(string input)
         {
-            var result = new List<SDFShapes.TransformData>();
-            var entries = input.Split(';');
+            List<SDFShapes.TransformData> result = new List<SDFShapes.TransformData>();
+            string[] entries = input.Split(';');
 
-            foreach (var entry in entries)
+            foreach (string entry in entries)
             {
-                var trimmed = entry.Trim();
+                string trimmed = entry.Trim();
                 if (string.IsNullOrEmpty(trimmed)) continue;
 
                 // Expecting format: <timestamp,(x,y,z),(x,y,z,w),depth>
                 trimmed = trimmed.Trim('<', '>');
 
                 // Split around top-level commas ignoring nested ones
-                var parts = SplitTopLevel(trimmed);
+                List<string> parts = SplitTopLevel(trimmed);
 
                 float timestamp = float.Parse(parts[0], CultureInfo.InvariantCulture);
                 Vector3 position = ParseVector3(parts[1]);
                 Quaternion rotation = ParseQuaternion(parts[2]);
                 float depth = float.Parse(parts[3], CultureInfo.InvariantCulture);
 
-                var data = new SDFShapes.TransformData
+                SDFShapes.TransformData data = new SDFShapes.TransformData
                 {
                     timestamp = timestamp,
                     position = position,
@@ -178,7 +180,7 @@ namespace VR_Koni.UserData
 
     private Vector3 ParseVector3(string s)
     {
-        var nums = s.Trim('(', ')').Split(',');
+        string[] nums = s.Trim('(', ')').Split(',');
         return new Vector3(
             float.Parse(nums[0], CultureInfo.InvariantCulture),
             float.Parse(nums[1], CultureInfo.InvariantCulture),
@@ -188,7 +190,7 @@ namespace VR_Koni.UserData
 
     private Quaternion ParseQuaternion(string s)
     {
-        var nums = s.Trim('(', ')').Split(',');
+        string[] nums = s.Trim('(', ')').Split(',');
         return new Quaternion(
             float.Parse(nums[0], CultureInfo.InvariantCulture),
             float.Parse(nums[1], CultureInfo.InvariantCulture),
@@ -198,7 +200,7 @@ namespace VR_Koni.UserData
     }
     private List<string> SplitTopLevel(string s)
     {
-        var result = new List<string>();
+        List<string> result = new List<string>();
         int depth = 0;
         int start = 0;
 
