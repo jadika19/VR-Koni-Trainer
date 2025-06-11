@@ -786,9 +786,10 @@ GameObject:
   - component: {fileID: -7313164045478065349}
   - component: {fileID: 2128302819609200582}
   - component: {fileID: 5008610441223824858}
-  - component: {fileID: 3796637516922109264}
+  - component: {fileID: 7380300791458384223}
   - component: {fileID: 223875202958012378}
   - component: {fileID: 4435899818192119551}
+  - component: {fileID: 6157638160140379253}
   m_Layer: 0
   m_Name: Schlinge_VR
   m_TagString: Snare
@@ -865,7 +866,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 7380300791458384223}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -957,9 +959,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 963345368932594883}
-        m_TargetAssemblyTypeName: VR_Koni.SDF.Raymarching.Scripts.SDFSling, Assembly-CSharp
-        m_MethodName: StopRecording
+      - m_Target: {fileID: 4435899818192119551}
+        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.FailureChecker, Assembly-CSharp
+        m_MethodName: CheckOnDrop
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -969,9 +971,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
-        m_MethodName: TurnOff
+      - m_Target: {fileID: 963345368932594883}
+        m_TargetAssemblyTypeName: VR_Koni.SDF.Raymarching.Scripts.SDFSling, Assembly-CSharp
+        m_MethodName: StopRecording
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1014,36 +1016,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
-        m_MethodName: TurnOn
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
   m_Deactivated:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 963345368932594883}
         m_TargetAssemblyTypeName: VR_Koni.SDF.Raymarching.Scripts.SDFSling, Assembly-CSharp
         m_MethodName: StopRecording
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: VR_Koni.OperationRoom.ToolBehaviour, Assembly-CSharp
-        m_MethodName: TurnOff
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1061,7 +1039,7 @@ MonoBehaviour:
   m_UseDynamicAttach: 1
   m_MatchAttachPosition: 1
   m_MatchAttachRotation: 1
-  m_SnapToColliderVolume: 1
+  m_SnapToColliderVolume: 0
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
   m_MovementType: 2
@@ -1070,11 +1048,11 @@ MonoBehaviour:
   m_AngularVelocityDamping: 1
   m_AngularVelocityScale: 1
   m_TrackPosition: 1
-  m_SmoothPosition: 1
+  m_SmoothPosition: 0
   m_SmoothPositionAmount: 1
   m_TightenPosition: 0.1
   m_TrackRotation: 1
-  m_SmoothRotation: 1
+  m_SmoothRotation: 0
   m_SmoothRotationAmount: 1
   m_TightenRotation: 0.1
   m_TrackScale: 1
@@ -1102,8 +1080,7 @@ MonoBehaviour:
   m_ThrowAngularVelocityScale: 1
   m_ForceGravityOnDetach: 0
   m_RetainTransformParent: 1
-  m_StartingSingleGrabTransformers:
-  - {fileID: 0}
+  m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   m_FarAttachMode: 1
@@ -1142,8 +1119,8 @@ MonoBehaviour:
   speed: 2
   applyTranslation: 1
   applyRotation: 1
---- !u!135 &3796637516922109264
-SphereCollider:
+--- !u!136 &7380300791458384223
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1152,17 +1129,19 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.001
-  m_Center: {x: 0, y: 0, z: 0.0009}
+  serializedVersion: 2
+  m_Radius: 0.0002
+  m_Height: 0.0012
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0.0005}
 --- !u!114 &223875202958012378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1190,8 +1169,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf331aab28a2641b61e78782bfaf91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sdfSling: {fileID: 0}
+  sdfSling: {fileID: 963345368932594883}
   maxContactTime: 8
+--- !u!114 &6157638160140379253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4918780521900723604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb255c6290d7d0458fce2e316357fd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionHapticDuration: 0.1
+  collisionHapticAmplitude: 0.5
 --- !u!1 &5224858378599610277
 GameObject:
   m_ObjectHideFlags: 0
