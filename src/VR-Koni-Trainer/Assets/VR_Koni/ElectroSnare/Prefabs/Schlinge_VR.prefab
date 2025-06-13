@@ -787,7 +787,6 @@ GameObject:
   - component: {fileID: 2128302819609200582}
   - component: {fileID: 5008610441223824858}
   - component: {fileID: 7380300791458384223}
-  - component: {fileID: 223875202958012378}
   - component: {fileID: 4435899818192119551}
   - component: {fileID: 6157638160140379253}
   - component: {fileID: 1313198678692247010}
@@ -1144,21 +1143,6 @@ CapsuleCollider:
   m_Height: 0.0012
   m_Direction: 2
   m_Center: {x: 0, y: 0, z: 0.0005}
---- !u!114 &223875202958012378
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4918780521900723604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scaleMirror: 1
-  rotateMirror: 0
-  mirrorGameObjectName: Room
 --- !u!114 &4435899818192119551
 MonoBehaviour:
   m_ObjectHideFlags: 0
