@@ -110,8 +110,8 @@ namespace VR_Koni.UserData
 
                         CurrentUser.Surgeries = FetchSurgeriesForUser(CurrentUser.Username.Hashed);
                         UpdatePreferencesInGame(preferences);
+                        return true;
                     }
-                    return true;
                 }
             }
             catch (Exception ex) {
