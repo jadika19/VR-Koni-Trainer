@@ -2223,6 +2223,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5268790538107612120, guid: 69116401ce8aef542ad662a249c80224,
         type: 3}
+      propertyPath: scaleMirror
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268790538107612120, guid: 69116401ce8aef542ad662a249c80224,
+        type: 3}
+      propertyPath: rotateMirror
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268790538107612120, guid: 69116401ce8aef542ad662a249c80224,
+        type: 3}
       propertyPath: mirrorTransform
       value: 
       objectReference: {fileID: 1605064605260850760}
@@ -2231,6 +2241,11 @@ PrefabInstance:
       propertyPath: gameObjektTransform
       value: 
       objectReference: {fileID: 1605064605260850760}
+    - target: {fileID: 5268790538107612120, guid: 69116401ce8aef542ad662a249c80224,
+        type: 3}
+      propertyPath: mirrorGameObjectName
+      value: Room
+      objectReference: {fileID: 0}
     - target: {fileID: 5580092393596125285, guid: 69116401ce8aef542ad662a249c80224,
         type: 3}
       propertyPath: m_Layer
