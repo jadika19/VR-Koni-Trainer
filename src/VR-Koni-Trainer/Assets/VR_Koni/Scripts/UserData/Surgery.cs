@@ -119,7 +119,7 @@ namespace VR_Koni.UserData
                 ["@sling_on_time"] = SlingOnTime.ToString("F7", usCultureInfo),
                 ["@volume"] = VolumeInMM.ToString("F7", usCultureInfo),
                 ["@data"] = serializedFrameData,
-                ["@failure_reason"] = string.Join(',', loseCriteria),
+                ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => ((int)c)))
             };
 
             return parameters;
@@ -229,8 +229,6 @@ namespace VR_Koni.UserData
             string path = Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
             Debug.Log($"Path: {path}");
             return path;
-
         }
-    
     }
 }

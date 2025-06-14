@@ -3,6 +3,7 @@ using System.Collections;
 using EditorCools;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.ElectroSnare;
 using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
@@ -52,8 +53,10 @@ namespace VR_Koni.Debugging
         [Button]
         public void StartOperation()
         {
-            snare = FindObjectOfType<SDFSling>();
+            snare = FindFirstObjectByType<SDFSling>();
             snareRigidbody = GameObject.Find("Schlinge_VR").GetComponentInParent<Rigidbody>();
+            GameObject.Find("Schlinge_VR").GetComponentInChildren<XRGrabInteractable>().enabled = false;
+            
             PrepareSnareForDebug();
             GameObject snapPositionSnareOp = GameObject.Find("SnapPositionKoni");
             Vector3 offset = new Vector3(-0.17f, 0.1f, 0f);
