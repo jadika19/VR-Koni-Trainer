@@ -5,6 +5,7 @@ using UnityEngine;
 using VR_Koni.Cutting;
 using VR_Koni.OperationRoom;
 using VR_Koni.UserData;
+using VR_Koni.CancerScreenshot;
 
 public class CutOutGenerator : MonoBehaviour
 {

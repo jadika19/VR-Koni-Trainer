@@ -487,7 +487,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1023
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -1054,9 +1054,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdbc84629134be147a9421b816d26287, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cutoutTable: {fileID: 0}
   teleporter: {fileID: 1748222016861356527}
   targObj: {fileID: 0}
   startObj: {fileID: 0}
+  sling: {fileID: 0}
+  cutout: {fileID: 0}
 --- !u!1 &1787516059220952802
 GameObject:
   m_ObjectHideFlags: 0
