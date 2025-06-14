@@ -101,17 +101,34 @@ You can develop an initial version in the open-source project VR-Koni-Trainer th
 
 This approach will enable you to develop an initial version of the VR-Koni-Trainer for the Women's Clinic in Würzburg while working in an agile, cross-functional team.
 
-#### Evaluation criteria
-
-- Communication skills
-- Team ability
-- Qualitative processing of story points, use weight in issues and planning poker to determine the weight
-- Active advancement of the project
-- Ability to learn and critical faculties
-- Concentrated, planed and effective way of working
-- Professional use of gitlab etc.
 
 #### Grading
-- 1.0: Self-organized, on schedule, customer-oriented, collaborative, best practice, reflective, sustainable, efficient, excellent clear communication, various roles assumed, project actively and effectively advanced 
-- 3.0: All customer requirements considered, collaborative, timely, functional 
-- 4.0: Parts implemented functionally
+To achieve the top grade of 1.0 in the project, very good performance is required in all areas. This includes not only technical implementation, but also communication, self-organization, willingness to learn and presentation.
+
+1. Communication & Organization
+A very good performance in this area means that you are actively involved in shaping the project and take on responsibility at an early stage.
+    - Proactive communication: You communicate actively, clearly and constructively within the team. You clarify misunderstandings and ambiguities at an early stage. If problems arise - be they of a technical, organizational or communicative nature - you proactively seek a discussion. Even if an issue "gets out of hand", this is communicated transparently and promptly.
+    - Empathy & conflict resolution: You show strong empathy for the needs of other team members and actively contribute to a positive team dynamic. Conflicts are approached constructively and resolved independently.
+    - Efficient way of working: You tackle your tasks early, use meetings and working hours (approx. 10 hours per week for 7.5 ECTS) efficiently. You always keep your issues up to date, estimate and clarify them before the start and regularly merge the main branch.
+    - Constructive criticism: You express criticism in an appreciative manner and are open to feedback yourself and learn from it.
+
+2. Implementation & Code Quality
+The highest standards are applied here to the quality of your work results.
+
+    - Excellent code: You deliver error-free, high-quality and suitably documented code. 
+    - Applied knowledge: You apply the knowledge from previous modules in a meaningful and effective way to solve complex problems.
+
+3. Learning Ability & Initiative
+You show an exceptional willingness to go beyond what is necessary.
+
+    - Independent learning: You learn new concepts and technologies independently and efficiently and apply them skillfully in the project.
+    - Proactive problem solving: You proactively contribute new ideas and actively look for innovative solutions to challenges in your own area of responsibility. You not only apply problem-solving strategies and methods, but also critically reflect on and discuss them.
+    - Customer orientation: You think in a customer-oriented way and contribute appropriate ideas to actively drive the project forward and create added value.
+
+4. Presentation
+The final presentation reflects your professionalism and understanding.
+
+    - Structure & content: The presentation keeps to the given time. Technical terms are used correctly and the visualizations are appropriate (UML if possible) and support your statements optimally.
+    - Presentation style: You choose an exciting sub-topic and present it concisely, freely and lively. The presentation is to the point and captivates the audience.
+
+    At the end of the semester, there is a final presentation consisting of a joint Google Slides presentation in which each student has 2-3 slides to present. Each presentation lasts a maximum of 6 minutes.
