@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -28,6 +29,9 @@ namespace VR_Koni.OperationRoom
         }
         public static List<LoseCriteria> ParseLoseCriteria(string input)
         {
+            if (string.IsNullOrWhiteSpace(input))
+                return new List<LoseCriteria>();
+            
             return input.Split(',')
                         .Select(s => (LoseCriteria)int.Parse(s))
                         .ToList();
