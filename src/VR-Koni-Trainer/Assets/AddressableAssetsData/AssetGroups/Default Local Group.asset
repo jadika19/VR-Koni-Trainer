@@ -25,11 +25,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b594b68db1e705e45a4716a3acb53f92
-    m_Address: Assets/VR_Koni/SDF/Raymarching/Scenes/Test.unity
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 8d2db157e75194148bab47f981bb9507, type: 2}
   m_SchemaSet:
