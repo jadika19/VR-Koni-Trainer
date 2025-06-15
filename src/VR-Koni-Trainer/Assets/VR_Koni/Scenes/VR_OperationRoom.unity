@@ -1484,6 +1484,11 @@ PrefabInstance:
       propertyPath: cutoutTable
       value: 
       objectReference: {fileID: 2096807087}
+    - target: {fileID: 3402223018126275733, guid: 7138dd309bec341489bb9b0217278824,
+        type: 3}
+      propertyPath: slingSocket
+      value: 
+      objectReference: {fileID: 611705101}
     - target: {fileID: 4053579577978487484, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_CastRadius
