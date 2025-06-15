@@ -1,11 +1,13 @@
 using System;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 using VR_Koni;
 
 public class TeleportPlayer : MonoBehaviour
 {
     [SerializeField] private GameObject cutoutTable;
+    [SerializeField] private GameObject slingSocket;
     [SerializeField] private TeleportationProvider teleporter;
     [SerializeField] private GameObject targObj;
     [SerializeField] private GameObject startObj;
@@ -35,6 +37,7 @@ public class TeleportPlayer : MonoBehaviour
             sling.canSelect = false;
             cutoutTable.SetActive(true);
             cutout.canSelect = true;
+            slingSocket.GetComponent<XRSocketInteractor>().enabled = false;
             ForceTeleport(targObj);
         }
         else if (state is GameManager.GameState.OperationOngoing)
@@ -42,6 +45,7 @@ public class TeleportPlayer : MonoBehaviour
             sling.canSelect = true;
             cutoutTable.SetActive(false);
             cutout.canSelect = false;
+            slingSocket.GetComponent<XRSocketInteractor>().enabled = true;
             ForceTeleport(startObj);
         }
     }
