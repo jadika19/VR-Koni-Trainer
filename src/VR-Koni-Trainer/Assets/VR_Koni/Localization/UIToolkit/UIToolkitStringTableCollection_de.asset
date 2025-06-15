@@ -512,10 +512,6 @@ MonoBehaviour:
     m_Localized: Draht trifft auf falsches Objekt
     m_Metadata:
       m_Items: []
-  - m_Id: 62368564051841024
-    m_Localized: Game Over Grund
-    m_Metadata:
-      m_Items: []
   references:
     version: 2
     RefIds: []
