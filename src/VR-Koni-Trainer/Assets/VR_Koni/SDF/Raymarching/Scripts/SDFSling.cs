@@ -467,7 +467,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             return pts;
         }
         
-        private float SampleKoni(Vector3 worldP)
+        public float SampleKoni(Vector3 worldP)
         {
             Vector3 localP = koniTransform.worldToLocalMatrix.MultiplyPoint3x4(worldP);
             return SdKoni(localP, .0285f, .75f, .00275f, .0075f);

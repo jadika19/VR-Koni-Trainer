@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -12,9 +11,16 @@ namespace VR_Koni.OperationRoom
     {
         private GameManager gameManager;
         [SerializeField] private SDFSling sdfSling;
-        
+
         private float contactTimer;
         [SerializeField] private float maxContactTime = 8;
+        [SerializeField] private List<Transform> wirePointTransforms;
+        [SerializeField] private List<Transform> plasticPointTransforms;
+        [SerializeField] private Transform rayCastOriginTransform;
+
+        private LayerMask hitLayers;
+        private LayerMask cylinderMask;
+
         public enum LoseCriteria
         {
             SURGERY_TOOK_TOO_LONG = -1,
@@ -27,33 +33,65 @@ namespace VR_Koni.OperationRoom
             TOOL_DROPPED_WHILE_ACTIVE = -8,
             WIRE_HIT_WRONG_OBJECT = -9
         }
+
         public static List<LoseCriteria> ParseLoseCriteria(string input)
         {
             if (string.IsNullOrWhiteSpace(input))
                 return new List<LoseCriteria>();
-            
+
             return input.Split(',')
                         .Select(s => (LoseCriteria)int.Parse(s))
                         .ToList();
         }
+
         private static readonly Dictionary<LoseCriteria, LocalizedString> loseCriteriaDict = new()
         {
-            { LoseCriteria.SURGERY_TOOK_TOO_LONG, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureSurgeryTookTooLong") },
-            { LoseCriteria.TOOL_TOO_DEEP, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTooDeep") },
-            { LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolHandleContactWithDonut") },
-            { LoseCriteria.TOOL_TURNED_ON_INSIDE, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTurnedOnInside") },
-            { LoseCriteria.TOOL_TURNED_OFF_INSIDE, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolStillInside") },
-            { LoseCriteria.TOOL_DROPPED_INSIDE, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedInside") },
-            { LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolContactWithCylinderWhileActive") },
-            { LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedWhileActive") },
-            { LoseCriteria.WIRE_HIT_WRONG_OBJECT, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject") }
+            {
+                LoseCriteria.SURGERY_TOOK_TOO_LONG,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureSurgeryTookTooLong")
+            },
+            {
+                LoseCriteria.TOOL_TOO_DEEP,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTooDeep")
+            },
+            {
+                LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName,
+                                    "FailureToolHandleContactWithDonut")
+            },
+            {
+                LoseCriteria.TOOL_TURNED_ON_INSIDE,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTurnedOnInside")
+            },
+            {
+                LoseCriteria.TOOL_TURNED_OFF_INSIDE,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolStillInside")
+            },
+            {
+                LoseCriteria.TOOL_DROPPED_INSIDE,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedInside")
+            },
+            {
+                LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName,
+                                    "FailureToolContactWithCylinderWhileActive")
+            },
+            {
+                LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedWhileActive")
+            },
+            {
+                LoseCriteria.WIRE_HIT_WRONG_OBJECT,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject")
+            }
         };
 
         private void Awake()
         {
             gameManager = GameManager.Instance;
+            SetLayerMasks();
         }
-        
+
         private void OnEnable()
         {
             sdfSling.OnRecordingStateChanged += CheckRecordingStateChanged;
@@ -65,7 +103,7 @@ namespace VR_Koni.OperationRoom
             sdfSling.OnRecordingStateChanged -= CheckRecordingStateChanged;
             sdfSling.OnInsideStateChanged -= CheckInsideStateChanged;
         }
-        
+
         private void FixedUpdate()
         {
             if (sdfSling.IsInside && sdfSling.IsRecording && contactTimer < maxContactTime)
@@ -73,13 +111,13 @@ namespace VR_Koni.OperationRoom
                 contactTimer += Time.fixedDeltaTime;
                 if (contactTimer >= maxContactTime)
                 {
-                    //TODO: call update Failure Criteria Method from GameManager with SURGERY_TOOK_TOO_LONG when implemented
-                    Debug.Log(GetLoseCriteriaAsString(LoseCriteria.SURGERY_TOOK_TOO_LONG));
                     gameManager.AddLoseCriteria(LoseCriteria.SURGERY_TOOK_TOO_LONG);
-
                     contactTimer = maxContactTime;
                 }
             }
+
+            CheckWireCollisions();
+            CheckPlasticCollisions();
         }
 
 
@@ -87,8 +125,6 @@ namespace VR_Koni.OperationRoom
         {
             if (sdfSling.IsInside)
             {
-                //TODO: call update Failure Criteria Method from GameManager with TOOL_DROPPED_INSIDE when implemented
-                Debug.Log(GetLoseCriteriaAsString(LoseCriteria.TOOL_DROPPED_INSIDE));
                 sdfSling.StopRecording();
                 gameManager.AddLoseCriteria(LoseCriteria.TOOL_DROPPED_INSIDE);
                 return;
@@ -96,8 +132,6 @@ namespace VR_Koni.OperationRoom
 
             if (sdfSling.IsRecording)
             {
-                //TODO: call update Failure Criteria Method from GameManager with TOOL_DROPPED_WHILE_ACTIVE when implemented
-                Debug.Log(GetLoseCriteriaAsString(LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE));   
                 sdfSling.StopRecording();
                 gameManager.AddLoseCriteria(LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE);
             }
@@ -107,31 +141,24 @@ namespace VR_Koni.OperationRoom
         {
             if (isRecording)
             {
-                //TODO: do stuff when Sling was activated
-                Debug.Log("Failure Feature Debug: Tool activated");  
+                if (sdfSling.IsInside)
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_TURNED_ON_INSIDE);
             }
             else
             {
-                //TODO: do stuff when sling was deactivated
-                Debug.Log("Failure Feature Debug: Tool deactivated");  
+                if (sdfSling.IsInside)
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_TURNED_OFF_INSIDE);
             }
         }
-        
+
         private void CheckInsideStateChanged(bool isInside)
         {
-            if (isInside)
+            if (!isInside)
             {
-                //TODO: do stuff when sling entered donut
-                Debug.Log("Failure Feature Debug: Tool entered Donut");  
-            }
-            else
-            {
-                //TODO: do stuff when sling left donut
-                Debug.Log("Failure Feature Debug: Tool left Donut");
                 ResetTimer();
             }
         }
-        
+
         /// <summary>
         /// Returns the etLoseCriteria List as localized strings
         /// </summary>
@@ -143,9 +170,10 @@ namespace VR_Koni.OperationRoom
             {
                 failureReasonsString.Add(loseCriteriaDict[failureKey].GetLocalizedString());
             }
+
             return failureReasonsString;
         }
-        
+
         /// <summary>
         /// Returns the LoseCriteria as localized String
         /// </summary>
@@ -154,12 +182,62 @@ namespace VR_Koni.OperationRoom
         {
             return loseCriteriaDict[gameOverReason].GetLocalizedString();
         }
-        
+
         private void ResetTimer()
         {
             contactTimer = 0;
         }
-        
 
+        /// <summary>
+        /// sets the layer masks for the raycasts used in the failure checking.
+        /// </summary>
+        private void SetLayerMasks()
+        {
+            LayerMask koniObjectMask = LayerMask.GetMask("KoniObject");
+            cylinderMask = LayerMask.GetMask("Cylinder");
+            LayerMask slingMask = LayerMask.GetMask("Sling");
+            LayerMask tableMask = LayerMask.GetMask("Table");
+            hitLayers = koniObjectMask | cylinderMask | tableMask | slingMask;
+        }
+
+        /// <summary>
+        ///  Checks if the wire points of the tool handle are colliding with any objects that are not allowed.
+        /// </summary>
+        private void CheckWireCollisions()
+        {
+            foreach (Transform wirePoint in wirePointTransforms)
+            {
+                // The `~hitLayers` in the raycast inverts the mask: everything except allowed layers is counted for collisions.
+
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hit,
+                                     ~hitLayers))
+                {
+                    if (hit.collider.isTrigger) continue;
+                    gameManager.AddLoseCriteria(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
+                    return;
+                }
+
+                // Check if the wire point collides with the cylinder layer mask while the tool is in active state.
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder,
+                                     cylinderMask) && sdfSling.IsRecording)
+                {
+                    if (hitCylinder.collider.isTrigger) continue;
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
+                    return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Checks if the plastic points of the tool handle are colliding with the donut.
+        /// </summary>
+        private void CheckPlasticCollisions()
+        {
+            foreach (Transform _ in plasticPointTransforms.Where(plasticPoint =>
+                                                                     sdfSling.SampleKoni(plasticPoint.position) < 0.0f))
+            {
+                gameManager.AddLoseCriteria(LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT);
+            }
+        }
     }
 }
