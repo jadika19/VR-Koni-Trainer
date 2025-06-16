@@ -20,7 +20,7 @@ namespace VR_Koni.GUI
         }
 
         [Button]
-        public void ShowMenu()
+        protected void ShowMenu()
         {
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
@@ -35,7 +35,7 @@ namespace VR_Koni.GUI
         }
 
         [Button(parameters: false)]
-        public void HideMenu(bool skipFading = false)
+        protected void HideMenu(bool skipFading = false)
         {
             canvasGroup.interactable = false;
             canvasGroup.blocksRaycasts = false;

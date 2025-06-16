@@ -10,6 +10,7 @@ namespace VR_Koni.OperationRoom
     public class FailureChecker : MonoBehaviour
     {
         private GameManager gameManager;
+        private bool isFailureCheckActive = true;
         [SerializeField] private SDFSling sdfSling;
 
         private float contactTimer;
@@ -96,28 +97,38 @@ namespace VR_Koni.OperationRoom
         {
             sdfSling.OnRecordingStateChanged += CheckRecordingStateChanged;
             sdfSling.OnInsideStateChanged += CheckInsideStateChanged;
+            gameManager.OnGameStateChanged += HandleGameStateChanged;
         }
 
         private void OnDisable()
         {
             sdfSling.OnRecordingStateChanged -= CheckRecordingStateChanged;
             sdfSling.OnInsideStateChanged -= CheckInsideStateChanged;
+            gameManager.OnGameStateChanged -= HandleGameStateChanged;
+        }
+
+        private void HandleGameStateChanged(GameManager.GameState newState)
+        {
+            isFailureCheckActive = newState == GameManager.GameState.OperationOngoing;
         }
 
         private void FixedUpdate()
         {
-            if (sdfSling.IsInside && sdfSling.IsRecording && contactTimer < maxContactTime)
-            {
-                contactTimer += Time.fixedDeltaTime;
-                if (contactTimer >= maxContactTime)
-                {
-                    gameManager.AddLoseCriteria(LoseCriteria.SURGERY_TOOK_TOO_LONG);
-                    contactTimer = maxContactTime;
-                }
-            }
-
+            if (!isFailureCheckActive) return;
+            HandleContactTimer();
             CheckWireCollisions();
             CheckPlasticCollisions();
+        }
+
+        private void HandleContactTimer()
+        {
+            if (!sdfSling.IsInside || !sdfSling.IsRecording || !(contactTimer < maxContactTime)) return;
+            contactTimer += Time.fixedDeltaTime;
+            if (contactTimer >= maxContactTime)
+            {
+                gameManager.AddLoseCriteria(LoseCriteria.SURGERY_TOOK_TOO_LONG);
+                contactTimer = maxContactTime;
+            }
         }
 
 
@@ -183,10 +194,7 @@ namespace VR_Koni.OperationRoom
             return loseCriteriaDict[gameOverReason].GetLocalizedString();
         }
 
-        private void ResetTimer()
-        {
-            contactTimer = 0;
-        }
+        private void ResetTimer() => contactTimer = 0;
 
         /// <summary>
         /// sets the layer masks for the raycasts used in the failure checking.

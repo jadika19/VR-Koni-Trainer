@@ -6,9 +6,11 @@ namespace VR_Koni.GUI.Results
 {
     public class ResultMenu : FadingMenu
     {
+        [Header("Menus")]
         [SerializeField] private ResultVictoryMenu resultsVictory;
         [SerializeField] private ResultLoseMenu resultsLose;
-
+        
+        [Header("Buttons")]
         [SerializeField] private Button repeatOperationButton;
         [SerializeField] private Button backToMenuButton;
 
