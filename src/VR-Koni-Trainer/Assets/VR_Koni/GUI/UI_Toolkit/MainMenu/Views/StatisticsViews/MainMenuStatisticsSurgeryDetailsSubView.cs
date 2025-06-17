@@ -23,6 +23,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
         private Button detailsDepthButton;
         private Button detailsVelocityButton;
         private Button detailsDeviationButton;
+
+        private Surgery surgery;
         
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -85,8 +87,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             {
                 view.RootElement.SetIsVisible(false);
             }
-
-            selectedView.ResetViewSelections();
+            
             selectedView.RootElement.SetIsVisible(true);
             
             AddClassToSelectedButton(
@@ -105,9 +106,15 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             lastSelectedStatisticsSubViewButton = selectedButton;
         }
 
-        public void DisplaySelectedSurgery(Surgery sergery)
+        public void DisplaySelectedSurgery(Surgery surgeryPara)
         {
+            surgery = surgeryPara;
             
+            detailsSubView.DisplaySurgeryDetails(surgery);
+
+            depthSubView.DisplaySelectedSurgery(surgery);
+            deviationSubView.DisplaySelectedSurgery(surgery);
+            velocitySubView.DisplaySelectedSurgery(surgery);
         }
     }
 }

@@ -43,9 +43,32 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
                 return;
             }
 
-            base.AddData(legend, color);
+            if (legend != "")
+            {
+                base.AddData(legend, color);
+            }
             LineDataSet lineDataSet = new(points, legend, color);
             dataSets.Add(lineDataSet);
+        }
+        
+        /// <summary>
+        ///     Clears all data sets and resets the chart.
+        /// </summary>
+        public new void ResetChart()
+        {
+            base.ResetChart();
+            dataSets.Clear(); // Remove all data
+            chartGeometry.RangeX.Min = 0;
+            chartGeometry.RangeX.Max = 10;
+            chartGeometry.RangeY.Min = 0;
+            chartGeometry.RangeY.Max = 10;
+            chartGeometry.FirstMarkerX = 1;
+            chartGeometry.FirstMarkerY = 1;
+            chartGeometry.ScaleX = 10f;
+            chartGeometry.ScaleY = 10f;
+            chartGeometry.Origin = Vector2.zero;
+            
+            Canvas.MarkDirtyRepaint(); // Trigger a redraw
         }
 
         /// <summary>
