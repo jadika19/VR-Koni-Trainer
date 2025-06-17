@@ -1,7 +1,9 @@
+using System.Linq;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubViews;
+using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 {
@@ -85,7 +87,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 view.RootElement.SetIsVisible(false);
             }
 
-            selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
             
             AddClassToSelectedButton(
@@ -102,6 +103,17 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             lastSelectedStatisticsSubViewButton?.RemoveFromClassList("selected");
             selectedButton?.AddToClassList("selected");
             lastSelectedStatisticsSubViewButton = selectedButton;
+        }
+
+        public void LoadTrendCharts()
+        {
+            User user = DataManager.Instance?.CurrentUser;
+            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
+            {
+                depthSubView.DisplaySelectedSurgeries(user.Surgeries.Take(10).ToArray());
+                deviationSubView.DisplaySelectedSurgeries(user.Surgeries.Take(10).ToArray());
+                velocitySubView.DisplaySelectedSurgeries(user.Surgeries.Take(10).ToArray());
+            }
         }
     }
 }

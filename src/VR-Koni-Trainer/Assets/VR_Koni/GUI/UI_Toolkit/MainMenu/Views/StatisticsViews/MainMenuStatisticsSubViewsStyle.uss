@@ -9,6 +9,7 @@
 }
 
 
+
 .statistics-subview-toggle-button-group {
     display: flex;
     flex-grow: 1;
@@ -61,13 +62,14 @@
 
 .chart-container {
     flex-grow: 1;
-    height: 495px;
-    width: 799px;
-    margin-bottom: 50px;
-    margin-top: 50px;
+    height: 100%;
+    width: 100%;
+    margin-bottom: 5px;
+    margin-top: 20px;
     border-width: 5px;
     border-color: white;
     border-radius: 8px;
+    background-color: lightgray;
 }
 
 #TableHeaderContainer {
@@ -210,9 +212,7 @@
     height: 100%;
 }
 
-.chart-container{
-    width: auto;
-}
+
 
 #SurgeryDetailsContent, #OverviewContent, #OverviewListView{
     flex-grow: 1;

@@ -59,6 +59,30 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel
     m_Metadata:
       m_Items: []
+  - m_Id: 1484068242677761
+    m_Key: MainMenuStatisticsGraphsSubViewDeviationGraphTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484621760782337
+    m_Key: MainMenuStatisticsGraphsSubViewDeviationGraphXAxisLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484781567959041
+    m_Key: MainMenuStatisticsGraphsSubViewDeviationGraphYAxisLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484068242677762
+    m_Key: MainMenuStatisticsGraphsSubViewVelocityGraphTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484621760782338
+    m_Key: MainMenuStatisticsGraphsSubViewVelocityGraphXAxisLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484781567959042
+    m_Key: MainMenuStatisticsGraphsSubViewVelocityGraphYAxisLabel
+    m_Metadata:
+      m_Items: []
   - m_Id: 7425135911018496
     m_Key: MainMenuHomeViewDescriptionText
     m_Metadata:

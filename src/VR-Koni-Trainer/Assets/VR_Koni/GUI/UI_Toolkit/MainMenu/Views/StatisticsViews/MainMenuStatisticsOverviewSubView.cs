@@ -22,7 +22,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
 
             User user = DataManager.Instance?.CurrentUser;
 
-            if (user is { Surgeries: { Count: > 0 } })
+            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
             {
                 FillSurgeries(user.Surgeries);
             }

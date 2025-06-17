@@ -74,6 +74,11 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
             AddDataEntryToLegend(label, color);
         }
 
+        protected void ResetChart()
+        {
+            LegendLabel.Clear();
+        }
+
         protected void AddDataEntryToLegend(string label, Color color)
         {
             // Create the colored square (representing the dataset)

@@ -55,11 +55,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1484621760782336
-    m_Localized: time (ms)
+    m_Localized: time (s)
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959040
     m_Localized: depth (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484068242677761
+    m_Localized: Deviation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484621760782337
+    m_Localized: ???
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484781567959041
+    m_Localized: ???
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484068242677762
+    m_Localized: Velocity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484621760782338
+    m_Localized: ???
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1484781567959042
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 7425135911018496

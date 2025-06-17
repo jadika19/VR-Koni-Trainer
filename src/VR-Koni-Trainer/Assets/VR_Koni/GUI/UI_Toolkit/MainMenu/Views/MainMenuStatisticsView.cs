@@ -86,6 +86,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             }
 
             selectedView.ResetViewSelections();
+            if (selectedView == trendSubView)
+            {
+                trendSubView.LoadTrendCharts();
+            }
             selectedView.RootElement.SetIsVisible(true);
             
             statisticsDetailTimestampLabel.text = null;

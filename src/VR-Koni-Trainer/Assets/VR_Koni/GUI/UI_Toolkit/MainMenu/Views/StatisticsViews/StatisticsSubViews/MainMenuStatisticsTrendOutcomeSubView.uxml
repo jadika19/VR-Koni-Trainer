@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="../MainMenuViewsStyle.uss" />
-    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss" />
+    <Style src="../../MainMenuViewsStyle.uss" />
+    <Style src="../MainMenuStatisticsSubViewsStyle.uss" />
     <ui:VisualElement name="ContentContainer">
         <ui:Label text="Outcome"/>
     </ui:VisualElement>

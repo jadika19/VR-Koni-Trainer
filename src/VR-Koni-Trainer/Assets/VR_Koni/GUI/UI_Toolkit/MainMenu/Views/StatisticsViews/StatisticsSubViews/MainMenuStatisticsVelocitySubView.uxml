@@ -1,7 +1,15 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="../MainMenuViewsStyle.uss" />
-    <Style src="../StatisticsViews/MainMenuStatisticsSubViewsStyle.uss" />
+    <Style src="../../MainMenuViewsStyle.uss" />
+    <Style src="../MainMenuStatisticsSubViewsStyle.uss" />
+    <Style src="../../../../Components/Charts/ChartExamples/LineChart.uss" />
     <ui:VisualElement name="ContentContainer">
-        <ui:Label text="Velocity"/>
+        <VR_Koni.GUI.UI_Toolkit.Components.Charts.LineChart name="VelocitySubViewChart">
+            <Bindings>
+                <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection"
+                                        entry="MainMenuStatisticsGraphsSubViewVelocityGraphXAxisLabel"/>
+                <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection"
+                                       entry="MainMenuStatisticsGraphsSubViewVelocityGraphYAxisLabel"/>
+            </Bindings>
+         </VR_Koni.GUI.UI_Toolkit.Components.Charts.LineChart>
     </ui:VisualElement>
 </ui:UXML>
