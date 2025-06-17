@@ -13,6 +13,31 @@
 # 2025-07-09 - Final Presentaions
 # 2025-07-03 - Würzburg 
 
+### 2025-06-18
+- 10:15 Arrival
+- 10:20 Ute short Informing
+- 10:25 Sprint Review
+    - Richard
+    - Philipp
+    - Pierre
+    - Zslot
+    - Julian
+    - Justin
+    - Anne & Till
+    - Elian
+    - Quan & Ben Joel
+    - Luca
+- 11:00 short Retro
+- 11:30 Sprint Planning (whats left of it)
+    - talk about Issues left for Würzburg
+- 12:00 2d/3d split
+    - talk about issues
+    - explain issues to someone else
+    - raise questions to PO if needed
+- 12:30 free work and discussions
+    - getting started with issues and ask questions that pop up
+- 13:25 Outro
+
 ### 2025-06-11
 - 10:15 Arrival
 - 10:20 Standup
