@@ -11,6 +11,8 @@ namespace VR_Koni.OperationRoom
     {
         private GameManager gameManager;
         private bool isFailureCheckActive = true;
+        // in millimeters
+        private readonly float depthBuffer = 1f;
         [SerializeField] private SDFSling sdfSling;
 
         private float contactTimer;
@@ -150,14 +152,15 @@ namespace VR_Koni.OperationRoom
 
         private void CheckRecordingStateChanged(bool isRecording)
         {
+            float depth = sdfSling.CurrentDepth * -1000f;
             if (isRecording)
             {
-                if (sdfSling.IsInside)
+                if (sdfSling.IsInside && depthBuffer < depth)
                     gameManager.AddLoseCriteria(LoseCriteria.TOOL_TURNED_ON_INSIDE);
             }
             else
             {
-                if (sdfSling.IsInside)
+                if (sdfSling.IsInside && depthBuffer < depth)
                     gameManager.AddLoseCriteria(LoseCriteria.TOOL_TURNED_OFF_INSIDE);
             }
         }
