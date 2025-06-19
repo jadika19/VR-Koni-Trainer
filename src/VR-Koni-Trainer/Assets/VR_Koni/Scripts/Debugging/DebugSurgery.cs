@@ -28,7 +28,9 @@ namespace VR_Koni.Debugging
             DIAGONAL_DOWN_RIGHT_TOP_LEFT,
             DIAGONAL_TOP_LEFT_DOWN_RIGHT,
             DIAGONAL_DOWN_LEFT_TOP_RIGHT,
-            CURVED
+            CURVED,
+            TEST_DEPTH_BUFFER_NO_FAILURE,
+            TEST_DEPTH_BUFFER_FAILURE,
         }
 
         public TypeOfCut typeOfCut = TypeOfCut.DEFAULT;
@@ -220,6 +222,24 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.008f, 0.001f, 0.015f),
                         startPoint + new Vector3(-0.001f, -0.0032f, 0.015f)
                     };
+                case TypeOfCut.TEST_DEPTH_BUFFER_NO_FAILURE:
+                    return new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(0.001f, -0.003f, -0.014f),
+                        startPoint + new Vector3(0.006f, -0.003f, -0.014f),
+                        startPoint + new Vector3(0.007f, -0.003f, -0.006f),
+                        startPoint + new Vector3(0.00265f, 0.0032f, -0.002f)
+                    };
+                case TypeOfCut.TEST_DEPTH_BUFFER_FAILURE:
+                    return new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(0.001f, -0.003f, -0.014f),
+                        startPoint + new Vector3(0.006f, -0.003f, -0.014f),
+                        startPoint + new Vector3(0.007f, -0.003f, -0.006f),
+                        startPoint + new Vector3(0.00266f, 0.0032f, -0.002f)
+                    };
                 default:
                     return new[]
                     {
@@ -308,6 +328,16 @@ namespace VR_Koni.Debugging
                         startrotation,
                         startrotation * Quaternion.Euler(0, 0, 90),
                         startrotation * Quaternion.Euler(0, 0, 180),
+                    };
+                case TypeOfCut.TEST_DEPTH_BUFFER_NO_FAILURE:
+                    return new[]
+                    {
+                        startrotation
+                    };
+                case TypeOfCut.TEST_DEPTH_BUFFER_FAILURE:
+                    return new[]
+                    {
+                        startrotation
                     };
                 default:
                     return new[]

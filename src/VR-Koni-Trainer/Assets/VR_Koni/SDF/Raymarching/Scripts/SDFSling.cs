@@ -35,9 +35,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private bool _isRecording = false;
         [SerializeField] private int _frameCount = 0;
         [SerializeField] private bool _isInside = false;
+
+        private float _currentDepth;
         
         public bool IsInside => _isInside;
         public bool IsRecording => _isRecording;
+        public float CurrentDepth => _currentDepth;
         public Action<bool> OnRecordingStateChanged;
         public Action<bool> OnInsideStateChanged;
 
@@ -193,6 +196,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             isRecording = true;
             GameManager.Instance.SetActiveSling(this);
             float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
+            _currentDepth = initialDepth;
             _isInside = (initialDepth < 0.0f);
             SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, initialDepth, recordingStartTime);
             lastRecordedFrame = currentFrame;
@@ -299,8 +303,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 return;
             
             _isInside = false;
-            float currentDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
-            if (currentDepth < 0.0f)
+            _currentDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
+            if (_currentDepth < 0.0f)
             {
                 _isInside = true;
                 if (fleshContactSound != null && !fleshContactSound.IsPlaying && isRecording)
@@ -328,7 +332,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 return;
             
             float currentTime = Time.time - recordingStartTime;
-            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, currentDepth, currentTime);
+            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, _currentDepth, currentTime);
             
             if (recordedFrames.Count == 0)
             {
