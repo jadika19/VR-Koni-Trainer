@@ -50,7 +50,7 @@ namespace VR_Koni.GUI.Results
             Surgery s = DataManager.Instance.CurrentUser.Surgeries.Last();
             labelLletzScore.text = s.LLETZ.ToString();
             labelMaxDepth.text = s.MaxDepthInMM.ToString("F2") + " mm";
-            labelContactDuration.text = s.ContactTime.ToString("F2") + " s";
+            labelContactDuration.text = s.ContactTimeInSeconds.ToString("F2") + " s";
         }
     }
 }
