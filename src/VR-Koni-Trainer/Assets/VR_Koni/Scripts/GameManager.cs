@@ -83,10 +83,5 @@ namespace VR_Koni
             loseCriteria.Clear();
             UpdateGameState(GameState.OperationOngoing);
         }
-
-        // public ToolBehaviour GetToolBehaviour()
-        // {
-        //     return toolBehaviour;
-        // }
     }
 }

@@ -73,6 +73,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             public Vector3 position;
             public Quaternion rotation;
             public float depth;
+            public float mainDirectionCoordinate;
+            public float velocity;
 
             public TransformData(Transform transform, float depth, float timestamp)
             {
@@ -80,6 +82,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rotation = transform.rotation;
                 this.depth = depth;
                 this.timestamp = timestamp;
+                
+                mainDirectionCoordinate = 0f;
+                velocity = 0f;
             }
         }
         

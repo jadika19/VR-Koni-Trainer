@@ -7,6 +7,7 @@ using JetBrains.Annotations;
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
+using OfficeOpenXml.Style;
 using UnityEngine;
 
 namespace VR_Koni.UserData.Export
@@ -90,8 +91,7 @@ namespace VR_Koni.UserData.Export
                 "🫑", "🌽", "🥕", "🍏", "🌶️", "🍇", "🥑",
             };
 
-            return fruits[username[0] % animals.Length] + animals[username[1] % fruits.Length] + '#' +
-                   ++obfuscateCounter;
+            return "User #" + ++obfuscateCounter;
         }
         
         private static void ProcessUserData(ExcelPackage excel, Dictionary<string, List<Surgery>> userMapping)
@@ -101,7 +101,7 @@ namespace VR_Koni.UserData.Export
 
             foreach (KeyValuePair<string, List<Surgery>> entry in userMapping)
             {
-                generateStatsSheet(excel, entry.Value, $"{entry.Key}_DataStatistics");
+                generateStatsSheet(excel, entry.Value, $"{entry.Key}_Data");
                 GenerateGraphWorksheet(excel, entry.Value, $"{entry.Key}_Graphs");
             }
         }
@@ -116,23 +116,26 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells["B1"].Value = "Username";
             statsSheet.Cells["B1"].Style.Font.Bold = true;
 
-            statsSheet.Cells["C1"].Value = "Operation Date";
+            statsSheet.Cells["C1"].Value = "Surgery Date";
             statsSheet.Cells["C1"].Style.Font.Bold = true;
 
             statsSheet.Cells["D1"].Value = "Depth [mm]";
             statsSheet.Cells["D1"].Style.Font.Bold = true;
 
-            statsSheet.Cells["E1"].Value = "LLETZ";
+            statsSheet.Cells["E1"].Value = "LLETZ SCORE";
             statsSheet.Cells["E1"].Style.Font.Bold = true;
 
-            statsSheet.Cells["F1"].Value = "Contact Time [hh:mm:ss]";
+            statsSheet.Cells["F1"].Value = "Contact Time Loop-Cervix [hh:mm:ss.ms]";
             statsSheet.Cells["F1"].Style.Font.Bold = true;
 
-            statsSheet.Cells["G1"].Value = "Operation Time [hh:mm:ss]";
+            statsSheet.Cells["G1"].Value = "Time activated loop [hh:mm:ss.ms]";
             statsSheet.Cells["G1"].Style.Font.Bold = true;
 
-            statsSheet.Cells["H1"].Value = "Mass Volume [mm³]";
+            statsSheet.Cells["H1"].Value = "Resection Volume [mm³]";
             statsSheet.Cells["H1"].Style.Font.Bold = true;
+            
+            statsSheet.Cells["I1"].Value = "Failure Reasons";
+            statsSheet.Cells["I1"].Style.Font.Bold = true;
 
 
             for (int i = 0; i < surgeries.Count; i++)
@@ -154,9 +157,10 @@ namespace VR_Koni.UserData.Export
             {
                 "1. The data in this document originates from a simulation-based software tool developed as an open-source prototype. It is intended solely for testing and evaluation purposes and is not suitable for clinical or productive use.",
                 "2. This Excel document contains data on operations.",
-                "3. The data is organized in different spreadsheets, 2 for each user.",
-                "4. Hyperlinks in the Overview sheet provide direct access to detailed charts for each surgery or user.",
-                "5. To ensure data protection, all usernames have been obfuscated."
+                "3. Each surgery is represented by a row in the Overview table. You can click on the SurgeryID or Username to navigate to the detailed statistics for the user.",
+                "4. The data is organized in different tables, 2 for each user.",
+                "5. The Graphs table contains detailed charts for each surgery, including depth over time, depth over main direction, and velocity over time.",
+                "6. To ensure data protection, all usernames have been obfuscated."
             };
 
             for (int i = 0; i < usageHints.Length; i++)
@@ -173,21 +177,50 @@ namespace VR_Koni.UserData.Export
             ExcelWorksheet graphSheet = excel.Workbook.Worksheets.Add(graphSheetName);
             int dataRow = 1;
             int graphRow = 1;
+            int overviewNumberOfSurgeries = 0;
             graphSheet.Cells[1, 32].Value = "Time [s]";
             graphSheet.Cells[1, 32].Style.Font.Bold = true;
             graphSheet.Cells[1, 33].Value = "Depth [mm]";
             graphSheet.Cells[1, 33].Style.Font.Bold = true;
+            graphSheet.Cells[1, 34].Value = "Main Direction";
+            graphSheet.Cells[1, 34].Style.Font.Bold = true;
+            graphSheet.Cells[1, 35].Value = "Velocity [mm/s]";
+            graphSheet.Cells[1, 35].Style.Font.Bold = true;
             
-            ExcelChart depthOverviewChart = InitChart(graphSheet, null, graphRow, 1, "Depth");
-            ExcelChart deviationOverviewChart = InitChart(graphSheet, null, graphRow, 11, "Deviation");
-            ExcelChart velocityOverviewChart = InitChart(graphSheet, null, graphRow, 21, "Velocity");
-            graphRow += 21;
+            ExcelChart depthOverviewChart = InitChart(graphSheet, null, graphRow, 1, "Depth / Time", "Time(s)", "Depth(mm)");
+            ExcelChart deviationOverviewChart = InitChart(graphSheet, null, graphRow, 11, "Main Direction / Depth", "Main Direction", "Depth(mm)");
+            ExcelChart velocityOverviewChart = InitChart(graphSheet, null, graphRow, 21, "Velocity / Time", "Time(s)", "Velocity(mm/s)");
+            float maxTimeValue = 0f;
+            float maxMainDirectionValue = 0f;
+            depthOverviewChart.XAxis.MinValue = 0;
+            deviationOverviewChart.XAxis.MinValue = 0;
+            velocityOverviewChart.XAxis.MinValue = 0;
+            graphRow += 22;
 
             foreach (Surgery surgery in surgeries)
             {
-                ProcessSurgeryData(graphSheet, surgery, ref dataRow, ref graphRow, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
-                dataRow += 2;
-                graphRow += 21;
+                graphSheet.Cells[graphRow, 1].Value = "Surgery ID: " + surgery.Id;
+                graphSheet.Cells[graphRow, 1].Style.Font.Bold = true;
+                graphSheet.Cells[graphRow, 1, graphRow, 31].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                graphSheet.Cells[graphRow, 1, graphRow, 31].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.CornflowerBlue);
+                
+                if (maxTimeValue < surgery.GetDepthData().Max(t => t.Item1))
+                {
+                    maxTimeValue = surgery.GetDepthData().Max(t => t.Item1);
+                    depthOverviewChart.XAxis.MaxValue = maxTimeValue;
+                    depthOverviewChart.XAxis.MajorUnit = Math.Round(maxTimeValue / 10.0, 2);
+                    velocityOverviewChart.XAxis.MaxValue = maxTimeValue;
+                    velocityOverviewChart.XAxis.MajorUnit = Math.Round(maxTimeValue / 10.0, 2);
+                    
+                }
+                if (maxMainDirectionValue < surgery.GetMainDirectionData().Max(t => t.Item1))
+                {
+                    maxMainDirectionValue = surgery.GetMainDirectionData().Max(t => t.Item1);
+                    deviationOverviewChart.XAxis.MaxValue = maxMainDirectionValue;
+                    deviationOverviewChart.XAxis.MajorUnit = Math.Round(maxMainDirectionValue / 10.0, 2);
+                }
+                ProcessSurgeryData(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
+                graphRow += 13;
             }
 
             graphSheet.Cells[graphSheet.Dimension?.Address].AutoFitColumns();
@@ -203,94 +236,123 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells[$"C{row}"].Value = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm:ss");
             statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMM, 2);
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
-            statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTime).ToString(@"hh\:mm\:ss");
-            statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTime).ToString(@"hh\:mm\:ss");
+            statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
+            statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
             statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMM, 2);
+            statsSheet.Cells[$"I{row}"].Value = surgery.GetFailureReasons();
         }
 
         private static void ProcessSurgeryData(ExcelWorksheet graphSheet, Surgery surgery, ref int dataRow,
-                                               ref int graphRow, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
+                                               ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
         {
-            AddChartToWorksheet(graphSheet, surgery, ref dataRow, ref graphRow, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
-            //AddImageToChart(graphSheet, surgery, ref graphRow);
+            AddChartToWorksheet(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
+            AddImageToChart(graphSheet, surgery, ref graphRow);
         }
 
         
-        private static void AddChartToWorksheet(ExcelWorksheet graphSheet, Surgery s, ref int dataRow, ref int graphRow, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
+        private static void AddChartToWorksheet(ExcelWorksheet graphSheet, Surgery s, ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
         {
-            ExcelChart depthChart = InitChart(graphSheet, s, graphRow, 1, "Depth");
-            ExcelChart deviationChart = InitChart(graphSheet, s, graphRow, 11, "Deviation");
-            ExcelChart velocityChart = InitChart(graphSheet, s, graphRow, 21, "Velocity");
+            ExcelChart depthChart = InitChart(graphSheet, s, graphRow, 1, "Depth / Time", "Time(s)", "Depth(mm)");
+            ExcelChart deviationChart = InitChart(graphSheet, s, graphRow, 11, "Main Direction / Depth", "Main Direction", "Depth(mm)");
+            ExcelChart velocityChart = InitChart(graphSheet, s, graphRow, 21, "Velocity / Time", "Time(s)", "Velocity(mm/s)");
 
             int startRow = dataRow + 1;
 
-            foreach (Tuple<float, float> t in s.getDepthData().Where((item, index) => index % 3 == 0))
+            graphSheet.Cells[dataRow + 1, 32, dataRow + 1, 35].Style.Fill.PatternType = ExcelFillStyle.Solid;
+            graphSheet.Cells[dataRow + 1, 32, dataRow + 1, 35].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.CornflowerBlue);
+
+            List<Tuple<float, float>> depthData = s.GetDepthData();
+            List<Tuple<float, float>> velocityData = s.GetVelocityData();
+            List<Tuple<float, float>> deviationData = s.GetMainDirectionData();
+            
+            // Set x-axis values for the charts
+            depthChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
+            depthChart.XAxis.MinValue = 0;
+            depthChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
+            deviationChart.XAxis.MaxValue = deviationData.Max(t => t.Item1);
+            deviationChart.XAxis.MinValue = 0;
+            deviationChart.XAxis.MajorUnit = Math.Round(deviationData.Max(t => t.Item1) / 10.0, 2);
+            velocityChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
+            velocityChart.XAxis.MinValue = 0;
+            velocityChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
+
+            for (int i = 0; i < depthData.Count; i++)
             {
-                graphSheet.Cells[++dataRow, 32].Value = t.Item1;
-                graphSheet.Cells[dataRow, 33].Value = t.Item2;
+                graphSheet.Cells[dataRow + i + 1, 32].Value = depthData[i].Item1; // time
+                graphSheet.Cells[dataRow + i + 1, 33].Value = depthData[i].Item2; // depth
+                graphSheet.Cells[dataRow + i + 1, 34].Value = deviationData[i].Item1; // main direction
+                graphSheet.Cells[dataRow + i + 1, 35].Value = velocityData[i].Item2; // velocity
+            }
+            dataRow += depthData.Count;
+            
+            
+
+            if (overviewNumberOfSurgeries < 5)
+            {
+                AddSeriesToChart(depthOverviewChart, graphSheet, startRow, dataRow, 32, 33, $"Surgery {s.Id}");
+                AddSeriesToChart(deviationOverviewChart, graphSheet, startRow, dataRow, 34, 33, $"Surgery {s.Id}");
+                AddSeriesToChart(velocityOverviewChart, graphSheet, startRow, dataRow, 32, 35, $"Surgery {s.Id}");
             }
 
-            
-            AddSeriesToChart(depthChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
-            AddSeriesToChart(deviationChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
-            AddSeriesToChart(velocityChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
-            AddSeriesToChart(depthOverviewChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
-            AddSeriesToChart(deviationOverviewChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
-            AddSeriesToChart(velocityOverviewChart, graphSheet, startRow, dataRow, $"Surgery {s.Id}");
+            AddSeriesToChart(depthChart, graphSheet, startRow, dataRow,32, 33, $"Surgery {s.Id}");
+            AddSeriesToChart(deviationChart, graphSheet, startRow, dataRow, 34, 33, $"Surgery {s.Id}");
+            AddSeriesToChart(velocityChart, graphSheet, startRow, dataRow, 32, 35,$"Surgery {s.Id}");
 
             graphRow += 21;
+            overviewNumberOfSurgeries++;
         }
         
-        private static ExcelChart InitChart(ExcelWorksheet sheet, [CanBeNull] Surgery s, int row, int columnOffset, string label)
+        private static ExcelChart InitChart(ExcelWorksheet sheet, [CanBeNull] Surgery s, int row, int columnOffset, string label, string xLabel, string yLabel)
         {
-            ExcelChart chart = s == null ? sheet.Drawings.AddChart(label + "Overview", eChartType.Line) : sheet.Drawings.AddChart(label + "_Chart_Surgery_" + s.Id, eChartType.Line);
+            ExcelChart chart = s == null ? sheet.Drawings.AddChart(label + "Overview", eChartType.XYScatterLines) : sheet.Drawings.AddChart(label + "_Chart_Surgery_" + s.Id, eChartType.XYScatterLines);
 
             chart.SetPosition(row, 0, columnOffset, 0);
             chart.SetSize(600, 400);
 
-            chart.XAxis.Title.Text = "Time(seconds)";
+            chart.XAxis.Title.Text = xLabel;
             chart.XAxis.Format = "0.00";
-            chart.YAxis.Title.Text = "Depth(mm)";
-            if (s != null) chart.Title.Text = label + " v/s Time for SurgeryID: " + s.Id;
+            chart.YAxis.Title.Text = yLabel;
+            if (s != null) chart.Title.Text = label + " for SurgeryID: " + s.Id;
             else chart.Title.Text = label + " Overview";
             chart.Font.Italic = true;
             chart.XAxis.LabelPosition = eTickLabelPosition.Low;
-            chart.XAxis.MajorUnit = 5;
+            chart.XAxis.MajorUnit = 20;
 
             return chart;
         }
 
-        private static void AddSeriesToChart(ExcelChart chart, ExcelWorksheet sheet, int startRow, int endRow, string header)
+        private static void AddSeriesToChart(ExcelChart chart, ExcelWorksheet sheet, int startRow, int endRow, int firstColumn, int secondColumn, string header)
         {
             ExcelChartSerie series = chart.Series.Add(
-                                                      sheet.Cells[startRow, 33, endRow, 33],
-                                                      sheet.Cells[startRow, 32, endRow, 32]
+                                                      sheet.Cells[startRow, secondColumn, endRow, secondColumn],
+                                                      sheet.Cells[startRow, firstColumn, endRow, firstColumn]
                                                      );
             series.Header = header;
+            
         }
-
+        
+        
         private static void AddImageToChart(ExcelWorksheet graphSheet, Surgery surgery, ref int graphRow)
         {
             const int IMAGE_WIDTH = 400;
-            const int IMAGE_HEIGHT = 400;
+            const double ASPECT_RATIO = 9.0 / 16.0;
+            int imageHeight = (int)(IMAGE_WIDTH * ASPECT_RATIO);
             const int COLUMN_INCREMENT = 7;
 
             string path = surgery.GetImagePath();
-            string[] imagePaths =
-            {
-                Path.Combine(path, "testImage1.png"), Path.Combine(path, "testImage2.png"),
-                Path.Combine(path, "testImage3.png"), Path.Combine(path, "testImage4.png")
-            };
+            
+            string[] imagePaths = Directory.GetFiles(path, "*.png");
+            
+            imagePaths = imagePaths.Take(4).ToArray();
 
             for (int i = 0; i < imagePaths.Length; i++)
             {
                 string imagePath = imagePaths[i];
-
-                ExcelPicture picture = graphSheet.Drawings.AddPicture(imagePath, new FileInfo(imagePath));
-
+                string pictureName = $"Image_{graphRow}_{i}";
+                ExcelPicture picture = graphSheet.Drawings.AddPicture(pictureName, new FileInfo(imagePath));
                 int column = i * COLUMN_INCREMENT;
                 picture.SetPosition(graphRow, 0, column + 2, 0);
-                picture.SetSize(IMAGE_WIDTH, IMAGE_HEIGHT);
+                picture.SetSize(IMAGE_WIDTH, imageHeight);
             }
 
             graphRow++;
@@ -300,6 +362,7 @@ namespace VR_Koni.UserData.Export
         {
             excel.SaveAs(new FileInfo(filePath));
             Debug.Log($"Excel file created successfully at: {filePath}");
+            obfuscateCounter = 0;
         }
     }
 }

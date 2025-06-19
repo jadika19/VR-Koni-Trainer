@@ -24,16 +24,14 @@ namespace VR_Koni.UserData
         public DateTime Timestamp { get; private set; }
         public int LLETZ { get; private set; }
         //The SlingOnTime is defined in milliseconds
-        public float SlingOnTime { get; private set; }
+        public float SlingOnTimeInSeconds { get; private set; }
         //The ContactTime is defined in milliseconds
-        public float ContactTime { get; private set; }
+        public float ContactTimeInSeconds { get; private set; }
         public float MaxDepthInMM { get; private set; }
         public double VolumeInMM { get; private set; }
         
         private List<SDFShapes.TransformData> frameData = new();
         private List<FailureChecker.LoseCriteria> loseCriteria = new();
-
-        public List<string> imagePaths = new List<string>();
 
         public const string SQL_SELECT_HEADER =
             "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
@@ -46,18 +44,22 @@ namespace VR_Koni.UserData
             Timestamp = DateTime.Now;
             this.loseCriteria = loseCriteria;
             
-          //  foreach (SDFShapes.TransformData frame in frameData)
-            //{
-          //      this.frameData.Add(new SDFShapes.TransformData(frame.position, frame.rotation,frame.depth*(-1000),frame.timestamp));
-           // }
             this.frameData = frameData
-                             .Select(x =>
+                             .Select((x, i) =>
                              {
                                  var modified = x;
                                  modified.depth = x.depth * -1000;
+                                 
+                                 modified.mainDirectionCoordinate = CalculateMainDirectionCoordinateForFrame(i, frameData);
+                                 //modified.velocity = GetVelocity();
+                                 modified.velocity = CalculateVelocityForFrame(i, frameData);
+                                 
+                                 Debug.Log($"Frame {i}: MainDirection: {modified.mainDirectionCoordinate}, Velocity: {modified.velocity}");
+                                 
                                  return modified;
                              })
                              .ToList();
+            
             MaxDepthInMM = this.frameData.Max(x=> x.depth);
             LLETZ = MaxDepthInMM switch
             {
@@ -67,9 +69,10 @@ namespace VR_Koni.UserData
             };
             VolumeInMM = volume*1000;
 
-            SlingOnTime = slingOnTime;
-            ContactTime = contactTime;
+            SlingOnTimeInSeconds = slingOnTime / 1000;
+            ContactTimeInSeconds = contactTime / 1000;
         }
+        
         //Constructor for SurgeryLoadFromDB
         public Surgery(IDataReader result)
         {
@@ -78,8 +81,8 @@ namespace VR_Koni.UserData
             Timestamp = DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture);
             MaxDepthInMM = result.GetFloat(3);
             LLETZ = result.GetInt32(4);
-            ContactTime = result.GetFloat(5);
-            SlingOnTime = result.GetFloat(6);
+            ContactTimeInSeconds = result.GetFloat(5);
+            SlingOnTimeInSeconds = result.GetFloat(6);
             VolumeInMM = result.GetFloat(7);
             frameData = ParseTransformData(result.GetString(8)); //TODO implement correctly
             CultureInfo usCultureInfo = new CultureInfo("en-US");
@@ -107,7 +110,9 @@ namespace VR_Koni.UserData
                 $"<{x.timestamp.ToString("F7", usCultureInfo)}," +
                 $"{x.position.ToString("F7", usCultureInfo)}," +
                 $"{x.rotation.ToString("F7", usCultureInfo)}," +
-                $"{x.depth.ToString("F7", usCultureInfo)}>"));
+                $"{x.depth.ToString("F7", usCultureInfo)}," +
+                $"{x.mainDirectionCoordinate.ToString("F7", usCultureInfo)}," + 
+                $"{x.velocity.ToString("F7", usCultureInfo)}>"));
             
             Dictionary<string, object> parameters = new Dictionary<string, object>
             {
@@ -115,8 +120,8 @@ namespace VR_Koni.UserData
                 ["@timestamp"] = Timestamp.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo),
                 ["@max_depth"] = MaxDepthInMM.ToString("F7", usCultureInfo),
                 ["@lletz"] = LLETZ,
-                ["@contact_time"] = ContactTime.ToString("F7", usCultureInfo),
-                ["@sling_on_time"] = SlingOnTime.ToString("F7", usCultureInfo),
+                ["@contact_time"] = ContactTimeInSeconds.ToString("F7", usCultureInfo),
+                ["@sling_on_time"] = SlingOnTimeInSeconds.ToString("F7", usCultureInfo),
                 ["@volume"] = VolumeInMM.ToString("F7", usCultureInfo),
                 ["@data"] = serializedFrameData,
                 ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => ((int)c)))
@@ -163,13 +168,17 @@ namespace VR_Koni.UserData
                 Vector3 position = ParseVector3(parts[1]);
                 Quaternion rotation = ParseQuaternion(parts[2]);
                 float depth = float.Parse(parts[3], CultureInfo.InvariantCulture);
+                float mainDirectionCoordinate = float.Parse(parts[4], CultureInfo.InvariantCulture);
+                float velocity = float.Parse(parts[5], CultureInfo.InvariantCulture);
 
                 SDFShapes.TransformData data = new SDFShapes.TransformData
                 {
                     timestamp = timestamp,
                     position = position,
                     rotation = rotation,
-                    depth = depth
+                    depth = depth,
+                    mainDirectionCoordinate = mainDirectionCoordinate,
+                    velocity = velocity
                 };
 
                 result.Add(data);
@@ -178,57 +187,124 @@ namespace VR_Koni.UserData
             return result;
         }
 
-    private Vector3 ParseVector3(string s)
-    {
-        string[] nums = s.Trim('(', ')').Split(',');
-        return new Vector3(
-            float.Parse(nums[0], CultureInfo.InvariantCulture),
-            float.Parse(nums[1], CultureInfo.InvariantCulture),
-            float.Parse(nums[2], CultureInfo.InvariantCulture)
-        );
-    }
-
-    private Quaternion ParseQuaternion(string s)
-    {
-        string[] nums = s.Trim('(', ')').Split(',');
-        return new Quaternion(
-            float.Parse(nums[0], CultureInfo.InvariantCulture),
-            float.Parse(nums[1], CultureInfo.InvariantCulture),
-            float.Parse(nums[2], CultureInfo.InvariantCulture),
-            float.Parse(nums[3], CultureInfo.InvariantCulture)
-        );
-    }
-    private List<string> SplitTopLevel(string s)
-    {
-        List<string> result = new List<string>();
-        int depth = 0;
-        int start = 0;
-
-        for (int i = 0; i < s.Length; i++)
+        private Vector3 ParseVector3(string s)
         {
-            if (s[i] == '(') depth++;
-            else if (s[i] == ')') depth--;
-            else if (s[i] == ',' && depth == 0)
-            {
-                result.Add(s.Substring(start, i - start));
-                start = i + 1;
-            }
+            string[] nums = s.Trim('(', ')').Split(',');
+            return new Vector3(
+                float.Parse(nums[0], CultureInfo.InvariantCulture),
+                float.Parse(nums[1], CultureInfo.InvariantCulture),
+                float.Parse(nums[2], CultureInfo.InvariantCulture)
+            );
         }
 
-        result.Add(s.Substring(start));
-        return result;
-    }
+        private Quaternion ParseQuaternion(string s)
+        {
+            string[] nums = s.Trim('(', ')').Split(',');
+            return new Quaternion(
+                float.Parse(nums[0], CultureInfo.InvariantCulture),
+                float.Parse(nums[1], CultureInfo.InvariantCulture),
+                float.Parse(nums[2], CultureInfo.InvariantCulture),
+                float.Parse(nums[3], CultureInfo.InvariantCulture)
+            );
+        }
+        
+        private List<string> SplitTopLevel(string s)
+        {
+            List<string> result = new List<string>();
+            int depth = 0;
+            int start = 0;
 
-    public List<Tuple<float, float>> getDepthData() {
-        float initTimeStamp = frameData[0].timestamp;
-        return frameData.Select(x => Tuple.Create(x.timestamp - initTimeStamp, x.depth)).ToList();
-    }
-    
-    public string GetImagePath()
+            for (int i = 0; i < s.Length; i++)
+            {
+                if (s[i] == '(') depth++;
+                else if (s[i] == ')') depth--;
+                else if (s[i] == ',' && depth == 0)
+                {
+                    result.Add(s.Substring(start, i - start));
+                    start = i + 1;
+                }
+            }
+
+            result.Add(s.Substring(start));
+            return result;
+        }
+
+    public List<Tuple<float, float>> GetDepthData()
+        {
+            float initTimeStamp = frameData[0].timestamp;
+            return frameData.Select(x => Tuple.Create(x.timestamp - initTimeStamp, x.depth)).ToList();
+        }
+
+        public List<Tuple<float, float>> GetVelocityData()
+        {
+            float initTimeStamp = frameData[0].timestamp;
+            return frameData.Select(x => Tuple.Create(x.timestamp - initTimeStamp, x.velocity)).ToList();
+        }
+
+        public List<Tuple<float, float>> GetMainDirectionData()
+        {
+            return frameData.Select(x => Tuple.Create(x.mainDirectionCoordinate, x.depth)).ToList();
+        }
+
+        public string GetImagePath()
         {
             string path = Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
-            Debug.Log($"Path: {path}");
             return path;
+        }
+
+        public string GetFailureReasons()
+        {
+            string failureReasons = "";
+            foreach (FailureChecker.LoseCriteria criteria in loseCriteria)
+            {
+                failureReasons += (FailureChecker.GetLoseCriteriaAsString(criteria)) + "; ";
+            }
+            return failureReasons;
+        }
+        
+        private float CalculateMainDirectionCoordinateForFrame(int frameIndex, List<SDFShapes.TransformData> frames)
+        {
+            if (frames == null || frames.Count < 2)
+                return 0f;
+
+            // Eintritts- und Austrittspunkt
+            Vector3 entry = frames[0].position;
+            Vector3 exit = frames[frames.Count - 1].position;
+
+            // Richtung des "Lineals"
+            Vector3 axis = exit - entry;
+            float axisLength = axis.magnitude;
+            if (axisLength < 1e-5f)
+                return 0f;
+
+            axis.Normalize();
+
+            // Tiefster Punkt im aktuellen Frame (hier: aktuelle Position)
+            Vector3 current = frames[frameIndex].position;
+
+            // Projektion des aktuellen Punktes auf die Achse
+            float projected = Vector3.Dot(current - entry, axis);
+
+            // Normierung auf 0..1
+            float normalized = Mathf.Clamp01(projected / axisLength);
+
+            return normalized;
+        }
+        
+        private float CalculateVelocityForFrame(int index, List<SDFShapes.TransformData> frames)
+        {
+            if (index <= 0 || index >= frames.Count)
+                return 0f;
+
+            var prev = frames[index - 1];
+            var curr = frames[index];
+
+            float deltaTime = curr.timestamp - prev.timestamp;
+            if (deltaTime <= 0f) return 0f;
+
+            float distance = Vector3.Distance(curr.position, prev.position);
+            return distance / deltaTime * 1000f;
         }
     }
 }
+

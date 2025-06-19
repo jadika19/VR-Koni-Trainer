@@ -49,7 +49,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
            {
                List<Vector2> points1 = new();
                Color color = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
-               foreach (Tuple<float, float> tuple in surgery.getDepthData())
+               foreach (Tuple<float, float> tuple in surgery.GetDepthData())
                {
                    points1.Add(new Vector2(tuple.Item1, tuple.Item2));
                }
@@ -67,7 +67,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
            
            List<Vector2> points1 = new();
            Color color = Color.blue;
-           foreach (Tuple<float, float> tuple in surgery.getDepthData())
+           foreach (Tuple<float, float> tuple in surgery.GetDepthData())
            {
                points1.Add(new Vector2(tuple.Item1, tuple.Item2));
            }

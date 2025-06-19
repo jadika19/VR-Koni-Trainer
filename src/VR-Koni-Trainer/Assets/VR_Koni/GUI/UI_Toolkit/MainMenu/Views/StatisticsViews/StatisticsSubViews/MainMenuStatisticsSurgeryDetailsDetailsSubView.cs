@@ -48,7 +48,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
             if (surgery == null) return;
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMM.ToString("F2") + " mm";
-            detailsDetailContactValueLabel.text = surgery.ContactTime.ToString("F2") + " s";
+            detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMM.ToString("F2") + " mm³";
         }
     }
