@@ -19,6 +19,11 @@
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText"/>
                 </Bindings>
             </ui:Label>
+            <ui:Label text="Success" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SuccessLabel" class="table-header">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewSuccessLabelText"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:ScrollView name="OverviewListView"/>
         <ui:VisualElement name="table-footer-container">

@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959042
-    m_Localized: "Geschindigkeit (\xB5m/s)"
+    m_Localized: Geschindigkeit (mm/s)
     m_Metadata:
       m_Items: []
   - m_Id: 7425135911018496
@@ -538,6 +538,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 57414874228056064
     m_Localized: Draht trifft auf falsches Objekt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67784653925244928
+    m_Localized: Erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67794022188441600
+    m_Localized: 'Fehlerursache:'
     m_Metadata:
       m_Items: []
   references:

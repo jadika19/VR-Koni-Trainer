@@ -8,9 +8,9 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         private static readonly Color cyan    = new Color(0f / 255f, 255f / 255f, 255f / 255f); // (0f, 1f, 1f)
         private static readonly Color yellow = new Color(255f / 255f, 255f / 255f, 0f / 255f); // (1f, 1f, 0f)
         private static readonly Color magenta= new Color(255f / 255f, 0f / 255f, 255f / 255f); // (1f, 0f, 1f)
-        private static readonly Color lime   = new Color(0f / 255f, 200f / 255f, 0f / 255f);   // (0f, 1f, 0f)
+        public static readonly Color Lime   = new Color(0f / 255f, 200f / 255f, 0f / 255f);   // (0f, 1f, 0f)
         public static readonly Color Orange  = new Color(255f / 255f, 100f / 255f, 0f / 255f); // (1f, 0.647f, 0f)
-        private static readonly Color[] colors = {cyan, yellow, magenta, lime, Orange};
+        private static readonly Color[] colors = {cyan, yellow, magenta, Lime, Orange};
         
         public static Color GetColor(int index)
         {

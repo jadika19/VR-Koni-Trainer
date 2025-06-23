@@ -37,6 +37,15 @@
             </ui:VisualElement>
         </ui:VisualElement>
         
+        <ui:VisualElement name="DetailsDetailsFailureReasonContainer">
+            <ui:Label text="Failure Reason:" name="DetailsDetailsFailureReasonDescriptionLabel" class="statistics-subview-surgery-details-failure-reason">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsFailureReasonLabelText"/>
+                </Bindings>
+            </ui:Label>
+            <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
+        </ui:VisualElement>
+        
         <ui:VisualElement name="DetailsDetailsImageContainer">
             
         </ui:VisualElement>
