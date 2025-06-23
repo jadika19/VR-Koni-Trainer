@@ -229,14 +229,18 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         private void CalcAxesRanges()
         {
             if (dataSets.Count == 0) return;
-            chartGeometry.RangeX.Min =
-                RoundToNextSignificant((int)Math.Round(dataSets.SelectMany(data => data.Points).Min(point => point.x)+0.5f, 0), -1);
-            chartGeometry.RangeX.Max =
-                RoundToNextSignificant((int)Math.Round(dataSets.SelectMany(data => data.Points).Max(point => point.x)-0.5f, 0),  1);
-            chartGeometry.RangeY.Min =
-                RoundToNextSignificant((int)Math.Round(dataSets.SelectMany(data => data.Points).Min(point => point.y)-0.5f, 0), -1);
-            chartGeometry.RangeY.Max =
-                RoundToNextSignificant((int)Math.Round(dataSets.SelectMany(data => data.Points).Max(point => point.y)+0.5f, 0), 1);
+
+            int minXValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Min(point => point.x), 0, MidpointRounding.AwayFromZero);
+            chartGeometry.RangeX.Min = RoundToNextSignificant(minXValue, -1);
+            
+            int maxXValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Max(point => point.x), 0, MidpointRounding.AwayFromZero);
+            chartGeometry.RangeX.Max = RoundToNextSignificant(maxXValue,  1);
+            
+            int minYValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Min(point => point.y), 0, MidpointRounding.AwayFromZero);
+            chartGeometry.RangeY.Min = RoundToNextSignificant(minYValue, -1);
+            
+            int maxYValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Max(point => point.y), 0, MidpointRounding.AwayFromZero);
+            chartGeometry.RangeY.Max = RoundToNextSignificant(maxYValue,  1);
         }
 
         /// <summary>

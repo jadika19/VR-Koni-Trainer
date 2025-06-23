@@ -39,42 +39,45 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
             lineChart.ResetChart();
         }
         
-         public void DisplaySelectedSurgeries(Surgery[] surgeries)
-       {
+      
+       
+       public void DisplaySelectedSurgeries(Surgery[] surgeries)
+       { 
            ResetViewSelections();
-            List<Vector2> points1 = new();
-            for (int x = 0; x <= 4; x++)
-            {
-                points1.Add(new Vector2(x, x));
-            }
-            
-            lineChart.AddData(points1, "y=x", Color.red);
-            List<Vector2> points2 = new();
-            for (int x = 0; x <= 10; x++)
-            {
-                points2.Add(new Vector2(x, x + 1));
-            }
-            
-            lineChart.AddData(points2, "y=(x-2)*(x+3)", Color.red);
+
+           int index = 0;
+           foreach (Surgery surgery in surgeries)
+           {
+               List<Vector2> points1 = new();
+               Color color = ChartColors.GetColor(index);
+               foreach (Tuple<float, float> tuple in surgery.GetVelocityData())
+               {
+                   points1.Add(new Vector2(tuple.Item1, tuple.Item2));
+               }
+
+               if (points1.Count > 0)
+               {
+                   lineChart.AddData(points1, surgery.Timestamp.ToString("dd.MM.yy HH:mm"), color);
+               }
+               index++;
+           }
        }
        
        public void DisplaySelectedSurgery(Surgery surgery)
        {
            ResetViewSelections();
+           
            List<Vector2> points1 = new();
-           for (int x = 0; x <= 4; x++)
+           Color color = ChartColors.Orange;
+           foreach (Tuple<float, float> tuple in surgery.GetVelocityData())
            {
-               points1.Add(new Vector2(x, x));
+               points1.Add(new Vector2(tuple.Item1, tuple.Item2));
            }
-       
-           lineChart.AddData(points1, "y=x", Color.blue);
-           List<Vector2> points2 = new();
-           for (int x = 0; x <= 10; x++)
+
+           if (points1.Count > 0)
            {
-               points2.Add(new Vector2(x, x + 1));
+               lineChart.AddData(points1, "", color);
            }
-       
-           lineChart.AddData(points2, "y=(x-2)*(x+3)", Color.blue);
        }
     }
 }
