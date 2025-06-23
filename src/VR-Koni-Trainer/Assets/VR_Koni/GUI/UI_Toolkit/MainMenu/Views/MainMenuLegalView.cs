@@ -1,128 +1,135 @@
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.IO;
-using System.Net.Mime;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
-  public class MainMenuLegalView : IMainMenuView
-  {
+    [System.Serializable]
+    public class LicenseData
+    {
+        public string packageName;
+        public string licenseText;
+    };
 
-      private ScrollView licenseScrollView;
-      
-      private readonly string[] fileNames = {"LICENSE.txt","license.txt", "license.md", "LICENSE.md"};
-      
-      public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuLegalViewName" };
-      public VisualElement RootElement { get; private set; }
+    [System.Serializable]
+    public class LicenseDataList
+    {
+        public List<LicenseData> licenses;
+    }
 
-      public void SetupVisualElements(VisualElement rootElement)
-      {
-          RootElement = rootElement;
-          
-          licenseScrollView = rootElement.Q<ScrollView>("licenseScrollView");
-          
-          FindLicenses();
-      }
+    public class MainMenuLegalView : IMainMenuView
+    {
+        private ScrollView licenseScrollView;
+        
+        public LocalizedString ViewName => new LocalizedString
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuLegalViewName"
+        };
 
-      public void SubscribeToEvents()
-      {
-          List<Button> allButtons = licenseScrollView.Query<Button>().ToList();
+        public VisualElement RootElement { get; private set; }
 
-          foreach (Button button in allButtons)
-          {
-              button.RegisterCallback<ClickEvent>(SwitchLicenseViability);
-          }
-      }
+        public void SetupVisualElements(VisualElement rootElement)
+        {
+            RootElement = rootElement;
 
-      public void UnsubscribeFromEvents()
-      {
-          List<Button> allButtons = licenseScrollView.Query<Button>().ToList();
+            licenseScrollView = rootElement.Q<ScrollView>("licenseScrollView");
 
-          foreach (Button button in allButtons)
-          {
-              button.UnregisterCallback<ClickEvent>(SwitchLicenseViability);
-          }
-      }
+            LoadLicenseJson();
+        }
 
-      public void ResetViewSelections()
-      {
-      
-      }
+        public void SubscribeToEvents()
+        {
+            List<Button> allButtons = licenseScrollView.Query<Button>().ToList();
 
-      private void CreateVisual(string packageName, string licenseText)
-      {
-          VisualElement licenseElement = new VisualElement();
-          
-          VisualElement licenseHeadElement = new VisualElement();
-          licenseHeadElement.name = "LicenseHeadElement";
-          
-          Label packageNameLabel = new Label(packageName);
-          packageNameLabel.AddToClassList("heading");
-                  
-          Button showLicenseButton = new Button();
-          showLicenseButton.AddToClassList("iconButtonLayout");
-          showLicenseButton.AddToClassList("iconMore");
-          
-          
-          Label licenseTextLabel = new Label(licenseText);
-          licenseTextLabel.name = "LicenseTextLabel";
-          licenseTextLabel.AddToClassList("hidden");
-                  
-                  
-          licenseHeadElement.Add(packageNameLabel);
-          licenseHeadElement.Add(showLicenseButton);
-          
-          licenseElement.Add(licenseHeadElement);
-          licenseElement.Add(licenseTextLabel);
-                  
-          licenseScrollView.Add(licenseElement);
-      }
+            foreach (Button button in allButtons)
+            {
+                button.RegisterCallback<ClickEvent>(SwitchLicenseViability);
+            }
+        }
 
-      private void SwitchLicenseViability(ClickEvent evt)
-      {
-          Button clickedButton = evt.target as Button;
-          if (clickedButton != null)
-          {
-              Label licenseTextLabel = clickedButton.parent.parent.Q<Label>("LicenseTextLabel");
-              if (licenseTextLabel.ClassListContains("hidden"))
-              {
-                  licenseTextLabel.RemoveFromClassList("hidden");
-                  
-                  clickedButton.RemoveFromClassList("iconMore");
-                  clickedButton.AddToClassList("iconClose");
-              }
-              else
-              {
-                  licenseTextLabel.AddToClassList("hidden");
-                  
-                  clickedButton.RemoveFromClassList("iconClose");
-                  clickedButton.AddToClassList("iconMore");
-              }
-          }
-      }
+        public void UnsubscribeFromEvents()
+        {
+            List<Button> allButtons = licenseScrollView.Query<Button>().ToList();
 
-      private void FindLicenses()
-      {
-          string apkPath = Application.dataPath;
-          
-          foreach (string filename  in fileNames)
-          {
-              string[] licenseFilePaths = Directory.GetFiles(apkPath, filename, SearchOption.AllDirectories);
+            foreach (Button button in allButtons)
+            {
+                button.UnregisterCallback<ClickEvent>(SwitchLicenseViability);
+            }
+        }
 
-              foreach (string path in licenseFilePaths)
-              { 
-                  
-                  string packageName  = Path.GetFileName(Path.GetDirectoryName(path));
-                  string licenseText = File.ReadAllText(path);
-                  
-                  CreateVisual(packageName, licenseText);
-              }
-          }
-      }
-  }  
+        public void ResetViewSelections() {}
+
+        private void CreateVisual(string packageName, string licenseText)
+        {
+            VisualElement licenseElement = new VisualElement();
+
+            VisualElement licenseHeadElement = new VisualElement();
+            licenseHeadElement.name = "LicenseHeadElement";
+
+            Label packageNameLabel = new Label(packageName);
+            packageNameLabel.AddToClassList("heading");
+
+            Button showLicenseButton = new Button();
+            showLicenseButton.AddToClassList("iconButtonLayout");
+            showLicenseButton.AddToClassList("iconMore");
+
+
+            Label licenseTextLabel = new Label(licenseText);
+            licenseTextLabel.name = "LicenseTextLabel";
+            licenseTextLabel.AddToClassList("hidden");
+
+
+            licenseHeadElement.Add(packageNameLabel);
+            licenseHeadElement.Add(showLicenseButton);
+
+            licenseElement.Add(licenseHeadElement);
+            licenseElement.Add(licenseTextLabel);
+
+            licenseScrollView.Add(licenseElement);
+        }
+
+        private void SwitchLicenseViability(ClickEvent evt)
+        {
+            Button clickedButton = evt.target as Button;
+            
+            if (clickedButton == null) return;
+            
+            Label licenseTextLabel = clickedButton.parent.parent.Q<Label>("LicenseTextLabel");
+            if (licenseTextLabel.ClassListContains("hidden"))
+            {
+                licenseTextLabel.RemoveFromClassList("hidden");
+
+                clickedButton.RemoveFromClassList("iconMore");
+                clickedButton.AddToClassList("iconClose");
+            }
+            else
+            {
+                licenseTextLabel.AddToClassList("hidden");
+
+                clickedButton.RemoveFromClassList("iconClose");
+                clickedButton.AddToClassList("iconMore");
+            }
+        }
+        
+
+        private void LoadLicenseJson()
+        {
+            TextAsset licenseJson = Resources.Load<TextAsset>("Json/license");
+            if (licenseJson != null)
+            {
+                LicenseDataList licensesList = JsonUtility.FromJson<LicenseDataList>(licenseJson.text);
+                foreach (var license in licensesList.licenses)
+                {
+                    CreateVisual(license.packageName, license.licenseText);
+                }
+            }
+            else
+            {
+                Debug.LogWarning("License JSON not found in Resources/Json folder.");
+            }
+        }
+    }
 }
-
 
