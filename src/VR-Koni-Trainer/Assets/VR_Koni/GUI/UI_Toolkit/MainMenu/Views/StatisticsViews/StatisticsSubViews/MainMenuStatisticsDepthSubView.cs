@@ -44,11 +44,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
        public void DisplaySelectedSurgeries(Surgery[] surgeries)
        { 
            ResetViewSelections();
-           
+
+           int index = 0;
            foreach (Surgery surgery in surgeries)
            {
                List<Vector2> points1 = new();
-               Color color = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
+               Color color = ChartColors.GetColor(index);
                foreach (Tuple<float, float> tuple in surgery.GetDepthData())
                {
                    points1.Add(new Vector2(tuple.Item1, tuple.Item2));
@@ -58,6 +59,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
                {
                    lineChart.AddData(points1, surgery.Timestamp.ToString("dd.MM.yy HH:mm"), color);
                }
+               index++;
            }
        }
        
@@ -66,7 +68,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
            ResetViewSelections();
            
            List<Vector2> points1 = new();
-           Color color = Color.blue;
+           Color color = ChartColors.Orange;
            foreach (Tuple<float, float> tuple in surgery.GetDepthData())
            {
                points1.Add(new Vector2(tuple.Item1, tuple.Item2));

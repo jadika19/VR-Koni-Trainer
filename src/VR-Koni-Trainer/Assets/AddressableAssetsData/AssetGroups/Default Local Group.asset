@@ -15,11 +15,6 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: e097659e08dbd5a4aace122b321bc99e
   m_SerializeEntries:
-  - m_GUID: 04be9e70355f0364e89f76bf9ba48394
-    m_Address: Assets/VR_Koni/Scripts/OperationRoom/PlaceHolderRamainer.prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 717d950f1135cc842b336e3433a42061
     m_Address: Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Views/MainMenuAdminView.uxml
     m_ReadOnly: 0

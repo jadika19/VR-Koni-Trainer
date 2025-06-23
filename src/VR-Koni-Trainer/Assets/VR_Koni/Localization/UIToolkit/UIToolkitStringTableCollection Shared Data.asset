@@ -339,6 +339,10 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ
     m_Metadata:
       m_Items: []
+  - m_Id: 15972805410353153
+    m_Key: MainMenuStatisticsGraphsSubViewPieChartTitleWinLoss
+    m_Metadata:
+      m_Items: []
   - m_Id: 15977187164442624
     m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutFrontImageLabelText
     m_Metadata:

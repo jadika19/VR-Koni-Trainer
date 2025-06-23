@@ -110,9 +110,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
             User user = DataManager.Instance?.CurrentUser;
             if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
             {
-                depthSubView.DisplaySelectedSurgeries(user.Surgeries.Take(10).ToArray());
-                deviationSubView.DisplaySelectedSurgeries(user.Surgeries.Take(10).ToArray());
-                velocitySubView.DisplaySelectedSurgeries(user.Surgeries.Take(10).ToArray());
+                depthSubView.DisplaySelectedSurgeries(user.Surgeries.Take(5).ToArray());
+                deviationSubView.DisplaySelectedSurgeries(user.Surgeries.Take(5).ToArray());
+                velocitySubView.DisplaySelectedSurgeries(user.Surgeries.Take(5).ToArray());
             }
         }
     }

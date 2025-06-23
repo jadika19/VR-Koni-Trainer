@@ -63,15 +63,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1484068242677761
-    m_Localized: Abweichung
+    m_Localized: Hauptbewegungsrichtung
     m_Metadata:
       m_Items: []
   - m_Id: 1484621760782337
-    m_Localized: ???
+    m_Localized: Hauptbewegungsrichtung (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959041
-    m_Localized: ???
+    m_Localized: Tiefe (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 1484068242677762
@@ -79,11 +79,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1484621760782338
-    m_Localized: ???
+    m_Localized: Zeit (s)
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959042
-    m_Localized: ???
+    m_Localized: "Geschindigkeit (\xB5m/s)"
     m_Metadata:
       m_Items: []
   - m_Id: 7425135911018496
@@ -364,6 +364,10 @@ MonoBehaviour:
     m_Localized: LLETZ Punktzahl
     m_Metadata:
       m_Items: []
+  - m_Id: 15972805410353153
+    m_Localized: Operationserfolg
+    m_Metadata:
+      m_Items: []
   - m_Id: 15977187164442624
     m_Localized: Herausgeschnitten Vorderseite
     m_Metadata:
@@ -477,7 +481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55110082990432256
-    m_Localized: Deviation
+    m_Localized: Hauptbewegungsrichtung
     m_Metadata:
       m_Items: []
   - m_Id: 58024059143708672
