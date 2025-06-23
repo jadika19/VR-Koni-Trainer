@@ -1,5 +1,6 @@
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.GUI.UI_Toolkit.Components.Charts;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.UserData;
 
@@ -15,6 +16,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
         private Label detailsDetailsMaxDepthValueLabel;
         private Label detailsDetailContactValueLabel;
         private Label detailsDetailsVolumeValueLabel;
+        private VisualElement detailDetailsFailureReasonContainer;
+        private Label detailsDetailsFailureReasonDescriptionLabel;
+        private Label detailsDetailsFailureReasonValueLabel;
 
         public VisualElement RootElement { get; private set; }
 
@@ -26,6 +30,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
             detailsDetailsMaxDepthValueLabel = rootElement.Q<Label>("DetailsDetailsMaxDepthValueLabel");
             detailsDetailContactValueLabel = rootElement.Q<Label>("DetailsDetailContactValueLabel");
             detailsDetailsVolumeValueLabel = rootElement.Q<Label>("DetailsDetailsVolumeValueLabel");
+            detailDetailsFailureReasonContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonContainer");
+            detailsDetailsFailureReasonDescriptionLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonDescriptionLabel");
+            detailsDetailsFailureReasonValueLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonValueLabel");
         }
 
         public void SubscribeToEvents()
@@ -50,6 +57,12 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMM.ToString("F2") + " mm";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMM.ToString("F2") + " mm³";
+
+            string failureReason = surgery.GetFailureReasons();
+            detailDetailsFailureReasonContainer.style.display = failureReason != "" ? DisplayStyle.Flex : DisplayStyle.None;
+            detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;
+            detailsDetailsFailureReasonValueLabel.style.color = ChartColors.Orange;
+            detailsDetailsFailureReasonValueLabel.text = failureReason;
         }
     }
 }

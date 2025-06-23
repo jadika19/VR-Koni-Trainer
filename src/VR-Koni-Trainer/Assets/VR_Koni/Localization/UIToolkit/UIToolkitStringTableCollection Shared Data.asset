@@ -499,6 +499,14 @@ MonoBehaviour:
     m_Key: FailureWireHitWrongObject
     m_Metadata:
       m_Items: []
+  - m_Id: 67784653925244928
+    m_Key: MainMenuStatisticsViewOverviewSubViewSuccessLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67794022188441600
+    m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsFailureReasonLabelText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

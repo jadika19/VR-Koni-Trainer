@@ -40,7 +40,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
 
         private void AddDataToPieCharts()
         {
-            const string TESTWERTE = "Testwerte";
             if (DataManager.Instance.CurrentUser != null && DataManager.Instance.CurrentUser.Surgeries.Count != 0)
             {
                 List<Surgery> surgeries = DataManager.Instance.CurrentUser.Surgeries;

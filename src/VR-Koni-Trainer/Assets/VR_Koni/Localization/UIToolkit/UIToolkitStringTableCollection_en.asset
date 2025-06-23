@@ -83,7 +83,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959042
-    m_Localized: "velocity (\xB5m/s)"
+    m_Localized: velocity (mm/s)
     m_Metadata:
       m_Items: []
   - m_Id: 7425135911018496
@@ -532,6 +532,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 57414874228056064
     m_Localized: Wire hits wrong object
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67784653925244928
+    m_Localized: Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67794022188441600
+    m_Localized: 'Failure Reason:'
     m_Metadata:
       m_Items: []
   references:

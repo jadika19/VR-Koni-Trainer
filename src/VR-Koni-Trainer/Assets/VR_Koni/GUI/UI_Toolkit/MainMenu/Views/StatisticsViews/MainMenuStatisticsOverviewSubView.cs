@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.GUI.UI_Toolkit.Components.Charts;
 using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
@@ -76,12 +78,20 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 maxDepthField.style.width = new StyleLength(150);
                 maxDepthField.name = "MaxDepthField";
                 maxDepthField.AddToClassList("table-entry");
+                
+                // Success column
+                Label successField = new((surgery.GetFailureReasons() != "") ? "x" : "✓");
+                successField.style.width = new StyleLength(75);
+                successField.name = "SuccessField";
+                successField.style.color = successField.text == "x" ? ChartColors.Orange : ChartColors.Lime;
+                successField.AddToClassList("table-entry");
 
                 // Assemble the row
                 entry.Add(dateField);
                 entry.Add(timeField);
                 entry.Add(lletzField);
                 entry.Add(maxDepthField);
+                entry.Add(successField);
               
                 // Add to the scroll view
                 scrollView.Add(entry);

@@ -291,3 +291,14 @@
     display: flex;
     border-width: 0px;
 }
+
+#DetailsDetailsFailureReasonContainer {
+    display: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.statistics-subview-surgery-details-failure-reason {
+    font-size: 24px;
+}
