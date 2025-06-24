@@ -82,6 +82,7 @@ namespace VR_Koni
             rayMarchingMaterial.SetTexture("_SDFTexture", null);
             loseCriteria.Clear();
             UpdateGameState(GameState.OperationOngoing);
+            ApplicationManager.SwitchToVROperation();
         }
     }
 }
