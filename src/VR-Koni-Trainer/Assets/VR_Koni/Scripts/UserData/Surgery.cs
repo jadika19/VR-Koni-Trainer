@@ -267,11 +267,9 @@ namespace VR_Koni.UserData
             if (frames == null || frames.Count < 2)
                 return 0f;
 
-            // Eintritts- und Austrittspunkt
             Vector3 entry = frames[0].position;
             Vector3 exit = frames[frames.Count - 1].position;
 
-            // Richtung des "Lineals"
             Vector3 axis = exit - entry;
             float axisLength = axis.magnitude;
             if (axisLength < 1e-5f)
@@ -279,16 +277,11 @@ namespace VR_Koni.UserData
 
             axis.Normalize();
 
-            // Tiefster Punkt im aktuellen Frame (hier: aktuelle Position)
             Vector3 current = frames[frameIndex].position;
 
-            // Projektion des aktuellen Punktes auf die Achse
             float projected = Vector3.Dot(current - entry, axis);
 
-            // Normierung auf 0..1
-            float normalized = Mathf.Clamp01(projected / axisLength);
-
-            return normalized;
+            return projected * 1000f;
         }
         
         private float CalculateVelocityForFrame(int index, List<SDFShapes.TransformData> frames)
