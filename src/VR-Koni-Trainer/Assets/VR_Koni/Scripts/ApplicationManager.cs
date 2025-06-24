@@ -7,6 +7,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
+using VR_Koni.GUI.UI_Toolkit.MainMenu;
 using VR_Koni.GUI.UI_Toolkit.Popup;
 using VR_Koni.UserData;
 
@@ -36,6 +37,12 @@ namespace VR_Koni
 
         public static void SwitchToMainMenu() =>
             instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
+
+        public static void SwitchToMainMenu(MainMenuScreenManager.MainMenuView mainMenuView)
+        {
+            MainMenuScreenManager.NextViewToSelect = mainMenuView;
+            instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
+        }
 
         public static void SwitchToTutorials() =>
             instance.StartCoroutine(SceneHelper.LoadScene("UI_Tutorials", LoadSceneMode.Single));
