@@ -10,11 +10,7 @@
     height: 57px;
     margin-top: 12px;
     margin-bottom: 12px;
-}
-
-.sidebar-button:selected {
-    background-color: rgb(16, 70, 161);
-    color: white;
+    background-color: rgb(30, 30, 30);
 }
 
 .sidebar-button-icon {

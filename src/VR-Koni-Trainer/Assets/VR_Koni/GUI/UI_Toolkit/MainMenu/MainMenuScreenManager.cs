@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.GUI.UI_Toolkit.MainMenu.Views;
@@ -20,6 +22,19 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private readonly MainMenuAdminView adminView = new();
         private readonly MainMenuLegalView legalView = new();
 
+        public enum MainMenuView
+        {
+            Home,
+            Statistics,
+            Guide,
+            Settings,
+            Tutorials,
+            Admin,
+            Legal
+        }
+
+        private Dictionary<MainMenuView, IMainMenuView> viewsDictionary;
+        
         private Button switchHomeViewButton;
         private Button switchStatisticsViewButton;
         private Button switchGuideViewButton;
@@ -30,6 +45,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         private Button userNameButton;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
+        
+        private Dictionary<IMainMenuView, Button> viewToButtonMap;
+        public static MainMenuView? NextViewToSelect;
 
 #region LocalizedStringsEnterVR
 
@@ -86,7 +104,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         };
 
 #endregion
-
+        
+        private void Start()
+        {
+            MainMenuView target = NextViewToSelect ?? MainMenuView.Home;
+            SwitchToView(null, viewsDictionary[target]);
+            NextViewToSelect = null;
+        }
+        
         public override void SetupVisualElements(VisualElement rootElement)
         {
             allViews = new IMainMenuView[]
@@ -118,9 +143,30 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             quitButton = rootElement.Q<Button>("QuitButton");
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
+            
+            viewToButtonMap = new Dictionary<IMainMenuView, Button>
+            {
+                { homeView, switchHomeViewButton },
+                { statisticsView, switchStatisticsViewButton },
+                { guideView, switchGuideViewButton },
+                { settingsView, switchSettingsViewButton },
+                { tutorialsView, switchTutorialsViewButton },
+                { adminView, switchAdminViewButton },
+                { legalView, switchLegalViewButton },
+            };
+            
+            viewsDictionary = new Dictionary<MainMenuView, IMainMenuView>
+            {
+                { MainMenuView.Home, homeView },
+                { MainMenuView.Statistics, statisticsView },
+                { MainMenuView.Guide, guideView },
+                { MainMenuView.Settings, settingsView },
+                { MainMenuView.Tutorials, tutorialsView },
+                { MainMenuView.Admin, adminView },
+                { MainMenuView.Legal, legalView }
+            };
 
             SetAdminButtonVisibility();
-            SwitchToView(null, homeView);
         }
 
         public override void SubscribeToEvents()
@@ -180,13 +226,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
 
             await LocalizationSettings.InitializationOperation.Task;
 
-            var handle = selectedView.ViewName.GetLocalizedStringAsync();
+            AsyncOperationHandle<string> handle = selectedView.ViewName.GetLocalizedStringAsync();
             string localizedViewName = await handle.Task;
 
             viewHeader.text = localizedViewName;
 
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
+            UpdateSidebarButtonSelection(selectedView);
         }
 
         private void EnterVR()
@@ -238,6 +285,23 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
             switchAdminViewButton.SetIsVisible(DataManager.Instance?.CurrentUser?.IsAdmin() ?? false);
+        }
+
+        /// <summary>
+        /// Updates the sidebar button selection based on the currently selected view.
+        /// This method will remove the "selected" class from all buttons and add it to the button corresponding to the selected view.
+        /// </summary>
+        /// <param name="selectedView"></param>
+        private void UpdateSidebarButtonSelection(IMainMenuView selectedView)
+        {
+            foreach (IMainMenuView view in allViews)
+            {
+                if (viewToButtonMap.TryGetValue(view, out Button button))
+                    button.RemoveFromClassList("selected");
+            }
+
+            if (viewToButtonMap.TryGetValue(selectedView, out Button selectedButton))
+                selectedButton.AddToClassList("selected");
         }
     }
 }
