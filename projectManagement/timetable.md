@@ -10,8 +10,21 @@
     - 2d Till, Nicolas, Elian
 
 
-# 2025-07-09 - Final Presentaions
-# 2025-07-03 - Würzburg 
+### 2025-07-09 - Final Presentaions
+### 2025-07-03 - Würzburg 
+
+### 2025-06-25
+- 10:15 Arrival
+- 10:20 Standup
+- 10:30 Planning for Würzburg meeting (Ben Joel)
+    - Take a look at Notes
+    - Order and assign
+- 11:45 Talk about deactivating features, that wont be finished until Würzburg
+    - Estimation for Issues that are still open
+    - Creation tasksfoces
+- 12:15 Free Work and Taskfoce Work (Create user tests, complete testing. --> Collect things and create issues for them)
+- 13:25 Outro 
+
 
 ### 2025-06-18
 - 10:15 Arrival
