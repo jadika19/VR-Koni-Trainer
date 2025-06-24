@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS surgery (
 -- add admin accounts
 INSERT OR IGNORE INTO user (username, password, privilege)
 VALUES
-    ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 2);
+    ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '02751c06193049c232d5d60af3e21a9972a6d77538efc78d6f0af78ee6204c6e', 2);
     
 INSERT INTO user_preferences (username, language, volume, patient_height, magnifier_zoom)
 VALUES

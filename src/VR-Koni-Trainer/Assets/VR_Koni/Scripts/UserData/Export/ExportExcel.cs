@@ -182,21 +182,23 @@ namespace VR_Koni.UserData.Export
             graphSheet.Cells[1, 32].Style.Font.Bold = true;
             graphSheet.Cells[1, 33].Value = "Depth [mm]";
             graphSheet.Cells[1, 33].Style.Font.Bold = true;
-            graphSheet.Cells[1, 34].Value = "Main Direction";
+            graphSheet.Cells[1, 34].Value = "Main Direction [mm]";
             graphSheet.Cells[1, 34].Style.Font.Bold = true;
             graphSheet.Cells[1, 35].Value = "Velocity [mm/s]";
             graphSheet.Cells[1, 35].Style.Font.Bold = true;
             
-            ExcelChart depthOverviewChart = InitChart(graphSheet, null, graphRow, 1, "Depth / Time", "Time(s)", "Depth(mm)");
-            ExcelChart deviationOverviewChart = InitChart(graphSheet, null, graphRow, 11, "Main Direction / Depth", "Main Direction", "Depth(mm)");
-            ExcelChart velocityOverviewChart = InitChart(graphSheet, null, graphRow, 21, "Velocity / Time", "Time(s)", "Velocity(mm/s)");
+            ExcelChart depthOverviewChart = InitChart(graphSheet, null, graphRow, 1, "Depth / Time", "Time [s]", "Depth [mm]");
+            ExcelChart deviationOverviewChart = InitChart(graphSheet, null, graphRow, 11, "Main Direction / Depth", "Main Direction [mm]", "Depth [mm]");
+            ExcelChart velocityOverviewChart = InitChart(graphSheet, null, graphRow, 21, "Velocity / Time", "Time [s]", "Velocity [mm/s]");
             float maxTimeValue = 0f;
             float maxMainDirectionValue = 0f;
             depthOverviewChart.XAxis.MinValue = 0;
             deviationOverviewChart.XAxis.MinValue = 0;
             velocityOverviewChart.XAxis.MinValue = 0;
             graphRow += 22;
-
+            int numberOfSurgeries = surgeries.Count;
+            bool saveOverviewSurgery = false;
+            
             foreach (Surgery surgery in surgeries)
             {
                 graphSheet.Cells[graphRow, 1].Value = "Surgery ID: " + surgery.Id;
@@ -219,8 +221,13 @@ namespace VR_Koni.UserData.Export
                     deviationOverviewChart.XAxis.MaxValue = maxMainDirectionValue;
                     deviationOverviewChart.XAxis.MajorUnit = Math.Round(maxMainDirectionValue / 10.0, 2);
                 }
-                ProcessSurgeryData(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
+                if(numberOfSurgeries < 6)
+                {
+                    saveOverviewSurgery = true;
+                }
+                ProcessSurgeryData(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart, saveOverviewSurgery);
                 graphRow += 13;
+                numberOfSurgeries --;
             }
 
             graphSheet.Cells[graphSheet.Dimension?.Address].AutoFitColumns();
@@ -243,18 +250,18 @@ namespace VR_Koni.UserData.Export
         }
 
         private static void ProcessSurgeryData(ExcelWorksheet graphSheet, Surgery surgery, ref int dataRow,
-                                               ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
+                                               ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart, bool saveOverviewSurgery)
         {
-            AddChartToWorksheet(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart);
+            AddChartToWorksheet(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart, saveOverviewSurgery);
             AddImageToChart(graphSheet, surgery, ref graphRow);
         }
 
         
-        private static void AddChartToWorksheet(ExcelWorksheet graphSheet, Surgery s, ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart)
+        private static void AddChartToWorksheet(ExcelWorksheet graphSheet, Surgery s, ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart, bool saveOverviewSurgery)
         {
-            ExcelChart depthChart = InitChart(graphSheet, s, graphRow, 1, "Depth / Time", "Time(s)", "Depth(mm)");
-            ExcelChart deviationChart = InitChart(graphSheet, s, graphRow, 11, "Main Direction / Depth", "Main Direction", "Depth(mm)");
-            ExcelChart velocityChart = InitChart(graphSheet, s, graphRow, 21, "Velocity / Time", "Time(s)", "Velocity(mm/s)");
+            ExcelChart depthChart = InitChart(graphSheet, s, graphRow, 1, "Depth / Time", "Time [s]", "Depth [mm]");
+            ExcelChart deviationChart = InitChart(graphSheet, s, graphRow, 11, "Main Direction / Depth", "Main Direction [mm]", "Depth [mm]");
+            ExcelChart velocityChart = InitChart(graphSheet, s, graphRow, 21, "Velocity / Time", "Time [s]", "Velocity [mm/s]");
 
             int startRow = dataRow + 1;
 
@@ -287,7 +294,7 @@ namespace VR_Koni.UserData.Export
             
             
 
-            if (overviewNumberOfSurgeries < 5)
+            if (saveOverviewSurgery)
             {
                 AddSeriesToChart(depthOverviewChart, graphSheet, startRow, dataRow, 32, 33, $"Surgery {s.Id}");
                 AddSeriesToChart(deviationOverviewChart, graphSheet, startRow, dataRow, 34, 33, $"Surgery {s.Id}");
@@ -313,10 +320,10 @@ namespace VR_Koni.UserData.Export
             chart.XAxis.Format = "0.00";
             chart.YAxis.Title.Text = yLabel;
             if (s != null) chart.Title.Text = label + " for SurgeryID: " + s.Id;
-            else chart.Title.Text = label + " Overview";
+            else chart.Title.Text = label + " Overview of last 5 surgeries";
             chart.Font.Italic = true;
-            chart.XAxis.LabelPosition = eTickLabelPosition.Low;
-            chart.XAxis.MajorUnit = 20;
+            //chart.XAxis.LabelPosition = eTickLabelPosition.Low;
+            //chart.XAxis.MajorUnit = 20;
 
             return chart;
         }
@@ -328,7 +335,12 @@ namespace VR_Koni.UserData.Export
                                                       sheet.Cells[startRow, firstColumn, endRow, firstColumn]
                                                      );
             series.Header = header;
-            
+            var scatterSeries = series as ExcelScatterChartSerie;
+            if (scatterSeries != null)
+            {
+                scatterSeries.Marker.Size = 2;
+                scatterSeries.Marker.Style = eMarkerStyle.None;
+            }
         }
         
         
