@@ -4,20 +4,21 @@ using System.Data;
 namespace VR_Koni.UserData {
     [Serializable]
     public class UserPreferences {
+        public float PersonHeight;
         public float PatientHeight;
         public int MagnifierZoom;
         public double PreferredVolume;
         public string PreferredLanguage;
         public bool IsLeftHanded;
         public bool MirrorMovementControls;
-        public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, magnifier_zoom";
+        public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom";
         public const string UPSERT_QUERY = @"
                     INSERT INTO user_preferences (
                         username, language, volume, is_left_handed,
-                        mirror_movement_controls, patient_height, magnifier_zoom
+                        mirror_movement_controls, patient_height, person_height, magnifier_zoom
                     ) VALUES (
                         @username, @language, @volume, @is_left_handed,
-                        @mirror_movement_controls, @patient_height, @magnifier_zoom
+                        @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom
                     )
                     ON CONFLICT(username) DO UPDATE SET
                         language = excluded.language,
@@ -25,6 +26,7 @@ namespace VR_Koni.UserData {
                         is_left_handed = excluded.is_left_handed,
                         mirror_movement_controls = excluded.mirror_movement_controls,
                         patient_height = excluded.patient_height,
+                        person_height = excluded.person_height,
                         magnifier_zoom = excluded.magnifier_zoom;
                 ";
         
@@ -35,6 +37,7 @@ namespace VR_Koni.UserData {
             IsLeftHanded = false;
             MirrorMovementControls = false;
             PatientHeight = 0.0f;
+            PersonHeight = 0.0f;
             MagnifierZoom = 0;
         }
         
@@ -44,7 +47,8 @@ namespace VR_Koni.UserData {
             IsLeftHanded = preferencesResult.GetBoolean(2);
             MirrorMovementControls = preferencesResult.GetBoolean(3);
             PatientHeight = preferencesResult.GetFloat(4);
-            MagnifierZoom = preferencesResult.GetInt32(5);
+            PersonHeight = preferencesResult.GetFloat(5);
+            MagnifierZoom = preferencesResult.GetInt32(6);
         }
     }
 }

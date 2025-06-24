@@ -182,6 +182,7 @@ namespace VR_Koni.UserData
                     ["@is_left_handed"] = CurrentUser.Preferences.IsLeftHanded,
                     ["@mirror_movement_controls"] = CurrentUser.Preferences.MirrorMovementControls,
                     ["@patient_height"] = CurrentUser.Preferences.PatientHeight,
+                    ["@person_height"] = CurrentUser.Preferences.PersonHeight,
                     ["@magnifier_zoom"] = CurrentUser.Preferences.MagnifierZoom
                 };
 
