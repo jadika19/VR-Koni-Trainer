@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     is_left_handed BOOLEAN      DEFAULT 0,
     mirror_movement_controls BOOLEAN DEFAULT 0,
     patient_height REAL            DEFAULT 0.0,
+    person_height  REAL            DEFAULT 0.0,
     magnifier_zoom INTEGER         DEFAULT 0,
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
@@ -48,6 +49,6 @@ INSERT OR IGNORE INTO user (username, password, privilege)
 VALUES
     ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', '02751c06193049c232d5d60af3e21a9972a6d77538efc78d6f0af78ee6204c6e', 2);
     
-INSERT INTO user_preferences (username, language, volume, patient_height, magnifier_zoom)
+INSERT INTO user_preferences (username, language, volume, patient_height, person_height, magnifier_zoom)
 VALUES
-    ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'en', 1.0, 0.0, 0);
+    ('8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918', 'en', 1.0, 0.0, 0.0, 0);

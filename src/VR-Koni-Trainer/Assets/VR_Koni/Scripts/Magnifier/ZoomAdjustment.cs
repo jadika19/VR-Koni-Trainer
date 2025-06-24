@@ -99,7 +99,7 @@ namespace VR_Koni.Magnifier
             }
         }
 
-        private void DecreaseZoomLevel()
+        public void DecreaseZoomLevel()
         {
             if (currentZoomLevel > ZoomLevel.ONE)
             {

@@ -1386,6 +1386,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1178791450436251564, guid: 7138dd309bec341489bb9b0217278824,
+        type: 3}
+      propertyPath: m_CameraYOffset
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1178791450436251564, guid: 7138dd309bec341489bb9b0217278824,
+        type: 3}
+      propertyPath: m_RequestedTrackingOriginMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503725, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_Name
@@ -2129,7 +2139,7 @@ MonoBehaviour:
   scaleMirror: 0
   rotateMirror: 1
   mirrorGameObjectName: Room
---- !u!1001 &2044455952
+--- !u!1001 &2063610153
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2157,11 +2167,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1738032057454998439, guid: 85dfc7f44c170c84890848496d5d9cc3,
-        type: 3}
-      propertyPath: m_Camera
-      value: 
-      objectReference: {fileID: 1213226954}
     - target: {fileID: 1895321990021193634, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_Name
@@ -2189,9 +2194,29 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4597797152714909382, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4597797152714909382, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 820253221}
+    - target: {fileID: 4597797152714909382, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: IncreaseZoomLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 4597797152714909382, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VR_Koni.Magnifier.ZoomAdjustment, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4597797152714909382, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2225,7 +2250,7 @@ PrefabInstance:
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 400
+      value: 600
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
@@ -2245,12 +2270,12 @@ PrefabInstance:
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.75
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9063079
+      value: 0.92387956
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
@@ -2260,12 +2285,12 @@ PrefabInstance:
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.42261827
+      value: -0.38268343
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
@@ -2275,7 +2300,7 @@ PrefabInstance:
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 2.004
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
@@ -2285,7 +2310,7 @@ PrefabInstance:
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -50
+      value: -45
       objectReference: {fileID: 0}
     - target: {fileID: 5755744303487612082, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
@@ -2334,9 +2359,29 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7618579350996507826, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7618579350996507826, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 820253221}
+    - target: {fileID: 7618579350996507826, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DecreaseZoomLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7618579350996507826, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VR_Koni.Magnifier.ZoomAdjustment, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7618579350996507826, guid: 85dfc7f44c170c84890848496d5d9cc3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8635323648636880899, guid: 85dfc7f44c170c84890848496d5d9cc3,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -2992,6 +3037,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: LogoutMainMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 9213328477716804624, guid: a408fa0623aa0a6478309feee610ad9c,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3002,7 +3052,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1537034952}
-  - {fileID: 2044455952}
+  - {fileID: 2063610153}
   - {fileID: 309975337}
   - {fileID: 573014909}
   - {fileID: 929404057}
