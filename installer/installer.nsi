@@ -1,7 +1,7 @@
 !include "MUI2.nsh"
 
 Name "VR-Koni-Trainer"
-Outfile "VRKoni_Installer.exe"
+Outfile "VR-Koni-Trainer-Installer.exe"
 InstallDir "$PROGRAMFILES\VR-Koni-Trainer"
 RequestExecutionLevel admin
 
@@ -15,7 +15,7 @@ RequestExecutionLevel admin
 Section "Install"
 
   SetOutPath "$INSTDIR"
-  File /r "$EXEDIR\..\build_release\Build\*.*"
+  File /r "..\build_release\Build\*.*"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortCut "$DESKTOP\VR-Koni-Trainer.lnk" "$INSTDIR\vr-koni-trainer.exe"
