@@ -6,7 +6,7 @@ stages:
 
 # ----------------------------------------------------------------------------------------------------
 
-# Creates a build which artifact will expire after 1,5 days (main)
+# Creates a build which artifact will expire after 2 days (main)
 create_build_main:
   stage: build
   script:
@@ -18,7 +18,7 @@ create_build_main:
     - if: '$CI_COMMIT_BRANCH == "main"'
   artifacts:
     name: "Build"
-    expire_in: 1 day 12 hrs
+    expire_in: 2 days
     paths:
       - .\build\
     reports:
@@ -36,10 +36,47 @@ create_build_release:
     - if: '$CI_COMMIT_TAG'
   artifacts:
     name: "$CI_COMMIT_TAG"
+    expire_in: 1 day
     paths:
       - .\build\
     reports:
       dotenv: vars.env 
+
+
+create_installer_main:
+  stage: build
+  needs: 
+    - job: create_build_main
+      artifacts: true
+  script:
+    - .\.gitlab\workflows\Create_Installer.ps1
+  tags: 
+    - hda-runner
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success
+  artifacts:
+    name: "Build"
+    expire_in: 2 days
+    paths:
+      - .\build_release\
+
+create_installer_release:
+  stage: build
+  needs: 
+    - job: create_build_release
+      artifacts: true
+  script:
+    - .\.gitlab\workflows\Create_Installer.ps1
+  tags: 
+    - hda-runner
+  rules:
+    - if: '$CI_COMMIT_TAG'
+      when: on_success
+  artifacts:
+    name: "$CI_COMMIT_TAG"
+    paths:
+      - .\build_release\
 
 # ----------------------------------------------------------------------------------------------------
 
@@ -60,9 +97,6 @@ execute_tests:
       - .\results\
   dependencies: []
   rules:
-    # Never run for Merge Requests
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: never
     # Run when pushes on main
     - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
       when: on_success
@@ -75,7 +109,7 @@ execute_tests:
 create_release:
   stage: release
   needs:
-  - job: create_build_release
+  - job: create_installer_release
     artifacts: true
   script:
     - $env:asset = "{`"name`":`"Windows`",`"url`":`"https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/jobs/${BUILD_UUID}/artifacts/browse/build/`", `"link_type`":`"package`"}"
@@ -102,5 +136,4 @@ notify_discord:
   rules:
     - if: '$CI_COMMIT_TAG'
       when: on_success
-    - when: never
   allow_failure: true
