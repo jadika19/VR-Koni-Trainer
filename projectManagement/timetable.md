@@ -19,10 +19,10 @@
 - 10:30 Planning for Würzburg meeting (Ben Joel)
     - Take a look at Notes
     - Order and assign
-- 11:45 Talk about deactivating features, that wont be finished until Würzburg
+- 11:15 Talk about deactivating features, that wont be finished until Würzburg
     - Estimation for Issues that are still open
     - Creation tasksfoces
-- 12:15 Free Work and Taskfoce Work (Create user tests, complete testing. --> Collect things and create issues for them)
+- 11:45 Free Work and Taskfoce Work (Create user tests, complete testing. --> Collect things and create issues for them)
 - 13:25 Outro 
 
 
