@@ -8,6 +8,8 @@ Shader "Custom/RayMarcher_WorldSpace" {
         _Metallic     ("Metallic", Range(0,1))  = 0.0
         _Roughness    ("Roughness", Range(0.05,1)) = 0.2
 
+        _BlendValue   ("Cancer Blend Value", Range(0, 1)) = 0.5
+
         _MainTex ("Albedo (RGB)", 2D) = "white" {}
         _BumpMap("Normal Map", 2D) = "bump" {}
         _CancerTex("Cancer Texture", 2D) = "cancer" {}
@@ -55,6 +57,8 @@ Shader "Custom/RayMarcher_WorldSpace" {
             float  _Shininess;
             float  _Metallic;
             float  _Roughness;
+
+            float _BlendValue;
 
             sampler2D _MainTex;
             sampler2D _CancerTex;
@@ -481,7 +485,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 float2 texCoords = -stickyPoint.xz * 17. + .5;
 
                 float4 xProj = tex2Dlod(tex, float4(texCoords, 0, mipmap)).rgba;
-                return xProj * float4(1., 1., 1., .3);
+                return xProj * float4(1., 1., 1., _BlendValue);
             }
 
             float TriplanarMapByChannel(sampler2D tex, float4 texST, int channel, float3 p, float3 op, float4 or, float3 n) {
