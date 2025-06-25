@@ -29,7 +29,7 @@ Material:
         m_Scale: {x: 20, y: 20}
         m_Offset: {x: 0, y: 0}
     - _CancerTex:
-        m_Texture: {fileID: 2800000, guid: 8d5e2d31494b9aa4f9adecba3c20d9fe, type: 3}
+        m_Texture: {fileID: 2800000, guid: 26108d583c6a5034080f1774ae76c7d1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _CutTex:
@@ -46,6 +46,7 @@ Material:
         m_Offset: {x: 1, y: 0}
     m_Ints: []
     m_Floats:
+    - _BlendValue: 0.169
     - _Metallic: 0.482
     - _Roughness: 0.091
     - _Shininess: 33.7

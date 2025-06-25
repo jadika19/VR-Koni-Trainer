@@ -22,6 +22,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private LocalizedString popupDescriptionLocalized;
         private LocalizedString popupLeftButtonText;
         private LocalizedString popupRightButtonText;
+        private LocalizedString popupSuccsessHeaderLocalized;
+        private LocalizedString popupSuccsessBodyLocalized;
+        private LocalizedString popupSuccsessButtonLocalized;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -50,6 +53,22 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 TableReference = "UIToolkitStringTableCollection",
                 TableEntryReference = "MainMenuAdminViewExportPopupRightButtonText"
             };
+
+            popupSuccsessHeaderLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupSuccsessHeader"
+            };
+            popupSuccsessBodyLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupSuccsessBody"
+            };
+            popupSuccsessButtonLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupSuccsessButton"
+            };
         }
 
         public void SubscribeToEvents()
@@ -69,19 +88,30 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private void ShowConfirmationPopup()
         {
             PopupScreenManager.Instance.Show(
-                                    headerLocalized: popupHeaderLocalized,
-                                    descriptionLocalized: popupDescriptionLocalized,
-                                    leftButtonTextLocalized: popupLeftButtonText,
-                                    actionLeft: () => {},
-                                    rightButtonTextLocalized: popupRightButtonText,
-                                    actionRight: OnConfirmExport,
-                                    headerFontSize:40,
-                                    descriptionFontSize:22
-                                   );
+                headerLocalized: popupHeaderLocalized,
+                descriptionLocalized: popupDescriptionLocalized,
+                leftButtonTextLocalized: popupLeftButtonText,
+                actionLeft: () => {},
+                rightButtonTextLocalized: popupRightButtonText,
+                actionRight: OnConfirmExport,
+                headerFontSize:40,
+                descriptionFontSize:22
+            );
         }
 
-        private void OnConfirmExport() {
+        private void OnConfirmExport()
+        {
             ExportExcel.InitializeExcelExport();
+
+            PopupScreenManager.Instance.Show(
+                headerLocalized: popupSuccsessHeaderLocalized,
+                descriptionLocalized: popupSuccsessBodyLocalized,
+                leftButtonTextLocalized: popupSuccsessButtonLocalized,
+                actionLeft: () => { },
+                headerFontSize: 40,
+                descriptionFontSize: 22,
+                leftButtonColor: PopupScreenManager.defaultRightButtonColor
+            );
         }
     }
 }

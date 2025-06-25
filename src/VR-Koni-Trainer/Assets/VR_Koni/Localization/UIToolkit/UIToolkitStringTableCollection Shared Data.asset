@@ -507,6 +507,18 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsViewSurgeryDetailsDetailsFailureReasonLabelText
     m_Metadata:
       m_Items: []
+  - m_Id: 69227887243288576
+    m_Key: MainMenuAdminViewExportPopupSuccsessHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69228475108548608
+    m_Key: MainMenuAdminViewExportPopupSuccsessBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69231068077613056
+    m_Key: MainMenuAdminViewExportPopupSuccsessButton
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -548,6 +548,18 @@ MonoBehaviour:
     m_Localized: 'Fehlerursache:'
     m_Metadata:
       m_Items: []
+  - m_Id: 69227887243288576
+    m_Localized: Erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69228475108548608
+    m_Localized: Excel Export war erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 69231068077613056
+    m_Localized: Ok
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
