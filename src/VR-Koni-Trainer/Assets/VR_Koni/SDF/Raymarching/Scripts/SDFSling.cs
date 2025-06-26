@@ -37,7 +37,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private bool _isInside = false;
 
         private float _currentDepth;
-        
+
         public bool IsInside => _isInside;
         public bool IsRecording => _isRecording;
         public float CurrentDepth => _currentDepth;

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Patient
   - Snare
+  - Donut
   layers:
   - Default
   - TransparentFX
