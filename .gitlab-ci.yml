@@ -75,6 +75,7 @@ create_installer_release:
       when: on_success
   artifacts:
     name: "$CI_COMMIT_TAG"
+    expire_in: never
     paths:
       - .\build_release\
 
