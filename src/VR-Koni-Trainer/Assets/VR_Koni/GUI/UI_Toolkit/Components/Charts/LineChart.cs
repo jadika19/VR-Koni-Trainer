@@ -229,17 +229,28 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         private void CalcAxesRanges()
         {
             if (dataSets.Count == 0) return;
-
-            int minXValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Min(point => point.x), 0, MidpointRounding.AwayFromZero);
+            
+            // Get the min value for x
+            float minX = dataSets.SelectMany(data => data.Points).Min(point => point.x);
+            // With that min value, round from float to int.
+            // If the value is not 0 but smaller than +0.5 or -0.5 it returns -1 or +1 (the opposite)
+            // Example for clarification: 0.4 -> 0, -0.4 -> 0, 0.0 -> 0, 2.1 -> 2, -2.7 -> -2...
+            int minXValue = minX == 0 ? 0 : (minX > 0 ? 1 : -1) * (int)Math.Truncate(Math.Abs(minX));
             chartGeometry.RangeX.Min = RoundToNextSignificant(minXValue, -1);
             
-            int maxXValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Max(point => point.x), 0, MidpointRounding.AwayFromZero);
+            // Same as for the min value, with the exception that we round up 
+            // Also recognize that instead of truncate ceiling is used
+            // Example for clarification: 0.4 -> 1, -0.4 -> -1, 0.0 -> 0, 2.1 -> 2, -2.7 -> -3...
+            float maxX = dataSets.SelectMany(data => data.Points).Max(point => point.x);
+            int maxXValue = maxX == 0 ? 1 : (maxX > 0 ? 1 : -1) * (int)Math.Ceiling(Math.Abs(maxX));
             chartGeometry.RangeX.Max = RoundToNextSignificant(maxXValue,  1);
             
-            int minYValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Min(point => point.y), 0, MidpointRounding.AwayFromZero);
+            float minY = dataSets.SelectMany(data => data.Points).Min(point => point.y);
+            int minYValue = minY == 0 ? 1 : (minY > 0 ? 1 : -1) * (int)Math.Truncate(Math.Abs(minY));
             chartGeometry.RangeY.Min = RoundToNextSignificant(minYValue, -1);
             
-            int maxYValue = (int)Math.Round(dataSets.SelectMany(data => data.Points).Max(point => point.y), 0, MidpointRounding.AwayFromZero);
+            float maxY = dataSets.SelectMany(data => data.Points).Max(point => point.y);
+            int maxYValue = maxY == 0 ? 1 : (maxY > 0 ? 1 : -1) * (int)Math.Ceiling(Math.Abs(maxY));
             chartGeometry.RangeY.Max = RoundToNextSignificant(maxYValue,  1);
         }
 
