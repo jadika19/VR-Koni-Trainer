@@ -30,7 +30,12 @@ namespace VR_Koni.Debugging
             DIAGONAL_DOWN_LEFT_TOP_RIGHT,
             CURVED,
             TEST_DEPTH_BUFFER_NO_FAILURE,
-            TEST_DEPTH_BUFFER_FAILURE,
+            FAILURE_TOOL_DEACTIVATED_INSIDE,
+            FAILURE_TOOL_ACTIVATED_INSIDE,
+            FAILURE_TOOL_HANDLE_CONTACT_WITH_DONUT,
+            FAILURE_TOOL_TOO_DEEP,
+            FAILURE_TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
+            FAILURE_WIRE_HITS_WRONG_OBJECT,
             GRAPH_TESTING
         }
 
@@ -46,6 +51,7 @@ namespace VR_Koni.Debugging
         private Vector3 startPoint;
         private Quaternion startrotation;
         private int steps;
+        private Vector3 snareSnapStartPosition;
 
         private void Start()
         {
@@ -56,49 +62,25 @@ namespace VR_Koni.Debugging
         [Button]
         public void StartOperation()
         {
-            snare = FindFirstObjectByType<SDFSling>();
-            snareRigidbody = GameObject.Find("Schlinge_VR").GetComponentInParent<Rigidbody>();
-            GameObject.Find("Schlinge_VR").GetComponentInChildren<XRGrabInteractable>().enabled = false;
-            
+            SetupSnare();
+            (path, rotations) = GetCutData();
             PrepareSnareForDebug();
-            GameObject snapPositionSnareOp = GameObject.Find("SnapPositionKoni");
-            Vector3 offset = new Vector3(-0.17f, 0.1f, 0f);
-            Vector3 snareSnapStartPosition = snapPositionSnareOp.transform.position + offset;
-            snareRigidbody.transform.rotation = Quaternion.Euler(-snapPositionSnareOp.transform.rotation.eulerAngles.x, 
-                                                                 -snapPositionSnareOp.transform.rotation.eulerAngles.y, 
-                                                                 snapPositionSnareOp.transform.rotation.eulerAngles.z);
-            snareRigidbody.transform.position = snareSnapStartPosition;
-            snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 90);
-
-            if (typeOfCut is TypeOfCut.VERTICAL_DOWN or TypeOfCut.VERTICAL_UP or TypeOfCut.CURVED)
-                snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
-            else if (typeOfCut is TypeOfCut.DIAGONAL_TOP_RIGHT_DOWN_LEFT or TypeOfCut.DIAGONAL_DOWN_LEFT_TOP_RIGHT)
-                snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 45);
-            else if(typeOfCut is TypeOfCut.DIAGONAL_DOWN_RIGHT_TOP_LEFT or TypeOfCut.DIAGONAL_TOP_LEFT_DOWN_RIGHT)
-                snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -45);
-
-            startrotation = snareRigidbody.transform.rotation;
-
-            startPoint = snareSnapStartPosition;
-            path = GetPath();
-            rotations = GetRotation();
-
+            
             steps = Mathf.RoundToInt(duration * 60);
             currentStep = 0;
             
             StartCoroutine(DebugSurgeryRoutine());
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns>An array of positions in space, depending on what typeOfCut is set to</returns>
-        private Vector3[] GetPath()
+        
+        private (Vector3[] path, Quaternion[] rotations) GetCutData() 
         {
+            Vector3[] returnPath;
+            Quaternion[] returnRotations;
+
             switch (typeOfCut)
             {
                 case TypeOfCut.DEFAULT:
-                    return new[]
+                    returnPath = new[]
                     {
                         startPoint,
                         startPoint + new Vector3(-0.006f, -0.003f, -0.014f),
@@ -106,27 +88,36 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.007f, -0.003f, -0.006f),
                         startPoint + new Vector3(-0.003f, 0.0032f, -0.002f)
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.SLIT:
-                    return new[]
+                    returnPath = new[]
                     {
-                        startPoint, 
+                        startPoint,
                         startPoint + new Vector3(-0.003f, -0.004f, -0.0067f),
                         startPoint + new Vector3(0.003f, -0.004f, -0.0067f),
                         startPoint + new Vector3(0.005f, -0.005f, -0.0064f),
                         startPoint + new Vector3(0.003f, -0.004f, -0.006f),
                         startPoint + new Vector3(-0.005f, 0, -0.005f)
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.OVER_TUNNEL:
-                    return new[]
+                    returnPath = new[]
                     {
-                        startPoint, 
+                        startPoint,
                         startPoint + new Vector3(-0.003f, -0.004f, -0.006f),
                         startPoint + new Vector3(0.005f, -0.005f, -0.004f),
                         startPoint + new Vector3(0.003f, -0.004f, 0.004f),
                         startPoint + new Vector3(-0.005f, 0, 0.006f)
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.OVER_TUNNEL_REVERSE:
-                    return new[]
+                    returnPath = new[]
                     {
                         startPoint + new Vector3(-0.005f, 0, 0.006f),
                         startPoint + new Vector3(0.003f, -0.004f, 0.004f),
@@ -134,8 +125,11 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.003f, -0.004f, -0.006f),
                         startPoint
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.HALFWAY_OVER_TUNNEL:
-                    return new[]
+                    returnPath = new[]
                     {
                         startPoint,
                         startPoint + new Vector3(-0.006f, -0.003f, -0.01f),
@@ -143,79 +137,120 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.007f, -0.003f, 0f),
                         startPoint + new Vector3(-0.003f, 0.0032f, 0.001f)
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.ZIG_ZAG:
-                    return new[]
+                    returnPath = new[]
                     {
-                        startPoint, 
+                        startPoint,
                         startPoint + new Vector3(0.003f, -0.004f, -0.01f),
                         startPoint + new Vector3(0.005f, -0.005f, 0.012f),
                         startPoint + new Vector3(0.005f, -0.005f, 0.018f),
                         startPoint
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.VERTICAL_DOWN:
-                    return new[]
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
                     {
                         startPoint + new Vector3(-0.003f, 0.004f, -0.01f),
                         startPoint + new Vector3(0.004f, 0.004f, -0.01f),
                         startPoint + new Vector3(0.003f, -0.006f, -0.01f),
                         startPoint + new Vector3(-0.005f, -0.006f, -0.01f)
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.VERTICAL_UP:
-                    return new[]
-                    {   
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
+                    {
                         startPoint + new Vector3(-0.005f, -0.006f, -0.01f),
                         startPoint + new Vector3(0.003f, -0.006f, -0.01f),
                         startPoint + new Vector3(0.004f, 0.004f, -0.01f),
                         startPoint + new Vector3(-0.003f, 0.004f, -0.01f),
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.LEFT_RIGHT:
-                    return new[]
-                    {   
+                    returnPath = new[]
+                    {
                         startPoint,
                         startPoint + new Vector3(-0.006f, 0.0032f, -0.002f),
                         startPoint + new Vector3(0.007f, -0.003f, -0.006f),
                         startPoint + new Vector3(0.006f, -0.003f, -0.014f),
                         startPoint + new Vector3(-0.003f, -0.003f, -0.014f),
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.DIAGONAL_TOP_RIGHT_DOWN_LEFT:
-                    return new[]
-                    {   
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 45);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
+                    {
                         startPoint,
                         startPoint + new Vector3(-0.006f, 0.004f, -0.014f),
                         startPoint + new Vector3(0.007f, 0.004f, -0.014f),
                         startPoint + new Vector3(0.006f, -0.006f, -0.006f),
                         startPoint + new Vector3(-0.006f, -0.006f, -0.002f),
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.DIAGONAL_DOWN_RIGHT_TOP_LEFT:
-                    return new[]
-                    {   
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -45);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
+                    {
                         startPoint,
                         startPoint + new Vector3(-0.006f, -0.006f, -0.014f),
                         startPoint + new Vector3(0.007f, -0.006f, -0.014f),
                         startPoint + new Vector3(0.006f, 0.004f, -0.006f),
                         startPoint + new Vector3(-0.006f, 0.004f, -0.002f),
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.DIAGONAL_TOP_LEFT_DOWN_RIGHT:
-                    return new[]
-                    {   
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -45);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
+                    {
                         startPoint,
                         startPoint + new Vector3(-0.006f, 0.004f, -0.006f),
                         startPoint + new Vector3(0.007f, 0.004f, -0.002f),
                         startPoint + new Vector3(0.006f, -0.006f, -0.014f),
                         startPoint + new Vector3(-0.006f, -0.006f, -0.014f),
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.DIAGONAL_DOWN_LEFT_TOP_RIGHT:
-                    return new[]
-                    {   
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 45);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
+                    {
                         startPoint,
                         startPoint + new Vector3(-0.006f, -0.006f, -0.002f),
                         startPoint + new Vector3(0.007f, -0.006f, -0.006f),
                         startPoint + new Vector3(0.006f, 0.004f, -0.014f),
                         startPoint + new Vector3(-0.006f, 0.004f, -0.014f),
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.CURVED:
-                    return new[]
-                    {   
+                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
+                    startrotation = snareRigidbody.transform.rotation;
+                    returnPath = new[]
+                    {
                         startPoint,
                         startPoint + new Vector3(-0.01f, -0.003f, -0.015f),
                         startPoint + new Vector3(0.01f, -0.003f, -0.015f),
@@ -223,8 +258,17 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.008f, 0.001f, 0.0012f),
                         startPoint + new Vector3(-0.001f, -0.0032f, 0.015f)
                     };
+                    returnRotations = new[]
+                    {
+                        startrotation,
+                        startrotation,
+                        startrotation * Quaternion.Euler(0, 0, 90),
+                        startrotation * Quaternion.Euler(0, 0, 180)
+                    };
+                    break;
+
                 case TypeOfCut.TEST_DEPTH_BUFFER_NO_FAILURE:
-                    return new[]
+                    returnPath = new[]
                     {
                         startPoint,
                         startPoint + new Vector3(0.001f, -0.003f, -0.014f),
@@ -232,25 +276,85 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.007f, -0.003f, -0.006f),
                         startPoint + new Vector3(0.00265f, 0.0032f, -0.002f)
                     };
-                case TypeOfCut.TEST_DEPTH_BUFFER_FAILURE:
-                    return new[]
+                    returnRotations = new[] { startrotation };
+                    break;
+
+                case TypeOfCut.FAILURE_TOOL_DEACTIVATED_INSIDE:
+                    returnPath = new[]
                     {
                         startPoint,
                         startPoint + new Vector3(0.001f, -0.003f, -0.014f),
                         startPoint + new Vector3(0.006f, -0.003f, -0.014f),
                         startPoint + new Vector3(0.007f, -0.003f, -0.006f),
                         startPoint + new Vector3(0.00266f, 0.0032f, -0.002f)
-                    }; 
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 case TypeOfCut.GRAPH_TESTING:
-                    return new[]
+                    returnPath = new[]
                     {
                         startPoint,
                         startPoint + new Vector3(0.006f, -0.003f, -0.014f),
                         startPoint + new Vector3(0.006f, -0.003f, 0.014f),
                         startPoint
-                    }; 
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+
+                case TypeOfCut.FAILURE_TOOL_ACTIVATED_INSIDE:
+                    snareSnapStartPosition += new Vector3(0.003f, 0f, 0f);
+                    snareRigidbody.transform.position = snareSnapStartPosition;
+                    startPoint = snareSnapStartPosition;
+                    returnPath = new[]
+                    {
+                        startPoint
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+                
+                case TypeOfCut.FAILURE_TOOL_HANDLE_CONTACT_WITH_DONUT:
+                    returnPath = new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(0.1f, -0.05f, 0f),
+                        startPoint
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+                case TypeOfCut.FAILURE_TOOL_TOO_DEEP:
+                    returnPath = new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(0.1f, -0.05f, 0f),
+                        startPoint,
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+                
+                case TypeOfCut.FAILURE_WIRE_HITS_WRONG_OBJECT:
+                    returnPath = new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(0f, 0f, 0f),
+                        startPoint
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+                
+                case TypeOfCut.FAILURE_TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE:
+                    returnPath = new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(-0.006f, -0.003f, -0.002f),
+                        startPoint + new Vector3(0.006f, -0.003f, -0.006f),
+                        startPoint + new Vector3(0.007f, -0.003f, -0.04f),
+                        startPoint + new Vector3(-0.003f, 0.0032f, -0.04f)
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
                 default:
-                    return new[]
+                    returnPath = new[]
                     {
                         startPoint,
                         startPoint + new Vector3(-0.006f, -0.003f, -0.014f),
@@ -258,109 +362,34 @@ namespace VR_Koni.Debugging
                         startPoint + new Vector3(0.007f, -0.003f, -0.006f),
                         startPoint + new Vector3(-0.003f, 0.0032f, -0.002f)
                     };
+                    returnRotations = new[] { startrotation };
+                    break;
             }
-        }
-        
-        private Quaternion[] GetRotation()
-        {
-            switch (typeOfCut)
-            {
-                case TypeOfCut.DEFAULT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.SLIT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.OVER_TUNNEL:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.OVER_TUNNEL_REVERSE:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.HALFWAY_OVER_TUNNEL:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.ZIG_ZAG:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.VERTICAL_DOWN:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.VERTICAL_UP:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.LEFT_RIGHT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.DIAGONAL_TOP_RIGHT_DOWN_LEFT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.DIAGONAL_DOWN_RIGHT_TOP_LEFT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.DIAGONAL_TOP_LEFT_DOWN_RIGHT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.DIAGONAL_DOWN_LEFT_TOP_RIGHT:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.CURVED:
-                    return new[]
-                    {
-                        startrotation,
-                        startrotation,
-                        startrotation * Quaternion.Euler(0, 0, 90),
-                        startrotation * Quaternion.Euler(0, 0, 180),
-                    };
-                case TypeOfCut.TEST_DEPTH_BUFFER_NO_FAILURE:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.TEST_DEPTH_BUFFER_FAILURE:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                case TypeOfCut.GRAPH_TESTING:
-                    return new[]
-                    {
-                        startrotation
-                    };
-                default:
-                    return new[]
-                    {
-                        startrotation
-                    };
-            }
-        }
 
+            return (returnPath, returnRotations);
+    }
+
+
+        private void SetupSnare()
+        {
+            snare = FindFirstObjectByType<SDFSling>();
+            snareRigidbody = GameObject.Find("Schlinge_VR").GetComponentInParent<Rigidbody>();
+            GameObject.Find("Schlinge_VR").GetComponentInChildren<XRGrabInteractable>().enabled = false;
+            
+            GameObject snapPositionSnareOp = GameObject.Find("SnapPositionKoni");
+            Vector3 offset = new Vector3(-0.17f, 0.1f, 0f);
+            snareSnapStartPosition = snapPositionSnareOp.transform.position + offset;
+            
+            snareRigidbody.transform.rotation = Quaternion.Euler(-snapPositionSnareOp.transform.rotation.eulerAngles.x, 
+                                                                 -snapPositionSnareOp.transform.rotation.eulerAngles.y, 
+                                                                 snapPositionSnareOp.transform.rotation.eulerAngles.z);
+            snareRigidbody.transform.position = snareSnapStartPosition;
+            snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 90);
+
+            startrotation = snareRigidbody.transform.rotation;
+            startPoint = snareSnapStartPosition;
+            
+        }
         private void LoginUser()
         {
             if (useDebugUser)
