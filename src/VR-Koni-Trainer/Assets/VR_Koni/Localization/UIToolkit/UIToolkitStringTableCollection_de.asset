@@ -517,19 +517,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55076636792852480
-    m_Localized: Werkzeug wurde innerhalb angeschaltet
+    m_Localized: Werkzeug wurde innerhalb des Muttermundes angeschaltet
     m_Metadata:
       m_Items: []
   - m_Id: 55077004629118976
-    m_Localized: "Werkzeurg war noch innerhalb, w\xE4hrend es ausgeschaltet wurde"
+    m_Localized: "Werkzeurg war noch innerhalb des Muttermundes, w\xE4hrend es ausgeschaltet
+      wurde"
     m_Metadata:
       m_Items: []
   - m_Id: 55077404333707264
-    m_Localized: Werkzeug wurde innerhalb des Cervix fallengelassen
+    m_Localized: Werkzeug wurde innerhalb des Muttermundes fallengelassen
     m_Metadata:
       m_Items: []
   - m_Id: 55077573993304064
-    m_Localized: Aktives Werkzeug hatte Kontakt mit dem Zylinder
+    m_Localized: Aktives Werkzeug hatte Kontakt mit der Vagina
     m_Metadata:
       m_Items: []
   - m_Id: 56555828748513280

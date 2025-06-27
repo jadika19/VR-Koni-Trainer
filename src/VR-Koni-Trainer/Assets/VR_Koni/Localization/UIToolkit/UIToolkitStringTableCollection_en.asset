@@ -214,7 +214,7 @@ MonoBehaviour:
 
       Volume:
 
-      Time the noose was on:
+      Time the sling was on:
 
 '
     m_Metadata:
@@ -507,15 +507,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55076444345602048
-    m_Localized: Tool handle was in contact with the donut
+    m_Localized: Tool handle was in contact with the cervix
     m_Metadata:
       m_Items: []
   - m_Id: 55076636792852480
-    m_Localized: Tool was turned on inside
+    m_Localized: Tool was turned on inside the cervix
     m_Metadata:
       m_Items: []
   - m_Id: 55077004629118976
-    m_Localized: Tool was still inside, when turned off
+    m_Localized: Tool was still inside the cervix when it turned off
     m_Metadata:
       m_Items: []
   - m_Id: 55077404333707264
@@ -523,7 +523,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55077573993304064
-    m_Localized: Tool was in contact with the cylinder while active
+    m_Localized: Tool was in contact with the vagina while active
     m_Metadata:
       m_Items: []
   - m_Id: 56555828748513280
