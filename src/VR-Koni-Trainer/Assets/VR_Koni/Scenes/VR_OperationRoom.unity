@@ -2978,7 +2978,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9015093872394934144, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2096807091}
   m_SourcePrefab: {fileID: 100100000, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
 --- !u!1 &2096807087 stripped
 GameObject:
@@ -3004,6 +3008,27 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 2096807086}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2096807090 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9015093872394934144, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+    type: 3}
+  m_PrefabInstance: {fileID: 2096807086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2096807091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096807090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scaleMirror: 1
+  rotateMirror: 0
+  mirrorGameObjectName: Room
 --- !u!1001 &2117286322
 PrefabInstance:
   m_ObjectHideFlags: 0
