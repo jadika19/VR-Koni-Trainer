@@ -335,10 +335,6 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 2904496932481732340}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e8a8caa4533cae64e9dc395d9ced0651,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5268790538107612120}
   m_SourcePrefab: {fileID: 100100000, guid: e8a8caa4533cae64e9dc395d9ced0651, type: 3}
 --- !u!1 &5776333583110734731 stripped
 GameObject:
@@ -368,21 +364,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: -1
   m_Mesh: {fileID: -6954927811954818274, guid: e8a8caa4533cae64e9dc395d9ced0651, type: 3}
---- !u!114 &5268790538107612120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5776333583110734731}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mirrorTransform: {fileID: 0}
-  scaleMirror: 1
-  rotateMirror: 0
 --- !u!4 &6584957986929236273 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e8a8caa4533cae64e9dc395d9ced0651,
