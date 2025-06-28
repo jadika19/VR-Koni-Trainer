@@ -167,6 +167,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             };
 
             SetAdminButtonVisibility();
+            SetStatisticsButtonVisibility();
         }
 
         public override void SubscribeToEvents()
@@ -234,6 +235,14 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
             UpdateSidebarButtonSelection(selectedView);
+            
+            //It is important that the statistics view is always reset to the overview. That is why this is done here.
+            if (selectedView is MainMenuStatisticsView statistics)
+            {
+                statistics.SwitchToOverviewSubView();
+            }
+            
+           
         }
 
         private void EnterVR()
@@ -285,6 +294,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
             switchAdminViewButton.SetIsVisible(DataManager.Instance?.CurrentUser?.IsAdmin() ?? false);
+           
+        }
+        
+        private void SetStatisticsButtonVisibility()
+        {
+           
+            // Checks if User is Guest.
+            // If user is guest the switchStatisticsViewButton is hidden otherwise displayed.
+            switchStatisticsViewButton.SetIsVisible(!DataManager.Instance?.CurrentUser?.IsGuest() ?? true);
+           
         }
 
         /// <summary>

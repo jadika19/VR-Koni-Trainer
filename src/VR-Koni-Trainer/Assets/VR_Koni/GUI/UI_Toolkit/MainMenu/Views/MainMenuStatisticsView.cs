@@ -84,8 +84,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             {
                 view.RootElement.SetIsVisible(false);
             }
-
-            selectedView.ResetViewSelections();
+             selectedView.ResetViewSelections();
             if (selectedView == trendSubView)
             {
                 trendSubView.LoadTrendCharts();
@@ -135,6 +134,10 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             overviewButton?.RemoveFromClassList("selected");
        
          
+        }
+        public void SwitchToOverviewSubView()
+        {
+            SwitchToView(null, overviewSubView);
         }
     }
 }
