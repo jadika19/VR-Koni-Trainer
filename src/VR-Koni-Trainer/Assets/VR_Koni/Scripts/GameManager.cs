@@ -80,7 +80,8 @@ namespace VR_Koni
             rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
             rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
             rayMarchingMaterial.SetTexture("_SDFTexture", null);
-            loseCriteria.Clear();
+            //As we reset the whole scene, we do not need to clear the criteria
+            //loseCriteria.Clear();
             UpdateGameState(GameState.OperationOngoing);
             ApplicationManager.SwitchToVROperation();
         }
