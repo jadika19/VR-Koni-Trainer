@@ -83,7 +83,8 @@
     border-left-width: 2px;
     margin: 5px 20px 5px 30px;
     flex-direction: row;
-    justify-content: space-between;
+    min-height: 45px;
+ 
 }
 
 #OverviewListView {
@@ -93,7 +94,7 @@
     border-bottom-width: 2px;
     border-left-width: 2px;
     margin: 5px 20px 5px 30px;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: space-between;
 }
 
@@ -293,12 +294,14 @@
 }
 
 #DetailsDetailsFailureReasonContainer {
-    display: none;
-    flex-direction: row;
+    display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
 }
 
 .statistics-subview-surgery-details-failure-reason {
     font-size: 24px;
+    white-space: normal;
 }
