@@ -46,8 +46,7 @@
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
         </ui:VisualElement>
         
-        <ui:VisualElement name="DetailsDetailsImageContainer">
-            
-        </ui:VisualElement>
+        <VR_Koni.GUI.UI_Toolkit.Components.Gallery.ImageGallery name="ImageGallery" image-height="250" image-width="250" show-title="false" gallery-width="1050"/>
+        
     </ui:VisualElement>
 </ui:UXML>

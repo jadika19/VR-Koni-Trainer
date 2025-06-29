@@ -88,7 +88,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Gallery
             };
             galleryImageContainer.Add(imageIcon);
             
-
             Label imageTitle = new Label
             {
                 name = "image-title",
@@ -101,6 +100,8 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Gallery
                 }
             };
             galleryImageContainer.Add(imageTitle);
+            imageTitle.style.display = showTitle ? DisplayStyle.Flex : DisplayStyle.None;
+
             
             
             galleryImageContainer.RegisterCallback<ClickEvent>( evt => 
