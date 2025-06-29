@@ -1,6 +1,7 @@
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Components.Charts;
+using VR_Koni.GUI.UI_Toolkit.Components.Gallery;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.UserData;
 
@@ -19,6 +20,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
         private VisualElement detailDetailsFailureReasonContainer;
         private Label detailsDetailsFailureReasonDescriptionLabel;
         private Label detailsDetailsFailureReasonValueLabel;
+        private ImageGallery imageGallery;
 
         public VisualElement RootElement { get; private set; }
 
@@ -33,6 +35,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
             detailDetailsFailureReasonContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonContainer");
             detailsDetailsFailureReasonDescriptionLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonDescriptionLabel");
             detailsDetailsFailureReasonValueLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonValueLabel");
+            imageGallery = rootElement.Q<ImageGallery>("ImageGallery");
         }
 
         public void SubscribeToEvents()
@@ -63,6 +66,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
             detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;
             detailsDetailsFailureReasonValueLabel.style.color = ChartColors.Orange;
             detailsDetailsFailureReasonValueLabel.text = failureReason;
+
+            imageGallery.FolderPath = surgery.GetImagePath();
         }
     }
 }
