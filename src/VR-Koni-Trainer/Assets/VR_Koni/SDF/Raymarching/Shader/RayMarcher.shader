@@ -130,9 +130,9 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 return result;
             }
 
-            static const float MIN_HIT_DISTANCE = 0.0002;
+            static const float MIN_HIT_DISTANCE = 0.0001;
             static const KoniParams PRECOMPUTED_KONI_PARAMS = precomputeKoniParams(0.0285, 0.75, 0.00275, 0.0075);
-            static const SphereParams BOUNDING_SPHERE_PARAMS = {0.0285};
+            static const SphereParams BOUNDING_SPHERE_PARAMS = {0.029};
 
             // Vertex shader structures
             struct appdata {
@@ -539,7 +539,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 }
                 
                 [loop]
-                for (int i = 0; i < 48; i++) {
+                for (int i = 0; i < 64; i++) {
                     float3 p = ro + rd * t;
                     float2 d = map(p);
                     
