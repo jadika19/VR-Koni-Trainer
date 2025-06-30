@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using VR_Koni.GUI.HeightAdjustment;
 using VR_Koni.GUI.UI_Toolkit.MainMenu;
+using VR_Koni.UserData;
 
 namespace VR_Koni.GUI.Results
 {
@@ -27,7 +28,10 @@ namespace VR_Koni.GUI.Results
             backToMenuButton.onClick.AddListener(() => 
             {
                 GameManager.Instance.RestartOperation();
-                ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
+                if (DataManager.Instance.CurrentUser.IsGuest())
+                    ApplicationManager.SwitchToMainMenu();
+                else
+                    ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
             });
         }
 
