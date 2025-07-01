@@ -13,6 +13,17 @@
 ### 2025-07-09 - Final Presentaions
 ### 2025-07-03 - Würzburg 
 
+### 2025-07-02 - dress rehearsal for Würzburg
+- 10:15 Arrival
+- 10:20 Standup
+- 10:30 2D/3D slit in parallel Ute talks to selected people
+    - 2D/3D: talk about workflow of next semester and what should be documented
+- 10:50 dress rehearsal Würzburg (Ben Joel)
+    - go trough plan
+    - simulate situation with questions from the audience
+- 12:50 Free Work - work on open bugs, fine tuning and documentation
+- 13:25 Outro
+
 ### 2025-06-25
 - 10:15 Arrival
 - 10:20 Standup
