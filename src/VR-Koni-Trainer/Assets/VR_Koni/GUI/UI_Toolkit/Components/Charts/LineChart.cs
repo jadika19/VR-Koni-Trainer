@@ -230,28 +230,93 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         {
             if (dataSets.Count == 0) return;
             
-            // Get the min value for x
+            // round down for min value
             float minX = dataSets.SelectMany(data => data.Points).Min(point => point.x);
-            // With that min value, round from float to int.
-            // If the value is not 0 but smaller than +0.5 or -0.5 it returns -1 or +1 (the opposite)
-            // Example for clarification: 0.4 -> 0, -0.4 -> 0, 0.0 -> 0, 2.1 -> 2, -2.7 -> -2...
-            int minXValue = minX == 0 ? 0 : (minX > 0 ? 1 : -1) * (int)Math.Truncate(Math.Abs(minX));
+            int minXValue = (int)Math.Floor(minX);
             chartGeometry.RangeX.Min = RoundToNextSignificant(minXValue, -1);
             
-            // Same as for the min value, with the exception that we round up 
-            // Also recognize that instead of truncate ceiling is used
-            // Example for clarification: 0.4 -> 1, -0.4 -> -1, 0.0 -> 0, 2.1 -> 2, -2.7 -> -3...
+            // round up for max value
             float maxX = dataSets.SelectMany(data => data.Points).Max(point => point.x);
-            int maxXValue = maxX == 0 ? 1 : (maxX > 0 ? 1 : -1) * (int)Math.Ceiling(Math.Abs(maxX));
+            int maxXValue = (int)Math.Ceiling(maxX);
             chartGeometry.RangeX.Max = RoundToNextSignificant(maxXValue,  1);
             
             float minY = dataSets.SelectMany(data => data.Points).Min(point => point.y);
-            int minYValue = minY == 0 ? 1 : (minY > 0 ? 1 : -1) * (int)Math.Truncate(Math.Abs(minY));
+            int minYValue = (int)Math.Floor(minY);
             chartGeometry.RangeY.Min = RoundToNextSignificant(minYValue, -1);
             
             float maxY = dataSets.SelectMany(data => data.Points).Max(point => point.y);
-            int maxYValue = maxY == 0 ? 1 : (maxY > 0 ? 1 : -1) * (int)Math.Ceiling(Math.Abs(maxY));
+            int maxYValue = (int)Math.Ceiling(maxY);
             chartGeometry.RangeY.Max = RoundToNextSignificant(maxYValue,  1);
+            
+            int xMin = (int)chartGeometry.RangeX.Min;
+            int xMax = (int)chartGeometry.RangeX.Max;
+            int yMin = (int)chartGeometry.RangeY.Min;
+            int yMax = (int)chartGeometry.RangeY.Max;
+            
+            // min and max are not allowed to have the same value, otherwise the chart is not displayed
+            if (xMin == xMax)
+            {
+                chartGeometry.RangeX.Max = RoundToNextSignificant(maxXValue+1,  1);
+            }
+            if (yMin == yMax)
+            {
+                chartGeometry.RangeY.Max = RoundToNextSignificant(maxYValue+1,  1);
+            }
+            
+            // calc line chart origin, the range from min to max from x and y need to have a number in common
+            // check if there already is an origin
+            if ((xMin > yMax) || (yMin > xMax)) return;
+            
+            // the number ranges from x and y can be in two different arears, leading to 4 cases
+            
+            // both ranges are only positive
+            if (xMin >= 0 && yMin >= 0)
+            {
+                if (xMin < yMin)
+                {
+                    chartGeometry.RangeY.Min = chartGeometry.RangeX.Min;
+                }
+                else
+                {
+                    chartGeometry.RangeX.Min = chartGeometry.RangeY.Min;
+                }
+            }
+            // the x range is negative and the y range is positive
+            if (xMax <= 0 && yMin >= 0)
+            {
+                if (Math.Abs(xMax) < yMin)
+                {
+                    chartGeometry.RangeY.Min = chartGeometry.RangeX.Max;
+                }
+                else
+                {
+                    chartGeometry.RangeX.Max = chartGeometry.RangeY.Min;
+                }
+            }
+            // the x range is positive and the y rage is negative
+            if (xMin >= 0 && yMax <= 0)
+            {
+                if (xMin < Math.Abs(yMax))
+                {
+                    chartGeometry.RangeY.Max = chartGeometry.RangeX.Min;
+                }
+                else
+                {
+                    chartGeometry.RangeX.Min = chartGeometry.RangeY.Max;
+                }
+            }
+            // the x range is negative and the y range is negative
+            if (xMax <= 0 && yMax <= 0)
+            {
+                if (Math.Abs(xMax) < Math.Abs(yMax))
+                {
+                    chartGeometry.RangeY.Max = chartGeometry.RangeX.Max;
+                }
+                else
+                {
+                    chartGeometry.RangeX.Max = chartGeometry.RangeY.Max;
+                }
+            }
         }
 
         /// <summary>
@@ -295,7 +360,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         /// <returns></returns>
         public static int RoundToNextSignificant(int value, int direction)
         {
-            const int MULTIPLE_OF = 5;
+            const int MULTIPLE_OF = 1;
             if (value % MULTIPLE_OF == 0)
                 return value;
 

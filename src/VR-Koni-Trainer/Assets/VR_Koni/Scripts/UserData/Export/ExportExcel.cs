@@ -246,7 +246,14 @@ namespace VR_Koni.UserData.Export
             const int firstGraphRow = 23;
             const int rowsPerSurgery = 40;
 
-            int surgeryIndex = surgeries.FindIndex(s => s.Id == surgery.Id);
+            int surgeryIndex = 0;      
+            foreach (Surgery t in surgeries)
+            {
+                if (t.Username != surgery.Username) continue;
+                if (t.Id == surgery.Id)
+                    break;
+                surgeryIndex++;
+            }
             int targetRow = firstGraphRow + rowsPerSurgery * surgeryIndex;
             string graphLink = $"#{graphName}!A{targetRow}";
             
