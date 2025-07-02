@@ -59,7 +59,7 @@
 
 #GuideImageContainer {
     flex-grow: 1;
-    background-image: url("project://database/Assets/VR_Koni/GUI/UI_Toolkit/MainMenu/Images/Controller_Scematic_beschriftet_PNG_transparent.png");
+    background-image: url("project://database/Assets/VR_Koni/OperationRoom/Materials/ControllerCanvas/ValveIndexController.png");
 }
 
 #HomeViewDescriptionText {
