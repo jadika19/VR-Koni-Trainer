@@ -11,8 +11,12 @@ namespace VR_Koni.OperationRoom
     {
         private GameManager gameManager;
         private bool isFailureCheckActive = true;
+        
         // in millimeters
         private readonly float depthBuffer = 1f;
+        // TODO: change the maxDepth to a more suitable value
+        private float maxDepth = 6.5f;
+        
         [SerializeField] private SDFSling sdfSling;
 
         private float contactTimer;
@@ -120,6 +124,24 @@ namespace VR_Koni.OperationRoom
             HandleContactTimer();
             CheckWireCollisions();
             CheckPlasticCollisions();
+            CheckSlingDepth();
+        }
+        
+        /// <summary>
+        /// Checks if the tool is too deep inside the cervix.
+        /// </summary>
+        /// <remarks>
+        /// This method verifies the depth of the tool (in millimeters) while it is inside and recording.
+        /// If the depth exceeds the maximum allowed depth (`maxDepth`), it triggers a failure condition
+        /// by adding the `TOOL_TOO_DEEP` lose criteria to the game manager.
+        /// </remarks>
+        private void CheckSlingDepth()
+        {
+            if (!sdfSling.IsInside || !sdfSling.IsRecording) return;
+
+            float depth = sdfSling.CurrentDepth * -1000f;
+            if (depth > maxDepth)
+                gameManager.AddLoseCriteria(LoseCriteria.TOOL_TOO_DEEP);
         }
 
         private void HandleContactTimer()
@@ -168,9 +190,7 @@ namespace VR_Koni.OperationRoom
         private void CheckInsideStateChanged(bool isInside)
         {
             if (!isInside)
-            {
                 ResetTimer();
-            }
         }
 
         /// <summary>
