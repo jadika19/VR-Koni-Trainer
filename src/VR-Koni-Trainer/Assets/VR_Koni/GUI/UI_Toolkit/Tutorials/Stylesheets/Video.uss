@@ -4,10 +4,7 @@
     align-self: center;
     margin-top: 10px;
     margin-bottom: 10px;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    border-bottom-right-radius: 15px;
-    border-bottom-left-radius: 15px;
+    border-radius: 15px;
 }
 
 .video-image {
@@ -20,8 +17,5 @@
     flex-shrink: 1;
     flex-grow: 0;
     object-fit: cover;
-    border-top-left-radius: 26px;
-    border-top-right-radius: 26px;
-    border-bottom-right-radius: 26px;
-    border-bottom-left-radius: 26px;
+    border-radius: 26px;
 }

@@ -1,9 +1,6 @@
 .content-container {
     height: auto;
-    padding-top: 20px;
-    padding-right: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
+    padding: 20px;
     align-self: stretch;
 }
 
@@ -46,14 +43,8 @@
     flex-grow: 0;
     flex-shrink: 0;
     height: 10%;
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 10px;
-    padding-left: 10px;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
-    border-bottom-right-radius: 12px;
-    border-bottom-left-radius: 12px;
+    padding: 10px;
+    border-radius: 12px;
 }
 .lesson__bottom-panel__prev {
     display: none;

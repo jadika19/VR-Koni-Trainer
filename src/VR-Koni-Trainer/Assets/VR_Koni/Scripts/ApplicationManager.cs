@@ -44,9 +44,6 @@ namespace VR_Koni
             instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
         }
 
-        public static void SwitchToTutorials() =>
-            instance.StartCoroutine(SceneHelper.LoadScene("UI_Tutorials", LoadSceneMode.Single));
-
         public static void SwitchToVROperation()
         {
             instance.StartCoroutine(LoadScenes());

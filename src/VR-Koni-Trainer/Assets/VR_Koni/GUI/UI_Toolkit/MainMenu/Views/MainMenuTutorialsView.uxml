@@ -1,6 +1,28 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="../Views/MainMenuViewsStyle.uss" />
-    <ui:VisualElement name="TutorialContent" class="panel-background main-menu-panel">
-        <ui:Button text="Starte Tutorial-Modus" name="OpenTutorialsScreenButton" class="button button-blue"/>
+
+    <ui:Template name="StartInVRView" src="./TutorialsViews/TutorialsStartInVRView.uxml" />
+    <ui:Template name="SimulationView" src="./TutorialsViews/TutorialsSimulationView.uxml" />
+    <ui:Template name="StatisticsView" src="./TutorialsViews/TutorialsStatisticsView.uxml" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss" />
+
+    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+        <ui:VisualElement class="statistics-toggle-button-group-container">
+            <ui:ToggleButtonGroup name="TutorialToggleButtonGroup" >
+                <ui:Button text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true"
+                           name="StartInVRButton" class="button title">
+                </ui:Button>
+                <!--<ui:Button text="Simulation" parse-escape-sequences="true" display-tooltip-when-elided="true"
+                           name="SimulationButton" class="button title">
+                </ui:Button>-->
+                <!--<ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true"
+                           name="StatisticsButton" class="button title">
+                </ui:Button>-->
+            </ui:ToggleButtonGroup>
+        </ui:VisualElement>
+        <ui:Instance template="StartInVRView" name="StartInVRView" class="navtree__navbar__mainpanel__startvr" />
+        <ui:Instance template="SimulationView" name="SimulationView" class="navtree__navbar__mainpanel__instance" />
+        <ui:Instance template="StatisticsView" name="StatisticsView" class="navtree__navbar__mainpanel__instance" />
     </ui:VisualElement>
 </ui:UXML>

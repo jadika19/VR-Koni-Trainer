@@ -5,13 +5,11 @@
 
 .content__card {
     flex-grow: 1;
-    height: auto; 
-    padding-top: 20px;
-    padding-right: 20px;
-    padding-bottom: 20px;
-    padding-left: 20px;
+    height: auto;
+    padding: 20px;
+    border-radius: 26px;
+    background-color: rgb(65, 65, 65); /* overridden bc idiots use #Content elsewhere; is inline now*/
 }
-
 
 .card {
     background-color: rgb(31, 31, 31);
