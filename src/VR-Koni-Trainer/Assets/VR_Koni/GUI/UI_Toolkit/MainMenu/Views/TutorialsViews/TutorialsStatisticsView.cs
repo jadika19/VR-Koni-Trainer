@@ -3,7 +3,7 @@ using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.TutorialViews
+namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.TutorialsViews
 {
     public class TutorialsStatisticsView : ITutorialsView
     {
