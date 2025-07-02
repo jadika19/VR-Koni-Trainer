@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni;
 using VR_Koni.GUI;
+using VR_Koni.GUI.UI_Toolkit.MainMenu;
 
 public class StartInVRLessonsManager : MonoBehaviour
 {
@@ -146,7 +147,7 @@ public class StartInVRLessonsManager : MonoBehaviour
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        ApplicationManager.SwitchToTutorials();
+        ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Tutorials);
     }
 
     private void ShowCurrentLesson()
@@ -181,7 +182,7 @@ public class StartInVRLessonsManager : MonoBehaviour
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        ApplicationManager.SwitchToTutorials();
+        ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Tutorials);
     }
 
     private Button InitialiseButton(string buttonName, EventCallback<ClickEvent> callback)

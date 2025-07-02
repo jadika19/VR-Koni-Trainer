@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="Lessons" src="./StatisticsView/StatisticsLessons.uxml" />
+    <ui:Template name="LearningObjectives" src="./StatisticsView/StatisticsLearningObjectives.uxml" />
+    <Style src="../../../Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss" />
+    <ui:VisualElement name="StatisticsView" class="mainpanel-template">
+        <ui:VisualElement name="LessonsTabContentTemplate__TabBar" class="tab-bar" >
+            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="tab-bar-item" />
+            <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LearningObjectivesButton" class="button-tabbar tab-bar-item" />
+        </ui:VisualElement>
+        <ui:VisualElement name="TabContent" class="tab-content mainpanel__tab-content">
+            <ui:Instance template="Lessons" name="Lessons" />
+            <ui:Instance template="LearningObjectives" name="LearningObjectives" class="mainpanel__tab-content__template"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using VR_Koni;
 using VR_Koni.GUI;
 using VR_Koni.GUI.UI_Toolkit.Helper;
+using VR_Koni.GUI.UI_Toolkit.MainMenu;
 
 public class StatisticsLessonsManager : MonoBehaviour
 {
@@ -107,13 +108,13 @@ public class StatisticsLessonsManager : MonoBehaviour
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        ApplicationManager.SwitchToTutorials();
+        ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Tutorials);
     }
 
     private void OnEndTutorialButtonClick(ClickEvent evt)
     {
         string currentSceneName = SceneManager.GetActiveScene().name;
         PlayerPrefs.SetString("PreviousScene", currentSceneName);
-        ApplicationManager.SwitchToTutorials();
+        ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Tutorials);
     }
 }
