@@ -11,6 +11,15 @@
 
 
 ### 2025-07-09 - Final Presentaions
+- Schedule:
+    - 10:15 Arrival
+    - 10:20 Presentation
+    - 11:40 Free Work with a focus on documentation / Ute talks to each person about the grade
+        - documenting in Wiki
+        - creating issues for next semester
+    - 13:25 Outro
+
+
 ### 2025-07-03 - Würzburg 
 
 ### 2025-07-02 - dress rehearsal for Würzburg
