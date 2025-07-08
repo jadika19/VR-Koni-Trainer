@@ -503,35 +503,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55076280444784640
-    m_Localized: Tool was too deep
+    m_Localized: Loop cut too deep
     m_Metadata:
       m_Items: []
   - m_Id: 55076444345602048
-    m_Localized: Tool handle was in contact with the cervix
+    m_Localized: Loop handle was in contact with the cervix
     m_Metadata:
       m_Items: []
   - m_Id: 55076636792852480
-    m_Localized: Tool was turned on inside the cervix
+    m_Localized: Loop was turned on inside the cervix
     m_Metadata:
       m_Items: []
   - m_Id: 55077004629118976
-    m_Localized: Tool was still inside the cervix when it turned off
+    m_Localized: Loop was still inside the cervix when it turned off
     m_Metadata:
       m_Items: []
   - m_Id: 55077404333707264
-    m_Localized: Tool was dropped inside the cervix
+    m_Localized: Loop was dropped inside the cervix
     m_Metadata:
       m_Items: []
   - m_Id: 55077573993304064
-    m_Localized: Tool was in contact with the vagina while active
+    m_Localized: Cutting wire was in contact with the vagina while active
     m_Metadata:
       m_Items: []
   - m_Id: 56555828748513280
-    m_Localized: Tool was dropped while active
+    m_Localized: Loop was dropped while active
     m_Metadata:
       m_Items: []
   - m_Id: 57414874228056064
-    m_Localized: Wire hits wrong object
+    m_Localized: Cutting wire hit wrong object
     m_Metadata:
       m_Items: []
   - m_Id: 67784653925244928
