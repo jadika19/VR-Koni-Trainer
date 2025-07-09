@@ -509,36 +509,36 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55076280444784640
-    m_Localized: Werkzeug war zu tief
+    m_Localized: Schlinge hat zu tief geschnitten
     m_Metadata:
       m_Items: []
   - m_Id: 55076444345602048
-    m_Localized: Werkzeuggriff hatte Kontakt mit dem Muttermund
+    m_Localized: Handgriff der Schlinge hatte Kontakt mit dem Muttermund
     m_Metadata:
       m_Items: []
   - m_Id: 55076636792852480
-    m_Localized: Werkzeug wurde innerhalb des Muttermundes angeschaltet
+    m_Localized: Schlinge wurde innerhalb des Muttermundes eingeschaltet
     m_Metadata:
       m_Items: []
   - m_Id: 55077004629118976
-    m_Localized: "Werkzeug war noch innerhalb des Muttermundes, w\xE4hrend es ausgeschaltet
-      wurde"
+    m_Localized: Schlinge war noch innerhalb des Muttermundes, als sie ausgeschaltet
+      wurde
     m_Metadata:
       m_Items: []
   - m_Id: 55077404333707264
-    m_Localized: Werkzeug wurde innerhalb des Muttermundes fallengelassen
+    m_Localized: Schlinge wurde innerhalb des Muttermundes fallengelassen
     m_Metadata:
       m_Items: []
   - m_Id: 55077573993304064
-    m_Localized: Aktives Werkzeug hatte Kontakt mit der Vagina
+    m_Localized: Aktiver Schlingendraht hatte Kontakt mit der Vagina
     m_Metadata:
       m_Items: []
   - m_Id: 56555828748513280
-    m_Localized: "Werkzeug wurde fallen gelassen, w\xE4hrend es aktiv war"
+    m_Localized: "Schlinge wurde fallen gelassen, w\xE4hrend sie aktiv war"
     m_Metadata:
       m_Items: []
   - m_Id: 57414874228056064
-    m_Localized: Draht trifft auf falsches Objekt
+    m_Localized: Schlingendraht hat das falsche Objekt getroffen
     m_Metadata:
       m_Items: []
   - m_Id: 67784653925244928
