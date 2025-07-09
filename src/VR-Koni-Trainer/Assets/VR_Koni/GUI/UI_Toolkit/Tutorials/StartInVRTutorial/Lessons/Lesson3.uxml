@@ -1,37 +1,75 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
     <ui:VisualElement name="Lesson3" class="content-container lesson" >
-        <ui:Label tabindex="-1" text="Lektion 3" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-        <ui:Label tabindex="-1" text="Anpassung des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="lesson__title"  />
+        <ui:Label tabindex="-1" text="Lektion 3" parse-escape-sequences="true" 
+                  display-tooltip-when-elided="true">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Tutorials" entry="Lesson3"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label tabindex="-1" text="Anpassung des Headsets" parse-escape-sequences="true" display-tooltip-when-elided="true" class="lesson__title">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson3Title"/>
+            </Bindings>
+        </ui:Label>
+        
         <ui:VisualElement name="Task1" class="">
             <ui:VisualElement name="video-container" class="video-container video-lesson3-1" >
                 <ui:Image name="videoImage" class="video-image video-lesson3-1" />
             </ui:VisualElement>
-            <ui:Label tabindex="-1"  text="Drehen Sie den Einstellknopf des Headsets im Uhrzeigersinn, um das Headset festzuziehen. Es sollte dennoch bequem sitzen." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label" />
+            <ui:Label tabindex="-1"  text="Drehen Sie den Einstellknopf des Headsets im Uhrzeigersinn, um das Headset festzuziehen. Es sollte dennoch bequem sitzen."
+                      parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson3Task1"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="Task2" class="lesson__task_none">
             <ui:VisualElement name="video-container" class="video-container video-lesson3-2" >
                 <ui:Image name="videoImage" class="video-image video-lesson3-2"  />
             </ui:VisualElement>
-            <ui:Label tabindex="-1"  text="Ziehen Sie den oberen Klettverschluss fest, damit das Gewicht des Headsets auf Ihrem Kopf lastet." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label" />
+            <ui:Label tabindex="-1"  text="Ziehen Sie den oberen Klettverschluss fest, damit das Gewicht des Headsets auf Ihrem Kopf lastet." 
+                      parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson3Task2"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="Task3" class="lesson__task_none">
             <ui:VisualElement name="video-container" class="video-container video-lesson3-3" >
                 <ui:Image name="videoImage" class="video-image video-lesson3-3"  />
             </ui:VisualElement>
-            <ui:Label tabindex="-1"  text="Drücken und drehen Sie den Kopf an der rechten Außenseite der Brille im Uhrzeigersinn, um die Linsen näher an Ihre Augen zu bringen. Dies sorgt für ein größeres Sichtfeld. Wenn die Linsen zu nah beieinander liegen oder Sie zusätzlich Platz für eine Brille benötigen, drehen Sie den Knopf gegen den Uhrzeigersinn. Passen Sie auf, dass Ihre Brille nicht die Innenseite der VR-Brille zerkratzt." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label" />
+            <ui:Label tabindex="-1"  text="Drücken und drehen Sie den Kopf an der rechten Außenseite der Brille im Uhrzeigersinn, um die Linsen näher an Ihre Augen zu bringen. 
+            Dies sorgt für ein größeres Sichtfeld. Wenn die Linsen zu nah beieinander liegen oder Sie zusätzlich Platz für eine Brille benötigen, drehen Sie den Knopf gegen den Uhrzeigersinn. 
+            Passen Sie auf, dass Ihre Brille nicht die Innenseite der VR-Brille zerkratzt." 
+                      parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson3Task3"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="Task4" class="lesson__task_none">
             <ui:VisualElement name="video-container" class="video-container video-lesson3-4" >
                 <ui:Image name="videoImage" class="video-image video-lesson3-1"  />
             </ui:VisualElement>
-            <ui:Label tabindex="-1"  text="Experimentieren Sie mit dem Schieberegler, welcher sich rechts auf der Unterseite der Brille befindet, bis Sie möglichst scharf sehen können." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label" />
+            <ui:Label tabindex="-1"  text="Experimentieren Sie mit dem Schieberegler, welcher sich rechts auf der Unterseite der Brille befindet, bis Sie möglichst scharf sehen können."
+                      parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson3Task4"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="Task5" class="lesson__task_none">
             <ui:VisualElement name="video-container" class="video-container video-lesson3-5" >
                 <ui:Image name="videoImage" class="video-image video-lesson3-2"  />
             </ui:VisualElement>
-            <ui:Label tabindex="-1"  text="Verschieben Sie die Lautsprecher, sodass sie über der Mitte Ihrer Ohren schweben." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label" />
+            <ui:Label tabindex="-1"  text="Verschieben Sie die Lautsprecher, sodass sie über der Mitte Ihrer Ohren schweben." 
+                      parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson3Task5"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

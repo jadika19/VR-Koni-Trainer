@@ -1,4 +1,5 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="../../Stylesheets/KoniTutorialsRuntimeTheme.tss" />
     <ui:VisualElement name="Lessons">
         <ui:VisualElement name="Lessons" >
@@ -6,32 +7,82 @@
                 <ui:VisualElement name="Content" class="content__card" style="background-color: rgb(65, 65, 65);">
                     <ui:VisualElement name="Lesson1" class="card" >
                         <ui:VisualElement name="Description" class="card__description">
-                            <ui:Label tabindex="-1" text="1. Umschauen und zurechtfinden" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title" />
-                            <ui:Label tabindex="-1" text="Hier üben Sie das Orientieren und Bewegen in VR. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text"  />
+                            <ui:Label tabindex="-1" text="1. Umschauen und zurechtfinden" parse-escape-sequences="true" 
+                                      display-tooltip-when-elided="true" name="Title" class="card__title">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson1Title"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:Label tabindex="-1" text="Hier üben Sie das Orientieren und Bewegen in VR. " parse-escape-sequences="true" 
+                                      display-tooltip-when-elided="true" name="Body" class="card__text">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson1Body"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="Lesson2" class="card" >
                         <ui:VisualElement name="Description" class="card__description">
-                            <ui:Label tabindex="-1" text="2. Handhabung der Schlinge" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title" />
-                            <ui:Label tabindex="-1" text="Hier lernen Sie die Funktionsweise der Schlinge, die in der Simulation der Operation verwendet wird." parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text" />
+                            <ui:Label tabindex="-1" text="2. Handhabung der Schlinge" parse-escape-sequences="true" 
+                                      display-tooltip-when-elided="true" name="Title" class="card__title">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson2Title"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:Label tabindex="-1" text="Hier lernen Sie die Funktionsweise der Schlinge, die in der Simulation der Operation verwendet wird." 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson2Body"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="Lesson3" class="card" >
                         <ui:VisualElement name="Description" class="card__description">
-                            <ui:Label tabindex="-1" text="3. Höhenverstellbarkeit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title" />
-                            <ui:Label tabindex="-1" text="Hier lernen Sie den Umgang mit der Höhenverstellung für Sie und den Operationsstuhl." parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text" />
+                            <ui:Label tabindex="-1" text="3. Höhenverstellbarkeit" 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson3Title"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:Label tabindex="-1" text="Hier lernen Sie den Umgang mit der Höhenverstellung für Sie und den Operationsstuhl." 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson3Body"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="Lesson4" class="card" >
                         <ui:VisualElement name="Description" class="card__description">
-                            <ui:Label tabindex="-1" text="4. Greifen und Tiefenwahrnehmung in VR" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title" />
-                            <ui:Label tabindex="-1" text="Hier üben Sie mit der Tiefenwahrnehmung in VR und dem Blick durch das Vergrößerungsfenster zurechtzukommen. " parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text" />
+                            <ui:Label tabindex="-1" text="4. Greifen und Tiefenwahrnehmung in VR" 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson4Title"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:Label tabindex="-1" text="Hier üben Sie mit der Tiefenwahrnehmung in VR und dem Blick durch das Vergrößerungsfenster zurechtzukommen." 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson4Body"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement name="Lesson5" class="card" >
                         <ui:VisualElement name="Description" sclass="card__description">
-                            <ui:Label tabindex="-1" text="5. Ablauf der Operation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title" />
-                            <ui:Label tabindex="-1" text="Hier wird ihnen der Ablauf einer Operation in der Simulation gezeigt." parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text" />
+                            <ui:Label tabindex="-1" text="5. Ablauf der Operation" 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="card__title">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson5Title"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:Label tabindex="-1" text="Hier wird ihnen der Ablauf einer Operation in der Simulation gezeigt." 
+                                      parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="card__text">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="Tutorials" entry="SimulationLesson5Body"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>

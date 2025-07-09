@@ -1,12 +1,21 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <ui:Template name="Lessons" src="./StartInVRView/StartInVRLessons.uxml" />
     <ui:Template name="LearningObjectives" src="./StartInVRView/StartInVRLearningObjectives.uxml" />
     <Style src="../../../Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss" />
     <ui:VisualElement name="TabBar" class="tab-bar">
         <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true"
-                   name="LessonsButton" class="tab-bar-item" />
+                   name="LessonsButton" class="tab-bar-item">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Tutorials" entry="TutorialLessons"/>
+            </Bindings>
+        </ui:Button>
         <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true"
-                   name="LearningObjectivesButton" class="tab-bar-item" />
+                   name="LearningObjectivesButton" class="tab-bar-item">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Tutorials" entry="TutorialLearningObjectives"/>
+            </Bindings>
+        </ui:Button>
     </ui:VisualElement>
     <ui:VisualElement name="TabContent" class="tab-content mainpanel__tab-content">
         <ui:Instance template="Lessons" name="Lessons" />

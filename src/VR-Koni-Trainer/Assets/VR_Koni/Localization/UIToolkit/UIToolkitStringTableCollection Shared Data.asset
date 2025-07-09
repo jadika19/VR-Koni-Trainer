@@ -519,6 +519,10 @@ MonoBehaviour:
     m_Key: MainMenuAdminViewExportPopupSuccsessButton
     m_Metadata:
       m_Items: []
+  - m_Id: 73995241889021952
+    m_Key: MainMenuScreenTutorialsButtonLabelText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
