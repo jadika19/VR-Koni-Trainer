@@ -12,12 +12,21 @@
             <ui:ToggleButtonGroup name="TutorialToggleButtonGroup" >
                 <ui:Button text="Start in VR" parse-escape-sequences="true" display-tooltip-when-elided="true"
                            name="StartInVRButton" class="button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Tutorials" entry="TutorialVRTitle"/>
+                    </Bindings>
                 </ui:Button>
                 <!--<ui:Button text="Simulation" parse-escape-sequences="true" display-tooltip-when-elided="true"
                            name="SimulationButton" class="button title">
-                </ui:Button>-->
-                <!--<ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true"
+                   <Bindings>
+                        <localize:LocalizedString property="text" table="Tutorials" entry="TutorialSimulationTitle"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button text="Statistiken" parse-escape-sequences="true" display-tooltip-when-elided="true"
                            name="StatisticsButton" class="button title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Tutorials" entry="TutorialStatisticsTitle"/>
+                    </Bindings>
                 </ui:Button>-->
             </ui:ToggleButtonGroup>
         </ui:VisualElement>

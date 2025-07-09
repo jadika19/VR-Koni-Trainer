@@ -27,7 +27,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             RootElement = rootElement;
             allViews = new ITutorialsView[]
             {
-                startInVRView, simulationView, statisticsView
+                startInVRView//, simulationView, statisticsView
             };
             
             foreach (ITutorialsView view in allViews)
@@ -40,7 +40,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             //statisticsButton = rootElement.Q<Button>("StatisticsButton");
             tutorialButtons = new []
             {
-                startInVRButton//, simulationButton//, statisticsButton
+                startInVRButton//, simulationButton, statisticsButton
             };
             
             LoadPreviousScene();

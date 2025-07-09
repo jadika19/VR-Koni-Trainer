@@ -1,7 +1,52 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="../../Stylesheets/KoniTutorialsRuntimeTheme.tss" />
     <ui:VisualElement name="LearningObjectives" class="tab-content-text text-container learningobjectivestabcontenttemplate" >
-        <ui:Label tabindex="-1" text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="tab-content-title title" />
-        <ui:Label tabindex="-1" text="Am Ende der Lektion werden Sie folgendes gelernt haben:&#10;- Sie haben geübt, wie Sie sich in VR umschauen und bewegen &#10;- Sie haben gelernt, wie die Schlinge für die Operation in der Simulation funktioniert &#10;- Sie haben gelernt, wie Sie Ihre Höhe und die Höhe des Operationsstuhls anpassen können &#10;- Sie haben geübt, wie Sie mit Objekten in VR interagieren können&#10;- Sie haben eine Durchführung der Simulation gesehen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Body" class="text-medium" />
+        <ui:Label tabindex="-1" text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Title" class="tab-content-title title">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Tutorials" entry="TutorialLearningObjectives"/>
+            </Bindings>
+        </ui:Label>
+        
+        <!-- Intro -->
+        <ui:Label name="ObjectivesIntro" class="text-medium">
+            <Bindings>
+                <localize:LocalizedString table="Tutorials" entry="TutorialObjectivesIntro" property="text"/>
+            </Bindings>
+        </ui:Label>
+
+        <!-- List of the Learning Objectives -->
+        <ui:VisualElement name="ObjectivesList" class="objective-list">
+
+            <ui:Label name="Objective1" class="text-small bullet">
+                <Bindings>
+                    <localize:LocalizedString table="Tutorials" entry="TutorialSimulationObjective1" property="text"/>
+                </Bindings>
+            </ui:Label>
+
+            <ui:Label name="Objective2" class="text-small bullet">
+                <Bindings>
+                    <localize:LocalizedString table="Tutorials" entry="TutorialSimulationObjective2" property="text"/>
+                </Bindings>
+            </ui:Label>
+
+            <ui:Label name="Objective3" class="text-small bullet">
+                <Bindings>
+                    <localize:LocalizedString table="Tutorials" entry="TutorialSimulationObjective3" property="text"/>
+                </Bindings>
+            </ui:Label>
+
+            <ui:Label name="Objective4" class="text-small bullet">
+                <Bindings>
+                    <localize:LocalizedString table="Tutorials" entry="TutorialSimulationObjective4" property="text"/>
+                </Bindings>
+            </ui:Label>
+
+            <ui:Label name="Objective5" class="text-small bullet">
+                <Bindings>
+                    <localize:LocalizedString table="Tutorials" entry="TutorialSimulationObjective5" property="text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

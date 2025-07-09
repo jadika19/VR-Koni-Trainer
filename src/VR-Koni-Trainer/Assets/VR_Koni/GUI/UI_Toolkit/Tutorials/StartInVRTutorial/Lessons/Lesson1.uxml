@@ -1,17 +1,36 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
     <ui:VisualElement name="Lesson1" class="content-container">
-        <ui:Label tabindex="-1" text="Lektion 1" parse-escape-sequences="true" display-tooltip-when-elided="true" />
-        <ui:Label tabindex="-1" text="VR-Ausrüstung vorbereiten" parse-escape-sequences="true" display-tooltip-when-elided="true" class="lesson__title" />
+        <ui:Label tabindex="-1" text="Lektion 1" parse-escape-sequences="true" 
+                  display-tooltip-when-elided="true">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="Lesson1"/>
+                </Bindings>
+        </ui:Label>
+        <ui:Label tabindex="-1" text="VR-Ausrüstung vorbereiten" parse-escape-sequences="true"
+                  display-tooltip-when-elided="true" class="lesson__title">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson1Title"/>
+                </Bindings>
+        </ui:Label>
+        
         <ui:VisualElement name="Task1" class="lesson__task_flex">
-            <ui:Label  tabindex="-1"  text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen ist." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label" />
+            <ui:Label  tabindex="-1"  text="Stellen Sie sicher, dass das VR-Headset an die Stromquelle angeschlossen ist."
+                       parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson1Task1"/>
+                </Bindings>
+            </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="Task2" class="lesson__task_none">
-            <ui:Label tabindex="-1" text="Bleiben Sie während der Simulation zwischen den beiden Sensoren (siehe Bild) des VR Setups. Stellen Sie sicher, dass dieser Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label"  />
+            <ui:Label tabindex="-1" text="Bleiben Sie während der Simulation zwischen den beiden Sensoren (siehe Bild) des VR Setups. Stellen Sie sicher, dass dieser Spielbereich sicher und frei von Hindernissen ist, um Unfälle zu vermeiden." 
+                      parse-escape-sequences="true" display-tooltip-when-elided="true" class="text-medium text-container text-background lesson__task__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Tutorials" entry="StartInVRLesson1Task2"/>
+                </Bindings>
+            </ui:Label>
             <ui:VisualElement name="ImageLesson1" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
-
-
-

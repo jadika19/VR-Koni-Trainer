@@ -41,6 +41,9 @@
                         <ui:VisualElement name="SettingsButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="TutorialsButton" text="Tutorials" display-tooltip-when-elided="true" class="button title sidebar-button">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenTutorialsButtonLabelText"/>
+                        </Bindings>
                         <ui:VisualElement name="TutorialsButtonIcon" class="sidebar-button-icon"/>
                     </ui:Button>
                     <ui:Button name="AdminButton" text="Admin" display-tooltip-when-elided="true" class="button title sidebar-button">

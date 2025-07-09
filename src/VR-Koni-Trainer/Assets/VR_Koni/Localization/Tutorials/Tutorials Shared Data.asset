@@ -1,0 +1,325 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Tutorials Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Tutorials
+  m_TableCollectionNameGuidString: 55011a925ba1b6148a40e15d5abb7939
+  m_Entries:
+  - m_Id: 1842777767936
+    m_Key: TutorialVRTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1988160733184
+    m_Key: TutorialSimulationTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2092548571136
+    m_Key: TutorialStatisticsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3671976656896
+    m_Key: TutorialLessons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3787265490944
+    m_Key: TutorialLearningObjectives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9019131248640
+    m_Key: TutorialObjectivesIntro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9232948477952
+    m_Key: TutorialSimulationObjective1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9410187182080
+    m_Key: TutorialSimulationObjective2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9644942376960
+    m_Key: TutorialSimulationObjective3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9824152403968
+    m_Key: TutorialSimulationObjective4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10010211729408
+    m_Key: TutorialSimulationObjective5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12086304129024
+    m_Key: TutorialStartInVRObjective1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12447664390144
+    m_Key: TutorialStartInVRObjective2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12588152602624
+    m_Key: TutorialStartInVRObjective3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13535415189504
+    m_Key: TutorialStatisticsObjective1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13581883883520
+    m_Key: TutorialStatisticsObjective2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14343095533568
+    m_Key: SimulationLesson1Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14724861083648
+    m_Key: SimulationLesson1Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15285253652480
+    m_Key: SimulationLesson2Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15344900849664
+    m_Key: SimulationLesson2Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15693124550656
+    m_Key: SimulationLesson3Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15763857293312
+    m_Key: SimulationLesson3Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16004966858752
+    m_Key: SimulationLesson4Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16009303769088
+    m_Key: SimulationLesson4Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16010885021696
+    m_Key: SimulationLesson5Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16011824545792
+    m_Key: SimulationLesson5Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19350020767744
+    m_Key: StartInVRLesson1Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19420074033152
+    m_Key: StartInVRLesson1Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19438419918848
+    m_Key: StartInVRLesson2Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19440324132864
+    m_Key: StartInVRLesson2Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19441871831040
+    m_Key: StartInVRLesson3Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19443377586176
+    m_Key: StartInVRLesson3Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19444891729920
+    m_Key: StartInVRLesson4Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19446233907200
+    m_Key: StartInVRLesson4Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19447693524992
+    m_Key: StartInVRLesson5Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19449186697216
+    m_Key: StartInVRLesson5Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20622845231104
+    m_Key: StartInVRLesson6Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20685621379072
+    m_Key: StartInVRLesson6Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23753125609472
+    m_Key: StatisticsLesson1Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23768380293120
+    m_Key: StatisticsLesson1Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23770380976128
+    m_Key: StatisticsLesson2Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23771710570496
+    m_Key: StatisticsLesson2Body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28720926375936
+    m_Key: Lesson1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28796906192896
+    m_Key: Lesson2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28889768083456
+    m_Key: Lesson3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28892754427904
+    m_Key: Lesson4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28894000136192
+    m_Key: Lesson5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28961557790720
+    m_Key: Lesson6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29120576438272
+    m_Key: StartInVRLesson1Task1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29286662488064
+    m_Key: StartInVRLesson1Task2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31809741864960
+    m_Key: PrevLessonButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31819267129344
+    m_Key: PrevTaskButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31822249279488
+    m_Key: NextLessonButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31825441144832
+    m_Key: NextTaskButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32371891847168
+    m_Key: EndTutorialButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32498748571648
+    m_Key: StatusLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32629778628608
+    m_Key: LessonsOverviewButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32894267244544
+    m_Key: StatusCompleted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34434830909440
+    m_Key: StartInVRLesson2Task1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34793741697024
+    m_Key: StartInVRLesson2Task2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35039611797504
+    m_Key: StartInVRLesson2Task3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36383215140864
+    m_Key: StartInVRLesson3Task1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36385282932736
+    m_Key: StartInVRLesson3Task2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36387019374592
+    m_Key: StartInVRLesson3Task3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36388395106304
+    m_Key: StartInVRLesson3Task4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36389661786112
+    m_Key: StartInVRLesson3Task5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38385408098304
+    m_Key: StartInVRLesson4Task1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38387542999040
+    m_Key: StartInVRLesson4Task2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38800233152512
+    m_Key: StartInVRLesson5Task1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38802074451968
+    m_Key: StartInVRLesson5Task2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38803500515328
+    m_Key: StartInVRLesson5Task3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39316237402112
+    m_Key: StartInVRLesson5Task4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39707519827968
+    m_Key: StartInVRLesson6Task1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39708413214720
+    m_Key: StartInVRLesson6Task2
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6006377129956343809
+  references:
+    version: 2
+    RefIds:
+    - rid: 6006377129956343809
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1751982249249
