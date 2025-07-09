@@ -39,8 +39,13 @@ namespace VR_Koni.UserData
         //Constructor for SurgeryWriteToDB
         public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria) 
         {
+            if (DataManager.Instance.CurrentUser != null)
+                Username = DataManager.Instance.CurrentUser.Username.Hashed;
+            else
+                Username = "Guest";
+
             Id = -1;
-            Username = DataManager.Instance.CurrentUser.Username.Hashed;
+            //Username = DataManager.Instance.CurrentUser.Username.Hashed;
             Timestamp = DateTime.Now;
             this.loseCriteria = loseCriteria;
             
@@ -264,7 +269,7 @@ namespace VR_Koni.UserData
         
         private float CalculateMainDirectionCoordinateForFrame(int frameIndex, List<SDFShapes.TransformData> frames)
         {
-            if (frames == null || frames.Count < 2)
+            if (frames == null || frames.Count == 0 || frameIndex < 0 || frameIndex >= frames.Count || frames.Count < 2)
                 return 0f;
 
             Vector3 entry = frames[0].position;
