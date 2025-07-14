@@ -565,6 +565,14 @@ MonoBehaviour:
     m_Localized: Tutorials
     m_Metadata:
       m_Items: []
+  - m_Id: 74283380874989568
+    m_Localized: Excel Export wurde abgebrochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74283533044338688
+    m_Localized: Abgebrochen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

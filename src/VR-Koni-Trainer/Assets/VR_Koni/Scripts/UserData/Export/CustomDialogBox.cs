@@ -59,7 +59,7 @@ namespace VR_Koni.UserData.Export
                         tcs.TrySetResult(null);
                     }
                 },
-                onCancel: () => tcs.TrySetResult(null),
+                onCancel: () => tcs.TrySetResult(""),
                 pickMode: FileBrowser.PickMode.Folders,
                 allowMultiSelection: false,
                 title: "Save: Choose a Save directory",

@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UserData;
@@ -24,6 +25,8 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         private LocalizedString popupRightButtonText;
         private LocalizedString popupSuccsessHeaderLocalized;
         private LocalizedString popupSuccsessBodyLocalized;
+        private LocalizedString popupCancelHeaderLocalized;
+        private LocalizedString popupCancelBodyLocalized;
         private LocalizedString popupSuccsessButtonLocalized;
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -64,6 +67,16 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
                 TableReference = "UIToolkitStringTableCollection",
                 TableEntryReference = "MainMenuAdminViewExportPopupSuccsessBody"
             };
+            popupCancelHeaderLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupCancelHeader"
+            };
+            popupCancelBodyLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewExportPopupCancelBody"
+            };
             popupSuccsessButtonLocalized = new LocalizedString
             {
                 TableReference = "UIToolkitStringTableCollection",
@@ -99,10 +112,24 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             );
         }
 
-        private void OnConfirmExport()
+        private async void OnConfirmExport()
         {
-            ExportExcel.InitializeExcelExport();
+            ExportExcel exportExcel = new ExportExcel();
+            bool exportSuccessful = await exportExcel.InitializeExcelExport();
 
+            if (!exportSuccessful)
+            {
+                PopupScreenManager.Instance.Show(
+                                                 headerLocalized: popupCancelHeaderLocalized,
+                                                 descriptionLocalized: popupCancelBodyLocalized,
+                                                 leftButtonTextLocalized: popupSuccsessButtonLocalized,
+                                                 actionLeft: () => { },
+                                                 headerFontSize: 40,
+                                                 descriptionFontSize: 22,
+                                                 leftButtonColor: PopupScreenManager.defaultRightButtonColor
+                                                );
+                return;
+            }
             PopupScreenManager.Instance.Show(
                 headerLocalized: popupSuccsessHeaderLocalized,
                 descriptionLocalized: popupSuccsessBodyLocalized,
