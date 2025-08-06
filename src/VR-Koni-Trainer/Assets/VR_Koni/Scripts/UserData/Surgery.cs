@@ -59,7 +59,7 @@ namespace VR_Koni.UserData
                                  //modified.velocity = GetVelocity();
                                  modified.velocity = CalculateVelocityForFrame(i, frameData);
                                  
-                                 Debug.Log($"Frame {i}: MainDirection: {modified.mainDirectionCoordinate}, Velocity: {modified.velocity}");
+                                 //Debug.Log($"Frame {i}: Depth: {modified.depth}, MainDirection: {modified.mainDirectionCoordinate}, Velocity: {modified.velocity}");
                                  
                                  return modified;
                              })

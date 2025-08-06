@@ -15,7 +15,7 @@ namespace VR_Koni.OperationRoom
         // in millimeters
         private readonly float depthBuffer = 1f;
         // TODO: change the maxDepth to a more suitable value
-        private float maxDepth = 6.5f;
+        private float maxDepth = 20.0f;
         
         [SerializeField] private SDFSling sdfSling;
 
