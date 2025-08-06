@@ -366,18 +366,55 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             float maxDepth = 0;
             foreach (Vector3 ellipsePoint in _bakedEllipsePoints)
             {
-                float depth = SampleKoni(position + (rotation * ellipsePoint));
-                
+                Vector3 startPoint = position + (rotation * ellipsePoint);
+                float depth = RaycastToSurfaceY(startPoint);
+        
                 //Color c = Color.cyan;
-                if (depth < .0f) {
+                if (depth < 0.0f) {
                     maxDepth = Mathf.Min(maxDepth, depth);
                     //c = Color.red;
                 }
-                
+        
                 //Debug.DrawRay(position, rotation * ellipsePoint, c);
                 //Debug.Log("Max Depth: " + maxDepth);
             }
             return maxDepth;
+        }
+        
+        private float RaycastToSurfaceY(Vector3 startPoint)
+        {
+            float maxSteps = 100f;
+            float surfaceDistance = 0.0001f;
+            float maxRayDistance = 0.4f; // Maximum distance to march, as a safety / sanity limit
+            
+            Vector3 rayDirection = -koniTransform.up; // +Y direction (visually) of the Cervix
+            Vector3 currentPoint = startPoint;
+            float totalDistance = 0f;
+    
+            for (int step = 0; step < maxSteps; step++)
+            {
+                float sdfDistance = SampleKoni(currentPoint);
+        
+                // If we're close enough to the surface, we've hit it
+                if (Mathf.Abs(sdfDistance) <= surfaceDistance)
+                {
+                    return totalDistance;
+                }
+        
+                // March forward by the SDF distance (sphere tracing)
+                float stepSize = sdfDistance;
+                currentPoint += rayDirection * stepSize;
+                totalDistance += stepSize;
+        
+                // Marched too far
+                if (totalDistance > maxRayDistance)
+                {
+                    break;
+                }
+            }
+    
+            // If we didn't hit the surface, return a large positive value (this should never happen in practice)
+            return float.MaxValue;
         }
         
         private void InterpolateBetweenFrames(SDFShapes.TransformData startFrame, SDFShapes.TransformData endFrame)
