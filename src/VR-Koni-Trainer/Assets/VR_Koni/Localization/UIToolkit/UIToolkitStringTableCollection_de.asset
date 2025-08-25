@@ -106,14 +106,6 @@ MonoBehaviour:
     m_Localized: Anmelden
     m_Metadata:
       m_Items: []
-  - m_Id: 7431011724075008
-    m_Localized: Als Gast fortfahren
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7432055745060864
-    m_Localized: Statistiken werden nur angemeldet gespeichert.
-    m_Metadata:
-      m_Items: []
   - m_Id: 7433111799504896
     m_Localized: Nicht registriert?
     m_Metadata:

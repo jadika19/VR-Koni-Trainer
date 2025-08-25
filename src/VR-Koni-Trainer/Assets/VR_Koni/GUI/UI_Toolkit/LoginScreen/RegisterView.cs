@@ -4,6 +4,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.UserData;
+using UnityEngine;
 
 namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 {
@@ -98,33 +99,17 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
             // Subscribe to locale change
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+            
+            // Enter-Key Handling
+            usernameTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            usernameTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
 
-            // usernameTextField.RegisterCallback<KeyDownEvent>(evt =>
-            // {
-            //     if (evt.keyCode == KeyCode.Tab)
-            //     {
-            //         evt.StopPropagation();
-            //         passwordTextField.Focus();
-            //     }
-            // });
+            passwordTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            passwordTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
 
-            // passwordTextField.RegisterCallback<KeyDownEvent>(evt =>
-            // {
-            //     if (evt.keyCode == KeyCode.Tab)
-            //     {
-            //         evt.StopPropagation();
-            //         passwordRepeatTextField.Focus();
-            //     }
-            // });
+            passwordRepeatTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            passwordRepeatTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
 
-            // passwordRepeatTextField.RegisterCallback<KeyDownEvent>(evt =>
-            // {
-            //     if (evt.keyCode == KeyCode.Tab)
-            //     {
-            //         evt.StopPropagation();
-            //         usernameTextField.Focus();
-            //     }
-            // });
         }
 
         public void UnsubscribeFromEvents()
@@ -148,13 +133,58 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
             // Subscribe to locale change
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            
+            usernameTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            usernameTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
+
+            passwordTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            passwordTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
+
+            passwordRepeatTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            passwordRepeatTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
+
         }
+        
+        private void OnSubmit(NavigationSubmitEvent evt)
+        {
+            HandleSubmit(evt.currentTarget);
+            evt.PreventDefault();
+            evt.StopImmediatePropagation();
+        }
+        
+        private void InputFieldOnEnterPressed(KeyDownEvent evt)
+        {
+            if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
+            {
+                HandleSubmit(evt.currentTarget);
+                evt.PreventDefault();
+                evt.StopImmediatePropagation();
+            }
+        }
+        
+        private void HandleSubmit(object target)
+        {
+            if (ReferenceEquals(target, usernameTextField))
+            {
+                passwordTextField.Focus();
+            }
+            else if (ReferenceEquals(target, passwordTextField))
+            {
+                passwordRepeatTextField.Focus();
+            }
+            else if (ReferenceEquals(target, passwordRepeatTextField))
+            {
+                Register();
+            }
+        }
+
 
         public void ResetViewSelections()
         {
             UpdatePlaceholders();
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
             passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, true);
+            usernameTextField.Focus();
         }
 
         /// <summary>

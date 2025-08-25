@@ -41,7 +41,6 @@ namespace VR_Koni.Debugging
 
         public TypeOfCut typeOfCut = TypeOfCut.DEFAULT;
         public float duration = 6f;
-        public bool useDebugUser = true;
         private readonly float timeStep = 60;
         private int currentStep;
         private Vector3[] path;
@@ -55,7 +54,7 @@ namespace VR_Koni.Debugging
 
         private void Start()
         {
-            LoginUser();
+            DataManager.Instance.LogInDebugUser();
             StartCoroutine(LoadScenes());
         }
 
@@ -389,13 +388,6 @@ namespace VR_Koni.Debugging
             startrotation = snareRigidbody.transform.rotation;
             startPoint = snareSnapStartPosition;
             
-        }
-        private void LoginUser()
-        {
-            if (useDebugUser)
-                DataManager.Instance.LogInDebugUser();
-            else
-                DataManager.Instance.LogInGuest();
         }
 
         private IEnumerator LoadScenes()

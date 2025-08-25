@@ -25,20 +25,6 @@
                                           entry="LoginViewLoginButtonLabelText" />
             </Bindings>
         </ui:Button>
-        <ui:Button name="GuestLoginButton" text="Als Gast fortfahren" focusable="false"
-                   class="button main-content-big-button title button-blue">
-            <Bindings>
-                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection"
-                                          entry="LoginViewGuestLoginButtonLabelText" />
-            </Bindings>
-        </ui:Button>
-        <ui:Label tabindex="-1" text="Statistiken werden nur angemeldet gespeichert." parse-escape-sequences="true"
-                  display-tooltip-when-elided="true" name="GuestButtonHint" class="button-hint">
-            <Bindings>
-                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection"
-                                          entry="LoginViewHintLabelText" />
-            </Bindings>
-        </ui:Label>
         <ui:VisualElement name="BottomContainerLogin" class="login_register__bottomcontainer">
             <ui:Label tabindex="-1" text="Not Registered yet?" parse-escape-sequences="true"
                       display-tooltip-when-elided="true" name="NotRegisteredLabel"

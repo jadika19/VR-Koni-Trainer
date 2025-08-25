@@ -13,7 +13,7 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
     {
         public VisualElement RootElement { get; private set; }
 
-        private Button loginButton, guestLoginButton, togglePasswordVisibilityButton;
+        private Button loginButton, togglePasswordVisibilityButton;
         private TextField usernameTextField, passwordTextField;
         private Label errorLabel;
         private Label linkToRegisterScreenLabel;
@@ -75,7 +75,6 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             RootElement = rootElement;
 
             loginButton = rootElement.Q<Button>("LoginButton");
-            guestLoginButton = rootElement.Q<Button>("GuestLoginButton");
             usernameTextField = rootElement.Q<TextField>("UsernameTextField");
             passwordTextField = rootElement.Q<TextField>("PasswordTextField");
             errorLabel = rootElement.Q<Label>("ErrorLabel");
@@ -88,17 +87,18 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         public void SubscribeToEvents()
         {
             loginButton.clicked += Login;
-            guestLoginButton.clicked += GuestLogin;
             togglePasswordVisibilityButton.clicked += TogglePasswordVisibility;
 
             // Register focus events for placeholders.
             usernameTextField.RegisterCallback<FocusInEvent>(OnUsernameFocusIn);
             usernameTextField.RegisterCallback<FocusOutEvent>(OnUsernameFocusOut);
-            usernameTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
+            usernameTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            usernameTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
             passwordTextField.RegisterCallback<FocusInEvent>(OnPasswordFocusIn);
             passwordTextField.RegisterCallback<FocusOutEvent>(OnPasswordFocusOut);
-            passwordTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
-
+            passwordTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            passwordTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
+            
             // Register click event for label
             linkToRegisterScreenLabel.RegisterCallback<ClickEvent>(ShowRegisterScreen);
 
@@ -109,16 +109,17 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
         public void UnsubscribeFromEvents()
         {
             loginButton.clicked -= Login;
-            guestLoginButton.clicked -= GuestLogin;
             togglePasswordVisibilityButton.clicked -= TogglePasswordVisibility;
 
             // Unregister focus events for placeholders.
             usernameTextField.UnregisterCallback<FocusInEvent>(OnUsernameFocusIn);
             usernameTextField.UnregisterCallback<FocusOutEvent>(OnUsernameFocusOut);
-            usernameTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
+            usernameTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            usernameTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
             passwordTextField.UnregisterCallback<FocusInEvent>(OnPasswordFocusIn);
             passwordTextField.UnregisterCallback<FocusOutEvent>(OnPasswordFocusOut);
-            passwordTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed);
+            passwordTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
+            passwordTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
 
             // Unregister Click events for label
             linkToRegisterScreenLabel.UnregisterCallback<ClickEvent>(ShowRegisterScreen);
@@ -154,24 +155,6 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 
         private void TogglePasswordVisibility() =>
             passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
-
-        private void GuestLogin()
-        {
-            //TODO: Rework to get translation per key value pair
-            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderLocalized,
-                                             descriptionLocalized: popupDescriptionLocalized,
-                                             rightButtonTextLocalized: popupLeftButtonText,
-                                             actionRight: () =>
-                                             {
-                                                 LoginRegisterScreenManager.LoginScreenSelected?.Invoke(false);
-                                             },
-                                             leftButtonTextLocalized: popupRightButtonText,
-                                             actionLeft: () =>
-                                             {
-                                                 DataManager.Instance.LogInGuest();
-                                                 ApplicationManager.SwitchToMainMenu();
-                                             });
-        }
 
         private void Login()
         {
@@ -285,15 +268,35 @@ namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
             errorLabel.text = string.Empty;
             errorLabel.SetIsVisible(false);
         }
-
-        // Handles Enter key press in the login input field.
+        
+        private void OnSubmit(NavigationSubmitEvent evt)
+        {
+            HandleSubmit(evt.currentTarget);
+            evt.PreventDefault();
+            evt.StopImmediatePropagation();
+        }
+        
         private void InputFieldOnEnterPressed(KeyDownEvent evt)
         {
             if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
             {
-                Login();
-                evt.StopPropagation();
+                HandleSubmit(evt.currentTarget);
+                evt.PreventDefault();
+                evt.StopImmediatePropagation();
             }
         }
+
+        private void HandleSubmit(object target)
+        {
+            if (ReferenceEquals(target, usernameTextField))
+            {
+                passwordTextField.Focus();
+            }
+            else if (ReferenceEquals(target, passwordTextField))
+            {
+                Login();
+            }
+        }
+
     }
 }
