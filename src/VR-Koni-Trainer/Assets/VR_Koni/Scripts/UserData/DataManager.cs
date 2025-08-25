@@ -147,21 +147,12 @@ namespace VR_Koni.UserData
             return surgeryList;
         }
         
-        
-        public void LogInGuest()
-        {
-            CurrentUser = User.CreateGuest();
-            UpdatePreferencesInGame(CurrentUser?.Preferences);
-        }
-
-
         public void LogInDebugUser()
         {
             if (!LogInUser(DEBUG_USER_NAME, DEBUG_USER_NAME))
             {
                 CreateUser(DEBUG_USER_NAME, DEBUG_USER_NAME);
             }
-
 
             LogInUser(DEBUG_USER_NAME, DEBUG_USER_NAME);
         }
@@ -209,12 +200,12 @@ namespace VR_Koni.UserData
         }
         
         
-        public List<Surgery> GetAllSurgeries()
+        public List<Surgery> GetAllSurgeriesExceptAdmin()
         {
             List<Surgery> allSurgeries = new();
             using IDbConnection con = OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {Surgery.SQL_SELECT_HEADER} FROM surgery ORDER BY username;";
+            cmd.CommandText = $"SELECT {Surgery.SQL_SELECT_HEADER} FROM surgery WHERE username != '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918' ORDER BY username;";
             IDataReader result = cmd.ExecuteReader();
 
             while (result.Read())
@@ -227,16 +218,14 @@ namespace VR_Koni.UserData
 
         public void WriteSurgery(Surgery s)
         {
-            if (!CurrentUser.IsGuest()) {
-                using IDbConnection con = OpenConnection();
-                using IDbCommand cmd = con.CreateCommand();
-                cmd.CommandText = Surgery.SQLPostQuery();
-                AddParams(cmd, s.GetSqlParameters());
-                cmd.ExecuteNonQuery();
-                
-                cmd.CommandText = "SELECT last_insert_rowid();";
-                s.Id = Convert.ToInt32(cmd.ExecuteScalar()); //TODO find better way to pass id to surgery
-            }
+            using IDbConnection con = OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = Surgery.SQLPostQuery();
+            AddParams(cmd, s.GetSqlParameters());
+            cmd.ExecuteNonQuery();
+            
+            cmd.CommandText = "SELECT last_insert_rowid();";
+            s.Id = Convert.ToInt32(cmd.ExecuteScalar()); //TODO find better way to pass id to surgery
             
             CurrentUser.AddSurgery(s);
         }

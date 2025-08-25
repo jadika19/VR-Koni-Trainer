@@ -99,14 +99,6 @@ MonoBehaviour:
     m_Key: LoginViewLoginButtonLabelText
     m_Metadata:
       m_Items: []
-  - m_Id: 7431011724075008
-    m_Key: LoginViewGuestLoginButtonLabelText
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7432055745060864
-    m_Key: LoginViewHintLabelText
-    m_Metadata:
-      m_Items: []
   - m_Id: 7433111799504896
     m_Key: LoginViewNotRegisteredLabelText
     m_Metadata:

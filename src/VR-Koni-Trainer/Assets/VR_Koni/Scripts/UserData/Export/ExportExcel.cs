@@ -39,7 +39,7 @@ namespace VR_Koni.UserData.Export
             string fileName = $"KoniExport__{timestamp}.xlsx";
             string filePath = Path.Combine(targetDirectory, fileName);
 
-            List<Surgery> surgeries = DataManager.Instance.GetAllSurgeries();
+            List<Surgery> surgeries = DataManager.Instance.GetAllSurgeriesExceptAdmin();
             CreateExcelFileForAllUsers(surgeries, filePath);
             return true;
         }
