@@ -122,10 +122,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             }
             AudioListener.volume = volumeSlider.value;
 
-            if (DataManager.Instance.CurrentUser == null
-                || DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
+            if (DataManager.Instance.CurrentUser == null)
             {
-                Debug.Log("Failed to update DB. No User preference update for guests");
+                Debug.Log("Failed to update DB. User is null");
                 return;
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredVolume = AudioListener.volume;
@@ -142,10 +141,9 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             //CultureInfo.CurrentCulture = culture.Identifier.CultureInfo; //this line is dangerous sine changing current culture can break other parts of the application
             LocalizationSettings.SelectedLocale = culture;
 
-            if (DataManager.Instance.CurrentUser == null
-                || DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
+            if (DataManager.Instance.CurrentUser == null)
             {
-                Debug.Log("Failed to update DB. No User preference update for guests");
+                Debug.Log("Failed to update DB. No User preference update for " + DataManager.Instance.CurrentUser);
                 return;
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredLanguage = culture.Identifier.Code;
@@ -164,12 +162,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             // update the handedness in the user preferences
             DataManager.Instance.CurrentUser.Preferences.IsLeftHanded = isLeftHanded;
-
-            if (DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
-            {
-                Debug.Log("Failed to update DB. No User preference update for guests");
-                return;
-            }
             
             DataManager.Instance.WriteCurrentUserPreferences();
         }
@@ -194,12 +186,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
             }
 
             DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls = evt.newValue;
-
-            if (DataManager.Instance.CurrentUser.Privileges == User.UserPrivileges.Guest)
-            {
-                Debug.Log("Failed to update DB. No User preference update for guests");
-                return;
-            }
+            
 
             DataManager.Instance.WriteCurrentUserPreferences();
         }

@@ -41,8 +41,6 @@ namespace VR_Koni.UserData
         {
             if (DataManager.Instance.CurrentUser != null)
                 Username = DataManager.Instance.CurrentUser.Username.Hashed;
-            else
-                Username = "Guest";
 
             Id = -1;
             //Username = DataManager.Instance.CurrentUser.Username.Hashed;

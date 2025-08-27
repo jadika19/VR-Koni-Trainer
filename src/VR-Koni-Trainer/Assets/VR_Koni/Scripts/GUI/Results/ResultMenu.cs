@@ -28,10 +28,7 @@ namespace VR_Koni.GUI.Results
             backToMenuButton.onClick.AddListener(() => 
             {
                 GameManager.Instance.RestartOperation();
-                if (DataManager.Instance.CurrentUser.IsGuest())
-                    ApplicationManager.SwitchToMainMenu();
-                else
-                    ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
+                ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
             });
         }
 

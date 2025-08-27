@@ -11,7 +11,6 @@ namespace VR_Koni.UserData
     {
         public enum UserPrivileges
         {
-            Guest,
             Participant,
             Admin,
         }
@@ -41,26 +40,15 @@ namespace VR_Koni.UserData
         }
 
         /// <summary>
-        /// <c>Guest</c> creates a new User with Guest-role.
-        /// </summary>
-        public static User CreateGuest() {
-            return new User("Guest", UserPrivileges.Guest);
-        }
-
-        /// <summary>
         /// <c>AddSurgery</c> adds a new Surgery to the surgeries of the User.
         /// </summary>
         public void AddSurgery(Surgery surgery)
         {
-            if (Privileges != UserPrivileges.Guest)
-            {
-                surgery.Username = Username.ToString();
-                Surgeries.Add(surgery);
-            }
+            if (Privileges == UserPrivileges.Admin) return;
+            surgery.Username = Username.ToString();
+            Surgeries.Add(surgery);
         }
-
-        public bool IsGuest() => Privileges == UserPrivileges.Guest;
-
+        
         public bool IsAdmin() => Privileges == UserPrivileges.Admin;
 
         public bool IsUser() => Privileges == UserPrivileges.Participant;
