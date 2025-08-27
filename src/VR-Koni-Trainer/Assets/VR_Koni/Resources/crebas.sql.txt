@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS surgery;
 CREATE TABLE IF NOT EXISTS user (
     username            VARCHAR(256)    PRIMARY KEY,
     password            VARCHAR(256)    NOT NULL,
-    privilege           INTEGER         DEFAULT 0, -- 0: guest / 1: user / 2: admin
+    privilege           INTEGER         DEFAULT 0, -- 0: user / 1: admin
     tutorial_progress   Integer         DEFAULT 0 
 );
 

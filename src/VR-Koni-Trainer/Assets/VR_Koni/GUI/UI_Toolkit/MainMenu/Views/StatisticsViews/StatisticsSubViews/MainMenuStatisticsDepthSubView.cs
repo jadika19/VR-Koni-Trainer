@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
@@ -56,9 +55,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
                }
 
                if (points1.Count > 0)
-               {
                    lineChart.AddData(points1, surgery.Timestamp.ToString("dd.MM.yy HH:mm"), color);
-               }
                index++;
            }
        }
@@ -75,9 +72,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews.StatisticsSubVie
            }
 
            if (points1.Count > 0)
-           {
                lineChart.AddData(points1, "", color);
-           }
        }
     }
 }

@@ -226,8 +226,8 @@ namespace VR_Koni.UserData
             
             cmd.CommandText = "SELECT last_insert_rowid();";
             s.Id = Convert.ToInt32(cmd.ExecuteScalar()); //TODO find better way to pass id to surgery
-            
-            CurrentUser.AddSurgery(s);
+
+            CurrentUser?.AddSurgery(s);
         }
     }
 }

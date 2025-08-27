@@ -299,11 +299,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
         
         private void SetStatisticsButtonVisibility()
         {
-           
-            // Checks if User is Guest.
-            // If user is guest the switchStatisticsViewButton is hidden otherwise displayed.
-            switchStatisticsViewButton.SetIsVisible(!DataManager.Instance?.CurrentUser?.IsGuest() ?? true);
-           
+            switchStatisticsViewButton.SetIsVisible(true);
         }
 
         /// <summary>

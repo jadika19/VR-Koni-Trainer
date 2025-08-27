@@ -198,7 +198,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
             _currentDepth = initialDepth;
             _isInside = (initialDepth < 0.0f);
-            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, initialDepth, recordingStartTime);
+            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, initialDepth, 0);
             lastRecordedFrame = currentFrame;
             if(_isInside)
             {
