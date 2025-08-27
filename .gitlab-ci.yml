@@ -7,6 +7,8 @@ stages:
 # ----------------------------------------------------------------------------------------------------
 
 # Creates a build which artifact will expire after 2 days (main)
+# Created artifact should be available for checks but should expire after
+# certain period to prevent repository storage beeing overloaded
 create_build_main:
   stage: build
   script:
@@ -26,6 +28,7 @@ create_build_main:
       dotenv: vars.env 
 
 # Creates a build for a new release (never expires)
+# IMPORTANT: Created artificat should never expire because release contains a reference to this created build artifact
 create_build_release:
   stage: build
   script:
@@ -49,8 +52,7 @@ create_build_release:
 
 # Tests will be executed if
 # 1) A commit has been pushed directly on main
-# 2) A new merge request has been started for main
-# 3) Commit contains a tag
+# 2) Commit contains a tag (=> Release)
 execute_tests:
   stage: test
   script:
@@ -73,6 +75,7 @@ execute_tests:
 
 # ----------------------------------------------------------------------------------------------------
 
+# To create a new release, a commit needs to contain a tag
 create_release:
   stage: release
   needs:
@@ -89,6 +92,7 @@ create_release:
     - if: '$CI_COMMIT_TAG'
       when: on_success
 
+# Send a notification into channel "releaes" on Discord (failure is allowed to prevent complete pipeline from failing)
 notify_discord:
   stage: release
   needs:
