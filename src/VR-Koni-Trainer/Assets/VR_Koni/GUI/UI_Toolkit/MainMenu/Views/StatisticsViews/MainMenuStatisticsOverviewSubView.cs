@@ -74,7 +74,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.StatisticsViews
                 lletzField.AddToClassList("table-entry");
 
                 // Max Depth column
-                Label maxDepthField = new(surgery.MaxDepthInMM.ToString(CultureInfo.CurrentCulture));
+                Label maxDepthField = new(surgery.MaxDepthInMM.ToString("F1", CultureInfo.CurrentCulture));
                 maxDepthField.style.width = new StyleLength(150);
                 maxDepthField.name = "MaxDepthField";
                 maxDepthField.AddToClassList("table-entry");

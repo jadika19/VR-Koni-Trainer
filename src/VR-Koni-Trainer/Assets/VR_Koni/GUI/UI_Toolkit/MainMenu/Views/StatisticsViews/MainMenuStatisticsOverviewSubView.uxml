@@ -13,7 +13,7 @@
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewTimeLabelText"/>
                 </Bindings>
             </ui:Label>
-            <ui:Label text="LLETZ" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header"/>
+            <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header"/>
             <ui:Label text="Max Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MaxDepthLabel" class="table-header">
                 <Bindings>
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText"/>
