@@ -181,6 +181,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: VRHeadsetUIFallbackCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 6748852051182595646, guid: c89e61063e5e9224084f0033698efbf3,
+        type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1325466836}
     - target: {fileID: 8385413726713868699, guid: c89e61063e5e9224084f0033698efbf3,
         type: 3}
       propertyPath: m_Pivot.x
@@ -317,6 +322,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &1325466836 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 3119143768981675664, guid: df3b78605f812a345b96f7dcbf76d14e,
+    type: 3}
+  m_PrefabInstance: {fileID: 9098138982322714781}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1849913993
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,9 +363,13 @@ MonoBehaviour:
   sourceAsset: {fileID: 9197481963319205126, guid: f3ba9a29b6f37e24e9943dd28d716441,
     type: 3}
   m_SortingOrder: 0
+  m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
   m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!4 &1849913995
 Transform:
   m_ObjectHideFlags: 0
