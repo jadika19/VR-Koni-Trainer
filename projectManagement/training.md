@@ -7,7 +7,7 @@ According to the 7.5 ECTS and a 42 time hours week you have therefore approx. 10
 Create an issue, assign yourself and track time spent and progress.
 - Installation, more detailed instructions in the [Wiki](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/Setup/Toolchain)  (1h, during first meeting)
 - [ ] [Rider](https://www.jetbrains.com/rider/) from Jetbrains (students of the hda get a free version)
-- [ ] [Unity](https://unity.com/download), **version 6000.0.45f1**, development with C#
+- [ ] [Unity](https://unity.com/download), **version 6000.2.2f1**, development with C#
 - [ ] [Rider - Unity](https://www.jetbrains.com/help/rider/Unity.html) and [tips](https://unity.com/how-to/tips-optimize-jetbrains-rider-cross-platform-c-script-editor-game-developers)
   - [ ] Alternatively [VS Code](https://code.visualstudio.com/download)
     - [Video-Tutorial](https://www.youtube.com/watch?v=ihVAKiJdd40)
