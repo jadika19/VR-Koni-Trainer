@@ -121,7 +121,7 @@ namespace VR_Koni.UserData
             {
                 ["@username"] = Username,
                 ["@timestamp"] = Timestamp.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo),
-                ["@max_depth"] = MaxDepthInMM.ToString("F7", usCultureInfo),
+                ["@max_depth"] = MaxDepthInMM.ToString("F1", usCultureInfo),
                 ["@lletz"] = LLETZ,
                 ["@contact_time"] = ContactTimeInSeconds.ToString("F7", usCultureInfo),
                 ["@sling_on_time"] = SlingOnTimeInSeconds.ToString("F7", usCultureInfo),
