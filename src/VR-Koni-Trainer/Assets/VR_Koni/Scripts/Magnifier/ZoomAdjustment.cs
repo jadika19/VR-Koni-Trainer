@@ -23,6 +23,10 @@ namespace VR_Koni.Magnifier
         [SerializeField] private float secondZoomLevel = 2.0f;
         [SerializeField] private float thirdZoomLevel = 3.0f;
 
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip audioClipUp;
+        [SerializeField] private AudioClip audioClipDown;
+        
         private InputActionReference zoomUpInput;
         private InputActionReference zoomDownInput;
 
@@ -95,6 +99,7 @@ namespace VR_Koni.Magnifier
         {
             if (currentZoomLevel < ZoomLevel.THREE)
             {
+                PlaySound(audioClipUp);
                 ApplyZoomLevel(currentZoomLevel + 1);
             }
         }
@@ -103,10 +108,19 @@ namespace VR_Koni.Magnifier
         {
             if (currentZoomLevel > ZoomLevel.ONE)
             {
+                PlaySound(audioClipDown);
                 ApplyZoomLevel(currentZoomLevel - 1);
             }
         }
 
+        private void PlaySound(AudioClip clip)
+        {
+            if (audioSource != null && clip != null)
+            {
+                audioSource.PlayOneShot(clip);
+            }
+        }
+        
         public void ApplyZoomLevel(ZoomLevel newZoomLevel)
         {
             if (!colposcopeCamera)
