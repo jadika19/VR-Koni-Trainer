@@ -44,7 +44,6 @@ namespace VR_Koni.GUI.Results
         {
             if(DataManager.Instance.CurrentUser.Surgeries.Count < 1)
             {
-                Debug.Log("No surgeries found for the current user.");
                 return;
             }
             Surgery s = DataManager.Instance.CurrentUser.Surgeries.Last();

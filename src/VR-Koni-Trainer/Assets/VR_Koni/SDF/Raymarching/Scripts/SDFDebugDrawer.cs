@@ -46,7 +46,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public uint AddDebugShape(ISDFShape shape, float3 position, float4 rotation, float matID)
         {
             DebugShape debugShape = new DebugShape(nextId, shape, position, rotation, matID);
-            Debug.Log("Added debug shape: " + debugShape);
             debugShapes.Add(debugShape);
             RegenerateDebugSDFs();
             return nextId++;
@@ -54,7 +53,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         public void RemoveDebugShape(uint id)
         {
-            Debug.Log("Removed debug shape with ID: " + id);
             debugShapes.RemoveAll(s => s.ID == id);
             RegenerateDebugSDFs();
         }
@@ -92,7 +90,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rayMarchingMaterial.SetInt("_DebugEnabled", 0);
                 return;
             }
-            Debug.Log("Regenerating debug SDFs with " + debugShapes.Count + " shapes");
 
             // Count shapes of each type
             uint[] shapeTypeAmounts = new uint[3]; // One count for each shape type (sphere, box, sling)

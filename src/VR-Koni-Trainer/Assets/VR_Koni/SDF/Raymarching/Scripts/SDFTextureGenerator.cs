@@ -258,8 +258,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             
             // Generate the texture
             GenerateSDFTexture();
-            
-            Debug.Log($"SDF Texture regenerated: {_textureResolution.x}x{_textureResolution.y}x{_textureResolution.z} resolution with {_recordedFrames.Count} transforms");
         }
         
         private void GenerateSDFTexture()
