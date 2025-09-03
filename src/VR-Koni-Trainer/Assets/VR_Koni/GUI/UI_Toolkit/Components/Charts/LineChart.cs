@@ -25,7 +25,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         private void OnStylesResolved(CustomStyleResolvedEvent evt)
         {
             evt.customStyle.TryGetValue(MarkerFontSize, out markerFontSize);
-            Debug.Log("StyleChanged in linechart");
         }
 
 
@@ -78,7 +77,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         private void DrawLineChart(MeshGenerationContext context)
         {
             if (dataSets.Count == 0) return;
-            Debug.Log("DrawLineChart");
             CalcAxesRanges();
             // The contentRect changes after the binding and somehow the sizes get mixed up, hence the following workaround
             if (Canvas.resolvedStyle != null)
@@ -420,7 +418,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
             set
             {
                 xAxisLabel = value;
-                Debug.Log("set xLabel in linchart to " + xAxisLabel);
                 Canvas.MarkDirtyRepaint();
             }
         }

@@ -16,7 +16,6 @@ namespace VR_Koni.Tutorials
                 oldMaterial = materials[0];
                 materials[0] = newMaterial;
                 renderer.materials = materials;
-                Debug.Log("Material changed.");
             }
             else
             {
@@ -32,7 +31,6 @@ namespace VR_Koni.Tutorials
                 Material[] materials = renderer.materials;
                 materials[0] = oldMaterial;
                 renderer.materials = materials;
-                Debug.Log("Material reset.");
             }
             else
             {

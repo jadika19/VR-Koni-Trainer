@@ -124,7 +124,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             if (DataManager.Instance.CurrentUser == null)
             {
-                Debug.Log("Failed to update DB. User is null");
+                Debug.LogWarning("Failed to update DB. User is null");
                 return;
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredVolume = AudioListener.volume;
@@ -143,7 +143,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             if (DataManager.Instance.CurrentUser == null)
             {
-                Debug.Log("Failed to update DB. No User preference update for " + DataManager.Instance.CurrentUser);
+                Debug.LogWarning("Failed to update DB. No User preference update for " + DataManager.Instance.CurrentUser);
                 return;
             }
             DataManager.Instance.CurrentUser.Preferences.PreferredLanguage = culture.Identifier.Code;
@@ -156,7 +156,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 
             if (DataManager.Instance.CurrentUser == null)
             {
-                Debug.Log("Failed update User Preferences. No current User");
+                Debug.LogWarning("Failed update User Preferences. No current User");
                 return;
             }
 
@@ -181,7 +181,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
         {
             if (DataManager.Instance.CurrentUser == null)
             {
-                Debug.Log("Failed update User Preferences. No current User");
+                Debug.LogWarning("Failed update User Preferences. No current User");
                 return;
             }
 

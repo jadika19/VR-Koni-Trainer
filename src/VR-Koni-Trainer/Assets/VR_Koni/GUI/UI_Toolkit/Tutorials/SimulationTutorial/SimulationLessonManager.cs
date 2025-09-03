@@ -18,14 +18,12 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
 
         void Start()
         {
-            Debug.Log("Start");
             SetPlayerVariantInMainSceneInactive(true);
             SetCurrentLessonIndexFromPrefs();
         }
 
         private void OnEnable()
         {
-            Debug.Log("OnEnable");
             SetCurrentLessonIndexFromPrefs();
         }
 
@@ -63,7 +61,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
             if (PlayerPrefs.HasKey("lesson"))
             {
                 int lessonNumber = PlayerPrefs.GetInt("lesson") - 1; // Convert to 0-based index;
-                Debug.Log("Lesson number: " + lessonNumber);
                 stepManager.setM_CurrentLessonIndex(lessonNumber);
                 if (lessonNumber == 3)
                 {

@@ -31,7 +31,7 @@ namespace VR_Koni.UserData.Export
             string targetDirectory = await CustomDialogBox.OpenSaveFolderDialogAsync();
             if (string.IsNullOrEmpty(targetDirectory) || targetDirectory == "")
             {
-                Debug.Log("Export cancelled.");
+                Debug.LogWarning("Export cancelled.");
                 return false;
             }
 

@@ -37,7 +37,6 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
         {
             if (value <= 0)
             {
-                Debug.LogWarning($"Value for {label} must be greater than 0.");
                 return;
             }
 

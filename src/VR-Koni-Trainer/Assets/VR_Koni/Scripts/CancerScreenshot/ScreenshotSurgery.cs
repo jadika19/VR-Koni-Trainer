@@ -29,7 +29,6 @@ namespace VR_Koni.CancerScreenshot
 
         public void CancerScreenshot(GameManager.GameState state)
         {
-            Debug.Log("CancerScreenshot called with state: " + state);
             if (state == GameManager.GameState.OperationDone)
             {
                 if (DataManager.Instance.CurrentUser.IsUser())
@@ -40,10 +39,8 @@ namespace VR_Koni.CancerScreenshot
         private IEnumerator CaptureMultipleAngles()
         {
             //yield return new WaitForSeconds(1.0f);
-            Debug.Log("CaputreMultipleAngles started");
             //string folder = Path.Combine(Application.persistentDataPath, "Screenshots");
             string folder = DataManager.Instance.CurrentUser.Surgeries.Last().GetImagePath();
-            Debug.Log("Saving screenshots to folder: " + folder);
             if (!Directory.Exists(folder))
                 Directory.CreateDirectory(folder);
 
@@ -66,8 +63,6 @@ namespace VR_Koni.CancerScreenshot
             yield return CaptureFromCamera(cervixCamera, Path.Combine(folder, $"cut_cervix_{timestamp}.png"));
             
             screenshotBackground.SetActive(false);
-
-            Debug.Log("All 4 screenshots captured");
         }
 
         private IEnumerator CaptureFromCamera(Camera cam, string path)
@@ -89,7 +84,6 @@ namespace VR_Koni.CancerScreenshot
 
             byte[] bytes = screenShot.EncodeToPNG();
             File.WriteAllBytes(path, bytes);
-            Debug.Log("Saved screenshot to: " + path);
 
             yield return new WaitForSeconds(0.1f);
         }

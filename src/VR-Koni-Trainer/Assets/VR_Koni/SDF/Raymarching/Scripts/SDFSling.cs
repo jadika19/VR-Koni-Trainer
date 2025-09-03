@@ -91,8 +91,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnValidate()
         {
-            Debug.Log("SDFSling::OnValidate");
-            
             // Handle inspector button presses
             if (_startRecording)
             {
@@ -126,7 +124,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (debugger)
             {
-                Debug.Log("SDFSling::InitializeDebugger");
                 debugger.UpdateShape(slingParams, materialID);
             }
         }
@@ -148,7 +145,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (debugger)
             {
-                Debug.Log("SDFSling::UpdateSlingVisualization");
                 debugger.UpdateShape(slingParams, materialID);
             }
         }
@@ -222,7 +218,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 OnInsideStateChanged?.Invoke(_isInside);
                 _previousInsideState = _isInside;
             }
-            Debug.Log($"Started recording transform: {targetTransform.name}");
             UpdateInspectorStatus();
         }
 
@@ -248,7 +243,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 _contactStopwatch.Stop();
             }
 
-            Debug.Log($"Stopped recording. Captured {recordedFrames.Count} frames.");
             OnRecordingStateChanged?.Invoke(isRecording);
             UpdateInspectorStatus();
 
@@ -272,7 +266,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public void ClearRecording()
         {
             recordedFrames.Clear();
-            Debug.Log("Cleared all recorded frames.");
             UpdateInspectorStatus();
         }
         
@@ -294,7 +287,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
             
             sdfTextureGenerator.SetSDFData(recordedFrames, slingParams);
-            Debug.Log($"Sent {recordedFrames.Count} frames and sling parameters to SDFTextureGenerator.");
         }
     
         private void Update()

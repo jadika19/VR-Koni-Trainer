@@ -74,7 +74,6 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.TutorialsViews
 
         private void OnCardClick(VisualElement card)
         {
-            Debug.Log($"Card clicked: {card.name}");
             string lessonName = card.name;
             int lessonNumber = int.Parse(lessonName.Replace("Lesson", ""));
             PlayerPrefs.SetInt("lesson", lessonNumber);
