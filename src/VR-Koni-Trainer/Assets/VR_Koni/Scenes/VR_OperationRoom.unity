@@ -315,6 +315,36 @@ Transform:
   - {fileID: 1163637712}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &160415493 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1146342454963316103, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+    type: 3}
+  m_PrefabInstance: {fileID: 2096807086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &160415498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160415493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 271c580db5fd384429cdac899152e9e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityFx.Outline::UnityFx.Outline.OutlineBehaviour
+  _outlineResources: {fileID: 11400000, guid: d28e70f030b1a634db9a6a6d5478ef19, type: 2}
+  _outlineSettings:
+    _outlineSettings: {fileID: 0}
+    _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+    _outlineWidth: 10
+    _outlineIntensity: 3
+    _outlineAlphaCutoff: 0.9
+    _outlineMode: 1
+  _ignoreLayerMask: 0
+  _cameraEvent: 15
+  _targetCamera: {fileID: 0}
+  _updateRenderers: 0
 --- !u!1001 &203176480
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1211,6 +1241,7 @@ GameObject:
   - component: {fileID: 1163637708}
   - component: {fileID: 1163637713}
   - component: {fileID: 1163637714}
+  - component: {fileID: 1163637715}
   m_Layer: 0
   m_Name: Cutout
   m_TagString: Untagged
@@ -1325,6 +1356,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.MoveToPoint, Assembly-CSharp
         m_MethodName: SetSelected
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1163637715}
+        m_TargetAssemblyTypeName: OutlineManager, Assembly-CSharp
+        m_MethodName: DisableOutline
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1505,6 +1548,19 @@ MonoBehaviour:
   speed: 2
   applyTranslation: 1
   applyRotation: 1
+--- !u!114 &1163637715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163637707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375e9ff53474ee9449fcceb058063236, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutlineManager
+  outlineBehaviour: {fileID: 160415498}
 --- !u!1 &1171159000 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1021236338960271923, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
@@ -3132,6 +3188,10 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1146342454963316103, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 160415498}
     - targetCorrespondingSourceObject: {fileID: 9015093872394934144, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
       insertIndex: -1

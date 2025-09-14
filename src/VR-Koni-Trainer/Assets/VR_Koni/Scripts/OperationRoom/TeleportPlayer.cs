@@ -32,10 +32,14 @@ public class TeleportPlayer : MonoBehaviour
 
     private void GameStateChange(GameManager.GameState state)
     {
+        if (state is GameManager.GameState.OperationDone)
+        {
+            cutoutTable.SetActive(true);
+        }
+        
         if (state is GameManager.GameState.OperationFailed or GameManager.GameState.OperationDone)
         {
             sling.canSelect = false;
-            cutoutTable.SetActive(true);
             cutout.canSelect = true;
             slingSocket.GetComponent<XRSocketInteractor>().enabled = false;
             ForceTeleport(targObj);
