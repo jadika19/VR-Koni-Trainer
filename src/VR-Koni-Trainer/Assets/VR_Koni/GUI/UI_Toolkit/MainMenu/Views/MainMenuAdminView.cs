@@ -1,9 +1,7 @@
-using System.Threading.Tasks;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.UserData;
-using VR_Koni.UserData.Export;
 using VR_Koni.GUI.UI_Toolkit.Popup;
+using VR_Koni.UserData.Export;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -5,14 +6,14 @@ using UnityEngine.UIElements;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views
 {
-    [System.Serializable]
+    [Serializable]
     public class LicenseData
     {
         public string packageName;
         public string licenseText;
     };
 
-    [System.Serializable]
+    [Serializable]
     public class LicenseDataList
     {
         public List<LicenseData> licenses;

@@ -1,13 +1,15 @@
 ﻿#nullable enable //The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.
 
 using System;
-using System.Globalization;
-using System.Text;
 using System.Collections.Generic;
-using System.Linq;
+using System.Globalization;
 using System.IO;
-
+using System.Linq;
+using System.Text;
 using Newtonsoft.Json;
+using UnityEngine;
+using Vector2 = System.Numerics.Vector2;
+using Vector3 = System.Numerics.Vector3;
 
 namespace VR_Koni.Graph
 {
@@ -24,7 +26,7 @@ namespace VR_Koni.Graph
              string jsonString = JsonConvert.SerializeObject(container, Formatting.Indented);
              File.WriteAllText(outputFilePath, jsonString);
 
-             UnityEngine.Debug.Log($"{nameof(WriteDataToJsonFile)}: Data successfully written to JSON file: {outputFilePath}");
+             Debug.Log($"{nameof(WriteDataToJsonFile)}: Data successfully written to JSON file: {outputFilePath}");
          }
 
         /// <summary>
@@ -36,14 +38,14 @@ namespace VR_Koni.Graph
         {
             if (data == null || data.Count == 0)
             {
-                UnityEngine.Debug.LogWarning($"{nameof(WriteDataToCsvFile)}: No data available to write to CSV. DataCount: {data?.Count}");
+                Debug.LogWarning($"{nameof(WriteDataToCsvFile)}: No data available to write to CSV. DataCount: {data?.Count}");
                 return;
             }
 
             try
             {
                 StringBuilder csvBuilder = new();
-                csvBuilder.AppendLine("X, Y" + (typeof(T) == typeof(System.Numerics.Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", Z" : ""));
+                csvBuilder.AppendLine("X, Y" + (typeof(T) == typeof(Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", Z" : ""));
 
                 foreach (T? item in data)
                 {
@@ -51,11 +53,11 @@ namespace VR_Koni.Graph
                 }
 
                 File.WriteAllText(outputFilePath, csvBuilder.ToString());
-                UnityEngine.Debug.Log($"{nameof(WriteDataToCsvFile)}: Data successfully written to CSV file: {outputFilePath}");
+                Debug.Log($"{nameof(WriteDataToCsvFile)}: Data successfully written to CSV file: {outputFilePath}");
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogWarning($"{nameof(WriteDataToCsvFile)}: {ex.Message}");
+                Debug.LogWarning($"{nameof(WriteDataToCsvFile)}: {ex.Message}");
             }
         }
 
@@ -71,7 +73,7 @@ namespace VR_Koni.Graph
         {
             if (primaryData == null || secondaryData == null || primaryData.Count == 0 || secondaryData.Count == 0)
             {
-                UnityEngine.Debug.LogWarning($"{nameof(WriteToCsvFileWithVelocityData)}: One or both data collections are empty or null.");
+                Debug.LogWarning($"{nameof(WriteToCsvFileWithVelocityData)}: One or both data collections are empty or null.");
                 return;
             }
 
@@ -82,7 +84,7 @@ namespace VR_Koni.Graph
             try
             {
                 StringBuilder csvBuilder = new StringBuilder();
-                csvBuilder.AppendLine("X, Y, DX, DY" + (typeof(T) == typeof(System.Numerics.Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", Z, DZ" : ""));
+                csvBuilder.AppendLine("X, Y, DX, DY" + (typeof(T) == typeof(Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", Z, DZ" : ""));
 
                 for (int i = 0; i < maxCount; i++)
                 {
@@ -124,7 +126,7 @@ namespace VR_Koni.Graph
         {
             if (primaryData == null || primaryData.Count == 0)
             {
-                UnityEngine.Debug.LogWarning($"{nameof(WriteToCsvFileWithPerfectParabolaData)}: No primary data available.");
+                Debug.LogWarning($"{nameof(WriteToCsvFileWithPerfectParabolaData)}: No primary data available.");
                 return;
             }
             
@@ -170,11 +172,11 @@ namespace VR_Koni.Graph
         {
             return data switch
             {
-                System.Numerics.Vector2 v2 => $"{v2.X}, {v2.Y}",
-                System.Numerics.Vector3 v3 => $"{v3.X}, {v3.Y}, {v3.Z}",
+                Vector2 v2 => $"{v2.X}, {v2.Y}",
+                Vector3 v3 => $"{v3.X}, {v3.Y}, {v3.Z}",
                 Tuple<float, float> tuple2 => $"{tuple2.Item1}, {tuple2.Item2}",
                 Tuple<float, float, float> tuple3 => $"{tuple3.Item1}, {tuple3.Item2}, {tuple3.Item3}",
-                _ => "0, 0" + (typeof(T) == typeof(System.Numerics.Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", 0" : "")
+                _ => "0, 0" + (typeof(T) == typeof(Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", 0" : "")
             };
         }
 
@@ -215,7 +217,7 @@ namespace VR_Koni.Graph
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"{nameof(ReadDataFromCsvFile)}: {ex.Message}");
+                Debug.LogError($"{nameof(ReadDataFromCsvFile)}: {ex.Message}");
             }
             return new List<T>();
         }
@@ -233,14 +235,14 @@ namespace VR_Koni.Graph
             {
                 return Activator.CreateInstance(typeof(T)) switch
                 {
-                    System.Numerics.Vector2 => new System.Numerics.Vector2(
-                                                                           float.Parse(line[0], CultureInfo.InvariantCulture),
-                                                                           float.Parse(line[1], CultureInfo.InvariantCulture)),
+                    Vector2 => new Vector2(
+                                           float.Parse(line[0], CultureInfo.InvariantCulture),
+                                           float.Parse(line[1], CultureInfo.InvariantCulture)),
 
-                    System.Numerics.Vector3 => new System.Numerics.Vector3(
-                                                                           float.Parse(line[0], CultureInfo.InvariantCulture),
-                                                                           float.Parse(line[1], CultureInfo.InvariantCulture),
-                                                                           float.Parse(line[2], CultureInfo.InvariantCulture)),
+                    Vector3 => new Vector3(
+                                           float.Parse(line[0], CultureInfo.InvariantCulture),
+                                           float.Parse(line[1], CultureInfo.InvariantCulture),
+                                           float.Parse(line[2], CultureInfo.InvariantCulture)),
 
                     Tuple<float, float> => Tuple.Create(
                                                         float.Parse(line[0], CultureInfo.InvariantCulture),
@@ -303,7 +305,7 @@ namespace VR_Koni.Graph
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"{nameof(ReadDataFromCsvFileWithVelocityData)}: {ex.Message}");
+                Debug.LogError($"{nameof(ReadDataFromCsvFileWithVelocityData)}: {ex.Message}");
                 throw;
             }
 

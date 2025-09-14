@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using UnityEngine;
+using Random = System.Random;
 
 [ExecuteInEditMode]
 [RequireComponent(typeof(SphereCluster))]
@@ -41,7 +42,7 @@ public sealed class SphereField : MonoBehaviour
             return;
         }
 
-        var rnd = new System.Random(550359);
+        var rnd = new Random(550359);
         for (int i = 0; i < count; ++i) {
             // random point inside the shrunk box
             Vector3 p = new(

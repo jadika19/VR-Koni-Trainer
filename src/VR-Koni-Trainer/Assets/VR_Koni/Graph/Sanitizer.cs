@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 
 namespace VR_Koni.Graph
 {
@@ -39,7 +40,7 @@ namespace VR_Koni.Graph
         /// <param name="tupleSanitizer"> custom anon func for sanitizing (optional)</param>
         public void SanitizeData(
             ref List<T> data,
-            Func<ICollection<System.Numerics.Vector2>, List<System.Numerics.Vector2>>? vectorSanitizer = null,
+            Func<ICollection<Vector2>, List<Vector2>>? vectorSanitizer = null,
             Func<ICollection<Tuple<float, float>>, List<Tuple<float, float>>>? tupleSanitizer = null)
         {
             switch (data)
@@ -52,8 +53,8 @@ namespace VR_Koni.Graph
                     tupleList.AddRange(sanitizedTuples);
                     break;
 
-                case List<System.Numerics.Vector2> vectorList:
-                    List<System.Numerics.Vector2> sanitizedVectors = vectorSanitizer != null
+                case List<Vector2> vectorList:
+                    List<Vector2> sanitizedVectors = vectorSanitizer != null
                         ? vectorSanitizer(vectorList) //if the user passed in their custom func to sanitize, use it
                         : SanitizeVectorData(vectorList).ToList();
                     vectorList.Clear();
@@ -70,7 +71,7 @@ namespace VR_Koni.Graph
         /// </summary>
         /// <param name="data">The list of <see cref="System.Numerics.Vector2"/> to sanitize</param>
         /// <returns>Sanitized collection with limited consecutive duplicates</returns>
-        private IEnumerable<System.Numerics.Vector2> SanitizeVectorData(IEnumerable<System.Numerics.Vector2> data)
+        private IEnumerable<Vector2> SanitizeVectorData(IEnumerable<Vector2> data)
         {
             return data
                 // Store the original position of each item to preserve order

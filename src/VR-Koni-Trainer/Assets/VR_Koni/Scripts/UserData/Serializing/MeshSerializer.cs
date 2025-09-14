@@ -36,14 +36,16 @@
  * * * * */
 #endregion License and information
 
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Rendering;
+
 namespace B83.MeshTools
 {
-    using System.IO;
-    using System.Collections.Generic;
-    using UnityEngine;
-    using System.Linq;
-
-    [System.Serializable]
+    [Serializable]
     public class MeshData
     {
         [SerializeField, HideInInspector]
@@ -309,7 +311,7 @@ namespace B83.MeshTools
             aTarget.ClearBlendShapes();
             int count = aReader.ReadInt32();
             if (count > 65534)
-                aTarget.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+                aTarget.indexFormat = IndexFormat.UInt32;
             int subMeshCount = aReader.ReadInt32();
             Vector3[] vector3Array = new Vector3[count];
             Vector3[] vector3Array2 = null;

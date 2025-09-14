@@ -3,9 +3,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEngine;
+using Vector2 = System.Numerics.Vector2;
+using Vector3 = System.Numerics.Vector3;
+
 namespace VR_Koni.Graph
 {
     /// <summary>
@@ -31,7 +33,7 @@ namespace VR_Koni.Graph
 
         /// <summary>
         /// Parameterized constructor that takes in a collection regardless of the <typeparamref name="T"/> used for <see cref="DataPoints{T}"/>.
-        /// Offers the flexibility of for example passing a <see cref="Tuple{T1, T2}"/> to <see cref="DataPoints{T}"/>, if <typeparamref name="T"/> 
+        /// Offers the flexibility of for example passing a <see cref="Tuple{T1,T2}"/> to <see cref="DataPoints{T}"/>, if <typeparamref name="T"/> 
         /// was a <see cref="System.Numerics.Vector2"/>, instead of having to stick to the same type.
         /// </summary>
         /// <param name="collection"></param>
@@ -49,9 +51,9 @@ namespace VR_Koni.Graph
 
             if (collection is ICollection<T> typedCollection)
             {
-                if (DataPoints<T>.AllYValuesInMeters(typedCollection))
+                if (AllYValuesInMeters(typedCollection))
                 {
-                    typedCollection = DataPoints<T>.ConvertYValuesToMillimeters(typedCollection);
+                    typedCollection = ConvertYValuesToMillimeters(typedCollection);
                     Debug.LogWarning($"{nameof(DataPoints<T>)}: Detected values in meters. Converted all Y values to mm.");
                 }
 
@@ -67,9 +69,9 @@ namespace VR_Koni.Graph
                     AddItemToDataPoints(item);
                 }
 
-                if (DataPoints<T>.AllYValuesInMeters(dataPoints))
+                if (AllYValuesInMeters(dataPoints))
                 {
-                    dataPoints = DataPoints<T>.ConvertYValuesToMillimeters(dataPoints);
+                    dataPoints = ConvertYValuesToMillimeters(dataPoints);
                     Debug.LogWarning($"{nameof(DataPoints<T>)}: Detected values in meters. Converted all Y values to mm.");
                 }
             }
@@ -91,9 +93,9 @@ namespace VR_Koni.Graph
             return dataPoints1.All(item => item switch
             {
                 Tuple<float, float> tuple2 => tuple2.Item2 < 0.1f,
-                System.Numerics.Vector2 v2 => v2.Y < 0.1f,
+                Vector2 v2 => v2.Y < 0.1f,
                 Tuple<float, float, float> tuple3 => tuple3.Item2 < 0.1f,
-                System.Numerics.Vector3 v3 => v3.Y < 0.1f,
+                Vector3 v3 => v3.Y < 0.1f,
                 _ => false
             });
         }
@@ -111,9 +113,9 @@ namespace VR_Koni.Graph
             return dataPoints1.Select(item => item switch
             {
                 Tuple<float, float> tuple2 => (T)(object)Tuple.Create(tuple2.Item1, tuple2.Item2 * MILLIMETERS),
-                System.Numerics.Vector2 v2 => (T)(object)new System.Numerics.Vector2(v2.X, v2.Y * MILLIMETERS),
+                Vector2 v2 => (T)(object)new Vector2(v2.X, v2.Y * MILLIMETERS),
                 Tuple<float, float, float> tuple3 => (T)(object)Tuple.Create(tuple3.Item1, tuple3.Item2 * MILLIMETERS, tuple3.Item3),
-                System.Numerics.Vector3 v3 => (T)(object)new System.Numerics.Vector3(v3.X, v3.Y * MILLIMETERS, v3.Z),
+                Vector3 v3 => (T)(object)new Vector3(v3.X, v3.Y * MILLIMETERS, v3.Z),
                 _ => item
             }).ToList();
         }
@@ -130,12 +132,12 @@ namespace VR_Koni.Graph
                 switch (item)
                 {
                     //user passed in a tuple2, but our type T was a System.Numerics.Vector2
-                    case Tuple<float, float> tuple2 when typeof(T) == typeof(System.Numerics.Vector2):
-                        dataPoints.Add((T)(object)new System.Numerics.Vector2(tuple2.Item1, tuple2.Item2));
+                    case Tuple<float, float> tuple2 when typeof(T) == typeof(Vector2):
+                        dataPoints.Add((T)(object)new Vector2(tuple2.Item1, tuple2.Item2));
                         break;
                     //user passed in a tuple2 but our Type T was a System.Numerics.Vector3
-                    case Tuple<float, float> tuple2 when typeof(T) == typeof(System.Numerics.Vector3):
-                        dataPoints.Add((T)(object)new System.Numerics.Vector3(tuple2.Item1, tuple2.Item2, 0.0f));
+                    case Tuple<float, float> tuple2 when typeof(T) == typeof(Vector3):
+                        dataPoints.Add((T)(object)new Vector3(tuple2.Item1, tuple2.Item2, 0.0f));
                         break;
                     //user passed in a tuple2 but our Type T was a Tuple3
                     case Tuple<float, float> tuple2 when typeof(T) == typeof(Tuple<float, float, float>):
@@ -143,16 +145,16 @@ namespace VR_Koni.Graph
                         break;
 
                     //user passed in a System.Numerics.Vector2, but our type T was a tuple2
-                    case System.Numerics.Vector2 v2 when typeof(T) == typeof(Tuple<float, float>):
+                    case Vector2 v2 when typeof(T) == typeof(Tuple<float, float>):
                         dataPoints.Add((T)(object)Tuple.Create(v2.X, v2.Y));
                         break;
                     //user passed in a System.Numerics.Vector2, but our type T was a tuple3
-                    case System.Numerics.Vector2 v2 when typeof(T) == typeof(Tuple<float, float, float>):
+                    case Vector2 v2 when typeof(T) == typeof(Tuple<float, float, float>):
                         dataPoints.Add((T)(object)Tuple.Create(v2.X, v2.Y, 0.0f));
                         break;
                     //user passed in a System.Numerics.Vector2, but our type T was a System.Numerics.Vector3
-                    case System.Numerics.Vector2 v2 when typeof(T) == typeof(System.Numerics.Vector3):
-                        dataPoints.Add((T)(object)new System.Numerics.Vector3(v2.X, v2.Y, 0.0f));
+                    case Vector2 v2 when typeof(T) == typeof(Vector3):
+                        dataPoints.Add((T)(object)new Vector3(v2.X, v2.Y, 0.0f));
                         break;
                     default:
                         throw new
@@ -221,8 +223,8 @@ namespace VR_Koni.Graph
             {
                 Tuple<float,float> t2 => t2.Item1 is 0 && t2.Item2 is 0,
                 Tuple<float,float,float> t3 => t3.Item1 is 0 && t3.Item2 is 0 && t3.Item3 is 0,
-                System.Numerics.Vector2 vec => vec.X is 0 && vec.Y is 0,
-                System.Numerics.Vector3 vec => vec.X is 0 && vec.Y is 0 && vec.Z is 0,
+                Vector2 vec => vec.X is 0 && vec.Y is 0,
+                Vector3 vec => vec.X is 0 && vec.Y is 0 && vec.Z is 0,
                 _ => false
             };
         }
@@ -240,8 +242,8 @@ namespace VR_Koni.Graph
         {
             return point switch
             {
-                System.Numerics.Vector2 v2 => (T)(object)new System.Numerics.Vector2(v2.X - originTime, v2.Y),
-                System.Numerics.Vector3 v3 => (T)(object)new System.Numerics.Vector3(v3.X - originTime, v3.Y, v3.Z),
+                Vector2 v2 => (T)(object)new Vector2(v2.X - originTime, v2.Y),
+                Vector3 v3 => (T)(object)new Vector3(v3.X - originTime, v3.Y, v3.Z),
                 Tuple<float, float> t2 => (T)(object)Tuple.Create(t2.Item1 - originTime, t2.Item2),
                 Tuple<float, float, float> t3 => (T)(object)Tuple.Create(t3.Item1 - originTime, t3.Item2, t3.Item3),
                 _ => throw new
@@ -385,16 +387,16 @@ namespace VR_Koni.Graph
                     switch (points[i])
                     {
                         //using 'when' here offers better type safety 
-                        case System.Numerics.Vector2 v2Current when points[i + 1] is System.Numerics.Vector2 v2Next:
+                        case Vector2 v2Current when points[i + 1] is Vector2 v2Next:
                             deltaDepth = v2Next.Y - v2Current.Y;
                             deltaTime = v2Next.X - v2Current.X;
-                            velocityComponents.Add((T)(object)new System.Numerics.Vector2(deltaTime, deltaDepth));
+                            velocityComponents.Add((T)(object)new Vector2(deltaTime, deltaDepth));
                             break;
 
-                        case System.Numerics.Vector3 v3Current when points[i + 1] is System.Numerics.Vector3 v3Next:
+                        case Vector3 v3Current when points[i + 1] is Vector3 v3Next:
                             deltaDepth = v3Next.Y - v3Current.Y;
                             deltaTime = v3Next.X - v3Current.X;
-                            velocityComponents.Add((T)(object)new System.Numerics.Vector3(deltaTime, deltaDepth, 0.0f));
+                            velocityComponents.Add((T)(object)new Vector3(deltaTime, deltaDepth, 0.0f));
                             break;
 
                         case Tuple<float, float> t2Current when points[i + 1] is Tuple<float, float> t2Next:
@@ -435,8 +437,8 @@ namespace VR_Koni.Graph
         {
             return point switch
             {
-                System.Numerics.Vector2 v2 => v2.X,
-                System.Numerics.Vector3 v3 => v3.X,
+                Vector2 v2 => v2.X,
+                Vector3 v3 => v3.X,
                 Tuple<float, float> t2 => t2.Item1,
                 Tuple<float, float, float> t3 => t3.Item1,
                 _ => throw new
@@ -454,8 +456,8 @@ namespace VR_Koni.Graph
         {
             return point switch
             {
-                System.Numerics.Vector2 v2 => v2.Y,
-                System.Numerics.Vector3 v3 => v3.Y,
+                Vector2 v2 => v2.Y,
+                Vector3 v3 => v3.Y,
                 Tuple<float, float> t2 => t2.Item2,
                 Tuple<float, float, float> t3 => t3.Item2,
                 _ => throw new
@@ -508,13 +510,13 @@ namespace VR_Koni.Graph
             {
                 return dataPoints switch
                 {
-                    DataPoints<System.Numerics.Vector2> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec
+                    DataPoints<Vector2> =>
+                        dataPoints.GetMinMax(p => p is Vector2 vec
                                                  ? vec.X
                                                  : throw new
                                                      InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
-                    DataPoints<System.Numerics.Vector3> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec
+                    DataPoints<Vector3> =>
+                        dataPoints.GetMinMax(p => p is Vector3 vec
                                                  ? vec.X
                                                  : throw new
                                                      InvalidCastException($"{nameof(GetMinMaxX)}:Invalid type in collection.")),
@@ -562,13 +564,13 @@ namespace VR_Koni.Graph
             {
                 return dataPoints switch
                 {
-                    DataPoints<System.Numerics.Vector2> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector2 vec
+                    DataPoints<Vector2> =>
+                        dataPoints.GetMinMax(p => p is Vector2 vec
                                                  ? vec.Y
                                                  : throw new
                                                      InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),
-                    DataPoints<System.Numerics.Vector3> =>
-                        dataPoints.GetMinMax(p => p is System.Numerics.Vector3 vec
+                    DataPoints<Vector3> =>
+                        dataPoints.GetMinMax(p => p is Vector3 vec
                                                  ? vec.Y
                                                  : throw new
                                                      InvalidCastException($"{nameof(GetMinMaxY)}: Invalid type in collection.")),

@@ -1,6 +1,6 @@
+using System;
 using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.Helper;
-using System;
 
 namespace VR_Koni.GUI.UI_Toolkit.LoginScreen
 {

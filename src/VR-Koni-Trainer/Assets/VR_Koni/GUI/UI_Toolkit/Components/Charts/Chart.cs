@@ -1,6 +1,6 @@
 using Unity.Properties;
-using UnityEngine.UIElements;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace VR_Koni.GUI.UI_Toolkit.Components.Charts
 {

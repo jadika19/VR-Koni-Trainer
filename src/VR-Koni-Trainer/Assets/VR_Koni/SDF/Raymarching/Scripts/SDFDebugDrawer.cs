@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Mathematics;
@@ -9,7 +10,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     public class SDFDebugDrawer : MonoBehaviour
     {
         [HideInInspector] public bool isInitialized = false;
-        public event System.Action OnInitialize;
+        public event Action OnInitialize;
         
         private struct DebugShape
         {

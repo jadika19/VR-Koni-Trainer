@@ -5,6 +5,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using VR_Koni.Graph;
+using Vector2 = System.Numerics.Vector2;
+using Vector3 = System.Numerics.Vector3;
 
 namespace VR_Koni.Tests
 {
@@ -18,7 +20,7 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_NullContainer_ThrowsArgumentNullException()
         {
-            ICollection<System.Numerics.Vector2> container = null;
+            ICollection<Vector2> container = null;
 
             ArgumentNullException ex = Assert.Throws<ArgumentNullException>(() => StartXFromZero(ref container));
             Assert.That(ex.ParamName, Is.EqualTo($"{nameof(container)}"));
@@ -27,7 +29,7 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_NullContainer_LogsArgumentNullError()
         {
-            ICollection<System.Numerics.Vector2> container = new List<System.Numerics.Vector2>();
+            ICollection<Vector2> container = new List<Vector2>();
 
             ArgumentNullException ex = Assert.Throws<ArgumentNullException>(() => StartXFromZero(ref container));
             Assert.That(ex.Message.ToLowerInvariant(), Does.Contain("count:0"));
@@ -37,7 +39,7 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_EmptyContainer_ThrowsArgumentNullException()
         {
-            ICollection<System.Numerics.Vector2> container = new List<System.Numerics.Vector2>();
+            ICollection<Vector2> container = new List<Vector2>();
 
             ArgumentNullException ex = Assert.Throws<ArgumentNullException>(() => StartXFromZero(ref container));
             Assert.That(ex.ParamName, Is.EqualTo("container"));
@@ -59,20 +61,20 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_ValidContainer_TranslatesCorrectly()
         {
-            ICollection<System.Numerics.Vector2> container = new List<System.Numerics.Vector2>
+            ICollection<Vector2> container = new List<Vector2>
             {
-                new System.Numerics.Vector2(15, 25),
-                new System.Numerics.Vector2(10, 20),
-                new System.Numerics.Vector2(30, 40)
+                new Vector2(15, 25),
+                new Vector2(10, 20),
+                new Vector2(30, 40)
             };
 
             StartXFromZero(ref container);
 
-            List<System.Numerics.Vector2> expected = new List<System.Numerics.Vector2>
+            List<Vector2> expected = new List<Vector2>
             {
-                new System.Numerics.Vector2(0, 20),
-                new System.Numerics.Vector2(5, 25),
-                new System.Numerics.Vector2(20, 40)
+                new Vector2(0, 20),
+                new Vector2(5, 25),
+                new Vector2(20, 40)
             };
 
             CollectionAssert.AreEqual(expected, container);
@@ -103,20 +105,20 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_WorksWithVector3()
         {
-            ICollection<System.Numerics.Vector3> container = new List<System.Numerics.Vector3>
+            ICollection<Vector3> container = new List<Vector3>
             {
-                new System.Numerics.Vector3(15, 25, 5),
-                new System.Numerics.Vector3(10, 20, 3),
-                new System.Numerics.Vector3(30, 40, 10)
+                new Vector3(15, 25, 5),
+                new Vector3(10, 20, 3),
+                new Vector3(30, 40, 10)
             };
 
             StartXFromZero(ref container);
 
-            List<System.Numerics.Vector3> expected = new()
+            List<Vector3> expected = new()
             {
-                new System.Numerics.Vector3(0, 20, 3),
-                new System.Numerics.Vector3(5, 25, 5),
-                new System.Numerics.Vector3(20, 40, 10)
+                new Vector3(0, 20, 3),
+                new Vector3(5, 25, 5),
+                new Vector3(20, 40, 10)
             };
 
             CollectionAssert.AreEqual(expected, container);
@@ -147,20 +149,20 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_AllElementsSameXValue_TranslatesCorrectly()
         {
-            ICollection<System.Numerics.Vector2> container = new List<System.Numerics.Vector2>
+            ICollection<Vector2> container = new List<Vector2>
             {
-                new System.Numerics.Vector2(10, 20),
-                new System.Numerics.Vector2(10, 25),
-                new System.Numerics.Vector2(10, 30)
+                new Vector2(10, 20),
+                new Vector2(10, 25),
+                new Vector2(10, 30)
             };
 
             StartXFromZero(ref container);
 
-            List<System.Numerics.Vector2> expected = new()
+            List<Vector2> expected = new()
             {
-                new System.Numerics.Vector2(0, 20),
-                new System.Numerics.Vector2(0, 25),
-                new System.Numerics.Vector2(0, 30)
+                new Vector2(0, 20),
+                new Vector2(0, 25),
+                new Vector2(0, 30)
             };
 
             CollectionAssert.AreEqual(expected, container);
@@ -169,20 +171,20 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_LargeNumbers_TranslatesCorrectly()
         {
-            ICollection<System.Numerics.Vector2> container = new List<System.Numerics.Vector2>
+            ICollection<Vector2> container = new List<Vector2>
             {
-                new System.Numerics.Vector2(1000000, 2000000),
-                new System.Numerics.Vector2(999995, 2000005),
-                new System.Numerics.Vector2(1000010, 2000010)
+                new Vector2(1000000, 2000000),
+                new Vector2(999995, 2000005),
+                new Vector2(1000010, 2000010)
             };
 
             StartXFromZero(ref container);
 
-            List<System.Numerics.Vector2> expected = new()
+            List<Vector2> expected = new()
             {
-                new System.Numerics.Vector2(0, 2000005),
-                new System.Numerics.Vector2(5, 2000000),
-                new System.Numerics.Vector2(15, 2000010)
+                new Vector2(0, 2000005),
+                new Vector2(5, 2000000),
+                new Vector2(15, 2000010)
             };
 
             CollectionAssert.AreEqual(expected, container);
@@ -191,20 +193,20 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_MixedLargeAndSmallNumbers_TranslatesCorrectly()
         {
-            ICollection<System.Numerics.Vector2> container = new List<System.Numerics.Vector2>
+            ICollection<Vector2> container = new List<Vector2>
             {
-                new System.Numerics.Vector2(1000000, 2000000),
-                new System.Numerics.Vector2(10, 20),
-                new System.Numerics.Vector2(1000010, 2000010)
+                new Vector2(1000000, 2000000),
+                new Vector2(10, 20),
+                new Vector2(1000010, 2000010)
             };
 
             StartXFromZero(ref container);
 
-            List<System.Numerics.Vector2> expected = new()
+            List<Vector2> expected = new()
             {
-                new System.Numerics.Vector2(0, 20),
-                new System.Numerics.Vector2(999990, 2000000),
-                new System.Numerics.Vector2(1000000, 2000010)
+                new Vector2(0, 20),
+                new Vector2(999990, 2000000),
+                new Vector2(1000000, 2000010)
             };
 
             CollectionAssert.AreEqual(expected, container);
@@ -213,11 +215,11 @@ namespace VR_Koni.Tests
         [Test]
         public void StartXFromZero_ContainerWithNullElements_FiltersNullAndWarns()
         {
-            ICollection<System.Numerics.Vector2?> container = new List<System.Numerics.Vector2?>
+            ICollection<Vector2?> container = new List<Vector2?>
             {
-                new System.Numerics.Vector2(10, 20),
+                new Vector2(10, 20),
                 null,
-                new System.Numerics.Vector2(30, 40)
+                new Vector2(30, 40)
             };
 
             LogAssert.Expect(LogType.Warning, "StartXFromZero: 1 point(s) were removed.");
