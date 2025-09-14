@@ -1,8 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {
@@ -271,7 +271,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             
             // Create 3D texture with calculated resolution
             sdfTexture = new RenderTexture(_textureResolution.x, _textureResolution.y, 0, RenderTextureFormat.RFloat);
-            sdfTexture.dimension = UnityEngine.Rendering.TextureDimension.Tex3D;
+            sdfTexture.dimension = TextureDimension.Tex3D;
             sdfTexture.volumeDepth = _textureResolution.z;
             sdfTexture.enableRandomWrite = true;
             sdfTexture.wrapMode = TextureWrapMode.Clamp;
@@ -316,21 +316,21 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 case SDFShapes.ShapeType.Sphere:
                     SDFShapes.SphereParams sphereParams = (SDFShapes.SphereParams)_sdfShape;
-                    sphereParamsBuffer = new ComputeBuffer(1, System.Runtime.InteropServices.Marshal.SizeOf<SDFShapes.SphereParams>());
+                    sphereParamsBuffer = new ComputeBuffer(1, Marshal.SizeOf<SDFShapes.SphereParams>());
                     sphereParamsBuffer.SetData(new SDFShapes.SphereParams[] { sphereParams });
                     sdfCompute.SetBuffer(kernelIndex, "_SphereParams", sphereParamsBuffer);
                     break;
                     
                 case SDFShapes.ShapeType.Box:
                     SDFShapes.BoxParams boxParams = (SDFShapes.BoxParams)_sdfShape;
-                    boxParamsBuffer = new ComputeBuffer(1, System.Runtime.InteropServices.Marshal.SizeOf<SDFShapes.BoxParams>());
+                    boxParamsBuffer = new ComputeBuffer(1, Marshal.SizeOf<SDFShapes.BoxParams>());
                     boxParamsBuffer.SetData(new SDFShapes.BoxParams[] { boxParams });
                     sdfCompute.SetBuffer(kernelIndex, "_BoxParams", boxParamsBuffer);
                     break;
                     
                 case SDFShapes.ShapeType.Sling:
                     SDFShapes.SlingParams slingParams = (SDFShapes.SlingParams)_sdfShape;
-                    slingParamsBuffer = new ComputeBuffer(1, System.Runtime.InteropServices.Marshal.SizeOf<SDFShapes.SlingParams>());
+                    slingParamsBuffer = new ComputeBuffer(1, Marshal.SizeOf<SDFShapes.SlingParams>());
                     slingParamsBuffer.SetData(new SDFShapes.SlingParams[] { slingParams });
                     sdfCompute.SetBuffer(kernelIndex, "_SlingParams", slingParamsBuffer);
                     break;

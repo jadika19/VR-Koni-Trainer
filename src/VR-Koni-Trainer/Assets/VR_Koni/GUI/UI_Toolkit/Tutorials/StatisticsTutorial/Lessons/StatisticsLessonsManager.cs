@@ -1,10 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni;
-using VR_Koni.GUI;
 using VR_Koni.GUI.UI_Toolkit.Helper;
 using VR_Koni.GUI.UI_Toolkit.MainMenu;
 

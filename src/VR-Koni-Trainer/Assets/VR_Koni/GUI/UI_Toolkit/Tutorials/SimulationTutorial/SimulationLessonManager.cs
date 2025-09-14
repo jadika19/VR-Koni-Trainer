@@ -1,11 +1,8 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 using VR_Koni.GUI.UI_Toolkit.MainMenu;
 using VR_Koni.Tutorials;
-
 
 namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
 {

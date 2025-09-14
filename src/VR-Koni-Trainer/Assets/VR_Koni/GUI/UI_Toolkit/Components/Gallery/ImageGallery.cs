@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -75,7 +74,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Gallery
                 }
             };
                         
-            Image imageIcon = new UnityEngine.UIElements.Image
+            Image imageIcon = new Image
             {
                 name = "image-icon",
                 image = texture,
@@ -203,7 +202,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Gallery
                     
                 foreach (VisualElement galleryImageContainer in scrollView.Children())
                 {   
-                    Image image = galleryImageContainer.Q<UnityEngine.UIElements.Image>("image-icon");
+                    Image image = galleryImageContainer.Q<Image>("image-icon");
                             
                     if (image != null)
                     {
@@ -227,7 +226,7 @@ namespace VR_Koni.GUI.UI_Toolkit.Components.Gallery
                 
                 foreach (VisualElement galleryImageContainer in scrollView.Children())
                 {   
-                    Image image = galleryImageContainer.Q<UnityEngine.UIElements.Image>("image-icon");
+                    Image image = galleryImageContainer.Q<Image>("image-icon");
                     if (image != null)
                     {
                         image.style.width = imageWidth;

@@ -9,6 +9,7 @@ using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
 using UnityEngine;
+using Color = System.Drawing.Color;
 
 namespace VR_Koni.UserData.Export
 {
@@ -218,7 +219,7 @@ namespace VR_Koni.UserData.Export
                 graphSheet.Cells[graphRow, 1].Value = "Surgery ID: " + surgery.Id;
                 graphSheet.Cells[graphRow, 1].Style.Font.Bold = true;
                 graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.PatternType = ExcelFillStyle.Solid;
-                graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.CornflowerBlue);
+                graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.BackgroundColor.SetColor(Color.CornflowerBlue);
                 
                 // Set the x-Axis max values for the overview charts based on the current surgery data
                 if (maxTimeValue < surgery.GetDepthData().Max(t => t.Item1))
@@ -302,7 +303,7 @@ namespace VR_Koni.UserData.Export
             
             // Mark the first row of the surgery data with a blue background
             graphSheet.Cells[dataRow + 1, TIME_COLUMN, dataRow + 1, VELOCITY_COLUMN].Style.Fill.PatternType = ExcelFillStyle.Solid;
-            graphSheet.Cells[dataRow + 1, TIME_COLUMN, dataRow + 1, VELOCITY_COLUMN].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.CornflowerBlue);
+            graphSheet.Cells[dataRow + 1, TIME_COLUMN, dataRow + 1, VELOCITY_COLUMN].Style.Fill.BackgroundColor.SetColor(Color.CornflowerBlue);
 
             List<Tuple<float, float>> depthData = s.GetDepthData();
             List<Tuple<float, float>> velocityData = s.GetVelocityData();

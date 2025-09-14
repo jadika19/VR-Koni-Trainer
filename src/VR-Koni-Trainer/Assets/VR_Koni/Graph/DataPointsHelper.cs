@@ -1,9 +1,10 @@
 #nullable enable //The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.
 
 using System;
-using System.Text;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
+using System.Text;
 
 namespace VR_Koni.Graph
 {
@@ -36,8 +37,8 @@ namespace VR_Koni.Graph
                 _ = sb.AppendLine($"{index++} {FormatDataPoint(point)}");
             }
 
-            if (typeof(T) == typeof(System.Numerics.Vector2) ||
-                typeof(T) == typeof(System.Numerics.Vector3) ||
+            if (typeof(T) == typeof(Vector2) ||
+                typeof(T) == typeof(Vector3) ||
                 typeof(T) == typeof(Tuple<float, float>) ||
                 typeof(T) == typeof(Tuple<float, float, float>))
             {
@@ -62,8 +63,8 @@ namespace VR_Koni.Graph
 
             return point switch
             {
-                System.Numerics.Vector2 v2 => $"(x: {v2.X:F7}, y: {v2.Y:F7})",
-                System.Numerics.Vector3 v3 => $"(x: {v3.X:F7}, y: {v3.Y:F7}, z: {v3.Z:F7})",
+                Vector2 v2 => $"(x: {v2.X:F7}, y: {v2.Y:F7})",
+                Vector3 v3 => $"(x: {v3.X:F7}, y: {v3.Y:F7}, z: {v3.Z:F7})",
                 Tuple<float, float> tuple => $"(x: {tuple.Item1:F7}, y: {tuple.Item2:F7})",
                 Tuple<float, float, float> tuple => $"(x: {tuple.Item1:F7}, y: {tuple.Item2:F7}, z: {tuple.Item3:F7})",
                 _ => throw new
@@ -81,11 +82,11 @@ namespace VR_Koni.Graph
 
             try
             {
-                if (typeof(T) == typeof(System.Numerics.Vector2))
+                if (typeof(T) == typeof(Vector2))
                 {
                     foreach (T? p in dataPoints)
                     {
-                        if (p is System.Numerics.Vector2 vector2)
+                        if (p is Vector2 vector2)
                         {
                             Tuple<float, float> xDimensionStats = GetMinMax(dataPoints, _ => vector2.X);
                             Tuple<float, float> yDimensionStats = GetMinMax(dataPoints, _ => vector2.Y);
@@ -94,11 +95,11 @@ namespace VR_Koni.Graph
                         }
                     }
                 }
-                else if (typeof(T) == typeof(System.Numerics.Vector3))
+                else if (typeof(T) == typeof(Vector3))
                 {
                     foreach (T? p in dataPoints)
                     {
-                        if (p is System.Numerics.Vector3 vector3)
+                        if (p is Vector3 vector3)
                         {
                             Tuple<float, float> xDimensionStats = GetMinMax(dataPoints, _ => vector3.X);
                             Tuple<float, float> yDimensionStats = GetMinMax(dataPoints, _ => vector3.Y);

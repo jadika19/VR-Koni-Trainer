@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 
 namespace VR_Koni.Graph
 {
@@ -109,9 +110,9 @@ namespace VR_Koni.Graph
             {
                 return (T)(object)new Tuple<float, float>(t, depth);
             }
-            else if (typeof(T) == typeof(System.Numerics.Vector2))
+            else if (typeof(T) == typeof(Vector2))
             {
-                return (T)(object)new System.Numerics.Vector2(t, depth);
+                return (T)(object)new Vector2(t, depth);
             }
             else
             {

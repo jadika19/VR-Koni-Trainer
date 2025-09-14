@@ -1,13 +1,14 @@
 #nullable enable //The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.
 
-using Mono.Data.Sqlite;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using System.Runtime.Serialization.Formatters.Binary;
-using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization.Formatters.Binary;
+using Mono.Data.Sqlite;
 using UnityEngine;
+using Vector2 = System.Numerics.Vector2;
 
 namespace VR_Koni.Graph
 {
@@ -152,17 +153,17 @@ namespace VR_Koni.Graph
             const int DEGREE_OF_MULTIPLICATION = 1000;
             return data switch
             {
-                List<Tuple<float, float>> tupleList when typeof(T) == typeof(System.Numerics.Vector2) =>
-                    tupleList.Select(t => (T)(object)new System.Numerics.Vector2(t.Item1, t.Item2 * DEGREE_OF_MULTIPLICATION)).ToList(),
+                List<Tuple<float, float>> tupleList when typeof(T) == typeof(Vector2) =>
+                    tupleList.Select(t => (T)(object)new Vector2(t.Item1, t.Item2 * DEGREE_OF_MULTIPLICATION)).ToList(),
 
                 List<Tuple<float, float>> tupleList when typeof(T) == typeof(Tuple<float, float>) =>
                     tupleList.Select(t => (T)(object)Tuple.Create(t.Item1, t.Item2 * DEGREE_OF_MULTIPLICATION)).ToList(),
 
-                List<System.Numerics.Vector2> vectorList when typeof(T) == typeof(Tuple<float, float>) =>
+                List<Vector2> vectorList when typeof(T) == typeof(Tuple<float, float>) =>
                     vectorList.Select(v => (T)(object)Tuple.Create(v.X, v.Y * DEGREE_OF_MULTIPLICATION)).ToList(),
 
-                List<System.Numerics.Vector2> vectorList when typeof(T) == typeof(System.Numerics.Vector2) =>
-                    vectorList.Select(v => (T)(object)new System.Numerics.Vector2(v.X, v.Y * DEGREE_OF_MULTIPLICATION)).ToList(),
+                List<Vector2> vectorList when typeof(T) == typeof(Vector2) =>
+                    vectorList.Select(v => (T)(object)new Vector2(v.X, v.Y * DEGREE_OF_MULTIPLICATION)).ToList(),
 
                 _ => throw new InvalidCastException($"Cannot convert from {data.GetType()} to List<{typeof(T)}>. " +
                         "Supported types as of now are System.Numerics.Vector2 and Tuple<float, float>.")

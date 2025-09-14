@@ -1,5 +1,6 @@
 
 using UnityEngine;
+
 namespace VR_Koni.Magnifier
 {
     public class HeadTriggerDetection : MonoBehaviour

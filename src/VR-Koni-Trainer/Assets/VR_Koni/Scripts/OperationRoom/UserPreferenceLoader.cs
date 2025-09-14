@@ -1,4 +1,3 @@
-using System;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using VR_Koni.UserData;

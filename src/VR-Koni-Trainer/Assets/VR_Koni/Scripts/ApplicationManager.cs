@@ -3,13 +3,11 @@ using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.GUI.UI_Toolkit.MainMenu;
 using VR_Koni.GUI.UI_Toolkit.Popup;
-using VR_Koni.UserData;
 
 namespace VR_Koni
 {

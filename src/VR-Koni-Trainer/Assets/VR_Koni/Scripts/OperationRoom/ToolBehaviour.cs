@@ -1,13 +1,8 @@
 using System;
 using System.Collections.Generic;
-
 using System.Text;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.Audio;
-
 using VR_Koni.ElectroSnare;
 
 namespace VR_Koni.OperationRoom
