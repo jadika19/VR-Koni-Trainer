@@ -16,8 +16,7 @@ namespace VR_Koni.UserData
         }
 
         public UserPrivileges Privileges { get; private set; }
-        public string Clearname { get; private set; }
-        public SecureString Username { get; private set; }
+        public string Username { get; private set; }
         public List<Surgery> Surgeries;
         public const string SQL_POST_QUERY = @"
             INSERT INTO user (username, password, privilege)
@@ -33,8 +32,7 @@ namespace VR_Koni.UserData
         /// </summary>
         public User(string clearname, UserPrivileges privilege, UserPreferences userPreference = null) {
             Privileges = privilege;
-            Username = new SecureString(clearname);
-            Clearname = clearname;
+            Username = clearname;
             Surgeries = new List<Surgery>();
             Preferences = userPreference ?? new UserPreferences();
         }

@@ -61,7 +61,7 @@ namespace VR_Koni.UserData
                 using (IDbCommand cmd = con.CreateCommand()) {
                     cmd.CommandText = User.SQL_POST_QUERY;
                     AddParams(cmd, new Dictionary<string, object> {
-                        ["@username"] = new SecureString(username).Hashed,
+                        ["@username"] = username,
                         ["@password"] = new SecureString(password).Hashed,
                         ["@privilege"] = (int) User.UserPrivileges.Participant
                     });
@@ -70,9 +70,12 @@ namespace VR_Koni.UserData
 
                 using (IDbCommand cmd = con.CreateCommand()) {
                     cmd.CommandText = @"
-                    INSERT INTO user_preferences (username)
-                    VALUES (@username);";
-                    cmd.Parameters.Add(new SqliteParameter("@username", new SecureString(username).Hashed));
+                        INSERT INTO user_preferences (username)
+                        VALUES (@username);";
+                    AddParams(cmd, new Dictionary<string, object>
+                    {
+                        ["@username"] = username
+                    });
                     cmd.ExecuteNonQuery();
                 }
 
@@ -84,41 +87,100 @@ namespace VR_Koni.UserData
             }
         }
         
-        public bool LogInUser(string clearname, string password) {
+       public bool LogInUser(string clearname, string password) {
             using IDbConnection con = OpenConnection();
+            string hashedName = new SecureString(clearname).Hashed;
 
             try {
-                IDataReader userResult = ExecuteQuery(con, $@"
-                    SELECT password, privilege
-                    FROM user
-                    WHERE user.username = '{new SecureString(clearname)}';
-                ");
+                bool isHashedUser = false;
+                string storedUsername = null;
+                SecureString storedHashedPw = null;
+                User.UserPrivileges privilege = User.UserPrivileges.Participant;
+                
+                using (IDbCommand cmd = con.CreateCommand()) {
+                    cmd.CommandText = @"
+                        SELECT username, password, privilege
+                        FROM user
+                        WHERE username = @username;
+                    ";
+                    AddParams(cmd, new Dictionary<string, object> { ["@username"] = hashedName });
 
-                if (userResult.Read()) {
-                    SecureString hashedPw = new(userResult.GetString(0), true);
-                    User.UserPrivileges privilege = (User.UserPrivileges)userResult.GetInt16(1);
-                    
-                    if (hashedPw.CheckString(password)) {
-                        IDataReader preferencesResult = ExecuteQuery(con, $@"
+                    using (IDataReader reader = cmd.ExecuteReader()) {
+                        if (reader.Read()) {
+                            isHashedUser = true;
+                            storedUsername = reader.GetString(0);
+                            storedHashedPw = new SecureString(reader.GetString(1), true);
+                            privilege = (User.UserPrivileges)reader.GetInt16(2);
+                        }
+                    }
+                }
+                
+                if (storedUsername == null) {
+                    using (IDbCommand cmd = con.CreateCommand()) {
+                        cmd.CommandText = @"
+                            SELECT username, password, privilege
+                            FROM user
+                            WHERE username = @username;
+                        ";
+                        AddParams(cmd, new Dictionary<string, object> { ["@username"] = clearname });
+
+                        using (IDataReader reader = cmd.ExecuteReader()) {
+                            if (reader.Read()) {
+                                storedUsername = reader.GetString(0);
+                                storedHashedPw = new SecureString(reader.GetString(1), true);
+                                privilege = (User.UserPrivileges)reader.GetInt16(2);
+                                isHashedUser = false;
+                            }
+                        }
+                    }
+                }
+                
+                if (storedUsername != null && storedHashedPw != null && storedHashedPw.CheckString(password)) {
+                    UserPreferences preferences;
+                    using (IDbCommand prefCmd = con.CreateCommand()) {
+                        prefCmd.CommandText = $@"
                             SELECT {UserPreferences.SQL_SELECT_HEADER}
                             FROM user_preferences
-                            WHERE user_preferences.username = '{new SecureString(clearname)}';
-                        ");
+                            WHERE username = @username;
+                        ";
+                        AddParams(prefCmd, new Dictionary<string, object> { ["@username"] = storedUsername });
 
-                        UserPreferences preferences = preferencesResult.Read() ? new UserPreferences(preferencesResult) : new();
-                        CurrentUser = new User(clearname, privilege, preferences);
-
-                        CurrentUser.Surgeries = FetchSurgeriesForUser(CurrentUser.Username.Hashed);
-                        UpdatePreferencesInGame(preferences);
-                        return true;
+                        using (IDataReader prefReader = prefCmd.ExecuteReader()) {
+                            preferences = prefReader.Read() ? new UserPreferences(prefReader) : new UserPreferences();
+                        }
                     }
+                    
+                    CurrentUser = new User(clearname, privilege, preferences);
+                    CurrentUser.Surgeries = FetchSurgeriesForUser(storedUsername);
+                    UpdatePreferencesInGame(preferences);
+
+                    // Migration from old hashed usernames to plain text usernames
+                    if (isHashedUser) {
+                        using (IDbCommand cmd = con.CreateCommand()) {
+                            cmd.CommandText = @"
+                                UPDATE user SET username = @newUsername WHERE username = @oldUsername;
+                                UPDATE user_preferences SET username = @newUsername WHERE username = @oldUsername;
+                                UPDATE surgery SET username = @newUsername WHERE username = @oldUsername;
+                            ";
+                            AddParams(cmd, new Dictionary<string, object>
+                            {
+                                ["@newUsername"] = clearname,
+                                ["@oldUsername"] = hashedName
+                            });
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                    return true;
                 }
             }
             catch (Exception ex) {
                 Debug.LogError($"Error during login: {ex.Message}");
             }
+
             return false;
         }
+
         
         
         private void UpdatePreferencesInGame(UserPreferences preferences) {
@@ -205,7 +267,7 @@ namespace VR_Koni.UserData
             List<Surgery> allSurgeries = new();
             using IDbConnection con = OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {Surgery.SQL_SELECT_HEADER} FROM surgery WHERE username != '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918' ORDER BY username;";
+            cmd.CommandText = $"SELECT {Surgery.SQL_SELECT_HEADER} FROM surgery WHERE username != 'admin' ORDER BY username;";
             IDataReader result = cmd.ExecuteReader();
 
             while (result.Read())

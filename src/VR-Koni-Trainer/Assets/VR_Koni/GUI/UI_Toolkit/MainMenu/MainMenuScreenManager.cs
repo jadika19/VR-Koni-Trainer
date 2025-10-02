@@ -136,7 +136,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu
             switchLegalViewButton = rootElement.Q<Button>("LegalButton");
             
             userNameButton = rootElement.Q<Button>("UserButton");
-            userNameButton.text = DataManager.Instance?.CurrentUser?.Clearname ?? "<ERROR>";
+            userNameButton.text = DataManager.Instance?.CurrentUser?.Username ?? "<ERROR>";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");

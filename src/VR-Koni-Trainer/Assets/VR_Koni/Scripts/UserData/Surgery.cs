@@ -39,7 +39,7 @@ namespace VR_Koni.UserData
         public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria) 
         {
             if (DataManager.Instance.CurrentUser != null)
-                Username = DataManager.Instance.CurrentUser.Username.Hashed;
+                Username = DataManager.Instance.CurrentUser.Username;
 
             Id = -1;
             //Username = DataManager.Instance.CurrentUser.Username.Hashed;
