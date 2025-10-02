@@ -69,33 +69,36 @@ namespace VR_Koni.UserData.Export
             }
         }
         
-        /// Creates a mapping to obfuscate usernames and groups surgeries by user.
+        /// Creates a mapping with usernames and groups surgeries by user.
         private Dictionary<string, List<Surgery>> CreateUserMapping(List<Surgery> surgeries)
         {
-            Dictionary<string, string> obfuscateMapping = surgeries
-                                                          .Select(s => s.Username)
-                                                          .Distinct()
-                                                          .Select((username, index) => new KeyValuePair<string, string>(username, $"User #{index + 1}"))
-                                                          .ToDictionary(pair => pair.Key, pair => pair.Value);
-            
-            Dictionary<string, List<Surgery>> userMapping = new Dictionary<string, List<Surgery>>();
+            Dictionary<string, List<Surgery>> userMapping = new();
 
             foreach (Surgery surgery in surgeries)
             {
-                string obfuscatedUsername = obfuscateMapping[surgery.Username];
-                surgery.Username = obfuscatedUsername;
+                string username = surgery.Username;
+                if (!string.IsNullOrEmpty(username) &&
+                    username.Length == 64 &&
+                    username.All(Uri.IsHexDigit))
+                {
+                    username = "User_" + username[..10];
+                    surgery.Username = username;
+                }
 
-                if (!userMapping.TryGetValue(obfuscatedUsername, out List<Surgery> list))
+                if (!userMapping.TryGetValue(username, out List<Surgery> list))
                 {
                     list = new List<Surgery>();
-                    userMapping[obfuscatedUsername] = list;
+                    userMapping[username] = list;
                 }
-                
+
                 list.Add(surgery);
             }
-            
+
             return userMapping;
         }
+
+
+
         
         /// Generates data and graph worksheets for each user, including a general overview.
         private void ProcessUserData(Dictionary<string, List<Surgery>> userMapping)
@@ -167,7 +170,7 @@ namespace VR_Koni.UserData.Export
                 "3. Each surgery is represented by a row in the Overview table. You can click on the Username to navigate to the detailed statistics for the user, or on the SurgeryID to view the charts and images of the specific surgery.",
                 "4. The data is organized in different tables, 2 for each user: _data holds all summarised data for all surgeries of a given user and _chart holds all data and charts of this user.",
                 "5. The Graphs table contains detailed charts for each surgery, including depth over time, depth over main direction, velocity over time and main direction over time.",
-                "6. To ensure data protection, all usernames have been obfuscated."
+                "6. This export uses the original usernames as stored in the system."
             };
 
             for (int i = 0; i < usageHints.Length; i++)
