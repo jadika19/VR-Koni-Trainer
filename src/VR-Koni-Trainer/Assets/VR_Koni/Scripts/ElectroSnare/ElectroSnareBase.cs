@@ -41,11 +41,14 @@ public class ElectroSnareBase : MonoBehaviour
             if (wirePointCollider == null) continue;
                 
             Collider[] colliders = Physics.OverlapSphere(wirePoint.position, wirePointCollider.bounds.extents.magnitude);
+            
+            LayerMask UIMask = LayerMask.NameToLayer("UI");
+            
             foreach (Collider collider in colliders)
             {
                 if (collider.gameObject.layer == LayerMask.NameToLayer("Sling")) continue;
                     
-                if (collider.transform.name != wirePointCollider.transform.name)
+                if (collider.transform.name != wirePointCollider.transform.name && collider.gameObject.layer != UIMask)
                     TriggerHapticFeedbackOnSelectedController(collisionHapticAmplitude);
             }
         }
@@ -54,6 +57,9 @@ public class ElectroSnareBase : MonoBehaviour
     #region Haptic Feedback Logic
     private void OnTriggerStay(Collider otherCollider)
     {
+        LayerMask UIMask = LayerMask.NameToLayer("UI");
+        
+        if (otherCollider.gameObject.layer != UIMask) return;
         if (otherCollider.transform.name == transform.name) return;
         if (otherCollider.isTrigger) return;
 

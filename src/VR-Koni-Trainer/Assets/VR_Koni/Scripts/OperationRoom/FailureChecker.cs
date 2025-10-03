@@ -228,7 +228,8 @@ namespace VR_Koni.OperationRoom
             cylinderMask = LayerMask.GetMask("Cylinder");
             LayerMask slingMask = LayerMask.GetMask("Sling");
             LayerMask tableMask = LayerMask.GetMask("Table");
-            hitLayers = koniObjectMask | cylinderMask | tableMask | slingMask;
+            LayerMask UIMask = LayerMask.GetMask("UI");
+            hitLayers = koniObjectMask | cylinderMask | tableMask | slingMask | UIMask;
         }
 
         /// <summary>
