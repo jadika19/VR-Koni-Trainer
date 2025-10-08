@@ -15,6 +15,11 @@ https://www.medical-videos.com/de/leep-conization-with-monopolar-electrodes/
 
 Don't hesitate to visit the [Wiki](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home) of this project to gain more information.
 
+## Terminology
+The VR environment was deliberately abstracted from both the operating theater and the gynecological surgery suite, stripping it down to its essential elements so as not to highlight any potentially sexist aspects. The graphic below presents the key terms in German and English and the terminology most commonly used by developers.
+
+![terminology](learning/resources/terminology.png)
+
 ## Requirements
 
 A good overview can be found in the initial [concept](ux/Konzept_KoniTrainerVR.pdf) (in German).
