@@ -94,7 +94,7 @@
                 {
                     "name": "",
                     "id": "4d22c160-9642-4784-bed3-f108d9099185",
-                    "path": "<HandheldARInputDevice>/devicePosition",
+                    "path": "<XRHMD>/devicePosition",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

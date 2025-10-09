@@ -48,8 +48,6 @@ namespace VR_Koni.OperationRoom.RadialMenu
             xrSimpleInteractable.lastHoverExited.AddListener(HandleUnhovered);
 
             // Select Events
-            //xrSimpleInteractable.firstSelectEntered.AddListener(HandleSelected);
-            //xrSimpleInteractable.lastSelectExited.AddListener(HandleUnselected);
             xrSimpleInteractable.activated.AddListener(HandleSelected);
             xrSimpleInteractable.deactivated.AddListener(HandleUnselected);
             
@@ -64,22 +62,18 @@ namespace VR_Koni.OperationRoom.RadialMenu
         
             // Execute the action
             ExecuteAction();
-        
-            Debug.Log($"Radial Part {partIndex} HandleSelected!");
         }
 
         private void HandleUnselected(DeactivateEventArgs args)
         {
             isSelected = false;
             UpdateVisualState();
-            Debug.Log($"Radial Part {partIndex} HandleUnselected!");
         }
 
         private void HandleHovered(HoverEnterEventArgs args)
         {
             isHovered = true;
             UpdateVisualState();
-            Debug.Log($"Radial Part {partIndex} HandleHovered!");
         }
 
         private void HandleUnhovered(HoverExitEventArgs args)
@@ -87,7 +81,6 @@ namespace VR_Koni.OperationRoom.RadialMenu
             isHovered = false;
             isSelected = false;
             UpdateVisualState();
-            Debug.Log($"Radial Part {partIndex} HandleUnhovered!");
         }
 
         // Execute the assigned action
