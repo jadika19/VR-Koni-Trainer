@@ -47,7 +47,8 @@ public class ElectroSnareBase : MonoBehaviour
             foreach (Collider collider in colliders)
             {
                 if (collider.gameObject.layer == LayerMask.NameToLayer("Sling")) continue;
-                    
+                if (collider.isTrigger) continue;
+                
                 if (collider.transform.name != wirePointCollider.transform.name && collider.gameObject.layer != UIMask)
                     TriggerHapticFeedbackOnSelectedController(collisionHapticAmplitude);
             }

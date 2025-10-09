@@ -9,31 +9,17 @@ namespace VR_Koni.OperationRoom
         void Start()
         {
             GameObject[] PatientArray = GameObject.FindGameObjectsWithTag("Patient");
-            GameObject[] PlayerArray = GameObject.FindGameObjectsWithTag("Player");
-            
-            foreach (GameObject player in PlayerArray)
-            {
-                GameObject cameraOffset = player.GetNamedChild("Camera Offset");
-                XROrigin xrOrigin = player.GetComponent<XROrigin>();
 
-                cameraOffset.transform.position = new Vector3(cameraOffset.transform.position.x,
-                                                              cameraOffset.transform.position.y + 
-                                                              DataManager.Instance.CurrentUser.Preferences.PersonHeight,
-                                                              cameraOffset.transform.position.z);
-                
-                xrOrigin.CameraYOffset += DataManager.Instance.CurrentUser.Preferences.PersonHeight;
-            }
-            
             foreach (GameObject patient in PatientArray)
             {
                 float yTransition = patient.transform.position.y +
-                    DataManager.Instance.CurrentUser.Preferences.PatientHeight;
+                                    DataManager.Instance.CurrentUser.Preferences.PatientHeight;
 
                 patient.transform.position = new Vector3(
-                    patient.transform.position.x,
-                    yTransition,
-                    patient.transform.position.z
-                );
+                                                         patient.transform.position.x,
+                                                         yTransition,
+                                                         patient.transform.position.z
+                                                        );
             }
         }
     }

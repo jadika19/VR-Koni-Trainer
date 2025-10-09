@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: e097659e08dbd5a4aace122b321bc99e
   m_currentHash:
     serializedVersion: 2
-    Hash: c5cb89196ce3101604ddcf5436c0dcf5
+    Hash: be29cfca804310093aa82e12e4f854c9
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -33,6 +33,7 @@ MonoBehaviour:
   m_UniqueBundleIds: 0
   m_EnableJsonCatalog: 0
   m_NonRecursiveBuilding: 1
+  m_AllowNestedBundleFolders: 0
   m_CCDEnabled: 0
   m_maxConcurrentWebRequests: 3
   m_UseUWRForLocalBundles: 0
