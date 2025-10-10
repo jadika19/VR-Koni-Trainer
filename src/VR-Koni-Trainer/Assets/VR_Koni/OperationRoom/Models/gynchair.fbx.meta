@@ -3,7 +3,22 @@ guid: b90b1348bfa4a7b4ea8190c7977b5a1c
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black
+    second: {fileID: 2100000, guid: 7ccc2a2938738b7429c03a0a51b28972, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lens Material
+    second: {fileID: 2100000, guid: a99d835c73c9d18448b3abc3c4c9d0cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 977c9f2148cd7a44e9cc1f9db9c427f9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

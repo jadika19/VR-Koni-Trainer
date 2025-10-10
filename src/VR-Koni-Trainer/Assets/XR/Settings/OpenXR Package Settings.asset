@@ -246,8 +246,8 @@ MonoBehaviour:
   - {fileID: -913812788063060518}
   - {fileID: -2952068452285846403}
   - {fileID: -842634583288604837}
-  m_renderMode: 0
-  m_latencyOptimization: 0
+  m_renderMode: 1
+  m_latencyOptimization: 1
   m_autoColorSubmissionMode: 1
   m_colorSubmissionModes:
     m_List: 00000000
@@ -258,7 +258,7 @@ MonoBehaviour:
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
   m_hasMigratedMultiviewRenderRegionSetting: 1
-  m_foveatedRenderingApi: 0
+  m_foveatedRenderingApi: 1
   m_useOpenXRPredictedTime: 0
 --- !u!114 &-5062300840999885438
 MonoBehaviour:
@@ -314,7 +314,7 @@ MonoBehaviour:
   - {fileID: 7808228577092226284}
   - {fileID: -3714946853859671612}
   - {fileID: -1245890467120635771}
-  m_renderMode: 0
+  m_renderMode: 1
   m_latencyOptimization: 0
   m_autoColorSubmissionMode: 1
   m_colorSubmissionModes:
@@ -326,7 +326,7 @@ MonoBehaviour:
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
   m_hasMigratedMultiviewRenderRegionSetting: 1
-  m_foveatedRenderingApi: 0
+  m_foveatedRenderingApi: 1
   m_useOpenXRPredictedTime: 0
 --- !u!114 &-4886866576457920547
 MonoBehaviour:

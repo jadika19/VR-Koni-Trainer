@@ -23,7 +23,9 @@ public class Clock : MonoBehaviour
     
     void Rotate()
     {
-        DateTime time = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.Local);
+        TimeZoneInfo timeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+        DateTime time = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, timeZone);
+        
         float hour = time.Hour % 12 + time.Minute / 60f + time.Second / 3600f;
 
         hoursPivot.localRotation =
