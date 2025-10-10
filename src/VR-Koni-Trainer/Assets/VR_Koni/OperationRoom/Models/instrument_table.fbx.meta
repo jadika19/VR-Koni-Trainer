@@ -3,7 +3,32 @@ guid: fc833b7fc858bc24dbbfb1d9ae2e0c51
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metall
+    second: {fileID: 2100000, guid: 03df2dfae08ab674c833c5285e13607f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plastic
+    second: {fileID: 2100000, guid: 92a7c000a920c8e46a9fdb20d6539af9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plastic_Light
+    second: {fileID: 2100000, guid: b3fbe9b9fd4263b4ea19e528403329e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Towel
+    second: {fileID: 2100000, guid: 8922c1f86ad3540418c43396cfb710d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wheel
+    second: {fileID: 2100000, guid: 4767c2e678d7c984d87bcb4d5c8fbb64, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

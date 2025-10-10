@@ -1,5 +1,8 @@
-Shader "Custom/RayMarcher_WorldSpace" {
+Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
     Properties {
+        // Settings
+        [Toggle(USE_HIGH_QUALITY)] _UseHighQuality("PBR Rendering", Float) = 1
+        
         // Main material properties
         _Albedo_1("Primary Object Color", Color) = (.45, .37, .67, 1)
         _SpecularColor("Specular Color", Color) = (1, 1, 1, 1)
@@ -16,24 +19,40 @@ Shader "Custom/RayMarcher_WorldSpace" {
     }
 
     SubShader {
-        Tags { "RenderType"="Opaque" "Queue"="Geometry"}
+        Tags { 
+            "RenderType" = "Opaque" 
+            "Queue" = "Geometry"
+            "RenderPipeline" = "UniversalPipeline"
+        }
+        
         Cull Off
         ZWrite On
+        ZTest LEqual
 
         Pass {
-            Tags { "LightMode" = "ForwardBase" }
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
             
-            CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #pragma target 4.5
-            #pragma hardware_tier_variants d3d11 vulkan
-            #pragma multi_compile_fwdbase
-            #pragma multi_compile_fwdadd
-            #pragma multi_compile _ BOUNDING_SPHERE_OFF
             
-            #include "UnityCG.cginc"
-            #include "UnityLightingCommon.cginc"
+            // Single Pass Instanced support
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ UNITY_STEREO_INSTANCING_ENABLED UNITY_STEREO_MULTIVIEW_ENABLED
+            
+            #pragma shader_feature_local USE_HIGH_QUALITY
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile _ _SHADOWS_SOFT
+            #pragma multi_compile _ BOUNDING_SPHERE_OFF
+            #pragma multi_compile_fog
+            
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             // Shape type constants for debug system
             #define SHAPE_TYPE_AMOUNT 3
@@ -50,36 +69,49 @@ Shader "Custom/RayMarcher_WorldSpace" {
             static const float MAT_CUT_SECONDARY = 5.0;
 
             // Object transform properties
-            float3 _ObjectOnePos;
-            float4 _ObjectOneRotQuat;
-            float3 _ObjectTwoPos;
-            float4 _ObjectTwoRotQuat;
+            CBUFFER_START(UnityPerMaterial)
+                float3 _ObjectOnePos;
+                float4 _ObjectOneRotQuat;
+                float3 _ObjectTwoPos;
+                float4 _ObjectTwoRotQuat;
 
-            // Material properties
-            float4 _Albedo_1;
-            float4 _SpecularColor;
-            float _Shininess;
-            float _BlendValue;
+                // Material properties
+                float4 _Albedo_1;
+                float4 _SpecularColor;
+                float _Shininess;
+                float _BlendValue;
 
-            // Texture properties
-            sampler2D _MainTex;
-            sampler2D _CancerTex;
-            sampler2D _CutTex;
-            float4 _MainTex_ST;
-            float4 _CutTex_ST;
-            float _TriplanarBlend;
+                // Texture properties
+                float4 _MainTex_ST;
+                float4 _CutTex_ST;
+                float _TriplanarBlend;
 
-            #if defined(UNITY_HARDWARE_TIER3)
-            sampler2D _BumpMap;
-            sampler2D _MetallicGlossMap;
-            float4 _BumpMap_ST;
-            float4 _MetallicGlossMap_ST;
+                #if defined(USE_HIGH_QUALITY)
+                float4 _BumpMap_ST;
+                float4 _MetallicGlossMap_ST;
+                #endif
+
+                // SDF volume texture and bounds
+                float3 _SDFVolumeMin;
+                float3 _SDFVolumeMax;
+            CBUFFER_END
+
+            // Texture declarations
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+            TEXTURE2D(_CancerTex);
+            SAMPLER(sampler_CancerTex);
+            TEXTURE2D(_CutTex);
+            SAMPLER(sampler_CutTex);
+            TEXTURE3D(_SDFTexture);
+            SAMPLER(sampler_SDFTexture);
+
+            #if defined(USE_HIGH_QUALITY)
+            TEXTURE2D(_BumpMap);
+            SAMPLER(sampler_BumpMap);
+            TEXTURE2D(_MetallicGlossMap);
+            SAMPLER(sampler_MetallicGlossMap);
             #endif
-
-            // SDF volume texture and bounds
-            sampler3D _SDFTexture;
-            float3 _SDFVolumeMin;
-            float3 _SDFVolumeMax;
 
             // Shape parameter structures
             struct SphereParams {
@@ -107,7 +139,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
             };
 
             // Debug buffer declarations
-            #if defined(SHADER_API_D3D11)
+            #if defined(SHADER_API_D3D11) || defined(SHADER_API_VULKAN)
             StructuredBuffer<uint> _DebugShapeTypeIDsAmount;
             StructuredBuffer<float3> _DebugPositions;
             StructuredBuffer<float4> _DebugRotations;
@@ -135,32 +167,37 @@ Shader "Custom/RayMarcher_WorldSpace" {
             static const SphereParams BOUNDING_SPHERE_PARAMS = {0.029};
 
             // Vertex shader structures
-            struct appdata {
-                float4 vertex : POSITION;
+            struct Attributes {
+                float4 positionOS : POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            struct v2f {
-                float4 pos : SV_POSITION;
-                float3 worldPos : TEXCOORD0;
-                float3 localPos : TEXCOORD1;
-                float4 projPos : TEXCOORD2;
-                float4x4 objectToWorld : TEXCOORD3;
-                float4x4 worldToObject : TEXCOORD11;
+            struct Varyings {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+                float3 positionOS : TEXCOORD1;
+                float4 screenPos : TEXCOORD2;
+                float fogCoord : TEXCOORD3;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            v2f vert(appdata v) {
-                v2f o;
-                float4 worldPos = mul(unity_ObjectToWorld, v.vertex);
-                o.worldPos = worldPos.xyz;
-                o.localPos = v.vertex.xyz;
-                o.pos = UnityObjectToClipPos(v.vertex);
-                o.projPos = ComputeScreenPos(o.pos);
-                COMPUTE_EYEDEPTH(o.projPos.z);
+            Varyings vert(Attributes input) {
+                Varyings output;
                 
-                o.objectToWorld = unity_ObjectToWorld;
-                o.worldToObject = unity_WorldToObject;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 
-                return o;
+                VertexPositionInputs vertexInput = GetVertexPositionInputs(input.positionOS.xyz);
+                
+                output.positionCS = vertexInput.positionCS;
+                output.positionWS = vertexInput.positionWS;
+                output.positionOS = input.positionOS.xyz;
+                output.screenPos = ComputeScreenPos(vertexInput.positionCS);
+                output.fogCoord = ComputeFogFactor(vertexInput.positionCS.z);
+                
+                return output;
             }
 
             // Signed Distance Functions
@@ -288,8 +325,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 }
                 
                 float3 uv = (p - _SDFVolumeMin) / (_SDFVolumeMax - _SDFVolumeMin);
-                //return tex3D(_SDFTexture, uv).r;
-                return tex3Dlod(_SDFTexture, float4(uv, 4.0)).r;
+                return SAMPLE_TEXTURE3D_LOD(_SDFTexture, sampler_SDFTexture, uv, 4.0).r;
             }
 
             // SDF operation functions
@@ -369,7 +405,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
 
                 d = opUnion(d, d2);
                 
-                #if defined(SHADER_API_D3D11)
+                #if defined(SHADER_API_D3D11) || defined(SHADER_API_VULKAN)
                 // Debug shape rendering
                 if (_DebugEnabled > 0.5) {
                     uint counter = 0;
@@ -432,12 +468,12 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 return normalize(2.0 * c.xyz - 1.0);
             }
 
-            inline float3 triplanarMapNormal(sampler2D tex, float4 texST, float3 p, float3 objectPos, float4 objectRot, float3 n) {
+            inline float3 triplanarMapNormal(TEXTURE2D_PARAM(tex, texSampler), float4 texST, float3 p, float3 objectPos, float4 objectRot, float3 n) {
                 float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
                 float mipmap = 0.0;
-                float3 xProj = unpackNormalMap(tex2Dlod(tex, float4(stickyPoint.yz * texST.xy + texST.zw, 0, mipmap)));
-                float3 yProj = unpackNormalMap(tex2Dlod(tex, float4(stickyPoint.xz * texST.xy + texST.zw, 0, mipmap)));
-                float3 zProj = unpackNormalMap(tex2Dlod(tex, float4(stickyPoint.xy * texST.xy + texST.zw, 0, mipmap)));
+                float3 xProj = unpackNormalMap(SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.yz * texST.xy + texST.zw, mipmap));
+                float3 yProj = unpackNormalMap(SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xz * texST.xy + texST.zw, mipmap));
+                float3 zProj = unpackNormalMap(SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xy * texST.xy + texST.zw, mipmap));
 
                 float3 weights = pow(abs(rotateWithQuaternion(n, objectRot)), _TriplanarBlend);
                 weights /= (weights.x + weights.y + weights.z);
@@ -445,12 +481,12 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 return normalize(n + (xProj * weights.x + yProj * weights.y + zProj * weights.z) * 0.2);
             }
 
-            inline float3 triplanarMap(sampler2D tex, float4 texST, float3 p, float3 objectPos, float4 objectRot, float3 n) {
+            inline float3 triplanarMap(TEXTURE2D_PARAM(tex, texSampler), float4 texST, float3 p, float3 objectPos, float4 objectRot, float3 n) {
                 float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
                 float mipmap = 0.0;
-                float3 xProj = tex2Dlod(tex, float4(stickyPoint.yz * texST.xy + texST.zw, 0, mipmap)).rgb;
-                float3 yProj = tex2Dlod(tex, float4(stickyPoint.xz * texST.xy + texST.zw, 0, mipmap)).rgb;
-                float3 zProj = tex2Dlod(tex, float4(stickyPoint.xy * texST.xy + texST.zw, 0, mipmap)).rgb;
+                float3 xProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.yz * texST.xy + texST.zw, mipmap).rgb;
+                float3 yProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xz * texST.xy + texST.zw, mipmap).rgb;
+                float3 zProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xy * texST.xy + texST.zw, mipmap).rgb;
 
                 float3 weights = pow(abs(rotateWithQuaternion(n, objectRot)), _TriplanarBlend);
                 weights /= (weights.x + weights.y + weights.z);
@@ -458,20 +494,20 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 return xProj * weights.x + yProj * weights.y + zProj * weights.z;
             }
 
-            inline float4 applyCancer(sampler2D tex, float3 p, float3 objectPos, float4 objectRot, float3 n) {
+            inline float4 applyCancer(TEXTURE2D_PARAM(tex, texSampler), float3 p, float3 objectPos, float4 objectRot, float3 n) {
                 float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
                 float mipmap = 0.0;
                 float2 texCoords = -stickyPoint.xz * 17. + .5;
-                float4 xProj = tex2Dlod(tex, float4(texCoords, 0, mipmap)).rgba;
+                float4 xProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, texCoords, mipmap).rgba;
                 return xProj * float4(1., 1., 1., _BlendValue);
             }
 
-            inline float triplanarMapByChannel(sampler2D tex, float4 texST, int channel, float3 p, float3 objectPos, float4 objectRot, float3 n) {
+            inline float triplanarMapByChannel(TEXTURE2D_PARAM(tex, texSampler), float4 texST, int channel, float3 p, float3 objectPos, float4 objectRot, float3 n) {
                 float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
                 float mipmap = 0.0;
-                float xProj = tex2Dlod(tex, float4(stickyPoint.yz * texST.xy + texST.zw, 0, mipmap))[channel];
-                float yProj = tex2Dlod(tex, float4(stickyPoint.xz * texST.xy + texST.zw, 0, mipmap))[channel];
-                float zProj = tex2Dlod(tex, float4(stickyPoint.xy * texST.xy + texST.zw, 0, mipmap))[channel];
+                float xProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.yz * texST.xy + texST.zw, mipmap)[channel];
+                float yProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xz * texST.xy + texST.zw, mipmap)[channel];
+                float zProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xy * texST.xy + texST.zw, mipmap)[channel];
 
                 float3 weights = pow(abs(rotateWithQuaternion(n, objectRot)), _TriplanarBlend);
                 weights /= (weights.x + weights.y + weights.z);
@@ -481,20 +517,22 @@ Shader "Custom/RayMarcher_WorldSpace" {
 
             // Lighting functions
             inline float3 basicPhong(float3 p, float3 N, float3 L, float4 albedo) {
-                float3 ambient = UNITY_LIGHTMODEL_AMBIENT.xyz * albedo.rgb;
+                Light mainLight = GetMainLight();
+                float3 ambient = SampleSH(N) * albedo.rgb;
                 float NdotL = max(dot(N, L), 0.0);
-                float3 diffuse = albedo.rgb * _LightColor0.rgb * NdotL;
-                float3 V = normalize(_WorldSpaceCameraPos - p);
+                float3 diffuse = albedo.rgb * mainLight.color * NdotL;
+                float3 V = normalize(GetCameraPositionWS() - p);
                 float3 R = reflect(-L, N);
                 float specFactor = pow(max(dot(R, V), 0.0), _Shininess);
-                float3 specular = albedo.rgb * _LightColor0.rgb * specFactor;
-                return ambient + diffuse + specular;
+                float3 specular = albedo.rgb * mainLight.color * specFactor;
+                return (ambient + diffuse + specular) * 1.2;
             }
 
             float3 lightingCookTorrance(float3 p, float3 N, float3 L, float4 albedo, float3 F0, float roughness) {
+                Light mainLight = GetMainLight();
                 N = normalize(N); 
                 L = normalize(L);
-                float3 V = normalize(_WorldSpaceCameraPos - p);
+                float3 V = normalize(GetCameraPositionWS() - p);
                 float3 H = normalize(L + V);
 
                 float NdotL = saturate(dot(N,L));
@@ -505,7 +543,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 float a = roughness * roughness;
                 float a2 = a*a;
                 float denom = (NdotH*NdotH)*(a2-1.0)+1.0;
-                float D = a2/(UNITY_PI * denom*denom);
+                float D = a2/(PI * denom*denom);
 
                 // G term (Smith masking function)
                 float k = (roughness + 1.0)*(roughness + 1.0)*0.125;
@@ -516,13 +554,14 @@ Shader "Custom/RayMarcher_WorldSpace" {
                 float3 F = F0 + (1 - F0)*pow(1-VdotH,5);
 
                 float3 spec = (D * G * F) / max(4*NdotV*NdotL, 0.001);
-                float3 diff = albedo.rgb / UNITY_PI;
-                float3 color = (diff + spec) * _LightColor0.rgb * NdotL + UNITY_LIGHTMODEL_AMBIENT * albedo.rgb;
-                return color;
+                float3 diff = albedo.rgb;
+                float3 ambient = SampleSH(N);
+                float3 color = (diff + spec) * mainLight.color * NdotL + ambient * albedo.rgb;
+                return color * 1.2;
             }
 
-            // Main ray marching function
-            RayMarchResult rayMarch(float3 ro, float3 rd, float4x4 objectToWorld, float4x4 worldToObject) {
+            // Main ray marching function - now accepts camera position for stereo support
+            RayMarchResult rayMarch(float3 ro, float3 rd) {
                 RayMarchResult result;
                 result.hit = false;
                 result.color = float4(0, 0, 0, 0);
@@ -538,6 +577,8 @@ Shader "Custom/RayMarcher_WorldSpace" {
                     return result;
                 }
                 
+                Light mainLight = GetMainLight();
+                
                 [loop]
                 for (int i = 0; i < 64; i++) {
                     float3 p = ro + rd * t;
@@ -549,9 +590,7 @@ Shader "Custom/RayMarcher_WorldSpace" {
                         float ao = exp(-tNorm * 7.0);
 
                         // Light direction calculation
-                        float3 L = (_WorldSpaceLightPos0.w == 0)
-                            ? normalize(_WorldSpaceLightPos0.xyz)
-                            : normalize(_WorldSpaceLightPos0.xyz - p);
+                        float3 L = mainLight.direction;
                         float3 N = calcNormal(p);
                         
                         // Material-based shading
@@ -559,55 +598,55 @@ Shader "Custom/RayMarcher_WorldSpace" {
                             result.color = float4(N, 1.0);
                         }
                         else if(d.y == MAT_DEFAULT) {
-                            result.color = float4(LinearToGammaSpace(basicPhong(p, N, L, _Albedo_1)) * ao, 1.0);
+                            result.color = float4(basicPhong(p, N, L, _Albedo_1) * ao, 1.0);
                         }
                         else if(d.y == MAT_KONI_PRIMARY) {
-                            float4 albedo = float4(triplanarMap(_MainTex, _MainTex_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N), 1.);
-                            float4 cancer = applyCancer(_CancerTex, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            float4 albedo = float4(triplanarMap(TEXTURE2D_ARGS(_MainTex, sampler_MainTex), _MainTex_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N), 1.);
+                            float4 cancer = applyCancer(TEXTURE2D_ARGS(_CancerTex, sampler_CancerTex), p, _ObjectOnePos, _ObjectOneRotQuat, N);
                             albedo = albedo + cancer.a * cancer;
                             
-                            #if defined(UNITY_HARDWARE_TIER3)
-                            N = triplanarMapNormal(_BumpMap, _BumpMap_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            #if defined(USE_HIGH_QUALITY)
+                            N = triplanarMapNormal(TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpMap_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N);
                             
-                            float metallic = triplanarMapByChannel(_MetallicGlossMap, _MetallicGlossMap_ST, 0, p, _ObjectOnePos, _ObjectOneRotQuat, N);
-                            float smoothness = triplanarMapByChannel(_MetallicGlossMap, _MetallicGlossMap_ST, 3, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            float metallic = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 0, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            float smoothness = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 3, p, _ObjectOnePos, _ObjectOneRotQuat, N);
                             float roughness = 1.0 - smoothness;
                             metallic = 1.0 - metallic;
 
                             float3 F0 = lerp(float3(0.04, 0.04, 0.04), _SpecularColor.rgb, metallic);
                             float3 lit = lightingCookTorrance(p, N, L, albedo, F0, roughness);
-                            result.color = float4(LinearToGammaSpace(lit) * ao, 1);
+                            result.color = float4(lit * ao, 1);
                             #else
-                            result.color = float4(LinearToGammaSpace(basicPhong(p, N, L, albedo)) * ao, 1.0);
+                            result.color = float4(basicPhong(p, N, L, albedo) * ao, 1.0);
                             #endif
                         }
                         else if(d.y == MAT_KONI_SECONDARY) {
-                            float4 albedo = float4(triplanarMap(_MainTex, _MainTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
-                            float4 cancer = applyCancer(_CancerTex, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            float4 albedo = float4(triplanarMap(TEXTURE2D_ARGS(_MainTex, sampler_MainTex), _MainTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
+                            float4 cancer = applyCancer(TEXTURE2D_ARGS(_CancerTex, sampler_CancerTex), p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
                             albedo = albedo + cancer.a * cancer;
                             
-                            #if defined(UNITY_HARDWARE_TIER3)
-                            N = triplanarMapNormal(_BumpMap, _BumpMap_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            #if defined(USE_HIGH_QUALITY)
+                            N = triplanarMapNormal(TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpMap_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
                             
-                            float metallic = triplanarMapByChannel(_MetallicGlossMap, _MetallicGlossMap_ST, 0, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
-                            float smoothness = triplanarMapByChannel(_MetallicGlossMap, _MetallicGlossMap_ST, 3, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            float metallic = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 0, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            float smoothness = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 3, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
                             float roughness = 1.0 - smoothness;
                             metallic = 1.0 - metallic;
 
                             float3 F0 = lerp(float3(0.04, 0.04, 0.04), _SpecularColor.rgb, metallic);
                             float3 lit = lightingCookTorrance(p, N, L, albedo, F0, roughness);
-                            result.color = float4(LinearToGammaSpace(lit) * ao, 1);
+                            result.color = float4(lit * ao, 1);
                             #else
-                            result.color = float4(LinearToGammaSpace(basicPhong(p, N, L, albedo)) * ao, 1.0);
+                            result.color = float4(basicPhong(p, N, L, albedo) * ao, 1.0);
                             #endif
                         }
                         else if(d.y == MAT_CUT_PRIMARY) {
-                            float4 albedo = float4(triplanarMap(_CutTex, _CutTex_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N), 1.);
-                            result.color = float4(LinearToGammaSpace(basicPhong(p, N, L, albedo)) * ao, 1.0);
+                            float4 albedo = float4(triplanarMap(TEXTURE2D_ARGS(_CutTex, sampler_CutTex), _CutTex_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N), 1.);
+                            result.color = float4(basicPhong(p, N, L, albedo) * ao, 1.0);
                         }
                         else if(d.y == MAT_CUT_SECONDARY) {
-                            float4 albedo = float4(triplanarMap(_CutTex, _CutTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
-                            result.color = float4(LinearToGammaSpace(basicPhong(p, N, L, albedo)) * ao, 1.0);
+                            float4 albedo = float4(triplanarMap(TEXTURE2D_ARGS(_CutTex, sampler_CutTex), _CutTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
+                            result.color = float4(basicPhong(p, N, L, albedo) * ao, 1.0);
                         }
 
                         result.depth = t;
@@ -624,31 +663,155 @@ Shader "Custom/RayMarcher_WorldSpace" {
             }
 
             // Fragment shader output structure
-            struct fragOutput {
+            struct FragOutput {
                 float4 color : SV_Target;
                 float depth : SV_Depth;
             };
 
-            fragOutput frag(v2f i) {
-                fragOutput o;
+            FragOutput frag(Varyings input) {
+                FragOutput output;
                 
-                float3 ro = _WorldSpaceCameraPos;
-                float3 rd = normalize(i.worldPos - _WorldSpaceCameraPos);
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 
-                RayMarchResult result = rayMarch(ro, rd, i.objectToWorld, i.worldToObject);
+                // Use stereo-aware camera position
+                float3 ro = GetCameraPositionWS();
+                float3 rd = normalize(input.positionWS - ro);
                 
-                o.color = result.color;
+                RayMarchResult result = rayMarch(ro, rd);
+                
+                output.color = result.color;
                 
                 if (result.hit) {
-                    float4 clipPos = mul(UNITY_MATRIX_VP, float4(result.worldPos, 1.0));
-                    o.depth = clipPos.z / clipPos.w;
+                    float4 clipPos = TransformWorldToHClip(result.worldPos);
+                    output.depth = clipPos.z / clipPos.w;
+                    
+                    // Apply fog
+                    output.color.rgb = MixFog(output.color.rgb, input.fogCoord);
                 } else {
                     discard;
                 }
                 
-                return o;
+                return output;
             }
-            ENDCG
+            ENDHLSL
+        }
+        
+        // Shadow caster pass
+        Pass {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            
+            ZWrite On
+            ZTest LEqual
+            ColorMask 0
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+            #pragma target 4.5
+            
+            // Single Pass Instanced support for shadows
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ UNITY_STEREO_INSTANCING_ENABLED UNITY_STEREO_MULTIVIEW_ENABLED
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            struct Attributes {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings {
+                float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            float3 _LightDirection;
+
+            Varyings ShadowPassVertex(Attributes input) {
+                Varyings output;
+                
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+                
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
+                
+                output.positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, _LightDirection));
+                
+                #if UNITY_REVERSED_Z
+                    output.positionCS.z = min(output.positionCS.z, output.positionCS.w * UNITY_NEAR_CLIP_VALUE);
+                #else
+                    output.positionCS.z = max(output.positionCS.z, output.positionCS.w * UNITY_NEAR_CLIP_VALUE);
+                #endif
+                
+                return output;
+            }
+
+            half4 ShadowPassFragment(Varyings input) : SV_TARGET {
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                return 0;
+            }
+            ENDHLSL
+        }
+        
+        // Depth only pass
+        Pass {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+
+            ZWrite On
+            ColorMask 0
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex DepthOnlyVertex
+            #pragma fragment DepthOnlyFragment
+            #pragma target 4.5
+            
+            // Single Pass Instanced support for depth
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ UNITY_STEREO_INSTANCING_ENABLED UNITY_STEREO_MULTIVIEW_ENABLED
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            struct Attributes {
+                float4 position : POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings {
+                float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            Varyings DepthOnlyVertex(Attributes input) {
+                Varyings output;
+                
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+                
+                output.positionCS = TransformObjectToHClip(input.position.xyz);
+                return output;
+            }
+
+            half4 DepthOnlyFragment(Varyings input) : SV_TARGET {
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                return 0;
+            }
+            ENDHLSL
         }
     }
+    
+    FallBack "Hidden/Universal Render Pipeline/FallbackError"
 }

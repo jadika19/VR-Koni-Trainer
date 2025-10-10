@@ -59,7 +59,7 @@
 
 #GuideImageContainer {
     flex-grow: 1;
-    background-image: url("project://database/Assets/VR_Koni/OperationRoom/Materials/ControllerCanvas/ValveIndexController.png");
+    background-image: url("project://database/Assets/VR_Koni/OperationRoom/Textures/ControllerCanvas/ValveIndexController.png");
 }
 
 #HomeViewDescriptionText {

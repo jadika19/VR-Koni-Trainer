@@ -30,13 +30,14 @@ namespace VR_Koni.Magnifier
         
         private void SwitchToColposcopeView()
         {
-            colposcopeCamera.GetComponent<ZoomAdjustment>()?.PrepareForSwitch();
+            colposcopeCamera.GetComponent<ZoomAdjustment>()?.Activate();
             colposcopeCamera.enabled = true;
             playerCamera.enabled = false;
         }
         
         private void SwitchToMainView()  
         {
+            colposcopeCamera.GetComponent<ZoomAdjustment>()?.Deactivate();
             playerCamera.enabled = true;
             colposcopeCamera.enabled = false;
         }
