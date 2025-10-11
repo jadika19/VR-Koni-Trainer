@@ -35,7 +35,7 @@ namespace VR_Koni.UserData
         }
         
         public User CurrentUser { get; private set; }
-        private const string DEBUG_USER_NAME = "debug";
+        public const string DEBUG_USER_NAME = "debug";
         private static readonly string dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
         private static readonly string surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
 
