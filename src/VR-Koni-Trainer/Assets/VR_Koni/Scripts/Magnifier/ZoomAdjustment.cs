@@ -38,6 +38,8 @@ namespace VR_Koni.Magnifier
         private Vector3 originalScale;
         private float originalZoomFactor;
 
+        private bool isActive = false;
+
         private void Awake()
         {
             if (leftZoomDownInput == null || leftZoomUpInput == null || rightZoomUpInput == null ||
@@ -84,11 +86,13 @@ namespace VR_Koni.Magnifier
             float ipdInMeters = IPD_IN_MILLIMETERS / 1000.0f;
             ApplyCustomIPD(ipdInMeters);
             ApplyZoomLevel(currentZoomLevel);
+            isActive = true;
         }
 
         public void Deactivate()
         {
             XRDevice.fovZoomFactor = originalZoomFactor;
+            isActive = false;
         }
 
         public void IncreaseZoomLevel()
@@ -96,7 +100,13 @@ namespace VR_Koni.Magnifier
             if (currentZoomLevel < ZoomLevel.THREE)
             {
                 PlaySound(audioClipUp);
-                ApplyZoomLevel(currentZoomLevel + 1);
+                currentZoomLevel += 1;
+                DataManager.Instance.CurrentUser.Preferences.MagnifierZoom = (int)currentZoomLevel;
+                DataManager.Instance.WriteCurrentUserPreferences();
+                if (isActive == true)
+                {
+                    ApplyZoomLevel(currentZoomLevel);
+                }
             }
         }
 
@@ -105,7 +115,13 @@ namespace VR_Koni.Magnifier
             if (currentZoomLevel > ZoomLevel.ONE)
             {
                 PlaySound(audioClipDown);
-                ApplyZoomLevel(currentZoomLevel - 1);
+                currentZoomLevel -= 1;
+                DataManager.Instance.CurrentUser.Preferences.MagnifierZoom = (int)currentZoomLevel;
+                DataManager.Instance.WriteCurrentUserPreferences();
+                if (isActive == true)
+                {
+                    ApplyZoomLevel(currentZoomLevel);
+                }
             }
         }
 
@@ -116,8 +132,8 @@ namespace VR_Koni.Magnifier
                 audioSource.PlayOneShot(clip);
             }
         }
-        
-        public void ApplyZoomLevel(ZoomLevel newZoomLevel)
+
+        private void ApplyZoomLevel(ZoomLevel zoomLevel)
         {
             if (!colposcopeCamera)
             {
@@ -125,7 +141,7 @@ namespace VR_Koni.Magnifier
             }
 
             float zoomFactor;
-            switch (newZoomLevel)
+            switch (zoomLevel)
             {
                 case ZoomLevel.ONE:
                     zoomFactor = firstZoomLevel;
@@ -142,11 +158,6 @@ namespace VR_Koni.Magnifier
             }
             
             XRDevice.fovZoomFactor = zoomFactor;
-
-            currentZoomLevel = newZoomLevel;
-
-            DataManager.Instance.CurrentUser.Preferences.MagnifierZoom = (int)currentZoomLevel;
-            DataManager.Instance.WriteCurrentUserPreferences();
         }
 
         private void ApplyCustomIPD(float ipd)
