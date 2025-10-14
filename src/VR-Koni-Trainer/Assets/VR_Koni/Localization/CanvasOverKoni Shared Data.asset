@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: CanvasOverKoni
   m_TableCollectionNameGuidString: 43d250f4c34d0604fad0b1c6e2fe2165
   m_Entries:
-  - m_Id: 67372482560
-    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/TextOperationResult
-    m_Metadata:
-      m_Items: []
   - m_Id: 107541331968
     m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/MiddleScreens/SwitchViewButtons/ButtonSwitchLeft/Text
     m_Metadata:
@@ -78,24 +74,12 @@ MonoBehaviour:
       /TextAreaDescription/TextDurationSlingTurnedOnPrompt
     m_Metadata:
       m_Items: []
-  - m_Id: 673885618176
-    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/LowerButtons/ButtonRepeatOperation/Text
-    m_Metadata:
-      m_Items: []
-  - m_Id: 711122649088
-    m_Key: VR_Koni_UICombined/GUI-Presenter/CanvasOverKoni/ResultScreen/LowerButtons/ButtonBackToMenu/Text
-    m_Metadata:
-      m_Items: []
   - m_Id: 43192606798299136
     m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/NextButton/Text (TMP) 1
     m_Metadata:
       m_Items: []
   - m_Id: 43193615603908608
     m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/StopButton/Text (TMP)
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43467101526212608
-    m_Key: Main_Menu_Overlay/MenuCanvas/Overlay/Description 2
     m_Metadata:
       m_Items: []
   - m_Id: 43467351141826560
@@ -138,16 +122,8 @@ MonoBehaviour:
     m_Key: Tutorial3/UI/PositionUI/Lesson3/Task3.2/BasicUISetup (1)/BottomScreen/BasicPanelUI/PreviousButton
     m_Metadata:
       m_Items: []
-  - m_Id: 51864292025163776
-    m_Key: Tutorial3/UI/PositionUI/Lesson3/Task3.3/BasicUISetup (1)/BottomScreen/BasicPanelUI/PreviousButton
-    m_Metadata:
-      m_Items: []
   - m_Id: 51884491621564416
     m_Key: Tutorial3/UI/PositionUI/Lesson2/Task2.1/BasicUISetup (1)/MainScreen/BasicPanelUI/Task
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50515660886482944
-    m_Key: OperationResultLooseTitle
     m_Metadata:
       m_Items: []
   - m_Id: 170220570907185152
@@ -156,6 +132,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 175156484440580096
     m_Key: FailureReason
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481568569683968
+    m_Key: ErrorDuringOperation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481625683521536
+    m_Key: back-main-menu-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481938754760704
+    m_Key: repeat-operation-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482051665424384
+    m_Key: FailureDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482266506063872
+    m_Key: ContactTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482350698328064
+    m_Key: MaximumDepth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482375822209024
+    m_Key: LLETZScore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222485388485914624
+    m_Key: FailureDuringSurgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222485545197694976
+    m_Key: ResultOfSurgery
     m_Metadata:
       m_Items: []
   m_Metadata:

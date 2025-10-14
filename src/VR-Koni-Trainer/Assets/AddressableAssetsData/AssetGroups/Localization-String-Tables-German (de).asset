@@ -33,7 +33,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8b81c6efd0800ac4ca269ba5fc0339e1
     m_Address: Tutorials_de
