@@ -18,10 +18,6 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 67372482560
-    m_Localized: Operationsergebnisse
-    m_Metadata:
-      m_Items: []
   - m_Id: 107541331968
     m_Localized: Links
     m_Metadata:
@@ -74,12 +70,8 @@ MonoBehaviour:
     m_Localized: 'Zeit in der die Schlinge an war:'
     m_Metadata:
       m_Items: []
-  - m_Id: 673885618176
-    m_Localized: Operation wiederholen
-    m_Metadata:
-      m_Items: []
-  - m_Id: 711122649088
-    m_Localized: "Zur\xFCck zur Startseite"
+  - m_Id: 222485545197694976
+    m_Localized: Ergebnis der Operation
     m_Metadata:
       m_Items: []
   - m_Id: 43191681291567104
@@ -136,8 +128,8 @@ MonoBehaviour:
     m_Localized: Previous
     m_Metadata:
       m_Items: []
-  - m_Id: 51864292025163776
-    m_Localized: Previous
+  - m_Id: 222485388485914624
+    m_Localized: Fehler bei der Operation
     m_Metadata:
       m_Items: []
   - m_Id: 51884491621564416
@@ -160,6 +152,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 175156484440580096
     m_Localized: Fehlergrund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481568569683968
+    m_Localized: Fehler bei der Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481625683521536
+    m_Localized: "Zur\xFCck zum Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481938754760704
+    m_Localized: Operation wiederholen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482051665424384
+    m_Localized: Fehlerbeschreibung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482266506063872
+    m_Localized: 'Kontaktzeit:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482350698328064
+    m_Localized: 'Maximale Tiefe:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482375822209024
+    m_Localized: 'LLETZ-Score:'
     m_Metadata:
       m_Items: []
   references:

@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="SuccessView" src="project://database/Assets/VR_Koni/UI/Views/ResultScreen/SubViews/Success/UXML/SuccessView.uxml?fileID=9197481963319205126&amp;guid=29a77f117a2c43c6bc72998e33eb538d&amp;type=3#SuccessView" />
+    <ui:Template name="LooseView" src="project://database/Assets/VR_Koni/UI/Views/ResultScreen/SubViews/Loose/UXML/LooseView.uxml?fileID=9197481963319205126&amp;guid=75a45f7c0e514328b2080e8501da8f7f&amp;type=3#LooseView" />
+    <Style src="project://database/Assets/VR_Koni/UI/Views/ResultScreen/Styles/ResultScreenStyle.uss?fileID=7433441132597879392&amp;guid=84bcc6d8425d41bd8ffbc764737937cb&amp;type=3#ResultScreenStyle" />
+    <ui:VisualElement name="ResultScreen" class="result-screen">
+        <ui:VisualElement name="Result" class="result">
+            <ui:Instance template="SuccessView" name="SuccessView" />
+            <ui:Instance template="LooseView" name="LooseView" />
+        </ui:VisualElement>
+        <ui:VisualElement name="Buttons" class="buttons">
+            <ui:Button name="RepeatOperationButton" text="Repeat Operation" class="button main-content-big-button title button-blue">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="repeat-operation-button" />
+                </Bindings>
+            </ui:Button>
+            <ui:Button name="MainMenuButton" text="Back to Main Menu" class="button main-content-big-button title button-blue">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="back-main-menu-button" />
+                </Bindings>
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

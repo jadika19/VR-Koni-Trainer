@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/UI/Views/ResultScreen/Styles/ResultScreenStyle.uss?fileID=7433441132597879392&amp;guid=84bcc6d8425d41bd8ffbc764737937cb&amp;type=3#ResultScreenStyle" />
+    <ui:VisualElement name="SuccessView" class="success-view">
+        <ui:Label text="Operation Result" class="title success-title">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="ResultOfSurgery" />
+            </Bindings>
+        </ui:Label>
+        <ui:VisualElement name="Statistics" class="statistics">
+            <ui:VisualElement name="StatisticName" class="statistic-name">
+                <ui:Label text="LLETZ-Score: ">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="LLETZScore" />
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="Maximum Depth: ">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="MaximumDepth" />
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="Contact Time: ">
+                    <Bindings>
+                        <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="ContactTime" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="StatisticScore" class="statistic-score">
+                <ui:Label name="LLETZScoreLabel" text="3" />
+                <ui:Label name="MaximumDepthLabel" text="12 mm" />
+                <ui:Label name="ContactTimeLabel" text="4.44 s" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
