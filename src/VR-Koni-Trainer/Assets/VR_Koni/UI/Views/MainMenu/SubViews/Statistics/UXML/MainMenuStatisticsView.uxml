@@ -23,9 +23,9 @@
             </ui:ToggleButtonGroup>
         </ui:VisualElement>
         <ui:VisualElement name="SubViewContent">
-            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" class="statistics-subview" name="MainMenuStatisticsSurgeryDetailsSubView"/>
-            <ui:Instance template="MainMenuStatisticsOverviewSubView" class="statistics-subview" name="MainMenuStatisticsOverviewSubView"/>
-            <ui:Instance template="MainMenuStatisticsTrendSubView" class="statistics-subview" name="MainMenuStatisticsTrendSubView"/>
+            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" class="subview statistics-subview" name="MainMenuStatisticsSurgeryDetailsSubView"/>
+            <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView"/>
+            <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
