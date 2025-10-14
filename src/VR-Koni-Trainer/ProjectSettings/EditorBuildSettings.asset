@@ -47,6 +47,8 @@ EditorBuildSettings:
       type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: 9ac0564f83d8cd84da921b6024273c05,
       type: 2}
+    com.unity.localization.addressable-group-rules: {fileID: 11400000, guid: acf97988a0b3d0846b86c8ba4a206651,
+      type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 1a3d9c87e3b37954f8119a0e0dcf00ce,
       type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1a4c68ca72a83449f938d669337cb305,

@@ -1,0 +1,77 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    
+    <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+    
+    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+        <ui:VisualElement name="VolumeSliderRow" class="row">
+            <ui:VisualElement name="VolumeSliderLabelContainer" class="labelContainer">
+                <ui:Label name="VolumeSliderLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewVolumeSliderLabelText" />
+                    </Bindings>
+                </ui:Label>
+                <ui:Label name="VolumeSliderExplanationLabel"  parse-escape-sequences="true" display-tooltip-when-elided="true">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewVolumeSliderExplanationLabelText" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:Slider high-value="1" name="VolumeSlider" class="action" picking-mode="Ignore" value="0.5"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="LanguageSelectorRow" class="row">
+            <ui:VisualElement name="LanguageSelectorLabelContainer " class="labelContainer">
+                <ui:Label name="LanguageLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewLanguageLabelText" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:DropdownField name="LanguageDropdownSelector" class="action"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="HandednessSelectorRow" class="row">
+            <ui:VisualElement name="HandednessSelectorLabelContainer" class="labelContainer">
+                <ui:Label name="HandednessLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewHandednessLabelText" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="HandednessButtonGroup" class="action">
+                <ui:Button name="LeftHandedButton" class="button">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewLeftHandedText" />
+                    </Bindings>
+                </ui:Button>
+                <ui:Button name="RightHandedButton" class="button">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewRightHandedText" />
+                    </Bindings>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name ="MirrorMovementControlsRow" class="row"> 
+            <ui:VisualElement name="MirrorMovementControlsLabelContainer" class="label-container">
+                <ui:Label name="MirrorMovementControlsLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewMirrorMovementControlsLabel" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:Toggle name="MirrorMovementControlsToggle"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="HeadsetCalibrationRow" class="row">
+            <ui:VisualElement name="HeadsetCalibrationLabelContainer" class="labelContainer">
+                <ui:Label name="HeadsetCalibrationLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewHeadsetCalibrationLabelText" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:Button name="HeadsetCalibrationButton" class="button action">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuSettingsViewHeadsetCalibrationButtonText" />
+                </Bindings>
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

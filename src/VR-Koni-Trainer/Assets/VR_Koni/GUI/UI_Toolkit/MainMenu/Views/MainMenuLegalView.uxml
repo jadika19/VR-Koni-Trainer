@@ -1,9 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="../Views/MainMenuViewsStyle.uss" />
-    <Style src="../Views/MainMenuLegalStyle.uss" />
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        <ui:ScrollView name="licenseScrollView">
-            
-        </ui:ScrollView>
-    </ui:VisualElement>
-</ui:UXML>

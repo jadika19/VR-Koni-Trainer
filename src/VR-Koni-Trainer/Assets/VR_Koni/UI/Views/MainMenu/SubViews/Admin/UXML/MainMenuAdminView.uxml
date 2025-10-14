@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="True">
+    
+    <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+    <Style src="../Styles/MainMenuAdminStyle.uss" />
+    
+    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+        <ui:VisualElement name="ExportStatisticsRow" class="row row1">
+            <ui:VisualElement class="export-info">
+                <ui:Label text="Alle Statistiken exportieren" class="title export-title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportTitleText"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="Alle Statistiken auf den Desktop exportieren" class="export-subtitle">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportDescriptionText"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue title row-button">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportButtonLabelText"/>
+                </Bindings>
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

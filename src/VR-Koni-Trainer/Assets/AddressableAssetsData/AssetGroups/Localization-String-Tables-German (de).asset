@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-German (de)
   m_GUID: 886ec6b5d25111d4e992c5bcf603cf49
   m_SerializeEntries:
+  - m_GUID: 23d4cdcffd46efb4194f1792e42e04c6
+    m_Address: UIAboutStringTable_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 51e6ef6a0fd967045816f5a5205cf867
     m_Address: Canvas2D_de
     m_ReadOnly: 1

@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UIAboutStringTable Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: UIAboutStringTable
+  m_TableCollectionNameGuidString: ee38bad6cbd652940be53dc5b1cd0496
+  m_Entries:
+  - m_Id: 2433114693632
+    m_Key: AppName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2743312834560
+    m_Key: AppVersion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3065166946304
+    m_Key: AppDatabaseVersion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4009879396352
+    m_Key: LocalDatabasePath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4537174712320
+    m_Key: LocalImagePath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88563713564672
+    m_Key: GeneralLicensingTermsText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88937853870080
+    m_Key: GeneralLicensingTermsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89028484390912
+    m_Key: ScopeOfUseText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89162555318272
+    m_Key: ProhibitedUseRestrictionText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89575287414784
+    m_Key: ProhibitedUseRestrictionTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89687686373376
+    m_Key: AmendmentsUsageRestrictionsText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89875901571072
+    m_Key: AmendmentsUsageRestrictionsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90003509075968
+    m_Key: DisclaimerOfLiabilityText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90038514737152
+    m_Key: DisclaimerOfLiabilityTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90284695216128
+    m_Key: MITLicenseText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90766373281792
+    m_Key: MITLicenseTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91342653874176
+    m_Key: ScopeOfUseTitle
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 701292976134684755
+  references:
+    version: 2
+    RefIds:
+    - rid: 701292976134684755
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1760281209407

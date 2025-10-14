@@ -59,7 +59,7 @@ namespace Editor
                 Directory.CreateDirectory(folderPath);
             }
 
-            string filePath = folderPath + "/license.json";
+            string filePath = folderPath + "/external_license.json";
             File.WriteAllText(filePath, json);
             Debug.Log("License JSON generated before build.");
 

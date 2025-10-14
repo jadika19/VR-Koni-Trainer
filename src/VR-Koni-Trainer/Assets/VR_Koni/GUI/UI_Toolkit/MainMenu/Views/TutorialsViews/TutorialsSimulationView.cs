@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-using VR_Koni.GUI.UI_Toolkit.Popup;
+using VR_Koni.UI.Common.Scripts.Popup;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.TutorialsViews
 {

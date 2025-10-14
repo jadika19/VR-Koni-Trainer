@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UIAboutStringTable_de
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: ee38bad6cbd652940be53dc5b1cd0496, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2433114693632
+    m_Localized: VR-Koni-Trainer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2743312834560
+    m_Localized: Version 1.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3065166946304
+    m_Localized: Datenebank Version 2.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4009879396352
+    m_Localized: 'Lokaledaten: /My/Database/Path'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4537174712320
+    m_Localized: 'Bilder: /My/Image/Path'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88563713564672
+    m_Localized: "The software VR-Koni-Trainer of the University of Applied Sciences
+      Darmstadt, h_da is released under the **MIT License**. Additionally, the use
+      of the software is permitted under the terms of these additional license terms,
+      provided that the following usage restrictions are met. This Unity VR project
+      helps assistant doctors to practice cervical conization within a virtual environment.
+      It is a simulation tool only and not built as an operation tool.\r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88937853870080
+    m_Localized: General Licensing Terms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89028484390912
+    m_Localized: This software is provided as an open-source prototype and is intended
+      solely for testing and evaluation purposes. It is not suitable for productive
+      use.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89162555318272
+    m_Localized: 'AI or other Systems Performing Medical or Physical Procedures on
+      Humans: The software may not be integrated into AI-driven systems that perform
+      medical procedures, surgeries, or any other physical operations on humans,
+      where the failure of the AI could result in harm, injury, or loss of life of
+      a person.
+
+      Military Applications: The software may not be used for military
+      purposes or the development of weapon systems.
+
+      Surveillance Purposes:
+      The software may not be used for mass surveillance, illegal data monitoring,
+      or unauthorized data collection.
+
+      Human Rights Violations: The software
+      may not be used by governments, organizations, or individuals that are known
+      to be involved in human rights violations.
+
+      Harmful or Fraudulent Activities:
+      The software may not be used for fraudulent, illegal, or harmful activities,
+      including cybercrime.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89575287414784
+    m_Localized: Prohibited Uses - Restrictions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89687686373376
+    m_Localized: Licensor reserves the right to update these provisions as necessary.
+      Any changes will be published in the official documentation of the software.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 89875901571072
+    m_Localized: Amendments to the Usage Restrictions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90038514737152
+    m_Localized: Disclaimer of Liability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90003509075968
+    m_Localized: 'The software is provided "as is" without any warranty for a specific
+      use other than its original use. Licensor assumes no liability for any damages
+      resulting from prohibited usage.
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90284695216128
+    m_Localized: "https://opensource.org/license/\r\nCopyright 2025, University of
+      Applied Sciences, Darmstadt, Germany\r\nPermission is hereby granted, free
+      of charge, to any person obtaining a copy of this software and associated documentation
+      files (the \"Software\"), to deal in the Software without restriction, including
+      without limitation the rights to use, copy, modify, merge, publish, distribute,
+      sublicense, and/or sell copies of the Software, and to permit persons to whom
+      the Software is furnished to do so, subject to the following conditions:\r\nThe
+      above copyright notice and this permission notice shall be included in all
+      copies or substantial portions of the Software.\r\nTHE SOFTWARE IS PROVIDED
+      \u201CAS IS\u201D, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+      BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+      PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+      BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+      CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+      SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90766373281792
+    m_Localized: MIT License
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91342653874176
+    m_Localized: Scope of use
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

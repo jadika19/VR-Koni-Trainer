@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni;
-using VR_Koni.GUI.UI_Toolkit.Helper;
-using VR_Koni.GUI.UI_Toolkit.MainMenu;
+using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Views.MainMenu.Scripts;
 
 public class StatisticsLessonsManager : MonoBehaviour
 {

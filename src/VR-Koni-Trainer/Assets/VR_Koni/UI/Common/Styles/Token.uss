@@ -1,0 +1,3 @@
+:root{
+    --color-btn-bg: rgb(16, 100, 180);
+}
