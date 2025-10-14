@@ -33,10 +33,10 @@
             </ui:ToggleButtonGroup>
         </ui:VisualElement>
         <ui:VisualElement name="DetailsSubViewContent">
-            <ui:Instance template="MainMenuStatisticsSurgeryDetailsDetailsSubView" class="statistics-subview" name="MainMenuStatisticsSurgeryDetailsDetailsSubView"/>
-            <ui:Instance template="MainMenuStatisticsDepthSubView" class="statistics-subview" name="MainMenuStatisticsDepthSubView"/>
-            <ui:Instance template="MainMenuStatisticsVelocitySubView" class="statistics-subview" name="MainMenuStatisticsVelocitySubView"/>
-            <ui:Instance template="MainMenuStatisticsDeviationSubView" class="statistics-subview" name="MainMenuStatisticsDeviationSubView"/>
+            <ui:Instance template="MainMenuStatisticsSurgeryDetailsDetailsSubView" class="subview statistics-subview" name="MainMenuStatisticsSurgeryDetailsDetailsSubView"/>
+            <ui:Instance template="MainMenuStatisticsDepthSubView" class="subview statistics-subview" name="MainMenuStatisticsDepthSubView"/>
+            <ui:Instance template="MainMenuStatisticsVelocitySubView" class="subview statistics-subview" name="MainMenuStatisticsVelocitySubView"/>
+            <ui:Instance template="MainMenuStatisticsDeviationSubView" class="subview statistics-subview" name="MainMenuStatisticsDeviationSubView"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

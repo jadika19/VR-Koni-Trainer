@@ -11,6 +11,10 @@
 @import url("/Assets/VR_Koni/UI/Common/Styles/Components/Chart.uss");
 @import url("/Assets/VR_Koni/UI/Common/Styles/Components/PieChart.uss");
 @import url("/Assets/VR_Koni/UI/Common/Styles/Components/LineChart.uss");
+@import url("/Assets/VR_Koni/UI/Common/Styles/Components/Subview.uss");
+
+
+
 
 
 
