@@ -1,0 +1,8 @@
+.nav-bar{
+    display: flex;
+    flex-direction: row;
+}
+
+.long-text{
+    white-space: normal;
+}

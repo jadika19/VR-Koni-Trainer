@@ -6,8 +6,8 @@ using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
-using VR_Koni.GUI.UI_Toolkit.MainMenu;
-using VR_Koni.GUI.UI_Toolkit.Popup;
+using VR_Koni.UI.Common.Scripts.Popup;
+using VR_Koni.UI.Views.MainMenu.Scripts;
 
 namespace VR_Koni
 {

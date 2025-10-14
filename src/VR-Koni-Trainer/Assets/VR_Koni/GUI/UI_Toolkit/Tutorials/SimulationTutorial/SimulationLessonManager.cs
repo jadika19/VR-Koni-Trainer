@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using VR_Koni.GUI.UI_Toolkit.MainMenu;
 using VR_Koni.Tutorials;
+using VR_Koni.UI.Views.MainMenu.Scripts;
 
 namespace VR_Koni.GUI.UI_Toolkit.Tutorials.SimulationTutorial
 {

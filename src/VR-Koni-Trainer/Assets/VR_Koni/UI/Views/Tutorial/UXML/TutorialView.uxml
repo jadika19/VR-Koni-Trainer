@@ -1,0 +1,72 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:localize="UnityEngine.Localization" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    
+    <Style src="../Styles/TutorialView.uss"/>
+    
+    <ui:Template name="StartInVRSubView" src="../SubViews/StartInVR/UXML/StartInVRSubView.uxml" />
+    <ui:Template name="SimulationSubView" src="../SubViews/Simulation/UXML/SimulationSubView.uxml" />
+    
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="UI" class="ui">
+            
+            <ui:VisualElement name="SideBar" class="panel-background">
+                <ui:VisualElement name="ProgramTitle">
+                    <ui:Label tabindex="-1" text="Tutorial" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitleName" class="title top-bar-buttons-text"/>
+                </ui:VisualElement>
+                
+                <ui:ToggleButtonGroup class="main-menu-toggle-button-group">
+                    <ui:Button name="vrTutorialButton" display-tooltip-when-elided="true" class="button title sidebar-button">
+                        <localize:LocalizedString property="text" table="Tutorials" entry="TutorialVRTitle"/>
+                    </ui:Button>
+                    
+                    <ui:Button name="simulationTutorialButton" display-tooltip-when-elided="true" class="button title sidebar-button">
+                        <localize:LocalizedString property="text" table="Tutorials" entry="TutorialSimulationTitle"/>
+                    </ui:Button>
+                    
+                    <ui:Button name="statisticsTutorialButton" display-tooltip-when-elided="true" class="button title sidebar-button">
+                        <localize:LocalizedString property="text" table="Tutorials" entry="TutorialStatisticsTitle"/>
+                    </ui:Button>
+                </ui:ToggleButtonGroup>
+                
+            </ui:VisualElement>
+            
+            <ui:VisualElement name="MainPanel">
+                <ui:VisualElement name="MainContentContainer" class="panel-background">
+                    
+                    <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="tutorialTitleLable" class="title" />
+                    
+                    <ui:VisualElement name="Content" class="panel-background">
+                        <ui:Label text="MainPanel"/>
+                        <ui:Instance template="StartInVRSubView" name="startInVrSubView"/>
+                        <ui:Instance template="SimulationSubView" name="simulationSubView"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                
+                <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
+                    
+                    <ui:Button name="mainMenuButton" display-tooltip-when-elided="true" class="button title bottom-actionbar-button">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="MainMenuButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    
+                    <ui:VisualElement name="Spacer" class="spacer" />
+                    
+                    <ui:Button name="previousTaskButton" display-tooltip-when-elided="true" class="button title bottom-actionbar-button">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="PrevTaskButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    
+                    <ui:Button name="nextTaskButton" display-tooltip-when-elided="true" class="button title bottom-actionbar-button">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="NextTaskButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    
+                </ui:VisualElement>
+                
+            </ui:VisualElement>
+            
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

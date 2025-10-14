@@ -1,5 +1,5 @@
 using UnityEngine.Localization;
-using VR_Koni.GUI.UI_Toolkit.Helper;
+using VR_Koni.UI.Common.Scripts.Helper;
 
 namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.TutorialsViews
 {

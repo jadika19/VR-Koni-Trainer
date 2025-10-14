@@ -311,6 +311,10 @@ MonoBehaviour:
     m_Key: StartInVRLesson6Task2
     m_Metadata:
       m_Items: []
+  - m_Id: 29437591274119168
+    m_Key: MainMenuButton
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

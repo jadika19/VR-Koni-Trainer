@@ -1,6 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
-    <Style src="../Views/MainMenuViewsStyle.uss" />
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        <ui:VisualElement name="GuideImageContainer"/>
-    </ui:VisualElement>
-</ui:UXML>

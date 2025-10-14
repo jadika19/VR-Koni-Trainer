@@ -404,11 +404,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 48624477877952512
-    m_Key: MainMenuScreenLegalButtonLabelText
+    m_Key: MainMenuScreenAboutButtonLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 48624707625148416
-    m_Key: MainMenuLegalViewName
+    m_Key: MainMenuAboutViewName
     m_Metadata:
       m_Items: []
   - m_Id: 53642406183034880

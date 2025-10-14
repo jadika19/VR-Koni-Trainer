@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using VR_Koni;
 using VR_Koni.GUI;
 using VR_Koni.GUI.UI_Toolkit.MainMenu;
+using VR_Koni.UI.Views.MainMenu.Scripts;
 
 public class StartInVRLessonsManager : MonoBehaviour
 {

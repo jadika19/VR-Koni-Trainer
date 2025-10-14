@@ -1,0 +1,51 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+            
+    <ui:VisualElement>
+        <ui:Label text="AppName">
+            <Bindings>
+                <localize:LocalizedString property="text"
+                                          table="UIAboutStringTable" 
+                                          entry="AppName"
+                />
+            </Bindings>
+        </ui:Label>
+        
+        <ui:Label text="AppVersion">
+            <Bindings>
+                <localize:LocalizedString property="text" 
+                                          table="UIAboutStringTable" 
+                                          entry="AppVersion"
+                />
+            </Bindings>
+        </ui:Label>
+        
+        <ui:Label text="AppDatabaseVersion">
+            <Bindings>
+                <localize:LocalizedString property="text" 
+                                          table="UIAboutStringTable" 
+                                          entry="AppDatabaseVersion"
+                />
+            </Bindings>
+        </ui:Label>
+        
+        <ui:Label text="LocalDatabasePath">
+            <Bindings>
+                <localize:LocalizedString property="text" 
+                                          table="UIAboutStringTable" 
+                                          entry="LocalDatabasePath"
+                />
+            </Bindings>
+        </ui:Label>
+        
+        <ui:Label text="LocalImagePath">
+            <Bindings>
+                <localize:LocalizedString property="text" 
+                                          table="UIAboutStringTable" 
+                                          entry="LocalImagePath"
+                />
+            </Bindings>
+        </ui:Label>
+        
+     
+    </ui:VisualElement>
+</ui:UXML>

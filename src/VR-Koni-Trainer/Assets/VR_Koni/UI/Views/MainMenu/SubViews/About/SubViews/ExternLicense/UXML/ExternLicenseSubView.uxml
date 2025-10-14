@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    
+    <ui:Style src="../Styles/ExternLicenseSubView.uss"/>
+    
+    <ui:VisualElement>
+        <ui:VisualElement name="detailsContainer">
+            <ui:Button name="detailsCloseButton" class="button" />
+            <ui:ScrollView name="detailsScrollView">
+                
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:ScrollView name="externalLicenseScrollView">
+                     
+            
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

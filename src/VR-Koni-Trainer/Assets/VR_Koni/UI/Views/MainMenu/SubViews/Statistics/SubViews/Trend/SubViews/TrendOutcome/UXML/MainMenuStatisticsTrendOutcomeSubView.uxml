@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+         
+    <ui:VisualElement name="PieChartContainer">
+    <VR_Koni.UI.Common.Scripts.Components.Charts.PieChart name="WinLossPieChart">
+        <Bindings>
+            <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleWinLoss" />
+        </Bindings>
+    </VR_Koni.UI.Common.Scripts.Components.Charts.PieChart>
+            
+    <VR_Koni.UI.Common.Scripts.Components.Charts.PieChart name="LLETZScorePieChart">
+        <Bindings>
+            <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ" />
+        </Bindings>
+    </VR_Koni.UI.Common.Scripts.Components.Charts.PieChart>
+
+    </ui:VisualElement>
+</ui:UXML>

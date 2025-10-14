@@ -29,6 +29,12 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8510daa4efeb5e34287f3820825043d1
+    m_Address: UIAboutStringTable_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d49212ca8ca665a4b99ea61db3f0c649
     m_Address: UIToolkitStringTableCollection_en
     m_ReadOnly: 1

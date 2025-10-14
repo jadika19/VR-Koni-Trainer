@@ -1,0 +1,4 @@
+#GuideImageContainer {
+    flex-grow: 1;
+    background-image: url("../Art/valve_index_controller.png");
+}

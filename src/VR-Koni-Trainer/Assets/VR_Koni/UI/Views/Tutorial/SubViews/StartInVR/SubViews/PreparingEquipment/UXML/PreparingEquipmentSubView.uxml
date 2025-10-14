@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:localize="UnityEngine.Localization" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Task01SubView" src="../SubViews/Task01/UXML/Task01SubView.uxml" />
+    <ui:Template name="Task02SubView" src="../SubViews/Task02/UXML/Task02SubView.uxml" />
+    
+    <ui:VisualElement>
+        <ui:Label text="Hello World! Equipment" />
+        <ui:Instance template="Task01SubView" name="task01SubView"/>
+        <ui:Instance template="Task02SubView" name="task02SubView"/>
+    </ui:VisualElement>
+</ui:UXML>
