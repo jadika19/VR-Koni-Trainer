@@ -843,6 +843,7 @@ GameObject:
   - component: {fileID: 5033801203051696737}
   - component: {fileID: 905747751269663790}
   - component: {fileID: 3402223018126275733}
+  - component: {fileID: 8877223380298103587}
   m_Layer: 2
   m_Name: PlayerVariant
   m_TagString: Player
@@ -1012,6 +1013,21 @@ MonoBehaviour:
   startObj: {fileID: 0}
   sling: {fileID: 0}
   cutout: {fileID: 0}
+--- !u!114 &8877223380298103587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717954561962503725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa1617684c68baa4bbf5bc1c7d24badf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.HeadsetCalibration.TrackingOriginModeSwitcher
+  xrOrigin: {fileID: 1178791450436251564}
+  framesBeforeDeviceMode: 10
+  framesBeforeFloorMode: 1
 --- !u!1 &1787516059220952802
 GameObject:
   m_ObjectHideFlags: 0
