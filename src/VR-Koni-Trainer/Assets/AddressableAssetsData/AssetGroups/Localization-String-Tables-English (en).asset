@@ -20,12 +20,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 652b576a9e9758f4e9420fa6a75ccec2
-    m_Address: CanvasOverTable_en
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8510daa4efeb5e34287f3820825043d1
@@ -45,13 +39,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ec75abfe5cc78cb4485c80dabc1eae95
-    m_Address: Canvas2D_en
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-en
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 8d2db157e75194148bab47f981bb9507, type: 2}

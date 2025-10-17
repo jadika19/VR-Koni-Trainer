@@ -39,44 +39,44 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9019131248640
-    m_Localized: 'Am Ende der Lektion werden Sie folgendes gelernt haben:'
+    m_Localized: 'Am Ende der Lektion werden Sie Folgendes gelernt haben:'
     m_Metadata:
       m_Items: []
   - m_Id: 9232948477952
-    m_Localized: "- Sie haben ge\xFCbt, wie Sie sich in VR umschauen und bewegen"
+    m_Localized: "- Sie haben ge\xFCbt, sich in VR umzuschauen und zu bewegen."
     m_Metadata:
       m_Items: []
   - m_Id: 9410187182080
     m_Localized: "- Sie haben gelernt, wie die Schlinge f\xFCr die Operation in der
-      Simulation funktioniert"
+      Simulation funktioniert."
     m_Metadata:
       m_Items: []
   - m_Id: 9644942376960
     m_Localized: "- Sie haben gelernt, wie Sie Ihre H\xF6he und die H\xF6he des Operationsstuhls
-      anpassen k\xF6nnen"
+      anpassen k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 9824152403968
-    m_Localized: "- Sie haben ge\xFCbt, wie Sie mit Objekten in VR interagieren k\xF6nnen"
+    m_Localized: "- Sie haben ge\xFCbt, wie Sie mit Objekten in VR interagieren k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 10010211729408
-    m_Localized: "- Sie haben eine Durchf\xFChrung der Simulation gesehen"
+    m_Localized: "- Sie haben eine Durchf\xFChrung der Simulation gesehen."
     m_Metadata:
       m_Items: []
   - m_Id: 12086304129024
     m_Localized: "- Sie haben gelernt, wie Sie die VR-Brille an Ihre Bed\xFCrfnisse
-      anpassen k\xF6nnen"
+      anpassen k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 12447664390144
     m_Localized: "- Sie haben gelernt, wie Sie die Controller an Ihre Hand anpassen
-      k\xF6nnen"
+      k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 12588152602624
     m_Localized: "- Sie haben gelernt, wie Sie mit einer Benutzeroberfl\xE4che in
-      VR interagieren"
+      VR interagieren k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 13535415189504
@@ -88,7 +88,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14343095533568
-    m_Localized: 1. Umschauen und zurechtfinden
+    m_Localized: 1. Umschauen und Zurechtfinden
     m_Metadata:
       m_Items: []
   - m_Id: 14724861083648
@@ -105,7 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15693124550656
-    m_Localized: "3. H\xF6henverstellbarkeit"
+    m_Localized: "3. H\xF6henverstellung"
     m_Metadata:
       m_Items: []
   - m_Id: 16004966858752
@@ -113,8 +113,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 16009303769088
-    m_Localized: "Hier \xFCben Sie mit der Tiefenwahrnehmung in VR und dem Blick
-      durch das Vergr\xF6\xDFerungsfenster zurechtzukommen."
+    m_Localized: "Hier \xFCben Sie den Umgang mit der Tiefenwahrnehmung in VR und
+      das Schauen durch das Vergr\xF6\xDFerungsfenster."
     m_Metadata:
       m_Items: []
   - m_Id: 16010885021696
@@ -122,16 +122,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15763857293312
-    m_Localized: "Hier lernen Sie den Umgang mit der H\xF6henverstellung f\xFCr Sie
+    m_Localized: "Hier lernen Sie den Umgang mit der H\xF6henverstellung f\xFCr sich
       und den Operationsstuhl."
     m_Metadata:
       m_Items: []
   - m_Id: 16011824545792
-    m_Localized: Hier wird ihnen der Ablauf einer Operation in der Simulation gezeigt.
+    m_Localized: Hier wird Ihnen der Ablauf einer Operation in der Simulation gezeigt.
     m_Metadata:
       m_Items: []
   - m_Id: 19350020767744
-    m_Localized: "1. VR Ausr\xFCstung vorbereiten"
+    m_Localized: "1. VR-Ausr\xFCstung vorbereiten"
     m_Metadata:
       m_Items: []
   - m_Id: 19438419918848
@@ -139,13 +139,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19420074033152
-    m_Localized: "Hier lernen Sie, welche grunds\xE4tzlichen Vorbereitungen Sie treffen
+    m_Localized: "Hier lernen Sie, welche grundlegenden Vorbereitungen Sie treffen
       m\xFCssen."
     m_Metadata:
       m_Items: []
   - m_Id: 19440324132864
-    m_Localized: "Hier lernen Sie, wie Sie das Headset vorbereiten, um es aufsetzen
-      zu k\xF6nnen."
+    m_Localized: Hier lernen Sie, wie Sie das Headset vorbereiten, um es aufzusetzen.
     m_Metadata:
       m_Items: []
   - m_Id: 19441871831040
@@ -161,7 +160,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19446233907200
-    m_Localized: "Hier lernen Sie, wie Sie das Headset sicher wieder absetzen k\xF6nnen."
+    m_Localized: "Hier lernen Sie, wie Sie das Headset sicher absetzen k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 19447693524992
@@ -169,7 +168,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19449186697216
-    m_Localized: Hier lernen Sie, wie Sie den Cotroller an Ihre Hand anpassen.
+    m_Localized: "Hier lernen Sie, wie Sie den Controller an Ihre Hand anpassen k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 20622845231104
@@ -177,7 +176,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 20685621379072
-    m_Localized: "Hier lernen Sie, wie Sie Benutzeroberfl\xE4chen in VR bedienen."
+    m_Localized: "Hier lernen Sie, wie Sie Benutzeroberfl\xE4chen in VR bedienen
+      k\xF6nnen."
     m_Metadata:
       m_Items: []
   - m_Id: 23753125609472
@@ -189,7 +189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 23768380293120
-    m_Localized: "Hier wird der LLETZ-Wert erl\xE4utert"
+    m_Localized: "Hier wird der LLETZ-Wert erl\xE4utert."
     m_Metadata:
       m_Items: []
   - m_Id: 23771710570496

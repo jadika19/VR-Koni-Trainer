@@ -10,109 +10,126 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
-  m_Name: CanvasOverKoni_en
+  m_Name: ResultScreen_de
   m_EditorClassIdentifier: 
   m_LocaleId:
-    m_Code: en
+    m_Code: de
   m_SharedData: {fileID: 11400000, guid: 43d250f4c34d0604fad0b1c6e2fe2165, type: 2}
   m_Metadata:
     m_Items: []
   m_TableData:
   - m_Id: 107541331968
-    m_Localized: Left
+    m_Localized: Links
     m_Metadata:
       m_Items: []
   - m_Id: 128726761472
-    m_Localized: Right
+    m_Localized: Rechts
     m_Metadata:
       m_Items: []
   - m_Id: 152483299328
-    m_Localized: Excised Cone
+    m_Localized: Herausgeschnitten
     m_Metadata:
       m_Items: []
   - m_Id: 190286561280
-    m_Localized: Depth Chart
+    m_Localized: Tiefen Graph
     m_Metadata:
       m_Items: []
   - m_Id: 343479320576
-    m_Localized: x Axis Description
+    m_Localized: x Achsen Beschreibung
     m_Metadata:
       m_Items: []
   - m_Id: 371677626368
-    m_Localized: y Axis Description
+    m_Localized: y Achsen Beschreibung
     m_Metadata:
       m_Items: []
   - m_Id: 419052290048
-    m_Localized: Statistics
+    m_Localized: Statistiken
     m_Metadata:
       m_Items: []
   - m_Id: 455358185472
-    m_Localized: 'LLETZ-Score:'
+    m_Localized: 'LLETZ-Wert:'
     m_Metadata:
       m_Items: []
   - m_Id: 480930856960
-    m_Localized: 'Max Cutting Depth:'
+    m_Localized: 'Maximale Tiefe:'
     m_Metadata:
       m_Items: []
   - m_Id: 504918081536
-    m_Localized: 'Number of Cuts:'
+    m_Localized: 'Anzahl an Schnitten:'
     m_Metadata:
       m_Items: []
   - m_Id: 529547034624
-    m_Localized: 'Contact Duration:'
+    m_Localized: 'Kontaktzeit:'
     m_Metadata:
       m_Items: []
   - m_Id: 559079129088
-    m_Localized: 'Volume of Excised Cone:'
+    m_Localized: 'Volumen:'
     m_Metadata:
       m_Items: []
   - m_Id: 574455447552
-    m_Localized: 'Duration Sling turned on:'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43190405942132736
-    m_Localized: New Text
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43190519477747712
-    m_Localized: No translation found for 'Main_Menu_Overlay/MenuCanvas/Overlay/Description'
-      in CanvasOverKoni
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43191681291567104
-    m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43192606798299136
-    m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43193615603908608
-    m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222485388485914624
-    m_Localized: Failure during surgery
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43467351141826560
-    m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43467691505401856
-    m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 43468005109317632
-    m_Localized: Button
-    m_Metadata:
-      m_Items: []
-  - m_Id: 51864166594502656
-    m_Localized: Next
+    m_Localized: 'Zeit in der die Schlinge an war:'
     m_Metadata:
       m_Items: []
   - m_Id: 222485545197694976
-    m_Localized: Result of surgery
+    m_Localized: Ergebnis der Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43191681291567104
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43192606798299136
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43193615603908608
+    m_Localized: "Schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43467351141826560
+    m_Localized: "\xDCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43467691505401856
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43468005109317632
+    m_Localized: "Schlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469101114507264
+    m_Localized: Hier finden Sie die Ergebnisse aller ihrer Trainigssimulationen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469147906162688
+    m_Localized: "Hier finden Sie die Informationen \xFCber die Konisation, die Simulation
+      und die Steuerung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469193309503488
+    m_Localized: "Hier k\xF6nnen Sie die Lautst\xE4rke und die Sprache einstellen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469229208551424
+    m_Localized: "Starten Sie die VR-Simulation, indem Sie hierher zielen und die
+      Taste dr\xFCcken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469261693435904
+    m_Localized: "Hier k\xF6nnen Sie sich abmelden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 43469328290594816
+    m_Localized: "Hier k\xF6nnen Sie sich abmelden und die Anwendung schlie\xDFen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51864166594502656
+    m_Localized: Previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222485388485914624
+    m_Localized: "Fehler w\xE4hrend der Operation"
     m_Metadata:
       m_Items: []
   - m_Id: 51884491621564416
@@ -122,43 +139,47 @@ MonoBehaviour:
       Hand, wenn sie sich \xFCber der Schlinge befindet. Wenn alles funktioniert
       hat, k\xF6nnen Sie nun die Schlinge bewegen, indem Sie den Controller weiterhin
       halten und durch den Raum vor sich bewegen. Probieren Sie aus mit welchen Handpositionen
-      Sie die Schlinge halten k\xF6nnen, und wie sich diese auf die Handhabung auswirken."
+      Sie die Schlinge halten k\xF6nnen und wie sich diese auf die Handhabung auswirken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47070214840291328
+    m_Localized: Debug Surgery
     m_Metadata:
       m_Items: []
   - m_Id: 170220570907185152
-    m_Localized: Operation Failed
+    m_Localized: Operation Fehlgeschlagen
     m_Metadata:
       m_Items: []
   - m_Id: 175156484440580096
-    m_Localized: Failure Reason
+    m_Localized: Fehlergrund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481568569683968
+    m_Localized: Fehler bei der Operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481625683521536
+    m_Localized: "Zur\xFCck zum Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481938754760704
+    m_Localized: Operation wiederholen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482051665424384
+    m_Localized: Fehlerbeschreibung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482266506063872
+    m_Localized: 'Kontaktzeit:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482350698328064
+    m_Localized: 'Maximale Tiefe:'
     m_Metadata:
       m_Items: []
   - m_Id: 222482375822209024
     m_Localized: 'LLETZ-Score:'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222482350698328064
-    m_Localized: 'Maximum depth:'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222482266506063872
-    m_Localized: 'Contact time:'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222482051665424384
-    m_Localized: Failure description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222481938754760704
-    m_Localized: Repeat operation
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222481625683521536
-    m_Localized: Back to main menu
-    m_Metadata:
-      m_Items: []
-  - m_Id: 222481568569683968
-    m_Localized: Error during operation
     m_Metadata:
       m_Items: []
   references:

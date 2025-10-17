@@ -43,36 +43,36 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9232948477952
-    m_Localized: '- You have practised to move and look around in VR'
+    m_Localized: '- You have practised to move and look around in VR.'
     m_Metadata:
       m_Items: []
   - m_Id: 9410187182080
     m_Localized: '- You have learned how the sling for the operation works in the
-      simulation'
+      simulation.'
     m_Metadata:
       m_Items: []
   - m_Id: 9644942376960
-    m_Localized: '- You have learned how to adjust the height of the surgery chair'
+    m_Localized: '- You have learned how to adjust the height of the surgery chair.'
     m_Metadata:
       m_Items: []
   - m_Id: 9824152403968
-    m_Localized: '- You have practised how to interact with objects in VR'
+    m_Localized: '- You have practised how to interact with objects in VR.'
     m_Metadata:
       m_Items: []
   - m_Id: 10010211729408
-    m_Localized: '- You have seen the simulation being carried out'
+    m_Localized: '- You have seen the simulation being carried out.'
     m_Metadata:
       m_Items: []
   - m_Id: 12086304129024
-    m_Localized: '- You have learned how to adapt the VR goggles to your needs'
+    m_Localized: '- You have learned how to adapt the VR goggles to your needs.'
     m_Metadata:
       m_Items: []
   - m_Id: 12447664390144
-    m_Localized: '- You have learned how to adapt the controllers to your hand'
+    m_Localized: '- You have learned how to adapt the controllers to your hand.'
     m_Metadata:
       m_Items: []
   - m_Id: 12588152602624
-    m_Localized: '- You have learned how to interact with a user interface in VR'
+    m_Localized: '- You have learned how to interact with a user interface in VR.'
     m_Metadata:
       m_Items: []
   - m_Id: 13535415189504
@@ -164,7 +164,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 19449186697216
-    m_Localized: Here you will learn how to adjust the cotroller to your hand.
+    m_Localized: Here you will learn how to adjust the controller to your hand.
     m_Metadata:
       m_Items: []
   - m_Id: 20622845231104
@@ -176,7 +176,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 23753125609472
-    m_Localized: 1. LLETZ-Score
+    m_Localized: 1. LLETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 23770380976128
@@ -184,7 +184,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 23768380293120
-    m_Localized: Here the LLETZ-score will be explained
+    m_Localized: Here the LLETZ-score will be explained.
     m_Metadata:
       m_Items: []
   - m_Id: 23771710570496

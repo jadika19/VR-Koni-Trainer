@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
-  m_Name: Canvas2D
+  m_Name: ResultScreen
   m_EditorClassIdentifier: 
-  m_SharedTableData: {fileID: 11400000, guid: b7eab7bc761d3c84dbdaa32fe7f65689, type: 2}
+  m_SharedTableData: {fileID: 11400000, guid: 43d250f4c34d0604fad0b1c6e2fe2165, type: 2}
   m_Tables:
-  - {fileID: 11400000, guid: ec75abfe5cc78cb4485c80dabc1eae95, type: 2}
-  - {fileID: 11400000, guid: 51e6ef6a0fd967045816f5a5205cf867, type: 2}
+  - {fileID: 11400000, guid: 4a476ceacb8d56747af59dd655d9a4eb, type: 2}
+  - {fileID: 11400000, guid: 59a95532a872e5e49b4a5346480d3011, type: 2}
   m_Extensions: []
   m_Group: String Table
   references:
