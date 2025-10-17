@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
-    m_Localized: For the sling cutting sound
+    m_Localized: Volume of the sling
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114944
@@ -216,7 +216,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9953039039897600
-    m_Localized: 'Invalid username or password. '
+    m_Localized: Invalid username or password.
     m_Metadata:
       m_Items: []
   - m_Id: 9957426072166400
@@ -323,7 +323,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 14333801070219264
     m_Localized: No data will be saved if you login in as guest. Please consider
-      registering  to save the surgery data.
+      registering to save the surgery data.
     m_Metadata:
       m_Items: []
   - m_Id: 14333972290097152
@@ -515,11 +515,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55077573993304064
-    m_Localized: The cutting wire was in contact with the vagina while turn on
+    m_Localized: The cutting wire was in contact with the vagina while turned on
     m_Metadata:
       m_Items: []
   - m_Id: 56555828748513280
-    m_Localized: The loop was dropped while turn on
+    m_Localized: The loop was dropped while turned on
     m_Metadata:
       m_Items: []
   - m_Id: 57414874228056064
@@ -539,7 +539,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 69228475108548608
-    m_Localized: Excel Export was successfull
+    m_Localized: Excel Export was successful
     m_Metadata:
       m_Items: []
   - m_Id: 69231068077613056

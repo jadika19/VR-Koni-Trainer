@@ -15,10 +15,6 @@ MonoBehaviour:
   m_TableCollectionName: UIToolkitStringTableCollection
   m_TableCollectionNameGuidString: c102c00e53682ec4eaf5288af53e08c6
   m_Entries:
-  - m_Id: 67682263040
-    m_Key: Ok
-    m_Metadata:
-      m_Items: []
   - m_Id: 130294833152
     m_Key: Cancel
     m_Metadata:
@@ -47,10 +43,6 @@ MonoBehaviour:
     m_Key: MainMenuSettingsViewLeftHandedText
     m_Metadata:
       m_Items: []
-  - m_Id: 1484068242677760
-    m_Key: MainMenuStatisticsGraphsSubViewDepthGraphTitle
-    m_Metadata:
-      m_Items: []
   - m_Id: 1484621760782336
     m_Key: MainMenuStatisticsGraphsSubViewDepthGraphXAxisLabel
     m_Metadata:
@@ -59,20 +51,12 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel
     m_Metadata:
       m_Items: []
-  - m_Id: 1484068242677761
-    m_Key: MainMenuStatisticsGraphsSubViewDeviationGraphTitle
-    m_Metadata:
-      m_Items: []
   - m_Id: 1484621760782337
     m_Key: MainMenuStatisticsGraphsSubViewDeviationGraphXAxisLabel
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959041
     m_Key: MainMenuStatisticsGraphsSubViewDeviationGraphYAxisLabel
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1484068242677762
-    m_Key: MainMenuStatisticsGraphsSubViewVelocityGraphTitle
     m_Metadata:
       m_Items: []
   - m_Id: 1484621760782338
@@ -147,10 +131,6 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText
     m_Metadata:
       m_Items: []
-  - m_Id: 7642059362574336
-    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutLabelText
-    m_Metadata:
-      m_Items: []
   - m_Id: 8462073661530112
     m_Key: MainMenuScreenHomeButtonLabelText
     m_Metadata:
@@ -185,10 +165,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8488627292643328
     m_Key: PasswordRepeatPlaceholder
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8827807503785984
-    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewLeftSideSummaryText
     m_Metadata:
       m_Items: []
   - m_Id: 9952967220830208
@@ -241,10 +217,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 11018887695474688
     m_Key: MainMenuAdminViewExportButtonLabelText
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11029057444028416
-    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewNoSurgeryText
     m_Metadata:
       m_Items: []
   - m_Id: 13180677743857664
@@ -335,14 +307,6 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsGraphsSubViewPieChartTitleWinLoss
     m_Metadata:
       m_Items: []
-  - m_Id: 15977187164442624
-    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutFrontImageLabelText
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15977598290120704
-    m_Key: MainMenuStatisticsViewSurgeryDetailsSubViewCutoutBackImageLabelText
-    m_Metadata:
-      m_Items: []
   - m_Id: 47834288282918912
     m_Key: DsgvoViewLinkToRegisterScreenLabelText
     m_Metadata:
@@ -361,30 +325,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 48647439140249600
     m_Key: RegisterViewPrivacyPolicyLabelText
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50751303813828608
-    m_Key: HeadsetCalibrationHeadline
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50752590651461632
-    m_Key: HeadsetCalibrationExplanation
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50754981660594176
-    m_Key: HeadsetCalibrationLensSpace
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50757340893679616
-    m_Key: HeadsetCalibrationNoDevice
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50757795644313600
-    m_Key: HeadsetCalibrationPositionDetectionFailed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50758256581545984
-    m_Key: HeadsetCalibrationSceneSwitchHint
     m_Metadata:
       m_Items: []
   - m_Id: 50820372042461184

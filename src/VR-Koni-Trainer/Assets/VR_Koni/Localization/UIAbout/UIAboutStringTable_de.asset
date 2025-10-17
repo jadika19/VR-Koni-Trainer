@@ -27,11 +27,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3065166946304
-    m_Localized: Datenebank Version 2.0
+    m_Localized: Datenbankversion 2.0
     m_Metadata:
       m_Items: []
   - m_Id: 4009879396352
-    m_Localized: 'Lokaledaten: /My/Database/Path'
+    m_Localized: 'Lokale Daten: /My/Database/Path'
     m_Metadata:
       m_Items: []
   - m_Id: 4537174712320
@@ -39,96 +39,93 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 88563713564672
-    m_Localized: "The software VR-Koni-Trainer of the University of Applied Sciences
-      Darmstadt, h_da is released under the **MIT License**. Additionally, the use
-      of the software is permitted under the terms of these additional license terms,
-      provided that the following usage restrictions are met. This Unity VR project
-      helps assistant doctors to practice cervical conization within a virtual environment.
-      It is a simulation tool only and not built as an operation tool.\r"
+    m_Localized: "Die Software VR-Koni-Trainer der Hochschule Darmstadt (h_da) wird
+      unter der **MIT-Lizenz** ver\xF6ffentlicht. Zus\xE4tzlich ist die Nutzung der
+      Software unter den Bedingungen dieser zus\xE4tzlichen Lizenzbedingungen erlaubt,
+      vorausgesetzt, die folgenden Nutzungseinschr\xE4nkungen werden eingehalten.
+      Dieses Unity-VR-Projekt hilft Assistenz\xE4rzten, die zervikale Konisation
+      in einer virtuellen Umgebung zu \xFCben. Es ist nur ein Simulationswerkzeug
+      und nicht f\xFCr den operativen Einsatz geeignet."
     m_Metadata:
       m_Items: []
   - m_Id: 88937853870080
-    m_Localized: General Licensing Terms
+    m_Localized: Allgemeine Lizenzbedingungen
     m_Metadata:
       m_Items: []
   - m_Id: 89028484390912
-    m_Localized: This software is provided as an open-source prototype and is intended
-      solely for testing and evaluation purposes. It is not suitable for productive
-      use.
+    m_Localized: "Diese Software wird als Open-Source-Prototyp bereitgestellt und
+      ist ausschlie\xDFlich f\xFCr Test- und Evaluierungszwecke vorgesehen. Sie ist
+      nicht f\xFCr den produktiven Einsatz geeignet."
     m_Metadata:
       m_Items: []
   - m_Id: 89162555318272
-    m_Localized: 'AI or other Systems Performing Medical or Physical Procedures on
-      Humans: The software may not be integrated into AI-driven systems that perform
-      medical procedures, surgeries, or any other physical operations on humans,
-      where the failure of the AI could result in harm, injury, or loss of life of
-      a person.
-
-      Military Applications: The software may not be used for military
-      purposes or the development of weapon systems.
-
-      Surveillance Purposes:
-      The software may not be used for mass surveillance, illegal data monitoring,
-      or unauthorized data collection.
-
-      Human Rights Violations: The software
-      may not be used by governments, organizations, or individuals that are known
-      to be involved in human rights violations.
-
-      Harmful or Fraudulent Activities:
-      The software may not be used for fraudulent, illegal, or harmful activities,
-      including cybercrime.'
+    m_Localized: "KI oder andere Systeme, die medizinische oder physische Eingriffe
+      am Menschen durchf\xFChren: Die Software darf nicht in KI-gesteuerte Systeme
+      integriert werden, die medizinische Eingriffe, Operationen oder andere physische
+      Eingriffe am Menschen durchf\xFChren, bei denen ein Versagen der KI zu Sch\xE4den,
+      Verletzungen oder dem Tod einer Person f\xFChren k\xF6nnte. Milit\xE4rische
+      Anwendungen: Die Software darf nicht f\xFCr milit\xE4rische Zwecke oder die
+      Entwicklung von Waffensystemen verwendet werden. \xDCberwachungszwecke: Die
+      Software darf nicht f\xFCr Massen\xFCberwachung, illegale Daten\xFCberwachung
+      oder unbefugte Datenerfassung verwendet werden. Menschenrechtsverletzungen:
+      Die Software darf nicht von Regierungen, Organisationen oder Einzelpersonen
+      verwendet werden, die bekannterma\xDFen an Menschenrechtsverletzungen beteiligt
+      sind. Sch\xE4dliche oder betr\xFCgerische Aktivit\xE4ten: Die Software darf
+      nicht f\xFCr betr\xFCgerische, illegale oder sch\xE4dliche Aktivit\xE4ten,
+      einschlie\xDFlich Cyberkriminalit\xE4t, verwendet werden."
     m_Metadata:
       m_Items: []
   - m_Id: 89575287414784
-    m_Localized: Prohibited Uses - Restrictions
+    m_Localized: "Verbotene Nutzungen - Einschr\xE4nkungen"
     m_Metadata:
       m_Items: []
   - m_Id: 89687686373376
-    m_Localized: Licensor reserves the right to update these provisions as necessary.
-      Any changes will be published in the official documentation of the software.
+    m_Localized: "Der Lizenzgeber beh\xE4lt sich das Recht vor, diese Bestimmungen
+      bei Bedarf zu aktualisieren. \xC4nderungen werden in der offiziellen Dokumentation
+      der Software ver\xF6ffentlicht."
     m_Metadata:
       m_Items: []
   - m_Id: 89875901571072
-    m_Localized: Amendments to the Usage Restrictions
+    m_Localized: "\xC4nderungen der Nutzungsbeschr\xE4nkungen"
     m_Metadata:
       m_Items: []
   - m_Id: 90038514737152
-    m_Localized: Disclaimer of Liability
+    m_Localized: Haftungsausschluss
     m_Metadata:
       m_Items: []
   - m_Id: 90003509075968
-    m_Localized: 'The software is provided "as is" without any warranty for a specific
-      use other than its original use. Licensor assumes no liability for any damages
-      resulting from prohibited usage.
-
-'
+    m_Localized: "Die Software wird \"wie besehen\" bereitgestellt, ohne jegliche
+      Garantie f\xFCr einen bestimmten Zweck au\xDFer dem urspr\xFCnglichen Verwendungszweck.
+      Der Lizenzgeber \xFCbernimmt keine Haftung f\xFCr Sch\xE4den, die aus verbotener
+      Nutzung resultieren."
     m_Metadata:
       m_Items: []
   - m_Id: 90284695216128
-    m_Localized: "https://opensource.org/license/\r\nCopyright 2025, University of
-      Applied Sciences, Darmstadt, Germany\r\nPermission is hereby granted, free
-      of charge, to any person obtaining a copy of this software and associated documentation
+    m_Localized: "https://opensource.org/license/ Copyright 2025, University of Applied
+      Sciences, Darmstadt, Germany Permission is hereby granted, free of charge,
+      to any person obtaining a copy of this software and associated documentation
       files (the \"Software\"), to deal in the Software without restriction, including
       without limitation the rights to use, copy, modify, merge, publish, distribute,
-      sublicense, and/or sell copies of the Software, and to permit persons to whom
-      the Software is furnished to do so, subject to the following conditions:\r\nThe
-      above copyright notice and this permission notice shall be included in all
-      copies or substantial portions of the Software.\r\nTHE SOFTWARE IS PROVIDED
-      \u201CAS IS\u201D, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
-      BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-      PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
-      BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
-      CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-      SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+      sublicense, and/or sell copies of the Software, and to permit persons, denen
+      die Software zur Verf\xFCgung gestellt wird, dies zu tun, unter den folgenden
+      Bedingungen: Der obige Urheberrechtshinweis und dieser Genehmigungshinweis
+      m\xFCssen in allen Kopien oder wesentlichen Teilen der Software enthalten sein.
+      DIE SOFTWARE WIRD \u201EWIE BESEHEN\u201C OHNE JEGLICHE GARANTIE BEREITGESTELLT,
+      WEDER AUSDR\xDCCKLICH NOCH IMPLIZIERT, EINSCHLIESSLICH, ABER NICHT BESCHR\xC4NKT
+      AUF DIE GARANTIEN DER MARKTG\xC4NGIGKEIT, EIGNUNG F\xDCR EINEN BESTIMMTEN ZWECK
+      UND NICHTVERLETZUNG. IN KEINEM FALL HAFTEN DIE AUTOREN ODER COPYRIGHT-INHABER
+      F\xDCR JEGLICHE ANSPR\xDCCHE, SCH\xC4DEN ODER SONSTIGE HAFTUNG, OB IN EINEM
+      VERTRAGSVERH\xC4LTNIS, DURCH UNERLAUBTE HANDLUNGEN ODER ANDERWEITIG, DIE AUS
+      ODER IM ZUSAMMENHANG MIT DER SOFTWARE ODER DER NUTZUNG ODER SONSTIGEN GESCH\xC4FTEN
+      MIT DER SOFTWARE ENTSTEHEN."
     m_Metadata:
       m_Items: []
   - m_Id: 90766373281792
-    m_Localized: MIT License
+    m_Localized: MIT Lizenz
     m_Metadata:
       m_Items: []
   - m_Id: 91342653874176
-    m_Localized: Scope of use
+    m_Localized: Nutzungsbereich
     m_Metadata:
       m_Items: []
   references:

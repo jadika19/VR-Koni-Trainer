@@ -21,18 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-de
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 51e6ef6a0fd967045816f5a5205cf867
-    m_Address: Canvas2D_de
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-de
-    - Preload
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 59a95532a872e5e49b4a5346480d3011
     m_Address: CanvasOverKoni_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8b81c6efd0800ac4ca269ba5fc0339e1
     m_Address: Tutorials_de
@@ -45,13 +39,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9ae9052f853e4044d8e421b4e235d38e
-    m_Address: CanvasOverTable_de
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-de
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 8d2db157e75194148bab47f981bb9507, type: 2}

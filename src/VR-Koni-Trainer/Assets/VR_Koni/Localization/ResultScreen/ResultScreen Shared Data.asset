@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ResultScreen Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: CanvasOverKoni
+  m_TableCollectionNameGuidString: 43d250f4c34d0604fad0b1c6e2fe2165
+  m_Entries:
+  - m_Id: 175156484440580096
+    m_Key: FailureReason
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481625683521536
+    m_Key: back-main-menu-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222481938754760704
+    m_Key: repeat-operation-button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482051665424384
+    m_Key: FailureDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482266506063872
+    m_Key: ContactTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482350698328064
+    m_Key: MaximumDepth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222482375822209024
+    m_Key: LLETZScore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222485388485914624
+    m_Key: FailureDuringSurgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 222485545197694976
+    m_Key: ResultOfSurgery
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6658872410820313269
+  references:
+    version: 2
+    RefIds:
+    - rid: 6658872410820313269
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1707407818465
