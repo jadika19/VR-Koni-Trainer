@@ -1,5 +1,5 @@
 .unity-base-slider .unity-base-slider__tracker {
-    background-color: rgb(98, 179, 252);
+    background-color: var(--color-lighter-blue-rgb);
     height: 16px;
     margin-top: -8;
     border-radius: 8px;
@@ -7,14 +7,14 @@
 }
 
 .unity-base-slider .unity-base-slider__dragger {
-    background-color: rgb(22, 142, 253);
+    background-color: var(--color-middle-blue-rgb);
     border-width: 1;
-    border-color: rgb(30, 30, 30);
+    border-color: var(--color-light-black-rgb);
     border-radius: 15px;
     width: 30px;
     height: 30px;
     margin-top: -15;
 }
 .unity-base-slider .unity-base-slider__tracker:hover:enabled{
-    background-color: rgb(98, 179, 252);
+    background-color: var(--color-lighter-blue-rgb);
 }

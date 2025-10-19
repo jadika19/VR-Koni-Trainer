@@ -1,5 +1,5 @@
 .chart {
-    --chart-color: white;
+    --chart-color: var(--color-white-rgb);
     --marker-font-size-int: 12;
     min-width: 400px;
     min-height: 300px;
@@ -16,7 +16,7 @@
 .chart__title {
     -unity-text-align: middle-center;
     font-size: 20px;
-    color: white;
+    color: var(--color-white-rgb);
     margin-bottom: 10px;
 }
 

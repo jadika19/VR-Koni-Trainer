@@ -1,19 +1,19 @@
 .unity-base-popup-field__arrow {
-    -unity-background-image-tint-color: rgb(201, 201, 201);
+    -unity-background-image-tint-color: var(--color-darker-white-rgb);
 }
 
 .unity-base-popup-field__input {
-    background-color: rgb(84, 84, 84);
+    background-color: var(--color-grey-rgb);
     border-radius: 4px;
     border-width: 0;
 }
 
 .unity-base-popup-field:hover > .unity-base-popup-field__input {
-    background-color: rgb(140, 140, 140);
+    background-color: var(--color-lighter-grey-rgb);
 }
 
 .unity-base-dropdown__container-inner {
-    background-color: rgb(48, 48, 48);
+    background-color: var(--color-dark-grey-rgb);
 }
 
 .unity-base-dropdown__checkmark {

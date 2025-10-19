@@ -1,13 +1,13 @@
 .tab-content {
     margin-top: 0;
     margin-bottom: 0;
-    background-color: rgb(65, 65, 65);
+    background-color: var(--color-dark-grey-rgb);
     border-radius: 26px;
 }
 
 .tab-bar {
     flex-direction: row;
-    background-color: rgb(65, 65, 65);
+    background-color: var(--color-dark-grey-rgb);
     border-radius: 20px;
     width: auto;
     padding: 3px;
@@ -18,20 +18,20 @@
 
 
 .tab-bar-item {
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
+    background-color: var(--color-darker-grey-rgb);
+    color: var(--color-white-rgb);
     border-radius: 20px;
-    border-color: rgb(65, 65, 65);
+    border-color: var(--color-dark-grey-rgb);
 }
 
 .tab-bar-item:hover:enabled {
-    background-color: rgb(80, 80, 80);
+    background-color: var(--color-grey-rgb);
 }
 
 .tab-bar-item.selected {
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
 }
 
 .tab-bar-item.selected:hover:enabled {
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
 }

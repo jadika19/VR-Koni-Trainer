@@ -37,11 +37,11 @@
 }
 
 .success-title {
-    color: rgb(0, 158, 255);
+    color: var(--color-middle-blue-rgb);
 }
 
 .failure-title {
-    color: rgb(255, 0, 0);
+    color: var(--color-bright-red-rgb);
 }
 
 .failure-reason {

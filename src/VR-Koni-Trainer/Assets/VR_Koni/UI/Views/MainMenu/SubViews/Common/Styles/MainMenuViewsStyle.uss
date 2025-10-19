@@ -1,5 +1,5 @@
 .main-menu-panel {
-    background-color: rgb(20, 20, 20);
+    background-color: var(--color-light-black-rgb);
     flex-grow: 1;
 }
 
