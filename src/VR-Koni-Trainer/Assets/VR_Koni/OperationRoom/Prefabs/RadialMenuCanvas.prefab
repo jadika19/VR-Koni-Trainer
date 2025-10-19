@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5286007703125074466}
   - component: {fileID: 4019521508065898339}
   - component: {fileID: 8313403186785035997}
+  - component: {fileID: 4690438696355899394}
   m_Layer: 11
   m_Name: RadialMenuCanvas
   m_TagString: Untagged
@@ -136,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 371f8da596b3fc74092a201529a6570e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadialMenuGenerator
-  numberOfRadialParts: 2
+  numberOfRadialParts: 3
   innerRadius: 50
   outerRadius: 100
   gapBetweenParts: 5
@@ -151,6 +152,7 @@ MonoBehaviour:
   menuActions:
   - {fileID: 4019521508065898339}
   - {fileID: 8313403186785035997}
+  - {fileID: 4690438696355899394}
   meshResolution: 20
   autoGenerate: 1
 --- !u!114 &4019521508065898339
@@ -181,3 +183,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.RadialMenu.Actions.SwitchToLoginRegister
   icon: {fileID: 21300000, guid: 0e5dba071d4523542ab490ad9727d556, type: 3}
   tooltip: Logout
+--- !u!114 &4690438696355899394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4730494520681286044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c6ace4b3deaa17459b6467493b34d9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.RadialMenu.Actions.ToggleSmokeExhaustSound
+  icon: {fileID: 21300000, guid: 0e8db484f17e0ee4b90d5129fdd8161f, type: 3}
+  tooltip: Toggle Smoke Exhaust Sound
