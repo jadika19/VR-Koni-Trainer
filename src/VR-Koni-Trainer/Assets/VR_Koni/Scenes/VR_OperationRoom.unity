@@ -495,6 +495,18 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1298534424}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1298534423}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1298534425}
     - targetCorrespondingSourceObject: {fileID: -5568371526223589888, guid: 585e3c32667b9ef449dd51a831693a3f,
         type: 3}
       insertIndex: -1
@@ -788,6 +800,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 785647653416167626}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &420510574 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8313403186785035997, guid: 2fd62d37651ffc0458826c815a9a42e5,
+    type: 3}
+  m_PrefabInstance: {fileID: 785647653416167626}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420510571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 058a405767df78f4890827d50ab8f2cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.RadialMenu.Actions.SwitchToLoginRegister
 --- !u!1001 &507360803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1063,6 +1087,12 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5232879750938949241, guid: 7138dd309bec341489bb9b0217278824,
     type: 3}
   m_PrefabInstance: {fileID: 1213226953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &717335416 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1679227601180671589, guid: b0ced7bdc155f404290e645db2d3457b,
+    type: 3}
+  m_PrefabInstance: {fileID: 1519438766}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &820253220
 PrefabInstance:
@@ -1760,6 +1790,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1213226956}
+    - targetCorrespondingSourceObject: {fileID: 1767192433, guid: 7138dd309bec341489bb9b0217278824,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2005049502}
   m_SourcePrefab: {fileID: 100100000, guid: 7138dd309bec341489bb9b0217278824, type: 3}
 --- !u!20 &1213226954 stripped
 Camera:
@@ -1844,6 +1878,137 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1764974197854319285}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1298534422 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
+    type: 3}
+  m_PrefabInstance: {fileID: 203176480}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1298534423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298534422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e970154974e41f7b4facd47fdb96cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Audio.AudioSourceFade
+  audioSource: {fileID: 1298534424}
+  maxVolume: 1
+  FadeTime: 0
+--- !u!82 &1298534424
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298534422}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 076d708f490b4924e9af1de5d6cbceab, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.3
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1298534425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298534422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 884c061647b060e4e91d57ddefec174b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.SmokeExhaustSound
+  smokeExhaustAudioSource: {fileID: 1298534424}
 --- !u!1001 &1393834779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2408,7 +2573,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1679227601180671589, guid: b0ced7bdc155f404290e645db2d3457b,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1519438770}
   m_SourcePrefab: {fileID: 100100000, guid: b0ced7bdc155f404290e645db2d3457b, type: 3}
 --- !u!4 &1519438767 stripped
 Transform:
@@ -2422,6 +2591,50 @@ Camera:
     type: 3}
   m_PrefabInstance: {fileID: 1519438766}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1519438770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717335416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1537034951
 GameObject:
   m_ObjectHideFlags: 0
@@ -2515,6 +2728,56 @@ MonoBehaviour:
   scaleMirror: 0
   rotateMirror: 1
   mirrorGameObjectName: Room
+--- !u!1 &2005049499 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1767192433, guid: 7138dd309bec341489bb9b0217278824,
+    type: 3}
+  m_PrefabInstance: {fileID: 1213226953}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2005049502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005049499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1001 &2063610153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3533,6 +3796,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: RadialMenuCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5286007703125074466, guid: 2fd62d37651ffc0458826c815a9a42e5,
+        type: 3}
+      propertyPath: numberOfRadialParts
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5286007703125074466, guid: 2fd62d37651ffc0458826c815a9a42e5,
+        type: 3}
+      propertyPath: menuActions.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5286007703125074466, guid: 2fd62d37651ffc0458826c815a9a42e5,
+        type: 3}
+      propertyPath: 'menuActions.Array.data[1]'
+      value: 
+      objectReference: {fileID: 420510574}
     - target: {fileID: 8100527019505648351, guid: 2fd62d37651ffc0458826c815a9a42e5,
         type: 3}
       propertyPath: m_Camera
