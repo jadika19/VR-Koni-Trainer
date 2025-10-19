@@ -1,13 +1,13 @@
 .unity-text-field__label {
-    color: rgb(245, 245, 245);
+    color: var(--color-darker-white-rgb);
 }
 
 .unity-base-field__input {
-    background-color: rgb(49, 49, 49);
+    background-color: var(--color-dark-grey-rgb);
 }
 
 .unity-text-element--inner-input-field-component {
-    color: rgb(203, 203, 203);
+    color: var(--color-dark-white-rgb);
 }
 
 #unity-text-input{

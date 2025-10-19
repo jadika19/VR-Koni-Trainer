@@ -37,21 +37,21 @@
     align-self: stretch;
     width: 100px;
     height: 20px;
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
+    background-color: var(--color-darker-grey-rgb);
+    color: var(--color-white-rgb);
     font-size: 18px;
     border-radius: 10px;
-    border-color: rgb(38, 38, 38);
+    border-color: var(--color-darker-grey-rgb);
     padding: 20px;
     justify-content: center;
 }
 
 .graphButton:hover {
-    background-color: rgb(80, 80, 80);
+    background-color: var(--color-grey-rgb);
 }
 
 .graphButton:active {
-    background-color: rgb(102, 102, 102);
+    background-color: var(--color-light-grey-rgb);
 }
 
 .graph-header {
@@ -67,16 +67,16 @@
     margin-bottom: 5px;
     margin-top: 20px;
     border-width: 5px;
-    border-color: white;
+    border-color: var(--color-white-rgb);
     border-radius: 8px;
     background-color: lightgray;
 }
 
 #TableHeaderContainer {
-    border-left-color: rgb(255, 255, 255);
-    border-right-color: rgb(255, 255, 255);
-    border-top-color: rgb(255, 255, 255);
-    border-bottom-color: rgb(255, 255, 255);
+    border-left-color: var(--color-white-rgb);
+    border-right-color: var(--color-white-rgb);
+    border-top-color: var(--color-white-rgb);
+    border-bottom-color: var(--color-white-rgb);
     border-top-width: 2px;
     border-right-width: 2px;
     border-bottom-width: 2px;
@@ -107,12 +107,12 @@
 .all-statistics-entry {
     flex-direction: row;
     justify-content: space-between;
-    border-color: rgb(24, 24, 24);
+    border-color: var(--color-light-black-rgb);
     border-bottom-width: 2px;
 }
 
 .all-statistics-entry:hover{
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
 }
 
 .table-entry {
@@ -139,7 +139,7 @@
     border-bottom-width: 0;
     border-left-width: 0;
     background-image: url("../../Images/icon_fullscreen.png");
-    background-color: rgba(188, 188, 188, 0);
+    background-color: var(--color-grey-rgba-trans-0);
 }
 
 #SummaryLeftSide{
@@ -149,12 +149,12 @@
 }
 
 #Content{
-    background-color: rgb(32, 32, 32);
+    background-color: var(--color-light-black-rgb);
     flex-grow: 1;
 }
 
 #SummaryContainer{
-    background-color: rgb(41,41,41);
+    background-color: var(--color-darker-grey-rgb);
     flex-direction: row; 
     flex-grow: 0;
 }
@@ -172,7 +172,7 @@
 }
 
 #CutoutFrontImageContainer, #CutoutBackImageContainer, #CutoutDepthGraphContainer, #CutoutVelocityGraphContainer{
-    background-color: rgb(41,41,41);
+    background-color: var(--color-darker-grey-rgb);
     width: 50%;
 }
 
@@ -280,9 +280,8 @@
 }
 
 .statistics-subview-surgery-details-information-box-label {
-    color: rgb(16, 102, 181);
+    color: var(--color-darker-blue-rgb);
 }
-
 
 #PieChartContainer {
     margin-top: 30px;

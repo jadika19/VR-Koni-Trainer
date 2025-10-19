@@ -33,15 +33,15 @@
 }
 
 .dsgvo-toggle:checked {
-    border-color: rgb(16, 100, 180);
+    border-color: var(--color-dark-blue-rgb);
 }
 
 .dsgvo-toggle:hover {
-    border-color: rgb(22, 140, 253);
+    border-color: var(--color-middle-blue-rgb);
 }
 
 .dsgvo-toggle-error-state {
-    border-color: #d32f2f;
+    border-color: var(--color-red-rgb);
 }
 
 .main-content-big-button {
@@ -52,11 +52,11 @@
 }
 
 .quit-button:hover {
-    -unity-background-image-tint-color: rgba(255, 255, 255, 0.8);
+    -unity-background-image-tint-color: var(--color-white-rgba-trans-08);
 }
 
 .quit-button:active {
-    -unity-background-image-tint-color: rgba(255, 255, 255, 0.6);
+    -unity-background-image-tint-color: var(--color-white-rgba-trans-06);
 }
 
 .icon {
@@ -69,7 +69,7 @@
     position: absolute;
     left: 90%;
     top: +47px;
-    background-color: rgba(0, 0, 0, 0);
+    background-color: var(--color-black-rgba);
     border-width: 0;
 }
 
@@ -82,7 +82,7 @@
 }
 
 #ErrorLabel {
-    color: #d32f2f; 
+    color: var(--color-red-rgb); 
 }
 
 .privacy-policy-scrollview {
@@ -91,7 +91,7 @@
     flex-shrink: 0;
     flex-grow: 0;
     border-width: 1px;
-    border-color: rgb(16, 100, 180);
+    border-color: var(--color-dark-blue-rgb);
     border-radius: 10px;
     padding: 10px;
 }
@@ -102,18 +102,18 @@
 }
 .button-hint {
     align-self: center;
-    color: rgb(140, 140, 140);
+    color: var(--color-lighter-grey-rgb);
     padding-left: 2px;
 }
 #GoBackToRegisterScreenLabel {
-    color: rgb(135, 206, 235);
+    color: var(--color-baby-blue-rgb);
     height: 25px;
     width: 74px;
     font-size: 24px;
 }
 
 #ShowPrivacyPolicyLabel {
-    color: rgb(135, 206, 235);
+    color: var(--color-baby-blue-rgb);
     margin-bottom: 20px;
 }
 
@@ -135,7 +135,7 @@
 .login_register__bottomcontainer__link{
     height: 27px;
     width: 100px;
-    color: rgb(135, 206, 235);
+    color: var(--color-baby-blue-rgb);
 }
 
 /* ===== Login Register Screen ===== */
@@ -154,7 +154,7 @@
     width: 59px;
     height: 60px;
     margin: 20px;
-    background-color: rgb(0, 0, 0);
+    background-color: var(--color-black-rgb);
     border-top-width: 0;
     border-right-width: 0;
     border-bottom-width: 0;
@@ -162,11 +162,11 @@
 }
 
 .quit-button:hover {
-    -unity-background-image-tint-color: rgba(255, 255, 255, 1);
+    -unity-background-image-tint-color: var(--color-white-rgba-trans-1);
 }
 
 .quit-button:active {
-    -unity-background-image-tint-color: rgba(255, 255, 255, 0.6);
+    -unity-background-image-tint-color: var(--color-white-rgba-trans-06);
 }
 
 #MainPanelHeader {
@@ -238,7 +238,7 @@
 }
 
 #ProgramTitlePrefix{
-    color: rgb(16, 102, 181);
+    color: var(--color-dark-blue-rgb);
     font-size: 30px;
     height: 61px;
     width: 88px;

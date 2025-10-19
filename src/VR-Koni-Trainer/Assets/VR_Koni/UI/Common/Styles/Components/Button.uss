@@ -1,9 +1,9 @@
 .button {
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
+    background-color: var(--color-darker-grey-rgb);
+    color: var(--color-white-rgb);
     font-size: 18px;
     border-radius: 14px;
-    border-color: rgb(38, 38, 38);
+    border-color: var(--color-darker-grey-rgb); 
     padding: 10px;
     flex-grow: initial;
     justify-content: center;
@@ -18,31 +18,31 @@
 }
 
 .button:hover:enabled {
-    background-color: rgb(80, 80, 80);
+    background-color: var(--color-grey-rgb);
 }
 
 .button:active {
-    background-color: rgb(102, 102, 102);
+    background-color: var(--color-light-grey-rgb);
 }
 
 .button-blue {
-    background-color: var(--color-btn-bg);
+    background-color: var(--color-dark-blue-rgb);
 }
 
 .button-blue:hover:enabled {
-    background-color: rgb(22, 140, 253);
+    background-color: var(--color-middle-blue-rgb);
 }
 
 .button-blue:active {
-    background-color: rgb(100, 180, 255);
+    background-color: var(--color-lighter-blue-rgb);
 }
 
 .selected{
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
     color: white;
 }
 
 .selected:hover:enabled {
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
     color: white;
 }

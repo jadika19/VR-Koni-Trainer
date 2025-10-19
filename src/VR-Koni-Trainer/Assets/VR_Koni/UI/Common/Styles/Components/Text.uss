@@ -1,5 +1,5 @@
 .unity-text-element {
-    color: rgb(255, 255, 255);
+    color: var(--color-white-rgb);
     -unity-font: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Regular.ttf");
     -unity-font-style: normal;
 }

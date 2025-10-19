@@ -1,45 +1,45 @@
 .button-navbar {
     border-radius: 14px;
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
+    background-color: var(--color-darker-grey-rgb);
+    color: var(--color-white-rgb);
     border-width: 1px;
-    border-color: rgb(38, 38, 38);
+    border-color: var(--color-darker-grey-rgb);
     font-size: 18px;
     -unity-font-style: bold;
     margin: 10px;
 }
 
 .button-navbar:hover:enabled {
-    background-color: rgb(80, 80, 80);
+    background-color: var(--color-grey-rgb);
 }
 
 .button-navbar:active {
-    background-color: rgb(102, 102, 102);
+    background-color: var(--color-light-grey-rgb);
 }
 
 .selected{
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
     color: white;
 }
 
 .selected:hover:enabled {
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
     color: white;
 }
 
 .button-bottombar {
-    background-color: rgb(38, 38, 38);
-    color: rgb(255, 255, 255);
+    background-color: var(--color-darker-grey-rgb);
+    color: var(--color-white-rgb);
     font-size: 18px;
     border-radius: 6px;
-    border-color: rgb(38, 38, 38);
+    border-color: var(--color-darker-grey-rgb);
     padding: 10px;
 }
 
 .button-bottombar:hover:enabled {
-    background-color: rgb(80, 80, 80);
+    background-color: var(--color-grey-rgb);
 }
 
 .button-bottombar:active {
-    background-color: rgb(102, 102, 102);
+    background-color: var(--color-light-grey-rgb);
 }

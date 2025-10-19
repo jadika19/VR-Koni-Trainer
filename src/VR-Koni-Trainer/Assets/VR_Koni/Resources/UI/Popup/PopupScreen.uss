@@ -15,7 +15,7 @@
     left: 0;
     height: 100%;
     width: 100%;
-    background-color: rgba(30, 30, 30, 0.76);
+    background-color: var(--color-black-rgba-trans-076);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -29,8 +29,8 @@
     flex-direction: column;
 
     padding: 30px;
-    border-color: rgb(0, 255, 255);
-    background-color: rgb(30, 30, 30);
+    border-color: var(--color-bright-blue-rgb);
+    background-color: var(--color-light-black-rgb);
     border-width: 2px;
 }
 

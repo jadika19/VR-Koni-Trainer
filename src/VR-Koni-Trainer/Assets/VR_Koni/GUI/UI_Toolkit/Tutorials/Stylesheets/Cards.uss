@@ -8,12 +8,12 @@
     height: auto;
     padding: 20px;
     border-radius: 26px;
-    background-color: rgb(65, 65, 65); /* overridden bc idiots use #Content elsewhere; is inline now*/
+    background-color: var(--color-dark-grey-rgb); /* overridden bc idiots use #Content elsewhere; is inline now*/
 }
 
 .card {
-    background-color: rgb(31, 31, 31);
-    color: rgb(255, 255, 255);
+    background-color: var(--color-light-black-rgb);
+    color: var(--color-white-rgb);
     flex-direction: row;
     width: auto;
     height: 100px;
@@ -25,17 +25,17 @@
 }
 
 .card:hover {
-    background-color: rgb(80, 80, 80);
+    background-color: var(--color-grey-rgb);
 }
 
 .card:active {
-    background-color: rgb(102, 102, 102);
+    background-color: var(--color-light-grey-rgb);
 }
 
 .card__title {
     font-size: 20px;
     -unity-font-style: bold;
-    color: rgb(255, 255, 255);
+    color: var(--color-white-rgb);
 }
 
 .card__text {

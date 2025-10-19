@@ -10,7 +10,7 @@
     height: 57px;
     margin-top: 12px;
     margin-bottom: 12px;
-    background-color: rgb(30, 30, 30);
+    background-color: var(--color-light-grey-rgb);
 }
 
 
@@ -43,7 +43,7 @@
 }
 
 .selected {
-    background-color: rgb(16, 70, 161);
+    background-color: var(--color-darker-blue-rgb);
     color: white;
 }
 
@@ -61,7 +61,7 @@
 }
 
 #ProgramTitlePrefix {
-    color: rgb(16, 102, 181);
+    color: var(--color-dark-blue-rgb);
     font-size: 30px;
 }
 
@@ -70,7 +70,7 @@
 }
 
 #UserButton {
-    background-color: rgba(38, 38, 38, 0);
+    background-color: var(--color-grey-rgba-trans-0);
     border-radius: 0;
     border-top-width: 0;
     border-right-width: 0;
@@ -86,7 +86,7 @@
 
 #Content {
     flex-grow: 1;
-    background-color: rgb(30, 30, 30);
+    background-color: var(--color-light-black-rgb);
     padding: 10px;
 }
 
