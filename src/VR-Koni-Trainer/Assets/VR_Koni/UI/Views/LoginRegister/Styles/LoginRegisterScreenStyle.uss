@@ -264,6 +264,7 @@
 
 .main-content-text-field {
     flex-direction: column;
+    font-size: var(--font-size-login);
 }
 
 .main-content-big-button {
