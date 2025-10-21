@@ -28,6 +28,9 @@ namespace VR_Koni.UserData
         public float ContactTimeInSeconds { get; private set; }
         public float MaxDepthInMM { get; private set; }
         public double VolumeInMM { get; private set; }
+        private readonly Queue<float> velocityWindow = new Queue<float>();
+        private float LastVelocity = 0f;
+        private int WindowSize = 8;
         
         private List<SDFShapes.TransformData> frameData = new();
         private List<FailureChecker.LoseCriteria> loseCriteria = new();
@@ -45,19 +48,19 @@ namespace VR_Koni.UserData
             //Username = DataManager.Instance.CurrentUser.Username.Hashed;
             Timestamp = DateTime.Now;
             this.loseCriteria = loseCriteria;
-            
+
             this.frameData = frameData
                              .Select((x, i) =>
                              {
                                  var modified = x;
                                  modified.depth = x.depth * -1000;
-                                 
+
                                  modified.mainDirectionCoordinate = CalculateMainDirectionCoordinateForFrame(i, frameData);
                                  //modified.velocity = GetVelocity();
                                  modified.velocity = CalculateVelocityForFrame(i, frameData);
-                                 
+
                                  //Debug.Log($"Frame {i}: Depth: {modified.depth}, MainDirection: {modified.mainDirectionCoordinate}, Velocity: {modified.velocity}");
-                                 
+
                                  return modified;
                              })
                              .ToList();
@@ -285,20 +288,35 @@ namespace VR_Koni.UserData
 
             return projected * 1000f;
         }
-        
+
         private float CalculateVelocityForFrame(int index, List<SDFShapes.TransformData> frames)
         {
             if (index <= 0 || index >= frames.Count)
                 return 0f;
-
+            
             var prev = frames[index - 1];
             var curr = frames[index];
-
+            
             float deltaTime = curr.timestamp - prev.timestamp;
-            if (deltaTime <= 0f) return 0f;
-
+            if (deltaTime <= 0f) return LastVelocity;
+            
             float distance = Vector3.Distance(curr.position, prev.position);
-            return distance / deltaTime * 1000f;
+            float velocity = distance / deltaTime * 1000f;
+            
+            // Moving Average over multiple Frames
+            velocityWindow.Enqueue(velocity);
+            if (velocityWindow.Count > WindowSize)
+                velocityWindow.Dequeue();
+            
+            // Smoothing
+            float smoothed = 0f;
+            foreach (var v in velocityWindow)
+                smoothed += v;
+            smoothed /= velocityWindow.Count;
+            
+            LastVelocity = Mathf.Lerp(LastVelocity, smoothed, 0.4f);
+
+            return LastVelocity;
         }
     }
 }
