@@ -20,6 +20,12 @@
     width: 175px;
 }
 
+.sub-title {
+    width: 150px;
+    -unity-font-style: bold;
+    font-size: var(--font-size-sub-title);
+}
+
 .unity-button-group {
     flex-direction: row;
 }

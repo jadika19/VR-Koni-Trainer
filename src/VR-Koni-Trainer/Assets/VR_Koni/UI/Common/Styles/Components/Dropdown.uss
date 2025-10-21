@@ -6,6 +6,7 @@
     background-color: var(--color-grey-rgb);
     border-radius: 4px;
     border-width: 0;
+    font-size: var(--font-size-dropdown);
 }
 
 .unity-base-popup-field:hover > .unity-base-popup-field__input {

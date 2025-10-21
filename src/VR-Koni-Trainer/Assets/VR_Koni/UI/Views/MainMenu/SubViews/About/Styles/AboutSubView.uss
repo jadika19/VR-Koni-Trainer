@@ -5,4 +5,9 @@
 
 .long-text{
     white-space: normal;
+    font-size: var(--font-size-text);
+}
+
+.text {
+    font-size: var(--font-size-text);
 }

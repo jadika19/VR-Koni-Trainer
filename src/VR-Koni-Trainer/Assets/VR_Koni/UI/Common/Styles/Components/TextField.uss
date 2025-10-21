@@ -12,5 +12,8 @@
 
 #unity-text-input{
     border-radius: 14px;
-    font-size: 20px;
+}
+
+.text{
+    font-size: var(--font-size-login);
 }

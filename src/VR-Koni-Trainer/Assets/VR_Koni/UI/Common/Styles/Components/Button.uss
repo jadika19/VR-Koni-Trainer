@@ -1,7 +1,7 @@
 .button {
     background-color: var(--color-darker-grey-rgb);
     color: var(--color-white-rgb);
-    font-size: 18px;
+    font-size: var(--font-size-buttons);
     border-radius: 14px;
     border-color: var(--color-darker-grey-rgb); 
     padding: 10px;

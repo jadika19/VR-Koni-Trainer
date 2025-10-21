@@ -35,5 +35,11 @@
     --color-red-rgb: rgb(211,47,47); 
     --color-bright-red-rgb: rgb(255, 0, 0);
     
-    
+    /* font-sizes*/
+    --font-size-buttons: 18px;
+    --font-size-dropdown: 20px;
+    --font-size-title: 40px;
+    --font-size-text: 20px;
+    --font-size-sub-title: 35px;
+    --font-size-login: 22px;
 }
