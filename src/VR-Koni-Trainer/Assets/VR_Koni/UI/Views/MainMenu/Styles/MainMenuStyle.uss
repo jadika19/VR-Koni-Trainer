@@ -130,3 +130,62 @@
     flex-grow: 1;
 }
 
+#HomeButton,
+#StatisticsButton,
+#GuideButton,
+#SettingsButton,
+#TutorialsButton,
+#AboutButton,
+#UserButton {
+    
+    transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+}
+
+#HomeButton:hover, #HomeButton:focus, #HomeButton:active,
+#StatisticsButton:hover, #StatisticsButton:focus, #StatisticsButton:active,
+#GuideButton:hover, #GuideButton:focus, #GuideButton:active,
+#SettingsButton:hover, #SettingsButton:focus, #SettingsButton:active,
+#TutorialsButton:hover, #TutorialsButton:focus, #TutorialsButton:active,
+#AboutButton:hover, #AboutButton:focus, #AboutButton:active,
+#UserButton:hover, #UserButton:focus, #UserButton:active {
+    border-color: transparent;   
+    border-width: 0;
+}
+
+:root {
+    --unity-focus-ring-color: transparent;
+}
+
+#HomeButton:hover,
+#StatisticsButton:hover,
+#GuideButton:hover,
+#SettingsButton:hover,
+#TutorialsButton:hover,
+#AboutButton:hover,
+#UserButton:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+#HomeButton:active,
+#StatisticsButton:active,
+#GuideButton:active,
+#SettingsButton:active,
+#TutorialsButton:active,
+#AboutButton:active,
+#UserButton:active {
+    background-color: rgb(16, 70, 161);
+    color: white;
+    border-color: black;
+}
+
+#HomeButton:checked,
+#StatisticsButton:checked,
+#GuideButton:checked,
+#SettingsButton:checked,
+#TutorialsButton:checked,
+#AboutButton:checked,
+#UserButton:checked {
+    background-color: rgb(16, 70, 161);
+    color: white;
+    border-color: black;
+}
