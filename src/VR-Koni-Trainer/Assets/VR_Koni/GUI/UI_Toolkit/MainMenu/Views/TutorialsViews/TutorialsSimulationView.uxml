@@ -5,12 +5,12 @@
     <Style src="../../../Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss" />
     <ui:VisualElement name="SimulationView" class="mainpanel-template">
         <ui:VisualElement name="TabBar" class="tab-bar">
-            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="tab-bar-item">
+            <ui:Button text="Lektionen" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LessonsButton" class="button">
                 <Bindings>
                     <localize:LocalizedString property="text" table="Tutorials" entry="TutorialLessons"/>
                 </Bindings>
             </ui:Button>
-            <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LearningObjectivesButton" class="tab-bar-item">
+            <ui:Button text="Lernziele" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LearningObjectivesButton" class="button">
                 <Bindings>
                     <localize:LocalizedString property="text" table="Tutorials" entry="TutorialLearningObjectives"/>
                 </Bindings>

@@ -19,7 +19,7 @@
             <ui:Button name="TogglePasswordVisibilityButton" tabindex="2" focusable="false" class="icon eye-icon" />
         </ui:TextField>
         <ui:Button name="LoginButton" text="Anmelden" focusable="false"
-                   class="button main-content-big-button title button-blue">
+                   class="button button-big button-blue title">
             <Bindings>
                 <localize:LocalizedString property="text" table="UIToolkitStringTableCollection"
                                           entry="LoginViewLoginButtonLabelText" />

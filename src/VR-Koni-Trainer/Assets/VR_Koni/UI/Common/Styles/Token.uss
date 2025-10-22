@@ -34,6 +34,12 @@
     
     --color-red-rgb: rgb(211,47,47); 
     --color-bright-red-rgb: rgb(255, 0, 0);
+
+    /* shades of orange*/
+    --color-dark-orange-rgb: rgb(179, 89, 26);
+    --color-middle-orange-rgb: rgb(191, 96, 29);
+    --color-lighter-orange-rgb: rgb(238, 120, 36);
+
     
     /* font-sizes*/
     --font-size-buttons: 18px;
