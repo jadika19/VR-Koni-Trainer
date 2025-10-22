@@ -11,7 +11,7 @@
 }
 
 #unity-text-input{
-    border-radius: 14px;
+    border-radius: 10px;
 }
 
 .text{

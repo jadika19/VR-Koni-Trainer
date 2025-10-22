@@ -7,9 +7,9 @@
     <ui:Template name="externalLicenseSubView" src="../SubViews/ExternLicense/UXML/ExternLicenseSubView.uxml" />
     
     <ui:VisualElement class="nav-bar">
-        <ui:Button text="KoniInfo" name="koniInfoButton" class="button sidebar-button"/>
-        <ui:Button text="Koni License" name="koniLicenseButton" class="button sidebar-button"/>
-        <ui:Button text="External Licenses" name="externalLicenseButton" class="button sidebar-button"/>
+        <ui:Button text="KoniInfo" name="koniInfoButton" class="button"/>
+        <ui:Button text="Koni License" name="koniLicenseButton" class="button"/>
+        <ui:Button text="External Licenses" name="externalLicenseButton" class="button"/>
     </ui:VisualElement>
     
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">

@@ -44,21 +44,6 @@
     border-color: var(--color-red-rgb);
 }
 
-.main-content-big-button {
-    align-self: stretch;
-    height: 35px;
-    border-radius: 14px;
-    padding: 20px;
-}
-
-.quit-button:hover {
-    -unity-background-image-tint-color: var(--color-white-rgba-trans-08);
-}
-
-.quit-button:active {
-    -unity-background-image-tint-color: var(--color-white-rgba-trans-06);
-}
-
 .icon {
     background-repeat: no-repeat;
     background-position: center;
@@ -265,13 +250,6 @@
 .main-content-text-field {
     flex-direction: column;
     font-size: var(--font-size-login);
-}
-
-.main-content-big-button {
-    align-self: stretch;
-    height: 35px;
-    border-radius: 14px;
-    padding: 20px;
 }
 
 #LoginButton {

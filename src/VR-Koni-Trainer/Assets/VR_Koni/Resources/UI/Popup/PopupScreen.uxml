@@ -7,8 +7,8 @@
             <ui:Label name="Header" text="TestHeader" class="title header" />
             <ui:TextElement name="Description" text="TestDescription&#10;TestDescription" class="description" />
             <ui:VisualElement class="row">
-                <ui:Button name="LeftButton" text="Left" class="button button-blue title left-button" />
-                <ui:Button name="RightButton" text="Right" class="button button-blue title right-button" />
+                <ui:Button name="LeftButton" text="Left" class="button button-orange button-big title left-button" />
+                <ui:Button name="RightButton" text="Right" class="button button-blue button-big title right-button" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

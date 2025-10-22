@@ -5,15 +5,14 @@
     align-items: center;
 }
 
-.sidebar-button {
+.button-sidebar {
     width: 264px;
     height: 57px;
     margin-top: 12px;
     margin-bottom: 12px;
-    background-color: var(--color-light-black-rgb);
 }
 
-.sidebar-button-icon {
+.button-icon-sidebar {
     width: 30px;
     height: 30px;
 }
@@ -30,11 +29,10 @@
     height: 100px;
 }
 
-.bottom-actionbar-button {
+.button-actionbar-bottom {
     width: 150px;
     margin-left: 15px;
     margin-right: 15px;
-    border-radius: 20px;
 }
 
 #Description {
@@ -56,9 +54,7 @@
     align-items: center;
     align-self: auto;
     justify-content: space-between;
-    background-color: black;
 }
-
 
 #ProgramTitle {
     flex-direction: row;
@@ -105,16 +101,6 @@
     background-image: url("../Art/icon_person.png");
 }
 
-#UserButton {
-    background-color: var(--color-grey-rgba-trans-0);
-    border-radius: 0;
-    border-top-width: 0;
-    border-right-width: 0;
-    border-bottom-width: 0;
-    border-left-width: 0;
-    margin-bottom: 4px;
-}
-
 #MainPanel {
     width: 20%;
     height: 100%;
@@ -130,62 +116,13 @@
     flex-grow: 1;
 }
 
-#HomeButton,
-#StatisticsButton,
-#GuideButton,
-#SettingsButton,
-#TutorialsButton,
-#AboutButton,
-#UserButton {
-    
-    transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
-}
 
-#HomeButton:hover, #HomeButton:focus, #HomeButton:active,
-#StatisticsButton:hover, #StatisticsButton:focus, #StatisticsButton:active,
-#GuideButton:hover, #GuideButton:focus, #GuideButton:active,
-#SettingsButton:hover, #SettingsButton:focus, #SettingsButton:active,
-#TutorialsButton:hover, #TutorialsButton:focus, #TutorialsButton:active,
-#AboutButton:hover, #AboutButton:focus, #AboutButton:active,
-#UserButton:hover, #UserButton:focus, #UserButton:active {
-    border-color: transparent;   
+
+.button-sidebar {
+    transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
     border-width: 0;
 }
 
 :root {
     --unity-focus-ring-color: transparent;
-}
-
-#HomeButton:hover,
-#StatisticsButton:hover,
-#GuideButton:hover,
-#SettingsButton:hover,
-#TutorialsButton:hover,
-#AboutButton:hover,
-#UserButton:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-}
-
-#HomeButton:active,
-#StatisticsButton:active,
-#GuideButton:active,
-#SettingsButton:active,
-#TutorialsButton:active,
-#AboutButton:active,
-#UserButton:active {
-    background-color: rgb(16, 70, 161);
-    color: white;
-    border-color: black;
-}
-
-#HomeButton:checked,
-#StatisticsButton:checked,
-#GuideButton:checked,
-#SettingsButton:checked,
-#TutorialsButton:checked,
-#AboutButton:checked,
-#UserButton:checked {
-    background-color: rgb(16, 70, 161);
-    color: white;
-    border-color: black;
 }

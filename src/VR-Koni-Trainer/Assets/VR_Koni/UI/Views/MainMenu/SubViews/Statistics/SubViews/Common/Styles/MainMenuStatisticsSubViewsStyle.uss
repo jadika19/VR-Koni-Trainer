@@ -1,36 +1,21 @@
 .statistics-subview-toggle-button-group-container {
-    background-color: transparent;
-    width: 108%;
     align-content: center;
     -unity-background-scale-mode: scale-to-fit;
-    margin-left: -4%;
-    padding: 5px;
-    height: 60px;
 }
-
-
-
 .statistics-subview-toggle-button-group {
     display: flex;
     flex-grow: 1;
     flex-direction: row;
     justify-content: space-between;
     align-content: center;
-    width: 100%;
-    height: 100%;
-    background-color: transparent;
-
 }
 
 .statistics-subview-toggle-button {
     flex-grow: 1;
     flex-basis: 0;
-    margin: 7px 8px;
     min-width: 0;  
     align-content: center;
-    height: 80%;
     justify-content: center;
-
 }
 
 .graphButton {

@@ -2,9 +2,9 @@
     background-color: var(--color-darker-grey-rgb);
     color: var(--color-white-rgb);
     font-size: var(--font-size-buttons);
-    border-radius: 14px;
+    border-radius: 10px;
     border-color: var(--color-darker-grey-rgb); 
-    padding: 10px;
+    padding: 10px 15px;
     flex-grow: initial;
     justify-content: center;
 }
@@ -29,7 +29,8 @@
     background-color: var(--color-dark-blue-rgb);
 }
 
-.button-blue:hover:enabled {
+.button-blue:hover:enabled,
+.button-blue-hover:hover:enabled {
     background-color: var(--color-middle-blue-rgb);
 }
 
@@ -37,7 +38,23 @@
     background-color: var(--color-lighter-blue-rgb);
 }
 
-.selected{
+.button-orange {
+    background-color: var(--color-dark-orange-rgb);
+}
+
+.button-orange:hover:enabled {
+    background-color: var(--color-middle-orange-rgb);
+}
+
+.button-orange:active {
+    background-color: var(--color-lighter-orange-rgb);
+}
+
+.button-big {
+    padding: 10px 20px;
+    font-size: 22px;
+}
+.selected {
     background-color: var(--color-darker-blue-rgb);
     color: white;
 }
@@ -45,4 +62,9 @@
 .selected:hover:enabled {
     background-color: var(--color-darker-blue-rgb);
     color: white;
+}
+
+
+.disabled, .disabled:hover:enabled, .disabled:focus, .disabled:active {
+    background-color: none;
 }

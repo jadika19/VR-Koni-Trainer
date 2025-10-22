@@ -79,9 +79,6 @@ namespace VR_Koni.UI.Common.Scripts.Popup
             headerLabel.style.fontSize = headerFontSize;
             description.style.fontSize = descriptionFontSize;
 
-            leftButton.style.backgroundColor = leftButtonColor ?? defaultLeftButtonColor;
-            rightButton.style.backgroundColor = rightButtonColor ?? defaultRightButtonColor;
-
             currentActionLeft = actionLeft;
             currentActionRight = actionRight;
 

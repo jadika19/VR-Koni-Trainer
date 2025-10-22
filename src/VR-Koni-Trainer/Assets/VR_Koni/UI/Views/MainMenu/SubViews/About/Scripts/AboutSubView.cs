@@ -18,10 +18,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts
         private ExternLicenseSubView externLicenseSubView = new ExternLicenseSubView();
         
         private List<IUIView> allSubViews = new List<IUIView>();
-        
+
+        private Button[] aboutButtons;
         private Button koniInfoButton;
         private Button externalLicensButton;
         private Button koiniLicenseButton;
+        private Button lastSelectedViewButton;
         
         
         public LocalizedString ViewName => new LocalizedString
@@ -50,6 +52,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts
             koniInfoButton = RootElement.Q<Button>("koniInfoButton");
             externalLicensButton = RootElement.Q<Button>("externalLicenseButton");
             koiniLicenseButton = RootElement.Q<Button>("koniLicenseButton");
+
+            aboutButtons = new []
+            {
+                koniInfoButton, externalLicensButton, koiniLicenseButton
+            };
             
             SwitchToSubView(null, koniInfoSubView);
         }
@@ -79,13 +86,31 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts
         
         private void SwitchToSubView(ClickEvent evt, IUIView selectedSubView)
         {
+            
             foreach (IUIView subView in allSubViews)
             {
                 subView.RootElement.SetIsVisible(false);
             }
             
             selectedSubView.RootElement.SetIsVisible(true);
+            
+            AddClassToSelectedButton(
+                                     selectedSubView == koniInfoSubView ? koniInfoButton :
+                                     selectedSubView == koniLicenseSubView ? koiniLicenseButton :
+                                     selectedSubView == externLicenseSubView ? externalLicensButton :
+                                     null
+                                    );
+            
+            
+           
         
+        }
+        
+        private void AddClassToSelectedButton(Button selectedButton)
+        {
+            lastSelectedViewButton?.RemoveFromClassList("selected");
+            selectedButton?.AddToClassList("selected");
+            lastSelectedViewButton = selectedButton;
         }
     }
 }
