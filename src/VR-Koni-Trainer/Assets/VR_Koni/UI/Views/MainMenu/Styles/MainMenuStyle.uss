@@ -54,6 +54,11 @@
     align-items: center;
     align-self: auto;
     justify-content: space-between;
+    flex-grow: 5;
+}
+
+.main-menu-toggle-button-group > .button-sidebar {
+    margin: 2px 4px;
 }
 
 #ProgramTitle {

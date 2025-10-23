@@ -17,7 +17,7 @@
                     <ui:Label tabindex="-1" text="h_da " parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitlePrefix" class="title top-bar-buttons-text"/>
                     <ui:Label tabindex="-1" text="KoniTrainer" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitleName" class="title top-bar-buttons-text"/>
                 </ui:VisualElement>
-                <ui:ToggleButtonGroup class="main-menu-toggle-button-group">
+                <ui:VisualElement class="main-menu-toggle-button-group">
                     <ui:Button name="HomeButton" text="Home" display-tooltip-when-elided="true" class="button title button-sidebar">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenHomeButtonLabelText"/>
@@ -57,7 +57,7 @@
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenAboutButtonLabelText"/>
                         </Bindings>
                     </ui:Button>
-                </ui:ToggleButtonGroup>
+                </ui:VisualElement>
                 <ui:VisualElement name="Spacer" class="spacer" />
                 <ui:Button name="UserButton" text="InsertName" display-tooltip-when-elided="true" class="button title button-sidebar disabled">
                     <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar"/>
