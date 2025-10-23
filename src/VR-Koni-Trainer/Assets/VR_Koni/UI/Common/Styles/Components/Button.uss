@@ -66,5 +66,5 @@
 
 
 .disabled, .disabled:hover:enabled, .disabled:focus, .disabled:active {
-    background-color: none;
+    background-color: transparent;
 }
