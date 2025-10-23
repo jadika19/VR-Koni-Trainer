@@ -1,0 +1,21 @@
+.fullscreen-icon{
+    background-image: url("../../Art/icon_fullscreen.png");
+    display: none;
+}
+
+.image-container{
+    margin-right: 10px;
+}
+
+.image-container:hover > .fullscreen-icon{
+    display: flex;
+    background-color: var(--color-black-rgba-trans-036);
+    width: 30px;
+    height: 30px;
+}
+
+.fullscreen-close-button{
+    background-image: url("../../Art/icon_close.png");
+    width: 56px;
+    height: 56px;
+}
