@@ -800,18 +800,6 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 785647653416167626}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &420510574 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8313403186785035997, guid: 2fd62d37651ffc0458826c815a9a42e5,
-    type: 3}
-  m_PrefabInstance: {fileID: 785647653416167626}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 420510571}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 058a405767df78f4890827d50ab8f2cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.RadialMenu.Actions.SwitchToLoginRegister
 --- !u!1001 &507360803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3796,21 +3784,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: RadialMenuCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 5286007703125074466, guid: 2fd62d37651ffc0458826c815a9a42e5,
+    - target: {fileID: 4730494520681286044, guid: 2fd62d37651ffc0458826c815a9a42e5,
         type: 3}
-      propertyPath: numberOfRadialParts
-      value: 3
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5286007703125074466, guid: 2fd62d37651ffc0458826c815a9a42e5,
-        type: 3}
-      propertyPath: menuActions.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5286007703125074466, guid: 2fd62d37651ffc0458826c815a9a42e5,
-        type: 3}
-      propertyPath: 'menuActions.Array.data[1]'
-      value: 
-      objectReference: {fileID: 420510574}
     - target: {fileID: 8100527019505648351, guid: 2fd62d37651ffc0458826c815a9a42e5,
         type: 3}
       propertyPath: m_Camera
