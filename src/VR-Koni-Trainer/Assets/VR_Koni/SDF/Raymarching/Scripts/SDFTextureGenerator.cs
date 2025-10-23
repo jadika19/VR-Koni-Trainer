@@ -143,6 +143,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnEnable()
         {
+            rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
+            rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
+            rayMarchingMaterial.SetTexture("_SDFTexture", null);
+            
             // Mark dirty when enabled to ensure generation on enable
             MarkDirty();
         }
