@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -9,8 +9,9 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
     [UxmlElement]
     public partial class ImageGallery : VisualElement
     {
+        private Dictionary<string, Texture2D> images = new Dictionary<string, Texture2D>();
+        
         private ScrollView scrollView;
-        private Image fullscreenImage;
         private VisualElement fullscreenContainer;
         
         private int imageHeight = 90;
@@ -19,68 +20,110 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
         private string folderPath = "no path";
         private bool showTitle = true;
         
+        
         public ImageGallery()
         {   
+            RegisterCallback<AttachToPanelEvent>(OnAttach);
+            RegisterCallback<DetachFromPanelEvent>(OnDetach);
+        }
+
+        
+        private void OnAttach(AttachToPanelEvent evt)
+        {
             AddVisualElements();
         }
         
+        
+        private void OnDetach(DetachFromPanelEvent evt)
+        {
+            if (fullscreenContainer != null)
+            {
+                fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
+                fullscreenContainer.Q<Button>("fullscreenCloseButton").UnregisterCallback<ClickEvent>(OnFullscreenClose);
+            }
+        }
+        
+        
         private void AddVisualElements()
         {
-           scrollView = new ScrollView
+            if (scrollView == null)
             {
-                name = "gallery-scroll-view",
-                mode = ScrollViewMode.Horizontal, 
-                style = 
-                { 
-                    width = galleryWidth
-                }
-                
-            };
+                scrollView = new ScrollView
+                            {
+                                mode = ScrollViewMode.Horizontal, 
+                                style = 
+                                { 
+                                    width = galleryWidth
+                                }
+                                
+                            };
+                            
+                Add(scrollView);
+            }
+            else
+            {
+                scrollView.style.width= galleryWidth; 
+                scrollView.Clear();
+            }
+
+            if (images == null) return;
             
-            Add(scrollView);
+            foreach (var image in images)
+            {
+                AddGalleryImage(image.Value, image.Key);
+            }
         }
+        
         
         private void LoadImagesFromFolder(string path)
         {
             if (!Directory.Exists(path)) return;
+            images.Clear();
             
             string[] imageFiles = Directory.GetFiles(path, "*.*")
                                            .Where(f => f.EndsWith(".png") || f.EndsWith(".jpg") ||
                                                        f.EndsWith(".jpeg"))
                                            .ToArray();
-
+            
             foreach (var file in imageFiles)
             {
                 byte[] imageData = File.ReadAllBytes(file);
                     
                 Texture2D texture = new Texture2D(2, 2);
-                String fileName = Path.GetFileNameWithoutExtension(file);
+                string fileName = Path.GetFileNameWithoutExtension(file);
                     
                     
                 if (texture.LoadImage(imageData))
                 {   
-                    AddGalleryImage(texture, fileName);;
+                    images.Add(fileName, texture);
                 }
             }
         }
-
+        
+        
         private void AddGalleryImage(Texture2D texture, string title)
         {   
             VisualElement galleryImageContainer = new VisualElement
-            {   
+            {  
                style =
                 {   
-                    marginRight = 10,
+                    overflow = Overflow.Hidden,
+                    position = Position.Relative,
+                    width = imageWidth,
+                    height = imageHeight + 10,
+                    flexShrink = 0
                 }
             };
-                        
+            galleryImageContainer.AddToClassList("image-container");
+            
             Image imageIcon = new Image
             {
-                name = "image-icon",
                 image = texture,
-                
                 style =
-                {
+                {   
+                    position = Position.Absolute,
+                    top = 0,
+                    left = 0,
                     width = imageWidth,
                     height = imageHeight,
                 }
@@ -89,7 +132,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             
             Label imageTitle = new Label
             {
-                name = "image-title",
                 text = title,
                 style =
                 {
@@ -100,8 +142,18 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             };
             galleryImageContainer.Add(imageTitle);
             imageTitle.style.display = showTitle ? DisplayStyle.Flex : DisplayStyle.None;
-
             
+            Image fullscreenIcon = new Image()
+            {
+                style =
+                {
+                    position = Position.Absolute,
+                    top = 0,
+                    right = 0,
+                }
+            };
+            fullscreenIcon.AddToClassList("fullscreen-icon");
+            galleryImageContainer.Add(fullscreenIcon);
             
             galleryImageContainer.RegisterCallback<ClickEvent>( evt => 
             {   
@@ -110,13 +162,15 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             scrollView.Add(galleryImageContainer);
         }
         
+        
         private void SetFullscreenImage(Texture2D texture)
         {
             if (fullscreenContainer == null)
             {   
                 fullscreenContainer = new VisualElement
                 {
-                    name = "fullscreen-container",
+                    focusable = true,
+                    tabIndex = 0,
                     style =
                     {
                         position = Position.Absolute,
@@ -128,35 +182,64 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                     }
                 };
                 
-                
-                fullscreenImage = new Image
+                Image fullscreenImage = new Image
                 {
-                    name = "fullscreen-image",
                     image = texture,
                     scaleMode = ScaleMode.ScaleToFit,
+                    name = "fullscreenImage",
                     style =
                     {
                         width = Length.Percent(100),
                         height = Length.Percent(100) 
                     }
                 };
-                
                 fullscreenContainer.Add(fullscreenImage);
+
+                Button fullscreenCloseButton = new Button()
+                {   name = "fullscreenCloseButton",
+                    style =
+                    {
+                        position = Position.Absolute,
+                        top = 0,
+                        right = 0,
+                    }
+                };
+                fullscreenCloseButton.AddToClassList("fullscreen-close-button");
+                fullscreenCloseButton.AddToClassList("button");
+                fullscreenContainer.Add(fullscreenCloseButton);
+                
                 VisualElement root = GetRoot(this);
                 root.Add(fullscreenContainer);
+                fullscreenContainer.Focus();
                 
+                fullscreenCloseButton.RegisterCallback<ClickEvent>(OnFullscreenClose);
                 
-                fullscreenContainer.RegisterCallback<ClickEvent>(evt =>
-                {
-                    fullscreenContainer.style.display = DisplayStyle.None;
-                });
+                fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
             }
             else
-            {   
+            {
+                Image fullscreenImage = fullscreenContainer.Q<Image>("fullscreenImage");
                 fullscreenImage.image = texture;
                 fullscreenContainer.style.display = DisplayStyle.Flex;
+                fullscreenContainer.Focus();
             }
         }
+
+        
+        private void OnFullscreenKeyDown(KeyDownEvent evt)
+        {
+            if (evt.keyCode == KeyCode.Escape)
+            {
+                fullscreenContainer.style.display = DisplayStyle.None;
+            }
+        }
+
+        
+        private void OnFullscreenClose(ClickEvent evt)
+        {
+            fullscreenContainer.style.display = DisplayStyle.None;
+        }
+
         
         private VisualElement GetRoot(VisualElement element)
         {
@@ -167,6 +250,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             return element;
         }
         
+        
         [UxmlAttribute] 
         public string FolderPath { 
             get => folderPath;
@@ -176,17 +260,11 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 
                 folderPath = value;
                     
-                if (scrollView != null)
-                {
-                    scrollView.Clear();
-                    LoadImagesFromFolder(folderPath);
-                }
-                else
-                {
-                    Debug.LogWarning("ScrollView is not initialized.");
-                }
+                LoadImagesFromFolder(folderPath);
+                AddVisualElements();
             }
         }
+        
         
         [UxmlAttribute]
         public int ImageHeight
@@ -197,20 +275,10 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 if (imageHeight == value) return;
                 
                 imageHeight = value;
-                
-                if (scrollView == null) return;
-                    
-                foreach (VisualElement galleryImageContainer in scrollView.Children())
-                {   
-                    Image image = galleryImageContainer.Q<Image>("image-icon");
-                            
-                    if (image != null)
-                    {
-                        image.style.height = imageHeight;
-                    }
-                }
+                AddVisualElements();
             }
         }
+        
         
         [UxmlAttribute]
         public int ImageWidth
@@ -221,25 +289,10 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 if (imageWidth == value) return;
                 
                 imageWidth = value;
-                    
-                if (scrollView == null) return;
-                
-                foreach (VisualElement galleryImageContainer in scrollView.Children())
-                {   
-                    Image image = galleryImageContainer.Q<Image>("image-icon");
-                    if (image != null)
-                    {
-                        image.style.width = imageWidth;
-                    }
-                            
-                    Label imageTitle = galleryImageContainer.Q<Label>("image-title");
-                    if (imageTitle != null)
-                    {
-                        imageTitle.style.width = imageWidth;
-                    }
-                }
+                AddVisualElements();
             }
         }
+        
         
         [UxmlAttribute]
         public int GalleryWidth
@@ -250,13 +303,11 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 if (galleryWidth == value) return;
                 
                 galleryWidth = value;
-                    
-                if (scrollView == null) return;
-                
-                scrollView.style.width = galleryWidth;
+                AddVisualElements();
             }
         }
 
+        
         [UxmlAttribute]
         public bool ShowTitle
         {
@@ -266,19 +317,8 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 if (showTitle == value) return;
 
                 showTitle = value;
-
-                if (scrollView == null) return;
-
-                foreach (VisualElement galleryImageContainer in scrollView.Children())
-                {
-                    Label imageTitle = galleryImageContainer.Q<Label>("image-title");
-                    if (imageTitle != null)
-                    {
-                        imageTitle.style.display = showTitle ? DisplayStyle.Flex : DisplayStyle.None;
-                    }
-                }
+                AddVisualElements();
             }
         }
     }
 }
-    
