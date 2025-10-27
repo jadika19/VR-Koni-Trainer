@@ -3,6 +3,13 @@
     <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss" />
     
     <ui:VisualElement name="OverviewContent" >
+        <ui:VisualElement name="SurgerySelectorRow" class="surgeryRow">
+            <ui:VisualElement name="SurgerySelectorLabelContainer " class="surgeryLabelContainer">
+                <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:DropdownField name="SurgeryDropdownSelector" class="action"/>
+        </ui:VisualElement>
         <ui:VisualElement name="TableHeaderContainer">
             <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header">
                 <Bindings>

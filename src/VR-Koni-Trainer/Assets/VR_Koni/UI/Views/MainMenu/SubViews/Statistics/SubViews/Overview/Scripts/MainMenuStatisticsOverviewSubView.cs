@@ -1,8 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
+using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.UserData;
@@ -11,38 +16,159 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 {
     public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString();
+        public LocalizedString ViewName => new LocalizedString 
+        { 
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName, 
+            TableEntryReference = "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries" 
+        };
         public VisualElement RootElement { get; private set; }
         private ScrollView scrollView;
+        private DropdownField surgerySelector;
+        private List<Surgery> allSurgeries = new();
+        
+        private readonly string[] surgeryDropdownKeys = new[]
+        {
+            "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries",
+            "MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries",
+            "MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries"
+        };
+        
         public event Action<Surgery> OnDetailsRequested;
-
+        
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
 
             scrollView = rootElement.Q<ScrollView>("OverviewListView");
+            surgerySelector = rootElement.Q<DropdownField>("SurgeryDropdownSelector");
 
+            if (surgerySelector == null)
+            {
+                Debug.LogError("SurgeryDropdownSelector couldn't be found (check name in UXML).");
+                return;
+            }
+
+            
+            SetupLocalizedDropdownChoicesFromTable();
+
+            
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+
+            
             User user = DataManager.Instance?.CurrentUser;
-
             if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
             {
-                FillSurgeries(user.Surgeries);
+                allSurgeries = user.Surgeries;
+                FillSurgeries(allSurgeries);
             }
         }
 
-        public void SubscribeToEvents() {}
-        public void UnsubscribeFromEvents() {}
+        //Updates dropdown when locale changes.
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            SetupLocalizedDropdownChoicesFromTable();
+        }
+
+        //Loads the localization table and applies dropdown choices.
+        private void SetupLocalizedDropdownChoicesFromTable()
+        {
+            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
+
+            if (tableOp.IsDone)
+            {
+                ApplyLocalizedChoices(tableOp.Result);
+            }
+            else
+            {
+                tableOp.Completed += op =>
+                {
+                    if (op.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+                        ApplyLocalizedChoices(op.Result);
+                    else
+                        Debug.LogError("Error from loading the StringTable 'UIToolkitStringTableCollection'.");
+                };
+            }
+        }
+
+        //Fills the dropdown with localized text entries.
+        private void ApplyLocalizedChoices(StringTable stringTable)
+        {
+            if (surgerySelector == null || stringTable == null)
+                return;
+
+            List<string> localizedChoices = new List<string>();
+
+            foreach (string key in surgeryDropdownKeys)
+            {
+                StringTableEntry entry = stringTable.GetEntry(key);
+                if (entry != null)
+                {
+                    localizedChoices.Add(entry.GetLocalizedString());
+                }
+                else
+                {
+                    Debug.LogWarning($"Localization key '{key}' not found.");
+                    localizedChoices.Add($"[{key}]");
+                }
+            }
+
+            surgerySelector.choices = localizedChoices;
+
+            if (localizedChoices.Count > 0)
+            {
+                surgerySelector.value = localizedChoices[0];
+                surgerySelector.index = 0;
+            }
+
+            Debug.Log("Dropdown filled with: " + string.Join(", ", localizedChoices));
+        }
+        public void SubscribeToEvents()
+        {
+            surgerySelector.RegisterValueChangedCallback(SurgerySelectorChanged);
+        }
+
+        public void UnsubscribeFromEvents()
+        {
+            surgerySelector.UnregisterValueChangedCallback(SurgerySelectorChanged);
+        }
+
         public void ResetViewSelections() {}
 
-        
+        //Surgery dropdown filter logic
+        private void SurgerySelectorChanged(ChangeEvent<string> evt)
+        {
+            if (allSurgeries == null || allSurgeries.Count == 0)
+                return;
+            
+            string selected = evt.newValue;
+            
+            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
+            
+            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
+            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
+
+            List<Surgery> filtered = allSurgeries;
+
+            if (selected == failedKey)
+            {
+                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            }
+            else if (selected == succeededKey)
+            {
+                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            }
+
+            FillSurgeries(filtered);
+        }
+
         private void FillSurgeries(List<Surgery> surgeries)
         {
             // Clear existing entries in the ScrollView
-            foreach (VisualElement contentEntry in scrollView.contentContainer.Children())
+            foreach (VisualElement child in scrollView.contentContainer.Children().ToList())
             {
-                scrollView.contentContainer.Remove(contentEntry);
+                scrollView.contentContainer.Remove(child);
             }
-
+            
             // Show latest surgeries first
             surgeries.Reverse();
 

@@ -289,3 +289,20 @@
     font-size: 24px;
     white-space: normal;
 }
+
+.surgeryRow {
+    align-items: flex-end;
+    margin-bottom: 20px;
+    height: 60px;
+    margin-right: 700px;
+}
+
+.surgeryLabelContainer
+{
+    justify-content: center;
+    flex-grow: 1;  
+}
+
+#SurgerySelectorRow > .action {
+    width: 320px;
+}

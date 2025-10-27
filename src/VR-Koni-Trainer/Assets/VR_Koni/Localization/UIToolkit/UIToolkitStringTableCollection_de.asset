@@ -565,6 +565,18 @@ MonoBehaviour:
     m_Localized: Abgebrochen.
     m_Metadata:
       m_Items: []
+  - m_Id: 112439191358013440
+    m_Localized: Alle Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112439195816558592
+    m_Localized: Erfolgreiche Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112439193937510400
+    m_Localized: Gescheiterte Operationen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

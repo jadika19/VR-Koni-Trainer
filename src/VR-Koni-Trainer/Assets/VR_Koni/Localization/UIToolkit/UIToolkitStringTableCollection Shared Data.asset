@@ -463,6 +463,18 @@ MonoBehaviour:
     m_Key: MainMenuAdminViewExportPopupCancelHeader
     m_Metadata:
       m_Items: []
+  - m_Id: 112439191358013440
+    m_Key: MainMenuStatisticsViewOverviewSubViewShowAllSurgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112439193937510400
+    m_Key: MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112439195816558592
+    m_Key: MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
