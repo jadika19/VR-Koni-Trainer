@@ -1,0 +1,48 @@
+:root { }
+
+.container
+{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.customButtonUp
+{
+    background-image: resource('Assets/VR_Koni/GUI/Image Assets/up-arrow.png');
+    -unity-background-image-tint-color: var(--color-blue-rgb);
+    width: 50%;
+    height: 20%;
+}
+
+.customHover:hover
+{
+    -unity-background-image-tint-color: var(--color-light-blue-rgb)
+}
+
+.customButtonDown
+{
+    background-image: resource('Assets/VR_Koni/GUI/Image Assets/down-arrow.png');
+    -unity-background-image-tint-color: var(--color-blue-rgb);
+    width: 50%;
+    height: 20%;
+}
+
+.customSeat
+{
+    height: 30%;
+    width: 50%;
+    background-image: resource('Assets/VR_Koni/GUI/Image Assets/stuhlimage.png');
+}
+
+.gap {
+    padding: 0;
+}
+
+.customHover.active,
+.customHover.active:hover {
+    -unity-background-image-tint-color: var(--color-dark-blue-rgb);
+}
