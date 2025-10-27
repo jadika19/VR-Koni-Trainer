@@ -558,6 +558,18 @@ MonoBehaviour:
     m_Localized: Canceled
     m_Metadata:
       m_Items: []
+  - m_Id: 112439191358013440
+    m_Localized: All Surgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112439193937510400
+    m_Localized: Failed Surgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112439195816558592
+    m_Localized: Suceeded Surgeries
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
