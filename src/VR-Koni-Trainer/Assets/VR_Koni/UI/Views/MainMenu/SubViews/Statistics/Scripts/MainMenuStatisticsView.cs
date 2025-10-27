@@ -7,6 +7,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts;
 using VR_Koni.UserData;
+using VR_Koni.Services;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 {
@@ -26,6 +27,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private Button lastSelectedStatisticsViewButton;
         private Button overviewButton;
         private Button trendButton;
+        
+        private VisualElement statisticsContentRoot;   
+        private VisualElement statisticsEmptyState;    
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -47,7 +51,37 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             overviewButton = rootElement.Q<Button>("OverviewButton");
             trendButton = rootElement.Q<Button>("TrendButton");
             
+            statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
+            statisticsEmptyState  = rootElement.Q<VisualElement>("StatisticsEmptyState");
+            
+            ApplyStatisticsAvailability();
+            
             SwitchToView(null, overviewSubView);
+        }
+        
+        private void ApplyStatisticsAvailability()
+        {
+            if (DataManager.Instance?.CurrentUser == null)
+            {
+                trendButton?.SetIsVisible(false);
+				overviewButton?.SetIsVisible(false);
+                statisticsContentRoot?.SetIsVisible(false);
+                statisticsEmptyState?.SetIsVisible(true);
+                return;
+            }
+            
+            bool hasOps = StatisticsService.HasAnyOperationForCurrentUser();
+            
+			/// Hide the buttons and display an empty message if the user has not performed an operation.
+            trendButton?.SetIsVisible(hasOps);
+			overviewButton?.SetIsVisible(hasOps);
+			statisticsEmptyState?.SetIsVisible(!hasOps);
+            
+            if (statisticsContentRoot != null)
+                statisticsContentRoot.SetIsVisible(hasOps);
+            
+            if (!hasOps)
+                SwitchToView(null, overviewSubView);
         }
 
         public void SubscribeToEvents()

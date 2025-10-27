@@ -577,6 +577,10 @@ MonoBehaviour:
     m_Localized: Gescheiterte Operationen
     m_Metadata:
       m_Items: []
+  - m_Id: 114218106312712192
+    m_Localized: "Bisher wurde noch keine Operation durchgef\xFChrt."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
