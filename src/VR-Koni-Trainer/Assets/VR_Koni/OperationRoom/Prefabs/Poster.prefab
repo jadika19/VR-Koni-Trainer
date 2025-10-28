@@ -110,6 +110,16 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -8552755088800626260, guid: d1150d0cb6b904244b7c2d55883912ca,
+        type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -661253698560713389, guid: d1150d0cb6b904244b7c2d55883912ca,
+        type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d1150d0cb6b904244b7c2d55883912ca,
         type: 3}
       propertyPath: m_Name

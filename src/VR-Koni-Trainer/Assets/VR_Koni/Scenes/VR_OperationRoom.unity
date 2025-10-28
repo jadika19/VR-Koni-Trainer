@@ -609,12 +609,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1924522767}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &227453493 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2264172492112468687, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
-    type: 3}
-  m_PrefabInstance: {fileID: 2096807086}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &300997111
 GameObject:
   m_ObjectHideFlags: 0
@@ -1611,7 +1605,7 @@ MonoBehaviour:
   outlineLayerCollection: {fileID: 11400000, guid: 15b385bf2b0998d4685ab95e0e61e985,
     type: 2}
   outlineSettings: {fileID: 11400000, guid: ce243aa76424b6949889b1d4827eac34, type: 2}
-  outlineObject: {fileID: 227453493}
+  outlineObject: {fileID: 2096807087}
 --- !u!1 &1171159000 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1021236338960271923, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
@@ -3271,6 +3265,11 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d5df29694d998c849a4db981624982af, type: 2}
+    - target: {fileID: 8133915002480485606, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8135987504227008476, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
       propertyPath: m_AnchorMax.y
