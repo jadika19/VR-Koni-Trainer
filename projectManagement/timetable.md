@@ -1,5 +1,16 @@
-# 📆 Schedule SoSe 25 (25-04-09 - 25-???)
+# 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
+## 2025-10-29
+- 10:15 Arrival (5m)
+- 10:20 StandUp Meeting (20m)
+- 10:40 Refinement and first sprint planning [with support of the more experienced members] (1h)
+- 11:40 Assign issues for the next week (20m)
+- 12:00 Free work and discussions [2D/VR] (1h25m)
+- 13:25 Outro (5m)
+
+
+
+# 📆 Schedule SoSe 25 (2025-04-09 - 2025-07-09)
 
 ## Teams
 - Team Sunday
@@ -9,7 +20,6 @@
     - VR Adriana, Benjo, Nika, Zsolt, Liutauras
     - 2d Till, Nicolas, Elian
 
-
 ### 2025-07-09 - Final Presentaions
 - Schedule:
     - 10:15 Arrival
@@ -18,7 +28,6 @@
         - documenting in Wiki
         - creating issues for next semester
     - 13:25 Outro
-
 
 ### 2025-07-03 - Würzburg 
 
