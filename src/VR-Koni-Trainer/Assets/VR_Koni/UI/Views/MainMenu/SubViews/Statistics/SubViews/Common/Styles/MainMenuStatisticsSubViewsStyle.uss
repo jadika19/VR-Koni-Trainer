@@ -293,7 +293,7 @@
 .surgeryRow {
     align-items: flex-end;
     margin-bottom: 20px;
-    height: 60px;
+    max-height: 60px;
     margin-right: 700px;
 }
 
@@ -303,6 +303,25 @@
     flex-grow: 1;  
 }
 
-#SurgerySelectorRow > .action {
-    width: 320px;
+#SurgerySelectorRow > .action { /* children of the SurgerySelectorRow with class action */
+    max-width: 320px;
+    min-width: 320px;
+    min-height: 50px;
+    max-height: 50px;
+}
+
+.surgeryTrendRow{
+    align-items: flex-end;
+    margin-bottom: 20px;
+    max-height: 60px;
+    margin-left: 700px;
+}
+
+.surgeryTrendLabelContainer{
+    justify-content: center;
+    flex-grow: 1;
+}
+
+#SurgeryTrendSelectorRow > .action {
+    max-width: 320px;
 }

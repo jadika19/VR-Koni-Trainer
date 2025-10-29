@@ -1,46 +1,40 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-   
-    <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss" />
-    
-    <ui:VisualElement name="OverviewContent" >
-        <ui:VisualElement name="SurgerySelectorRow" class="surgeryRow">
-            <ui:VisualElement name="SurgerySelectorLabelContainer " class="surgeryLabelContainer">
-                <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
-                </ui:Label>
-            </ui:VisualElement>
-            <ui:DropdownField name="SurgeryDropdownSelector" class="action"/>
+    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/Styles/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
+    <ui:VisualElement name="SurgerySelectorRow" class="surgeryRow">
+        <ui:VisualElement name="SurgerySelectorLabelContainer " class="surgeryLabelContainer">
+            <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label" />
         </ui:VisualElement>
+        <ui:DropdownField name="SurgeryDropdownSelector" class="action" />
+    </ui:VisualElement>
+    <ui:VisualElement name="OverviewContent">
         <ui:VisualElement name="TableHeaderContainer">
             <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewDateLabelText"/>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewDateLabelText" />
                 </Bindings>
             </ui:Label>
             <ui:Label text="Zeit" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TimeLabel" class="table-header">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewTimeLabelText"/>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewTimeLabelText" />
                 </Bindings>
             </ui:Label>
-            <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header"/>
+            <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header" />
             <ui:Label text="Max Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MaxDepthLabel" class="table-header">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText"/>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText" />
                 </Bindings>
             </ui:Label>
             <ui:Label text="Success" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SuccessLabel" class="table-header">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewSuccessLabelText"/>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewSuccessLabelText" />
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>
-        <ui:ScrollView name="OverviewListView"/>
+        <ui:ScrollView name="OverviewListView" />
         <ui:VisualElement name="table-footer-container">
-            <ui:Label text="This is a simulation tool and not designed as an operational tool.
-                            The software is provided as an open-source prototype and is intended solely for testing and evaluation purposes.
-                            It is not suitable for production use."
-                      name="TableFooterDisclaimerLabel">
+            <ui:Label text="This is a simulation tool and not designed as an operational tool.                             The software is provided as an open-source prototype and is intended solely for testing and evaluation purposes.                             It is not suitable for production use." name="TableFooterDisclaimerLabel">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewFooterDisclaimerLabelText"/>
+                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewFooterDisclaimerLabelText" />
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>
