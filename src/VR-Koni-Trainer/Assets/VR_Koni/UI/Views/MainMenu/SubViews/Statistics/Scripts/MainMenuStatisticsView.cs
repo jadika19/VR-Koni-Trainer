@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
@@ -15,6 +16,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
     {
         public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuStatisticsViewName" };
         public VisualElement RootElement { get; private set; }
+
 
         private IMainMenuView[] allSubViews;
         private readonly MainMenuStatisticsSurgeryDetailsSubView surgeryDetailsSubView = new();
@@ -123,10 +125,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 view.RootElement.SetIsVisible(false);
             }
              selectedView.ResetViewSelections();
-            if (selectedView == trendSubView)
-            {
-                trendSubView.LoadTrendCharts();
-            }
+             if (selectedView == trendSubView)
+             {
+                 trendSubView.LoadTrendCharts(trendSubView.AllSurgeries);
+             }
+
+
             selectedView.RootElement.SetIsVisible(true);
             
             statisticsDetailTimestampLabel.text = null;

@@ -33,6 +33,13 @@
             </ui:ToggleButtonGroup>
         </ui:VisualElement>
         <ui:VisualElement name="TrendSubViewContent">
+            <ui:VisualElement name="SurgeryTrendSelectorRow" class="surgeryTrendRow">
+                <ui:VisualElement name="SurgeryTrendSelectorLabelContainer " class="surgeryTrendLabelContainer">
+                    <ui:Label name="SurgeryTrendLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action"/>
+            </ui:VisualElement>
             <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendOutcomeSubView"/>
             <ui:Instance template="MainMenuStatisticsDepthSubView" class="subview statistics-subview" name="MainMenuStatisticsDepthSubView"/>
             <ui:Instance template="MainMenuStatisticsVelocitySubView" class="subview statistics-subview" name="MainMenuStatisticsVelocitySubView"/>

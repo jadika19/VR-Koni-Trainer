@@ -1,5 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
@@ -17,7 +21,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         public VisualElement RootElement { get; private set; }
         
         private IUIView[] allSubViews;
+        private DropdownField surgeryTrendSelector;
+        public List<Surgery> AllSurgeries => allSurgeries;
+
         
+        private readonly string[] surgeryDropdownKeys = {
+            "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries",
+            "MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries",
+            "MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries"
+        };
         private readonly MainMenuStatisticsTrendOutcomeSubView outcomeSubView = new();
         private readonly MainMenuStatisticsDepthSubView depthSubView = new();
         private readonly MainMenuStatisticsVelocitySubView velocitySubView = new();
@@ -28,7 +40,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         private Button trendDepthButton;
         private Button trendVelocityButton;
         private Button trendDeviationButton;
-        
+        private List<Surgery> allSurgeries;
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
@@ -46,8 +59,79 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             trendDepthButton = rootElement.Q<Button>("TrendDepthButton");
             trendVelocityButton = rootElement.Q<Button>("TrendVelocityButton");
             trendDeviationButton = rootElement.Q<Button>("TrendDeviationButton");
+            surgeryTrendSelector = rootElement.Q<DropdownField>("SurgeryTrendDropdownSelector");
             
             SwitchToView(null, outcomeSubView);
+            
+            SetupLocalizedDropdownChoicesFromTable();
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+
+            
+            User user = DataManager.Instance?.CurrentUser;
+            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
+            {
+                allSurgeries = user.Surgeries;
+                LoadTrendCharts(allSurgeries);
+            }
+        }
+
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            SetupLocalizedDropdownChoicesFromTable();
+        }
+
+        //Loads the localization table and applies dropdown choices.
+        private void SetupLocalizedDropdownChoicesFromTable()
+        {
+            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
+
+            if (tableOp.IsDone)
+            {
+                ApplyLocalizedChoices(tableOp.Result);
+            }
+            else
+            {
+                tableOp.Completed += op =>
+                {
+                    if (op.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
+                        ApplyLocalizedChoices(op.Result);
+                    else
+                        Debug.LogError("Error from loading the StringTable 'UIToolkitStringTableCollection'.");
+                };
+            }
+        }
+
+        //Fills the dropdown with localized text entries.
+        private void ApplyLocalizedChoices(StringTable stringTable)
+        {
+            if (surgeryTrendSelector == null || stringTable == null)
+                return;
+
+            List<string> localizedChoices = new List<string>();
+
+            foreach (string key in surgeryDropdownKeys)
+            {
+                StringTableEntry entry = stringTable.GetEntry(key);
+                if (entry != null)
+                {
+                    localizedChoices.Add(entry.GetLocalizedString());
+                }
+                else
+                {
+                    Debug.LogWarning($"Localization key '{key}' not found.");
+                    localizedChoices.Add($"[{key}]");
+                }
+            }
+
+            surgeryTrendSelector.choices = localizedChoices;
+
+            if (localizedChoices.Count > 0)
+            {
+                surgeryTrendSelector.value = localizedChoices[0];
+                surgeryTrendSelector.index = 0;
+            }
+
+            Debug.Log("Dropdown filled with: " + string.Join(", ", localizedChoices));
         }
 
         public void SubscribeToEvents()
@@ -56,6 +140,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             trendDepthButton.RegisterCallback<ClickEvent, IUIView>(SwitchToView, depthSubView);
             trendVelocityButton.RegisterCallback<ClickEvent, IUIView>(SwitchToView, velocitySubView);
             trendDeviationButton.RegisterCallback<ClickEvent, IUIView>(SwitchToView, deviationSubView);
+            surgeryTrendSelector.RegisterValueChangedCallback(SurgeryTrendSelectorChanged);
             
             foreach (IUIView view in allSubViews)
             {
@@ -69,12 +154,41 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             trendDepthButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
             trendVelocityButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
             trendDeviationButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
+            surgeryTrendSelector.UnregisterValueChangedCallback(SurgeryTrendSelectorChanged);
             
             foreach (IUIView view in allSubViews)
             {
                 view.UnsubscribeFromEvents();
             }
         }
+        
+        //Surgery dropdown filter logic        
+        private void SurgeryTrendSelectorChanged(ChangeEvent<string> evt)
+        {
+            if (allSurgeries == null || allSurgeries.Count == 0)
+                return;
+    
+            string selected = evt.newValue;
+    
+            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
+    
+            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
+            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
+
+            List<Surgery> filtered = allSurgeries;
+
+            if (selected == failedKey)
+            {
+                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            }
+            else if (selected == succeededKey)
+            {
+                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            }
+
+            LoadTrendCharts(filtered);
+        }
+
 
         public void ResetViewSelections()
         {
@@ -100,6 +214,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
                                      selectedView == deviationSubView ?  trendDeviationButton:
                                      null
                                     );
+
+            if (selectedView == outcomeSubView)
+            {
+                surgeryTrendSelector.SetIsVisible(false);
+                
+            }
+            else
+            {
+                surgeryTrendSelector.SetIsVisible(true);
+            }
         }
         
         private void AddClassToSelectedButton(Button selectedButton)
@@ -109,15 +233,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             lastSelectedStatisticsSubViewButton = selectedButton;
         }
 
-        public void LoadTrendCharts()
+        public void LoadTrendCharts(List<Surgery> surgeries)
         {
-            User user = DataManager.Instance?.CurrentUser;
-            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
-            {
-                depthSubView.DisplaySelectedSurgeries(user.Surgeries.Take(5).ToArray());
-                deviationSubView.DisplaySelectedSurgeries(user.Surgeries.Take(5).ToArray());
-                velocitySubView.DisplaySelectedSurgeries(user.Surgeries.Take(5).ToArray());
-            }
+            if (surgeries == null || surgeries.Count == 0)
+                return;
+
+            depthSubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
+            deviationSubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
+            velocitySubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
         }
+
     }
 }
