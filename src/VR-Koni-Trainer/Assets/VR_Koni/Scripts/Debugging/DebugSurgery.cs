@@ -36,7 +36,8 @@ namespace VR_Koni.Debugging
             FAILURE_TOOL_TOO_DEEP,
             FAILURE_TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
             FAILURE_WIRE_HITS_WRONG_OBJECT,
-            GRAPH_TESTING
+            GRAPH_TESTING,
+            FAILURE_BOTH_EVENTS_TRIGGERED
         }
 
         public TypeOfCut typeOfCut = TypeOfCut.DEFAULT;
@@ -352,6 +353,19 @@ namespace VR_Koni.Debugging
                     };
                     returnRotations = new[] { startrotation };
                     break;
+                
+                case TypeOfCut.FAILURE_BOTH_EVENTS_TRIGGERED:
+                    returnPath = new[]
+                    {
+                        startPoint,
+                        startPoint + new Vector3(-0.004f, -0.0025f, -0.012f),
+                        startPoint + new Vector3(0.004f, -0.0025f, -0.018f),
+                        startPoint + new Vector3(0.005f, -0.0025f, -0.032f),
+                        startPoint + new Vector3(0.000f, -0.0025f, -0.045f)
+                    };
+                    returnRotations = new[] { startrotation };
+                    break;
+
                 default:
                     returnPath = new[]
                     {

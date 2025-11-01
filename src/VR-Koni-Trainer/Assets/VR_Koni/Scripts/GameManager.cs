@@ -33,7 +33,8 @@ namespace VR_Koni
         {
             OperationOngoing,
             OperationDone,
-            OperationFailed
+            OperationFailed,
+            OperationFailedWithCutout
         }
 
         private void Start()
@@ -50,8 +51,14 @@ namespace VR_Koni
 
         private void OperationDone(SurgeryRecording surgeryRecording)
         {
-            if (surgeryRecording.FailureReasons.Count != 0 || surgeryRecording.GameOverReason != 0) UpdateGameState(GameState.OperationFailed);
-            else UpdateGameState(GameState.OperationDone);
+            if (surgeryRecording.FailureReasons.Count != 0 || surgeryRecording.GameOverReason != 0)
+            {
+                UpdateGameState(GameState.OperationFailed);
+            }
+            else
+            {
+                UpdateGameState(GameState.OperationDone);
+            }
         }
 
         private void UpdateGameState(GameState newState)
@@ -64,14 +71,21 @@ namespace VR_Koni
             Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria);
             if (!loseCriteria.Contains(FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
                 DataManager.Instance.WriteSurgery(surgery);
-            OnGameStateChanged?.Invoke(GameState.OperationDone);
+            if (loseCriteria.Count == 0)
+            {
+                OnGameStateChanged?.Invoke(GameState.OperationDone);
+            }
+            else
+            {
+                OnGameStateChanged?.Invoke(GameState.OperationFailedWithCutout);
+            }
         }
 
         public void AddLoseCriteria(FailureChecker.LoseCriteria criteria)
         {                
             loseCriteria.Add(criteria);
             if (criteria < 0)
-            {            
+            {
                 OnGameStateChanged?.Invoke(GameState.OperationFailed);
             }
         }

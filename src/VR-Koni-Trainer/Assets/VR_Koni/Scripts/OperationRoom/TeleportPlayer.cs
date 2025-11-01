@@ -31,7 +31,7 @@ public class TeleportPlayer : MonoBehaviour
 
     private void GameStateChange(GameManager.GameState state)
     {
-        if (state is GameManager.GameState.OperationDone)
+        if (state is GameManager.GameState.OperationDone || state is GameManager.GameState.OperationFailedWithCutout)
         {
             cutoutTable.SetActive(true);
         }
