@@ -35,6 +35,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private bool _isRecording = false;
         [SerializeField] private int _frameCount = 0;
         [SerializeField] private bool _isInside = false;
+        
+        [Header("Smoke Generation")]
+        [SerializeField] private ParticleSystem _smokeParticleSystem;
 
         private float _currentDepth;
 
@@ -82,6 +85,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
             
             GameManager.Instance.OnGameStateChanged += CheckGamestate;
+            
+            _smokeParticleSystem.Stop();
         }
         
         private void OnDestroy()
@@ -241,6 +246,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 fleshContactSound.Stop();
                 _contactStopwatch.Stop();
+                
+                _smokeParticleSystem.Stop();
             }
 
             OnRecordingStateChanged?.Invoke(isRecording);
@@ -303,6 +310,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 {
                     fleshContactSound.Play();
                     _contactStopwatch.Start();
+                    
+                    _smokeParticleSystem.Play();
                 }
             }
             else
@@ -311,6 +320,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 {
                     fleshContactSound.Stop();
                     _contactStopwatch.Stop();
+                    
+                    _smokeParticleSystem.Stop();
                 }
             }
             
