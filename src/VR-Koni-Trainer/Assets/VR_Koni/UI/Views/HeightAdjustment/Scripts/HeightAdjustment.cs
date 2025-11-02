@@ -1,29 +1,38 @@
 using System;
-using DocumentFormat.OpenXml.Spreadsheet;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UserData;
-using Color = UnityEngine.Color;
 
 namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
 {
     public class HeightAdjustment : UIManager
     {
-        [SerializeField] private string tagToMove;
+        [SerializeField] private float minHeight = -0.219f;
+        [SerializeField] private float maxHeight = 0.389f;
         [SerializeField] private float speed = 0.01f;
 
         private UserPreferences userPreferences;
-    
+
         private VisualElement upButton;
         private VisualElement downButton;
 
         private bool isButtonHeld;
         private string currentDirection;
-        private GameObject[] gameObjectsToMove = Array.Empty<GameObject>();
+        private Tuple<GameObject, Vector3>[] gameObjectsToMove;
         private float currentOffset;
-    
+
+        private void Awake()
+        {
+            GameObject[] patientObjects = GameObject.FindGameObjectsWithTag("Patient");
+            gameObjectsToMove = new Tuple<GameObject, Vector3>[patientObjects.Length];
+            for (int i = 0; i < patientObjects.Length; i++)
+            {
+                gameObjectsToMove[i] = new Tuple<GameObject, Vector3>(patientObjects[i], patientObjects[i].transform.position);
+            }
+        }
+
         public override void SetupVisualElements(VisualElement rootElement)
         {
             upButton = rootElement.Q<VisualElement>("HeightUp");
@@ -32,7 +41,7 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
             if (upButton == null || downButton == null)
                 Debug.LogError("HeightAdjustmentManager: Buttons not found in UXML!");
         }
-    
+
         public override void SubscribeToEvents()
         {
             upButton.RegisterCallback<PointerDownEvent>(OnUpButtonDown);
@@ -41,7 +50,7 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
             downButton.RegisterCallback<PointerDownEvent>(OnDownButtonDown);
             downButton.RegisterCallback<PointerUpEvent>(OnButtonUp);
         }
-    
+
         public override void UnsubscribeFromEvents()
         {
             upButton.UnregisterCallback<PointerDownEvent>(OnUpButtonDown);
@@ -50,77 +59,65 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
             downButton.UnregisterCallback<PointerDownEvent>(OnDownButtonDown);
             downButton.UnregisterCallback<PointerUpEvent>(OnButtonUp);
         }
-    
+
         public override void ResetViewSelections()
         {
             isButtonHeld = false;
-            currentOffset = 0f;
         }
-        
+
         private void OnUpButtonDown(PointerDownEvent evt)
         {
             upButton.AddToClassList("active");
             StartMovement("up");
         }
+
         private void OnDownButtonDown(PointerDownEvent evt)
         {
             downButton.AddToClassList("active");
             StartMovement("down");
         }
+
         private void OnButtonUp(PointerUpEvent evt)
         {
             upButton.RemoveFromClassList("active");
             downButton.RemoveFromClassList("active");
             StopMovement();
         }
-    
+
         private void StartMovement(string direction)
         {
+            UserPreferences prefs = DataManager.Instance.CurrentUser.Preferences;
+            currentOffset = prefs.PatientHeight;
             isButtonHeld = true;
             currentDirection = direction;
-            gameObjectsToMove = GameObject.FindGameObjectsWithTag(tagToMove);
         }
-    
+
         private void StopMovement()
         {
             isButtonHeld = false;
 
             UserPreferences prefs = DataManager.Instance.CurrentUser.Preferences;
-            switch (tagToMove)
-            {
-                case "Player":
-                    prefs.PersonHeight += currentOffset;
-                    break;
-                case "Patient":
-                    prefs.PatientHeight += currentOffset;
-                    break;
-            }
-            DataManager.Instance.WriteCurrentUserPreferences();
+            prefs.PatientHeight = currentOffset;
 
-            currentOffset = 0f;
+            DataManager.Instance.WriteCurrentUserPreferences();
         }
-    
+
         private void Update()
         {
             if (!isButtonHeld) return;
 
             Vector3 dirVec = currentDirection == "up" ? Vector3.up : Vector3.down;
 
-            foreach (GameObject obj in gameObjectsToMove)
+            foreach (Tuple<GameObject, Vector3> obj in gameObjectsToMove)
             {
-                switch (tagToMove)
-                {
-                    case "Player":
-                        GameObject cameraOffset = obj.GetNamedChild("Camera Offset");
-                        cameraOffset.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
-                        break;
-                    case "Patient":
-                        obj.transform.Translate(speed * Time.deltaTime * dirVec, Space.World);
-                        break;
-                }
+                Vector3 pos = obj.Item1.transform.position;
+                pos.y = Mathf.Clamp(pos.y + (speed * Time.deltaTime * (currentDirection == "up" ? 1 : -1)),
+                                    obj.Item2.y + minHeight, obj.Item2.y + maxHeight);
+                obj.Item1.transform.position = pos;
             }
 
-            currentOffset += (speed * Time.deltaTime * (currentDirection == "up" ? 1 : -1));
+            currentOffset = Mathf.Clamp(currentOffset + (speed * Time.deltaTime * (currentDirection == "up" ? 1 : -1)),
+                                        minHeight, maxHeight);
         }
     }
 }
