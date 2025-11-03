@@ -5,7 +5,7 @@
     
     <ui:VisualElement>
         <ui:Label text="Hello World! PerparingHeadset" />
-        <ui:Instance template="Task01SubView" name="task01SubView"/>
-        <ui:Instance template="Task02SubView" name="task02SubView"/>
+        <ui:Instance template="Task01SubView" name="task01SubView" style="display:none" />
+        <ui:Instance template="Task02SubView" name="task02SubView" style="display:none" />
     </ui:VisualElement>
 </ui:UXML>

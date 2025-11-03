@@ -5,7 +5,7 @@
     
     <ui:VisualElement>
         <ui:Label text="Hello World! Start in VR" />
-        <ui:Instance template="PreparingEquipmentSubView" name="preparingEquipmentSubView"/>
-        <ui:Instance template="PreparingHeadsetSubView" name="preparingHeadsetSubView"/>
+        <ui:Instance template="PreparingEquipmentSubView" name="preparingEquipmentSubView" style="display:none" />
+        <ui:Instance template="PreparingHeadsetSubView" name="preparingHeadsetSubView" style="display:none" />
     </ui:VisualElement>
 </ui:UXML>

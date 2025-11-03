@@ -39,9 +39,9 @@
             </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="StatisticsContentRoot">
-            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" class="subview statistics-subview" name="MainMenuStatisticsSurgeryDetailsSubView"/>
-            <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView"/>
-            <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView"/>
+            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" class="subview statistics-subview" name="MainMenuStatisticsSurgeryDetailsSubView" style="display:none" />
+            <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView" style="display:none" />
+            <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView" style="display:none" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

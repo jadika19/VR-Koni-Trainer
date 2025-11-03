@@ -25,9 +25,9 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="MainPanelContent">
-                    <ui:Instance template="LoginView" name="LoginView" class="subview"/>
-                    <ui:Instance template="RegisterView" name="RegisterView" class="subview"/>
-                    <ui:Instance template="DsgvoView" name="DsgvoView" class="subview" />
+                    <ui:Instance template="LoginView" name="LoginView" class="subview" style="display:none" />
+                    <ui:Instance template="RegisterView" name="RegisterView" class="subview" style="display:none" />
+                    <ui:Instance template="DsgvoView" name="DsgvoView" class="subview" style="display:none" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

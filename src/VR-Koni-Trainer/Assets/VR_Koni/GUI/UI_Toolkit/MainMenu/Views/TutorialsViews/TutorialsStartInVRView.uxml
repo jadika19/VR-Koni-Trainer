@@ -19,6 +19,6 @@
     </ui:VisualElement>
     <ui:VisualElement name="TabContent" class="tab-content mainpanel__tab-content">
         <ui:Instance template="Lessons" name="Lessons" />
-        <ui:Instance template="LearningObjectives" name="LearningObjectives" class="mainpanel__tab-content__template" />
+        <ui:Instance template="LearningObjectives" name="LearningObjectives" class="mainpanel__tab-content__template" style="display:none" />
     </ui:VisualElement>
 </ui:UXML>

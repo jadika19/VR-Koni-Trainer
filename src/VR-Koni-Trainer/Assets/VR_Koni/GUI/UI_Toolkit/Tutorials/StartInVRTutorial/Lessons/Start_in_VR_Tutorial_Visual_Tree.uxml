@@ -11,12 +11,12 @@
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
                 <ui:VisualElement name="MainPanel" class="main-panel">
-                    <ui:Instance template="Lesson1" name="Lesson1" class="lesson__interface" />
-                    <ui:Instance template="Lesson2" name="Lesson2" class="lesson__interface" />
-                    <ui:Instance template="Lesson3" name="Lesson3" class="lesson__interface"/>
-                    <ui:Instance template="Lesson4" name="Lesson4" class="lesson__interface" />
-                    <ui:Instance template="Lesson5" name="Lesson5" class="lesson__interface" />
-                    <ui:Instance template="Lesson6" name="Lesson6" class="lesson__interface" />
+                    <ui:Instance template="Lesson1" name="Lesson1" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson2" name="Lesson2" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson3" name="Lesson3" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson4" name="Lesson4" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson5" name="Lesson5" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson6" name="Lesson6" class="lesson__interface" style="display:none" />
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomPanel" class="bottom-panel" >
                     <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" 
