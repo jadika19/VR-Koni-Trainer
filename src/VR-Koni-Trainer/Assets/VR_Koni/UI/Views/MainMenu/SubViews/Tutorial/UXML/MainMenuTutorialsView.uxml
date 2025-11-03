@@ -32,8 +32,8 @@
                 </ui:Button>-->
             </ui:ToggleButtonGroup>
         </ui:VisualElement>
-        <ui:Instance template="StartInVRView" name="StartInVRView" class="navtree__navbar__mainpanel__startvr" />
-        <ui:Instance template="SimulationView" name="SimulationView" class="navtree__navbar__mainpanel__instance" />
-        <ui:Instance template="StatisticsView" name="StatisticsView" class="navtree__navbar__mainpanel__instance" />
+        <ui:Instance template="StartInVRView" name="StartInVRView" class="navtree__navbar__mainpanel__startvr" style="display:none" />
+        <ui:Instance template="SimulationView" name="SimulationView" class="navtree__navbar__mainpanel__instance" style="display:none" />
+        <ui:Instance template="StatisticsView" name="StatisticsView" class="navtree__navbar__mainpanel__instance" style="display:none" />
     </ui:VisualElement>
 </ui:UXML>

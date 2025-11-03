@@ -14,9 +14,9 @@
     
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
         
-        <ui:Instance template="koniInfoSubView" name="koniInfoSubView" class="subview"/>
-        <ui:Instance template="koniLicenseSubView" name="koniLicenseSubView" class="subview"/>
-        <ui:Instance template="externalLicenseSubView" name="externalLicenseSubView" class="subview"/>
+        <ui:Instance template="koniInfoSubView" name="koniInfoSubView" class="subview" style="display:none" />
+        <ui:Instance template="koniLicenseSubView" name="koniLicenseSubView" class="subview" style="display:none" />
+        <ui:Instance template="externalLicenseSubView" name="externalLicenseSubView" class="subview" style="display:none" />
         
     </ui:VisualElement>
 </ui:UXML>

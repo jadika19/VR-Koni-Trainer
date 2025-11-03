@@ -36,8 +36,8 @@
                     
                     <ui:VisualElement name="Content" class="panel-background">
                         <ui:Label text="MainPanel"/>
-                        <ui:Instance template="StartInVRSubView" name="startInVrSubView"/>
-                        <ui:Instance template="SimulationSubView" name="simulationSubView"/>
+                        <ui:Instance template="StartInVRSubView" name="startInVrSubView" style="display:none" />
+                        <ui:Instance template="SimulationSubView" name="simulationSubView" style="display:none" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 
