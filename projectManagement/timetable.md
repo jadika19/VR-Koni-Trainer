@@ -1,6 +1,34 @@
 # 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
-## 2025-10-29
+## 2025-11-19 - Sprint 1 ends / Retro Sprint 1 / Sprint 2 starts
+- 10:15 Arrival (5m)
+- 10:20 StandUp Meeting (20m)
+- 10:40 Sprint Review (45m)
+- 11:25 Break (15m)
+- 11:40 Refinement and second sprint planning
+- 12:40 Free work and discussions [2D/VR] (45min)
+- 13:25 Outro (5m)
+
+## 2025-11-12
+- 10:15 Arrival (5m)
+- 10:20 StandUp Meeting (20m)
+
+- 13:25 Outro (5m)
+
+## 2025-11-05
+- 10:15 Arrival (5m)
+- 10:20 StandUp Meeting (20m)
+- 10:40 Discuss the basics of group work to better integrate quieter team members (20min)
+- 11:00 DB Structure & Planning (20min)
+    - Define which data needs to be added or adjusted
+    - Plan the database migration
+    - Discuss potential future extensions
+- 11:20 Break (20min)
+- 11:40 Free work and discussions [2D/VR] (1h45m)
+    - 	In parallel: Review open tasks for the Würzburg release
+- 13:25 Outro (5m)
+
+## 2025-10-29 - Sprint 1 starts
 - 10:15 Arrival (5m)
 - 10:20 StandUp Meeting (20m)
 - 10:40 Refinement and first sprint planning [with support of the more experienced members] (1h)
