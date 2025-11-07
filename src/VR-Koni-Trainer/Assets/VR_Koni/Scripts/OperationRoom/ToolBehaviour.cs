@@ -37,6 +37,7 @@ namespace VR_Koni.OperationRoom
         // Layer Masks
         private LayerMask onlyKoniObjectMask;
         private LayerMask cylinderMask;
+        private LayerMask speculumMask;
         private LayerMask slingMask;
         private LayerMask tableMask;
         
@@ -64,6 +65,7 @@ namespace VR_Koni.OperationRoom
             cylinderMask = LayerMask.GetMask("Cylinder");
             slingMask = LayerMask.GetMask("Sling");
             tableMask = LayerMask.GetMask("Table");
+            speculumMask = LayerMask.NameToLayer("Speculum");
         }
 
         private void Update()
@@ -229,7 +231,7 @@ namespace VR_Koni.OperationRoom
             {
                 Vector3 direction = wirePoint.position - rayCastOriginTransform.position;
                 float distance = direction.magnitude;
-                LayerMask hitLayers =  onlyKoniObjectMask | cylinderMask | tableMask | slingMask ;
+                LayerMask hitLayers =  onlyKoniObjectMask | cylinderMask | tableMask | slingMask | speculumMask ;
                 // The `~hitLayers` in the raycast inverts the mask: everything except allowed layers is counted for collisions.
                 if (Physics.Raycast(rayCastOriginTransform.position, direction.normalized, out RaycastHit _,
                                     distance, ~hitLayers))
