@@ -46,18 +46,22 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
         {
             upButton.RegisterCallback<PointerDownEvent>(OnUpButtonDown);
             upButton.RegisterCallback<PointerUpEvent>(OnButtonUp);
+            upButton.RegisterCallback<PointerLeaveEvent>(OnButtonLeave);
 
             downButton.RegisterCallback<PointerDownEvent>(OnDownButtonDown);
             downButton.RegisterCallback<PointerUpEvent>(OnButtonUp);
+            downButton.RegisterCallback<PointerLeaveEvent>(OnButtonLeave);
         }
 
         public override void UnsubscribeFromEvents()
         {
             upButton.UnregisterCallback<PointerDownEvent>(OnUpButtonDown);
             upButton.UnregisterCallback<PointerUpEvent>(OnButtonUp);
+            upButton.UnregisterCallback<PointerLeaveEvent>(OnButtonLeave);
 
             downButton.UnregisterCallback<PointerDownEvent>(OnDownButtonDown);
             downButton.UnregisterCallback<PointerUpEvent>(OnButtonUp);
+            downButton.UnregisterCallback<PointerLeaveEvent>(OnButtonLeave);
         }
 
         public override void ResetViewSelections()
@@ -78,6 +82,13 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
         }
 
         private void OnButtonUp(PointerUpEvent evt)
+        {
+            upButton.RemoveFromClassList("active");
+            downButton.RemoveFromClassList("active");
+            StopMovement();
+        }
+
+        private void OnButtonLeave(PointerLeaveEvent evt)
         {
             upButton.RemoveFromClassList("active");
             downButton.RemoveFromClassList("active");
