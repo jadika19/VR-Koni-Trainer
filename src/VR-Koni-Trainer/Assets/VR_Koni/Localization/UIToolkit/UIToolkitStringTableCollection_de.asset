@@ -581,6 +581,10 @@ MonoBehaviour:
     m_Localized: "Bisher wurde noch keine Operation durchgef\xFChrt."
     m_Metadata:
       m_Items: []
+  - m_Id: 118274650631610368
+    m_Localized: Der aktive Schlingendraht hatte Kontakt mit dem Spekulum.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -27,6 +27,7 @@ namespace VR_Koni.OperationRoom
 
         private LayerMask hitLayers;
         private LayerMask cylinderMask;
+        private LayerMask speculumMask;
 
         public enum LoseCriteria
         {
@@ -38,7 +39,8 @@ namespace VR_Koni.OperationRoom
             TOOL_DROPPED_INSIDE = -6,
             TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE = -7,
             TOOL_DROPPED_WHILE_ACTIVE = -8,
-            WIRE_HIT_WRONG_OBJECT = -9
+            WIRE_HIT_WRONG_OBJECT = -9,
+            TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE = -10
         }
 
         public static List<LoseCriteria> ParseLoseCriteria(string input)
@@ -90,6 +92,10 @@ namespace VR_Koni.OperationRoom
             {
                 LoseCriteria.WIRE_HIT_WRONG_OBJECT,
                 new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject")
+            },
+            {
+                LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE,
+                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolContactWithSpeculumWhileActive")
             }
         };
 
@@ -226,10 +232,11 @@ namespace VR_Koni.OperationRoom
         {
             LayerMask koniObjectMask = LayerMask.GetMask("KoniObject");
             cylinderMask = LayerMask.GetMask("Cylinder");
+            speculumMask = LayerMask.GetMask("Speculum");
             LayerMask slingMask = LayerMask.GetMask("Sling");
             LayerMask tableMask = LayerMask.GetMask("Table");
             LayerMask UIMask = LayerMask.GetMask("UI");
-            hitLayers = koniObjectMask | cylinderMask | tableMask | slingMask | UIMask;
+            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | UIMask;
         }
 
         /// <summary>
@@ -250,11 +257,18 @@ namespace VR_Koni.OperationRoom
                 }
 
                 // Check if the wire point collides with the cylinder layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder,
-                                     cylinderMask) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask) && sdfSling.IsRecording)
                 {
                     if (hitCylinder.collider.isTrigger) continue;
                     gameManager.AddLoseCriteria(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
+                    return;
+                }
+                
+                // Check if the wire point collides with the speculum layer mask while the tool is in active state.
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask) && sdfSling.IsRecording)
+                {
+                    if (hitSpeculum.collider.isTrigger) continue;
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
                     return;
                 }
             }

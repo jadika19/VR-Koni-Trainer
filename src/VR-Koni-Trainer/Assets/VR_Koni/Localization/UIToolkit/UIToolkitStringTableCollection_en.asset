@@ -574,6 +574,10 @@ MonoBehaviour:
     m_Localized: No operations have been performed yet.
     m_Metadata:
       m_Items: []
+  - m_Id: 118274650631610368
+    m_Localized: The cutting wire was in contact with the speculum while turned on
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

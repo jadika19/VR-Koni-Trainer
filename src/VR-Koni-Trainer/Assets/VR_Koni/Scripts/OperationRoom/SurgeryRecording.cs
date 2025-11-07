@@ -64,7 +64,8 @@ namespace VR_Koni.OperationRoom
             { 6, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedInside") },
             { 7, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolContactWithCylinderWhileActive") },
             { 8, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedWhileActive") },
-            { 9, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject") }
+            { 9, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject") },
+            { 10, new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolContactWithSpeculumWhileActive") }
         };
         // Todo: add Failures
         private static readonly Dictionary<int, LocalizedString> failureDict = new()

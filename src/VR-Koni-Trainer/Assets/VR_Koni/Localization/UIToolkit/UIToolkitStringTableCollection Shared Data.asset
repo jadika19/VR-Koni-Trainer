@@ -479,6 +479,10 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsViewNoStatisticsLabelText
     m_Metadata:
       m_Items: []
+  - m_Id: 118274650631610368
+    m_Key: FailureToolContactWithSpeculumWhileActive
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
