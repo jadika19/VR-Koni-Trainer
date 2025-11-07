@@ -1,7 +1,7 @@
-:root { }
+:root {
+}
 
-.container
-{
+.container {
     width: 100%;
     height: 100%;
     display: flex;
@@ -10,39 +10,38 @@
     align-items: center;
 }
 
-.customButtonUp
-{
-    background-image: resource('Assets/VR_Koni/GUI/Image Assets/up-arrow.png');
+.customButtonUp {
+    background-image: url("project://database/Assets/VR_Koni/GUI/Image%20Assets/up-arrow.png?fileID=2800000&guid=248a95819ef93ff4e938ea8d7428e6e5&type=3#up-arrow");
     -unity-background-image-tint-color: var(--color-blue-rgb);
     width: 50%;
     height: 20%;
 }
 
-.customHover:hover
-{
-    -unity-background-image-tint-color: var(--color-light-blue-rgb)
+.customHover:hover {
+    -unity-background-image-tint-color: var(--color-light-blue-rgb);
 }
 
-.customButtonDown
-{
-    background-image: resource('Assets/VR_Koni/GUI/Image Assets/down-arrow.png');
+.customButtonDown {
+    background-image: url("project://database/Assets/VR_Koni/GUI/Image%20Assets/down-arrow.png?fileID=2800000&guid=271d807811cc889409fa0830b655464f&type=3#down-arrow");
     -unity-background-image-tint-color: var(--color-blue-rgb);
     width: 50%;
     height: 20%;
 }
 
-.customSeat
-{
+.customSeat {
     height: 30%;
     width: 50%;
-    background-image: resource('Assets/VR_Koni/GUI/Image Assets/stuhlimage.png');
+    background-image: url("project://database/Assets/VR_Koni/GUI/Image%20Assets/stuhlimage.png?fileID=2800000&guid=195bdf58ffbca854991321e2240b4baf&type=3#stuhlimage");
 }
 
 .gap {
     padding: 0;
 }
 
-.customHover.active,
+.customHover.active {
+    -unity-background-image-tint-color: var(--color-dark-blue-rgb);
+}
+
 .customHover.active:hover {
     -unity-background-image-tint-color: var(--color-dark-blue-rgb);
 }
