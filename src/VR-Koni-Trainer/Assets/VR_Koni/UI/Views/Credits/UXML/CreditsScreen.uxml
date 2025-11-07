@@ -1,0 +1,17 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
+        <ui:VisualElement style="flex-grow: 1;">
+            <ui:VisualElement name="LogoHdaEut" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/VR_Koni/UI/Common/Art/logo_hda_eut.svg?fileID=7388822144124034973&amp;guid=ec35234c191846b419108993bc2b69e3&amp;type=3#logo_hda_eut&quot;); -unity-background-scale-mode: scale-to-fit; margin-top: 4px; margin-right: 4px; margin-bottom: 2px; margin-left: 2px; padding-top: 4px; padding-right: 2px; padding-bottom: 4px; padding-left: 2px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="VisualElement" style="flex-grow: 0.1;" />
+        <ui:VisualElement name="VisualElement" style="flex-grow: 1; flex-direction: column;">
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                <ui:VisualElement name="LogoFrauenklinik" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/VR_Koni/UI/Common/Art/logo_frauenklinik.svg?fileID=7388822144124034973&amp;guid=94093b2b8a58e1743941093d65b0fe0f&amp;type=3#logo_frauenklinik&quot;); -unity-background-scale-mode: scale-to-fit; margin-top: 4px; margin-right: 4px; margin-bottom: 2px; margin-left: 2px; padding-top: 4px; padding-right: 2px; padding-bottom: 4px; padding-left: 2px;" />
+                <ui:VisualElement name="LogoUniklinik" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/VR_Koni/UI/Common/Art/logo_uniklinik.svg?fileID=7388822144124034973&amp;guid=cb257a0231a279747ab7e080dc5e90cc&amp;type=3#logo_uniklinik&quot;); -unity-background-scale-mode: scale-to-fit; margin-top: 4px; margin-right: 4px; margin-bottom: 2px; margin-left: 2px; padding-top: 4px; padding-right: 2px; padding-bottom: 4px; padding-left: 2px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-grow: 0; align-items: center;">
+            <ui:Label text="Eine Kooperation der Hochschule Darmstadt unter der Leitung von Prof. Dr. Ute Trapp mit der Frauenklinik der Uniklinik Würzburg, geleitet von PD Dr. med. Matthias Kiesel und Dr. med. Anne Scherer-Quenzer." style="white-space: normal; font-size: 4%; padding-left: 0; -unity-text-align: upper-center; -unity-font-style: normal; color: rgb(0, 0, 0); padding-top: 0; padding-right: 0; padding-bottom: 0;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

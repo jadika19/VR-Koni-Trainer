@@ -595,7 +595,7 @@ MonoBehaviour:
   guideDocument: {fileID: 2080200523}
   valveIndexTexture: {fileID: 2800000, guid: b54b1c3d5bb4c2546b1af6fe01350a40, type: 3}
   metaQuestTexture: {fileID: 2800000, guid: 76ba2face51aa8d4cb7ac86816a90af2, type: 3}
-  defaultTexture: {fileID: 2800000, guid: baee29b49c749b24ca9545d25898d14b, type: 3}
+  defaultTexture: {fileID: 2800000, guid: c8acb32c0de40384bbe9840b7ba31883, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
