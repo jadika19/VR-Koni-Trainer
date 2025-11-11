@@ -275,10 +275,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                                     leftButtonTextLocalized: popupLeftButtonTextLogOutLocalized,
                                     actionLeft: null,
                                     rightButtonTextLocalized: popupRightButtonTextLogOutLocalized,
-                                    actionRight: ApplicationManager.SwitchToLoginRegister,
-                                    //invert the colors because in this case, logging out is the "red" action
-                                    leftButtonColor:PopupScreenManager.defaultRightButtonColor,
-                                    rightButtonColor:PopupScreenManager.defaultLeftButtonColor);
+                                    actionRight: ApplicationManager.SwitchToLoginRegister);
         }
         
         private void QuitButtonClicked() {

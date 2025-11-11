@@ -1,0 +1,55 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements"
+         xmlns:popup="VR_Koni.UI.Common.Scripts.Popup"
+         xmlns:localize="UnityEngine.Localization">
+         editor-extension-mode="False">
+    <Style src="../VR_Koni/UI/Common/Styles/Components/PopupView.uss" />
+         
+    <ui:VisualElement style="flex-grow: 1; background-color: rgb(45, 45, 48); padding: 20px;">
+        <Style src="LineChart.uss"/>
+        <ui:Box>
+            <VR_Koni.UI.Common.Scripts.Components.Charts.LineChart name="ExampleLineChart" sytle="min-height: 300px;">
+                <Bindings>
+                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection"
+                                              entry="MainMenuStatisticsGraphsSubViewDepthGraphTitle"/>
+                    <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection"
+                                              entry="MainMenuStatisticsGraphsSubViewDepthGraphXAxisLabel"/>
+                    <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection"
+                                              entry="MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel"/>
+                </Bindings>
+            </VR_Koni.UI.Common.Scripts.Components.Charts.LineChart>
+        </ui:Box>
+        <ui:Box>
+            <VR_Koni.UI.Common.Scripts.Components.Charts.PieChart name="ExamplePieChart" sytle="min-height: 300px;" >
+                <Bindings>
+                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection"
+                                              entry="MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ"/>
+                    <!--<localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleWinLoss" />-->
+                </Bindings>
+            </VR_Koni.UI.Common.Scripts.Components.Charts.PieChart>
+        </ui:Box>
+        
+        <ui:Label text="PopupView Example" style="font-size: 32px; -unity-font-style: bold; margin-bottom: 20px; color: white;" />
+
+        <ui:VisualElement style="flex-direction: row; margin-bottom: 20px;">
+            <ui:Button name="ShowSimplePopup" text="Show Simple Popup" style="width: 200px; height: 50px; margin-right: 10px;" />
+            <ui:Button name="ShowTwoButtonPopup" text="Show Two-Button Popup" style="width: 200px; height: 50px; margin-right: 10px;" />
+            <ui:Button name="ShowDirectUsage" text="Show Direct Usage" style="width: 200px; height: 50px;" />
+        </ui:VisualElement>
+
+        <ui:Label name="StatusLabel" text="Click a button to show a popup" style="font-size: 18px; margin-top: 20px; color: rgb(200, 200, 200);" />
+
+        <ui:VisualElement style="margin-top: 40px; padding-top: 20px; border-top-width: 2px; border-color: rgb(100, 100, 100);">
+            <ui:Label text="Embedded Popup with Binding" style="font-size: 24px; -unity-font-style: bold; margin-bottom: 10px; color: white;" />
+            <ui:Label text="This popup is embedded in UXML with properties set via attributes:" style="font-size: 14px; margin-bottom: 10px; color: rgb(180, 180, 180);" />
+            <ui:Button name="ToggleEmbeddedPopup" text="Toggle Embedded Popup" style="width: 250px; height: 50px; margin-bottom: 10px;" />
+            
+            <popup:PopupView name="EmbeddedPopup" 
+                             HeaderText="Embedded Popup" 
+                             DescriptionText="This popup's properties are set in UXML.\n\nVisibility is controlled via code." 
+                             LeftButtonText="Close" 
+                             RightButtonText="Accept" />
+        </ui:VisualElement>
+
+        <popup:PopupView name="ExamplePopup" />
+    </ui:VisualElement>
+</ui:UXML>
