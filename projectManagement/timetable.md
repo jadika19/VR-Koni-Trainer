@@ -11,8 +11,13 @@
 
 ## 2025-11-12
 - 10:15 Arrival (5m)
-- 10:20 StandUp Meeting (20m)
-
+- 10:20 Stand-Up Meeting (15m)
+- 10:35 Review status of open and ongoing issues towards the sprint completion (10m)
+- 10:45 Report and findings from the release for Würzburg (5m)
+- 10:50 Break (10m)
+- 11:00 Free work and discussions [2D/VR] (2h25min)
+    - In parallel: Discuss Ute's input
+    - In parallel: Review current project status
 - 13:25 Outro (5m)
 
 ## 2025-11-05
