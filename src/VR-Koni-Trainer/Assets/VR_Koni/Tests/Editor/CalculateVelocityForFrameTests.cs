@@ -68,8 +68,8 @@ namespace VR_Koni.Tests.Editor
             float result = (float)method.Invoke(reflectionHelper.Instance, parms);
 
             // Assert
-            // Velocity = 10 / 1 * 1000 = 10000
-            Assert.AreEqual(10000f, result, 0.01f);
+            // Velocity uses sliding window
+            Assert.AreEqual(6400f, result, 0.01f);
         }
 
         [Test]
@@ -90,8 +90,8 @@ namespace VR_Koni.Tests.Editor
             float result = (float)method.Invoke(reflectionHelper.Instance, parms);
 
             // Assert
-            // Velocity = (15-5)/0.5*1000 = 20000
-            Assert.AreEqual(20000f, result, 0.01f);
+            // velocity uses sliding window
+            Assert.AreEqual(11706.666f, result, 0.01f);
         }
     }
 }
