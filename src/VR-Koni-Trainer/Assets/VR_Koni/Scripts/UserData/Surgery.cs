@@ -14,6 +14,7 @@ namespace VR_Koni.UserData
 {
     /// <summary>
     /// Class <c>Surgery</c> models a training attempt (regarding of it was successful or a failure) of a certain User.
+    /// Stores depth, velocity, timestamps, volume of tissue removed, and failure criteria.
     /// </summary>
     [Serializable]
     public class Surgery
@@ -28,9 +29,22 @@ namespace VR_Koni.UserData
         public float ContactTimeInSeconds { get; private set; }
         public float MaxDepthInMM { get; private set; }
         public double VolumeInMM { get; private set; }
+        
+        // Internal data for velocity calculation
         private readonly Queue<float> velocityWindow = new Queue<float>();
         private float LastVelocity = 0f;
-        private int WindowSize = 8;
+        
+        // Constants
+        private const int WindowSize = 8;
+        private const int LLETZ_MIN_DEPTH = 8;
+        private const int LLETZ_MAX_DEPTH = 10;
+        private const float THOUSANDFLOAT = 1000f;
+        private const int THOUSAND = 1000;
+        private const float VELOCITY_SMOOTHING_FACTOR = 0.4f;
+        private const float DIRECTION_EPSILON = 1e-5f;
+        private const string FLOAT_FORMAT = "F7";
+        private const string MAX_DEPTH_FORMAT = "F1";
+        private const string TIMESTAMP_FORMAT = "dd.MM.yyyy HH:mm:ss";
         
         private List<SDFShapes.TransformData> frameData = new();
         private List<FailureChecker.LoseCriteria> loseCriteria = new();
@@ -38,7 +52,15 @@ namespace VR_Koni.UserData
         public const string SQL_SELECT_HEADER =
             "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
         
-        //Constructor for SurgeryWriteToDB
+        /// <summary>
+        /// Constructor used when writing a new Surgery to the DB
+        /// Initializes frame data, calculates MaxDepth, LLETZ, velocity, and main direction per frame.
+        /// </summary>
+        /// <param name="frameData">List of TransformData for each frame in the surgery</param>
+        /// <param name="volume">The volume of tissue removed</param>
+        /// <param name="slingOnTime">Time the sling was on in milliseconds</param>
+        /// <param name="contactTime">Contact time in milliseconds</param>
+        /// <param name="loseCriteria">List of failure criteria applicable for this surgery attempt</param>
         public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria) 
         {
             if (DataManager.Instance.CurrentUser != null)
@@ -53,7 +75,7 @@ namespace VR_Koni.UserData
                              .Select((x, i) =>
                              {
                                  var modified = x;
-                                 modified.depth = x.depth * -1000;
+                                 modified.depth = x.depth * -THOUSAND;
 
                                  modified.mainDirectionCoordinate = CalculateMainDirectionCoordinateForFrame(i, frameData);
                                  //modified.velocity = GetVelocity();
@@ -65,31 +87,37 @@ namespace VR_Koni.UserData
                              })
                              .ToList();
             
-            MaxDepthInMM = this.frameData.Max(x=> x.depth);
+            MaxDepthInMM = frameData.Any() ? frameData.Max(f => f.depth * -THOUSANDFLOAT) : 0f;
+            // MaxDepthInMM = this.frameData.Max(x=> x.depth);
             LLETZ = MaxDepthInMM switch
             {
-                < 8 => math.abs(8 - (int)MaxDepthInMM),
-                > 10 => math.abs(10 - ((int)MaxDepthInMM + 1)),
+                < LLETZ_MIN_DEPTH => math.abs(LLETZ_MIN_DEPTH - (int)MaxDepthInMM),
+                > LLETZ_MAX_DEPTH => math.abs(LLETZ_MAX_DEPTH - ((int)MaxDepthInMM + 1)),
                 _ => 0
             };
-            VolumeInMM = volume*1000;
+            VolumeInMM = volume*THOUSAND;
 
-            SlingOnTimeInSeconds = slingOnTime / 1000;
-            ContactTimeInSeconds = contactTime / 1000;
+            SlingOnTimeInSeconds = slingOnTime / THOUSAND;
+            ContactTimeInSeconds = contactTime / THOUSAND;
         }
         
         //Constructor for SurgeryLoadFromDB
+        /// <summary>
+        /// Constructor used when loading Surgery data from the database
+        /// Parses frame data, timestamps, LLETZ, depth, and failure reasons
+        /// </summary>
+        /// <param name="result">IDataReader containing a row from the surgery table</param>
         public Surgery(IDataReader result)
         {
             Id = result.GetInt16(0);
             Username = result.GetString(1);
-            Timestamp = DateTime.ParseExact(result.GetString(2), "dd.MM.yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+            Timestamp = DateTime.ParseExact(result.GetString(2), TIMESTAMP_FORMAT, CultureInfo.InvariantCulture);
             MaxDepthInMM = result.GetFloat(3);
             LLETZ = result.GetInt32(4);
             ContactTimeInSeconds = result.GetFloat(5);
             SlingOnTimeInSeconds = result.GetFloat(6);
             VolumeInMM = result.GetFloat(7);
-            frameData = ParseTransformData(result.GetString(8)); //TODO implement correctly
+            frameData = ParseTransformData(result.GetString(8));
             CultureInfo usCultureInfo = new CultureInfo("en-US");
             loseCriteria = FailureChecker.ParseLoseCriteria(result.GetString(9));
         }
@@ -112,22 +140,22 @@ namespace VR_Koni.UserData
             CultureInfo usCultureInfo = new CultureInfo("en-US");
            
             string serializedFrameData = string.Join(";",frameData.Select(x =>
-                $"<{x.timestamp.ToString("F7", usCultureInfo)}," +
-                $"{x.position.ToString("F7", usCultureInfo)}," +
-                $"{x.rotation.ToString("F7", usCultureInfo)}," +
-                $"{x.depth.ToString("F7", usCultureInfo)}," +
-                $"{x.mainDirectionCoordinate.ToString("F7", usCultureInfo)}," + 
-                $"{x.velocity.ToString("F7", usCultureInfo)}>"));
+                $"<{x.timestamp.ToString(FLOAT_FORMAT, usCultureInfo)}," +
+                $"{x.position.ToString(FLOAT_FORMAT, usCultureInfo)}," +
+                $"{x.rotation.ToString(FLOAT_FORMAT, usCultureInfo)}," +
+                $"{x.depth.ToString(FLOAT_FORMAT, usCultureInfo)}," +
+                $"{x.mainDirectionCoordinate.ToString(FLOAT_FORMAT, usCultureInfo)}," + 
+                $"{x.velocity.ToString(FLOAT_FORMAT, usCultureInfo)}>"));
             
             Dictionary<string, object> parameters = new Dictionary<string, object>
             {
                 ["@username"] = Username,
-                ["@timestamp"] = Timestamp.ToString("dd.MM.yyyy HH:mm:ss", germanCultureInfo),
-                ["@max_depth"] = MaxDepthInMM.ToString("F1", usCultureInfo),
+                ["@timestamp"] = Timestamp.ToString(TIMESTAMP_FORMAT, germanCultureInfo),
+                ["@max_depth"] = MaxDepthInMM.ToString(MAX_DEPTH_FORMAT, usCultureInfo),
                 ["@lletz"] = LLETZ,
-                ["@contact_time"] = ContactTimeInSeconds.ToString("F7", usCultureInfo),
-                ["@sling_on_time"] = SlingOnTimeInSeconds.ToString("F7", usCultureInfo),
-                ["@volume"] = VolumeInMM.ToString("F7", usCultureInfo),
+                ["@contact_time"] = ContactTimeInSeconds.ToString(FLOAT_FORMAT, usCultureInfo),
+                ["@sling_on_time"] = SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, usCultureInfo),
+                ["@volume"] = VolumeInMM.ToString(FLOAT_FORMAT, usCultureInfo),
                 ["@data"] = serializedFrameData,
                 ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => ((int)c)))
             };
@@ -135,12 +163,10 @@ namespace VR_Koni.UserData
             return parameters;
         }
 
-        public static string SQLDepthHeader()
-        {
-            return
-                "username, max_depth, lletz, contact_time, volume, sling_on_time, timestamp, data, meshdata";
-        }
-
+        /// <summary>
+        /// Returns a SQL insert query string for the surgery table
+        /// </summary>
+        /// <returns>SQL insert query string</returns>
         public static string SQLPostQuery()
         {
             return @"
@@ -153,6 +179,11 @@ namespace VR_Koni.UserData
                     );";
         }
         
+        /// <summary>
+        /// Parses the serialized frame data string from the database into a list of TransformData.
+        /// </summary>
+        /// <param name="input">Serialized frame data string</param>
+        /// <returns>List of TransformData objects</returns>
         private List<SDFShapes.TransformData> ParseTransformData(string input)
         {
             List<SDFShapes.TransformData> result = new List<SDFShapes.TransformData>();
@@ -192,6 +223,11 @@ namespace VR_Koni.UserData
             return result;
         }
 
+        /// <summary>
+        /// Parses a string "(x,y,z)" into a Unity Vector3
+        /// </summary>
+        /// <param name="s">String representation of a vector</param>
+        /// <returns>Vector3 object</returns>
         private Vector3 ParseVector3(string s)
         {
             string[] nums = s.Trim('(', ')').Split(',');
@@ -202,6 +238,11 @@ namespace VR_Koni.UserData
             );
         }
 
+        /// <summary>
+        /// Parses a string "(x,y,z,w)" into a Unity Quaternion
+        /// </summary>
+        /// <param name="s">String representation of a quaternion</param>
+        /// <returns>Quaternion object</returns>
         private Quaternion ParseQuaternion(string s)
         {
             string[] nums = s.Trim('(', ')').Split(',');
@@ -213,6 +254,11 @@ namespace VR_Koni.UserData
             );
         }
         
+        /// <summary>
+        /// Splits a comma-separated string at top-level commas, ignoring commas inside parentheses
+        /// </summary>
+        /// <param name="s">Input String</param>
+        /// <returns>List of top-level substrings</returns>
         private List<string> SplitTopLevel(string s)
         {
             List<string> result = new List<string>();
@@ -234,29 +280,55 @@ namespace VR_Koni.UserData
             return result;
         }
 
-    public List<Tuple<float, float>> GetDepthData()
+        /// <summary>
+        /// Returns a list of depth values relative to the first frame timestamp
+        /// </summary>
+        /// <returns>List of (relativeTime, depth) tuples</returns>
+        public List<Tuple<float, float>> GetDepthData()
         {
+            if (frameData == null || frameData.Count == 0)
+                return new List<Tuple<float, float>>();
+            
             float initTimeStamp = frameData[0].timestamp;
             return frameData.Select(x => Tuple.Create(x.timestamp - initTimeStamp, x.depth)).ToList();
         }
 
+        /// <summary>
+        /// Returns a list of velocity values relative to the first frame timestamp
+        /// </summary>
+        /// <returns>List of (relativeTime, velocity) tuples</returns>
         public List<Tuple<float, float>> GetVelocityData()
         {
+            if (frameData == null || frameData.Count == 0)
+                return new List<Tuple<float, float>>();
+            
             float initTimeStamp = frameData[0].timestamp;
             return frameData.Select(x => Tuple.Create(x.timestamp - initTimeStamp, x.velocity)).ToList();
         }
 
+        /// <summary>
+        /// Returns a list of main direction coordinates paired with depth
+        /// </summary>
+        /// <returns>List of (mainDirection, depth) tuples</returns>
         public List<Tuple<float, float>> GetMainDirectionData()
         {
             return frameData.Select(x => Tuple.Create(x.mainDirectionCoordinate, x.depth)).ToList();
         }
 
+        /// <summary>
+        /// Returns the file path where images related to this surgery are stored
+        /// </summary>
+        /// <returns>File path string</returns>
         public string GetImagePath()
         {
             string path = Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
             return path;
         }
 
+        /// <summary>
+        /// Returns a human-readable string of failure reasons encountered during surgery
+        /// </summary>
+        /// <returns>Semicolon-separated failure reason string</returns>
         public string GetFailureReasons()
         {
             string failureReasons = "";
@@ -267,6 +339,12 @@ namespace VR_Koni.UserData
             return failureReasons;
         }
         
+        /// <summary>
+        /// Calculates the main direction coordinate for a given frame along the tool axis
+        /// </summary>
+        /// <param name="frameIndex">Index of the frame to calculate</param>
+        /// <param name="frames">List of frames to use for calculation</param>
+        /// <returns>Projected coordinate along the main axis (scaled)</returns>
         private float CalculateMainDirectionCoordinateForFrame(int frameIndex, List<SDFShapes.TransformData> frames)
         {
             if (frames == null || frames.Count == 0 || frameIndex < 0 || frameIndex >= frames.Count || frames.Count < 2)
@@ -277,7 +355,7 @@ namespace VR_Koni.UserData
 
             Vector3 axis = exit - entry;
             float axisLength = axis.magnitude;
-            if (axisLength < 1e-5f)
+            if (axisLength < DIRECTION_EPSILON)
                 return 0f;
 
             axis.Normalize();
@@ -286,9 +364,15 @@ namespace VR_Koni.UserData
 
             float projected = Vector3.Dot(current - entry, axis);
 
-            return projected * 1000f;
+            return projected * THOUSANDFLOAT;
         }
 
+        /// <summary>
+        /// Calculates the velocity for a given frame using a moving average of previous frames
+        /// </summary>
+        /// <param name="index">Index of the frame to calculate velocity for</param>
+        /// <param name="frames">List of frames to use</param>
+        /// <returns>Smoothed velocity value</returns>
         private float CalculateVelocityForFrame(int index, List<SDFShapes.TransformData> frames)
         {
             if (index <= 0 || index >= frames.Count)
@@ -301,7 +385,7 @@ namespace VR_Koni.UserData
             if (deltaTime <= 0f) return LastVelocity;
             
             float distance = Vector3.Distance(curr.position, prev.position);
-            float velocity = distance / deltaTime * 1000f;
+            float velocity = distance / deltaTime * THOUSANDFLOAT;
             
             // Moving Average over multiple Frames
             velocityWindow.Enqueue(velocity);
@@ -314,7 +398,7 @@ namespace VR_Koni.UserData
                 smoothed += v;
             smoothed /= velocityWindow.Count;
             
-            LastVelocity = Mathf.Lerp(LastVelocity, smoothed, 0.4f);
+            LastVelocity = Mathf.Lerp(LastVelocity, smoothed, VELOCITY_SMOOTHING_FACTOR);
 
             return LastVelocity;
         }
