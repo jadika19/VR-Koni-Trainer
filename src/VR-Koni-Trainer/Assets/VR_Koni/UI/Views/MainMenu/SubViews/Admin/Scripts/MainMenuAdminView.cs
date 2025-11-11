@@ -105,9 +105,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 leftButtonTextLocalized: popupLeftButtonText,
                 actionLeft: () => {},
                 rightButtonTextLocalized: popupRightButtonText,
-                actionRight: OnConfirmExport,
-                headerFontSize:40,
-                descriptionFontSize:22
+                actionRight: OnConfirmExport
             );
         }
 
@@ -122,10 +120,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                                                  headerLocalized: popupCancelHeaderLocalized,
                                                  descriptionLocalized: popupCancelBodyLocalized,
                                                  leftButtonTextLocalized: popupSuccsessButtonLocalized,
-                                                 actionLeft: () => { },
-                                                 headerFontSize: 40,
-                                                 descriptionFontSize: 22,
-                                                 leftButtonColor: PopupScreenManager.defaultRightButtonColor
+                                                 actionLeft: () => { }
                                                 );
                 return;
             }
@@ -133,10 +128,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 headerLocalized: popupSuccsessHeaderLocalized,
                 descriptionLocalized: popupSuccsessBodyLocalized,
                 leftButtonTextLocalized: popupSuccsessButtonLocalized,
-                actionLeft: () => { },
-                headerFontSize: 40,
-                descriptionFontSize: 22,
-                leftButtonColor: PopupScreenManager.defaultRightButtonColor
+                actionLeft: () => { }
             );
         }
     }
