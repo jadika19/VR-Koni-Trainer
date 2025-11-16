@@ -5,12 +5,14 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
 {
     public static class ChartColors
     {
-        private static readonly Color cyan    = new Color(0f / 255f, 255f / 255f, 255f / 255f); // (0f, 1f, 1f)
-        private static readonly Color yellow = new Color(255f / 255f, 255f / 255f, 0f / 255f); // (1f, 1f, 0f)
-        private static readonly Color magenta= new Color(255f / 255f, 0f / 255f, 255f / 255f); // (1f, 0f, 1f)
-        public static readonly Color Lime   = new Color(0f / 255f, 200f / 255f, 0f / 255f);   // (0f, 1f, 0f)
-        public static readonly Color Orange  = new Color(255f / 255f, 100f / 255f, 0f / 255f); // (1f, 0.647f, 0f)
-        private static readonly Color[] colors = {cyan, yellow, magenta, Lime, Orange};
+        public static readonly Color Cyan    = new Color(0f / 255f, 255f / 255f, 255f / 255f);   // (0f, 1f, 1f)
+        public static readonly Color Yellow  = new Color(255f / 255f, 255f / 255f, 0f / 255f);   // (1f, 1f, 0f)
+        public static readonly Color Magenta = new Color(255f / 255f, 0f / 255f, 255f / 255f);   // (1f, 0f, 1f)
+        public static readonly Color Lime    = new Color(0f / 255f, 200f / 255f, 0f / 255f);     // (0f, 0.784f, 0f)
+        public static readonly Color Orange  = new Color(255f / 255f, 100f / 255f, 0f / 255f);   // (1f, 0.392f, 0f)
+        public static readonly Color Red     = new Color(220f / 255f, 20f / 255f, 60f / 255f);   // (0.863f, 0.078f, 0.235f)
+
+        private static readonly Color[] colors = {Cyan, Yellow, Magenta, Lime, Orange, Red};
         
         public static Color GetColor(int index)
         {

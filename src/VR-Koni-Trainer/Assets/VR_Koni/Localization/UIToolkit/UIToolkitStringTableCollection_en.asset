@@ -578,6 +578,26 @@ MonoBehaviour:
     m_Localized: The cutting wire was in contact with the speculum while turned on
     m_Metadata:
       m_Items: []
+  - m_Id: 130000000000000010
+    m_Localized: Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000011
+    m_Localized: Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000012
+    m_Localized: LLETZ Score 0-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000013
+    m_Localized: LLETZ Score 4-8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000014
+    m_Localized: LLETZ Score >8
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

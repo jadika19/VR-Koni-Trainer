@@ -44,6 +44,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
             Canvas.MarkDirtyRepaint(); // Trigger a redraw
         }
 
+        public void ClearData()
+        {
+            dataSets.Clear();
+            ResetChart();
+            Canvas.MarkDirtyRepaint();
+        }
+
         /// <summary>
         /// Draw the pie chart in the canvas.
         /// </summary>

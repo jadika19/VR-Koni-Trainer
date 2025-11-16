@@ -272,9 +272,54 @@
     margin-top: 30px;
     flex-direction: row;
     justify-content: space-between; 
-    align-items: center; 
+    align-items: flex-start; 
     display: flex;
     border-width: 0px;
+}
+
+.trend-outcome__chart-wrapper {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+    min-width: 460px;
+    gap: 20px;
+}
+
+.trend-outcome__chart-wrapper--winloss {
+    flex: 1.6;
+}
+
+.trend-outcome__chart-wrapper--winloss .chart {
+    min-width: 600px;
+    min-height: 480px;
+}
+
+.trend-outcome__chart-wrapper--winloss .chart__legend {
+    flex-wrap: nowrap;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.trend-outcome__chart-wrapper--lletz .chart {
+    min-width: 600px;
+    min-height: 480px;
+}
+
+.trend-outcome__chart-wrapper > .chart {
+    height: 380px;
+    min-height: 380px;
+}
+
+.trend-outcome__chart-note {
+    margin-top: 10px;
+    width: 260px;
+    max-width: 260px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--color-white-rgb);
+    white-space: normal;
+    word-wrap: break-word;
 }
 
 #DetailsDetailsFailureReasonContainer {

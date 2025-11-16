@@ -483,6 +483,26 @@ MonoBehaviour:
     m_Key: FailureToolContactWithSpeculumWhileActive
     m_Metadata:
       m_Items: []
+  - m_Id: 130000000000000010
+    m_Key: MainMenuStatisticsTrendOutcomeLegendSuccess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000011
+    m_Key: MainMenuStatisticsTrendOutcomeLegendFailure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000012
+    m_Key: MainMenuStatisticsTrendOutcomeLegendLletzGreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000013
+    m_Key: MainMenuStatisticsTrendOutcomeLegendLletzYellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130000000000000014
+    m_Key: MainMenuStatisticsTrendOutcomeLegendLletzRed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
