@@ -12,6 +12,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
         private const string USS_TITEL_CLASS_NAME = "chart__title";
         private const string USS_LEGEND_CLASS_NAME = "chart__legend";
         private const string USS_CANVAS_CLASS_NAME = "chart__canvas";
+        private const string USS_LEGEND_ENTRY_CLASS_NAME = "chart__legend-entry";
         private static readonly CustomStyleProperty<Color> chartColorStyleProperty = new ("--chart-color");
         protected VisualElement Canvas;
         protected Color ChartColor = Color.white;
@@ -36,6 +37,12 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
             {
                 TitleLabel.text = value;
             }
+        }
+
+        public Color TitleColor
+        {
+            get => TitleLabel.resolvedStyle.color;
+            set => TitleLabel.style.color = value;
         }
 
         protected void OnGeometryChanged(GeometryChangedEvent evt)
@@ -81,15 +88,21 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
 
         protected void AddDataEntryToLegend(string label, Color color)
         {
-            // Create the colored square (representing the dataset)
-            VisualElement colorBox = new();
-            colorBox.style.width = 10;
-            colorBox.style.height = 10;
-            colorBox.style.backgroundColor = color;
+            VisualElement entry = new();
+            entry.AddToClassList(USS_LEGEND_ENTRY_CLASS_NAME);
 
-            // Add the legend item to the legend container
-            LegendLabel.Add(colorBox);
-            LegendLabel.Add(new Label(label));
+            VisualElement colorBox = new();
+            colorBox.style.width = 12;
+            colorBox.style.height = 12;
+            colorBox.style.backgroundColor = color;
+            colorBox.style.flexShrink = 0;
+
+            Label legendLabel = new(label);
+
+            entry.Add(colorBox);
+            entry.Add(legendLabel);
+
+            LegendLabel.Add(entry);
         }
 
         protected abstract class DataEntry
