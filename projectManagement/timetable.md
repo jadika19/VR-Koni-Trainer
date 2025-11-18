@@ -2,11 +2,12 @@
 
 ## 2025-11-19 - Sprint 1 ends / Retro Sprint 1 / Sprint 2 starts
 - 10:15 Arrival (5m)
-- 10:20 StandUp Meeting (20m)
-- 10:40 Sprint Review (45m)
-- 11:25 Break (15m)
-- 11:40 Refinement and second sprint planning
-- 12:40 Free work and discussions [2D/VR] (45min)
+- 10:20 StandUp Meeting (15m)
+- 10:35 Sprint Review (25m)
+- 11:00 Break (15m)
+- 11:15 Sprint Retro (45m)
+- 12:00 Discuss project goal and plan second sprint (30m)
+- 12:30 Free work and discussions [2D/VR] (55min)
 - 13:25 Outro (5m)
 
 ## 2025-11-12
