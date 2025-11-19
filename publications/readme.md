@@ -1,0 +1,15 @@
+# Publications
+The project was initiated by the Women's Clinic in Würzburg and began with physical demonstrators. By spring 2024, we had developed a functional VR application, though it exhibited stability issues when cutting through the cervix. Through multiple student projects, the application was continuously improved and expanded, resulting in additional publications. Funding from Hochschule Darmstadt led to significant project enhancements, enabling evaluation and positioning it for market readiness through further funding and collaboration.
+
+- Kiesel M, Beyers I, Kalisz A, Wöckel A, Herbert SL, Curtaz C, Diessner J, Joukhadar R, Wulff C. [Introducing a novel model for simulating large loop excision of the transformation zone (LLETZ) using 3D printing technique](https://pubmed.ncbi.nlm.nih.gov/34491415/). Arch Gynecol Obstet. 2022 Mar;305(3):703-712. doi: 10.1007/s00404-021-06209-1. Epub 2021 Sep 7. PMID: 34491415; PMCID: PMC8918126.
+- Kiesel M, Beyers I, Kalisz A, Wöckel A, Löb S, Schlaiss T, Wulff C, Diessner J. [Evaluating a novel 3D printed model for simulating Large Loop Excision of the Transformation Zone (LLETZ)](https://pubmed.ncbi.nlm.nih.gov/35674843/). 3D Print Med. 2022 Jun 8;8(1):15. doi: 10.1186/s41205-022-00143-x. PMID: 35674843; PMCID: PMC9175315.
+- D. Wilpert, [Mesh creation and manipulation of existing
+mesh objects in a virtual reality environment](Mesh_cutting_and_creation_in_virtual_environment.pdf) Master’s
+thesis, University of Applied Sciences Darmstadt, 2024.
+    - This work investigates cutting algorithms for VR applications, specifically for cervical conization training simulations. However, the implementation crashes when cutting through the cervix. Using constraint-Delaunay triangulation, the algorithm achieves accurate cuts on complex shapes while maintaining 60fps performance. 
+- F. Reschke, [Verwendung von Constructive Solid
+Geometry zum Ausschaben von Volumen aus Oberflächenmeshes](Verwendung-von-Constructive-Solid-Geometry-zum-Ausschaben-von-Volumen-aus-Oberflaechenmeshes.pdf), Bachelor’s
+thesis, University of Applied Sciences Darmstadt, 2025.
+    - This work addresses flaws encountered when cutting through the cervical. It explores 3D mesh scraping for medical VR simulations, comparing UV-based and CSG-based methods. The UV approach produces good results under optimal conditions but lacks robustness. The CSG method proves more reliable for complex meshes despite occasional artifacts. Both achieve similar performance.
+- Trapp, U., Meyer, B., Kiesel, M., & Scherer-Quenzer, A.C. (2025). [Gynecological Surgical Training in VR](https://ieeexplore.ieee.org/document/11216831). 2025 29th International Conference Information Visualisation (IV), 385-388.
+    - This paper presents the application design, architecture,  usability evaluation, and a comparative analysis with the predecessor physical demonstrator system.
