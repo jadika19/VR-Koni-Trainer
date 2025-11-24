@@ -1,0 +1,52 @@
+/* TabSubView.uss */
+.unity-tab {
+    padding-top: 10px;
+}
+
+/* Tab-Header wie .button */
+.unity-tab__header {
+    background-color: transparent;
+    color: var(--color-white-rgb);
+    border-color: var(--color-darker-grey-rgb);
+    padding: 7px;
+    flex-grow: initial;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Label im Tab wie .button > .unity-label */
+.unity-tab__header-label {
+    height: auto;
+    font-size: var(--font-size-tab-label);
+    -unity-text-align: middle-center;
+    align-self: center;
+}
+
+/* Hover wie .button:hover:enabled */
+.unity-tab__header:hover {
+    border-bottom-color: var(--color-baby-blue-rgb);
+    border-bottom-width: 4px;
+}
+
+/* Ausgewählter Tab wie .selected */
+.unity-tab__header:checked {
+    border-bottom-color: var(--color-darker-blue-rgb);
+    border-bottom-width: 4px;
+}
+
+/* Hover auf ausgewähltem Tab wie .selected:hover */
+.unity-tab__header:checked:hover {
+    border-bottom-color: var(--color-middle-blue-rgb);
+    border-bottom-width: 4px;
+}
+
+/* Disabled wie .disabled */
+.unity-tab__header:disabled,
+.unity-tab__header.unity-disabled {
+    background-color: transparent;
+}
+
+/* Unterstreichung entfernen, damit sie aussehen wie Buttons */
+.unity-tab__header-underline {
+    opacity: 0;
+}

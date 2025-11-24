@@ -48,4 +48,5 @@
     --font-size-text: 20px;
     --font-size-sub-title: 35px;
     --font-size-login: 22px;
+    --font-size-tab-label: 25px
 }

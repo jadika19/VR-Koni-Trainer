@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
@@ -14,9 +13,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 {
     public class MainMenuStatisticsView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuStatisticsViewName" };
-        public VisualElement RootElement { get; private set; }
+        public LocalizedString ViewName => new LocalizedString
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuStatisticsViewName"
+        };
 
+        public VisualElement RootElement { get; private set; }
 
         private IMainMenuView[] allSubViews;
         private readonly MainMenuStatisticsSurgeryDetailsSubView surgeryDetailsSubView = new();
@@ -24,74 +27,80 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private readonly MainMenuStatisticsTrendSubView trendSubView = new();
 
         private Label statisticsDetailTimestampLabel;
-        
-        private ToggleButtonGroup statisticsToggleButtonGroup;
-        private Button lastSelectedStatisticsViewButton;
-        private Button overviewButton;
-        private Button trendButton;
-        
-        private VisualElement statisticsContentRoot;   
-        private VisualElement statisticsEmptyState;    
+
+        private VisualElement statisticsContentRoot;
+        private VisualElement statisticsEmptyState;
+        private TabView statisticsTabView;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
+
+            statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
+            statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
+            statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
+            statisticsTabView = rootElement.Q<TabView>(); // es gibt nur eins
+
+            // SubView-Roots aus dem ContentRoot holen (nicht die im TabView!)
+            var detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
+            var overviewRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsOverviewSubView");
+            var trendRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsTrendSubView");
+
+            surgeryDetailsSubView.SetupVisualElements(detailsRoot);
+            overviewSubView.SetupVisualElements(overviewRoot);
+            trendSubView.SetupVisualElements(trendRoot);
+
             allSubViews = new IMainMenuView[]
             {
-                overviewSubView, trendSubView, surgeryDetailsSubView
+                overviewSubView,
+                trendSubView,
+                surgeryDetailsSubView
             };
 
-            surgeryDetailsSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsSurgeryDetailsSubView"));
-            overviewSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsOverviewSubView"));
-            trendSubView.SetupVisualElements(rootElement.Q("MainMenuStatisticsTrendSubView"));
-            
-            statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
-            
-            statisticsToggleButtonGroup = rootElement.Q<ToggleButtonGroup>("StatisticsToggleButtonGroup");
-            statisticsToggleButtonGroup.allowEmptySelection = true;
-            
-            overviewButton = rootElement.Q<Button>("OverviewButton");
-            trendButton = rootElement.Q<Button>("TrendButton");
-            
-            statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
-            statisticsEmptyState  = rootElement.Q<VisualElement>("StatisticsEmptyState");
-            
+            // Details zunächst ausblenden
+            surgeryDetailsSubView.RootElement.SetIsVisible(false);
+
             ApplyStatisticsAvailability();
-            
-            SwitchToView(null, overviewSubView);
+
+            // Standardmäßig Overview anzeigen, falls Statistik verfügbar
+            if (DataManager.Instance?.CurrentUser != null &&
+                StatisticsService.HasAnyOperationForCurrentUser())
+            {
+                ShowSubView(overviewSubView);
+            }
         }
-        
+
         private void ApplyStatisticsAvailability()
         {
             if (DataManager.Instance?.CurrentUser == null)
             {
-                trendButton?.SetIsVisible(false);
-				overviewButton?.SetIsVisible(false);
+                statisticsTabView?.SetIsVisible(false);
                 statisticsContentRoot?.SetIsVisible(false);
                 statisticsEmptyState?.SetIsVisible(true);
                 return;
             }
-            
+
             bool hasOps = StatisticsService.HasAnyOperationForCurrentUser();
-            
-			/// Hide the buttons and display an empty message if the user has not performed an operation.
-            trendButton?.SetIsVisible(hasOps);
-			overviewButton?.SetIsVisible(hasOps);
-			statisticsEmptyState?.SetIsVisible(!hasOps);
-            
-            if (statisticsContentRoot != null)
-                statisticsContentRoot.SetIsVisible(hasOps);
-            
+
+            statisticsTabView?.SetIsVisible(hasOps);
+            statisticsContentRoot?.SetIsVisible(hasOps);
+            statisticsEmptyState?.SetIsVisible(!hasOps);
+
             if (!hasOps)
-                SwitchToView(null, overviewSubView);
+            {
+                // keine OPs → Details sicherheitshalber aus
+                surgeryDetailsSubView.RootElement?.SetIsVisible(false);
+            }
         }
 
         public void SubscribeToEvents()
         {
-            overviewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, overviewSubView);
-            trendButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, trendSubView);
-
+            if (statisticsTabView != null)
+            {
+                statisticsTabView.activeTabChanged += OnActiveTabChanged;
+            }
             overviewSubView.OnDetailsRequested += SwitchToSurgeryDetailsWithSurgery;
+
             foreach (IMainMenuView view in allSubViews)
             {
                 view.SubscribeToEvents();
@@ -100,10 +109,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void UnsubscribeFromEvents()
         {
-            overviewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            trendButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-
+            if (statisticsTabView != null)
+            {
+                statisticsTabView.activeTabChanged -= OnActiveTabChanged;
+            }
             overviewSubView.OnDetailsRequested -= SwitchToSurgeryDetailsWithSurgery;
+            
             foreach (IMainMenuView view in allSubViews)
             {
                 view.UnsubscribeFromEvents();
@@ -118,68 +129,74 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             }
         }
 
-        private void SwitchToView(ClickEvent _, IMainMenuView selectedView)
+        /// <summary>
+        /// Wird vom TabView aufgerufen, wenn der User einen Tab anklickt.
+        /// </summary>
+        private void OnActiveTabChanged(Tab previousTab, Tab newTab)
+        {
+            if (newTab == null)
+                return;
+            // Wir erkennen den Tab über die Instanz-Namen im Tab-Inhalt
+            if (newTab.Q("MainMenuStatisticsOverviewSubView") != null)
+            {
+                ShowSubView(overviewSubView);
+            }
+            else if (newTab.Q("MainMenuStatisticsTrendSubView") != null)
+            {
+                ShowSubView(trendSubView);
+            }
+        }
+
+        /// <summary>
+        /// Blendet alle SubViews aus und nur den ausgewählten ein (Overview/Trend/Details).
+        /// </summary>
+        private void ShowSubView(IMainMenuView selectedView)
         {
             foreach (IMainMenuView view in allSubViews)
             {
                 view.RootElement.SetIsVisible(false);
             }
-             selectedView.ResetViewSelections();
-             if (selectedView == trendSubView)
-             {
-                 trendSubView.LoadTrendCharts(trendSubView.AllSurgeries);
-             }
 
+            selectedView.ResetViewSelections();
+
+            if (selectedView == trendSubView)
+            {
+                trendSubView.LoadTrendCharts(trendSubView.AllSurgeries);
+            }
 
             selectedView.RootElement.SetIsVisible(true);
-            
-            statisticsDetailTimestampLabel.text = null;
-            statisticsDetailTimestampLabel.RemoveFromClassList("selected");
-            
-            AddClassToSelectedButton(
-                                     selectedView == overviewSubView ? overviewButton :
-                                     selectedView == trendSubView ? trendButton :
-                                     null
-                                     );
 
-           
+            if (statisticsDetailTimestampLabel != null)
+            {
+                statisticsDetailTimestampLabel.text = null;
+                statisticsDetailTimestampLabel.RemoveFromClassList("selected");
+            }
         }
-        
+
         /// <summary>
-        /// Adds the "selected" class to the provided button and removes it from the previously selected button.
+        /// Wird aufgerufen, wenn in der Overview-SubView Details angefordert werden.
         /// </summary>
-        /// <param name="selectedButton">The button to which the "selected" class will be added.</param>
-        private void AddClassToSelectedButton(Button selectedButton)
-        {
-            lastSelectedStatisticsViewButton?.RemoveFromClassList("selected");
-            selectedButton?.AddToClassList("selected");
-            lastSelectedStatisticsViewButton = selectedButton;
-        }
-
-       
         private void SwitchToSurgeryDetailsWithSurgery(Surgery surgery)
         {
-           
             foreach (IMainMenuView view in allSubViews)
             {
                 view.RootElement.SetIsVisible(false);
             }
-            
+
             surgeryDetailsSubView.ResetViewSelections();
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
-            statisticsDetailTimestampLabel.text = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm");
-            statisticsDetailTimestampLabel.AddToClassList("selected");
-            
-            lastSelectedStatisticsViewButton?.RemoveFromClassList("selected");
-            
-            overviewButton?.RemoveFromClassList("selected");
-       
-         
+
+            if (statisticsDetailTimestampLabel != null)
+            {
+                statisticsDetailTimestampLabel.text = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm");
+                statisticsDetailTimestampLabel.AddToClassList("selected");
+            }
         }
+
         public void SwitchToOverviewSubView()
         {
-            SwitchToView(null, overviewSubView);
+            ShowSubView(overviewSubView);
         }
     }
 }

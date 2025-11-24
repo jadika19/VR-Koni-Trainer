@@ -128,6 +128,18 @@ MonoBehaviour:
     m_Localized: Nutzungsbereich
     m_Metadata:
       m_Items: []
+  - m_Id: 13472146810404864
+    m_Localized: Koni Lizenz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13472246886498304
+    m_Localized: Externe Lizenzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13472050089754624
+    m_Localized: Koni Informationen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

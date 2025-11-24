@@ -1,22 +1,30 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     
     <Style src="../Styles/AboutSubView.uss" />
+    <Style src="../../../../../Common/Styles/Components/Tab.uss" />
     
     <ui:Template name="koniInfoSubView" src="../SubViews/KoniInfo/UXML/KoniInfoSubView.uxml" />
     <ui:Template name="koniLicenseSubView" src="../SubViews/KoniLicense/UXML/KoniLicenseSubView.uxml" />
     <ui:Template name="externalLicenseSubView" src="../SubViews/ExternLicense/UXML/ExternLicenseSubView.uxml" />
     
-    <ui:VisualElement class="nav-bar">
-        <ui:Button text="KoniInfo" name="koniInfoButton" class="button"/>
-        <ui:Button text="Koni License" name="koniLicenseButton" class="button"/>
-        <ui:Button text="External Licenses" name="externalLicenseButton" class="button"/>
-    </ui:VisualElement>
-    
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        
-        <ui:Instance template="koniInfoSubView" name="koniInfoSubView" class="subview" style="display:none" />
-        <ui:Instance template="koniLicenseSubView" name="koniLicenseSubView" class="subview" style="display:none" />
-        <ui:Instance template="externalLicenseSubView" name="externalLicenseSubView" class="subview" style="display:none" />
-        
-    </ui:VisualElement>
+    <ui:TabView>
+        <ui:Tab label="Koni Info" >
+            <Bindings>
+                <localize:LocalizedString property="label" table="UIAboutStringTable" entry="KoniInfo"/>
+            </Bindings>
+            <ui:Instance template="koniInfoSubView" name="koniInfoSubView" class="subview" />
+        </ui:Tab>
+        <ui:Tab label="Koni License">
+            <Bindings>
+                <localize:LocalizedString property="label" table="UIAboutStringTable" entry="KoniLicense"/>
+            </Bindings>
+            <ui:Instance template="koniLicenseSubView" name="koniLicenseSubView" class="subview"/>
+        </ui:Tab>
+        <ui:Tab label="External Licenses">
+            <Bindings>
+                <localize:LocalizedString property="label" table="UIAboutStringTable" entry="ExternalLicenses"/>
+            </Bindings>
+            <ui:Instance template="externalLicenseSubView" name="externalLicenseSubView" class="subview"/>
+        </ui:Tab>
+    </ui:TabView> 
 </ui:UXML>

@@ -83,6 +83,18 @@ MonoBehaviour:
     m_Key: ScopeOfUseTitle
     m_Metadata:
       m_Items: []
+  - m_Id: 13472050089754624
+    m_Key: KoniInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13472146810404864
+    m_Key: KoniLicense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13472246886498304
+    m_Key: ExternalLicenses
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
