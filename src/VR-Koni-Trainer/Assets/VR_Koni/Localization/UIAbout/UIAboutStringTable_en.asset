@@ -120,6 +120,18 @@ MonoBehaviour:
     m_Localized: Scope of use
     m_Metadata:
       m_Items: []
+  - m_Id: 13472146810404864
+    m_Localized: Koni License
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13472246886498304
+    m_Localized: External Licenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13472050089754624
+    m_Localized: Koni Information
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

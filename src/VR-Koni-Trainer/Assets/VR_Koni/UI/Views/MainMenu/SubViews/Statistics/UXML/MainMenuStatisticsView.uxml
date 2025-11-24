@@ -4,6 +4,7 @@
           editor-extension-mode="False">
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+    <Style src="../../../../../Common/Styles/Components/Tab.uss" />
     
     <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="../SubViews/Details/UXML/MainMenuStatisticsSurgeryDetailsSubView.uxml" />
     <ui:Template name="MainMenuStatisticsOverviewSubView" src="../SubViews/Overview/UXML/MainMenuStatisticsOverviewSubView.uxml" />
@@ -11,23 +12,25 @@
 
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
         <ui:Label name="StatisticsDetailTimestampLabel"/>
-        <ui:VisualElement class="statistics-toggle-button-group-container">
-            <ui:ToggleButtonGroup name="StatisticsToggleButtonGroup">
-                <ui:Button text="Overview" parse-escape-sequences="true" display-tooltip-when-elided="true" name="OverviewButton" class="button title">
+        <ui:VisualElement>
+            <ui:TabView>
+                <ui:Tab label="Overview">
                     <Bindings>
-                        <localize:LocalizedString property="text"
-                            table="UIToolkitStringTableCollection"
-                            entry="MainMenuStatisticsViewOverviewButtonLabelText"/>
+                        <localize:LocalizedString property="label"
+                                                  table="UIToolkitStringTableCollection"
+                                                  entry="MainMenuStatisticsViewOverviewButtonLabelText"/>
                     </Bindings>
-                </ui:Button>
-                <ui:Button text="Trend" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendButton" class="button title">
+                    <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView" style="display:none" />
+                </ui:Tab>
+                <ui:Tab label="Trend">
                     <Bindings>
-                        <localize:LocalizedString property="text"
-                         table="UIToolkitStringTableCollection"
-                         entry="MainMenuStatisticsViewTrendButtonLabelText"/>
+                        <localize:LocalizedString property="label"
+                                                  table="UIToolkitStringTableCollection"
+                                                  entry="MainMenuStatisticsViewTrendButtonLabelText"/>
                     </Bindings>
-                </ui:Button>
-            </ui:ToggleButtonGroup>
+                    <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView" style="display:none" />
+                </ui:Tab>
+            </ui:TabView> 
         </ui:VisualElement>
         <ui:VisualElement name="StatisticsEmptyState" class="emptyState" style="display: none;">
             <ui:Label text="No operations have been performed yet." >
