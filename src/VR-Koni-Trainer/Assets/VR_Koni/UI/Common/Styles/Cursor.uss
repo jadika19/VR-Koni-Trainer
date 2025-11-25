@@ -29,6 +29,10 @@
     cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
 
+.unity-base-slider .unity-base-slider__tracker:hover:enabled {
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
 #ShowPrivacyPolicyLabel,
 #GoBackToRegisterScreenLabel,
 #LinkToLoginScreenLabel,

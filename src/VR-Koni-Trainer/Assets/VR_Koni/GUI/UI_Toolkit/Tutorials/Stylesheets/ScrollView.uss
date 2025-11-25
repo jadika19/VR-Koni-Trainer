@@ -19,7 +19,6 @@
 }
 .unity-base-slider .unity-base-slider__tracker:hover:enabled{
     background-color: var(--color-slider-tracker-bg-hover);
-    cursor: pointer;
 }
 
 .unity-scroller__low-button, 

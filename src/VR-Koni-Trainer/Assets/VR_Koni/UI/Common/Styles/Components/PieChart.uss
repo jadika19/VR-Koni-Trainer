@@ -2,7 +2,7 @@
     --chart-color: var(--color-white-rgb);
     --marker-font-size-int: 12;
     min-width: 560px;
-    min-height: 420x;
+    min-height: 420px;
 
     flex-direction: column;
     justify-content: center;

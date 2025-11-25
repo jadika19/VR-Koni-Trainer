@@ -72,11 +72,3 @@
 .no-bg {
     background-color: transparent;
 }
-
-.no-effect:hover,
-.no-effect:hover:enabled, 
-.no-effect:focus,
-.no-effect:active {
-    background-color: inherit;
-    cursor: inherit;
-}
