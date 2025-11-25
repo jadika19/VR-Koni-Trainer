@@ -1,5 +1,15 @@
 # 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
+#2025-11-26
+- 10:15 Arrival (5m)
+- 10:20 Stand-Up Meeting (20m)
+- 10:40 Update to the latest Unity version (10m)
+- 10:50 Free work and discussions [2D/VR] (2h35m)
+   - In parallel: Review current project status
+   - In parallel: Ute speaks individually with each new member
+   - In parallel: Break
+- 13:25 Outro (5m)
+
 ## 2025-11-19 - Sprint 1 ends / Retro Sprint 1 / Sprint 2 starts
 - 10:15 Arrival (5m)
 - 10:20 StandUp Meeting (15m)
