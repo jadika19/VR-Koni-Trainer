@@ -50,3 +50,7 @@
 .unity-tab__header-underline {
     opacity: 0;
 }
+
+.unity-repeat-button {
+    visibility: hidden;
+}

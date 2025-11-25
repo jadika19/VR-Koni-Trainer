@@ -16,7 +16,11 @@ namespace VR_Koni
     public class ApplicationManager : MonoBehaviour
     {
         private static ApplicationManager instance;
+        public static event LoginHandler OnLoginStateChanged;
+        public delegate void LoginHandler(bool isLoggedIn);
 
+        public static bool isLoggedIn = false;
+        
         private void Awake()
         {
             if (instance)
@@ -28,22 +32,32 @@ namespace VR_Koni
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
-
+        
         public static void SwitchToLoginRegister()
         {
             DataManager.Instance?.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
-            Destroy(GameObject.Find("PlayerVariant")); // Remove duplicate PlayerVariant
-            instance.StartCoroutine(SceneHelper.LoadScene("UI_LoginRegister", LoadSceneMode.Single));
+            isLoggedIn = false;
+            SwitchToVRWaitingRoom();
+            OnLoginStateChanged?.Invoke(false);
         }
 
-        public static void SwitchToMainMenu() =>
-            instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
+        public static void SwitchToMainMenu()
+        {
+            isLoggedIn = true;
+            SwitchToVRWaitingRoom();
+            OnLoginStateChanged?.Invoke(true);
+        }
+
 
         public static void SwitchToMainMenu(MainMenuScreenManager.MainMenuView mainMenuView)
         {
+            isLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
-            instance.StartCoroutine(SceneHelper.LoadScene("UI_MainMenu", LoadSceneMode.Single));
+            Debug.Log("ApplicationManager: Switching to VR Waiting Room");
+            SwitchToVRWaitingRoom();
+            Debug.Log("ApplicationManager: Invoking OnLoginStateChanged");
+            OnLoginStateChanged?.Invoke(true);
         }
 
         public static void SwitchToVROperation()
@@ -61,6 +75,17 @@ namespace VR_Koni
         public static void SwitchToVRCalibration() =>
             instance.StartCoroutine( SceneHelper.LoadScene("VR_HeadsetCalibration", mode: LoadSceneMode.Single));
 
+        private static void SwitchToVRWaitingRoom()
+        {
+            if (SceneManager.GetSceneByName("VR_WaitingRoom").isLoaded == false)
+            {
+                //Destroy(GameObject.Find("PlayerVariant")); // Remove duplicate PlayerVariant
+                Debug.Log("ApplicationManager: Loading VR_WaitingRoom scene");
+                instance.StartCoroutine( SceneHelper.LoadScene("VR_WaitingRoom", mode: LoadSceneMode.Single));
+                Debug.Log("ApplicationManager: VR_WaitingRoom scene loaded");
+            }
+        }
+        
         public static void SwitchToVRTutorial()
         {
             throw new NotImplementedException();
