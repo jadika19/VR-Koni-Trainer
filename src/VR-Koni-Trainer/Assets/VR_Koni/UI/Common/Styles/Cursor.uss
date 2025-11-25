@@ -33,6 +33,11 @@
     cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
 
+.unity-tab__header,
+.unity-tab__header-label{
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
 #ShowPrivacyPolicyLabel,
 #GoBackToRegisterScreenLabel,
 #LinkToLoginScreenLabel,
