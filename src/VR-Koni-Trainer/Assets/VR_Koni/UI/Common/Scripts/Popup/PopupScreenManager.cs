@@ -11,6 +11,7 @@ namespace VR_Koni.UI.Common.Scripts.Popup
         public static PopupScreenManager Instance => instance ??= new PopupScreenManager();
 
         private PopupView popupView;
+        private UIDocument currentUIDocument;
 
         private PopupScreenManager() { }
 
@@ -53,24 +54,26 @@ namespace VR_Koni.UI.Common.Scripts.Popup
                 return;
             }
 
+            // Check if we need to reinitialize due to UIDocument change
+            bool needsReinit = currentUIDocument != uiDocument;
+            currentUIDocument = uiDocument;
+
             if (popupView == null)
             {
                 popupView = new PopupView();
+                needsReinit = true;
             }
 
-            if (popupView.panel == null)
+            // Reinitialize if UIDocument changed or popup is not in hierarchy
+            if (needsReinit || popupView.panel == null)
             {
                 if (popupView.parent != null)
                 {
                     popupView.RemoveFromHierarchy();
                 }
 
+                // Add directly to the UIDocument's root, not searching for parent
                 VisualElement root = uiDocument.rootVisualElement;
-                while (root.parent != null)
-                {
-                    root = root.parent;
-                }
-
                 root.Add(popupView);
             }
         }

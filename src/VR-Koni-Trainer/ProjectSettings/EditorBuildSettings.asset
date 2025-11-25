@@ -6,12 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/VR_Koni/Scenes/VR_WaitingRoom.unity
+    guid: 7a67af8d9ba50b943a65f4b5874fcfaf
+  - enabled: 0
     path: Assets/VR_Koni/Scenes/UI_LoginRegister.unity
     guid: d81d078429a01f94bb4ab1417b057e64
-  - enabled: 1
+  - enabled: 0
     path: Assets/VR_Koni/Scenes/UI_MainMenu.unity
     guid: 173f2459f436cef46bd564316c14acfe
-  - enabled: 1
+  - enabled: 0
     path: Assets/VR_Koni/Scenes/UI_Tutorials.unity
     guid: 68d833800561a2e47b734915790d281a
   - enabled: 1

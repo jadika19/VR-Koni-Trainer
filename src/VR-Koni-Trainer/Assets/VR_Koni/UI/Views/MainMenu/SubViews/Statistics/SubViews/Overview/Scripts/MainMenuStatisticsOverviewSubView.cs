@@ -119,8 +119,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 surgerySelector.value = localizedChoices[0];
                 surgerySelector.index = 0;
             }
-
-            Debug.Log("Dropdown filled with: " + string.Join(", ", localizedChoices));
         }
         public void SubscribeToEvents()
         {
