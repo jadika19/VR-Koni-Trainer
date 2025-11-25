@@ -59,7 +59,7 @@
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" class="spacer" />
-                <ui:Button name="UserButton" text="InsertName" display-tooltip-when-elided="true" class="button title button-sidebar disabled">
+                <ui:Button name="UserButton" text="InsertName" display-tooltip-when-elided="true" class="button title button-sidebar no-bg no-effect">
                     <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar"/>
                 </ui:Button>
             </ui:VisualElement>

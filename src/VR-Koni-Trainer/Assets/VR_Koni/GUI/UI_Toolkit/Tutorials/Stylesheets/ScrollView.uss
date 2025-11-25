@@ -1,31 +1,34 @@
 .scroll-view{
-    margin: 10px;
+    margin: var(--space-s);
     height: 100%;
 }
 
 .unity-base-slider .unity-base-slider__tracker {
-    background-color: var(--color-lighter-blue-rgb);
+    background-color: var(--color-slider-tracker-bg);
     height: 0;
-    border-radius: 8px;
-    border-color: rgba(0,0,0,0);
+    border-radius: var(--radius-m);
+    border-color: var(--color-slider-tracker-border);
 }
 
 .unity-base-slider .unity-base-slider__dragger {
-    background-color: var(--color-middle-blue-rgb);
-    border-color: var(--color-light-black-rgb);
-    border-radius: 5px;
+    background-color: var(--color-slider-dragger-bg);
+    border-color: var(--color-slider-dragger-border);
+    border-radius: var(--radius-m);
     width: 18px;
     height: 18px;
 }
 .unity-base-slider .unity-base-slider__tracker:hover:enabled{
-    background-color: var(--color-lighter-blue-rgb);
+    background-color: var(--color-slider-tracker-bg-hover);
+    cursor: pointer;
 }
 
-.unity-scroller__low-button, .unity-scroller__high-button {
-    background-color: var(--color-middle-blue-rgb);
+.unity-scroller__low-button, 
+.unity-scroller__high-button {
+    background-color: var(--color-accent);
     border-radius: 30%;
 }
 
-.unity-scroller__low-button:hover, .unity-scroller__high-button:hover {
-    -unity-background-image-tint-color: var(--color-middle-blue-rgb);
+.unity-scroller__low-button:hover, 
+.unity-scroller__high-button:hover {
+    -unity-background-image-tint-color: var(--color-accent);
 }

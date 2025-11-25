@@ -1,36 +1,33 @@
 .tab-content {
-    margin-top: 0;
-    margin-bottom: 0;
-    background-color: var(--color-dark-grey-rgb);
-    border-radius: 26px;
+    margin-top: var(--space-none);
+    margin-bottom: var(--space-none);
+    background-color: var(--color-button-bg);
+    border-radius: var(--radius-l);
 }
 
 .tab-bar {
     flex-direction: row;
-    background-color: var(--color-dark-grey-rgb);
-    border-radius: 20px;
+    background-color: var(--color-button-bg);
+    border-radius: var(--radius-l);
     width: auto;
-    padding: 3px;
-    margin-top: 20px;
-    margin-bottom: 10px;
+    padding: var(--space-2xs);
+    margin-top: var(--space-m);
+    margin-bottom: var(--space-m);
     font-size: var(--font-size-buttons);
 }
 
 .tab-bar-item {
-    background-color: var(--color-darker-grey-rgb);
-    color: var(--color-white-rgb);
-    border-radius: 20px;
-    border-color: var(--color-dark-grey-rgb);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-l);
+    border-color: var(--color-border);
 }
 
 .tab-bar-item:hover:enabled {
-    background-color: var(--color-grey-rgb);
+    background-color: var(--color-button-bg-hover);
 }
 
-.tab-bar-item.selected {
-    background-color: var(--color-darker-blue-rgb);
-}
-
+.tab-bar-item.selected,
 .tab-bar-item.selected:hover:enabled {
-    background-color: var(--color-darker-blue-rgb);
+    background-color: var(--color-button-bg-selected);
 }

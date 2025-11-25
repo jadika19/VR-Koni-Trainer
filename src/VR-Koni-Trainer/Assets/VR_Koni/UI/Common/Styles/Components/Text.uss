@@ -1,19 +1,21 @@
 .unity-text-element {
-    color: var(--color-white-rgb);
-    -unity-font: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Regular.ttf");
-    -unity-font-style: normal;
+    color: var(--color-text-primary);
+    -unity-font: var(--font-family-base);
+    -unity-font-style: var(--font-weight-regular);
+    font-size: var(--font-size-m);
 }
 
 .title {
-    -unity-font-style: bold;
-    font-size: var(--font-size-title);
+    -unity-font: var(--font-family-title);
+    -unity-font-style: var(--font-weight-bold);
+    font-size: var(--font-size-2xl);
 }
 
 .sub-title {
-    -unity-font-style: bold;
-    font-size: var(--font-size-sub-title);
+    -unity-font-style: var(--font-weight-bold);
+    font-size: var(--font-size-xl);
 }
 
-Label{
-    font-size: 20px;
+Label {
+    font-size: var(--font-size-m);
 }
