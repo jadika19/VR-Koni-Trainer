@@ -2,9 +2,9 @@
     width: 600px;
     height: 300px;
     align-self: center;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    border-radius: 15px;
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
+    border-radius: var(--radius-l);
 }
 
 .video-image {
@@ -17,5 +17,5 @@
     flex-shrink: 1;
     flex-grow: 0;
     object-fit: cover;
-    border-radius: 26px;
+    border-radius: var(--radius-l);
 }

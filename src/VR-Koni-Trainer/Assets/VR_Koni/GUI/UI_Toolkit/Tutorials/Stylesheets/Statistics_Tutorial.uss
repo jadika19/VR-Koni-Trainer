@@ -1,6 +1,6 @@
 .statisticstutorial__lesson1{
     display: none;
-    padding-top: 30px;
+    padding-top: var(--space-xl);
     flex-grow: 1;
     width: 100%;
 }
@@ -9,7 +9,7 @@
     flex-grow: 0; 
     flex-shrink: 0; 
     width: auto;
-    padding: 30px;
+    padding: var(--space-xl);
     display: none;
 }
 

@@ -1,7 +1,7 @@
-.subview{
+.subview {
     display: none;
 }
 
-.subview-debug{
+.subview-debug {
     display: flex;
 }

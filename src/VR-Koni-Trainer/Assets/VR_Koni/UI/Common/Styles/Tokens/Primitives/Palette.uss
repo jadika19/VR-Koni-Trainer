@@ -1,0 +1,36 @@
+:root {
+    /* neutrals */
+    --neutral-0-rgb:   rgb(255,255,255);
+    --neutral-50-rgb:  rgb(245,245,245);
+    --neutral-100-rgb: rgb(201,201,201);
+    --neutral-200-rgb: rgb(140,140,140);
+    --neutral-300-rgb: rgb(102,102,102);
+    --neutral-400-rgb: rgb(82,82,82);
+    --neutral-500-rgb: rgb(48,48,48);
+    --neutral-600-rgb: rgb(38,38,38);
+    --neutral-700-rgb: rgb(30,30,30);
+    --neutral-900-rgb: rgb(0,0,0);
+
+    /* blues */
+    --blue-700-rgb:  rgb(16,70,161);
+    --blue-600-rgb:  rgb(16,101,180);
+    --blue-500-rgb:  rgb(0,122,255);
+    --blue-400-rgb:  rgb(22,141,254);
+    --blue-300-rgb:  rgb(0,158,255);
+    --blue-200-rgb:  rgb(100,180,255);
+
+    /* reds */
+    --red-600-rgb:   rgb(211,47,47);
+    --red-500-rgb:   rgb(255,0,0);
+    
+    /* oranges */
+    --orange-600-rgb: rgb(179,89,26);
+    --orange-500-rgb: rgb(191,96,29);
+    --orange-400-rgb: rgb(238,120,36);
+
+    /* alphas */
+    --white-60: rgba(255,255,255,0.6);
+    --white-80: rgba(255,255,255,0.8);
+    --black-36: rgba(0,0,0,0.36);
+    --black-76: rgba(0,0,0,0.76);
+}

@@ -6,7 +6,7 @@
     position: relative;
     flex-direction: column;
     overflow: visible;
-    font-size: var(--font-size-login);
+    font-size: var(--font-size-m);
 }
 
 .dsgvo-container {
@@ -23,26 +23,27 @@
 }
 
 .dsgvo-toggle {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    border-width: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-s);
+    border-width: var(--border-width-l);
     border-bottom-color: transparent;
     justify-content: center;
     align-items: center;
     transition: background-color 0.2s, border-color 0.2s;
+    flex-direction: column;
 }
 
 .dsgvo-toggle:checked {
-    border-color: var(--color-dark-blue-rgb);
+    border-color: var(--color-button-bg-selected);
 }
 
 .dsgvo-toggle:hover {
-    border-color: var(--color-middle-blue-rgb);
+    border-color: var(--color-button-primary-bg-hover);
 }
 
 .dsgvo-toggle-error-state {
-    border-color: var(--color-red-rgb);
+    border-color: var(--color-danger);
 }
 
 .icon {
@@ -50,13 +51,13 @@
     background-position: center;
     width: 30px;
     height: 30px;
-    margin: 0;
-    padding: 0;
+    margin: var(--space-none);
+    padding: var(--space-none);
     position: absolute;
     left: 90%;
     top: +47px;
-    background-color: var(--color-black-rgba);
-    border-width: 0;
+    background-color: transparent;
+    border-width: var(--border-width-none);
 }
 
 .eye-icon {
@@ -68,7 +69,7 @@
 }
 
 #ErrorLabel {
-    color: var(--color-red-rgb); 
+    color: var(--color-danger); 
 }
 
 .privacy-policy-scrollview {
@@ -76,10 +77,10 @@
     height: 530px;
     flex-shrink: 0;
     flex-grow: 0;
-    border-width: 1px;
-    border-color: var(--color-dark-blue-rgb);
-    border-radius: 10px;
-    padding: 10px;
+    border-width: var(--border-width-s);
+    border-color: var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-s);
 }
 
 .privacy-policy-text {
@@ -88,19 +89,19 @@
 }
 .button-hint {
     align-self: center;
-    color: var(--color-lighter-grey-rgb);
-    padding-left: 2px;
+    color: var(--color-text-secondary);
+    padding-left: var(--space-2xs);
 }
 #GoBackToRegisterScreenLabel {
-    color: var(--color-baby-blue-rgb);
+    color: var(--color-accent);
     height: 25px;
     width: 74px;
-    font-size: 24px;
+    font-size: var(--font-size-m);
 }
 
 #ShowPrivacyPolicyLabel {
-    color: var(--color-baby-blue-rgb);
-    margin-bottom: 20px;
+    color: var(--color-accent);
+    margin-bottom: var(--space-l);
 }
 
 
@@ -111,7 +112,7 @@
     justify-content: space-around;
     align-self: auto;
     align-items: center;
-    margin-top: 18px;
+    margin-top: var(--space-m);
 }
 
 .login_register__bottomcontainer__label {
@@ -121,7 +122,7 @@
 .login_register__bottomcontainer__link{
     height: 27px;
     width: 100px;
-    color: var(--color-baby-blue-rgb);
+    color: var(--color-accent);
 }
 
 /* ===== Login Register Screen ===== */
@@ -139,20 +140,17 @@
     background-image: url('../../../Common/Art/icon_close.png');
     width: 59px;
     height: 60px;
-    margin: 20px;
-    background-color: var(--color-black-rgb);
-    border-top-width: 0;
-    border-right-width: 0;
-    border-bottom-width: 0;
-    border-left-width: 0;
+    margin: var(--space-l);
+    background-color: var(--color-bg);
+    border-width: var(--border-width-none);
 }
 
 .quit-button:hover {
-    -unity-background-image-tint-color: var(--color-white-rgba-trans-1);
+    -unity-background-image-tint-color: var(--color-text-primary);
 }
 
 .quit-button:active {
-    -unity-background-image-tint-color: var(--color-white-rgba-trans-06);
+    -unity-background-image-tint-color: var(--color-text-secondary);
 }
 
 #MainPanelHeader {
@@ -180,16 +178,16 @@
     background-image: url('../Art/uni_wuerzuburg_logo_1.png'); 
     width: 266px; 
     height: 109px;
-    margin-bottom: 10px; 
-    margin-top: 10px;
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
 }
 
 #HeaderImageWuerzburg2 {
     background-image: url('../Art/uni_wuerzuburg_logo_2.png'); 
     width: 230px; 
-    height: 110px; 
-    margin-top: 10px;
-    margin-bottom: 10px;
+    height: 110px;
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
 }
 
 #HeaderContainerRight {
@@ -224,14 +222,14 @@
 }
 
 #ProgramTitlePrefix{
-    color: var(--color-dark-blue-rgb);
-    font-size: 30px;
+    color: var(--color-accent);
+    font-size: var(--font-size-l);
     height: 61px;
     width: 88px;
 }
 
 #ProgramTitleName{
-    font-size: 30px;
+    font-size: var(--font-size-l);
     height: 61px;
     width: 186px;
 }
@@ -244,18 +242,18 @@
 }
 
 #LoginView {
-    margin-top: 13px;
+    margin-top: var(--space-m);
 }
 /* ===== Login View ===== */
 
 .main-content-text-field {
     flex-direction: column;
-    font-size: var(--font-size-login);
+    font-size: var(--font-size-m);
 }
 
 #LoginButton {
-    margin-bottom: 30px;
-    margin-top: 20px;
+    margin-bottom: var(--space-xl);
+    margin-top: var(--space-m);
 }
 
 

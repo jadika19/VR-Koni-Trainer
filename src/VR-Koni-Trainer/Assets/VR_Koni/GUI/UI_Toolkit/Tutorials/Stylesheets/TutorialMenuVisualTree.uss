@@ -8,35 +8,27 @@
     flex-grow: 1;
     flex-direction: row;
     justify-content: center;
-    border-bottom-width: 1px; 
-    border-bottom-color: var(--color-white-rgb);
-    border-top-width: 0;
-    border-right-width: 0;
-    border-left-width: 0;
-    background-color: var(--color-black-rgba);
-    border-left-color: var(--color-white-rgb);
-    border-right-color: var(--color-white-rgb);
-    border-top-color: var(--color-white-rgb);
+    border-width: var(--border-width-none);
+    border-bottom-width: var(--border-witdh-s);
+    border-bottom-color: var(--color-border);
+    background-color: var(--color-bg);
     align-self: auto;
     align-items: center;
 }
 
 .navtree__navbar__body {
     flex-grow: 6; 
-    margin-top: 10px;
+    margin-top: var(--space-xs);
 }
 
 .navtree__navbar__body__title {
-    color: var(--color-white-rgb); 
-    -unity-font-style: bold;
-    font-size: 20px;
+    color: var(--color-text-primary); 
+    -unity-font-style: var(--font-weight-bold);
+    font-size: var(--font-size-l);
 }
 
 .navtree__navbar__body__startbutton {
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 1px; 
-    border-left-width: 1px;
+    border-width: var(--border-witdh-s);
 }
 
 .navtree__navbar__body__statbutton {

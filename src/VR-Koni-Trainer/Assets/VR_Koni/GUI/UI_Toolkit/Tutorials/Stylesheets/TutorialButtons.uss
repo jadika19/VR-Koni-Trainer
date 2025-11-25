@@ -1,45 +1,41 @@
 .button-navbar {
-    border-radius: 14px;
-    background-color: var(--color-darker-grey-rgb);
-    color: var(--color-white-rgb);
-    border-width: 1px;
-    border-color: var(--color-darker-grey-rgb);
-    font-size: 18px;
-    -unity-font-style: bold;
-    margin: 10px;
+    border-radius: var(--radius-l);
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    border-width: var(--border-s);
+    border-color: var(--color-button-border);
+    font-size: var(--font-size-s);
+    -unity-font-style: var(--font-weight-bold);
+    margin: var(--space-s);
 }
 
 .button-navbar:hover:enabled {
-    background-color: var(--color-grey-rgb);
+    background-color: var(--color-button-bg-hover);
 }
 
 .button-navbar:active {
-    background-color: var(--color-light-grey-rgb);
+    background-color: var(--color-button-bg-active);
 }
 
-.selected{
-    background-color: var(--color-darker-blue-rgb);
-    color: white;
-}
-
-.selected:hover:enabled {
-    background-color: var(--color-darker-blue-rgb);
-    color: white;
+.selected,
+.selected:hover:enabled{
+    background-color: var(--color-button-bg-selected);
+    color: var(--color-button-text-selected);
 }
 
 .button-bottombar {
-    background-color: var(--color-darker-grey-rgb);
-    color: var(--color-white-rgb);
-    font-size: var(--font-size-buttons);
-    border-radius: 6px;
-    border-color: var(--color-darker-grey-rgb);
-    padding: 10px;
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    font-size: var(--font-size-s);
+    border-radius: var(--radius-m);
+    border-color: var(--color-button-border);
+    padding: var(--space-xs);
 }
 
 .button-bottombar:hover:enabled {
-    background-color: var(--color-grey-rgb);
+    background-color: var(--color-button-bg-hover);
 }
 
 .button-bottombar:active {
-    background-color: var(--color-light-grey-rgb);
+    background-color: var(--color-button-bg-active);
 }

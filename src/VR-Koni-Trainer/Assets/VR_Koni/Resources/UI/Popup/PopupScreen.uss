@@ -1,7 +1,7 @@
 .popup-container {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: var(--space-none);
+    left: var(--space-none);
     height: 100%;
     width: 100%;
     display: flex;
@@ -11,8 +11,8 @@
 
 .overlay {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: var(--space-none);
+    left: var(--space-none);
     height: 100%;
     width: 100%;
     background-color: var(--color-black-rgba-trans-076);
@@ -26,19 +26,19 @@
     height: 400px;
     display: flex;
     flex-direction: column;
-    padding: 30px;
-    background-color: var(--color-light-black-rgb);
-    border-width: 0;
-    border-radius: 26px;
+    padding: var(--space-xl);
+    background-color: var(---color-surface);
+    border-width: var(--space-none);
+    border-radius: var(--radius-l);
 }
 
 .header {
-    margin-bottom: 40px;
+    margin-bottom: var(--space-2xl);
 }
 
 .description {
     flex-grow: 1;
-    font-size: 20px;
+    font-size: var(--font-size-m);
 }
 
 .row {

@@ -1,0 +1,30 @@
+:root {
+    /* base unit */
+    --space-unit: 4px;
+
+    /* spacing scale (based on multiples of 4) */
+    --space-none: 0px;
+    --space-2xs:  4px;  /* base x 1 */
+    --space-xs:   8px;  /* base x 2 */
+    --space-s:    12px; /* base x 3 */
+    --space-m:    16px; /* base x 4 */
+    --space-l:    24px; /* base x 6 */
+    --space-xl:   32px; /* base x 8 */
+    --space-2xl:  40px; /* base x 10 */
+    --space-3xl:  48px; /* base x 12 */
+
+
+    /* border radius scale */
+    --radius-none: 0px;
+    --radius-s:    4px;
+    --radius-m:    8px;
+    --radius-l:    12px;
+    --radius-xl:   16px;
+    --radius-round: 9999px;
+    
+    /* border thickness */
+    --border-width-none: 0px;
+    --border-width-s: 1px;
+    --border-width-m: 2px;
+    --border-width-l: 3px;
+}

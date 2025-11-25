@@ -1,6 +1,6 @@
 .content-container {
     height: auto;
-    padding: 20px;
+    padding: var(--space-l);
     align-self: stretch;
 }
 
@@ -10,8 +10,8 @@
 
 .lesson__title {
     width: 175px;
-    font-size: 24px;
-    -unity-font-style: bold;
+    font-size: var(--font-size-l);
+    -unity-font-style: var(--font-weight-bold);
 }
 
 
@@ -43,8 +43,8 @@
     flex-grow: 0;
     flex-shrink: 0;
     height: 10%;
-    padding: 10px;
-    border-radius: 12px;
+    padding: var(--space-s);
+    border-radius: var(--radius-l);
 }
 .lesson__bottom-panel__prev {
     display: none;
@@ -60,11 +60,8 @@
     flex-grow: 0;
     flex-shrink: 0;
     height: 10%;
-    border-bottom-color: var(--color-white-rgb);
-    border-top-width: 1px;
-    border-right-width: 1px;
-    border-bottom-width: 1px;
-    border-left-width: 1px;
+    border-bottom-color: var(--color-border);
+    border-width: var(--border-width-s);
 }
 
 
@@ -152,5 +149,5 @@
     flex-grow: 1;
     width: 100%;
     height: 100%;
-    padding: 10px
+    padding: var(--space-s);
 }

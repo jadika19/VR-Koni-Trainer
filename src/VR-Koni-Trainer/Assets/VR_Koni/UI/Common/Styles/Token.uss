@@ -1,3 +1,9 @@
+
+/* IMPORTANT   IMPORTANT   IMPORTANT
+// THE TOKEN.USS IS DEPRECATED. PLEASE USE THE VARIABLES UNDER "TOKENS/" INSTEAD. 
+// SEE THE DOCUMENTATION https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/-/wikis/home/Design/Design-System
+*/
+
 :root{
     /* shades of black and white */
     --color-black-rgb: rgb(0,0,0);

@@ -1,29 +1,29 @@
 .panel-background {
-    background-color: rgb(0, 0, 0);
-    border-radius: 26px;
-    padding: 20px;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-l);
 }
 
 .sub-panel {
-    background-color: rgb(31, 31, 31);
+    background-color: var(--color-surface);
 }
 
 .main-panel {
     height: 675px;
     width: 900px;
-    padding: 20px;
-    background-color: rgb(0, 0, 0);
-    border-radius: 26px;
-    color: rgb(255, 255, 255);
+    padding: var(--space-l);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    color: var(--color-text-primary)
 }
 
 .side-panel {
     height: 675px;
     width: 308px;
-    margin-left: 20px;
-    padding: 10px;
-    background-color: rgb(0, 0, 0);
-    border-radius: 26px;
+    margin-left: var(--space-l);
+    padding: var(--space-s);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-xl);
 }
 
 .side-panel__part1 {
@@ -45,11 +45,9 @@
     color: var(--color-white-rgb);
 }
 
-
-
 .bottom-panel {
     flex-shrink: 0;
-    background-color: var(--color-black-rgb);
+    background-color: var(--color-bg);
     border-radius: 26px;
     flex-direction: row;
     justify-content: space-between;
