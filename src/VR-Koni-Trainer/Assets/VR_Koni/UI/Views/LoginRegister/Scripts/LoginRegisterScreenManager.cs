@@ -4,6 +4,8 @@ using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Dsgvo.Scripts;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts;
+using VR_Koni.Localization;
+using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.LoginRegister.Scripts
 {
@@ -23,6 +25,10 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
             dsgvoView.SetupVisualElements(rootElement.Q("DsgvoView"));
             quitButton = rootElement.Q<Button>("QuitButton");
             quitButton.focusable = false;
+            if (DataManager.Instance?.CurrentUser == null)
+            {
+                LocalizationUtility.ApplySystemLocale();
+            }
             SwitchToLoginView();
         }
 

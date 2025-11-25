@@ -6,8 +6,10 @@ using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
+using VR_Koni.Localization;
 using VR_Koni.UI.Common.Scripts.Popup;
 using VR_Koni.UI.Views.MainMenu.Scripts;
+using VR_Koni.UserData;
 
 namespace VR_Koni
 {
@@ -29,6 +31,8 @@ namespace VR_Koni
 
         public static void SwitchToLoginRegister()
         {
+            DataManager.Instance?.LogOutCurrentUser();
+            LocalizationUtility.ApplySystemLocale();
             Destroy(GameObject.Find("PlayerVariant")); // Remove duplicate PlayerVariant
             instance.StartCoroutine(SceneHelper.LoadScene("UI_LoginRegister", LoadSceneMode.Single));
         }

@@ -6,6 +6,7 @@ using Mono.Data.Sqlite;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using VR_Koni.Localization;
 
 namespace VR_Koni.UserData
 {
@@ -70,11 +71,12 @@ namespace VR_Koni.UserData
 
                 using (IDbCommand cmd = con.CreateCommand()) {
                     cmd.CommandText = @"
-                        INSERT INTO user_preferences (username)
-                        VALUES (@username);";
+                        INSERT INTO user_preferences (username, language)
+                        VALUES (@username, @language);";
                     AddParams(cmd, new Dictionary<string, object>
                     {
-                        ["@username"] = username
+                        ["@username"] = username,
+                        ["@language"] = LocalizationUtility.GetLocaleCode()
                     });
                     cmd.ExecuteNonQuery();
                 }
@@ -184,9 +186,20 @@ namespace VR_Koni.UserData
         
         
         private void UpdatePreferencesInGame(UserPreferences preferences) {
-            Locale currentLocale = Locale.CreateLocale(preferences.PreferredLanguage);
-            LocalizationSettings.SelectedLocale = currentLocale;
+            if (string.IsNullOrWhiteSpace(preferences.PreferredLanguage))
+            {
+                preferences.PreferredLanguage = LocalizationUtility.GetSystemLocaleCode();
+            }
+
+            Locale currentLocale = LocalizationSettings.AvailableLocales?.GetLocale(preferences.PreferredLanguage)
+                                   ?? Locale.CreateLocale(preferences.PreferredLanguage);
+            LocalizationUtility.ApplyLocale(currentLocale);
             AudioListener.volume = (float)preferences.PreferredVolume;
+        }
+
+        public void LogOutCurrentUser()
+        {
+            CurrentUser = null;
         }
         
         
