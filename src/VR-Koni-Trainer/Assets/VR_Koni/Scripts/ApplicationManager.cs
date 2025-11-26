@@ -54,9 +54,7 @@ namespace VR_Koni
         {
             isLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
-            Debug.Log("ApplicationManager: Switching to VR Waiting Room");
             SwitchToVRWaitingRoom();
-            Debug.Log("ApplicationManager: Invoking OnLoginStateChanged");
             OnLoginStateChanged?.Invoke(true);
         }
 
@@ -79,10 +77,7 @@ namespace VR_Koni
         {
             if (SceneManager.GetSceneByName("VR_WaitingRoom").isLoaded == false)
             {
-                //Destroy(GameObject.Find("PlayerVariant")); // Remove duplicate PlayerVariant
-                Debug.Log("ApplicationManager: Loading VR_WaitingRoom scene");
                 instance.StartCoroutine( SceneHelper.LoadScene("VR_WaitingRoom", mode: LoadSceneMode.Single));
-                Debug.Log("ApplicationManager: VR_WaitingRoom scene loaded");
             }
         }
         

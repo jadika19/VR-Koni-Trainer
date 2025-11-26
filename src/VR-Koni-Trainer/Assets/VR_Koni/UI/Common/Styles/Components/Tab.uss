@@ -1,43 +1,39 @@
 /* TabSubView.uss */
 .unity-tab {
-    padding-top: 10px;
+    padding-top: var(--space-s);
 }
 
 /* Tab-Header wie .button */
 .unity-tab__header {
     background-color: transparent;
-    color: var(--color-white-rgb);
-    border-color: var(--color-darker-grey-rgb);
-    padding: 7px;
+    color: var(--color-button-text);
+    border-color: var(--color-button-bg);
+    padding: var(--space-xs) var(--space-s);
     flex-grow: initial;
     justify-content: center;
     align-items: center;
+    border-bottom-width: var(--border-width-xl);
 }
 
 /* Label im Tab wie .button > .unity-label */
 .unity-tab__header-label {
     height: auto;
-    font-size: var(--font-size-tab-label);
+    font-size: var(--font-size-m);
+    -unity-font-weight: var(--font-weight-bold);
+    -unity-font-definition: var(--font-family-bold);
     -unity-text-align: middle-center;
     align-self: center;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
 
 /* Hover wie .button:hover:enabled */
 .unity-tab__header:hover {
-    border-bottom-color: var(--color-baby-blue-rgb);
-    border-bottom-width: 4px;
+    border-bottom-color: var(--color-button-bg-hover);
 }
 
 /* Ausgewählter Tab wie .selected */
 .unity-tab__header:checked {
-    border-bottom-color: var(--color-darker-blue-rgb);
-    border-bottom-width: 4px;
-}
-
-/* Hover auf ausgewähltem Tab wie .selected:hover */
-.unity-tab__header:checked:hover {
-    border-bottom-color: var(--color-middle-blue-rgb);
-    border-bottom-width: 4px;
+    border-bottom-color: var(--color-button-bg-selected);
 }
 
 /* Disabled wie .disabled */

@@ -1,7 +1,7 @@
 :root {
     /* font family */
-    --font-family-base: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Regular.ttf");
-    --font-family-title: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Bold.ttf");
+    --font-family-medium: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Regular.ttf");
+    --font-family-bold: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Bold.ttf");
     
     /* font size */
     --font-size-xs: 16px;  /* sehr klein – Labels */
