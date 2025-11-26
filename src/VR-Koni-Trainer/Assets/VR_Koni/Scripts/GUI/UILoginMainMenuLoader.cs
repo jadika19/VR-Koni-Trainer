@@ -22,8 +22,6 @@ namespace VR_Koni
 
         private void ChangeUIDocument(bool isLoggedIn)
         {
-            Debug.Log("UIDocumentManager: Changing UI Document based on login state: " + isLoggedIn);
-        
             if(currentUI != null)
             {
                 currentUI.SetActive(false);

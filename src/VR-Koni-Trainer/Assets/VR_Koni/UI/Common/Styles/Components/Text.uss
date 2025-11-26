@@ -1,12 +1,14 @@
 .unity-text-element {
     color: var(--color-text-primary);
-    -unity-font: var(--font-family-base);
-    -unity-font-style: var(--font-weight-regular);
+    -unity-font: var(--font-family-medium);
+    -unity-font-definition: var(--font-family-medium);
+    -unity-font-style: var(--font-weight-medium);
     font-size: var(--font-size-m);
 }
 
 .title {
-    -unity-font: var(--font-family-title);
+    -unity-font: var(--font-family-bold);
+    -unity-font-definition: var(--font-family-bold);
     -unity-font-style: var(--font-weight-bold);
     font-size: var(--font-size-2xl);
 }
