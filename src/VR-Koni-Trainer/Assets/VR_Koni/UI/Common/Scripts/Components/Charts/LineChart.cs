@@ -37,10 +37,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
         public void AddData(List<Vector2> points, string legend, Color color)
         {
             if (points == null || points.Count == 0)
-            {
-                Debug.LogWarning("Points list is null or empty.");
                 return;
-            }
 
             if (legend != "")
             {
@@ -76,28 +73,48 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
         /// <param name="context">needed for paint and geometry (rect)</param>
         private void DrawLineChart(MeshGenerationContext context)
         {
-            if (dataSets.Count == 0) return;
+            if (dataSets == null || dataSets.Count == 0 || dataSets.All(data => data.Points == null || !data.Points.Any()))
+            {
+                Debug.LogWarning("No data points available. Drawing only axes.");
+                chartGeometry.RangeX.Min = 0;
+                chartGeometry.RangeX.Max = 10;
+                chartGeometry.RangeY.Min = 0;
+                chartGeometry.RangeY.Max = 10;
+
+                if (Canvas.resolvedStyle != null)
+                {
+                    float width = Canvas.resolvedStyle.width;
+                    float height = Canvas.resolvedStyle.height;
+                    int markerSpaceVertical = MARKER_LENGTH + 2 * PADDING_LABEL_AXIS + 2 * markerFontSize;
+                    int markerSpaceHorizontal = MARKER_LENGTH + 2 * markerFontSize + PADDING_LABEL_AXIS;
+                    chartGeometry.Height = (int)height - markerSpaceVertical - 2 * markerFontSize;
+                    chartGeometry.Width = (int)width - markerSpaceHorizontal - 2 * markerFontSize;
+                    (chartGeometry.FirstMarkerX, chartGeometry.ScaleX) = CalcUnits(chartGeometry.RangeX, chartGeometry.Width);
+                    (chartGeometry.FirstMarkerY, chartGeometry.ScaleY) = CalcUnits(chartGeometry.RangeY, chartGeometry.Height);
+                    chartGeometry.Origin = new Vector2(-chartGeometry.ScaleX * chartGeometry.RangeX.Min + markerSpaceHorizontal,
+                                                       chartGeometry.ScaleY * chartGeometry.RangeY.Min + chartGeometry.Height + markerFontSize);
+                }
+
+                DrawAxes(context);
+                if (ShowAxisMarker)
+                    DrawMarkers(context);
+                return;
+            }
+
             CalcAxesRanges();
-            // The contentRect changes after the binding and somehow the sizes get mixed up, hence the following workaround
+
             if (Canvas.resolvedStyle != null)
             {
                 float width = Canvas.resolvedStyle.width;
                 float height = Canvas.resolvedStyle.height;
-                int markerSpaceVertical =
-                    MARKER_LENGTH + 2 * PADDING_LABEL_AXIS +
-                    2 * markerFontSize; // 2 * markerFontSize one for the marker itself, one for the x-axis label 
+                int markerSpaceVertical = MARKER_LENGTH + 2 * PADDING_LABEL_AXIS + 2 * markerFontSize;
                 int markerSpaceHorizontal = MARKER_LENGTH + 2 * markerFontSize + PADDING_LABEL_AXIS;
-                chartGeometry.Height = (int)height - markerSpaceVertical- 2 * markerFontSize; //to have space for the last marker 
-                chartGeometry.Width =
-                    (int)width - markerSpaceHorizontal - 2 * markerFontSize; //to have space for the last marker 
-                (chartGeometry.FirstMarkerX, chartGeometry.ScaleX) =
-                    CalcUnits(chartGeometry.RangeX, chartGeometry.Width);
-                (chartGeometry.FirstMarkerY, chartGeometry.ScaleY) =
-                    CalcUnits(chartGeometry.RangeY, chartGeometry.Height);
-                chartGeometry.Origin =
-                    new
-                        Vector2(-chartGeometry.ScaleX * chartGeometry.RangeX.Min + markerSpaceHorizontal,
-                                chartGeometry.ScaleY * chartGeometry.RangeY.Min + chartGeometry.Height + markerFontSize);
+                chartGeometry.Height = (int)height - markerSpaceVertical - 2 * markerFontSize;
+                chartGeometry.Width = (int)width - markerSpaceHorizontal - 2 * markerFontSize;
+                (chartGeometry.FirstMarkerX, chartGeometry.ScaleX) = CalcUnits(chartGeometry.RangeX, chartGeometry.Width);
+                (chartGeometry.FirstMarkerY, chartGeometry.ScaleY) = CalcUnits(chartGeometry.RangeY, chartGeometry.Height);
+                chartGeometry.Origin = new Vector2(-chartGeometry.ScaleX * chartGeometry.RangeX.Min + markerSpaceHorizontal,
+                                                   chartGeometry.ScaleY * chartGeometry.RangeY.Min + chartGeometry.Height + markerFontSize);
             }
 
             DrawAxes(context);
