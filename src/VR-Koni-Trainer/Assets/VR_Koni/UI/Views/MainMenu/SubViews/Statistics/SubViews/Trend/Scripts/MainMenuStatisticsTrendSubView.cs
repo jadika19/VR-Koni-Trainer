@@ -233,9 +233,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
         public void LoadTrendCharts(List<Surgery> surgeries)
         {
-            if (surgeries == null || surgeries.Count == 0)
-                return;
-
             depthSubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
             deviationSubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
             velocitySubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());

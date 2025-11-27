@@ -39,12 +39,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews
             //reset graph
             lineChart.ResetChart();
         }
-
-       
         
        public void DisplaySelectedSurgeries(Surgery[] surgeries)
        { 
            ResetViewSelections();
+
+           if (surgeries == null || surgeries.Length == 0)
+           {
+               lineChart.AddData(new List<Vector2>(), "", ChartColors.Magenta);
+               return;
+           }
 
            int index = 0;
            foreach (Surgery surgery in surgeries)
