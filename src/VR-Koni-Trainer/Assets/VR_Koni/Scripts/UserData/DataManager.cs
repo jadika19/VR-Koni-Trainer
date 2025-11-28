@@ -30,8 +30,6 @@ namespace VR_Koni.UserData
                         Debug.LogWarning($"Folder {surgeryDataPath} did not exist. Previous Surgeries might be partially unavailable");
                         Directory.CreateDirectory(surgeryDataPath);
                     }
-
-                    instance.LoadAdminOperationSettings();
                 }
                 return instance;
             }
@@ -41,8 +39,6 @@ namespace VR_Koni.UserData
         public const string DEBUG_USER_NAME = "debug";
         private static readonly string dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
         private static readonly string surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
-
-        public AdminOperationSettings AdminSettings { get; private set; }
 
         private DataManager() { }
         
@@ -58,37 +54,6 @@ namespace VR_Koni.UserData
             command.CommandText = query;
             IDataReader dataReader = command.ExecuteReader();
             return dataReader;
-        }
-
-        private void LoadAdminOperationSettings()
-        {
-            using IDbConnection con = OpenConnection();
-            using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = AdminOperationSettings.SQLSelectByIdQuery();
-
-            AddParams(cmd, new Dictionary<string, object> {
-                ["@id"] = AdminOperationSettings.SINGLETON_ID
-            });
-
-            using IDataReader reader = cmd.ExecuteReader();
-            if (reader.Read()) {
-                AdminSettings = new AdminOperationSettings(reader);
-            } else {
-                Debug.LogError("admin_operation_settings is missing!");
-                AdminSettings = new AdminOperationSettings(); // fallback
-            }
-        }
-
-        public void SaveAdminOperationSettings()
-        {
-            if (AdminSettings == null) return;
-
-            using IDbConnection con = OpenConnection();
-            using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = AdminOperationSettings.SQLUpdateQuery();
-
-            AddParams(cmd, AdminSettings.GetSqlParameters());
-            cmd.ExecuteNonQuery();
         }
 
         public bool CreateUser(string username, string password) {

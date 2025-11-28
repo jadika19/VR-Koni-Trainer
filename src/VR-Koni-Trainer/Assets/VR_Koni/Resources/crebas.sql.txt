@@ -1,4 +1,3 @@
--- database: :memory:
 -- Note: Comments start with '--'
 
 -- Enable Foreign Key Support
@@ -7,12 +6,7 @@ PRAGMA FOREIGN_KEYS = ON;
 -- Drop Tables
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS surgery;
-DROP TABLE IF EXISTS user_operation_settings;
-DROP TABLE IF EXISTS admin_operation_settings;
 
--- ==========================================
--- User
--- ==========================================
 CREATE TABLE IF NOT EXISTS user (
     username            VARCHAR(256)    PRIMARY KEY,
     password            VARCHAR(256)    NOT NULL,
@@ -20,9 +14,7 @@ CREATE TABLE IF NOT EXISTS user (
     tutorial_progress   Integer         DEFAULT 0 
 );
 
--- ==========================================
--- User Preferences
--- ==========================================
+-- Create Table User Preferences
 CREATE TABLE IF NOT EXISTS user_preferences (
     username    VARCHAR(256)    PRIMARY KEY, 
     language    VARCHAR(50)     DEFAULT 'en', 
@@ -35,9 +27,6 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
--- ==========================================
--- Surgery
--- ==========================================
 CREATE TABLE IF NOT EXISTS surgery (
     id                  INTEGER         PRIMARY KEY AUTOINCREMENT,
     username            VARCHAR(256)    NOT NULL,
@@ -55,52 +44,11 @@ CREATE TABLE IF NOT EXISTS surgery (
     CONSTRAINT fk_user  FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
--- ==========================================
--- User Operation Settings
--- ==========================================
-CREATE TABLE IF NOT EXISTS user_operation_settings (
-    username                                 VARCHAR(256) PRIMARY KEY,
-    surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
-    tool_too_deep                            BOOLEAN NOT NULL DEFAULT 1,
-    tool_handle_contact_with_donut           BOOLEAN NOT NULL DEFAULT 1,
-    tool_turned_on_inside                    BOOLEAN NOT NULL DEFAULT 1,
-    tool_turned_off_inside                   BOOLEAN NOT NULL DEFAULT 1,
-    tool_dropped_inside                      BOOLEAN NOT NULL DEFAULT 1,
-    tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
-    tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
-    wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
-    CONSTRAINT fk_uops_user
-        FOREIGN KEY (username) REFERENCES user(username) ON DELETE CASCADE
-);
-
--- ==========================================
--- Admin Operation Settings
--- ==========================================
-CREATE TABLE IF NOT EXISTS admin_operation_settings (
-    id INTEGER PRIMARY KEY CHECK (id = 1),
-    tool_too_deep                            BOOLEAN NOT NULL DEFAULT 1,
-    tool_handle_contact_with_donut           BOOLEAN NOT NULL DEFAULT 1,
-    tool_turned_on_inside                    BOOLEAN NOT NULL DEFAULT 1,
-    tool_turned_off_inside                   BOOLEAN NOT NULL DEFAULT 1,
-    tool_dropped_inside                      BOOLEAN NOT NULL DEFAULT 1,
-    tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
-    tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
-    wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
-    surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
-    tool_contact_with_speculum_while_active  BOOLEAN NOT NULL DEFAULT 1
-);
-
-
 -- add admin accounts
 INSERT OR IGNORE INTO user (username, password, privilege)
 VALUES
-    ('Admin', '6dd3d6a0071434d78b62fead97bdaeaac3fc45db90205ce8a5b72870271cbf28', 1),
-    ('a', 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb', 1);
-
-INSERT OR IGNORE INTO admin_operation_settings (id)
-VALUES (1);
+    ('Admin', '6dd3d6a0071434d78b62fead97bdaeaac3fc45db90205ce8a5b72870271cbf28', 1);
     
 INSERT INTO user_preferences (username, language, volume, patient_height, person_height, magnifier_zoom)
 VALUES
-    ('Admin', 'en', 1.0, 0.0, 0.0, 0),
-    ('a', 'en', 1.0, 0.0, 0.0, 0);
+    ('Admin', 'en', 1.0, 0.0, 0.0, 0);

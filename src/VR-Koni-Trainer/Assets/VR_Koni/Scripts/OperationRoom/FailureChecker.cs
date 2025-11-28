@@ -2,10 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
-
 using VR_Koni.GUI;
 using VR_Koni.SDF.Raymarching.Scripts;
-using VR_Koni.UserData;
 
 namespace VR_Koni.OperationRoom
 {
@@ -43,15 +41,6 @@ namespace VR_Koni.OperationRoom
             TOOL_DROPPED_WHILE_ACTIVE = -8,
             WIRE_HIT_WRONG_OBJECT = -9,
             TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE = -10
-        }
-
-        private void AddLoseCriteriaIfEnabled(LoseCriteria criteria)
-        {
-            AdminOperationSettings settings = DataManager.Instance.AdminSettings;
-            if (settings == null || settings.IsLoseCriteriaEnabled(criteria))
-            {
-                gameManager.AddLoseCriteria(criteria);
-            }
         }
 
         public static List<LoseCriteria> ParseLoseCriteria(string input)
@@ -158,7 +147,7 @@ namespace VR_Koni.OperationRoom
 
             float depth = sdfSling.CurrentDepth * -1000f;
             if (depth > maxDepth)
-                AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_TOO_DEEP);
+                gameManager.AddLoseCriteria(LoseCriteria.TOOL_TOO_DEEP);
         }
 
         private void HandleContactTimer()
@@ -167,7 +156,7 @@ namespace VR_Koni.OperationRoom
             contactTimer += Time.fixedDeltaTime;
             if (contactTimer >= maxContactTime)
             {
-                AddLoseCriteriaIfEnabled(LoseCriteria.SURGERY_TOOK_TOO_LONG);
+                gameManager.AddLoseCriteria(LoseCriteria.SURGERY_TOOK_TOO_LONG);
                 contactTimer = maxContactTime;
             }
         }
@@ -178,14 +167,14 @@ namespace VR_Koni.OperationRoom
             if (sdfSling.IsInside)
             {
                 sdfSling.StopRecording();
-                AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_DROPPED_INSIDE);
+                gameManager.AddLoseCriteria(LoseCriteria.TOOL_DROPPED_INSIDE);
                 return;
             }
 
             if (sdfSling.IsRecording)
             {
                 sdfSling.StopRecording();
-                AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE);
+                gameManager.AddLoseCriteria(LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE);
             }
         }
 
@@ -195,12 +184,12 @@ namespace VR_Koni.OperationRoom
             if (isRecording)
             {
                 if (sdfSling.IsInside && depthBuffer < depth)
-                    AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_TURNED_ON_INSIDE);
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_TURNED_ON_INSIDE);
             }
             else
             {
                 if (sdfSling.IsInside && depthBuffer < depth)
-                    AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_TURNED_OFF_INSIDE);
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_TURNED_OFF_INSIDE);
             }
         }
 
@@ -263,7 +252,7 @@ namespace VR_Koni.OperationRoom
                                      ~hitLayers))
                 {
                     if (hit.collider.isTrigger) continue;
-                    AddLoseCriteriaIfEnabled(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
+                    gameManager.AddLoseCriteria(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
                     return;
                 }
 
@@ -271,7 +260,7 @@ namespace VR_Koni.OperationRoom
                 if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask) && sdfSling.IsRecording)
                 {
                     if (hitCylinder.collider.isTrigger) continue;
-                    AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
                     return;
                 }
                 
@@ -279,7 +268,7 @@ namespace VR_Koni.OperationRoom
                 if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask) && sdfSling.IsRecording)
                 {
                     if (hitSpeculum.collider.isTrigger) continue;
-                    AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
+                    gameManager.AddLoseCriteria(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
                     return;
                 }
             }
@@ -293,13 +282,8 @@ namespace VR_Koni.OperationRoom
             foreach (Transform _ in plasticPointTransforms.Where(plasticPoint =>
                                                                      sdfSling.SampleKoni(plasticPoint.position) < 0.0f))
             {
-                AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT);
+                gameManager.AddLoseCriteria(LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT);
             }
-        }
-
-        public static LocalizedString GetLocalizedString(FailureChecker.LoseCriteria fc)
-        {
-            return loseCriteriaDict[fc];
         }
     }
 }
