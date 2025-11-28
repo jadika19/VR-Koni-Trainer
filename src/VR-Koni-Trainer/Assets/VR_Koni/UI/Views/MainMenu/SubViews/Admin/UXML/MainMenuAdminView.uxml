@@ -2,26 +2,25 @@
     
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
     <Style src="../Styles/MainMenuAdminStyle.uss" />
+    <Style src="../../../../../Common/Styles/Components/Tab.uss" />
+    <Style src="../../../../../Common/Styles/Components/Toggle.uss" />
+    
+    <ui:Template name="exportSubView" src="../SubViews/Export/UXML/ExportSubView.uxml" />
     
     <ui:VisualElement name="Content" class="panel-background main-menu-panel">
-        <ui:VisualElement name="ExportStatisticsRow" class="row row1">
-            <ui:VisualElement class="export-info">
-                <ui:Label text="Alle Statistiken exportieren" class="title export-title">
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportTitleText"/>
-                    </Bindings>
-                </ui:Label>
-                <ui:Label text="Alle Statistiken auf den Desktop exportieren" class="export-subtitle">
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportDescriptionText"/>
-                    </Bindings>
-                </ui:Label>
-            </ui:VisualElement>
-            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue title row-button">
+        <ui:TabView>
+            <ui:Tab label="Export">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportButtonLabelText"/>
+                    <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="MainMenuAdminExportTab"/>
                 </Bindings>
-            </ui:Button>
-        </ui:VisualElement>
+                <ui:Instance template="exportSubView" name="MainMenuAdminSubViewExportSubView" />
+            </ui:Tab>
+            <ui:Tab label="failureCriteria">
+                <Bindings>
+                    <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="MainMenuAdminFailureCriteriaTab"/>
+                </Bindings>
+                <VR_Koni.UI.Common.Scripts.Components.ToggleFailureCriteria.ToggleFailureCriteria name="MainMenuAdminSubViewFailureCriteriaSubView"/>
+            </ui:Tab>
+        </ui:TabView>
     </ui:VisualElement>
 </ui:UXML>
