@@ -101,8 +101,20 @@
     background-image: url("../Art/icon_about.png");    
 }
 
+#UserButton {
+    flex-direction: row;
+}
+
 #UserButtonIcon {
     background-image: url("../Art/icon_person.png");
+    margin-right: 10px;
+}
+
+#UserButtonLabel {
+    margin: var(--space-none);
+    padding: var(--space-none);
+    align-self: center;
+    height: auto;
 }
 
 #MainPanel {
