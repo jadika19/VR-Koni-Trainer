@@ -50,7 +50,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Button switchTutorialsViewButton;
         private Button switchAdminViewButton;
         private Button switchAboutViewButton;
-        private Button userNameButton;
+        private Label userNameLabel;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
         
@@ -143,8 +143,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAdminViewButton = rootElement.Q<Button>("AdminButton");
             switchAboutViewButton = rootElement.Q<Button>("AboutButton");
             
-            userNameButton = rootElement.Q<Button>("UserButton");
-            userNameButton.text = DataManager.Instance?.CurrentUser?.Username ?? "<ERROR>";
+            userNameLabel = rootElement.Q<Label>("UserButtonLabel");
+            userNameLabel.text = DataManager.Instance?.CurrentUser?.Username ?? "<ERROR>";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");
