@@ -605,6 +605,16 @@ MonoBehaviour:
     m_Localized: LLETZ Score >8
     m_Metadata:
       m_Items: []
+  - m_Id: 124820652585582592
+    m_Localized: Excel Export
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124820848929341440
+    m_Localized: 'Fehlerkriterien
+
+'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

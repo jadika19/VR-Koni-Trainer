@@ -90,6 +90,17 @@ namespace VR_Koni
             }
         }
 
+        public void RemoveLoseCriteria(FailureChecker.LoseCriteria criteria)
+        {
+            loseCriteria.Remove(criteria);
+            
+        }
+
+        public List<FailureChecker.LoseCriteria> GetLoseCriteria()
+        {
+            return loseCriteria;
+        }
+
         public void RestartOperation()
         {
             rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
