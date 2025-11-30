@@ -1,9 +1,7 @@
-/* TabSubView.uss */
 .unity-tab {
     padding-top: var(--space-s);
 }
 
-/* Tab-Header wie .button */
 .unity-tab__header {
     background-color: transparent;
     color: var(--color-button-text);
@@ -15,38 +13,33 @@
     border-bottom-width: var(--border-width-xl);
 }
 
-/* Label im Tab wie .button > .unity-label */
 .unity-tab__header-label {
     height: auto;
     font-size: var(--font-size-m);
-    -unity-font-weight: var(--font-weight-bold);
+    -unity-font-style: var(--font-weight-bold);
     -unity-font-definition: var(--font-family-bold);
     -unity-text-align: middle-center;
     align-self: center;
     cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
 
-/* Hover wie .button:hover:enabled */
 .unity-tab__header:hover {
     border-bottom-color: var(--color-button-bg-hover);
 }
 
-/* Ausgewählter Tab wie .selected */
 .unity-tab__header:checked {
     border-bottom-color: var(--color-button-bg-selected);
 }
 
-/* Disabled wie .disabled */
 .unity-tab__header:disabled,
 .unity-tab__header.unity-disabled {
     background-color: transparent;
 }
 
-/* Unterstreichung entfernen, damit sie aussehen wie Buttons */
 .unity-tab__header-underline {
     opacity: 0;
 }
 
-.unity-repeat-button {
+.unity-tab-view__content-viewport .unity-repeat-button {
     visibility: hidden;
 }

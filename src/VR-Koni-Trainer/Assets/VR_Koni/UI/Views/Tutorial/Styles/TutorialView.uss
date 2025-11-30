@@ -30,7 +30,6 @@
 }
 
 .unity-button-group {
-    background-color: black;
     flex-direction: column;
 }
 
