@@ -196,10 +196,13 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         /// </summary>
         private void UpdatePlaceholders()
         {
-            usernameTextField.value = string.Empty;
             usernameTextField.value = usernamePlaceholder.GetLocalizedString();
+            
             passwordTextField.value = passwordPlaceholder.GetLocalizedString();
+            passwordTextField.isPasswordField = false; 
+            
             passwordRepeatTextField.value = passwordRepeatPlaceholder.GetLocalizedString();
+            passwordRepeatTextField.isPasswordField = false; 
         }
 
         private void OnLocaleChanged(Locale newLocale)
@@ -287,22 +290,38 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
 
         private void OnPasswordFocusIn(FocusInEvent evt)
         {
-            ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+            if (passwordTextField.value == passwordPlaceholder.GetLocalizedString())
+            {
+                passwordTextField.value = string.Empty;
+                passwordTextField.isPasswordField = true;
+            }
         }
 
         private void OnPasswordFocusOut(FocusOutEvent evt)
         {
-            RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+            if (string.IsNullOrEmpty(passwordTextField.value))
+            {
+                passwordTextField.value = passwordPlaceholder.GetLocalizedString();
+                passwordTextField.isPasswordField = false;
+            }
         }
 
         private void OnPasswordRepeatFocusIn(FocusInEvent evt)
         {
-            ClearPasswordRepeatPlaceholder(passwordRepeatTextField, passwordRepeatPlaceholder.GetLocalizedString());
+            if (passwordRepeatTextField.value == passwordRepeatPlaceholder.GetLocalizedString())
+            {
+                passwordRepeatTextField.value = string.Empty;
+                passwordRepeatTextField.isPasswordField = true;
+            }
         }
 
         private void OnPasswordRepeatFocusOut(FocusOutEvent evt)
         {
-            RestorePasswordRepeatPlaceholder(passwordRepeatTextField, passwordRepeatPlaceholder.GetLocalizedString());
+            if (string.IsNullOrEmpty(passwordRepeatTextField.value))
+            {
+                passwordRepeatTextField.value = passwordRepeatPlaceholder.GetLocalizedString();
+                passwordRepeatTextField.isPasswordField = false;
+            }
         }
 
         // Clears the username-placeholder.
