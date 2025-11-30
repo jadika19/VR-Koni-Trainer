@@ -99,7 +99,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
             passwordTextField.RegisterCallback<FocusOutEvent>(OnPasswordFocusOut);
             passwordTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
             passwordTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
-            
+
             // Register click event for label
             linkToRegisterScreenLabel.RegisterCallback<ClickEvent>(ShowRegisterScreen);
 
@@ -144,8 +144,9 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private void UpdatePlaceholders()
         {
             usernameTextField.value = usernamePlaceholder.GetLocalizedString();
+
             passwordTextField.value = passwordPlaceholder.GetLocalizedString();
-            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
+            passwordTextField.isPasswordField = false;
         }
 
         private void OnLocaleChanged(Locale newLocale)
@@ -186,12 +187,22 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private void OnUsernameFocusOut(FocusOutEvent evt) =>
             RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
 
-        private void OnPasswordFocusIn(FocusInEvent evt) =>
-            ClearPasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
+        private void OnPasswordFocusIn(FocusInEvent evt) {
+            if (passwordTextField.value == passwordPlaceholder.GetLocalizedString()) {
+                passwordTextField.value = string.Empty;
+                passwordTextField.isPasswordField = true; 
+            }
+        }
 
-        private void OnPasswordFocusOut(FocusOutEvent evt) =>
-            RestorePasswordPlaceholder(passwordTextField, passwordPlaceholder.GetLocalizedString());
-
+    private void OnPasswordFocusOut(FocusOutEvent evt)
+    {
+        if (string.IsNullOrEmpty(passwordTextField.value))
+        {
+            passwordTextField.value = passwordPlaceholder.GetLocalizedString();
+            passwordTextField.isPasswordField = false; 
+        }
+    }
+        
         // Clears username-placeholder.
         private void ClearUsernamePlaceholder(TextField textField, string placeholder)
         {
