@@ -30,7 +30,7 @@
                     </Bindings>
                     <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView" style="display:none" />
                 </ui:Tab>
-            </ui:TabView> 
+            </ui:TabView>
         </ui:VisualElement>
         <ui:VisualElement name="StatisticsEmptyState" class="emptyState" style="display: none;">
             <ui:Label text="No operations have been performed yet." >
