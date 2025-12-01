@@ -42,7 +42,6 @@ namespace VR_Koni.UserData
         /// </summary>
         public void AddSurgery(Surgery surgery)
         {
-            if (Privileges == UserPrivileges.Admin) return;
             surgery.Username = Username.ToString();
             Surgeries.Add(surgery);
         }
