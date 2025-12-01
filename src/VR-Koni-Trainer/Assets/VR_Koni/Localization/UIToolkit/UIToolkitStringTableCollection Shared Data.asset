@@ -503,6 +503,142 @@ MonoBehaviour:
     m_Key: MainMenuStatisticsTrendOutcomeLegendLletzRed
     m_Metadata:
       m_Items: []
+  - m_Id: 124772879769141248
+    m_Key: Cancel,130294833152,"Cancel","Abbrechen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121152687289794560
+    m_Key: MainMenuAdminViewUploadTitleText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121152899374776320
+    m_Key: MainMenuAdminViewUploadSubTitleText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121153006098841600
+    m_Key: MainMenuAdminViewUploadButtonLabelText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121153669935529984
+    m_Key: MainMenuAdminViewUploadStatusCreatingZip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154127047557120
+    m_Key: MainMenuAdminViewUploadStatusUploading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154264020942848
+    m_Key: UploadProviderNextcloudDisplayName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154301434134528
+    m_Key: UploadProviderNextcloudUrlFieldLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154380060557312
+    m_Key: UploadProviderNextcloudHelperText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154700291473408
+    m_Key: UploadProviderNextcloudValidationEmptyUrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154783615516672
+    m_Key: UploadProviderNextcloudValidationInvalidFormat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154878335483904
+    m_Key: UploadProviderNextcloudValidationInvalidScheme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121155009701085184
+    m_Key: UploadProviderNextcloudValidationValidUrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121155974768492544
+    m_Key: UploadProviderNextcloudUploadSuccess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156307058032640
+    m_Key: UploadProviderNextcloudUploadFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156451878961152
+    m_Key: UploadProviderNextcloudUploadError
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156655977988096
+    m_Key: UploadProviderNextcloudErrorProviderNotReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156767768772608
+    m_Key: UploadProviderNextcloudErrorFileNotFound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121235351426433024
+    m_Key: MainMenuAdminViewUploadStatusExportingData
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801053526687744
+    m_Key: MainMenuAdminViewUploadPopupHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801299052855296
+    m_Key: MainMenuAdminViewUploadPopupWarning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801854982684672
+    m_Key: MainMenuAdminViewUploadPopupLeftButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801985807220736
+    m_Key: MainMenuAdminViewUploadPopupRightButtonText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121802439224066048
+    m_Key: MainMenuAdminViewUploadPopupSuccsessHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121802581608103936
+    m_Key: MainMenuAdminViewUploadPopupSuccsessBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803073457356800
+    m_Key: MainMenuAdminViewUploadPopupSuccsessButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803181000000000
+    m_Key: MainMenuAdminViewUploadProcessingHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803182000000000
+    m_Key: MainMenuAdminViewUploadProcessingDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803180990922752
+    m_Key: MainMenuAdminViewUploadPopupCancelBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803376143499264
+    m_Key: MainMenuAdminViewUploadPopupCancelHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 125045338682294272
+    m_Key: MainMenuAdminViewUploadStatusPreparingData
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610558850211840
+    m_Key: MainMenuAdminExportTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610562490867712
+    m_Key: MainMenuAdminFailureCriteriaTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610568543248384
+    m_Key: MainMenuAdminUploading
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

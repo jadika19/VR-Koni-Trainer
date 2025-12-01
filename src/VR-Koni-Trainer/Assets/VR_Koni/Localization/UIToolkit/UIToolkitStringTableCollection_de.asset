@@ -605,6 +605,140 @@ MonoBehaviour:
     m_Localized: LLETZ Score >8
     m_Metadata:
       m_Items: []
+  - m_Id: 121152687289794560
+    m_Localized: Dateien Hochladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121152899374776320
+    m_Localized: "Provider Ausw\xE4hlen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121153006098841600
+    m_Localized: Hochladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121153669935529984
+    m_Localized: Erstelle zip Datei...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154127047557120
+    m_Localized: Hochladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154264020942848
+    m_Localized: Nextcloud Public Share
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154301434134528
+    m_Localized: Share URL *
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154380060557312
+    m_Localized: Geben Sie die URL zu Ihrem Nextcloud public share Ordner ein. Die
+      Datei wird an diesen share hochgeladen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154700291473408
+    m_Localized: URL erforderlich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154783615516672
+    m_Localized: "Ung\xFCltiges URL Format"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121154878335483904
+    m_Localized: URL muss mit HTTP oder HTTPS anfangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121155009701085184
+    m_Localized: "URL ist g\xFCltig"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121155974768492544
+    m_Localized: Datei erfolgreich hochgeladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156307058032640
+    m_Localized: Upload fehlgeschlagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156451878961152
+    m_Localized: Fehler beim Upload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156655977988096
+    m_Localized: Provider ist nicht bereit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121156767768772608
+    m_Localized: Zip Datei existiert nicht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121235351426433024
+    m_Localized: Exportiere...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801053526687744
+    m_Localized: Daten hochladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801299052855296
+    m_Localized: "Ich bin damit einverstanden, dass die hochgeladenen Daten nur f\xFCr
+      akademische Zwecke und nicht f\xFCr die Benotung verwendet werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801854982684672
+    m_Localized: Abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121801985807220736
+    m_Localized: Akzeptieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121802439224066048
+    m_Localized: Erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121802581608103936
+    m_Localized: Das Hochladen der Daten war erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803073457356800
+    m_Localized: Ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803181000000000
+    m_Localized: Daten werden verarbeitet...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803182000000000
+    m_Localized: "Bitte warten Sie, w\xE4hrend Ihre Daten hochgeladen werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803180990922752
+    m_Localized: Das Hochladen der Daten wurde abgebrochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 121803376143499264
+    m_Localized: Abgebrochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 125045338682294272
+    m_Localized: Daten werden vorbereitet...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610568543248384
+    m_Localized: Datenbank Hochladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610562490867712
+    m_Localized: Fehlerkriterien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610558850211840
+    m_Localized: Excel Export
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

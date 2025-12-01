@@ -18,15 +18,20 @@ namespace VR_Koni.UI.Common.Scripts.Popup
         public static readonly string buttonsUssClassName = "popup-view__buttons";
         public static readonly string leftButtonUssClassName = "popup-view__left-button";
         public static readonly string rightButtonUssClassName = "popup-view__right-button";
+        public static readonly string progressBarUssClassName = "popup-view__progress-bar";
+        public static readonly string progressBarContainerUssClassName = "popup-view__progress-bar-container";
 
         private VisualElement overlay;
         private VisualElement container;
         private Label headerLabel;
         private TextElement descriptionText;
         private VisualElement buttonsContainer;
+        private VisualElement progressBarContainer;
+        private ProgressBar progressBar;
         
         public Button leftButton { get; private set; }
         public Button rightButton { get; private set; }
+        public ProgressBar ProgressBar => progressBar;
 
         private Action actionLeft;
         private Action actionRight;
@@ -120,6 +125,18 @@ namespace VR_Koni.UI.Common.Scripts.Popup
             descriptionText.AddToClassList(descriptionUssClassName);
             container.Add(descriptionText);
 
+            progressBarContainer = new VisualElement();
+            progressBarContainer.AddToClassList(progressBarContainerUssClassName);
+            progressBarContainer.style.display = DisplayStyle.None;
+            container.Add(progressBarContainer);
+
+            progressBar = new ProgressBar();
+            progressBar.AddToClassList(progressBarUssClassName);
+            progressBar.value = 0;
+            progressBar.lowValue = 0;
+            progressBar.highValue = 100;
+            progressBarContainer.Add(progressBar);
+
             buttonsContainer = new VisualElement();
             buttonsContainer.AddToClassList(buttonsUssClassName);
             container.Add(buttonsContainer);
@@ -152,7 +169,8 @@ namespace VR_Koni.UI.Common.Scripts.Popup
             LocalizedString leftText,
             Action onLeft,
             LocalizedString rightText = null,
-            Action onRight = null)
+            Action onRight = null,
+            bool showProgressBar = false)
         {
             headerLocalized = header;
             descriptionLocalized = description;
@@ -164,10 +182,31 @@ namespace VR_Koni.UI.Common.Scripts.Popup
 
             UpdateLocalizedTexts();
 
+            if (leftButton != null)
+                leftButton.style.display = leftText != null ? DisplayStyle.Flex : DisplayStyle.None;
+
             if (rightButton != null)
                 rightButton.style.display = rightText != null ? DisplayStyle.Flex : DisplayStyle.None;
 
+            if (progressBarContainer != null)
+                progressBarContainer.style.display = showProgressBar ? DisplayStyle.Flex : DisplayStyle.None;
+
+            if (progressBar != null && showProgressBar)
+            {
+                progressBar.value = 0;
+                progressBar.title = "";
+            }
+
             style.display = DisplayStyle.Flex;
+        }
+
+        public void UpdateProgress(float value, string title = null)
+        {
+            if (progressBar != null)
+            {
+                progressBar.value = value;
+                progressBar.title = title ?? string.Empty;
+            }
         }
 
         public void Hide()

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization">
+    <ui:VisualElement name="nextcloud-provider" class="provider-settings">
+        <ui:TextField 
+            name="nextcloud-url" 
+            label="Share URL *"
+            class="nextcloud-url-field">
+            <Bindings>
+                <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="UploadProviderNextcloudUrlFieldLabel" />
+            </Bindings>
+        </ui:TextField>
+        
+        <ui:Label 
+            name="validation-message" 
+            text="" 
+            class="validation-message" />
+        
+        <ui:Label 
+            name="helper-text"
+            text="Enter the URL of your Nextcloud public share folder."
+            class="helper-text">
+            <Bindings>
+                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="UploadProviderNextcloudHelperText" />
+            </Bindings>
+        </ui:Label>
+    </ui:VisualElement>
+</ui:UXML>

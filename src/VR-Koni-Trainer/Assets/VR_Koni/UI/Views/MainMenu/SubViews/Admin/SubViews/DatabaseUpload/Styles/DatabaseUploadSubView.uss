@@ -1,0 +1,26 @@
+.upload-info {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.upload-title {
+    font-size: var(--font-size-l);
+    margin-left: 0;
+}
+
+.upload-subtitle {
+    font-size: var(--font-size-m);
+    margin-top: 10px;
+}
+
+.dropdown {
+    margin-left: 200px;
+    margin-bottom: 20px;
+    width: 30%;
+    height: 40px;
+}
+
+.upload-column {
+    flex-direction: column;
+    flex-wrap: wrap;
+}

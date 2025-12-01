@@ -37,7 +37,40 @@ namespace VR_Koni.UI.Common.Scripts.Popup
                 leftText: leftButtonTextLocalized,
                 onLeft: actionLeft,
                 rightText: rightButtonTextLocalized,
-                onRight: actionRight);
+                onRight: actionRight,
+                showProgressBar: false);
+        }
+
+        public void ShowWithProgress(
+            LocalizedString headerLocalized,
+            LocalizedString descriptionLocalized,
+            LocalizedString leftButtonTextLocalized = null,
+            Action actionLeft = null)
+        {
+            Initialize();
+            
+            if (popupView == null)
+            {
+                Debug.LogError("PopupScreenManager: PopupView not initialized. Ensure a UIDocument exists in the scene.");
+                return;
+            }
+
+            popupView.Show(
+                header: headerLocalized,
+                description: descriptionLocalized,
+                leftText: leftButtonTextLocalized,
+                onLeft: actionLeft ?? (() => {}),
+                rightText: null,
+                onRight: null,
+                showProgressBar: true);
+        }
+
+        public void UpdateProgress(float value, string title = null)
+        {
+            if (popupView != null)
+            {
+                popupView.UpdateProgress(value, title);
+            }
         }
 
         public void Hide()

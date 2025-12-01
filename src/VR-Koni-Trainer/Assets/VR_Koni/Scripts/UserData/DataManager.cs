@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Threading.Tasks;
 using Mono.Data.Sqlite;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -19,17 +20,24 @@ namespace VR_Koni.UserData
                 if (instance == null) {
                     instance = new DataManager();
                     
-                    if (!File.Exists(dbPath)) {
-                        Debug.LogWarning($"File {dbPath} not found!");
-                        string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+                    // if (!File.Exists(dbPath)) {
+                    //     Debug.LogWarning($"File {dbPath} not found!");
+                    //     string crebas = Resources.Load<TextAsset>("crebas.sql").text;
 
-                        using IDbConnection con = instance.OpenConnection();
-                        ExecuteQuery(con, crebas);
-                    }
+                    //     using IDbConnection con = instance.OpenConnection();
+                    //     ExecuteQuery(con, crebas);
+                    // }
+
+                    string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+                    using IDbConnection con = instance.OpenConnection();
+                    ExecuteQuery(con, crebas);
+
                     if (!Directory.Exists(surgeryDataPath)) {
                         Debug.LogWarning($"Folder {surgeryDataPath} did not exist. Previous Surgeries might be partially unavailable");
                         Directory.CreateDirectory(surgeryDataPath);
                     }
+
+                    instance.LoadAdminOperationSettings();
                 }
                 return instance;
             }
@@ -37,8 +45,10 @@ namespace VR_Koni.UserData
         
         public User CurrentUser { get; private set; }
         public const string DEBUG_USER_NAME = "debug";
-        private static readonly string dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
-        private static readonly string surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
+        public static readonly string dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
+        public static readonly string surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
+
+        public AdminOperationSettings AdminSettings { get; private set; }
 
         private DataManager() { }
         
@@ -48,12 +58,72 @@ namespace VR_Koni.UserData
             dbConnection.Open();
             return dbConnection;
         }
+        
+        private void CloseAllConnections()
+        {
+            // Clear any cached connections
+            SqliteConnection.ClearAllPools();
+    
+            // Force garbage collection to clean up any lingering connections
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+        }
 
         private static IDataReader ExecuteQuery(IDbConnection con, string query) {
             IDbCommand command = con.CreateCommand();
             command.CommandText = query;
             IDataReader dataReader = command.ExecuteReader();
             return dataReader;
+        }
+        
+        public async Task<bool> PrepareForUpload()
+        {
+            try
+            {
+                CloseAllConnections();
+        
+                // Wait a brief moment for file handles to release
+                await Task.Delay(100);
+        
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Failed to prepare database for upload: {ex.Message}");
+                return false;
+            }
+        }
+
+        private void LoadAdminOperationSettings()
+        {
+            using IDbConnection con = OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = AdminOperationSettings.SQLSelectByIdQuery();
+
+            AddParams(cmd, new Dictionary<string, object> {
+                ["@id"] = AdminOperationSettings.SINGLETON_ID
+            });
+
+            using IDataReader reader = cmd.ExecuteReader();
+            if (reader.Read()) {
+                AdminSettings = new AdminOperationSettings(reader);
+            } else {
+                Debug.LogError("admin_operation_settings is missing!");
+                AdminSettings = new AdminOperationSettings(); // fallback
+            }
+        }
+
+        public void SaveAdminOperationSettings()
+        {
+            if (AdminSettings == null) return;
+
+            using IDbConnection con = OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = AdminOperationSettings.SQLUpdateQuery();
+
+            AddParams(cmd, AdminSettings.GetSqlParameters());
+            cmd.ExecuteNonQuery();
         }
 
         public bool CreateUser(string username, string password) {
