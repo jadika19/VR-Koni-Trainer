@@ -26,10 +26,25 @@ namespace VR_Koni.UserData.Export
         
         private ExcelPackage excel;
         
-        /// Opens a folder dialog and starts the Excel export process.
-        public async Task<bool> InitializeExcelExport()
+        /// <summary>
+        /// Helper class to store surgery data with pre-resolved paths (for thread safety)
+        /// </summary>
+        private class SurgeryExportData
         {
-            string targetDirectory = await CustomDialogBox.OpenSaveFolderDialogAsync();
+            public Surgery Surgery { get; set; }
+            public string ImagePath { get; set; }
+            public List<Tuple<float, float>> DepthData { get; set; }
+            public List<Tuple<float, float>> VelocityData { get; set; }
+            public List<Tuple<float, float>> MainDirectionData { get; set; }
+        }
+        
+        /// Opens a folder dialog and starts the Excel export process.
+        public async Task<bool> InitializeExcelExport(string targetDirectory = "")
+        {
+            if (string.IsNullOrEmpty(targetDirectory) || targetDirectory == "")
+            {
+                targetDirectory = await CustomDialogBox.OpenSaveFolderDialogAsync();
+            }
             if (string.IsNullOrEmpty(targetDirectory) || targetDirectory == "")
             {
                 Debug.LogWarning("Export cancelled.");
@@ -41,22 +56,41 @@ namespace VR_Koni.UserData.Export
             string filePath = Path.Combine(targetDirectory, fileName);
 
             List<Surgery> surgeries = DataManager.Instance.GetAllSurgeriesExceptAdmin();
-            CreateExcelFileForAllUsers(surgeries, filePath);
+            await CreateExcelFileForAllUsersAsync(surgeries, filePath);
             return true;
         }
         
         /// Creates an Excel file containing all user data and saves it to the given file path.
-        private void CreateExcelFileForAllUsers(List<Surgery> surgeries, string filePath)
+        private async Task CreateExcelFileForAllUsersAsync(List<Surgery> surgeries, string filePath)
         {
             ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
 
             try
             {
-                Dictionary<string, List<Surgery>> userMapping = CreateUserMapping(surgeries);
+                // Pre-process all surgeries on the main thread to get Unity-specific data
+                List<SurgeryExportData> surgeryExportData = new List<SurgeryExportData>();
+                
+                foreach (Surgery surgery in surgeries)
+                {
+                    surgeryExportData.Add(new SurgeryExportData
+                    {
+                        Surgery = surgery,
+                        ImagePath = surgery.GetImagePath(), // Call on main thread
+                        DepthData = surgery.GetDepthData(), // Call on main thread
+                        VelocityData = surgery.GetVelocityData(), // Call on main thread
+                        MainDirectionData = surgery.GetMainDirectionData() // Call on main thread
+                    });
+                }
 
-                excel = new ExcelPackage();
-                ProcessUserData(userMapping);
-                SaveExcelFile(filePath);
+                // Run the Excel creation on a background thread
+                await Task.Run(() =>
+                {
+                    Dictionary<string, List<SurgeryExportData>> userMapping = CreateUserMapping(surgeryExportData);
+
+                    excel = new ExcelPackage();
+                    ProcessUserData(userMapping);
+                    SaveExcelFile(filePath);
+                });
             }
             catch (Exception ex)
             {
@@ -70,13 +104,15 @@ namespace VR_Koni.UserData.Export
         }
         
         /// Creates a mapping with usernames and groups surgeries by user.
-        private Dictionary<string, List<Surgery>> CreateUserMapping(List<Surgery> surgeries)
+        private Dictionary<string, List<SurgeryExportData>> CreateUserMapping(List<SurgeryExportData> surgeryDataList)
         {
-            Dictionary<string, List<Surgery>> userMapping = new();
+            Dictionary<string, List<SurgeryExportData>> userMapping = new();
 
-            foreach (Surgery surgery in surgeries)
+            foreach (SurgeryExportData surgeryData in surgeryDataList)
             {
+                Surgery surgery = surgeryData.Surgery;
                 string username = surgery.Username;
+                
                 if (!string.IsNullOrEmpty(username) &&
                     username.Length == 64 &&
                     username.All(Uri.IsHexDigit))
@@ -85,13 +121,13 @@ namespace VR_Koni.UserData.Export
                     surgery.Username = username;
                 }
 
-                if (!userMapping.TryGetValue(username, out List<Surgery> list))
+                if (!userMapping.TryGetValue(username, out List<SurgeryExportData> list))
                 {
-                    list = new List<Surgery>();
+                    list = new List<SurgeryExportData>();
                     userMapping[username] = list;
                 }
 
-                list.Add(surgery);
+                list.Add(surgeryData);
             }
 
             return userMapping;
@@ -101,21 +137,21 @@ namespace VR_Koni.UserData.Export
 
         
         /// Generates data and graph worksheets for each user, including a general overview.
-        private void ProcessUserData(Dictionary<string, List<Surgery>> userMapping)
+        private void ProcessUserData(Dictionary<string, List<SurgeryExportData>> userMapping)
         {
-            GenerateStatsSheet( userMapping.SelectMany(entry => entry.Value).ToList(), "Overview");
+            GenerateStatsSheet(userMapping.SelectMany(entry => entry.Value).ToList(), "Overview");
             GenerateInformationSheet();
 
             // We generate a Stats and Graph Sheet for every User
-            foreach (KeyValuePair<string, List<Surgery>> entry in userMapping)
+            foreach (KeyValuePair<string, List<SurgeryExportData>> entry in userMapping)
             {
-                GenerateStatsSheet( entry.Value, $"{entry.Key}_Data");
+                GenerateStatsSheet(entry.Value, $"{entry.Key}_Data");
                 GenerateGraphWorksheet(entry.Value, $"{entry.Key}_Graphs");
             }
         }
         
         /// Generates a statistics worksheet containing summary information for the given surgeries.
-        private void GenerateStatsSheet(List<Surgery> surgeries, string worksheetName)
+        private void GenerateStatsSheet(List<SurgeryExportData> surgeryDataList, string worksheetName)
         {
             ExcelWorksheet statsSheet = excel.Workbook.Worksheets.Add(worksheetName);
 
@@ -146,9 +182,9 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells["I1"].Value = "Failure Reasons";
             statsSheet.Cells["I1"].Style.Font.Bold = true;
 
-            for (int i = 0; i < surgeries.Count; i++)
+            for (int i = 0; i < surgeryDataList.Count; i++)
             {
-                AddSurgeryRow(statsSheet, surgeries[i], i + 2, surgeries);
+                AddSurgeryRow(statsSheet, surgeryDataList[i], i + 2, surgeryDataList);
             }
 
             statsSheet.Cells[statsSheet.Dimension.Address].AutoFitColumns();
@@ -182,7 +218,7 @@ namespace VR_Koni.UserData.Export
         }
         
         /// Generates a worksheet with detailed charts and optional overview charts for the surgeries.
-        private void GenerateGraphWorksheet(List<Surgery> surgeries, string graphSheetName)
+        private void GenerateGraphWorksheet(List<SurgeryExportData> surgeryDataList, string graphSheetName)
         {
             ExcelWorksheet graphSheet = excel.Workbook.Worksheets.Add(graphSheetName);
             int dataRow = 1;
@@ -212,12 +248,14 @@ namespace VR_Koni.UserData.Export
             mainDirectionOverviewChart.XAxis.MinValue = 0;
             float maxTimeValue = 0f;
             float maxMainDirectionValue = 0f;
-            int remainingNumberOfSurgeries = surgeries.Count;
+            int remainingNumberOfSurgeries = surgeryDataList.Count;
             bool saveOverviewSurgery = false;
             graphRow += OVERVIEW_CHART_ROW_SIZE;
             
-            foreach (Surgery surgery in surgeries)
+            foreach (SurgeryExportData surgeryData in surgeryDataList)
             {
+                Surgery surgery = surgeryData.Surgery;
+                
                 // Add the surgery ID for the surgery charts and set the background color to make it stand out
                 graphSheet.Cells[graphRow, 1].Value = "Surgery ID: " + surgery.Id;
                 graphSheet.Cells[graphRow, 1].Style.Font.Bold = true;
@@ -225,9 +263,9 @@ namespace VR_Koni.UserData.Export
                 graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.BackgroundColor.SetColor(Color.CornflowerBlue);
                 
                 // Set the x-Axis max values for the overview charts based on the current surgery data
-                if (maxTimeValue < surgery.GetDepthData().Max(t => t.Item1))
+                if (maxTimeValue < surgeryData.DepthData.Max(t => t.Item1))
                 {
-                    maxTimeValue = surgery.GetDepthData().Max(t => t.Item1);
+                    maxTimeValue = surgeryData.DepthData.Max(t => t.Item1);
                     depthOverviewChart.XAxis.MaxValue = maxTimeValue;
                     depthOverviewChart.XAxis.MajorUnit = Math.Round(maxTimeValue / 10.0, 2);
                     velocityOverviewChart.XAxis.MaxValue = maxTimeValue;
@@ -235,9 +273,9 @@ namespace VR_Koni.UserData.Export
                     mainDirectionOverviewChart.XAxis.MaxValue = maxTimeValue;
                     mainDirectionOverviewChart.XAxis.MajorUnit = Math.Round(maxTimeValue / 10.0, 2);
                 }
-                if (maxMainDirectionValue < surgery.GetMainDirectionData().Max(t => t.Item1))
+                if (maxMainDirectionValue < surgeryData.MainDirectionData.Max(t => t.Item1))
                 {
-                    maxMainDirectionValue = surgery.GetMainDirectionData().Max(t => t.Item1);
+                    maxMainDirectionValue = surgeryData.MainDirectionData.Max(t => t.Item1);
                     deviationOverviewChart.XAxis.MaxValue = maxMainDirectionValue;
                     deviationOverviewChart.XAxis.MajorUnit = Math.Round(maxMainDirectionValue / 10.0, 2);
                 }
@@ -246,7 +284,7 @@ namespace VR_Koni.UserData.Export
                     saveOverviewSurgery = true;
                 
                 // Fill the Overview Charts and create the charts and images for the current surgery
-                ProcessSurgeryData(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
+                ProcessSurgeryData(graphSheet, surgeryData, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
                 
                 remainingNumberOfSurgeries --;
             }
@@ -255,8 +293,9 @@ namespace VR_Koni.UserData.Export
         }
 
         /// Adds a row to the statistics sheet for a given surgery, including hyperlinks to graphs.
-        private void AddSurgeryRow(ExcelWorksheet statsSheet, Surgery surgery, int row, List<Surgery> surgeries)
+        private void AddSurgeryRow(ExcelWorksheet statsSheet, SurgeryExportData surgeryData, int row, List<SurgeryExportData> surgeryDataList)
         {
+            Surgery surgery = surgeryData.Surgery;
             string sheetName = $"'{surgery.Username}_Data'";
             string graphName = $"'{surgery.Username}_Graphs'";
             
@@ -264,10 +303,10 @@ namespace VR_Koni.UserData.Export
             const int ROWS_PER_SURGERY = 40;
 
             int surgeryIndex = 0;      
-            foreach (Surgery t in surgeries)
+            foreach (SurgeryExportData data in surgeryDataList)
             {
-                if (t.Username != surgery.Username) continue;
-                if (t.Id == surgery.Id)
+                if (data.Surgery.Username != surgery.Username) continue;
+                if (data.Surgery.Id == surgery.Id)
                     break;
                 surgeryIndex++;
             }
@@ -288,16 +327,18 @@ namespace VR_Koni.UserData.Export
         }
 
         /// Processes a single surgery's data and adds it to the graph sheet, including overview charts if needed.
-        private void ProcessSurgeryData(ExcelWorksheet graphSheet, Surgery surgery, ref int dataRow,
+        private void ProcessSurgeryData(ExcelWorksheet graphSheet, SurgeryExportData surgeryData, ref int dataRow,
                                                ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart, bool saveOverviewSurgery)
         {
-            AddChartToWorksheet(graphSheet, surgery, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
-            AddImageToChart(graphSheet, surgery, ref graphRow);
+            AddChartToWorksheet(graphSheet, surgeryData, ref dataRow, ref graphRow, ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart, velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
+            AddImageToChart(graphSheet, surgeryData, ref graphRow);
         }
         
         /// Creates individual charts for a single surgery and adds corresponding data and series.
-        private void AddChartToWorksheet(ExcelWorksheet graphSheet, Surgery s, ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart, bool saveOverviewSurgery)
+        private void AddChartToWorksheet(ExcelWorksheet graphSheet, SurgeryExportData surgeryData, ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries, ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart, ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart, bool saveOverviewSurgery)
         {
+            Surgery s = surgeryData.Surgery;
+            
             // Initialize the charts for the current surgery
             ExcelChart depthChart = InitChart(graphSheet, s, graphRow, 1, "Depth / Time", "Time [s]", "Depth [mm]");
             ExcelChart deviationChart = InitChart(graphSheet, s, graphRow, CHART_COLUMN_SIZE + 1, "Depth / Main Direction", "Main Direction [mm]", "Depth [mm]");
@@ -308,9 +349,9 @@ namespace VR_Koni.UserData.Export
             graphSheet.Cells[dataRow + 1, TIME_COLUMN, dataRow + 1, VELOCITY_COLUMN].Style.Fill.PatternType = ExcelFillStyle.Solid;
             graphSheet.Cells[dataRow + 1, TIME_COLUMN, dataRow + 1, VELOCITY_COLUMN].Style.Fill.BackgroundColor.SetColor(Color.CornflowerBlue);
 
-            List<Tuple<float, float>> depthData = s.GetDepthData();
-            List<Tuple<float, float>> velocityData = s.GetVelocityData();
-            List<Tuple<float, float>> deviationData = s.GetMainDirectionData();
+            List<Tuple<float, float>> depthData = surgeryData.DepthData;
+            List<Tuple<float, float>> velocityData = surgeryData.VelocityData;
+            List<Tuple<float, float>> deviationData = surgeryData.MainDirectionData;
             
             // Set x-axis values for the charts
             depthChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
@@ -392,13 +433,18 @@ namespace VR_Koni.UserData.Export
         }
         
         /// Adds up to four images from a surgery to the graph sheet in a horizontal layout.
-        private void AddImageToChart(ExcelWorksheet graphSheet, Surgery surgery, ref int graphRow)
+        private void AddImageToChart(ExcelWorksheet graphSheet, SurgeryExportData surgeryData, ref int graphRow)
         {
             const int IMAGE_WIDTH = 600;
             const double ASPECT_RATIO = 9.0 / 16.0;
             int imageHeight = (int)(IMAGE_WIDTH * ASPECT_RATIO);
             
-            string[] imagePaths = Directory.GetFiles(surgery.GetImagePath(), "*.png").Take(4).ToArray();
+            string[] imagePaths = Array.Empty<string>();
+            if (!string.IsNullOrEmpty(surgeryData.ImagePath) && Directory.Exists(surgeryData.ImagePath))
+            {
+                imagePaths = Directory.GetFiles(surgeryData.ImagePath, "*.png").Take(4).ToArray();
+            }
+
 
             // We want to display the images in a specific order, so we order them here.
             if (imagePaths.Length == 4)
