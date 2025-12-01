@@ -31,44 +31,42 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private VisualElement statisticsContentRoot;
         private VisualElement statisticsEmptyState;
         private TabView statisticsTabView;
+        private Tab overviewTab;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
-
             statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
-            statisticsTabView = rootElement.Q<TabView>(); // es gibt nur eins
-
-            // SubView-Roots aus dem ContentRoot holen (nicht die im TabView!)
-            var detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
-            var overviewRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsOverviewSubView");
-            var trendRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsTrendSubView");
+            statisticsTabView = rootElement.Q<TabView>();
+            
+            VisualElement detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
+            VisualElement overviewRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsOverviewSubView");
+            VisualElement trendRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsTrendSubView");
 
             surgeryDetailsSubView.SetupVisualElements(detailsRoot);
             overviewSubView.SetupVisualElements(overviewRoot);
             trendSubView.SetupVisualElements(trendRoot);
 
-            allSubViews = new IMainMenuView[]
-            {
-                overviewSubView,
-                trendSubView,
-                surgeryDetailsSubView
-            };
+            allSubViews = new IMainMenuView[] { overviewSubView, trendSubView, surgeryDetailsSubView };
 
-            // Details zunächst ausblenden
+
+            overviewTab = statisticsTabView?
+                          .Query<Tab>()
+                          .Where(t => t.Q("MainMenuStatisticsOverviewSubView") != null)
+                          .First();
+            
             surgeryDetailsSubView.RootElement.SetIsVisible(false);
 
             ApplyStatisticsAvailability();
 
-            // Standardmäßig Overview anzeigen, falls Statistik verfügbar
-            if (DataManager.Instance?.CurrentUser != null &&
-                StatisticsService.HasAnyOperationForCurrentUser())
+            if (DataManager.Instance?.CurrentUser != null && StatisticsService.HasAnyOperationForCurrentUser())
             {
                 ShowSubView(overviewSubView);
             }
         }
+
 
         private void ApplyStatisticsAvailability()
         {
@@ -88,7 +86,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
             if (!hasOps)
             {
-                // keine OPs → Details sicherheitshalber aus
                 surgeryDetailsSubView.RootElement?.SetIsVisible(false);
             }
         }
@@ -99,6 +96,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 statisticsTabView.activeTabChanged += OnActiveTabChanged;
             }
+
+            overviewTab?.tabHeader.RegisterCallback<ClickEvent>(OnOverviewTabHeaderClicked);
+
             overviewSubView.OnDetailsRequested += SwitchToSurgeryDetailsWithSurgery;
 
             foreach (IMainMenuView view in allSubViews)
@@ -106,6 +106,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 view.SubscribeToEvents();
             }
         }
+
 
         public void UnsubscribeFromEvents()
         {
@@ -128,15 +129,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 view.ResetViewSelections();
             }
         }
-
-        /// <summary>
-        /// Wird vom TabView aufgerufen, wenn der User einen Tab anklickt.
-        /// </summary>
+        
+        private void OnOverviewTabHeaderClicked(ClickEvent evt)
+        {
+            SwitchToOverviewSubView();
+        }
+        
         private void OnActiveTabChanged(Tab previousTab, Tab newTab)
         {
             if (newTab == null)
                 return;
-            // Wir erkennen den Tab über die Instanz-Namen im Tab-Inhalt
             if (newTab.Q("MainMenuStatisticsOverviewSubView") != null)
             {
                 ShowSubView(overviewSubView);
@@ -146,10 +148,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 ShowSubView(trendSubView);
             }
         }
-
-        /// <summary>
-        /// Blendet alle SubViews aus und nur den ausgewählten ein (Overview/Trend/Details).
-        /// </summary>
+        
         private void ShowSubView(IMainMenuView selectedView)
         {
             foreach (IMainMenuView view in allSubViews)
@@ -172,10 +171,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 statisticsDetailTimestampLabel.RemoveFromClassList("selected");
             }
         }
-
-        /// <summary>
-        /// Wird aufgerufen, wenn in der Overview-SubView Details angefordert werden.
-        /// </summary>
+        
         private void SwitchToSurgeryDetailsWithSurgery(Surgery surgery)
         {
             foreach (IMainMenuView view in allSubViews)
