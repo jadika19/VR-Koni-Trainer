@@ -114,6 +114,7 @@
 #TableFooterDisclaimerLabel{
     font-size: 18px;
     white-space: normal;
+    margin-bottom: var(--space-l);
 }
 
 .fullscreen-button {
@@ -204,6 +205,10 @@
     flex-grow: 1;
 }
 
+#OverviewContent {
+    padding-bottom: var(--space-l);
+}
+
 #SummaryContainer{
     flex-direction: row; 
     flex-grow: 0;
@@ -269,12 +274,13 @@
 }
 
 #PieChartContainer {
-    margin-top: 30px;
+    margin-top: 10px;
     flex-direction: row;
     justify-content: space-between; 
     align-items: flex-start; 
     display: flex;
     border-width: 0px;
+    padding-bottom: var(--space-l);
 }
 
 .trend-outcome__chart-wrapper {
@@ -284,6 +290,7 @@
     flex: 1;
     min-width: 460px;
     gap: 20px;
+    padding-bottom: var(--space-m);
 }
 
 .trend-outcome__chart-wrapper--winloss {
@@ -320,6 +327,7 @@
     color: var(--color-white-rgb);
     white-space: normal;
     word-wrap: break-word;
+    margin-bottom: var(--space-l);
 }
 
 #DetailsDetailsFailureReasonContainer {
@@ -359,6 +367,7 @@
 
 .surgeryTrendRow{
     align-items: flex-end;
+    margin-top: var(--space-l);
     margin-bottom: 20px;
     max-height: 60px;
     margin-left: 700px;
