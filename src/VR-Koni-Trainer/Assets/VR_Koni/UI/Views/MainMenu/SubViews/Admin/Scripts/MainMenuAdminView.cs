@@ -68,6 +68,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private LocalizedString popupProcessingHeaderLocalized;
         private LocalizedString popupProcessingDescriptionLocalized;
         private LocalizedString cancelButtonLocalized;
+        private LocalizedString statusLabelLocalized;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -86,6 +87,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             uploadButton = rootElement.Q<Button>("UploadButton");
             statusLabel = rootElement.Q<Label>("StatusLabel");
             progressBar = rootElement.Q<ProgressBar>("UploadProgressBar");
+            
 
             // Initialize upload UI state
             if (uploadButton != null)
@@ -257,7 +259,18 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private void OnProviderReadyStateChanged(bool isReady)
         {
             if (uploadButton != null)
+            {
+                if (isReady)
+                {
+                    UpdateStatusLocalized(statusLabelLocalized, false);
+                }
+                else
+                {
+                    UpdateStatus("", false);
+                }
+
                 uploadButton.SetEnabled(isReady);
+            }
         }
 
         private async void OnUploadClicked()
@@ -644,6 +657,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             {
                 TableReference = "UIToolkitStringTableCollection",
                 TableEntryReference = "Cancel"
+            };
+            statusLabelLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "MainMenuAdminViewUploadText"
             };
         }
 

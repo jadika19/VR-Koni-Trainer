@@ -11,20 +11,34 @@
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadTitleText" />
                 </Bindings>
             </ui:Label>
-            <ui:Label text="Select Provider" class="upload-subtitle">
-                <ui:DropdownField name="ProviderDropdown" class="dropdown" />
-                <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadSubTitleText" />
-                </Bindings>
-            </ui:Label>
+            
+            <ui:VisualElement class="row provider-row">
+                <ui:Label text="Provider Auswählen" class="upload-subtitle provider-label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadSubTitleText" />
+                    </Bindings>
+                </ui:Label>
+
+                <ui:DropdownField name="ProviderDropdown" class="dropdown provider-dropdown" />
+            </ui:VisualElement>
+            
+            
         </ui:VisualElement>
+        
         <ui:VisualElement name="ProviderFieldsContainer" class="ProviderFieldsContainer" />
-        <ui:ProgressBar name="UploadProgressBar" title="Progress" />
-        <ui:Label name="StatusLabel" text="" class="status-label" />
+        
+        <ui:VisualElement name="UploadLabelButtonContainer" class="upload-label-button-container" >
+        <ui:Label name="StatusLabel" text="" class="status-label">
+            <Bindings>
+                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadText" />
+            </Bindings>
+        </ui:Label>
         <ui:Button name="UploadButton" text="Upload" class="button button-blue title row-button">
             <Bindings>
                 <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadButtonLabelText" />
             </Bindings>
         </ui:Button>
+        </ui:VisualElement>
+        
     </ui:VisualElement>
 </ui:UXML>
