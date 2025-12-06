@@ -46,7 +46,7 @@ namespace VR_Koni.UserData
         private const string MAX_DEPTH_FORMAT = "F1";
         private const string TIMESTAMP_FORMAT = "dd.MM.yyyy HH:mm:ss";
         
-        private List<SDFShapes.TransformData> frameData = new();
+        public List<SDFShapes.TransformData> frameData = new();
         private List<FailureChecker.LoseCriteria> loseCriteria = new();
 
         public const string SQL_SELECT_HEADER =

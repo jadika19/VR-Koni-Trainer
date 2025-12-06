@@ -224,6 +224,7 @@ namespace VR_Koni.UserData
                     
                     CurrentUser = new User(clearname, privilege, preferences);
                     CurrentUser.Surgeries = FetchSurgeriesForUser(storedUsername);
+
                     UpdatePreferencesInGame(preferences);
 
                     // Migration from old hashed usernames to plain text usernames
@@ -252,8 +253,6 @@ namespace VR_Koni.UserData
 
             return false;
         }
-
-        
         
         private void UpdatePreferencesInGame(UserPreferences preferences) {
             if (string.IsNullOrWhiteSpace(preferences.PreferredLanguage))

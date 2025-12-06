@@ -44,23 +44,6 @@ namespace VR_Koni
             _ = DataManager.Instance; // Creates singleton
         }
 
-        public void RegisterNewOperationRecorder(OperationRecorder operationRecorder)
-        {
-            operationRecorder.OnOperationDone += OperationDone;
-        }
-
-        private void OperationDone(SurgeryRecording surgeryRecording)
-        {
-            if (surgeryRecording.FailureReasons.Count != 0 || surgeryRecording.GameOverReason != 0)
-            {
-                UpdateGameState(GameState.OperationFailed);
-            }
-            else
-            {
-                UpdateGameState(GameState.OperationDone);
-            }
-        }
-
         private void UpdateGameState(GameState newState)
         {
             OnGameStateChanged?.Invoke(newState);
@@ -82,7 +65,7 @@ namespace VR_Koni
         }
 
         public void AddLoseCriteria(FailureChecker.LoseCriteria criteria)
-        {                
+        {
             loseCriteria.Add(criteria);
             if (criteria < 0)
             {

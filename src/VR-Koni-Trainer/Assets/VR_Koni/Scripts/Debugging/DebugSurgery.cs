@@ -4,7 +4,6 @@ using EditorCools;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using VR_Koni.ElectroSnare;
 using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UserData;
