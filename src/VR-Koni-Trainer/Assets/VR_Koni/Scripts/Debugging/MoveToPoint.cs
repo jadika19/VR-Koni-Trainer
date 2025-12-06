@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace VR_Koni.ElectroSnare
+namespace VR_Koni.Debugging
 {
     public class MoveToPoint : MonoBehaviour
     {

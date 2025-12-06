@@ -96,7 +96,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: ebd7b76c405db4f7da81c50c96406a79, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ebd7b76c405db4f7da81c50c96406a79, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.3
@@ -347,7 +347,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 359ecd7686a1c49379d1f562aed600bf, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 359ecd7686a1c49379d1f562aed600bf, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.3
@@ -717,7 +717,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4500675574494314584}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a38147f87d085f547a934b84a2345e10, type: 3}
   m_Name: 
@@ -744,6 +744,7 @@ MonoBehaviour:
   _isRecording: 0
   _frameCount: 0
   _isInside: 0
+  _smokeParticleSystem: {fileID: 0}
 --- !u!1 &4616324269964642242
 GameObject:
   m_ObjectHideFlags: 0
@@ -805,6 +806,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -828,6 +831,7 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -915,13 +919,11 @@ GameObject:
   m_Component:
   - component: {fileID: 5695035368365135662}
   - component: {fileID: 3001440982184757374}
-  - component: {fileID: 1972442517199673313}
   - component: {fileID: -7313164045478065349}
   - component: {fileID: 2128302819609200582}
   - component: {fileID: 5008610441223824858}
   - component: {fileID: 7380300791458384223}
   - component: {fileID: 4435899818192119551}
-  - component: {fileID: 6157638160140379253}
   - component: {fileID: 1313198678692247010}
   m_Layer: 0
   m_Name: Schlinge_VR
@@ -954,10 +956,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4918780521900723604}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 10000
-  m_Drag: 1
-  m_AngularDrag: 1
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -974,18 +976,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!114 &1972442517199673313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4918780521900723604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0560dd67203184347bd2a87486c1bd70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &-7313164045478065349
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1177,6 +1167,7 @@ MonoBehaviour:
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
   m_MovementType: 2
+  m_PredictedVisualsTransform: {fileID: 0}
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -1218,6 +1209,10 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   m_FarAttachMode: 1
+  m_LimitLinearVelocity: 0
+  m_LimitAngularVelocity: 0
+  m_MaxLinearVelocityDelta: 10
+  m_MaxAngularVelocityDelta: 20
 --- !u!114 &2128302819609200582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1293,21 +1288,6 @@ MonoBehaviour:
   wirePointTransforms: []
   plasticPointTransforms: []
   rayCastOriginTransform: {fileID: 0}
---- !u!114 &6157638160140379253
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4918780521900723604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccb255c6290d7d0458fce2e316357fd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  wirePointTransforms: []
-  collisionHapticAmplitude: 0.5
-  collisionHapticAmplitudeCervix: 0.2
 --- !u!114 &1313198678692247010
 MonoBehaviour:
   m_ObjectHideFlags: 0
