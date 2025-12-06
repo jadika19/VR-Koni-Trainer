@@ -13,14 +13,47 @@
     margin-top: 10px;
 }
 
-.dropdown {
-    margin-left: 200px;
-    margin-bottom: 20px;
+.provider-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.provider-label {
+    margin-right: 20px;
+}
+
+.provider-dropdown {
     width: 30%;
     height: 40px;
+    margin-left: 702px;
+    margin-bottom: 0;
+    position: absolute;
 }
 
 .upload-column {
     flex-direction: column;
     flex-wrap: wrap;
+}
+
+.nextcloud-url-field{
+    width: 97%;
+    margin-right: var(--space-l);
+}
+
+.helper-text {
+    margin-bottom: 15px;
+}
+
+.upload-label-button-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.row-button {
+    margin-left: 840px;
+    position: absolute;
 }
