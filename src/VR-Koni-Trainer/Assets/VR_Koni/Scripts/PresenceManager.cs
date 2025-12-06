@@ -35,7 +35,6 @@ namespace VR_Koni
                 {
                     _isUserPresent = value;
                     OnPresenceChanged?.Invoke(_isUserPresent);
-                    Debug.Log($"[PresenceManager] User Presence Changed: {_isUserPresent}");
                 }
             }
         }
