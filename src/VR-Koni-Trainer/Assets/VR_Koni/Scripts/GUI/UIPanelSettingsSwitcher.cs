@@ -27,6 +27,9 @@ namespace VR_Koni.GUI
             if (isPresent)
             {
                 uiDocument.panelSettings = worldSpacePanelSettings;
+                VisualElement root = uiDocument.rootVisualElement;
+                root.style.width = 1920;
+                root.style.height = 1080;
             }
             else
             {

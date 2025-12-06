@@ -272,7 +272,7 @@ PrefabInstance:
     - target: {fileID: 1717954561962503726, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.739
+      value: -1.2
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
@@ -282,7 +282,7 @@ PrefabInstance:
     - target: {fileID: 1717954561962503726, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
@@ -619,6 +619,16 @@ PrefabInstance:
     - target: {fileID: 1605064605260850760, guid: d7c29ed4c060bca40b835ae49c7fc891,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5924968451188719083, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: 'm_Colliders.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8189766595619322334, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8406218352913400177, guid: d7c29ed4c060bca40b835ae49c7fc891,
