@@ -1,6 +1,18 @@
 # 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
-#2025-13-03
+## 2025-12-10 - Sprint 2 ends / Retro Sprint 2 / Sprint 3 starts
+- 10:15 Arrival (5m)
+- 10:20 StandUp Meeting (20m)
+- 10:40 Sprint Review (20m)
+- 11:00 Break (15m)
+- 11:15 Sprint Retro (45m)
+- 12:00 Break (15m)
+- 12:15 Discuss project goal and plan third sprint (15m)
+- 12:30 Free work and discussions [2D/VR] (55min)
+    - In parallel: Review current project status
+- 13:25 Outro (5m)
+
+# 2025-13-03
 - 10:15 Arrival (5m)
 - 10:20 Stand-Up Meeting (20m)
 - 10:40 Choose meeting point for Christmas market visit and clarify who is attending (10m)
@@ -10,7 +22,7 @@
    - In parallel: Break
 - 13:25 Outro (5m)
 
-#2025-11-26
+# 2025-11-26
 - 10:15 Arrival (5m)
 - 10:20 Stand-Up Meeting (20m)
 - 10:40 Update to the latest Unity version (10m)
