@@ -5,6 +5,15 @@
     align-items: center;
 }
 
+.username-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+}
+
 .button-sidebar {
     width: 264px;
     height: 57px;
@@ -74,31 +83,31 @@
 }
 
 #HomeButtonIcon {
-    background-image: url("../Art/icon_home.png")
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_home.png?fileID=21300000&guid=5f904cbb22997304abcc138a557c2d24&type=3#icon_home");
 }
 
 #StatisticsButtonIcon {
-    background-image: url("../Art/icon_assessment.png");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_assessment.png?fileID=21300000&guid=ecdb1ef98e91cc143bfbd4c2f138fa3a&type=3#icon_assessment");
 }
 
 #GuideIcon {
-    background-image: url("../Art/icon_book.png");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_book.png?fileID=21300000&guid=78c9692af05676d44a9281b68c850d7e&type=3#icon_book");
 }
 
 #SettingsButtonIcon {
-    background-image: url("../Art/icon_settings.png");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_settings.png?fileID=21300000&guid=0e8db484f17e0ee4b90d5129fdd8161f&type=3#icon_settings");
 }
 
 #TutorialsButtonIcon {
-    background-image: url("../Art/icon_school.png");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_school.png?fileID=21300000&guid=d76aa21a37d828b4680afc90adc5a910&type=3#icon_school");
 }
 
 #AdminButtonIcon {
-    background-image: url("../Art/icon_star.png");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_star.png?fileID=21300000&guid=9324be5912803874da81ad15716e0690&type=3#icon_star");
 }
 
-#AboutButtonIcon{
-    background-image: url("../Art/icon_about.png");    
+#AboutButtonIcon {
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_about.png?fileID=21300000&guid=61d008375ed35fc428e801175c3982ee&type=3#icon_about");
 }
 
 #UserButton {
@@ -106,7 +115,7 @@
 }
 
 #UserButtonIcon {
-    background-image: url("../Art/icon_person.png");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_person.png?fileID=21300000&guid=0f90ce238502f4243bff99397ecf6f96&type=3#icon_person");
     margin-right: 10px;
 }
 
@@ -131,8 +140,6 @@
 .main-menu-view {
     flex-grow: 1;
 }
-
-
 
 .button-sidebar {
     transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
