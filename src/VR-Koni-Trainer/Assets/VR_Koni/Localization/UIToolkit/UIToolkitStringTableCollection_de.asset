@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1484621760782337
-    m_Localized: Hauptbewegungsrichtung (mm)
+    m_Localized: Hauptrichtung (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 1484781567959041
@@ -473,7 +473,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 55110082990432256
-    m_Localized: Hauptbewegungsrichtung
+    m_Localized: Hauptrichtung
     m_Metadata:
       m_Items: []
   - m_Id: 58024059143708672

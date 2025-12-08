@@ -441,21 +441,15 @@ namespace VR_Koni.Debugging
 
         private void PrepareSnareForDebug()
         {
-            // Make the snare controllable by this script
             snare.GetComponentInParent<MoveToPoint>().enabled = false;
-            // ignore physics
-            // ToDo: for the simulation of failure surgeries it might be necessary to enable physics
-            snareRigidbody.isKinematic = true;
             snare.StartRecording();
         }
 
         private void ResetSnareToNormal()
         {
             snare.StopRecording();
-            snareRigidbody.isKinematic = false;
             snare.GetComponentInParent<MoveToPoint>().enabled = true;
         }
-        
         
         /// <summary>
         /// This Method can be used to Lerp over all the elements in an Array of Vector3, which is useful for making

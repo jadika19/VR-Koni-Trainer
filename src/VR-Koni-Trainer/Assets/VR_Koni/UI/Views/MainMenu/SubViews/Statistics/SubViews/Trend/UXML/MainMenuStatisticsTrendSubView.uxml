@@ -1,33 +1,30 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
-    
-    <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss"/>
-    
-    <ui:Template name="MainMenuStatisticsTrendOutcomeSubView" src="../SubViews/TrendOutcome/UXML/MainMenuStatisticsTrendOutcomeSubView.uxml" />
-    <ui:Template name="MainMenuStatisticsDepthSubView" src="../../Common/SubViews/Depth/UXML/MainMenuStatisticsDepthSubView.uxml" />
-    <ui:Template name="MainMenuStatisticsVelocitySubView" src="../../Common/SubViews/Velocity/UXML/MainMenuStatisticsVelocitySubView.uxml" />
-    <ui:Template name="MainMenuStatisticsDeviationSubView" src="../../Common/SubViews/Deviation/UXML/MainMenuStatisticsDeviationSubView.uxml" />
-    
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <ui:Template name="MainMenuStatisticsTrendOutcomeSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Trend/SubViews/TrendOutcome/UXML/MainMenuStatisticsTrendOutcomeSubView.uxml?fileID=9197481963319205126&amp;guid=a60f521a62b14b458595a76419a4aed5&amp;type=3#MainMenuStatisticsTrendOutcomeSubView" />
+    <ui:Template name="MainMenuStatisticsDepthSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/SubViews/Depth/UXML/MainMenuStatisticsDepthSubView.uxml?fileID=9197481963319205126&amp;guid=611ef35d9fbd4057bee8357213d7ad58&amp;type=3#MainMenuStatisticsDepthSubView" />
+    <ui:Template name="MainMenuStatisticsVelocitySubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/SubViews/Velocity/UXML/MainMenuStatisticsVelocitySubView.uxml?fileID=9197481963319205126&amp;guid=cf4140956cb84e83acc49c361a5b97c0&amp;type=3#MainMenuStatisticsVelocitySubView" />
+    <ui:Template name="MainMenuStatisticsDeviationSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/SubViews/Deviation/UXML/MainMenuStatisticsDeviationSubView.uxml?fileID=9197481963319205126&amp;guid=0f750abd976c4019b303e3078bd5a41b&amp;type=3#MainMenuStatisticsDeviationSubView" />
+    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/Styles/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
     <ui:VisualElement name="Content" class="trend-container">
         <ui:VisualElement class="statistics-subview-toggle-button-group-container">
             <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
                 <ui:Button text="Outcome" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendOutcomeButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewOutcomeButtonLabel"/>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewOutcomeButtonLabel" />
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDepthButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel"/>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel" />
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendVelocityButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewVelocityButtonLabelText"/>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewVelocityButtonLabelText" />
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDeviationButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText"/>
+                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText" />
                     </Bindings>
                 </ui:Button>
             </ui:ToggleButtonGroup>
@@ -35,15 +32,14 @@
         <ui:VisualElement name="TrendSubViewContent">
             <ui:VisualElement name="SurgeryTrendSelectorRow" class="surgeryTrendRow">
                 <ui:VisualElement name="SurgeryTrendSelectorLabelContainer " class="surgeryTrendLabelContainer">
-                    <ui:Label name="SurgeryTrendLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label">
-                    </ui:Label>
+                    <ui:Label name="SurgeryTrendLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label" />
                 </ui:VisualElement>
-                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action"/>
+                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action" />
             </ui:VisualElement>
-            <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendOutcomeSubView" style="display:none" />
-            <ui:Instance template="MainMenuStatisticsDepthSubView" class="subview statistics-subview" name="MainMenuStatisticsDepthSubView" style="display:none" />
-            <ui:Instance template="MainMenuStatisticsVelocitySubView" class="subview statistics-subview" name="MainMenuStatisticsVelocitySubView" style="display:none" />
-            <ui:Instance template="MainMenuStatisticsDeviationSubView" class="subview statistics-subview" name="MainMenuStatisticsDeviationSubView" style="display:none" />
+            <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" name="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview" style="display: none;" />
+            <ui:Instance template="MainMenuStatisticsDepthSubView" name="MainMenuStatisticsDepthSubView" class="subview statistics-subview" style="display: none;" />
+            <ui:Instance template="MainMenuStatisticsVelocitySubView" name="MainMenuStatisticsVelocitySubView" class="subview statistics-subview" style="display: none;" />
+            <ui:Instance template="MainMenuStatisticsDeviationSubView" name="MainMenuStatisticsDeviationSubView" class="subview statistics-subview" style="display: none;" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

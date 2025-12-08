@@ -26,3 +26,8 @@
 #QuitButton {
     cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
+
+.clickable-entry,
+.table-entry {
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
