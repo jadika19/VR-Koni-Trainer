@@ -571,6 +571,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 251731239112394285, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.912
+      objectReference: {fileID: 0}
     - target: {fileID: 1605064605260850760, guid: d7c29ed4c060bca40b835ae49c7fc891,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -620,6 +625,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1650711115577246492, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c20baf578e472984ab26e42ae26d1688, type: 2}
+    - target: {fileID: 1910783700121812156, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: m_Name
+      value: Frame
+      objectReference: {fileID: 0}
+    - target: {fileID: 3367035015591545958, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.97
       objectReference: {fileID: 0}
     - target: {fileID: 5924968451188719083, guid: d7c29ed4c060bca40b835ae49c7fc891,
         type: 3}
