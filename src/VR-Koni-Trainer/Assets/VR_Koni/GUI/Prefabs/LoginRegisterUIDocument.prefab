@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 1008142867018099167}
   - component: {fileID: 8078250539371711035}
   - component: {fileID: 3030788855187881209}
+  - component: {fileID: 8479540525650741143}
+  - component: {fileID: 2044701632955579701}
   m_Layer: 5
   m_Name: LoginRegisterUIDocument
   m_TagString: Untagged
@@ -181,3 +183,52 @@ MonoBehaviour:
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
   m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+--- !u!114 &8479540525650741143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9121979546271589000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 351f7ca2f59295a4d94effe7a4cbcc00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit.Samples.SpatialKeyboard::UnityEngine.XR.Interaction.Toolkit.Samples.SpatialKeyboard.XRKeyboardDisplayUIToolkit
+  m_UIDocument: {fileID: 4411959777274456775}
+  m_Keyboard: {fileID: 0}
+  m_UseSceneKeyboard: 0
+  m_UpdateOnKeyPress: 1
+  m_AlwaysObserveKeyboard: 0
+  m_MonitorTextFieldMaxLength: 1
+  m_ClearTextOnSubmit: 0
+  m_ClearTextOnOpen: 0
+  m_HideKeyboardOnDisable: 1
+  m_AutoRebindDynamicFields: 0
+  m_DynamicRebindInterval: 0.5
+  onTextSubmitted:
+    m_PersistentCalls:
+      m_Calls: []
+  onKeyboardOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  onKeyboardClosed:
+    m_PersistentCalls:
+      m_Calls: []
+  onKeyboardFocusChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2044701632955579701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9121979546271589000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5f3936ea94754f4f8804a5de694989c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.GUI.KeyboardPresenceManager
