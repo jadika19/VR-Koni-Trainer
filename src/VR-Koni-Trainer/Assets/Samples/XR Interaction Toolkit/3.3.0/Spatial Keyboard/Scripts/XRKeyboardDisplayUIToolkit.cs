@@ -159,7 +159,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.SpatialKeyboard
 
         private void OnDestroy()
         {
-            if (m_ActiveKeyboard.isOpen)
+            if (m_ActiveKeyboard != null && m_ActiveKeyboard.isOpen)
                 m_ActiveKeyboard.Close();
             StopDynamicRebind();
             UnbindTextFields();
