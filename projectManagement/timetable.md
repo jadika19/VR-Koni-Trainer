@@ -1,5 +1,51 @@
 # 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
+## 2026-01-21 - Final session
+- 10:15 Arrival (5m)
+- 10:20 Stand-Up Meeting (20m)
+- 10:40 Free work and discussions [2D/VR] (2h45m)
+   - In parallel: Review current project status
+   - In parallel: Break
+- 13:25 Outro (5m)
+
+## 2026-01-21
+- 10:15 Arrival (5m)
+- 10:20 Stand-Up Meeting (20m)
+- 10:40 Presentation 5 [Tarik] (15m)
+- 10:55 Live Demo Smoke effect [Chris] (15m)
+- 11:10 Break (15m)
+- 11:25 Free work and discussions [2D/VR] (2h)
+   - In parallel: Review current project status
+   - In parallel: Break
+- 13:25 Outro (5m)
+
+## 2026-01-14 - Sprint 3 ends / Retro Sprint 3
+- 10:15 Arrival (5m)
+- 10:20 StandUp Meeting (20m)
+- 10:40 Sprint Review (20m)
+- 11:00 Break (15m)
+- 11:15 Sprint Retro (45m)
+- 12:00 Break (15m)
+- 12:15 Free work and discussions [2D/VR] (1h10min)
+    - In parallel: Review current project status
+- 13:25 Outro (5m)
+
+## 2025-12-22 to 2026-01-11 christmas holidays
+
+## 2025-12-17
+- 10:15 Arrival (5m)
+- 10:20 Stand-Up Meeting (20m)
+- 10:40 Presentations 1–4 (1h)
+    - custom ui components [Ben] (15m)
+    - Raffael (15m)
+    - Noel (15m)
+    - Marco (15m)
+- 11:40 Break (20m)
+- 12:00 Free work and discussions [2D/VR] (1h25m)
+   - In parallel: Review current project status
+- 13:25 Outro (5m)
+
+
 ## 2025-12-10 - Sprint 2 ends / Retro Sprint 2 / Sprint 3 starts
 - 10:15 Arrival (5m)
 - 10:20 StandUp Meeting (20m)
@@ -12,7 +58,7 @@
     - In parallel: Review current project status
 - 13:25 Outro (5m)
 
-# 2025-13-03
+## 2025-12-03
 - 10:15 Arrival (5m)
 - 10:20 Stand-Up Meeting (20m)
 - 10:40 Choose meeting point for Christmas market visit and clarify who is attending (10m)
@@ -22,7 +68,7 @@
    - In parallel: Break
 - 13:25 Outro (5m)
 
-# 2025-11-26
+## 2025-11-26
 - 10:15 Arrival (5m)
 - 10:20 Stand-Up Meeting (20m)
 - 10:40 Update to the latest Unity version (10m)
