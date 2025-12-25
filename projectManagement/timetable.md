@@ -1,34 +1,27 @@
 # 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
-## 2026-01-21 - Final session
-- 10:15 Arrival (5m)
-- 10:20 Stand-Up Meeting (20m)
-- 10:40 Free work and discussions [2D/VR] (2h45m)
-   - In parallel: Review current project status
-   - In parallel: Break
-- 13:25 Outro (5m)
+## 2026-01-28 - Final session / Project Completion
+- 12:00 pizza and snacks (open end)
 
-## 2026-01-21
+## 2026-01-21 - Final release
 - 10:15 Arrival (5m)
 - 10:20 Stand-Up Meeting (20m)
 - 10:40 Presentation 5 [Tarik] (15m)
-- 10:55 Live Demo Smoke effect [Chris] (15m)
-- 11:10 Break (15m)
-- 11:25 Free work and discussions [2D/VR] (2h)
-   - In parallel: Review current project status
-   - In parallel: Break
+- 10:55 Live demo: smoke effect [Chris] (15m)
+- 11:10 Showcase/presentation: Quest build [Marcel] (15m)
+- 11:25 Break (15m)
+- 11:40 Free work and discussions [2D/VR] (1h45)
+   - In parallel: Ute discusses the final grades with each indivudually
+   - In parallel: Work on documentation; everyone should focus on a specific area
 - 13:25 Outro (5m)
 
-## 2026-01-14 - Sprint 3 ends / Retro Sprint 3
-- 10:15 Arrival (5m)
-- 10:20 StandUp Meeting (20m)
-- 10:40 Sprint Review (20m)
-- 11:00 Break (15m)
-- 11:15 Sprint Retro (45m)
-- 12:00 Break (15m)
-- 12:15 Free work and discussions [2D/VR] (1h10min)
-    - In parallel: Review current project status
-- 13:25 Outro (5m)
+## 2026-01-14 - Excursion to Würzburg
+- 08:00 Departure from Darmstadt
+- 10:00 Arrival in Würzburg
+- 14:00 Departure from Würzburg
+- 17:00 Arrival in Darmstadt
+
+**Those who did not attend the excursion are required to work on the documentation.**
 
 ## 2025-12-22 to 2026-01-11 christmas holidays
 
