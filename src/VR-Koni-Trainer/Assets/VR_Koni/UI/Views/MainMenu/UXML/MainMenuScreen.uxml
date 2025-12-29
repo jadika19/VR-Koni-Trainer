@@ -7,48 +7,47 @@
     <ui:Template name="MainMenuAdminView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Admin/UXML/MainMenuAdminView.uxml?fileID=9197481963319205126&amp;guid=717d950f1135cc842b336e3433a42061&amp;type=3#MainMenuAdminView" />
     <ui:Template name="MainMenuAboutView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/About/UXML/AboutSubView.uxml?fileID=9197481963319205126&amp;guid=12cdae806e114d8f9127f13b9e1efab0&amp;type=3#AboutSubView" />
     <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/Styles/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=b43838d69717a024db6a220e870d5598&amp;type=3#MainMenuStyle" />
-    <ui:VisualElement name="Screen" class="screen">
-        <ui:VisualElement name="UI" class="ui">
-            <ui:VisualElement name="SideBar" class="panel-background">
+    <ui:VisualElement name="Screen" class="screen grid-container">
+        <ui:VisualElement name="UI" class="ui grid">
+            <ui:VisualElement name="SideBar" class="panel-background col col-3">
                 <ui:VisualElement name="ProgramTitle">
-                    <ui:Label tabindex="-1" text="h_da " parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitlePrefix" class="title top-bar-buttons-text" />
-                    <ui:Label tabindex="-1" text="KoniTrainer" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ProgramTitleName" class="title top-bar-buttons-text" />
+                    <ui:Image name="VRKoniLogo" />
                 </ui:VisualElement>
                 <ui:VisualElement class="main-menu-toggle-button-group">
-                    <ui:Button name="HomeButton" text="Home" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="HomeButton" text="Home" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="HomeButtonIcon" class="button-icon-sidebar" />
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenHomeButtonLabelText" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="StatisticsButton" text="Statistiken" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="StatisticsButton" text="Statistiken" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="StatisticsButtonIcon" class="button-icon-sidebar" />
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenStatisticsButtonLabelText" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="GuideButton" text="Starthilfe" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="GuideButton" text="Starthilfe" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="GuideIcon" class="button-icon-sidebar" />
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenGuideButtonLabelText" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="SettingsButton" text="Einstellungen" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="SettingsButton" text="Einstellungen" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="SettingsButtonIcon" class="button-icon-sidebar" />
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenSettingsButtonLabelText" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="TutorialsButton" text="Tutorials" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="TutorialsButton" text="Tutorials" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="TutorialsButtonIcon" class="button-icon-sidebar" />
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenTutorialsButtonLabelText" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="AdminButton" text="Admin" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="AdminButton" text="Admin" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="AdminButtonIcon" class="button-icon-sidebar" />
                     </ui:Button>
-                    <ui:Button name="AboutButton" text="About Notes" display-tooltip-when-elided="true" class="button title button-sidebar">
+                    <ui:Button name="AboutButton" text="About Notes" display-tooltip-when-elided="true" class="button button-sidebar">
                         <ui:VisualElement name="AboutButtonIcon" class="button-icon-sidebar" />
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenAboutButtonLabelText" />
@@ -56,15 +55,14 @@
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" class="spacer" />
-                <ui:VisualElement name="Username" class="title button-sidebar username-display" style="flex-wrap: nowrap; flex-direction: row;">
+                <ui:Label name="UserButtonLabel" text="InsertName" display-tooltip-when-elided="true" class="button-sidebar">
                     <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar" />
-                    <ui:Label name="UserButtonLabel" text="InsertName" display-tooltip-when-elided="true" />
-                </ui:VisualElement>
+                </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement name="MainPanel">
+            <ui:VisualElement name="MainPanel" class="col col-9">
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
                     <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title" />
-                    <ui:VisualElement name="Content" class="panel-background">
+                    <ui:VisualElement name="Content">
                         <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="subview main-menu-view" style="display: none;" />
                         <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="subview main-menu-view" style="display: none;" />
                         <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="subview main-menu-view" style="display: none;" />
@@ -75,14 +73,14 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" text="Start VR" display-tooltip-when-elided="true" class="button title utton-actionbar-bottom" />
+                    <ui:Button name="StartVRButton" text="Start VR" display-tooltip-when-elided="true" class="button button-actionbar-bottom" />
                     <ui:VisualElement name="Spacer" class="spacer" />
-                    <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button title utton-actionbar-bottom">
+                    <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button button-actionbar-bottom">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenLogoutButtonLabelText" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="QuitButton" text="Beenden" display-tooltip-when-elided="true" class="button title utton-actionbar-bottom">
+                    <ui:Button name="QuitButton" text="Beenden" display-tooltip-when-elided="true" class="button button-actionbar-bottom">
                         <Bindings>
                             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuScreenQuitButtonLabelText" />
                         </Bindings>

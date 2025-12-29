@@ -6,6 +6,8 @@
     border-color: var(--color-button-border);
     padding: var(--space-s) var(--space-m);
     justify-content: center;
+    -unity-font-style: bold;
+    transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out, border-color 0.1s ease-in-out;
     cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
 
@@ -59,8 +61,10 @@
     padding: var(--space-s) var(--space-m);
     font-size: var(--font-size-m);
 }
+
 .selected,
-.selected:hover:enabled {
+.selected:hover:enabled,
+.unity-button-group__button:checked {
     background-color: var(--color-button-bg-selected);
     color: var(--color-button-text-selected);
 }

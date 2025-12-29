@@ -1,24 +1,16 @@
-#SideBar {
-    width: 300px;
-    height: 675px;
-    margin-right: 50px;
-    align-items: center;
-}
-
-.username-display {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    width: 100%;
+.main-menu-toggle-button-group {
     flex-direction: column;
+    align-items: center;
+    align-self: auto;
+    justify-content: flex-start;
+    flex-grow: 1;
 }
 
 .button-sidebar {
-    width: 264px;
-    height: 57px;
-    margin-top: 12px;
-    margin-bottom: 12px;
+    width: 100%;
+    height: 60px;
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
 }
 
 .button-icon-sidebar {
@@ -26,60 +18,48 @@
     height: 30px;
 }
 
+#UserButtonLabel {
+    margin: var(--space-none);
+    padding: var(--space-s) var(--space-m);
+    justify-content: center;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+
+#MainPanel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
 #MainContentContainer {
-    width: 1130px;
-    height: 675px;
+    flex-grow: 1;
+    overflow: auto;
+    margin-bottom: var(--grid-gutter);
+}
+
+#MainMenuAdminSubViewFailureCriteriaSubView {
+    max-height: 670px;
 }
 
 #BottomActionBar {
-    position: absolute;
-    top: 700px;
-    width: 1130px;
     height: 100px;
 }
 
-.button-actionbar-bottom {
-    width: 150px;
-    margin-left: 15px;
-    margin-right: 15px;
-}
-
-#Description {
-    white-space: normal;
-}
-
-.unity-button-group {
-    flex-direction: column;
-}
-
-.selected {
-    background-color: var(--color-button-primary-bg-selected);
-    color: var(--color-button-primary-text);
-}
-
-.main-menu-toggle-button-group {
-    flex-direction: column;
-    align-items: center;
-    align-self: auto;
-    justify-content: space-between;
-    flex-grow: 5;
-}
-
-.main-menu-toggle-button-group > .button-sidebar {
-    margin: 2px 4px;
-}
-
 #ProgramTitle {
-    flex-direction: row;
+    margin-bottom: var(--space-s);
 }
 
-#ProgramTitlePrefix {
-    color: var(--color-accent);
-    font-size: 30px;
+#VRKoniLogo {
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/logo_konitrainer.svg?fileID=7388822144124034973&guid=f85ea465a9d493c4f8ac587b3e39f6ee&type=3#logo_konitrainer");
+    -unity-background-scale-mode: scale-to-fit;
+    width: 100%;
+    height: 70px;
 }
 
-#ProgramTitleName {
-    font-size: 30px;
+.main-menu-view .unity-tab-view {
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
 }
 
 #HomeButtonIcon {
@@ -110,42 +90,6 @@
     background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_about.png?fileID=21300000&guid=61d008375ed35fc428e801175c3982ee&type=3#icon_about");
 }
 
-#UserButton {
-    flex-direction: row;
-}
-
 #UserButtonIcon {
     background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_person.png?fileID=21300000&guid=0f90ce238502f4243bff99397ecf6f96&type=3#icon_person");
-    margin-right: 10px;
-}
-
-#UserButtonLabel {
-    margin: var(--space-none);
-    padding: var(--space-none);
-    align-self: center;
-    height: auto;
-}
-
-#MainPanel {
-    width: 20%;
-    height: 100%;
-}
-
-#Content {
-    flex-grow: 1;
-    background-color: var(--color-surface);
-    padding: 10px;
-}
-
-.main-menu-view {
-    flex-grow: 1;
-}
-
-.button-sidebar {
-    transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
-    border-width: 0;
-}
-
-:root {
-    --unity-focus-ring-color: transparent;
 }

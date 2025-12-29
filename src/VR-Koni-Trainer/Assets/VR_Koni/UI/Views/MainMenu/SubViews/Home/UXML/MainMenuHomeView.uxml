@@ -2,7 +2,7 @@
     
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
 
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+    <ui:VisualElement name="Content" class="">
         <ui:Label text="Koni-Trainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title" />
         <ui:Label name="HomeViewDescriptionText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text">
                 <Bindings>

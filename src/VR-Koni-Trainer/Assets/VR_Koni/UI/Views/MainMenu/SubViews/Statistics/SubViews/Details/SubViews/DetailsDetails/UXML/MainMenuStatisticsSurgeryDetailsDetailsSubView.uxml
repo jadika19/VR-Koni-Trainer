@@ -1,8 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     
-    <ui:VisualElement name="ContentContainer">
-        <ui:VisualElement name="DetailsDetailsInformationContainer">
-            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+    <ui:VisualElement name="ContentContainer" class="">
+        <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
                 <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
@@ -10,7 +10,7 @@
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
                 <ui:Label text="Max depth" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
@@ -18,7 +18,7 @@
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailContactValueLabel"/>
                 <ui:Label text="Contact" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
@@ -26,7 +26,7 @@
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement class="statistics-subview-surgery-details-information-box">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsVolumeValueLabel"/>
                 <ui:Label text="Volume" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
@@ -44,7 +44,7 @@
             </ui:Label>
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
         </ui:VisualElement>
-        <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1050"/>
+        <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100"/>
         
     </ui:VisualElement>
 </ui:UXML>

@@ -19,3 +19,7 @@
     width: 56px;
     height: 56px;
 }
+
+#ImageGallery {
+    height: 250px;
+}

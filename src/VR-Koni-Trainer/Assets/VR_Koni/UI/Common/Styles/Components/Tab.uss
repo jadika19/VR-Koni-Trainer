@@ -10,7 +10,7 @@
     flex-grow: initial;
     justify-content: center;
     align-items: center;
-    border-bottom-width: var(--border-width-xl);
+    border-bottom-width: var(--border-width-xxl);
 }
 
 .unity-tab__header-label {

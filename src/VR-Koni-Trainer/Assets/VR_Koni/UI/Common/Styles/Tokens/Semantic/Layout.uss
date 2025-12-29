@@ -1,0 +1,24 @@
+:root {
+    /* Page grid */
+    --grid-columns: 12;
+
+    /* Gutters */
+    --grid-gutter-s: 8px;
+    --grid-gutter-m: 16px;
+    --grid-gutter-l: 24px;
+    
+    --grid-glutter-s-inv: -8px;
+    --grid-gutter-m-inv: -16px;
+    --grid-gutter-l-inv: -24px;
+
+    /* Active gutter */
+    --grid-gutter: var(--grid-gutter-m);
+    --grid-glutter-inv: var(--grid-gutter-m-inv);
+
+    /* Max content width (centered layouts) */
+    --grid-max-width: 1700px;
+
+    /* Page padding */
+    --grid-page-padding: 16px;
+}
+

@@ -12,21 +12,38 @@
     --neutral-900-rgb: rgb(0,0,0);
 
     /* blues */
-    --blue-700-rgb:  rgb(16,70,161);
-    --blue-600-rgb:  rgb(16,101,180);
-    --blue-500-rgb:  rgb(0,122,255);
-    --blue-400-rgb:  rgb(22,141,254);
-    --blue-300-rgb:  rgb(0,158,255);
-    --blue-200-rgb:  rgb(100,180,255);
+    --blue-100-rgb:  #cce4ff;
+    --blue-200-rgb:  #99caff;
+    --blue-300-rgb:  #66afff;
+    --blue-400-rgb:  #3395ff;
+    --blue-500-rgb:  #007aff;
+    --blue-600-rgb:  #0062cc;
+    --blue-700-rgb:  #004999;
+    --blue-800-rgb:  #003166;
+    --blue-900-rgb:  #001833;
 
     /* reds */
-    --red-600-rgb:   rgb(211,47,47);
-    --red-500-rgb:   rgb(255,0,0);
-    
+    --red-100-rgb:   rgb(255,0,0);
+    --red-200-rgb:   rgb(255,0,0);
+    --red-300-rgb:   rgb(255,0,0);
+    --red-400-rgb:   rgb(255,0,0);
+    --red-500-rgb:   #ff1200;
+    --red-600-rgb:   #cc0e00;
+    --red-700-rgb:   #990b00;
+    --red-800-rgb:   #660700;
+    --red-900-rgb:   #330400;
+
+
     /* oranges */
-    --orange-600-rgb: rgb(179,89,26);
-    --orange-500-rgb: rgb(191,96,29);
+    --orange-100-rgb: rgb(238,120,36);
+    --orange-200-rgb: rgb(238,120,36);
+    --orange-300-rgb: rgb(238,120,36);
     --orange-400-rgb: rgb(238,120,36);
+    --orange-500-rgb: rgb(191,96,29);
+    --orange-600-rgb: rgb(179,89,26);
+    --orange-700-rgb: rgb(179,89,26);
+    --orange-800-rgb: rgb(179,89,26);
+    --orange-900-rgb: rgb(179,89,26);
 
     /* alphas */
     --white-60: rgba(255,255,255,0.6);

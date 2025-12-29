@@ -7,11 +7,11 @@
     --color-text-secondary: var(--neutral-200-rgb);
     --color-text-inverse:   var(--neutral-900-rgb);
 
-    --color-accent:         var(--blue-600-rgb);
-    --color-accent-hover:   var(--blue-400-rgb);
+    --color-accent:         var(--blue-500-rgb);
+    --color-accent-hover:   var(--blue-300-rgb);
     
-    --color-warning:        var(--orange-600-rgb);
-    --color-danger:         var(--red-600-rgb);
+    --color-warning:        var(--orange-500-rgb);
+    --color-danger:         var(--red-500-rgb);
 
     --overlay-strong:       var(--black-76);
     --overlay-weak:         var(--black-36);
@@ -27,16 +27,16 @@
     --color-button-bg-selected: var(--blue-700-rgb);
     --color-button-text-selected: var(--neutral-0-rgb);
     
-    --color-button-primary-bg: var(--blue-600-rgb);
+    --color-button-primary-bg: var(--blue-500-rgb);
     --color-button-primary-text: var(--neutral-0-rgb);
-    --color-button-primary-bg-hover: var(--blue-400-rgb);
-    --color-button-primary-bg-active: var(--blue-200-rgb);
+    --color-button-primary-bg-hover: var(--blue-300-rgb);
+    --color-button-primary-bg-active: var(--blue-100-rgb);
     --color-button-primary-bg-selected: var(--blue-700-rgb);
     
-    --color-button-accent-bg: var(--orange-600-rgb);
+    --color-button-accent-bg: var(--orange-500-rgb);
     --color-button-accent-text: var(--neutral-0-rgb);
-    --color-button-accent-bg-hover: var(--orange-500-rgb);
-    --color-button-accent-bg-active: var(--orange-400-rgb);
+    --color-button-accent-bg-hover: var(--orange-300-rgb);
+    --color-button-accent-bg-active: var(--orange-100-rgb);
 
     --color-button-disbaled-bg: var(--neutral-700-rgb);
     

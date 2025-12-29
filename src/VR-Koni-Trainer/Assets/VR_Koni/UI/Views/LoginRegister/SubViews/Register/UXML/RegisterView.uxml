@@ -40,7 +40,7 @@
         </ui:Label>
 
         <ui:Button name="RegisterButton" text="Registrieren" focusable="false"
-                   class="button button-big button-blue title">
+                   class="button button-big button-blue">
             <localize:LocalizedString property="text" table="UIToolkitStringTableCollection"
                                       entry="RegisterViewRegisterButtonLabelText" />
         </ui:Button>

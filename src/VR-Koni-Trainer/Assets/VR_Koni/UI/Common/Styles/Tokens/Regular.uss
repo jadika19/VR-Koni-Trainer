@@ -1,0 +1,6 @@
+.layout-regular {
+    --grid-gutter: var(--grid-gutter-m);
+    --grid-gutter-inv: var(--grid-gutter-m-inv);
+    --grid-page-padding: var(--grid-gutter-m);
+    --grid-max-width: 1200px;
+}

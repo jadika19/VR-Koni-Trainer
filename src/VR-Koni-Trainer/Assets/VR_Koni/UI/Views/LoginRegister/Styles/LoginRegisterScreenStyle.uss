@@ -14,7 +14,7 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    min-height: 80px;
+    min-height: 60px;
 }
 
 .dsgvo-label {
@@ -55,21 +55,21 @@
     padding: var(--space-none);
     position: absolute;
     left: 90%;
-    top: +47px;
+    top: 47px;
     background-color: transparent;
     border-width: var(--border-width-none);
 }
 
 .eye-icon {
-    background-image: url('../Art/eye.png');
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/LoginRegister/Art/eye.png?fileID=2800000&guid=47a084506ce39e842952a6fcd155d22d&type=3#eye");
 }
 
 .eye-icon--slashed {
-    background-image: url('../Art/eye_slashed.png');
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/LoginRegister/Art/eye_slashed.png?fileID=2800000&guid=94e804a50d28d07419ead6f2ebc1f5cb&type=3#eye_slashed");
 }
 
 #ErrorLabel {
-    color: var(--color-danger); 
+    color: var(--color-danger);
 }
 
 .privacy-policy-scrollview {
@@ -87,11 +87,13 @@
     white-space: normal;
     overflow: visible;
 }
+
 .button-hint {
     align-self: center;
     color: var(--color-text-secondary);
     padding-left: var(--space-2xs);
 }
+
 #GoBackToRegisterScreenLabel {
     color: var(--color-accent);
     height: 25px;
@@ -101,11 +103,9 @@
 
 #ShowPrivacyPolicyLabel {
     color: var(--color-accent);
-    margin-bottom: var(--space-l);
+    margin-bottom: var(--space-m);
 }
 
-
-/* ===== BLOCK: login_register__bottomcontainer ===== */
 .login_register__bottomcontainer {
     flex-grow: 1;
     flex-direction: row;
@@ -119,30 +119,30 @@
     height: 27px;
 }
 
-.login_register__bottomcontainer__link{
+.login_register__bottomcontainer__link {
     height: 27px;
     width: 100px;
     color: var(--color-accent);
 }
 
-/* ===== Login Register Screen ===== */
 .ui {
     flex-direction: column;
 }
 
 .login__panel-background {
-    width: 900px; 
+    width: 900px;
     height: 900px;
 }
 
-/* ===== BLOCK: quit-button ===== */
 .quit-button {
-    background-image: url('../../../Common/Art/icon_close.png');
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/icon_close.png?fileID=21300000&guid=40894c112e294d36a297108fcffe6bd8&type=3#icon_close");
     width: 59px;
     height: 60px;
     margin: var(--space-l);
     background-color: var(--color-bg);
     border-width: var(--border-width-none);
+    right: 0;
+    position: absolute;
 }
 
 .quit-button:hover {
@@ -154,64 +154,39 @@
 }
 
 #MainPanelHeader {
-    flex-grow: initial; 
-    flex-direction: column; 
-    align-items: center; 
-    justify-content: flex-start; 
-    align-self: center; 
-    height: 277px; 
+    flex-grow: initial;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: center;
+    height: 270px;
     width: 892px;
 }
 
+.login__panel-background .grid-container {
+    max-width: 600px;
+}
+
 #HeaderContainerUp {
-    flex-grow: 1; 
-    width: 520px;
-    align-items: auto;
-    flex-direction: row;
-    flex-wrap: nowrap; 
-    justify-content: space-around;
-    height: 164px; 
-    left: auto;
+    width: 600px;
+    height: 280px;
 }
 
-#HeaderImageWuerzburg1 {
-    background-image: url('../Art/uni_wuerzuburg_logo_1.png'); 
-    width: 266px; 
-    height: 109px;
-    margin-top: var(--space-s);
-    margin-bottom: var(--space-s);
+#HeaderImages1 {
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/logo_frauenklinik-white.svg?fileID=7388822144124034973&guid=b839420b9fa2e4820acda6b55c2107a6&type=3#logo_frauenklinik-white");
+    -unity-background-scale-mode: scale-to-fit;
+    width: 100%;
+    height: 100%;
 }
 
-#HeaderImageWuerzburg2 {
-    background-image: url('../Art/uni_wuerzuburg_logo_2.png'); 
-    width: 230px; 
-    height: 110px;
-    margin-top: var(--space-s);
-    margin-bottom: var(--space-s);
-}
-
-#HeaderContainerRight {
-    flex-grow: 1;
-    width: 805px;
-    flex-direction: row-reverse;
-    justify-content: flex-start;
-    align-self: stretch;
-    height: 96px;
-}
-
-#HeaderContainerDown {
-    flex-grow: 1;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: auto; 
-    height: 76px;
-    width: 591px; 
-    align-self: auto;
-    flex-wrap: wrap-reverse;
+#HeaderImages2 {
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/logo_uniklinik-white.svg?fileID=7388822144124034973&guid=751297a0696a44628b6965c5537d45bf&type=3#logo_uniklinik-white");
+    -unity-background-scale-mode: scale-to-fit;
+    width: 100%;
+    height: 100%;
 }
 
 #ProgramTitle {
-    margin-top: 125px;
     flex-direction: row;
     flex-grow: 1;
     align-items: stretch;
@@ -221,30 +196,22 @@
     width: 512px;
 }
 
-#ProgramTitlePrefix{
-    color: var(--color-accent);
-    font-size: var(--font-size-l);
-    height: 61px;
-    width: 88px;
-}
-
-#ProgramTitleName{
-    font-size: var(--font-size-l);
-    height: 61px;
-    width: 186px;
+#VRKoniLogo {
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/logo_konitrainer.svg?fileID=7388822144124034973&guid=f85ea465a9d493c4f8ac587b3e39f6ee&type=3#logo_konitrainer");
+    -unity-background-scale-mode: scale-to-fit;
+    width: 50%;
 }
 
 #MainPanelContent {
-    padding-left: 25%;
-    padding-right: 25%; 
-    height: 314px; 
+    padding-left: 20%;
+    padding-right: 20%;
+    height: 314px;
     width: 859px;
 }
 
 #LoginView {
-    margin-top: var(--space-m);
+
 }
-/* ===== Login View ===== */
 
 .main-content-text-field {
     flex-direction: column;
@@ -255,11 +222,3 @@
     margin-bottom: var(--space-xl);
     margin-top: var(--space-m);
 }
-
-
-
-
-
-
-
-

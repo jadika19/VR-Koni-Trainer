@@ -85,6 +85,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
             
             GameManager.Instance.OnGameStateChanged += CheckGamestate;
+
+            if (_smokeParticleSystem == null)
+                return;
             
             _smokeParticleSystem.Stop();
         }
