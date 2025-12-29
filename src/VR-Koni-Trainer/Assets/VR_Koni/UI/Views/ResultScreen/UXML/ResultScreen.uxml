@@ -8,12 +8,12 @@
             <ui:Instance template="LooseView" name="LooseView" style="display:none" />
         </ui:VisualElement>
         <ui:VisualElement name="Buttons" class="buttons">
-            <ui:Button name="RepeatOperationButton" text="Repeat Operation" class="button main-content-big-button title button-blue">
+            <ui:Button name="RepeatOperationButton" text="Repeat Operation" class="button button-blue">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="repeat-operation-button" />
                 </Bindings>
             </ui:Button>
-            <ui:Button name="MainMenuButton" text="Back to Main Menu" class="button main-content-big-button title button-blue">
+            <ui:Button name="MainMenuButton" text="Back to Main Menu" class="button">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="back-main-menu-button" />
                 </Bindings>

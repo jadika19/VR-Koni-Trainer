@@ -7,8 +7,9 @@
     <ui:Template name="Lesson5" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson5.uxml?fileID=9197481963319205126&amp;guid=9ccb82567dadbee4c9dd9bc69b2e5daf&amp;type=3#Lesson5" />
     <ui:Template name="Lesson6" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson6.uxml?fileID=9197481963319205126&amp;guid=86c6a6addf79b734d97a8dc97df5d2f9&amp;type=3#Lesson6" />
     <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
+    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/StyleTutorial.uss" />
     <ui:VisualElement name="Screen" class="screen">
-        <ui:VisualElement name="UI" class="ui">
+        <ui:VisualElement name="UI" class="ui-tutorial">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
                 <ui:VisualElement name="MainPanel" class="main-panel">
                     <ui:Instance template="Lesson1" name="Lesson1" class="lesson__interface" style="display:none" />

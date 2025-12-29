@@ -1,23 +1,34 @@
+:root, 
 .unity-text-element {
     color: var(--color-text-primary);
     -unity-font: var(--font-family-medium);
     -unity-font-definition: var(--font-family-medium);
-    -unity-font-style: var(--font-weight-medium);
+    -unity-font-style: normal;
     font-size: var(--font-size-m);
 }
 
 .title {
-    -unity-font: var(--font-family-bold);
-    -unity-font-definition: var(--font-family-bold);
-    -unity-font-style: var(--font-weight-bold);
+    -unity-font-style: bold;
     font-size: var(--font-size-2xl);
 }
 
 .sub-title {
-    -unity-font-style: var(--font-weight-bold);
+    -unity-font-style: bold;
     font-size: var(--font-size-xl);
 }
 
 Label {
     font-size: var(--font-size-m);
+}
+
+.color-accent {
+    color: var(--color-accent);
+}
+
+.color-danger {
+    color: var(--color-danger);
+}
+
+.color-warning {
+    color : var(--color-warning);
 }

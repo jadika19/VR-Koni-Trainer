@@ -8,26 +8,33 @@
     width: 200px;
 }
 
-.row {
+/*.row {
     flex-direction: row;
     align-items: flex-end;
     margin-bottom: 20px;
     height: 60px;
-}
+}*/
 
-.title {
+/*.title {
     margin-left: 10px;
     width: 175px;
-}
-
-.sub-title {
-    width: 150px;
-    -unity-font-style: bold;
-    font-size: var(--font-size-sub-title);
-}
+}*/
 
 .unity-button-group {
     flex-direction: row;
+}
+
+.unity-button-group__button {
+    margin-left: var(--space-s);
+    margin-right: var(--space-s);
+}
+
+.unity-button-group__button--left {
+    margin-left: var(--space-none);
+}
+
+.unity-button-group__button--right {
+    margin-right: var(--space-none);
 }
 
 #StatisticsDetailTimestampLabel {
@@ -36,7 +43,6 @@
     padding: 9px;
     border-radius: 14px;
     left: 250px;
-    font-size: 18px;
     -unity-font-style: bold;
 }
 
@@ -59,9 +65,9 @@
     flex-grow: 1;
 }
 
-#ExportStatisticsRow {
+/*#ExportStatisticsRow {
     height: 98px;
-}
+}*/
 
 #HomeViewDescriptionText {
     white-space: normal;
@@ -73,16 +79,14 @@
 }
 
 .label {
-    font-size: 18px;
     margin: 0;
 }
 
 .action {
-    width: 350px;
+    width: 100%;
 }
 
 #VolumeSliderExplanationLabel {
-    font-size: 20px;
     margin: 0;
 }
 
@@ -107,6 +111,5 @@
 }
 
 .label {
-    font-size: 18px;
     margin: 0;
 }

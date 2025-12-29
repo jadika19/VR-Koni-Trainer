@@ -1,8 +1,16 @@
 .unity-text-field__label {
-    color: var(--color-darker-white-rgb);
+    color: var(--color-text-primary);
 }
 
-.unity-base-field__input {
+.unity-base-field:focus:enabled > .unity-text-field__label {
+    color: var(--color-accent);
+}
+
+.unity-base-text-field:focus:enabled > .unity-text-field__input {
+    border-color: var(--color-accent);
+}
+
+.unity-base-text-field__input {
     background-color: var(--color-dark-grey-rgb);
 }
 

@@ -15,7 +15,8 @@
     font-size: var(--font-size-s);
 }
 
-.unity-base-popup-field:hover > .unity-base-popup-field__input {
+.unity-base-popup-field:hover > .unity-base-popup-field__input,
+.unity-base-popup-field:hover:enabled > .unity-base-popup-field__input{
     background-color: var(--color-button-bg-hover);
 }
 

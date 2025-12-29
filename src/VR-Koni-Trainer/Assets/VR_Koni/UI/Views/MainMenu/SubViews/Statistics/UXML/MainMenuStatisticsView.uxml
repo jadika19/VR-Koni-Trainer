@@ -10,7 +10,7 @@
     <ui:Template name="MainMenuStatisticsOverviewSubView" src="../SubViews/Overview/UXML/MainMenuStatisticsOverviewSubView.uxml" />
     <ui:Template name="MainMenuStatisticsTrendSubView" src="../SubViews/Trend/UXML/MainMenuStatisticsTrendSubView.uxml" />
 
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+    <ui:VisualElement name="Content" class="">
         <ui:Label name="StatisticsDetailTimestampLabel"/>
         <ui:VisualElement>
             <ui:TabView>

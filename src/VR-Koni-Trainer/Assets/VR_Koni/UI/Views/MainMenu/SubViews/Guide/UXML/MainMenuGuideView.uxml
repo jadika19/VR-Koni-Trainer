@@ -3,7 +3,7 @@
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
     <Style src="../Styles/GuideSubView.uss" />
     
-    <ui:VisualElement name="Content" class="panel-background main-menu-panel">
+    <ui:VisualElement name="Content" class="">
         <ui:VisualElement name="GuideImageContainer"/>
     </ui:VisualElement>
 </ui:UXML>
