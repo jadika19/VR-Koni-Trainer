@@ -273,7 +273,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
         }
 
-        private async void OnUploadClicked()
+        private void OnUploadClicked()
         {
             if (currentProvider == null)
             {
