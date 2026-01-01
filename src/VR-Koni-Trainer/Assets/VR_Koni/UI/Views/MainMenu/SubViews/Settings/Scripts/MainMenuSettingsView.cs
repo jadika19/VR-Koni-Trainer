@@ -195,7 +195,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
         
         private void EnterHeadsetCalibrationVR()
         {            
-            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderEnterHeadsetCalibrationVRLocalized,
+            PopupScreenManager.Instance.ShowStandardPopup(headerLocalized: popupHeaderEnterHeadsetCalibrationVRLocalized,
                                   descriptionLocalized: popupDescriptionEnterHeadsetCalibrationVRLocalized,
                                   leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
                                   actionLeft: null,

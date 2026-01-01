@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: OnBoarding_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: e1a67c4edfd96fb46b6bddfeee550284, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3235093086208
+    m_Localized: Welcome to the Conization Procedure Trainer! This onboarding will
+      guide you through the key functions of the VR environment. Please use your
+      controller to point at the "Next" button on this screen and click it to proceed
+      to the next step.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417856
+    m_Localized: If you feel too high or too low, you can automatically recalibrate
+      your height by holding down the small marked button.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417857
+    m_Localized: Use the Circle Menu to access important settings at any time. Here
+      you can return to the Main Menu or Login Screen, toggle the suction system
+      sound, and turn the controller button labels on or off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417858
+    m_Localized: 'You can move in two ways: use the thumbstick to walk or the button
+      to jump (teleport). To jump, point at the floor and release the button. Use
+      the colored point near the patient chair to automatically move into the correct
+      position for treatment.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612160
+    m_Localized: You can adjust the height of the gynecology chair. Use the glowing
+      control panel on the wall to the right behind the chair. Press the buttons
+      there to set your preferred working height.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612161
+    m_Localized: The colposcope provides a detailed view of the surgical field. Move
+      your head close to the eyepieces, and the view will automatically switch to
+      the magnified colposcope perspective.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612162
+    m_Localized: You can adjust the magnification of the colposcope using the marked
+      buttons on your controller. Press the upper button to zoom in and the lower
+      button to zoom out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612163
+    m_Localized: The glowing sling is your surgical instrument. Use the Grab Button
+      to pick up the sling.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612164
+    m_Localized: You can briefly let the sling hover in mid-air to adjust your grip.
+      Simply release the Grip Button; you then have 5 seconds to reposition your
+      hand and regrip the sling before it returns to its original position.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612165
+    m_Localized: Before starting the procedure, here is an overview of the controller
+      buttons and their functions. Try to remember these labels, or turn them back
+      on via the menu if needed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612166
+    m_Localized: You are now ready to perform the procedure. Guide the sling precisely
+      and steadily through the tissue. Correct execution of this step is vital for
+      a successful learning outcome.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612167
+    m_Localized: After the tissue removal (cutout), you can inspect the specimen.
+      Grab it with the controller and lift it up. Examine it from different angles
+      to assess the quality of the excision.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612168
+    m_Localized: After the procedure, you will receive a LLETZ Score. This value
+      rates the quality and precision of your surgery. Lower scores are better, as
+      they indicate a more precise and complete removal of the tissue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3616473706012672
+    m_Localized: The glowing sling is your surgical instrument. To pick it up, you
+      grab it intuitively.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

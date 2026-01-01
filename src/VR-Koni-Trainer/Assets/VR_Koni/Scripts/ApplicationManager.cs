@@ -17,6 +17,8 @@ namespace VR_Koni
     {
         private static ApplicationManager instance;
         public static event LoginHandler OnLoginStateChanged;
+        public static event Action OnSwitchToLoginOrMainMenu;
+
         public delegate void LoginHandler(bool isLoggedIn);
 
         public static bool isLoggedIn = false;
@@ -35,6 +37,7 @@ namespace VR_Koni
         
         public static void SwitchToLoginRegister()
         {
+            OnSwitchToLoginOrMainMenu?.Invoke();
             DataManager.Instance?.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
             isLoggedIn = false;
@@ -44,6 +47,7 @@ namespace VR_Koni
 
         public static void SwitchToMainMenu()
         {
+            OnSwitchToLoginOrMainMenu?.Invoke();
             isLoggedIn = true;
             SwitchToVRWaitingRoom();
             OnLoginStateChanged?.Invoke(true);
@@ -52,6 +56,7 @@ namespace VR_Koni
 
         public static void SwitchToMainMenu(MainMenuScreenManager.MainMenuView mainMenuView)
         {
+            OnSwitchToLoginOrMainMenu?.Invoke();
             isLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
             SwitchToVRWaitingRoom();
@@ -121,7 +126,7 @@ namespace VR_Koni
                 TableReference = ProjectConstants.UiToolKitLocalizationTableName,
                 TableEntryReference = "MainMenuScreenLogOutPopupRightButtonText"
             };
-            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderQuitLocalized,
+            PopupScreenManager.Instance.ShowStandardPopup(headerLocalized: popupHeaderQuitLocalized,
                                     descriptionLocalized: popupDescriptionQuitLocalized,
                                     leftButtonTextLocalized: popupLeftButtonTextQuitLocalized,
                                     actionLeft: null,

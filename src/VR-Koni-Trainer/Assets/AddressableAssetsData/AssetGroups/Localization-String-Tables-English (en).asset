@@ -28,6 +28,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc2984aedcf07b043ad6aa3f579fc286
+    m_Address: OnBoarding_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d49212ca8ca665a4b99ea61db3f0c649
     m_Address: UIToolkitStringTableCollection_en
     m_ReadOnly: 1

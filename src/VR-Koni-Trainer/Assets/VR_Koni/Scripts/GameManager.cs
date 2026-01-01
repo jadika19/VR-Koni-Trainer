@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VR_Koni.OnBoarding;
 using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UserData;
@@ -56,6 +57,7 @@ namespace VR_Koni
                 DataManager.Instance.WriteSurgery(surgery);
             if (loseCriteria.Count == 0)
             {
+                OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.OnBoardingState.Lesson_Cutout);
                 OnGameStateChanged?.Invoke(GameState.OperationDone);
             }
             else

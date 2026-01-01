@@ -108,7 +108,7 @@ namespace VR_Koni.GUI.UI_Toolkit.MainMenu.Views.TutorialsViews
             PlayerPrefs.SetInt("lesson", lessonNumber);
 
             const string SCENE_NAME = "Tutorials_Simulation_Scene";
-            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderEnterVRLocalized,
+            PopupScreenManager.Instance.ShowStandardPopup(headerLocalized: popupHeaderEnterVRLocalized,
                                     descriptionLocalized: popupDescriptionEnterVRLocalized,
                                     leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
                                     actionLeft: null,

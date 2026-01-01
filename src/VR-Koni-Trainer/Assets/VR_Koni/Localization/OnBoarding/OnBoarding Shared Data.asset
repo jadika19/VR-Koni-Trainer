@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: OnBoarding Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: OnBoarding
+  m_TableCollectionNameGuidString: e1a67c4edfd96fb46b6bddfeee550284
+  m_Entries:
+  - m_Id: 3235093086208
+    m_Key: Lesson_Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417856
+    m_Key: Lesson_Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417857
+    m_Key: Lesson_Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417858
+    m_Key: Lesson_Movement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612160
+    m_Key: Lesson_Chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612161
+    m_Key: Lesson_Colposcope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612162
+    m_Key: Lesson_Colposcope_Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612163
+    m_Key: Lesson_Sling_Grab_Default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612164
+    m_Key: Lesson_Sling_Reach_Around
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612165
+    m_Key: Lesson_Overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612166
+    m_Key: Lesson_Sling_Cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612167
+    m_Key: Lesson_Cutout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612168
+    m_Key: Lesson_Lletz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3616473706012672
+    m_Key: Lesson_Sling_Grab_Index
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4792245995931959296
+  references:
+    version: 2
+    RefIds:
+    - rid: 4792245995931959296
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1765898996378

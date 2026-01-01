@@ -45,7 +45,9 @@
             
             <popup:PopupView name="EmbeddedPopup" 
                              HeaderText="Embedded Popup" 
-                             DescriptionText="This popup's properties are set in UXML.\n\nVisibility is controlled via code." 
+                             DescriptionText="This popup's properties are set in UXML.\n\nVisibility is controlled via code."
+                             CheckboxLabel="This is additional checkboxLabel for the embedded popup."
+                             InfoTipText="This is additional info text for the embedded popup."
                              LeftButtonText="Close" 
                              RightButtonText="Accept" />
         </ui:VisualElement>

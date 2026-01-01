@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: OnBoarding_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: e1a67c4edfd96fb46b6bddfeee550284, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3235093086208
+    m_Localized: "Willkommen im Koni-Operations-Trainer! Dieses OnBoarding f\xFChrt
+      Sie durch die wichtigsten Funktionen der VR-Umgebung. Bitte nutzen Sie Ihren
+      Controller, um auf den \"Fortfahren\"-Knopf auf diesem Bildschirm zu zeigen
+      und ihn anzuklicken. So gelangen Sie zum n\xE4chsten Schritt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417856
+    m_Localized: "Falls Sie von der H\xF6he zu hoch oder zu niedrig sind, k\xF6nnen
+      Sie Ihre Gr\xF6\xDFe automatisch neu kalibrieren lassen, indem Sie den kleinen
+      markierten Knopf gedr\xFCckt halten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417857
+    m_Localized: "\xDCber das Kreismen\xFC k\xF6nnen Sie jederzeit wichtige Einstellungen
+      vornehmen. Hier finden Sie Optionen, um zum Hauptmen\xFC oder Login-Bildschirm
+      zur\xFCckzukehren, den Sound der Absauganlage an- oder auszuschalten und die
+      Beschriftungen der Controller-Tasten ein- und auszublenden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235143417858
+    m_Localized: "Sie k\xF6nnen sich auf zwei Arten bewegen: Nutzen Sie das Steuerkreuz
+      zum Laufen oder die Taste zum Springen (Teleportieren). Zeigen Sie dazu auf
+      den Boden und lassen Sie die Taste los. Am Patientenstuhl finden Sie einen
+      farbigen Punkt, der Sie direkt in die richtige Position f\xFCr die Behandlung
+      bringt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612160
+    m_Localized: "Sie k\xF6nnen die H\xF6he des Gyn\xE4kologie-Stuhls anpassen. Nutzen
+      Sie dazu das leuchtende Bedienfeld an der Wand rechts hinter dem Stuhl. Dr\xFCcken
+      Sie dort auf die Kn\xF6pfe, um die f\xFCr Sie angenehmste Arbeitsh\xF6he einzustellen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612161
+    m_Localized: "Das Kolposkop erlaubt eine detaillierte Sicht auf das Operationsfeld.
+      Bewegen Sie Ihren Kopf nah an die Okulare heran. Die Kameraansicht schaltet
+      dann automatisch auf die vergr\xF6\xDFerte Kolposkop-Perspektive um."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612162
+    m_Localized: "Sie k\xF6nnen die Vergr\xF6\xDFerung des Koloposkops anpassen.
+      Benutzen Sie dazu die markierten Kn\xF6pfe am Controller. Dr\xFCcken Sie, um
+      hineinzuzoomen den oberen Knopf und den unteren um wieder herauszuzoomen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612163
+    m_Localized: Die leuchtende Schlinge ist Ihr Operationsinstrument. Nutzen Sie
+      den Greif-Knopf, um die Schlinge in die Hand zu nehmen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612164
+    m_Localized: "Sie k\xF6nnen die Schlinge zum Umgreifen kurz in der Luft schweben
+      lassen. Lassen Sie dazu einfach den Greif-Knopf los. Sie haben dann 5 Sekunden
+      Zeit, um Ihre Hand neu zu positionieren und die Schlinge wieder zu greifen,
+      bevor sie an ihren Platz zur\xFCckkehrt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612165
+    m_Localized: "Bevor Sie mit der Operation beginnen, sehen Sie hier noch einmal
+      eine \xDCbersicht der Controller-Tasten und ihrer Funktionen. Halten Sie diese
+      Beschriftungen im Kopf oder schalten Sie sie bei Bedarf \xFCber das Men\xFC
+      wieder ein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612166
+    m_Localized: "Jetzt sind Sie bereit, die Operation durchzuf\xFChren. F\xFChren
+      Sie die Schlinge pr\xE4zise und ruhig \xFCber das zu entfernende Gewebe. Die
+      korrekte Ausf\xFChrung dieses Schritts ist entscheidend f\xFCr den Lernerfolg."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612167
+    m_Localized: "Nach der Gewebeentfernung (Cutout) k\xF6nnen Sie dieses Probenst\xFCck
+      begutachten. Greifen Sie es mit dem Controller und heben Sie es hoch. Untersuchen
+      Sie es aus verschiedenen Winkeln, um die Qualit\xE4t der Exzision zu beurteilen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3235147612168
+    m_Localized: "Sie erhalten nach der Operation einen LLETZ-Score. Dieser Wert
+      bewertet die Qualit\xE4t und Pr\xE4zision Ihres chirurgischen Eingriffs. Niedrigere
+      Werte sind besser, da sie eine pr\xE4zisere und vollst\xE4ndige Entfernung
+      des Gewebes indizieren."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3616473706012672
+    m_Localized: Die leuchtende Schlinge ist Ihr Operationsinstrument. Um die Schlinge
+      in die Hand zu nehmen, greifen Sie sie intuitiv.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

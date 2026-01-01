@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -42,7 +44,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         }
 
         private Dictionary<MainMenuView, IMainMenuView> viewsDictionary;
-        
+
         private Button switchHomeViewButton;
         private Button switchStatisticsViewButton;
         private Button switchGuideViewButton;
@@ -53,7 +55,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Label userNameLabel;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
-        
+
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
         public static MainMenuView? NextViewToSelect;
 
@@ -81,6 +83,24 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             TableReference = ProjectConstants.UiToolKitLocalizationTableName,
             TableEntryReference = "MainMenuScreenManagerEnterVRPopUpRightButtonText"
+        };
+
+        private readonly LocalizedString popupCheckboxLabelEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRCheckboxLabel"
+        };
+
+        private readonly LocalizedString popupInfoTipEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerEnterVRInfoTip"
+        };
+        
+        private readonly LocalizedString popupCheckboxLabelContinueOnboardingLocalized = new()
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuScreenManagerContinueOnboardingCheckboxLabel"
         };
 
 #endregion
@@ -112,14 +132,14 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         };
 
 #endregion
-        
+
         private void Start()
         {
             MainMenuView target = NextViewToSelect ?? MainMenuView.Home;
             SwitchToView(null, viewsDictionary[target]);
             NextViewToSelect = null;
         }
-        
+
         public override void SetupVisualElements(VisualElement rootElement)
         {
             allViews = new IMainMenuView[]
@@ -134,7 +154,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             tutorialsView.SetupVisualElements(rootElement.Q("MainMenuTutorialsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
             aboutSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
-            
+
             switchHomeViewButton = rootElement.Q<Button>("HomeButton");
             switchStatisticsViewButton = rootElement.Q<Button>("StatisticsButton");
             switchGuideViewButton = rootElement.Q<Button>("GuideButton");
@@ -151,7 +171,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             quitButton = rootElement.Q<Button>("QuitButton");
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
-            
+
             viewToButtonMap = new Dictionary<IMainMenuView, Button>
             {
                 { homeView, switchHomeViewButton },
@@ -162,7 +182,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { adminView, switchAdminViewButton },
                 { aboutSubView, switchAboutViewButton },
             };
-            
+
             viewsDictionary = new Dictionary<MainMenuView, IMainMenuView>
             {
                 { MainMenuView.Home, homeView },
@@ -255,30 +275,118 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void EnterVR()
         {
-            //TODO: Rework to get translation per key value pair
-            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderEnterVRLocalized,
-                                    descriptionLocalized: popupDescriptionEnterVRLocalized,
-                                    leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
-                                    actionLeft: null,
-                                    rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
-                                    actionRight: () =>
-                                    {
-                                        UnsubscribeFromEvents(); // So no button can be pressed while loading
-                                        ApplicationManager.SwitchToVROperation();
-                                    });
+            User user = DataManager.Instance?.CurrentUser;
+            
+            //checks state of onboarding via user preferences
+            int? onboardingCompleted = user?.Preferences?.IsOnboardingCompleted;
+
+
+            // Popup Logik
+            if (onboardingCompleted == 0 || onboardingCompleted == null)
+            {
+                PopupScreenManager.Instance.ShowVrPopup(
+                                                        headerLocalized: popupHeaderEnterVRLocalized,
+                                                        descriptionLocalized: popupDescriptionEnterVRLocalized,
+                                                        leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
+                                                        rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
+                                                        checkboxLabelLocalized: popupCheckboxLabelEnterVRLocalized,
+                                                        infoTipTextLocalized: popupInfoTipEnterVRLocalized,
+                                                        actionLeft: null,
+                                                        checkboxDefaultValue: true, //sets checkbox to checked by default
+                                                        checkboxInteractable: false, //user cannot uncheck the checkbox
+                                                        actionRight: () =>
+                                                        {
+                                                            //since checkbox is not interactable, this will always be true
+                                                            bool onboardingChecked = PopupScreenManager.Instance.popupView.CheckboxValue;
+
+                                                            if (onboardingChecked)
+                                                            {
+                                                                if (user != null) user.Preferences.IsOnboardingCompleted = 1;
+                                                                DataManager.Instance.WriteCurrentUserPreferences();
+                                                                UnsubscribeFromEvents();
+                                                                ApplicationManager.SwitchToVROperation();
+                                                            }
+                                                        }
+                                                       );
+            }
+            else if (onboardingCompleted == 1 || onboardingCompleted == 2)
+            {
+                PopupScreenManager.Instance.ShowVrPopup(
+                                                        headerLocalized: popupHeaderEnterVRLocalized,
+                                                        descriptionLocalized: popupDescriptionEnterVRLocalized,
+                                                        leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
+                                                        rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
+                                                        checkboxLabelLocalized: popupCheckboxLabelEnterVRLocalized,
+                                                        checkboxDefaultValue: false,
+                                                        checkboxInteractable: true,
+                                                        infoTipTextLocalized: popupInfoTipEnterVRLocalized,
+                                                        actionLeft: null,
+                                                        actionRight: () =>
+                                                        {
+                                                            bool onboardingChecked = PopupScreenManager.Instance.popupView.CheckboxValue;
+
+                                                            if (onboardingChecked)
+                                                            {
+                                                                user.Preferences.IsOnboardingCompleted = 1;
+                                                            }
+                                                            else
+                                                            {
+                                                                user.Preferences.IsOnboardingCompleted = 2;
+                                                            }
+
+                                                            DataManager.Instance.WriteCurrentUserPreferences();
+                                                            UnsubscribeFromEvents();
+                                                            ApplicationManager.SwitchToVROperation();
+                                                        }
+                                                       );
+            }
+            else if(onboardingCompleted >= 10)
+            {
+                PopupScreenManager.Instance.ShowVrPopup(
+                                                        headerLocalized: popupHeaderEnterVRLocalized,
+                                                        descriptionLocalized: popupDescriptionEnterVRLocalized,
+                                                        leftButtonTextLocalized:
+                                                        popupLeftButtonTextEnterVRLocalized,
+                                                        rightButtonTextLocalized:
+                                                        popupRightButtonTextEnterVRLocalized,
+                                                        checkboxLabelLocalized: popupCheckboxLabelContinueOnboardingLocalized,
+                                                        checkboxDefaultValue: true,
+                                                        checkboxInteractable: true,
+                                                        infoTipTextLocalized: popupInfoTipEnterVRLocalized,
+                                                        actionLeft: null,
+                                                        actionRight: () =>
+                                                        {
+                                                            bool onboardingChecked = PopupScreenManager.Instance.popupView.CheckboxValue;
+                                                                  
+                                                            if (!onboardingChecked)
+                                                            {
+                                                                if (user != null) user.Preferences.IsOnboardingCompleted = 2;
+                                                                DataManager.Instance.WriteCurrentUserPreferences();
+                                                                UnsubscribeFromEvents();
+                                                                ApplicationManager.SwitchToVROperation();
+                                                            }
+                                                            else
+                                                            {
+                                                                UnsubscribeFromEvents();
+                                                                ApplicationManager.SwitchToVROperation();
+                                                            }
+                                                        }
+                                                       );
+            }
         }
 
         private void Logout()
         {
-            PopupScreenManager.Instance.Show(headerLocalized: popupHeaderLogOutLocalized,
-                                    descriptionLocalized: popupDescriptionLogOutLocalized,
-                                    leftButtonTextLocalized: popupLeftButtonTextLogOutLocalized,
-                                    actionLeft: null,
-                                    rightButtonTextLocalized: popupRightButtonTextLogOutLocalized,
-                                    actionRight: ApplicationManager.SwitchToLoginRegister);
+            PopupScreenManager.Instance.ShowStandardPopup(headerLocalized: popupHeaderLogOutLocalized,
+                                                          descriptionLocalized: popupDescriptionLogOutLocalized,
+                                                          leftButtonTextLocalized: popupLeftButtonTextLogOutLocalized,
+                                                          actionLeft: null,
+                                                          rightButtonTextLocalized: popupRightButtonTextLogOutLocalized,
+                                                          actionRight: ApplicationManager.SwitchToLoginRegister);
         }
-        
-        private void QuitButtonClicked() {
+
+        private void QuitButtonClicked()
+        {
             ApplicationManager.AskToQuit(RootElement);
         }
 
@@ -299,7 +407,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
             switchAdminViewButton.SetIsVisible(DataManager.Instance?.CurrentUser?.IsAdmin() ?? false);
-           
         }
         
         private void SetStatisticsButtonVisibility()

@@ -100,7 +100,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
         
         private void ShowConfirmationPopup()
         {
-            PopupScreenManager.Instance.Show(
+            PopupScreenManager.Instance.ShowStandardPopup(
                 headerLocalized: popupHeaderLocalized,
                 descriptionLocalized: popupDescriptionLocalized,
                 leftButtonTextLocalized: popupLeftButtonText,
@@ -117,7 +117,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
 
             if (!exportSuccessful)
             {
-                PopupScreenManager.Instance.Show(
+                PopupScreenManager.Instance.ShowStandardPopup(
                                                  headerLocalized: popupCancelHeaderLocalized,
                                                  descriptionLocalized: popupCancelBodyLocalized,
                                                  leftButtonTextLocalized: popupSuccsessButtonLocalized,
@@ -125,7 +125,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
                                                 );
                 return;
             }
-            PopupScreenManager.Instance.Show(
+            PopupScreenManager.Instance.ShowStandardPopup(
                 headerLocalized: popupSuccsessHeaderLocalized,
                 descriptionLocalized: popupSuccsessBodyLocalized,
                 leftButtonTextLocalized: popupSuccsessButtonLocalized,
