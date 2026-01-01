@@ -8,13 +8,13 @@
 .buttons .button {
     width: 50%;
     margin: var(--space-none) var(--space-s);
-    white-space: prewrap;
+    white-space: pre-wrap;
 }
 
 .title {
     align-self: center;
     -unity-text-align: middle-center;
-    white-space: prewrap;
+    white-space: pre-wrap;
 }
 
 .statistics {
@@ -46,5 +46,5 @@
 .failure-reason {
     align-self: center;
     -unity-text-align: middle-center;
-    white-space: prewrap;
+    white-space: revert-layer;
 }

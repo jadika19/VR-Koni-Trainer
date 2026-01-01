@@ -11,14 +11,15 @@ namespace VR_Koni.UserData {
         public string PreferredLanguage;
         public bool IsLeftHanded;
         public bool MirrorMovementControls;
-        public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom";
+        public int IsOnboardingCompleted;
+        public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom, onboarding_completed";
         public const string UPSERT_QUERY = @"
                     INSERT INTO user_preferences (
                         username, language, volume, is_left_handed,
-                        mirror_movement_controls, patient_height, person_height, magnifier_zoom
+                        mirror_movement_controls, patient_height, person_height, magnifier_zoom, onboarding_completed
                     ) VALUES (
                         @username, @language, @volume, @is_left_handed,
-                        @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom
+                        @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom, @onboarding_completed
                     )
                     ON CONFLICT(username) DO UPDATE SET
                         language = excluded.language,
@@ -27,7 +28,8 @@ namespace VR_Koni.UserData {
                         mirror_movement_controls = excluded.mirror_movement_controls,
                         patient_height = excluded.patient_height,
                         person_height = excluded.person_height,
-                        magnifier_zoom = excluded.magnifier_zoom;
+                        magnifier_zoom = excluded.magnifier_zoom,
+                        onboarding_completed = excluded.onboarding_completed;
                 ";
         
         public UserPreferences()
@@ -39,6 +41,7 @@ namespace VR_Koni.UserData {
             PatientHeight = 0.0f;
             PersonHeight = 0.0f;
             MagnifierZoom = 0;
+            IsOnboardingCompleted = 0;
         }
         
         public UserPreferences(IDataReader preferencesResult) {
@@ -49,6 +52,7 @@ namespace VR_Koni.UserData {
             PatientHeight = preferencesResult.GetFloat(4);
             PersonHeight = preferencesResult.GetFloat(5);
             MagnifierZoom = preferencesResult.GetInt32(6);
+            IsOnboardingCompleted = preferencesResult.GetInt32(7);
         }
     }
 }

@@ -1,4 +1,4 @@
-
+using VR_Koni.OnBoarding;
 using UnityEngine;
 
 namespace VR_Koni.Magnifier
@@ -33,6 +33,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Activate();
             colposcopeCamera.enabled = true;
             playerCamera.enabled = false;
+            OnBoardingManager.Instance.TurnOffAllCallouts();
         }
         
         private void SwitchToMainView()  
@@ -40,6 +41,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Deactivate();
             playerCamera.enabled = true;
             colposcopeCamera.enabled = false;
+            OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.Instance.CurrentState);
         }
     }
 }

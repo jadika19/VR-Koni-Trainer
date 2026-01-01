@@ -1,0 +1,48 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="Lesson_Chair" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Chair.uxml?fileID=9197481963319205126&amp;guid=4d855cfececc89b449272b5bb2db736b&amp;type=3#Lesson_Chair"/>
+    <ui:Template name="Lesson_Colposcope" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Colposcope.uxml?fileID=9197481963319205126&amp;guid=ddbf043ca0a720646a0f64326f87a2f7&amp;type=3#Lesson_Colposcope"/>
+    <ui:Template name="Lesson_Colposcope_Zoom" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Colposcope_Zoom.uxml?fileID=9197481963319205126&amp;guid=d2cbf0bfc936ce740ad97ea284871060&amp;type=3#Lesson_Colposcope_Zoom"/>
+    <ui:Template name="Lesson_Cutout" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Cutout.uxml?fileID=9197481963319205126&amp;guid=4bfffd5734afce3439d905fe2bf9633d&amp;type=3#Lesson_Cutout"/>
+    <ui:Template name="Lesson_Lletz" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Lletz.uxml?fileID=9197481963319205126&amp;guid=b8a700ab9ad49834da9bf43666894215&amp;type=3#Lesson_Lletz"/>
+    <ui:Template name="Lesson_Menu" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Menu.uxml?fileID=9197481963319205126&amp;guid=1f1fdd8b68fe6cc4bbfda28773119a35&amp;type=3#Lesson_Menu"/>
+    <ui:Template name="Lesson_Movement" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Movement.uxml?fileID=9197481963319205126&amp;guid=4767c85b6d4552d458ad39b24995ee48&amp;type=3#Lesson_Movement"/>
+    <ui:Template name="Lesson_Overview" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Overview.uxml?fileID=9197481963319205126&amp;guid=b6507c94625aedf40824ddd1f7e62933&amp;type=3#Lesson_Overview"/>
+    <ui:Template name="Lesson_Reset" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Reset.uxml?fileID=9197481963319205126&amp;guid=bfad48597a4727543864857b42289032&amp;type=3#Lesson_Reset"/>
+    <ui:Template name="Lesson_Sling_Cut" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Sling_Cut.uxml?fileID=9197481963319205126&amp;guid=73c0bf6a2261feb4eb30d8dddebf0870&amp;type=3#Lesson_Sling_Cut"/>
+    <ui:Template name="Lesson_Sling_Grab" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Sling_Grab.uxml?fileID=9197481963319205126&amp;guid=0ac79c9233e90ef4086113a305aa946a&amp;type=3#Lesson_Sling_Grab"/>
+    <ui:Template name="Lesson_Sling_Reach_Around" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Sling_Reach_Around.uxml?fileID=9197481963319205126&amp;guid=59367c3a67ebb2148b79479a15bfabbc&amp;type=3#Lesson_Sling_Reach_Around"/>
+    <ui:Template name="Lesson_Start" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Start.uxml?fileID=9197481963319205126&amp;guid=14d074a30787c874499a0e5d39eaa347&amp;type=3#Lesson_Start"/>
+    <Style src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/Styles/DefaultLayout.uss?fileID=7433441132597879392&amp;guid=1b291e65e93511947b865e1e14ab0bc3&amp;type=3#DefaultLayout"/>
+    <ui:VisualElement name="ContainerElement" class="container" style="flex-grow: 1; flex-direction: column; flex-wrap: nowrap;">
+        <ui:VisualElement name="StepperContainer" class="stepper-container"/>
+        <ui:VisualElement name="TutorialContainer" class="tutorial-container" style="overflow: hidden;">
+            <ui:VisualElement name="SubViewElement" class="lessons-container" style="white-space: pre-wrap;">
+                <ui:Instance template="Lesson_Start"/>
+                <ui:Instance template="Lesson_Reset"/>
+                <ui:Instance template="Lesson_Menu"/>
+                <ui:Instance template="Lesson_Movement"/>
+                <ui:Instance template="Lesson_Chair"/>
+                <ui:Instance template="Lesson_Colposcope"/>
+                <ui:Instance template="Lesson_Colposcope_Zoom"/>
+                <ui:Instance template="Lesson_Sling_Grab"/>
+                <ui:Instance template="Lesson_Sling_Reach_Around"/>
+                <ui:Instance template="Lesson_Overview"/>
+                <ui:Instance template="Lesson_Sling_Cut"/>
+                <ui:Instance template="Lesson_Cutout"/>
+                <ui:Instance template="Lesson_Lletz"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="FooterElement" class="footer" style="flex-grow: 1;">
+            <ui:Button text="Back" name="PreviousLesson" class="button title main-content-big-button button-blue">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:c102c00e53682ec4eaf5288af53e08c6" entry="Id(132012615873531904)"/>
+                </Bindings>
+            </ui:Button>
+            <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:c102c00e53682ec4eaf5288af53e08c6" entry="Id(132012748849745920)"/>
+                </Bindings>
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

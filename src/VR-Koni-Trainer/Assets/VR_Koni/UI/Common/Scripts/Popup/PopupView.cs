@@ -13,25 +13,28 @@ namespace VR_Koni.UI.Common.Scripts.Popup
         public static readonly string ussClassName = "popup-view";
         public static readonly string overlayUssClassName = "popup-view__overlay";
         public static readonly string containerUssClassName = "popup-view__container";
+        public static readonly string checkboxContainerUssClassName = "popup-view__checkbox-container";
         public static readonly string headerUssClassName = "popup-view__header";
         public static readonly string descriptionUssClassName = "popup-view__description";
+        public static readonly string infoTipUssClassName = "popup-view__info-tip";
+        public static readonly string checkboxLabelUssClassName = "popup-view__checkbox-label";
+        public static readonly string checkboxToggleUssClassName = "popup-view__checkbox-toggle";
         public static readonly string buttonsUssClassName = "popup-view__buttons";
         public static readonly string leftButtonUssClassName = "popup-view__left-button";
         public static readonly string rightButtonUssClassName = "popup-view__right-button";
-        public static readonly string progressBarUssClassName = "popup-view__progress-bar";
-        public static readonly string progressBarContainerUssClassName = "popup-view__progress-bar-container";
 
         private VisualElement overlay;
         private VisualElement container;
+        private VisualElement checkboxContainer;
         private Label headerLabel;
         private TextElement descriptionText;
         private VisualElement buttonsContainer;
-        private VisualElement progressBarContainer;
-        private ProgressBar progressBar;
-        
+        private Label checkboxLabel;
+        private Toggle checkboxToggle;
+        private TextElement infoTipText;
+
         public Button leftButton { get; private set; }
         public Button rightButton { get; private set; }
-        public ProgressBar ProgressBar => progressBar;
 
         private Action actionLeft;
         private Action actionRight;
@@ -40,6 +43,45 @@ namespace VR_Koni.UI.Common.Scripts.Popup
         private LocalizedString descriptionLocalized;
         private LocalizedString leftButtonLocalized;
         private LocalizedString rightButtonLocalized;
+        private LocalizedString infoTipLocalized;
+        private LocalizedString checkboxLabelLocalized;
+        
+        [UxmlAttribute]
+        [CreateProperty]
+        public bool CheckboxValue
+        {
+            get => checkboxToggle != null && checkboxToggle.value;
+            set
+            {
+                if (checkboxToggle != null)
+                    checkboxToggle.value = value;
+            }
+        }
+
+        [UxmlAttribute]
+        [CreateProperty]
+        public string InfoTipText
+        {
+            get => infoTipText?.text ?? string.Empty;
+            set
+            {
+                if (infoTipText != null)
+                    infoTipText.text = value ?? string.Empty;
+            }
+        }
+
+        [UxmlAttribute]
+        [CreateProperty]
+        public string CheckboxLabel
+        {
+            get => checkboxLabel?.text ?? string.Empty;
+            set
+            {
+                if (checkboxLabel != null)
+                    checkboxLabel.text = value ?? string.Empty;
+            }
+        }
+
 
         [UxmlAttribute]
         [CreateProperty]
@@ -95,10 +137,9 @@ namespace VR_Koni.UI.Common.Scripts.Popup
         public PopupView()
         {
             AddToClassList(ussClassName);
-            
             BuildVisualHierarchy();
             RegisterCallbacks();
-            
+
             style.position = Position.Absolute;
             style.top = 0;
             style.left = 0;
@@ -125,17 +166,26 @@ namespace VR_Koni.UI.Common.Scripts.Popup
             descriptionText.AddToClassList(descriptionUssClassName);
             container.Add(descriptionText);
 
-            progressBarContainer = new VisualElement();
-            progressBarContainer.AddToClassList(progressBarContainerUssClassName);
-            progressBarContainer.style.display = DisplayStyle.None;
-            container.Add(progressBarContainer);
+            // Checkbox-Container
+            checkboxContainer = new VisualElement();
+            checkboxContainer.style.flexDirection = FlexDirection.Row;
+            checkboxContainer.AddToClassList(checkboxContainerUssClassName);
+            container.Add(checkboxContainer);
 
-            progressBar = new ProgressBar();
-            progressBar.AddToClassList(progressBarUssClassName);
-            progressBar.value = 0;
-            progressBar.lowValue = 0;
-            progressBar.highValue = 100;
-            progressBarContainer.Add(progressBar);
+            checkboxLabel = new Label();
+            checkboxLabel.AddToClassList(checkboxLabelUssClassName);
+            checkboxContainer.Add(checkboxLabel);
+
+            checkboxToggle = new Toggle();
+            checkboxToggle.AddToClassList(checkboxToggleUssClassName);
+            checkboxContainer.Add(checkboxToggle);
+
+
+
+            infoTipText = new TextElement();
+            infoTipText.AddToClassList(infoTipUssClassName);
+            container.Add(infoTipText);
+
 
             buttonsContainer = new VisualElement();
             buttonsContainer.AddToClassList(buttonsUssClassName);
@@ -163,14 +213,48 @@ namespace VR_Koni.UI.Common.Scripts.Popup
             LocalizationSettings.SelectedLocaleChanged += _ => UpdateLocalizedTexts();
         }
 
-        public void Show(
+        public void ShowVrPopup(
+            LocalizedString header,
+            LocalizedString description,
+            LocalizedString leftText,
+            LocalizedString infoText,
+            LocalizedString checkbox,
+            Action onLeft,
+            bool checkboxDefaultValue,
+            bool checkboxInteractable,
+            LocalizedString rightText = null,
+            Action onRight = null)
+        {
+            headerLocalized = header;
+            descriptionLocalized = description;
+            leftButtonLocalized = leftText;
+            rightButtonLocalized = rightText;
+            infoTipLocalized = infoText;
+            checkboxLabelLocalized = checkbox;
+
+            actionLeft = onLeft;
+            actionRight = onRight;
+            
+            SetupChekckbox(checkboxDefaultValue, checkboxInteractable);
+            
+            infoTipText.style.display = DisplayStyle.Flex;
+            checkboxContainer.style.display = DisplayStyle.Flex;
+
+            UpdateLocalizedTexts();
+
+            rightButton.style.display = rightText != null ? DisplayStyle.Flex : DisplayStyle.None;
+
+            style.display = DisplayStyle.Flex;
+        }
+
+
+        public void ShowStandardPopup(
             LocalizedString header,
             LocalizedString description,
             LocalizedString leftText,
             Action onLeft,
             LocalizedString rightText = null,
-            Action onRight = null,
-            bool showProgressBar = false)
+            Action onRight = null)
         {
             headerLocalized = header;
             descriptionLocalized = description;
@@ -182,38 +266,30 @@ namespace VR_Koni.UI.Common.Scripts.Popup
 
             UpdateLocalizedTexts();
 
-            if (leftButton != null)
-                leftButton.style.display = leftText != null ? DisplayStyle.Flex : DisplayStyle.None;
+            infoTipText.style.display = DisplayStyle.None;
+            checkboxContainer.style.display = DisplayStyle.None;
 
             if (rightButton != null)
                 rightButton.style.display = rightText != null ? DisplayStyle.Flex : DisplayStyle.None;
 
-            if (progressBarContainer != null)
-                progressBarContainer.style.display = showProgressBar ? DisplayStyle.Flex : DisplayStyle.None;
-
-            if (progressBar != null && showProgressBar)
-            {
-                progressBar.value = 0;
-                progressBar.title = "";
-            }
-
             style.display = DisplayStyle.Flex;
         }
 
-        public void UpdateProgress(float value, string title = null)
-        {
-            if (progressBar != null)
-            {
-                progressBar.value = value;
-                progressBar.title = title ?? string.Empty;
-            }
-        }
 
         public void Hide()
         {
             style.display = DisplayStyle.None;
         }
-
+        
+        public void SetupChekckbox(bool defaultValue, bool interactable)
+        {
+            if (checkboxToggle != null)
+            {
+                checkboxToggle.value = defaultValue;
+                checkboxToggle.SetEnabled(interactable);
+            }
+        }
+        
         private void OnLeftClicked()
         {
             Hide();
@@ -236,6 +312,11 @@ namespace VR_Koni.UI.Common.Scripts.Popup
                 leftButton.text = leftButtonLocalized.GetLocalizedString();
             if (rightButton != null && rightButtonLocalized != null)
                 rightButton.text = rightButtonLocalized.GetLocalizedString();
+            if (infoTipText != null && infoTipLocalized != null)
+                infoTipText.text = infoTipLocalized.GetLocalizedString();
+            if (checkboxLabel != null && checkboxLabelLocalized != null)
+                checkboxLabel.text = checkboxLabelLocalized.GetLocalizedString();
         }
+        
     }
 }

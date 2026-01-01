@@ -22,6 +22,28 @@ MonoBehaviour:
       _outlineAlphaCutoff: 0.9
       _outlineMode: 0
     _name: Cutout Table
-    _enabled: 1
+    _enabled: 0
+    _mergeLayerObjects: 0
+  - _settings:
+      _outlineSettings: {fileID: 11400000, guid: ce243aa76424b6949889b1d4827eac34,
+        type: 2}
+      _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+      _outlineWidth: 26
+      _outlineIntensity: 3
+      _outlineAlphaCutoff: 0.9
+      _outlineMode: 1
+    _name: HeightAdjustmentDisplay
+    _enabled: 0
+    _mergeLayerObjects: 0
+  - _settings:
+      _outlineSettings: {fileID: 11400000, guid: ce243aa76424b6949889b1d4827eac34,
+        type: 2}
+      _outlineColor: {r: 1, g: 1, b: 1, a: 1}
+      _outlineWidth: 26
+      _outlineIntensity: 3
+      _outlineAlphaCutoff: 0.9
+      _outlineMode: 1
+    _name: Sling
+    _enabled: 0
     _mergeLayerObjects: 0
   _ignoreLayerMask: 0

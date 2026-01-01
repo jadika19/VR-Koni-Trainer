@@ -30,6 +30,18 @@ namespace VR_Koni.UserData
 
                     string crebas = Resources.Load<TextAsset>("crebas.sql").text;
                     using IDbConnection con = instance.OpenConnection();
+
+                    try
+                    {
+                        Debug.Log($"DataManager: Try");
+                        ExecuteQuery(con, "SELECT onboarding_completed FROM user_preferences LIMIT 1");
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.Log($"DataManager: Catch - {e.Message}");
+                        ExecuteQuery(con, "ALTER TABLE user_preferences ADD COLUMN onboarding_completed INTEGER DEFAULT 0;");
+                    }
+                    
                     ExecuteQuery(con, crebas);
 
                     if (!Directory.Exists(surgeryDataPath)) {
@@ -309,7 +321,7 @@ namespace VR_Koni.UserData
             {
                 using IDbConnection con = OpenConnection();
 
-                Dictionary<string, object> parameters = new Dictionary<string, object>
+                Dictionary<string, object> parameters = new()
                 {
                     ["@username"] = CurrentUser.Username,
                     ["@language"] = CurrentUser.Preferences.PreferredLanguage,
@@ -318,7 +330,8 @@ namespace VR_Koni.UserData
                     ["@mirror_movement_controls"] = CurrentUser.Preferences.MirrorMovementControls,
                     ["@patient_height"] = CurrentUser.Preferences.PatientHeight,
                     ["@person_height"] = CurrentUser.Preferences.PersonHeight,
-                    ["@magnifier_zoom"] = CurrentUser.Preferences.MagnifierZoom
+                    ["@magnifier_zoom"] = CurrentUser.Preferences.MagnifierZoom,
+                    ["@onboarding_completed"] = CurrentUser.Preferences.IsOnboardingCompleted
                 };
 
                 using IDbCommand cmd = con.CreateCommand();

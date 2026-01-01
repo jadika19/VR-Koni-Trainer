@@ -45,6 +45,34 @@
     white-space: normal;
 }
 
+.popup-view__checkbox-container {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-m); 
+}
+
+
+.popup-view__checkbox-label {
+    font-size: var(--font-size-m);
+    color: var(--color-white-rgb);
+    margin-left: 0; 
+    margin-right: var(--space-s); 
+}
+
+.popup-view__checkbox-toggle {
+    width: 20px;
+    height: 20px;
+    --unity-color: var(--color-red-rgb); 
+}
+
+
+.popup-view__info-tip {
+    font-size: var(--font-size-xs);
+    color: var(--color-white-rgb);
+    margin-bottom: var(--space-2xl);  
+}
+
+
 .popup-view__buttons {
     flex-direction: row;
     justify-content: space-around;

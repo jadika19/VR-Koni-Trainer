@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+using VR_Koni.OnBoarding;
+using UnityEngine.InputSystem;
+using UnityEngine.XR.OpenXR.Features.Interactions;
+using VR_Koni.UI.Common.Scripts.Helper;
+
+namespace VR_Koni.OperationRoom
+{
+    public class OnBoardingView : UIManager
+    {
+        public VisualElement rootElement { get; private set; }
+        public VisualTreeAsset stepperElementAsset;
+        
+        private Button nextLessonButton;
+        private Button previousLessonButton;
+        
+        private Label defaultText;
+        private Label indexText;
+        
+        private readonly Dictionary<OnBoardingManager.OnBoardingState, VisualElement> lessonViews = new();
+        private VisualElement stepperContainer;
+
+        private int enumCount;
+        
+        private void Start()
+        {
+            enumCount = Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)).Length;
+            stepperContainer = rootElement.Q<VisualElement>("StepperContainer");
+
+            for (int i = 0; i < enumCount; i++)
+            {
+                VisualElement stepperElementClone = stepperElementAsset.CloneTree();
+                stepperElementClone.name = $"StepperElement_{i}";
+                stepperContainer.Add(stepperElementClone);
+            }
+        }
+
+        public override void SetupVisualElements(VisualElement rootElement)
+        {
+            this.rootElement = rootElement;
+            nextLessonButton = rootElement.Q<Button>("NextLesson");
+            previousLessonButton = rootElement.Q<Button>("PreviousLesson");
+            defaultText = rootElement.Q<Label>("Default");
+            indexText = rootElement.Q<Label>("Index");
+
+            if (nextLessonButton == null || previousLessonButton == null)
+                Debug.LogError("OnBoardingView: Button 'NextLesson' or 'PreviousLesson' not found in UXML!");
+            
+            if (defaultText == null || indexText == null)
+                Debug.LogError("OnBoardingView: Label 'defaultText' or 'indexText' not found in Lesson_Grab UXML!");
+            
+            indexText.SetIsVisible(false);
+            
+            foreach (InputDevice device in InputSystem.devices)
+            {
+                if (device is ValveIndexControllerProfile.ValveIndexController)
+                {
+                    defaultText.SetIsVisible(false);
+                    indexText.SetIsVisible(true);
+                    break; 
+                }
+            }
+            
+            foreach (OnBoardingManager.OnBoardingState state in Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)))
+            {
+                VisualElement view = rootElement.Q(state.ToString());
+                if (view != null)
+                {
+                    lessonViews.Add(state, view);
+                    view.SetIsVisible(false);
+                }
+                else
+                {
+                    Debug.LogWarning($"OnBoardingView: SubView für {state} im UXML nicht gefunden.");
+                }
+            }
+        }
+
+        public override void SubscribeToEvents()
+        {
+            nextLessonButton.clicked += OnNextLessonButtonClicked;
+            previousLessonButton.clicked += OnPreviousLessonButtonClicked;
+            OnBoardingManager.Instance.OnBoardingStateChanged += OnBoardingStateChanged;
+        }
+
+        public override void UnsubscribeFromEvents()
+        {
+            nextLessonButton.clicked -= OnNextLessonButtonClicked;
+            previousLessonButton.clicked -= OnPreviousLessonButtonClicked;
+
+            OnBoardingManager.Instance.OnBoardingStateChanged -= OnBoardingStateChanged;
+        }
+        
+        private void OnNextLessonButtonClicked()
+        {
+            OnBoardingManager.OnBoardingState currentState = OnBoardingManager.Instance.CurrentState;
+            
+            OnBoardingShowNextLesson(currentState); 
+        }
+        
+        private void OnPreviousLessonButtonClicked()
+        {
+            OnBoardingManager.OnBoardingState currentState = OnBoardingManager.Instance.CurrentState;
+            
+            OnBoardingShowPreviousLesson(currentState); 
+        }
+        
+        private void OnBoardingStateChanged(OnBoardingManager.OnBoardingState newState)
+        {
+            ResetViewSelections();
+            UpdateVisibleViews(newState);
+            ShowStepperForState(newState);
+            UpdateButtonVisibility(newState);
+        }
+        
+        private void UpdateVisibleViews(OnBoardingManager.OnBoardingState activeState)
+        {
+            foreach (var kvp in lessonViews)
+            {
+                kvp.Value.SetIsVisible(kvp.Key == activeState);
+            }
+        }
+        
+        public override void ResetViewSelections()
+        {
+            foreach (var view in lessonViews.Values)
+            {
+                view.SetIsVisible(false);
+            }
+        }
+        
+        private void ShowStepperForState(OnBoardingManager.OnBoardingState state)
+        {
+            var stepperElements = stepperContainer.Children().ToList();
+            int currentIndex = (int)state;
+
+            for (int i = 0; i < stepperElements.Count; i++)
+            {
+                var visual = stepperElements[i].Q<VisualElement>("StepperElement");
+                if (visual != null)
+                {
+                    visual.RemoveFromClassList("current");
+                    if (i == currentIndex) visual.AddToClassList("current");
+                }
+            }
+        }
+        
+        private void OnBoardingShowNextLesson(OnBoardingManager.OnBoardingState state)
+        {
+            OnBoardingManager.Instance.UpdateOnbordingState(state + 1);
+        }
+        
+        private void OnBoardingShowPreviousLesson(OnBoardingManager.OnBoardingState state)
+        {
+            OnBoardingManager.Instance.UpdateOnbordingState(state - 1);
+        }
+
+        private void UpdateButtonVisibility(OnBoardingManager.OnBoardingState state)
+        {
+            nextLessonButton.SetIsVisible(true);
+            previousLessonButton.SetIsVisible(true);
+            
+            if ((int)state >= enumCount - 1 || state == OnBoardingManager.OnBoardingState.Lesson_Sling_Cut)
+            {
+                nextLessonButton.SetIsVisible(false);
+            }
+            
+            if (state == OnBoardingManager.OnBoardingState.Lesson_Start || state == OnBoardingManager.OnBoardingState.Lesson_Cutout) // After OperationDone there should be no back button
+            {
+                previousLessonButton.SetIsVisible(false);
+            }
+        }
+    }
+}

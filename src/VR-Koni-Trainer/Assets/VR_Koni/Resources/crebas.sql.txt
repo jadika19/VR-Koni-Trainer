@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     patient_height REAL            DEFAULT 0.0,
     person_height  REAL            DEFAULT 0.0,
     magnifier_zoom INTEGER         DEFAULT 0,
+    onboarding_completed INTEGER     DEFAULT 0,
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 
@@ -99,6 +100,6 @@ VALUES
 INSERT OR IGNORE INTO admin_operation_settings (id)
 VALUES (1);
     
-INSERT OR IGNORE INTO user_preferences (username, language, volume, patient_height, person_height, magnifier_zoom)
+INSERT OR IGNORE INTO user_preferences (username, language, volume, patient_height, person_height, magnifier_zoom, onboarding_completed)
 VALUES
-    ('Admin', 'en', 1.0, 0.0, 0.0, 0);
+    ('Admin', 'en', 1.0, 0.0, 0.0, 0, 0);

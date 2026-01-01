@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Lesson_Colposcope" style="flex-grow: 1;">
+        <ui:Label text="Label" class="lesson-text">
+            <Bindings>
+                <UnityEngine.Localization.LocalizedString property="text" table="GUID:e1a67c4edfd96fb46b6bddfeee550284" entry="Id(3235147612161)"/>
+            </Bindings>
+        </ui:Label>
+    </ui:VisualElement>
+</ui:UXML>

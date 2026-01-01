@@ -643,6 +643,26 @@ MonoBehaviour:
     m_Key: MainMenuAdminViewUploadText
     m_Metadata:
       m_Items: []
+  - m_Id: 131995507342221312
+    m_Key: MainMenuScreenManagerEnterVRInfoTip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131995524475953152
+    m_Key: MainMenuScreenManagerEnterVRCheckboxLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131995527596515328
+    m_Key: MainMenuScreenManagerContinueOnboardingCheckboxLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132012615873531904
+    m_Key: OnBoardingBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132012748849745920
+    m_Key: OnBoardingContinue
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

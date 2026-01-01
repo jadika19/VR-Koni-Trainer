@@ -80,7 +80,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             // --- EXPORT Elements ---
             exportStatisticsButton = rootElement.Q<Button>("ExportStatisticsButton");
             adminConfirmToggle = rootElement.Q<Toggle>("AdminConfirmToggle");
-
+            
             // --- UPLOAD Elements ---
             providerDropdown = rootElement.Q<DropdownField>("ProviderDropdown");
             providerFieldsContainer = rootElement.Q<VisualElement>("ProviderFieldsContainer");
@@ -135,7 +135,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
         }
 
-        public void ResetViewSelections()
+        public void ResetViewSelections() 
         {
             if (providerDropdown != null)
                 providerDropdown.value = null;
@@ -160,51 +160,48 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 currentProvider = null;
             }
         }
-
-#region Export Statistics
-
+        
+        #region Export Statistics
         private void ShowExportConfirmationPopup()
         {
-            PopupScreenManager.Instance.Show(
-                                             popupHeaderLocalized,
-                                             popupDescriptionLocalized,
-                                             popupLeftButtonText,
-                                             () => {},
-                                             popupRightButtonText,
-                                             OnConfirmExport
-                                            );
+            PopupScreenManager.Instance.ShowStandardPopup(
+                headerLocalized: popupHeaderLocalized,
+                descriptionLocalized: popupDescriptionLocalized,
+                leftButtonTextLocalized: popupLeftButtonText,
+                actionLeft: () => {},
+                rightButtonTextLocalized: popupRightButtonText,
+                actionRight: OnConfirmExport
+            );
         }
 
         private async void OnConfirmExport()
         {
-            ExportExcel exportExcel = new();
+            ExportExcel exportExcel = new ExportExcel();
             bool exportSuccessful = await exportExcel.InitializeExcelExport();
 
             if (!exportSuccessful)
             {
-                PopupScreenManager.Instance.Show(
-                                                 popupCancelHeaderLocalized,
-                                                 popupCancelBodyLocalized,
-                                                 popupSuccessButtonLocalized,
-                                                 () => {}
-                                                );
+                PopupScreenManager.Instance.ShowStandardPopup(
+                                                              headerLocalized: popupCancelHeaderLocalized,
+                                                              descriptionLocalized: popupCancelBodyLocalized,
+                                                              leftButtonTextLocalized: popupSuccessButtonLocalized,
+                                                              actionLeft: () => { }
+                                                             );
                 return;
             }
-
-            PopupScreenManager.Instance.Show(
-                                             popupSuccessHeaderLocalized,
-                                             popupSuccessBodyLocalized,
-                                             popupSuccessButtonLocalized,
-                                             () => {}
-                                            );
+            PopupScreenManager.Instance.ShowStandardPopup(
+                                                          headerLocalized: popupSuccessHeaderLocalized,
+                                                          descriptionLocalized: popupSuccessBodyLocalized,
+                                                          leftButtonTextLocalized: popupSuccessButtonLocalized,
+                                                          actionLeft: () => { }
+                                                         );
         }
-
-#endregion
-
-#region Upload Management
+    #endregion
+        
+        #region Upload Management
         private void ShowUploadConfirmationPopup()
         {
-            PopupScreenManager.Instance.Show(
+            PopupScreenManager.Instance.ShowStandardPopup(
                                              popupUploadHeaderLocalized,
                                              popupUploadDescriptionLocalized,
                                              popupUploadLeftButtonText,
@@ -382,7 +379,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     
                     if (result.Success)
                     {
-                        PopupScreenManager.Instance.Show(
+                        PopupScreenManager.Instance.ShowStandardPopup(
                             popupUploadSuccessHeaderLocalized,
                             popupUploadSuccessBodyLocalized,
                             popupUploadSuccessButtonLocalized,
@@ -396,7 +393,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     }
                     else
                     {
-                        PopupScreenManager.Instance.Show(
+                        PopupScreenManager.Instance.ShowStandardPopup(
                             popupUploadCancelHeaderLocalized,
                             popupUploadCancelBodyLocalized,
                             popupUploadSuccessButtonLocalized,
@@ -524,9 +521,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
         }
 
-#endregion
-
-#region Localization
+        #endregion
+        
+        #region Localization
 
         private void SetupLocalization()
         {
@@ -665,7 +662,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             };
         }
 
-#endregion
+        #endregion
     }
 }
-    

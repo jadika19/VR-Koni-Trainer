@@ -88,7 +88,6 @@ namespace VR_Koni.OperationRoom.RadialMenu
             Image icon = CreateIcon(partParent, index, angleStep);
         
             RadialMenuPart menuPart = partParent.AddComponent<RadialMenuPart>();
-            Debug.Log("INITIALIZED PART " + index);
             menuPart.Initialize(index, normalMaterial, hoverMaterial, selectedMaterial, menuActions[index], icon);
         
             generatedParts.Add(partParent);
@@ -118,7 +117,6 @@ namespace VR_Koni.OperationRoom.RadialMenu
             iconObject.transform.SetParent(parent.transform, false);
         
             Image iconImage = iconObject.AddComponent<Image>();
-            Debug.Log("ADDED IMAGE TO " + index);
             iconImage.raycastTarget = false;
         
             float segmentMiddleAngle = (index + 0.5f) * angleStep * Mathf.Deg2Rad;

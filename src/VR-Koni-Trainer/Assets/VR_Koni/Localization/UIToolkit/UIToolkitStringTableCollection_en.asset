@@ -736,6 +736,26 @@ MonoBehaviour:
     m_Localized: Database can be uploaded
     m_Metadata:
       m_Items: []
+  - m_Id: 131995507342221312
+    m_Localized: 'Note: Left-handed mode and language can be configured in the settings.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131995524475953152
+    m_Localized: 'Start with onboarding: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131995527596515328
+    m_Localized: 'Continue onboarding: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132012615873531904
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132012748849745920
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -743,6 +743,27 @@ MonoBehaviour:
     m_Localized: Datenbank kann hochgeladen werden
     m_Metadata:
       m_Items: []
+  - m_Id: 131995507342221312
+    m_Localized: "Hinweis: Der Linksh\xE4ndermodus und die Sprache k\xF6nnen in den
+      Einstellungen konfiguriert werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131995524475953152
+    m_Localized: "Mit Einf\xFChrung starten: "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 131995527596515328
+    m_Localized: "Einf\xFChrung fortsetzen: "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132012615873531904
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 132012748849745920
+    m_Localized: Fortfahren
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
