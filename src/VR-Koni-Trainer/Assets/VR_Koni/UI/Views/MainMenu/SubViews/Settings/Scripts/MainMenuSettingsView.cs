@@ -56,7 +56,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
-            volumeTestPlayer = Object.FindObjectOfType<AudioSourceFade>();
+            volumeTestPlayer = Object.FindFirstObjectByType<AudioSourceFade>();
 
             volumeSlider = rootElement.Q<Slider>("VolumeSlider");
             languageSelector = rootElement.Q<DropdownField>("LanguageDropdownSelector");

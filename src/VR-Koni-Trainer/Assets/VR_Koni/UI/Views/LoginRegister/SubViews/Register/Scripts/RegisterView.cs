@@ -150,7 +150,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         private void OnSubmit(NavigationSubmitEvent evt)
         {
             HandleSubmit(evt.currentTarget);
-            evt.PreventDefault();
+            evt.StopPropagation();
             evt.StopImmediatePropagation();
         }
         
@@ -159,7 +159,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
             {
                 HandleSubmit(evt.currentTarget);
-                evt.PreventDefault();
+                evt.StopPropagation();
                 evt.StopImmediatePropagation();
             }
         }

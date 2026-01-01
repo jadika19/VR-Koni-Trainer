@@ -21,7 +21,6 @@ namespace VR_Koni.OperationRoom.RadialMenu
         [SerializeField] private Material selectedMaterial;
     
         [Header("Icon Settings")]
-        [SerializeField] private bool showIcons = true;
         [SerializeField] private float iconSize = 20f;
         [SerializeField] private float iconDistanceFromCenter = 75f;
         [SerializeField] private Material alwaysOnTopMaterial;
