@@ -104,7 +104,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
 
             LegendLabel.Add(entry);
         }
-
+        
         protected abstract class DataEntry
         {
             public Color Color;

@@ -1,4 +1,4 @@
-.chart {
+.line-chart.chart{
     --chart-color: var(--color-white-rgb);
     --marker-font-size-int: 12;
     min-width: 400px;
@@ -10,16 +10,15 @@
     border-width: var(--radius-none);
 }
 
-
-.chart__title {
+.line-chart .chart__title {
     -unity-text-align: middle-center;
     font-size: var(--font-size-m);
     color: var(--color-white-rgb);
-    -unity-font-style: var(--font-weight-bold);
+    -unity-font-style: var(--font-family-bold);
     margin-bottom: var(--space-s);
 }
 
-.chart__legend {
+.line-chart .chart__legend {
     flex-direction: row;
     justify-content: center;
     align-items: center;
@@ -28,7 +27,6 @@
     font-size: var(--font-size-xs);
 }
 
-.chart__canvas {
-    margin: var(--space-2xs);
+.line-chart .chart__canvas {
     background-color: transparent;
 }

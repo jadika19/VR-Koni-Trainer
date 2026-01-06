@@ -33,12 +33,10 @@ namespace VR_Koni.UserData
 
                     try
                     {
-                        Debug.Log($"DataManager: Try");
                         ExecuteQuery(con, "SELECT onboarding_completed FROM user_preferences LIMIT 1");
                     }
                     catch (Exception e)
                     {
-                        Debug.Log($"DataManager: Catch - {e.Message}");
                         ExecuteQuery(con, "ALTER TABLE user_preferences ADD COLUMN onboarding_completed INTEGER DEFAULT 0;");
                     }
                     

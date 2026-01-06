@@ -19,86 +19,92 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 3235093086208
-    m_Localized: Welcome to the Conization Procedure Trainer! This onboarding will
-      guide you through the key functions of the VR environment. Please use your
-      controller to point at the "Next" button on this screen and click it to proceed
-      to the next step.
+    m_Localized: "Welcome to KoniVR! \nThis introduction will guide you through the
+      key features of the VR environment. \nLook at the controller and use it to
+      point to the \"Continue\" button on this screen. \nClick on it to proceed to
+      the next step."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417856
-    m_Localized: If you feel too high or too low, you can automatically recalibrate
-      your height by holding down the small marked button.
+    m_Localized: If you feel too big, too small, or incorrectly positioned, you can
+      realign yourself by holding down the small marked button on your controller
+      until you are realigned.
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417857
-    m_Localized: Use the Circle Menu to access important settings at any time. Here
-      you can return to the Main Menu or Login Screen, toggle the suction system
-      sound, and turn the controller button labels on or off.
+    m_Localized: "Press the marked button to open the radial menu. \nHere you will
+      find options to return to the main menu or login screen, toggle the suction
+      system, and show or hide the controller button labels."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417858
-    m_Localized: 'You can move in two ways: use the thumbstick to walk or the button
-      to jump (teleport). To jump, point at the floor and release the button. Use
-      the colored point near the patient chair to automatically move into the correct
-      position for treatment.'
+    m_Localized: "Use the thumbstick on the left controller to walk and the right
+      thumbstick to turn. \nIf you feel sick in VR, you can also teleport. To do
+      so, tilt the right thumbstick forward and point at the spot on the ground where
+      you want to go. Then release the button. \nTo position yourself perfectly in
+      front of the gynecological chair, aim at the stool."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612160
-    m_Localized: You can adjust the height of the gynecology chair. Use the glowing
-      control panel on the wall to the right behind the chair. Press the buttons
-      there to set your preferred working height.
+    m_Localized: "Now adjust the height of the gynecological chair. \nLook to the
+      right at the blinking control panel on the wall. Press the up or down arrows
+      there to set the most comfortable working height for you."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612161
-    m_Localized: The colposcope provides a detailed view of the surgical field. Move
-      your head close to the eyepieces, and the view will automatically switch to
-      the magnified colposcope perspective.
+    m_Localized: "The colposcope in front of you enables a detailed view of the surgical
+      field. \nMove your head close to the eyepieces to get a better view. \nThen
+      move your head away from the eyepieces again."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612162
-    m_Localized: You can adjust the magnification of the colposcope using the marked
-      buttons on your controller. Press the upper button to zoom in and the lower
-      button to zoom out.
+    m_Localized: "Now, while you are looking through the eyepieces, you can choose
+      between 3 magnification levels. \nTo do this, use the marked buttons on the
+      controller. Press the top button to zoom in, and the bottom button to zoom
+      out again."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: The glowing sling is your surgical instrument. Use the Grab Button
-      to pick up the sling.
+    m_Localized: "Now grab the blinking electric loop to your right. \nSlowly move
+      your hand close to it, as if you wanted to grab it in the real world. \nOpen
+      your hand and wrap it around the controller so that you can press the designated
+      grip button. \nContinue."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
-    m_Localized: You can briefly let the sling hover in mid-air to adjust your grip.
-      Simply release the Grip Button; you then have 5 seconds to reposition your
-      hand and regrip the sling before it returns to its original position.
+    m_Localized: "You can release the loop in the air for up to 5 seconds to reposition
+      it. \nDuring this time, you have the opportunity to grab the loop again as
+      you wish before it automatically returns to its original place."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165
-    m_Localized: Before starting the procedure, here is an overview of the controller
-      buttons and their functions. Try to remember these labels, or turn them back
-      on via the menu if needed.
+    m_Localized: "You've almost made it! \nNow take another look at your controllers
+      to see all the functions. If you feel unsure later, you can always view them
+      again in the radial menu."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612166
-    m_Localized: You are now ready to perform the procedure. Guide the sling precisely
-      and steadily through the tissue. Correct execution of this step is vital for
-      a successful learning outcome.
+    m_Localized: "Now start the procedure and carry it out successfully! \nCarefully
+      place the loop and activate it to make the incision precisely, then deactivate
+      it after the incision is complete."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612167
-    m_Localized: After the tissue removal (cutout), you can inspect the specimen.
-      Grab it with the controller and lift it up. Examine it from different angles
-      to assess the quality of the excision.
+    m_Localized: "Now examine the removed tissue lying in front of you. \nUse the
+      controller to gently pick up and lift the tissue. \nTurn and examine it from
+      various angles to carefully evaluate the precision and quality of the excision."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612168
-    m_Localized: After the procedure, you will receive a LLETZ Score. This value
-      rates the quality and precision of your surgery. Lower scores are better, as
-      they indicate a more precise and complete removal of the tissue.
+    m_Localized: "Detailed information about your operation will be displayed on
+      the screen in front of you. \nYou will also receive a LLETZ score, which evaluates
+      the quality and precision of your procedure. A lower score is desirable, as
+      it indicates a precise and complete removal of tissue."
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672
-    m_Localized: The glowing sling is your surgical instrument. To pick it up, you
-      grab it intuitively.
+    m_Localized: "The glowing sling is your surgical instrument. \nTo pick it up,
+      you grab it intuitively."
     m_Metadata:
       m_Items: []
   references:

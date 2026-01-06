@@ -20,11 +20,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 55011a925ba1b6148a40e15d5abb7939
-    m_Address: Assets/VR_Koni/Localization/Tutorials/Tutorials Shared Data.asset
-    m_ReadOnly: 1
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c102c00e53682ec4eaf5288af53e08c6
     m_Address: Assets/VR_Koni/Localization/UIToolkit/UIToolkitStringTableCollection
       Shared Data.asset
