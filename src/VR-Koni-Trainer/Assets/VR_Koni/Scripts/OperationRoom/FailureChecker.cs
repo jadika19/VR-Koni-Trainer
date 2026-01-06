@@ -16,8 +16,6 @@ namespace VR_Koni.OperationRoom
         
         // in millimeters
         private readonly float depthBuffer = 1f;
-        // TODO: change the maxDepth to a more suitable value
-        private float maxDepth = 20.0f;
         
         [SerializeField] private SDFSling sdfSling;
 
@@ -157,7 +155,7 @@ namespace VR_Koni.OperationRoom
             if (!sdfSling.IsInside || !sdfSling.IsRecording) return;
 
             float depth = sdfSling.CurrentDepth * -1000f;
-            if (depth > maxDepth)
+            if (depth > DataManager.Instance?.selectedPatient.MaxDepthMm)
                 AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_TOO_DEEP);
         }
 

@@ -1,0 +1,90 @@
+using System;
+using System.Numerics;
+using UnityEngine;
+
+namespace VR_Koni.ScriptableObjects
+{
+    [CreateAssetMenu(
+                        fileName = "PatientData",
+                        menuName = "KoniTrainer/Patient Data",
+                        order = 1
+                    )]
+    public class PatientSO : ScriptableObject
+    {
+        [Header("Patient Identification")]
+        [Tooltip("Patient ID, needed to identify the patient in DB.")]
+        public int ID;
+        
+
+        [Header("Patient Description")]
+        [Tooltip("Patient name.")]
+        public string Name;
+
+        [Tooltip("Patient age.")]
+        [Range(18, 99)]
+        public int Age;
+
+        [Tooltip("Child wish.")]
+        public bool ChildWish;
+
+        [Tooltip("Patient cancer diagnosis.")]
+        [Range(1, 3)]
+        public int CancerDiagnosis;
+
+        [Tooltip("Medical history of the patient.")]
+        [TextArea(2, 8)]
+        public string MedicalHistory;
+
+        [Tooltip("Current Medication of the patient.")]
+        [TextArea(2, 8)]
+        public string CurrentMedication;
+        
+
+        [Header("Textures")]
+        [Tooltip("Screenshot used in the UI.")]
+        public Texture2D CervixUIScreenshot;
+
+        [Tooltip("Cancer Texture used for the KONI Shader.")]
+        public Texture2D CervixCancerTexture;
+
+        
+        [Header("Patient Difficulty Level")]
+        [Tooltip("Patient difficulty level")]
+        public PatientDifficulty Difficulty = PatientDifficulty.Easy;
+
+
+        [Header("Cutting Depth Settings (in mm)")]
+        [Tooltip("Minimal and maximal cutting depth for ideal cut.")]
+        public Vector2Int IdealCuttingDepth;
+
+        [Tooltip("Maximum allowed cutting depth in mm.")]
+        public float MaxDepthMm;
+
+        private static readonly int runSalt = Guid.NewGuid().GetHashCode();
+
+        public DateTime GetBirthDate()
+        {
+            DateTime refDate = System.Diagnostics.Process.GetCurrentProcess().StartTime.Date;
+            int baseYear = refDate.Year - Age;
+            System.Random rng = new System.Random(HashCode.Combine(463036, runSalt));
+
+            int dayOffset = -rng.Next(0, 365);
+            DateTime baseDate = refDate.AddYears(-Age);
+            return baseDate.AddDays(dayOffset);
+        }
+        
+        public override string ToString()
+        {
+            return @$"PatientSO({Name} [{ID}] ({GetBirthDate()}),
+            MinDepth: {IdealCuttingDepth.x}mm,
+            MaxDepth: {IdealCuttingDepth.y}mm)";
+        }
+    }
+
+    public enum PatientDifficulty
+    {
+        Easy = 1,
+        Medium = 2,
+        Difficult = 3
+    }
+}

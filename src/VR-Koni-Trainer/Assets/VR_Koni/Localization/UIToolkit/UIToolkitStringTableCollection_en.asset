@@ -736,23 +736,83 @@ MonoBehaviour:
     m_Localized: Database can be uploaded
     m_Metadata:
       m_Items: []
-  - m_Id: 131995507342221312
+  - m_Id: 136330861249953792
+    m_Localized: Cut parameters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129894204589322240
+    m_Localized: Patient selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330747450097664
+    m_Localized: Patients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330896154951680
+    m_Localized: Age
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330898835111936
+    m_Localized: Child wish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330900743520256
+    m_Localized: Cancer Diagnosis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330902442213376
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330904400953344
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330906133200896
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330908377153536
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330911493521408
+    m_Localized: Difficult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136342964325187584
+    m_Localized: Pre-existing condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343123650019328
+    m_Localized: Medication
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343246752841728
+    m_Localized: Min. cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343389334011904
+    m_Localized: Max. cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066173677248512
     m_Localized: 'Note: Left-handed mode and language can be configured in the settings.'
     m_Metadata:
       m_Items: []
-  - m_Id: 131995524475953152
+  - m_Id: 140066178668470272
     m_Localized: 'Start with onboarding: '
     m_Metadata:
       m_Items: []
-  - m_Id: 131995527596515328
+  - m_Id: 140066180618821632
     m_Localized: 'Continue onboarding: '
     m_Metadata:
       m_Items: []
-  - m_Id: 132012615873531904
+  - m_Id: 140066222368923648
     m_Localized: Back
     m_Metadata:
       m_Items: []
-  - m_Id: 132012748849745920
+  - m_Id: 140066249652871168
     m_Localized: Continue
     m_Metadata:
       m_Items: []

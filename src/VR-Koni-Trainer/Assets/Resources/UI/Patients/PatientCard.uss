@@ -1,0 +1,88 @@
+/* =========================================================
+   PATIENT CARD ROOT
+   ========================================================= */
+
+.patient-card {
+    border-radius: var(--radius-m);
+    margin-bottom: var(--space-2xs);
+    background-color: transparent;
+    max-width: 100%;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
+.patient-card-content {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-2xs);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-s);
+    min-width: 0;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
+.patient-card:hover .patient-card-content {
+    background-color: var(--color-button-bg-hover);
+}
+
+.patient-card.selected {
+    background-color: var(--color-button-bg-selected);
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-color: var(--color-button-bg-selected);
+}
+
+.patient-card-text-row {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    min-width: 0;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
+.patient-card-name {
+    color: var(--color-button-text);
+    font-size: var(--font-size-xs);
+    -unity-font-style: bold;
+    margin-right: var(--space-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+    min-width: 0;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
+.patient-card-diagnosis {
+    color: var(--color-button-text);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
+.difficulty-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-m);
+    margin-left: var(--space-s); 
+    margin-right: var(--space-s);
+    flex-shrink: 0;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}
+
+/* =========================================================
+   DIFFICULTY COLORS
+   ========================================================= */
+
+.difficulty-easy {
+    background-color: var(--color-success);
+}
+
+.difficulty-medium {
+    background-color: var(--color-warning);
+}
+
+.difficulty-high {
+    background-color: var(--color-danger);
+}

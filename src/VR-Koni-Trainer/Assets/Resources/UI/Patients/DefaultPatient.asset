@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6ff34c392d170144a1bdc559b9977ea, type: 3}
+  m_Name: DefaultPatient
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
+  ID: 1
+  Name: 'Emilia Schmidt '
+  Age: 44
+  ChildWish: 0
+  MedicalHistory: Female, 44 years old. No history of cervical surgery. Regular menstrual
+    cycle, no reported pelvic pain. Previous gynecological examinations normal, with
+    no abnormalities of the cervix uteri. Tissue elasticity and cervical length within
+    typical physiological range according to the pre-operative assessment.
+  CurrentMedication: 'The selected cutting depth range of 8 - 10 mm allows safe interaction
+    with the superficial epithelial and upper stromal layers of the cervix uteri.
+    This prevents excess penetration into deeper cervical tissue, reducing the risk
+    of damaging underlying vessels or causing excessive bleeding. The values reflect
+    the patient''s measured cervical thickness and provide a controlled and safe
+    working window for this simulation.
+
+'
+  CervixUIScreenshot: {fileID: 2800000, guid: f4371dcf2906d0b419bb2fb2a3aa583d, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: 26108d583c6a5034080f1774ae76c7d1, type: 3}
+  Difficulty: 1
+  IdealCuttingDepth: {x: 8, y: 10}
+  MaxDepthMm: 20

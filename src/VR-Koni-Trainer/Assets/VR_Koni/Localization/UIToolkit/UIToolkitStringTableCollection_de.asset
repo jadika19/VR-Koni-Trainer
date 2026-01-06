@@ -743,24 +743,84 @@ MonoBehaviour:
     m_Localized: Datenbank kann hochgeladen werden
     m_Metadata:
       m_Items: []
-  - m_Id: 131995507342221312
+  - m_Id: 136330861249953792
+    m_Localized: Schnittparameter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129894204589322240
+    m_Localized: Patientenwahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330747450097664
+    m_Localized: Patienten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330896154951680
+    m_Localized: Alter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330898835111936
+    m_Localized: Kinderwunsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330900743520256
+    m_Localized: Krebsdiagnose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330902442213376
+    m_Localized: Ja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330904400953344
+    m_Localized: Nein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330906133200896
+    m_Localized: Leicht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330911493521408
+    m_Localized: Schwer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330908377153536
+    m_Localized: Mittel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136342964325187584
+    m_Localized: Vorerkrankung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343123650019328
+    m_Localized: Medikamente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343246752841728
+    m_Localized: Min. Schnitt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343389334011904
+    m_Localized: Max. Schnitt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066173677248512
     m_Localized: "Hinweis: Der Linksh\xE4ndermodus und die Sprache k\xF6nnen in den
       Einstellungen konfiguriert werden."
     m_Metadata:
       m_Items: []
-  - m_Id: 131995524475953152
+  - m_Id: 140066178668470272
     m_Localized: "Mit Einf\xFChrung starten: "
     m_Metadata:
       m_Items: []
-  - m_Id: 131995527596515328
+  - m_Id: 140066180618821632
     m_Localized: "Einf\xFChrung fortsetzen: "
     m_Metadata:
       m_Items: []
-  - m_Id: 132012615873531904
+  - m_Id: 140066222368923648
     m_Localized: "Zur\xFCck"
     m_Metadata:
       m_Items: []
-  - m_Id: 132012748849745920
+  - m_Id: 140066249652871168
     m_Localized: Fortfahren
     m_Metadata:
       m_Items: []

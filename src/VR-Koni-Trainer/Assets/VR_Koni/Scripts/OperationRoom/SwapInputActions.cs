@@ -13,7 +13,7 @@ public class SwapInputActions : MonoBehaviour
     
     private void Awake()
     {
-        if (DataManager.Instance.CurrentUser == null)
+        if (DataManager.Instance?.CurrentUser == null)
             return;
         
         controlMirroring = DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls;

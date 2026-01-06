@@ -10,13 +10,14 @@
     --color-accent:         var(--blue-500-rgb);
     --color-accent-hover:   var(--blue-300-rgb);
     
+    --color-success:        var(--green-500-rgb);
     --color-warning:        var(--orange-500-rgb);
     --color-danger:         var(--red-500-rgb);
 
     --overlay-strong:       var(--black-76);
     --overlay-weak:         var(--black-36);
 
-    --color-text-disabled: var(--neutral-300-rgb);
+    --color-text-disabled:  var(--neutral-300-rgb);
     
     /* buttons and dropwdown */
     --color-button-bg: var(--neutral-500-rgb);

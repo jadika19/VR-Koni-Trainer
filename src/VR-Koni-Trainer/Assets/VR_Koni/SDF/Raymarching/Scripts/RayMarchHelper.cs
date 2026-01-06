@@ -1,4 +1,5 @@
 using UnityEngine;
+using VR_Koni.UserData;
 
 [ExecuteInEditMode]
 public class RayMarchHelper : MonoBehaviour {
@@ -7,7 +8,13 @@ public class RayMarchHelper : MonoBehaviour {
     [SerializeField] private string rotationUniformName;
     [SerializeField] private Transform targetObject;
 
-    void Update() {
+    private Texture lastTex;
+
+    private void Start() {
+        ApplyPatientTextureIfNeeded();
+    }
+
+    private void Update() {
         if (rayMarchMaterial != null && targetObject != null) {
             rayMarchMaterial.SetVector(positionUniformName, targetObject.position);
             rayMarchMaterial.SetVector(rotationUniformName, new Vector4(
@@ -15,6 +22,16 @@ public class RayMarchHelper : MonoBehaviour {
                 targetObject.rotation.y,
                 targetObject.rotation.z,
                 targetObject.rotation.w));
+        }
+    }
+
+    private void ApplyPatientTextureIfNeeded()
+    {
+        Texture2D tex = DataManager.Instance?.selectedPatient.CervixCancerTexture;
+        if (tex != lastTex)
+        {
+            rayMarchMaterial.SetTexture("_CancerTex", tex);
+            lastTex = tex;
         }
     }
 }

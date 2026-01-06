@@ -36,8 +36,8 @@ namespace VR_Koni.UserData
         
         // Constants
         private const int WindowSize = 8;
-        private const int LLETZ_MIN_DEPTH = 8;
-        private const int LLETZ_MAX_DEPTH = 10;
+        // private const int LLETZ_MIN_DEPTH = 8;
+        // private const int LLETZ_MAX_DEPTH = 10;
         private const float THOUSANDFLOAT = 1000f;
         private const int THOUSAND = 1000;
         private const float VELOCITY_SMOOTHING_FACTOR = 0.4f;
@@ -78,21 +78,21 @@ namespace VR_Koni.UserData
                                  modified.depth = x.depth * -THOUSAND;
 
                                  modified.mainDirectionCoordinate = CalculateMainDirectionCoordinateForFrame(i, frameData);
-                                 //modified.velocity = GetVelocity();
                                  modified.velocity = CalculateVelocityForFrame(i, frameData);
-
-                                 //Debug.Log($"Frame {i}: Depth: {modified.depth}, MainDirection: {modified.mainDirectionCoordinate}, Velocity: {modified.velocity}");
 
                                  return modified;
                              })
                              .ToList();
             
             MaxDepthInMM = frameData.Any() ? frameData.Max(f => f.depth * -THOUSANDFLOAT) : 0f;
-            // MaxDepthInMM = this.frameData.Max(x=> x.depth);
+
+            int minDepth = DataManager.Instance.selectedPatient.IdealCuttingDepth.x;
+            int maxDepth = DataManager.Instance.selectedPatient.IdealCuttingDepth.y;
+            
             LLETZ = MaxDepthInMM switch
             {
-                < LLETZ_MIN_DEPTH => math.abs(LLETZ_MIN_DEPTH - (int)MaxDepthInMM),
-                > LLETZ_MAX_DEPTH => math.abs(LLETZ_MAX_DEPTH - ((int)MaxDepthInMM + 1)),
+                float d when d < minDepth => math.abs(minDepth - (int)MaxDepthInMM),
+                float d when d > maxDepth => math.abs(maxDepth - ((int)MaxDepthInMM + 1)),
                 _ => 0
             };
             VolumeInMM = volume*THOUSAND;
@@ -157,7 +157,8 @@ namespace VR_Koni.UserData
                 ["@sling_on_time"] = SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, usCultureInfo),
                 ["@volume"] = VolumeInMM.ToString(FLOAT_FORMAT, usCultureInfo),
                 ["@data"] = serializedFrameData,
-                ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => ((int)c)))
+                ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => ((int)c))),
+                ["@finding_id"] = DataManager.Instance.selectedPatient.ID,
             };
 
             return parameters;
@@ -172,10 +173,10 @@ namespace VR_Koni.UserData
             return @"
                     INSERT INTO surgery (
                         username, timestamp, max_depth, lletz, contact_time, sling_on_time,
-                        volume, data, failure_reason
+                        volume, data, failure_reason, finding_id
                     ) VALUES (
                         @username, @timestamp, @max_depth, @lletz, @contact_time,
-                        @sling_on_time, @volume, @data, @failure_reason
+                        @sling_on_time, @volume, @data, @failure_reason, @finding_id
                     );";
         }
         

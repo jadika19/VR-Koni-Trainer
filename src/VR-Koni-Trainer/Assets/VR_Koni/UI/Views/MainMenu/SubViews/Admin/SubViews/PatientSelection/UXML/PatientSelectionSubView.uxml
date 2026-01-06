@@ -1,0 +1,66 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="True">
+
+    <Style src="../Styles/PatientSelectionSubView.uss"/>
+
+    <ui:VisualElement name="Screen" class="grid-container">
+        <ui:VisualElement name="UI" class="ui grid">
+
+            <!-- Patient list -->
+            <ui:VisualElement class="patient-list-container col col-3">
+
+                <ui:Label name="patientsTitle" class="sub-title">
+                    <Bindings>
+                        <localize:LocalizedString
+                            table="UIToolkitStringTableCollection"
+                            entry="MainMenuAdminSubViewPatientSelectionTabPatientsTitle"
+                            property="text"/>
+                    </Bindings>
+                </ui:Label>
+
+                <ui:ScrollView name="PatientList" class="patient-list slider" flex-grow="1"/>
+            </ui:VisualElement>
+
+            <!-- Patient Details -->
+            <ui:VisualElement class="patient-details">
+
+                <!-- DETAILS LEFT -->
+                <ui:VisualElement class="details-left col col-6">
+
+                    <ui:Label name="PatientName" class="sub-title"/>
+                    <ui:Label name="PatientAge" class="label"/>
+                    <ui:Label name="PatientChildWish" class="label"/>
+                    <ui:Label name="PatientDiagnosis" class="label"/>
+
+                    <ui:VisualElement class="description-container">
+                        <ui:VisualElement class="details-divider"/>
+                        <ui:ScrollView name="PatientDescriptionScroll" class="details-scroll slider" flex-grow="1"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                    <!-- DETAILS RIGHT -->
+                <ui:VisualElement class="details-right col col-3">
+                    <ui:Image name="PatientImage" class="patient-image"/>
+
+                    <ui:VisualElement class="parameter-block">
+                        <ui:Label class="parameter-title">
+                            <Bindings>
+                                <localize:LocalizedString
+                                    table="UIToolkitStringTableCollection"
+                                    entry="MainMenuAdminSubViewPatientSelectionTabCutParametersTitle"
+                                    property="text"/>
+                            </Bindings>
+                        </ui:Label>
+
+                        <ui:Label name="MinDepth"/>
+                            <ui:Label name="MaxDepth"/>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="difficulty-block">
+                            <ui:Label name="Difficulty" class="difficulty-label"/>
+                    </ui:VisualElement>
+
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
