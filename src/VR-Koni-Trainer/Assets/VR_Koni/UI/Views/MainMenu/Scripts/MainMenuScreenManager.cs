@@ -14,6 +14,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
+using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
 using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
@@ -27,6 +28,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly MainMenuSettingsView settingsView = new();
         private readonly MainMenuAdminView adminView = new();
         private readonly AboutSubView aboutSubView = new();
+        private readonly MainMenuTutorialsView tutorialSubView = new();
 
         public enum MainMenuView
         {
@@ -140,7 +142,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             allViews = new IMainMenuView[]
             {
-                homeView, statisticsView, guideView, settingsView, adminView, aboutSubView
+                homeView, statisticsView, guideView, settingsView, adminView, aboutSubView, tutorialSubView
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
@@ -149,7 +151,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
             aboutSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
-
+            tutorialSubView.SetupVisualElements(rootElement.Q("MainMenuTutorialsView"));
+            
             switchHomeViewButton = rootElement.Q<Button>("HomeButton");
             switchStatisticsViewButton = rootElement.Q<Button>("StatisticsButton");
             switchGuideViewButton = rootElement.Q<Button>("GuideButton");
@@ -199,6 +202,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchSettingsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
             switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, aboutSubView);
+            switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
             
             startVRButton.clicked += EnterVR;
             logoutButton.clicked += Logout;

@@ -383,3 +383,15 @@
 #MainMenuStatisticsOverviewSubView {
     max-height: 670px;
 }
+
+#TrendDepthInfo {
+    padding-left: 57px;
+}
+
+#OverviewLLETZInfo {
+    padding-left: 20px;
+}
+
+#TrendDeviationInfo {
+    padding-left: 5px;
+}

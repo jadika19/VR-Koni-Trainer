@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         xmlns:uie="UnityEditor.UIElements"
+         xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
+    
+    <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+    <Style src="../../../../../Common/Styles/Components/Tab.uss" />
+    <Style src="../Styles/TutorialView.uss" />
+    
+    <ui:VisualElement name="Content" class="bottom-container">
+        <ui:ScrollView>
+            <ui:Label name="TutorialTitle"
+                      class="sub-title"
+                      text="TutorialTitlePlaceholder" />
+            
+            <ui:Label name="TutorialDescription"
+                      class="text long-text"
+                      text="TutorialDescriptionPlaceholder" />
+            
+            <ui:Label name="TutorialLinkLabel"
+                      class="text long-text"
+                      text="TutorialLinkPlaceholder" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
