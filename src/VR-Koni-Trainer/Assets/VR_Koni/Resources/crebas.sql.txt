@@ -70,6 +70,7 @@ CREATE TABLE IF NOT EXISTS user_operation_settings (
     tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
     tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
     wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
+    selected_patient_so                      INTEGER NOT NULL DEFAULT 1,
     CONSTRAINT fk_uops_user
         FOREIGN KEY (username) REFERENCES user(username) ON DELETE CASCADE
 );
@@ -88,7 +89,8 @@ CREATE TABLE IF NOT EXISTS admin_operation_settings (
     tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
     wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
     surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
-    tool_contact_with_speculum_while_active  BOOLEAN NOT NULL DEFAULT 1
+    tool_contact_with_speculum_while_active  BOOLEAN NOT NULL DEFAULT 1,
+    selected_patient_so                      INTEGER NOT NULL DEFAULT 1
 );
 
 

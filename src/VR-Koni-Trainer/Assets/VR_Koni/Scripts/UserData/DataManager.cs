@@ -3,64 +3,216 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Threading.Tasks;
+using System.Linq;
 using Mono.Data.Sqlite;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using VR_Koni.Localization;
+using VR_Koni.ScriptableObjects;
 
 namespace VR_Koni.UserData
 {
-    public class DataManager
+    public class DataManager : MonoBehaviour
     {
-        private static DataManager instance;
+        private const int TARGET_DB_VERSION = 4;
 
-        public static DataManager Instance {
-            get {
-                if (instance == null) {
-                    instance = new DataManager();
-                    
-                    // if (!File.Exists(dbPath)) {
-                    //     Debug.LogWarning($"File {dbPath} not found!");
-                    //     string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+        public static DataManager Instance { get; private set; }
 
-                    //     using IDbConnection con = instance.OpenConnection();
-                    //     ExecuteQuery(con, crebas);
-                    // }
-
-                    string crebas = Resources.Load<TextAsset>("crebas.sql").text;
-                    using IDbConnection con = instance.OpenConnection();
-
-                    try
-                    {
-                        ExecuteQuery(con, "SELECT onboarding_completed FROM user_preferences LIMIT 1");
-                    }
-                    catch (Exception e)
-                    {
-                        ExecuteQuery(con, "ALTER TABLE user_preferences ADD COLUMN onboarding_completed INTEGER DEFAULT 0;");
-                    }
-                    
-                    ExecuteQuery(con, crebas);
-
-                    if (!Directory.Exists(surgeryDataPath)) {
-                        Debug.LogWarning($"Folder {surgeryDataPath} did not exist. Previous Surgeries might be partially unavailable");
-                        Directory.CreateDirectory(surgeryDataPath);
-                    }
-
-                    instance.LoadAdminOperationSettings();
-                }
-                return instance;
-            }
-        }
-        
         public User CurrentUser { get; private set; }
+
+        [SerializeField]
+        public List<PatientSO> Patients;
+        public PatientSO selectedPatient { get; private set; }
         public const string DEBUG_USER_NAME = "debug";
-        public static readonly string dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
-        public static readonly string surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
+        public static string dbPath {get; private set;}
+        public static string surgeryDataPath {get; private set;}
 
         public AdminOperationSettings AdminSettings { get; private set; }
 
-        private DataManager() { }
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+
+            dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
+            surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
+
+            InitializeDatabase();
+            SetSelectedPatient(FetchSelectedPatient());
+        }
+
+        private void SetSelectedPatient(int id)
+        {
+            selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+        }
+
+        private int FetchSelectedPatient() {
+            string query = $@"
+                SELECT selected_patient_so
+                FROM admin_operation_settings;
+            ";
+            using IDbConnection con = OpenConnection();
+            IDataReader result = ExecuteQuery(con, query);
+
+            int selectedPatientID = 0;
+            
+            while (result.Read()) {
+                selectedPatientID = result.GetInt16(0);
+            }
+
+            return selectedPatientID;
+        }
+
+        private void InitializeDatabase()
+        {
+            bool dbExists = File.Exists(dbPath);
+
+            using (IDbConnection con = OpenConnection())
+            {
+                if (dbExists)
+                {
+                    RunMigrations(con);
+                }
+                else
+                {
+                    string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+                    ExecuteQuery(con, crebas);
+                    SetUserVersion(con, TARGET_DB_VERSION);
+                }
+            }
+
+            if (!Directory.Exists(surgeryDataPath)) {
+                Debug.LogWarning($"Folder {surgeryDataPath} did not exist. Previous Surgeries might be partially unavailable");
+                Directory.CreateDirectory(surgeryDataPath);
+            }
+
+            LoadAdminOperationSettings();
+        }
+
+        private void RunMigrations(IDbConnection con)
+        {
+            int userVersion = GetUserVersion(con);
+
+            while (userVersion < TARGET_DB_VERSION)
+            {
+                int nextVersion = userVersion + 1;
+                MigrateDB(con, nextVersion);
+                SetUserVersion(con, nextVersion);
+                userVersion = nextVersion;
+            }
+        }
+
+        private int GetUserVersion(IDbConnection con)
+        {
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = "PRAGMA user_version;";
+            object result = cmd.ExecuteScalar();
+            return Convert.ToInt32(result);
+        }
+
+        private void SetUserVersion(IDbConnection con, int version)
+        {
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = $"PRAGMA user_version = {version};";
+            cmd.ExecuteNonQuery();
+        }
+
+        private void MigrateDB(IDbConnection con, int versionNumber)
+        {
+            switch (versionNumber)
+            {
+                case 2:
+                    // V1 -> V2: add new Tables for admin_operation_settings and user_operation_settings
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            CREATE TABLE IF NOT EXISTS admin_operation_settings (
+                                id INTEGER PRIMARY KEY CHECK (id = 1),
+                                tool_too_deep                            BOOLEAN NOT NULL DEFAULT 1,
+                                tool_handle_contact_with_donut           BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_on_inside                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_off_inside                   BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_inside                      BOOLEAN NOT NULL DEFAULT 1,
+                                tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
+                                wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
+                                surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_contact_with_speculum_while_active  BOOLEAN NOT NULL DEFAULT 1
+                            );
+                        ";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            CREATE TABLE IF NOT EXISTS user_operation_settings (
+                                username                                 VARCHAR(256) PRIMARY KEY,
+                                surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_too_deep                            BOOLEAN NOT NULL DEFAULT 1,
+                                tool_handle_contact_with_donut           BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_on_inside                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_off_inside                   BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_inside                      BOOLEAN NOT NULL DEFAULT 1,
+                                tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
+                                wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
+                                CONSTRAINT fk_uops_user
+                                    FOREIGN KEY (username) REFERENCES user(username) ON DELETE CASCADE
+                            );
+                            INSERT OR IGNORE INTO admin_operation_settings (id) VALUES (1);
+                        ";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                case 3:
+                    // V2 -> V3: add selected_patient_so to admin_operation_settings & user_operation_settings
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            ALTER TABLE admin_operation_settings
+                            ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;
+                        ";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            ALTER TABLE user_operation_settings
+                            ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;
+                        ";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+                case 4:
+                    // V3 -> V4: add onboarding_completed to user_preferences
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                        ALTER TABLE user_preferences ADD COLUMN onboarding_completed INTEGER DEFAULT 0;
+                        ";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+                default:
+                    Debug.LogWarning($"No migration defined for version {versionNumber}");
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Executes a SQL script that may contain multiple statements and is not expected to return rows.
+        /// </summary>
+        private static void ExecuteNonQueryScript(IDbConnection con, string script)
+        {
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = script;
+            cmd.ExecuteNonQuery();
+        }
+
         
         private IDbConnection OpenConnection(string customDbPath = "") {
             string dbUri = string.IsNullOrEmpty(customDbPath) ? $"URI=file:{dbPath}" : $"URI=file:{customDbPath}";
@@ -279,6 +431,16 @@ namespace VR_Koni.UserData
         public void LogOutCurrentUser()
         {
             CurrentUser = null;
+        }
+
+        public void SortSurgeries(
+            bool desc = false,
+            Func<Surgery, object> orderBy = null)
+        {
+            Func<Surgery, object> actualOrder = orderBy ?? (s => s.Timestamp);
+            CurrentUser.Surgeries = desc 
+                ? CurrentUser.Surgeries.OrderByDescending(orderBy).ToList()
+                : CurrentUser.Surgeries.OrderBy(orderBy).ToList();
         }
         
         

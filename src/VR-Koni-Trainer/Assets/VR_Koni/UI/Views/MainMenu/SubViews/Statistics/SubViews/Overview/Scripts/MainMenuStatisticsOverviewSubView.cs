@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
@@ -25,6 +26,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private ScrollView scrollView;
         private DropdownField surgerySelector;
         private List<Surgery> allSurgeries = new();
+        private Image sortIcon;
+        private bool sortDescending = true;
+        private Sprite sortDownSprite;
+        private Sprite sortUpSprite;
+        private Label dateLabel;
         
         private readonly string[] surgeryDropdownKeys = new[]
         {
@@ -41,15 +47,25 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             scrollView = rootElement.Q<ScrollView>("OverviewListView");
             surgerySelector = rootElement.Q<DropdownField>("SurgeryDropdownSelector");
+            
+            dateLabel = rootElement.Q<Label>("DateLabel");
+            sortIcon = new Image();
+            sortIcon.AddToClassList("clickable-entry");
+            sortIcon.name = "SortIcon";
 
             if (surgerySelector == null)
             {
-                Debug.LogError("SurgeryDropdownSelector couldn't be found (check name in UXML).");
                 return;
             }
 
+            dateLabel.Add(sortIcon);
             
             SetupLocalizedDropdownChoicesFromTable();
+            
+            dateLabel.RegisterCallback<ClickEvent>(_ => OnSortButtonClicked());
+            sortDownSprite = Resources.Load<Sprite>("UI/Icons/sort_down");
+            sortUpSprite   = Resources.Load<Sprite>("UI/Icons/sort_up");
+            UpdateSortIcon();
 
             
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
@@ -63,16 +79,70 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
         }
 
-        //Updates dropdown when locale changes.
         private void OnSelectedLocaleChanged(Locale locale)
         {
             SetupLocalizedDropdownChoicesFromTable();
         }
 
+        private void UpdateSortIcon()
+        {
+            Sprite currentSprite = sortDescending ? sortDownSprite : sortUpSprite;
+
+            if (currentSprite != null && currentSprite.texture != null)
+            {
+                sortIcon.sprite = currentSprite;
+                sortIcon.style.width = 24;
+                sortIcon.style.height = 24;
+                
+                sortIcon.MarkDirtyRepaint();
+            }
+        }
+
+
+
+        private void OnSortButtonClicked()
+        {
+            sortDescending = !sortDescending;
+            UpdateSortIcon();
+            ApplyFilterAndSort();
+        }
+
+        private void ApplyFilterAndSort()
+        {
+            if (allSurgeries == null) 
+                return;
+
+            string selected = surgerySelector?.value ?? "";
+            
+            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
+                    
+            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
+            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
+
+            List<Surgery> filtered = allSurgeries;
+
+            if (selected == failedKey)
+                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+
+            else if (selected == succeededKey)
+                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+
+            filtered = SortSurgeriesByTimestamp(filtered);
+
+            FillSurgeries(filtered);
+        }
+
+        private List<Surgery> SortSurgeriesByTimestamp(List<Surgery> surgeries)
+        {
+            return sortDescending
+                ? surgeries.OrderByDescending(s => s.Timestamp).ToList()
+                : surgeries.OrderBy(s => s.Timestamp).ToList();
+        }
+
         //Loads the localization table and applies dropdown choices.
         private void SetupLocalizedDropdownChoicesFromTable()
         {
-            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
+            AsyncOperationHandle<StringTable> tableOp = LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
 
             if (tableOp.IsDone)
             {
@@ -135,28 +205,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         //Surgery dropdown filter logic
         private void SurgerySelectorChanged(ChangeEvent<string> evt)
         {
-            if (allSurgeries == null || allSurgeries.Count == 0)
-                return;
-            
-            string selected = evt.newValue;
-            
-            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
-            
-            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
-            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
-
-            List<Surgery> filtered = allSurgeries;
-
-            if (selected == failedKey)
-            {
-                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-            }
-            else if (selected == succeededKey)
-            {
-                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-            }
-
-            FillSurgeries(filtered);
+            ApplyFilterAndSort();
         }
 
         private void FillSurgeries(List<Surgery> surgeries)

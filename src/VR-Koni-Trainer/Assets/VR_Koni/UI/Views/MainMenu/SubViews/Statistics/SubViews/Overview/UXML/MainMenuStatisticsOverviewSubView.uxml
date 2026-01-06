@@ -8,7 +8,7 @@
     </ui:VisualElement>
     <ui:VisualElement name="OverviewContent">
         <ui:VisualElement name="TableHeaderContainer">
-            <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header">
+            <ui:Label text="Datum" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DateLabel" class="table-header clickable-entry">
                 <Bindings>
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewDateLabelText" />
                 </Bindings>

@@ -12,38 +12,48 @@
     --neutral-900-rgb: rgb(0,0,0);
 
     /* blues */
-    --blue-100-rgb:  #cce4ff;
-    --blue-200-rgb:  #99caff;
-    --blue-300-rgb:  #66afff;
-    --blue-400-rgb:  #3395ff;
-    --blue-500-rgb:  #007aff;
-    --blue-600-rgb:  #0062cc;
-    --blue-700-rgb:  #004999;
-    --blue-800-rgb:  #003166;
-    --blue-900-rgb:  #001833;
+    --blue-100-rgb:  rgb(204, 228, 255);
+    --blue-200-rgb:  rgb(153, 202, 255);
+    --blue-300-rgb:  rgb(102, 175, 255);
+    --blue-400-rgb:  rgb(51, 149, 255);
+    --blue-500-rgb:  rgb(0, 122, 255);
+    --blue-600-rgb:  rgb(0, 98, 204);
+    --blue-700-rgb:  rgb(0, 73, 153);
+    --blue-800-rgb:  rgb(0, 49, 102);
+    --blue-900-rgb:  rgb(0, 24, 51);
 
     /* reds */
-    --red-100-rgb:   rgb(255,0,0);
-    --red-200-rgb:   rgb(255,0,0);
-    --red-300-rgb:   rgb(255,0,0);
-    --red-400-rgb:   rgb(255,0,0);
-    --red-500-rgb:   #ff1200;
-    --red-600-rgb:   #cc0e00;
-    --red-700-rgb:   #990b00;
-    --red-800-rgb:   #660700;
-    --red-900-rgb:   #330400;
-
+    --red-100-rgb:   rgb(255, 208, 204);
+    --red-200-rgb:   rgb(255, 160, 153);
+    --red-300-rgb:   rgb(255, 113, 102);
+    --red-400-rgb:   rgb(255, 65, 51);
+    --red-500-rgb:   rgb(255, 18, 0);
+    --red-600-rgb:   rgb(204, 14, 0);
+    --red-700-rgb:   rgb(153, 11, 0);
+    --red-800-rgb:   rgb(102, 7, 0);
+    --red-900-rgb:   rgb(51, 4, 0);
 
     /* oranges */
-    --orange-100-rgb: rgb(238,120,36);
-    --orange-200-rgb: rgb(238,120,36);
-    --orange-300-rgb: rgb(238,120,36);
-    --orange-400-rgb: rgb(238,120,36);
-    --orange-500-rgb: rgb(191,96,29);
-    --orange-600-rgb: rgb(179,89,26);
-    --orange-700-rgb: rgb(179,89,26);
-    --orange-800-rgb: rgb(179,89,26);
-    --orange-900-rgb: rgb(179,89,26);
+    --orange-100-rgb: rgb(255, 236, 204);
+    --orange-200-rgb: rgb(255, 218, 153);
+    --orange-300-rgb: rgb(255, 199, 102);
+    --orange-400-rgb: rgb(255, 181, 51);
+    --orange-500-rgb: rgb(255, 162, 0);
+    --orange-600-rgb: rgb(204, 130, 0);
+    --orange-700-rgb: rgb(153, 97, 0);
+    --orange-800-rgb: rgb(102, 65, 0);
+    --orange-900-rgb: rgb(51, 32, 0);
+    
+    /* greens */
+    --green-100-rgb: rgb(216, 247, 216);
+    --green-200-rgb: rgb(177, 240, 177);
+    --green-300-rgb: rgb(139, 232, 137);
+    --green-400-rgb: rgb(100, 225, 98);
+    --green-500-rgb: rgb(61, 217, 59);
+    --green-600-rgb: rgb(49, 174, 47);
+    --green-700-rgb: rgb(37, 130, 35);
+    --green-800-rgb: rgb(24, 87, 24);
+    --green-900-rgb: rgb(12, 43, 12);
 
     /* alphas */
     --white-60: rgba(255,255,255,0.6);

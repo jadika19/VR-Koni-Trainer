@@ -35,12 +35,12 @@
         <ui:VisualElement name="FooterElement" class="footer" style="flex-grow: 1;">
             <ui:Button text="Back" name="PreviousLesson" class="button title main-content-big-button button-blue">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:c102c00e53682ec4eaf5288af53e08c6" entry="Id(132012615873531904)"/>
+                    <UnityEngine.Localization.LocalizedString property="text" table="UIToolkitStringTableCollection" entry="OnBoardingBack"/>
                 </Bindings>
             </ui:Button>
             <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:c102c00e53682ec4eaf5288af53e08c6" entry="Id(132012748849745920)"/>
+                    <UnityEngine.Localization.LocalizedString property="text" table="UIToolkitStringTableCollection" entry="OnBoardingContinue"/>
                 </Bindings>
             </ui:Button>
         </ui:VisualElement>

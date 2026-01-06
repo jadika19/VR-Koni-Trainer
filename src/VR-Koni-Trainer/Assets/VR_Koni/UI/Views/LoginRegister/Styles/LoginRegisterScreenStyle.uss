@@ -159,17 +159,13 @@
     align-items: center;
     justify-content: flex-start;
     align-self: center;
-    height: 270px;
+    height: 277px;
     width: 892px;
-}
-
-.login__panel-background .grid-container {
-    max-width: 600px;
 }
 
 #HeaderContainerUp {
     width: 600px;
-    height: 280px;
+    height: 150px;
 }
 
 #HeaderImages1 {
@@ -184,6 +180,26 @@
     -unity-background-scale-mode: scale-to-fit;
     width: 100%;
     height: 100%;
+}
+
+#HeaderImages2 {
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/logo_uniklinik-white.svg?fileID=7388822144124034973&guid=751297a0696a44628b6965c5537d45bf&type=3#logo_uniklinik-white");
+    -unity-background-scale-mode: scale-to-fit;
+    width: 100%;
+    height: 100%;
+    align-items: auto;
+    
+}
+
+#HeaderContainerDown {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: auto;
+    height: 76px;
+    width: 591px;
+    align-self: auto;
+    flex-wrap: wrap-reverse;
 }
 
 #ProgramTitle {
@@ -203,8 +219,8 @@
 }
 
 #MainPanelContent {
-    padding-left: 20%;
-    padding-right: 20%;
+    padding-left: 25%;
+    padding-right: 25%;
     height: 314px;
     width: 859px;
 }

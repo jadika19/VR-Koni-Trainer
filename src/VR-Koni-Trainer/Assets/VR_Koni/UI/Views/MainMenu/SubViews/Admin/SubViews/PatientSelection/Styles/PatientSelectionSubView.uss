@@ -1,0 +1,118 @@
+/* =========================================================
+   LEFT SIDE: PATIENT LIST
+   ========================================================= */
+
+.patient-list-container {
+    width: 350px;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.patient-list {
+    background-color: var(--color-bg);
+    border-radius: var(--radius-m);
+    flex-grow: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+/* =========================================================
+   RIGHT SIDE: PATIENT DETAILS (LEFT + RIGHT)
+   ========================================================= */
+
+.patient-details {
+    flex-grow: 1;
+    flex-direction: row;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* =========================================================
+   DETAILS LEFT
+   ========================================================= */
+
+.details-left {
+    flex-grow: 1;
+    flex-direction: column;
+    margin-right: var(--space-m);
+    min-width: 0;
+}
+
+/* =========================================================
+   DESCRIPTION AREA
+   ========================================================= */
+
+.description-container {
+    flex-direction: row;
+    margin-top: var(--space-m);
+    min-height: 0;
+    min-width: 0;
+}
+
+.details-scroll {
+    flex-grow: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.description-text {
+    white-space: normal;
+}
+
+/* =========================================================
+   DETAILS RIGHT
+   ========================================================= */
+
+.details-right {
+    margin-top: var(--space-m);
+    width: 280px;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.patient-image {
+    width: 100%;
+    height: 300px;
+    border-radius: var(--radius-m);
+    margin-bottom: var(--space-s);
+}
+
+.parameter-block {
+    background-color: var(--color-surface);
+    padding: var(--space-s);
+    border-radius: var(--radius-m);
+    margin-top: var(--space-m);
+    margin-bottom: var(--space-s);
+}
+
+.difficulty-block {
+    background-color: var(--color-surface);
+    padding: var(--space-s);
+    border-radius: var(--radius-m);
+    margin-top: var(--space-l);
+}
+
+.parameter-title {
+    -unity-font-style: bold;
+    margin-bottom: var(--space-xs);
+}
+
+/* =========================================================
+   DIFFICULTY LABEL
+   ========================================================= */
+
+.difficulty-label {
+    -unity-font-style: bold;
+}
+
+.difficulty-easy {
+    color: var(--color-success);
+}
+
+.difficulty-medium {
+    color: var(--color-warning);
+}
+
+.difficulty-high {
+    color: var(--color-danger);
+}

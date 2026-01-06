@@ -33,6 +33,15 @@
     margin-left: var(--space-none);
 }
 
+.unity-button-group__button {
+    margin-left: var(--space-s);
+    margin-right: var(--space-s);
+}
+
+.unity-button-group__button--left {
+    margin-left: var(--space-none);
+}
+
 .unity-button-group__button--right {
     margin-right: var(--space-none);
 }

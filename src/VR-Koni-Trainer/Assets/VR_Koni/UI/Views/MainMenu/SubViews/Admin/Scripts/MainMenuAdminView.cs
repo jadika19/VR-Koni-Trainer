@@ -8,6 +8,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.UI.Common.Scripts.Popup;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
 using VR_Koni.UserData;
 using VR_Koni.UserData.Export;
 
@@ -73,7 +74,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
-
+            
             // --- Initialize Upload Manager ---
             uploadManager = new UploadManager();
 
@@ -105,7 +106,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 providerDropdown.choices = new List<string>(availableProviders.Keys);
                 providerDropdown.RegisterValueChangedCallback(OnProviderChanged);
             }
-
+            // --- Setup Patient Selection --- //
+            SetupPatientTab();
+            
             // --- Setup Localization ---
             SetupLocalization();
         }
@@ -258,13 +261,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             if (uploadButton != null)
             {
                 if (isReady)
-                {
                     UpdateStatusLocalized(statusLabelLocalized, false);
-                }
                 else
-                {
                     UpdateStatus("", false);
-                }
 
                 uploadButton.SetEnabled(isReady);
             }
@@ -422,7 +421,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 }
                 catch (OperationCanceledException)
                 {
-                    // Upload was cancelled
+                    // Upload was canceled
                     PopupScreenManager.Instance.Hide();
                     UpdateStatus("Upload cancelled", true);
                     
@@ -524,6 +523,21 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         #endregion
         
         #region Localization
+        
+        private void SetupPatientTab()
+        {
+            VisualElement patientRoot =
+                RootElement.Q<VisualElement>("MainMenuAdminSubViewPatientSelectionSubView");
+
+            if (patientRoot == null)
+            {
+                Debug.LogError("PatientSelection Root not found");
+                return;
+            }
+
+            PatientSelectionSubView patientSubView = new PatientSelectionSubView();
+            patientSubView.SetupVisualElements(patientRoot);
+        }
 
         private void SetupLocalization()
         {
