@@ -1,5 +1,0 @@
-.ui-tutorial {
-    width: auto;
-    height: auto;
-    flex-direction: row;
-}

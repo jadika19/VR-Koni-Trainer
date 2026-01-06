@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
-using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
-using VR_Koni.GUI.UI_Toolkit.MainMenu.Views;
 using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Common.Scripts.Popup;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
@@ -28,7 +25,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly MainMenuStatisticsView statisticsView = new();
         private readonly MainMenuGuideView guideView = new();
         private readonly MainMenuSettingsView settingsView = new();
-        private readonly MainMenuTutorialsView tutorialsView = new();
         private readonly MainMenuAdminView adminView = new();
         private readonly AboutSubView aboutSubView = new();
 
@@ -144,14 +140,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             allViews = new IMainMenuView[]
             {
-                homeView, statisticsView, guideView, settingsView, tutorialsView, adminView, aboutSubView
+                homeView, statisticsView, guideView, settingsView, adminView, aboutSubView
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
             guideView.SetupVisualElements(rootElement.Q("MainMenuGuideView"));
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
-            tutorialsView.SetupVisualElements(rootElement.Q("MainMenuTutorialsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
             aboutSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
 
@@ -178,7 +173,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { statisticsView, switchStatisticsViewButton },
                 { guideView, switchGuideViewButton },
                 { settingsView, switchSettingsViewButton },
-                { tutorialsView, switchTutorialsViewButton },
                 { adminView, switchAdminViewButton },
                 { aboutSubView, switchAboutViewButton },
             };
@@ -189,7 +183,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { MainMenuView.Statistics, statisticsView },
                 { MainMenuView.Guide, guideView },
                 { MainMenuView.Settings, settingsView },
-                { MainMenuView.Tutorials, tutorialsView },
                 { MainMenuView.Admin, adminView },
                 { MainMenuView.About, aboutSubView }
             };
@@ -204,7 +197,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchStatisticsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, statisticsView);
             switchGuideViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, guideView);
             switchSettingsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
-            switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialsView);
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
             switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, aboutSubView);
             

@@ -19,92 +19,102 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 3235093086208
-    m_Localized: "Willkommen im Koni-Operations-Trainer! Dieses OnBoarding f\xFChrt
-      Sie durch die wichtigsten Funktionen der VR-Umgebung. Bitte nutzen Sie Ihren
-      Controller, um auf den \"Fortfahren\"-Knopf auf diesem Bildschirm zu zeigen
-      und ihn anzuklicken. So gelangen Sie zum n\xE4chsten Schritt."
+    m_Localized: "Willkommen in KoniVR! \nDiese Einf\xFChrung f\xFChrt Sie durch
+      die wichtigsten Funktionen der VR-Umgebung. \nSchauen Sie sich den Controller
+      an und nutzen Sie ihn, um auf den \"Fortfahren\"-Knopf auf diesem Bildschirm
+      zu zeigen. \nKlicke darauf, um zum n\xE4chsten Schritt zu gelangen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417856
-    m_Localized: "Falls Sie von der H\xF6he zu hoch oder zu niedrig sind, k\xF6nnen
-      Sie Ihre Gr\xF6\xDFe automatisch neu kalibrieren lassen, indem Sie den kleinen
-      markierten Knopf gedr\xFCckt halten."
+    m_Localized: "Sollten Sie das Gef\xFChl haben, zu gro\xDF, zu klein oder falsch
+      positioniert zu sein, k\xF6nnen Sie sich neu ausrichten, indem Sie den kleinen
+      markierten Knopf auf Ihrem Controller gedr\xFCckt halten, bis Sie neu ausgerichtet
+      sind."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417857
-    m_Localized: "\xDCber das Kreismen\xFC k\xF6nnen Sie jederzeit wichtige Einstellungen
-      vornehmen. Hier finden Sie Optionen, um zum Hauptmen\xFC oder Login-Bildschirm
-      zur\xFCckzukehren, den Sound der Absauganlage an- oder auszuschalten und die
-      Beschriftungen der Controller-Tasten ein- und auszublenden."
+    m_Localized: "Dr\xFCcken Sie den markierten Button, um das Radial-Men\xFC zu
+      \xF6ffnen. \nHier finden Sie Optionen, um zum Hauptmen\xFC oder Login-Bildschirm
+      zur\xFCckzukehren, die Absauganlage an- oder auszuschalten und die Beschriftungen
+      der Controller-Tasten ein- oder auszublenden."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417858
-    m_Localized: "Sie k\xF6nnen sich auf zwei Arten bewegen: Nutzen Sie das Steuerkreuz
-      zum Laufen oder die Taste zum Springen (Teleportieren). Zeigen Sie dazu auf
-      den Boden und lassen Sie die Taste los. Am Patientenstuhl finden Sie einen
-      farbigen Punkt, der Sie direkt in die richtige Position f\xFCr die Behandlung
-      bringt."
+    m_Localized: "Nutzen Sie den Thumbstick am linken Controller zum Laufen und den
+      rechten Thumbstick zum Drehen. \nFalls Ihnen in VR \xFCbel wird, k\xF6nnen
+      Sie sich auch teleportieren. Neigen Sie dazu den rechten Thumbstick nach vorne
+      und zeigen Sie auf den Boden an die Stelle, wo Sie hinm\xF6chten. Lassen Sie
+      dann die Taste los. \nUm sich perfekt vor dem Gyn\xE4kologiestuhl zu positionieren,
+      visieren Sie den Hocker an."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612160
-    m_Localized: "Sie k\xF6nnen die H\xF6he des Gyn\xE4kologie-Stuhls anpassen. Nutzen
-      Sie dazu das leuchtende Bedienfeld an der Wand rechts hinter dem Stuhl. Dr\xFCcken
-      Sie dort auf die Kn\xF6pfe, um die f\xFCr Sie angenehmste Arbeitsh\xF6he einzustellen."
+    m_Localized: "Passen Sie nun die H\xF6he des Gyn\xE4kologiestuhls an. \nSehen
+      Sie nach rechts zum blinkenden Bedienfeld an der Wand. Dr\xFCcken Sie dort
+      auf die Pfeile nach oben oder unten, um die f\xFCr Sie angenehmste Arbeitsh\xF6he
+      einzustellen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612161
-    m_Localized: "Das Kolposkop erlaubt eine detaillierte Sicht auf das Operationsfeld.
-      Bewegen Sie Ihren Kopf nah an die Okulare heran. Die Kameraansicht schaltet
-      dann automatisch auf die vergr\xF6\xDFerte Kolposkop-Perspektive um."
+    m_Localized: "Das Kolposkop vor Ihnen erm\xF6glicht eine detaillierte Sicht auf
+      das Operationsfeld. \nBewegen Sie Ihren Kopf nah an die Okulare heran, um eine
+      bessere Ansicht zu erhalten. \nNehmen Sie dann den Kopf wieder von den Okularen
+      weg."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612162
-    m_Localized: "Sie k\xF6nnen die Vergr\xF6\xDFerung des Koloposkops anpassen.
-      Benutzen Sie dazu die markierten Kn\xF6pfe am Controller. Dr\xFCcken Sie, um
-      hineinzuzoomen den oberen Knopf und den unteren um wieder herauszuzoomen."
+    m_Localized: "Jetzt k\xF6nnen Sie, w\xE4hrend Sie durch die Okulare schauen,
+      zwischen 3 Vergr\xF6\xDFerungsstufen w\xE4hlen. \nBenutzen Sie dazu die markierten
+      Kn\xF6pfe am Controller. Dr\xFCcken Sie den oberen Knopf, um hineinzuzoomen,
+      und den unteren Knopf, um wieder herauszuzoomen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: Die leuchtende Schlinge ist Ihr Operationsinstrument. Nutzen Sie
-      den Greif-Knopf, um die Schlinge in die Hand zu nehmen.
+    m_Localized: "Greifen Sie nun die blinkende Elektroschlinge rechts von Ihnen.
+      \nBewegen Sie Ihre Hand langsam in ihre N\xE4he, als w\xFCrden Sie sie in der
+      realen Welt greifen wollen. \n\xD6ffnen Sie Ihre Hand und umschlie\xDFen Sie
+      den Controller so, dass Sie den markierten Greif-Knopf dr\xFCcken k\xF6nnen.
+      \nFahren Sie fort."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
-    m_Localized: "Sie k\xF6nnen die Schlinge zum Umgreifen kurz in der Luft schweben
-      lassen. Lassen Sie dazu einfach den Greif-Knopf los. Sie haben dann 5 Sekunden
-      Zeit, um Ihre Hand neu zu positionieren und die Schlinge wieder zu greifen,
-      bevor sie an ihren Platz zur\xFCckkehrt."
+    m_Localized: "Sie k\xF6nnen die Schlinge f\xFCr bis zu 5 Sekunden in der Luft
+      loslassen, um sie umzupositionieren. \nIn dieser Zeit haben Sie die M\xF6glichkeit,
+      die Schlinge nach Belieben neu zu greifen, bevor sie automatisch an ihren urspr\xFCnglichen
+      Platz zur\xFCckkehrt."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165
-    m_Localized: "Bevor Sie mit der Operation beginnen, sehen Sie hier noch einmal
-      eine \xDCbersicht der Controller-Tasten und ihrer Funktionen. Halten Sie diese
-      Beschriftungen im Kopf oder schalten Sie sie bei Bedarf \xFCber das Men\xFC
-      wieder ein."
+    m_Localized: "Sie haben es fast geschafft! \nSehen Sie nun noch einmal auf Ihre
+      Controller, um alle Funktionen zu sehen. Sollten Sie sich sp\xE4ter unsicher
+      sein, k\xF6nnen Sie diese im Radialmen\xFC jederzeit wieder ansehen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612166
-    m_Localized: "Jetzt sind Sie bereit, die Operation durchzuf\xFChren. F\xFChren
-      Sie die Schlinge pr\xE4zise und ruhig \xFCber das zu entfernende Gewebe. Die
-      korrekte Ausf\xFChrung dieses Schritts ist entscheidend f\xFCr den Lernerfolg."
+    m_Localized: "Starten Sie nun den Eingriff und f\xFChren Sie ihn erfolgreich
+      durch! \nSetzen Sie die Schlinge behutsam an und Aktivieren Sie die Schlinge,
+      um den Schnitt pr\xE4zise durchzuf\xFChren, und deaktivieren Sie sie nach Abschluss
+      des Schnitts."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612167
-    m_Localized: "Nach der Gewebeentfernung (Cutout) k\xF6nnen Sie dieses Probenst\xFCck
-      begutachten. Greifen Sie es mit dem Controller und heben Sie es hoch. Untersuchen
-      Sie es aus verschiedenen Winkeln, um die Qualit\xE4t der Exzision zu beurteilen."
+    m_Localized: "Betrachten Sie nun das entfernte Gewebe, das vor Ihnen liegt. \nNutzen
+      Sie den Controller, um das Gewebe vorsichtig zu greifen und anzuheben. \nDrehen
+      und betrachten Sie es aus verschiedenen Winkeln, um die Pr\xE4zision und Qualit\xE4t
+      der Exzision sorgf\xE4ltig zu beurteilen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612168
-    m_Localized: "Sie erhalten nach der Operation einen LLETZ-Score. Dieser Wert
-      bewertet die Qualit\xE4t und Pr\xE4zision Ihres chirurgischen Eingriffs. Niedrigere
-      Werte sind besser, da sie eine pr\xE4zisere und vollst\xE4ndige Entfernung
-      des Gewebes indizieren."
+    m_Localized: "Auf dem Bildschirm vor Ihnen werden detaillierte Informationen
+      zu Ihrer Operation angezeigt. \nZudem erhalten Sie einen LLETZ-Score, der die
+      Qualit\xE4t und Pr\xE4zision Ihres Eingriffs bewertet. Ein niedrigerer Score
+      ist erstrebenswert, da er auf eine pr\xE4zise und vollst\xE4ndige Gewebeentfernung
+      hinweist."
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672
-    m_Localized: Die leuchtende Schlinge ist Ihr Operationsinstrument. Um die Schlinge
-      in die Hand zu nehmen, greifen Sie sie intuitiv.
+    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. \nUm die
+      Schlinge in die Hand zu nehmen, greifen Sie sie intuitiv."
     m_Metadata:
       m_Items: []
   references:

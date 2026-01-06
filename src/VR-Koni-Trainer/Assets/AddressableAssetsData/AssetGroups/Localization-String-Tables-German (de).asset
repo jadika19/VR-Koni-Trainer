@@ -34,12 +34,6 @@ MonoBehaviour:
     - Locale-de
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8b81c6efd0800ac4ca269ba5fc0339e1
-    m_Address: Tutorials_de
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-de
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 967a6829437e34244b7f507154350730
     m_Address: UIToolkitStringTableCollection_de
     m_ReadOnly: 1

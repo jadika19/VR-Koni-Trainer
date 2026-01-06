@@ -23,6 +23,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
         /// </summary>
         public PieChart()
         {
+            AddToClassList("pie-chart");
             Canvas.generateVisualContent += DrawPieChart; // Trigger rendering when visual content updates
         }
 

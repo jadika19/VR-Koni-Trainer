@@ -16,6 +16,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
         /// </summary>
         public LineChart()
         {
+            AddToClassList("line-chart");
             RegisterCallback<CustomStyleResolvedEvent>(OnStylesResolved); // handles the custom styles
             Canvas.generateVisualContent +=
                 DrawLineChart; // handles the drawing of the chart, make sure to use the chart control here to get the geometry right
