@@ -1,5 +1,9 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+         xmlns:UI="UnityEngine.UIElements" editor-extension-mode="False"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="UnityEngine.UIElements file:/C:/Users/ben/Documents/unity/vr-koni-trainer/src/VR-Koni-Trainer/UIElementsSchema/UnityEngine.UIElements.xsd">
     <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/Styles/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
+    <Style src="../../../../../../../Common/Styles/Components/InfoHover.uss" />
     <ui:VisualElement name="SurgerySelectorRow" class="surgeryRow">
         <ui:VisualElement name="SurgerySelectorLabelContainer " class="surgeryLabelContainer">
             <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label" />
@@ -18,7 +22,9 @@
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewTimeLabelText" />
                 </Bindings>
             </ui:Label>
-            <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header" />
+            <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header" tooltip="Shows how good you are in your last operiation" >
+                <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="OverviewLLETZInfo" table="UIToolkitStringTableCollection" tableentry="LLETZScoreExplanation" hierarchydepth="3"/>
+            </ui:Label>
             <ui:Label text="Max Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MaxDepthLabel" class="table-header">
                 <Bindings>
                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewOverviewSubViewMaxDepthLabelText" />

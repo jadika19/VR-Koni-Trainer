@@ -816,6 +816,186 @@ MonoBehaviour:
     m_Localized: Continue
     m_Metadata:
       m_Items: []
+  - m_Id: 138978855860768768
+    m_Localized: Setup & Getting Started for All Devices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138978999628926976
+    m_Localized: Englisch Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138979100409663488
+    m_Localized: Link englisch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981269644972032
+    m_Localized: "Valve Index \u2013 Setup and Getting Started\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981329879371776
+    m_Localized: This tutorial gives you a concise introduction to setting up and
+      using your Valve Index. The resources below walk you through configuring the
+      headset, base stations and controllers, and offer selected examples you can
+      use to test your setup, fine-tune the fit of the headset and become comfortable
+      with movement and interaction in VR.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981402948341760
+    m_Localized: "<b>Setting up and using the headset</b><br>\r\nFor the initial
+      setup of your Valve Index and SteamVR, refer to Valve\u2019s official guide:<br>\r\n<a
+      href=\"https://help.steampowered.com/en/faqs/view/7F7D-77FB-8CAA-4329\"><color=#4EA3FF>Official
+      SteamVR Valve Index setup guide</color></a><br><br>\r\nA step-by-step overview
+      of the hardware and connections is available here:<br>\r\n<a href=\"https://steamcdn-a.akamaihd.net/steam/apps/1059530/manuals/KitQSG_EN.pdf\"><color=#4EA3FF>Valve
+      Index Quick Start Guide (PDF)</color></a><br><br>\r\nFor information on optimal
+      fit, comfort, and headset adjustment, see:<br>\r\n<a href=\"https://help.steampowered.com/en/faqs/view/699A-ECD2-F839-760C\"><color=#4EA3FF>Valve
+      Index Fit Guide</color></a><br><br>\r\n<b>Further resources & getting started
+      in VR</b><br>\r\nIf you want to try out VR or test your setup, these titles
+      are a good starting point:<br>\r\n\u2022 <a href=\"https://store.steampowered.com/app/450390/The_Lab/\"><color=#4EA3FF>Steam
+      \u2013 The Lab (free VR demo)</color></a><br>\r\n\u2022 <a href=\"https://store.steampowered.com/app/546560/HalfLife_Alyx/\"><color=#4EA3FF>Steam
+      \u2013 Half-Life: Alyx (full premium VR experience)</color></a><br>\r\n\u2022
+      <a href=\"https://youtu.be/-O3eRKa3kCU\"><color=#4EA3FF>Community video on
+      Valve Index setup and fit</color></a>\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981470296281088
+    m_Localized: "Meta Quest \u2013 Setup and Getting Started\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981514953035776
+    m_Localized: This tutorial helps you set up and use your Meta Quest in a structured
+      and confident way. The resources listed below provide step-by-step guidance
+      for the initial setup, key basic settings and a few recommended experiences
+      that make it easy to get familiar with the controllers, core interactions and
+      comfort options in VR.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981607445827584
+    m_Localized: "<b>Setting up and using the headset</b><br>\r\nFor the initial
+      setup of your Meta Quest, you can follow the official setup video here:<br>\r\n<a
+      href=\"https://youtu.be/wPQQ6vHlIN0\"><color=#4EA3FF>Official Meta Quest setup
+      video</color></a><br><br>\r\nFor detailed help on setup, account options, and
+      basic features, see:<br>\r\n<a href=\"https://www.meta.com/de-de/help/quest/10004693912934783/\"><color=#4EA3FF>Meta
+      Quest help \u2013 setup & basics</color></a><br><br>\r\n<b>Further content
+      & getting started in VR</b><br>\r\nIf you would like to explore VR and get
+      used to the controls, these experiences are a good starting point:<br>\r\n\u2022
+      <a href=\"https://www.meta.com/de-de/experiences/first-encounters/6236169136472090/\"><color=#4EA3FF>Meta
+      Quest \u2013 First Encounters (free mixed-reality onboarding)</color></a><br>\r\n\u2022
+      <a href=\"https://store.steampowered.com/app/450390/The_Lab/\"><color=#4EA3FF>Steam
+      \u2013 The Lab (free VR demo, e.g. via Quest Link / Air Link)</color></a>\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981680107950080
+    m_Localized: "Meta Quest \u2013 Setup and Getting Started\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981728992563200
+    m_Localized: This tutorial helps you set up and use your Meta Quest in a structured
+      and confident way. The resources listed below provide step-by-step guidance
+      for the initial setup, key basic settings and a few recommended experiences
+      that make it easy to get familiar with the controllers, core interactions and
+      comfort options in VR.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981785015881728
+    m_Localized: "<b>Setting up and using the headset</b><br>\nFor the initial setup
+      of your Meta Quest, you can follow the official setup video here:<br>\n<a href=\"https://youtu.be/wPQQ6vHlIN0\"><color=#4EA3FF>Official
+      Meta Quest setup video</color></a><br><br>\nFor detailed help on setup, account
+      options, and basic features, see:<br>\n<a href=\"https://www.meta.com/de-de/help/quest/10004693912934783/\"><color=#4EA3FF>Meta
+      Quest help \u2013 setup & basics</color></a><br><br>\n<b>Further content &
+      getting started in VR</b><br>\nIf you would like to explore VR and get used
+      to the controls, these experiences are a good starting point:<br>\n\u2022 <a
+      href=\"https://www.meta.com/de-de/experiences/first-encounters/6236169136472090/\"><color=#4EA3FF>Meta
+      Quest \u2013 First Encounters (free mixed-reality onboarding)</color></a><br>\n\u2022
+      <a href=\"https://store.steampowered.com/app/450390/The_Lab/\"><color=#4EA3FF>Steam
+      \u2013 The Lab (free VR demo, e.g. via Quest Link / Air Link)</color></a>\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981851839533056
+    m_Localized: test VIve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981896232046592
+    m_Localized: test Vi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981940591005696
+    m_Localized: test Vi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140032575738466304
+    m_Localized: "The LLETZ score evaluates the quality of the procedure based on
+      criteria\nsuch as depth, direction, and control. \nA lower score indicates
+      a more optimal and consistent performance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140032653991596032
+    m_Localized: "The main direction represents \nthe dominant movement \ndirection
+      of the instrument \nduring the procedure. \nA stable and consistent main \ndirection
+      indicates controlled \nand precise handling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140032714565734400
+    m_Localized: "An optimal depth graph shows a smooth increase to \nthe target
+      depth, remains stable, and then decreases \nin a controlled manner. Large fluctuations
+      or abrupt drops \nindicate inconsistent instrument control."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075907851526144
+    m_Localized: Patients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075909571190784
+    m_Localized: Cut parameters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075911123083264
+    m_Localized: Age
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075911940972544
+    m_Localized: Child wish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075912523980800
+    m_Localized: Cancer Diagnosis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075913933266944
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076228942274560
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076241646821376
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076242376630272
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076243035136000
+    m_Localized: Difficult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076416150839296
+    m_Localized: Pre-existing condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076417673371648
+    m_Localized: Medication
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076419837632512
+    m_Localized: Min. cut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076576918511616
+    m_Localized: Max. cut
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

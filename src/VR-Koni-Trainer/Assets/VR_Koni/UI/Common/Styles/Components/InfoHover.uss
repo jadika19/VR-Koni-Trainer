@@ -1,0 +1,27 @@
+.info-button {
+    width: 20px;
+    height: 20px;
+    -unity-text-align: middle-center;
+    border-radius: var(--radius-round);
+    border-width: var(--border-width-s);
+    border-color: var(--neutral-0-rgb);
+    align-self: flex-start;
+    font-size: var(--font-size-xs);
+}
+
+.info-button:focus {
+    color: var(--neutral-0-rgb);
+}
+
+.info-box {
+    position: absolute;
+    display: none;
+    align-self: flex-start;
+    padding: var(--space-2xs);
+    background-color: var(--neutral-900-rgb);
+    color: var(--neutral-0-rgb);
+    font-size: var(--font-size-xs);
+    border-radius: var(--radius-m);
+    border-color: var(--neutral-0-rgb);
+    border-width: var(--border-width-s);
+}
