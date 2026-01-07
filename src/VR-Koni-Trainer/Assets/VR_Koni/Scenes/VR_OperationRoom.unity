@@ -906,6 +906,7 @@ GameObject:
   - component: {fileID: 309975335}
   - component: {fileID: 309975333}
   - component: {fileID: 309975334}
+  - component: {fileID: 309975338}
   m_Layer: 6
   m_Name: RayMarchingVolume
   m_TagString: Untagged
@@ -1017,6 +1018,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &309975338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309975332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab19220483e3cfe4e9a244a5871d958c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RayMarchHelper
+  rayMarchMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
+  object1: {fileID: 1267913122}
+  obj1PosUniform: _ObjectOnePos
+  obj1RotUniform: _ObjectOneRotQuat
+  obj1WorldToBakeUniform: _WorldToBakeObj1
+  object2: {fileID: 1163637712}
+  obj2PosUniform: _ObjectTwoPos
+  obj2RotUniform: _ObjectTwoRotQuat
+  obj2WorldToBakeUniform: _WorldToBakeObj2
 --- !u!1 &322956545 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3619261867773552231, guid: 7138dd309bec341489bb9b0217278824,
@@ -1843,7 +1865,6 @@ GameObject:
   - component: {fileID: 1163637711}
   - component: {fileID: 1163637710}
   - component: {fileID: 1163637709}
-  - component: {fileID: 1163637708}
   - component: {fileID: 1163637713}
   - component: {fileID: 1163637714}
   - component: {fileID: 1163637715}
@@ -1854,22 +1875,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1163637708
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1163637707}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab19220483e3cfe4e9a244a5871d958c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rayMarchMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
-  positionUniformName: _ObjectTwoPos
-  rotationUniformName: _ObjectTwoRotQuat
-  targetObject: {fileID: 1163637712}
 --- !u!135 &1163637709
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2364,7 +2369,7 @@ PrefabInstance:
     - target: {fileID: 2267715618809518925, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 31.865
       objectReference: {fileID: 0}
     - target: {fileID: 2267715618809518925, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
@@ -2744,7 +2749,7 @@ PrefabInstance:
     - target: {fileID: 5477186109011432167, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 33.535
       objectReference: {fileID: 0}
     - target: {fileID: 5477186109011432167, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
@@ -3199,9 +3204,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rayMarchMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
-  positionUniformName: _ObjectOnePos
-  rotationUniformName: _ObjectOneRotQuat
-  targetObject: {fileID: 1267913122}
+  object1: {fileID: 1267913122}
+  obj1PosUniform: _ObjectOnePos
+  obj1RotUniform: _ObjectOneRotQuat
+  obj1WorldToBakeUniform: _WorldToBakeObj1
+  object2: {fileID: 1163637712}
+  obj2PosUniform: _ObjectTwoPos
+  obj2RotUniform: _ObjectTwoRotQuat
+  obj2WorldToBakeUniform: _WorldToBakeObj2
 --- !u!1 &1267960771
 GameObject:
   m_ObjectHideFlags: 0

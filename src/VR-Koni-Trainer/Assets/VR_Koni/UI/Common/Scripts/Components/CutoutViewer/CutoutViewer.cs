@@ -1,0 +1,246 @@
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.UIElements;
+
+namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
+{
+    [UxmlElement]
+    public partial class CutoutViewer : VisualElement
+    {
+        private VisualElement buttonContainer;
+        private VisualElement fullscreenContainer;
+        
+        private Image _fullscreenImage; 
+        private SimpleViewer _sceneController;
+        private bool _isDragging = false;
+
+        private LocalizedString openViewerButtonLocalized;
+        private LocalizedString switchObjectButtonLocalized;
+
+        public CutoutViewer()
+        {
+            SetupLocalization();
+            RegisterCallback<AttachToPanelEvent>(OnAttach);
+            RegisterCallback<DetachFromPanelEvent>(OnDetach);
+        }
+        
+        private void OnAttach(AttachToPanelEvent evt)
+        {
+            AddVisualElements();
+        }
+        
+        private void OnDetach(DetachFromPanelEvent evt)
+        {
+            if (fullscreenContainer != null)
+            {
+                fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
+                fullscreenContainer.Q<Button>("fullscreenCloseButton").UnregisterCallback<ClickEvent>(OnFullscreenClose);
+                
+                if (_fullscreenImage != null)
+                {
+                    _fullscreenImage.UnregisterCallback<PointerDownEvent>(OnPointerDown);
+                    _fullscreenImage.UnregisterCallback<PointerMoveEvent>(OnPointerMove);
+                    _fullscreenImage.UnregisterCallback<PointerUpEvent>(OnPointerUp);
+                    _fullscreenImage.UnregisterCallback<WheelEvent>(OnWheel);
+                }
+            }
+        }
+        
+        private void AddVisualElements()
+        {
+            if (buttonContainer == null)
+            {
+                buttonContainer = new VisualElement();
+                buttonContainer.AddToClassList("cutout-button-container");
+            
+                Button openViewerButton = new Button();
+                openViewerButton.AddToClassList("button");
+                openViewerButton.AddToClassList("title");
+                openViewerButton.text = openViewerButtonLocalized.GetLocalizedString();
+                openViewerButton.RegisterCallback<ClickEvent>( evt =>
+                {
+                    SetFullscreenImage(RenderTexture);
+                });
+                buttonContainer.Add(openViewerButton);
+                Add(buttonContainer);
+            }
+        }
+
+        private void SetFullscreenImage(RenderTexture texture)
+        {
+            if (_sceneController == null)
+            {
+                _sceneController = Object.FindFirstObjectByType<SimpleViewer>();
+            }
+            if (_sceneController != null) _sceneController.SetViewActive(true);
+
+            if (fullscreenContainer == null)
+            {   
+                fullscreenContainer = new VisualElement
+                {
+                    focusable = true,
+                    tabIndex = 0,
+                    style =
+                    {
+                        position = Position.Absolute,
+                        top = 0,
+                        left = 0,
+                        width = Length.Percent(100),
+                        height = Length.Percent(100),
+                        display = DisplayStyle.Flex,
+                        backgroundColor = Color.black,
+                    }
+                };
+                
+                Image fullscreenImage = new Image
+                {
+                    image = texture,
+                    scaleMode = ScaleMode.ScaleToFit,
+                    name = "fullscreenImage",
+                    pickingMode = PickingMode.Position, 
+                    style =
+                    {
+                        width = Length.Percent(100),
+                        height = Length.Percent(100) 
+                    }
+                };
+                
+                _fullscreenImage = fullscreenImage;
+                
+                _fullscreenImage.RegisterCallback<PointerDownEvent>(OnPointerDown);
+                _fullscreenImage.RegisterCallback<PointerMoveEvent>(OnPointerMove);
+                _fullscreenImage.RegisterCallback<PointerUpEvent>(OnPointerUp);
+                _fullscreenImage.RegisterCallback<WheelEvent>(OnWheel);
+
+                fullscreenContainer.Add(fullscreenImage);
+                
+                Button fullscreenCloseButton = new Button()
+                {   name = "fullscreenCloseButton",
+                    style =
+                    {
+                        position = Position.Absolute,
+                        top = 0,
+                        right = 0,
+                    }
+                };
+                fullscreenCloseButton.AddToClassList("fullscreen-close-button");
+                fullscreenCloseButton.AddToClassList("button");
+                fullscreenContainer.Add(fullscreenCloseButton);
+
+                Button switchObjectButton = new Button();
+                switchObjectButton.AddToClassList("button");
+                switchObjectButton.AddToClassList("title");
+                switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
+                switchObjectButton.RegisterCallback<ClickEvent>(evt =>
+                {
+                    OnSwitchObjectClicked();
+                });
+                fullscreenContainer.Add(switchObjectButton);
+                
+                UIDocument uiDocument = Object.FindFirstObjectByType<UIDocument>();
+                if (uiDocument == null)
+                {
+                    Debug.LogError("CutoutViewer: No UIDocument found in scene");
+                }
+
+                uiDocument.rootVisualElement.Add(fullscreenContainer);
+                fullscreenContainer.Focus();
+                
+                fullscreenCloseButton.RegisterCallback<ClickEvent>(OnFullscreenClose);
+                
+                fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
+            }
+            else
+            {
+                Image fullscreenImage = fullscreenContainer.Q<Image>("fullscreenImage");
+                fullscreenImage.image = texture;
+                fullscreenImage.scaleMode = ScaleMode.ScaleToFit;
+                fullscreenImage.style.width = Length.Percent(100);
+                fullscreenImage.style.height = Length.Percent(100);
+                fullscreenContainer.style.display = DisplayStyle.Flex;
+                fullscreenContainer.Focus();
+            }
+        }
+        
+        private void OnSwitchObjectClicked()
+        {
+            Debug.Log("OnSwitchObjectClicked");
+        }
+
+        private void OnPointerDown(PointerDownEvent evt)
+        {
+            if (evt.button == 0) 
+            {
+                _isDragging = true;
+                _fullscreenImage.CapturePointer(evt.pointerId);
+                evt.StopPropagation();
+            }
+        }
+
+        private void OnPointerMove(PointerMoveEvent evt)
+        {
+            if (_isDragging && _sceneController != null)
+            {
+                _sceneController.OrbitCamera(evt.deltaPosition);
+            }
+        }
+
+        private void OnPointerUp(PointerUpEvent evt)
+        {
+            if (_isDragging && evt.button == 0)
+            {
+                _isDragging = false;
+                _fullscreenImage.ReleasePointer(evt.pointerId);
+                evt.StopPropagation();
+            }
+        }
+
+        private void OnWheel(WheelEvent evt)
+        {
+            if (_sceneController != null)
+            {
+                _sceneController.ZoomCamera(evt.delta.y);
+                evt.StopPropagation();
+            }
+        }
+
+        private void OnFullscreenKeyDown(KeyDownEvent evt)
+        {
+            if (evt.keyCode == KeyCode.Escape)
+            {
+                CloseView();
+            }
+        }
+        
+        private void OnFullscreenClose(ClickEvent evt)
+        {
+            CloseView();
+        }
+
+        private void CloseView()
+        {
+            fullscreenContainer.style.display = DisplayStyle.None;
+            if (_sceneController != null)
+            {
+                _sceneController.SetViewActive(false);
+            }
+        }
+
+        [UxmlAttribute]
+        public RenderTexture RenderTexture { get; set; }
+
+        private void SetupLocalization()
+        {
+            openViewerButtonLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "CutoutViewer"
+            };
+            switchObjectButtonLocalized = new LocalizedString
+            {
+                TableReference = "UIToolkitStringTableCollection",
+                TableEntryReference = "SwitchCutoutViewer"
+            };
+        }
+    }
+}

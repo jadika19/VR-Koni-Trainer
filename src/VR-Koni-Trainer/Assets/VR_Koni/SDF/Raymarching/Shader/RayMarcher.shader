@@ -74,6 +74,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float4 _ObjectOneRotQuat;
                 float3 _ObjectTwoPos;
                 float4 _ObjectTwoRotQuat;
+                float4x4 _WorldToBakeObj1;
 
                 // Material properties
                 float4 _Albedo_1;
@@ -381,25 +382,28 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 #endif
                 
                 // SDF volume operations
+                float3 pBake1 = mul(_WorldToBakeObj1, float4(p, 1.0)).xyz;
                 #ifndef BOUNDING_SPHERE_OFF
                 if (dSphereDist <= MIN_HIT_DISTANCE) {
-                    float sdfValue = sampleSDFVolumeAnywhere(p);
+                    float sdfValue = sampleSDFVolumeAnywhere(pBake1);
                     d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
                 }
                 
                 if (d2SphereDist <= MIN_HIT_DISTANCE) {
                     float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
                     float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
-                    float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPoint);
+                    float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
+                    float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
                     d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
                 }
                 #else
-                float sdfValue = sampleSDFVolumeAnywhere(p);
+                float sdfValue = sampleSDFVolumeAnywhere(pBake1);
                 d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
                 
                 float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
                 float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
-                float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPoint);
+                float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
+                float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
                 d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
                 #endif
 

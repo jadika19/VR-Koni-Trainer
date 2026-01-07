@@ -15,7 +15,7 @@ namespace VR_Koni.UserData
 {
     public class DataManager : MonoBehaviour
     {
-        private const int TARGET_DB_VERSION = 4;
+        private const int TARGET_DB_VERSION = 3;
 
         public static DataManager Instance { get; private set; }
 
@@ -34,6 +34,7 @@ namespace VR_Koni.UserData
         {
             if (Instance != null && Instance != this)
             {
+                Debug.LogWarning("Duplicate DataManager found. Destroying this instance.");
                 Destroy(gameObject);
                 return;
             }
@@ -51,6 +52,7 @@ namespace VR_Koni.UserData
         private void SetSelectedPatient(int id)
         {
             selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+            Debug.Log(selectedPatient);
         }
 
         private int FetchSelectedPatient() {
@@ -76,14 +78,11 @@ namespace VR_Koni.UserData
 
             using (IDbConnection con = OpenConnection())
             {
-                if (dbExists)
-                {
+                if (dbExists) {
                     RunMigrations(con);
-                }
-                else
-                {
+                } else {
                     string crebas = Resources.Load<TextAsset>("crebas.sql").text;
-                    ExecuteQuery(con, crebas);
+                    ExecuteNonQueryScript(con, crebas);
                     SetUserVersion(con, TARGET_DB_VERSION);
                 }
             }
@@ -183,16 +182,6 @@ namespace VR_Koni.UserData
                         cmd.CommandText = @"
                             ALTER TABLE user_operation_settings
                             ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;
-                        ";
-                        cmd.ExecuteNonQuery();
-                    }
-                    break;
-                case 4:
-                    // V3 -> V4: add onboarding_completed to user_preferences
-                    using (IDbCommand cmd = con.CreateCommand())
-                    {
-                        cmd.CommandText = @"
-                        ALTER TABLE user_preferences ADD COLUMN onboarding_completed INTEGER DEFAULT 0;
                         ";
                         cmd.ExecuteNonQuery();
                     }

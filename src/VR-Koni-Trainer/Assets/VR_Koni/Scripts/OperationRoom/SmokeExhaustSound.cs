@@ -67,7 +67,7 @@ namespace VR_Koni.OperationRoom
 
         private void EnableSmokeExhaustSound()
         {
-            if (!smokeExhaustAudioSource.isPlaying && smokeExhaustAudioSource != null)
+            if (smokeExhaustAudioSource != null && !smokeExhaustAudioSource.isPlaying)
             {
                 smokeExhaustAudioSource.Play();
                 soundIsOn = true;
@@ -76,7 +76,7 @@ namespace VR_Koni.OperationRoom
 
         private void DisableSmokeExhaustSound()
         {
-            if (smokeExhaustAudioSource.isPlaying && smokeExhaustAudioSource != null)
+            if (smokeExhaustAudioSource != null && smokeExhaustAudioSource.isPlaying)
             {
                 smokeExhaustAudioSource.Stop();
                 soundIsOn = false;

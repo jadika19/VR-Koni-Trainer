@@ -31,6 +31,7 @@ namespace VR_Koni.ScriptableObjects
         [Range(1, 3)]
         public int CancerDiagnosis;
 
+
         [Tooltip("Medical history of the patient.")]
         [TextArea(2, 8)]
         public string MedicalHistory;
