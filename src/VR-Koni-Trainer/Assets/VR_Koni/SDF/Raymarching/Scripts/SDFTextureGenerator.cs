@@ -182,6 +182,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void CleanupResources()
         {
+            rayMarchingMaterial.SetFloat("_SDFVolumeEnabled", 0.0f);
+            
             CleanupBuffers();
             
             if (sdfTexture != null)
@@ -410,6 +412,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rayMarchingMaterial.SetTexture("_SDFTexture", sdfTexture);
                 rayMarchingMaterial.SetVector("_SDFVolumeMin", _volumeMin);
                 rayMarchingMaterial.SetVector("_SDFVolumeMax", _volumeMax);
+                rayMarchingMaterial.SetFloat("_SDFVolumeEnabled", 1.0f);
                 
                 if (write) GameManager.Instance?.PostSurgery(_recordedFrames, completeVoxelVolume);
             }

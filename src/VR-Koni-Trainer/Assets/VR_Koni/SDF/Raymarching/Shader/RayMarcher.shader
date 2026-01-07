@@ -16,6 +16,9 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
         _MetallicGlossMap("Metallic (R) + Smoothness (A)", 2D) = "white" {}
         _CutTex("Cut Albedo (RGB)", 2D) = "white" {}
         _TriplanarBlend("Blend Sharpness", Float) = 1
+        
+        // Space Warp
+        [HideInInspector] _XRMotionVectorsPass("_XRMotionVectorsPass", Float) = 1.0
     }
 
     SubShader {
@@ -92,7 +95,8 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float4 _MetallicGlossMap_ST;
                 #endif
 
-                // SDF volume texture and bounds
+                // SDF volume bounds and toggle
+                float _SDFVolumeEnabled = 0;
                 float3 _SDFVolumeMin;
                 float3 _SDFVolumeMax;
             CBUFFER_END
@@ -140,7 +144,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             };
 
             // Debug buffer declarations
-            #if defined(SHADER_API_D3D11) || defined(SHADER_API_VULKAN)
+            #if defined(SHADER_API_D3D11)
             StructuredBuffer<uint> _DebugShapeTypeIDsAmount;
             StructuredBuffer<float3> _DebugPositions;
             StructuredBuffer<float4> _DebugRotations;
@@ -165,7 +169,8 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
 
             static const float MIN_HIT_DISTANCE = 0.0001;
             static const KoniParams PRECOMPUTED_KONI_PARAMS = precomputeKoniParams(0.0285, 0.75, 0.00275, 0.0075);
-            static const SphereParams BOUNDING_SPHERE_PARAMS = {0.029};
+            // Increased bounding sphere slightly to account for blending/displacement
+            static const SphereParams BOUNDING_SPHERE_PARAMS = {0.035}; 
 
             // Vertex shader structures
             struct Attributes {
@@ -284,23 +289,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float h = max(k - abs(a - b), 0.0) / k;
                 return max(a, b) + h * h * k * 0.25;
             }
-
-            float sdKoni(float3 p, float radius, float ySquish, float holeRadius, float blend) {
-                // Apply y-squish to the input position
-                float3 squishP = p;
-                squishP.y /= ySquish;
-                
-                // Basic hemisphere calculation with squished coordinates
-                float basicDist = length(squishP) - radius;
-                float hemisphereDist = max(basicDist, -squishP.y);
-                float cylinderDist = length(squishP.xz) - holeRadius;
-                hemisphereDist = smoothMax(hemisphereDist, -cylinderDist, blend);
-                
-                // Scale the distance to account for the y-squish transformation
-                float scaleFactor = min(1.0, ySquish);
-                return hemisphereDist * scaleFactor;
-            }
-
+            
             inline float sdKoniOptimized(float3 p, KoniParams params) {
                 // Apply y-squish using pre-calculated inverse
                 float3 squishP = p;
@@ -363,53 +352,62 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 slingOrigin = rotateWithQuaternion(slingOrigin, _ObjectTwoRotQuat);
 
                 #ifndef BOUNDING_SPHERE_OFF
+                // Note: Actual intersection testing is now done in rayMarch before the loop.
+                // These checks inside map() are kept for the specific material logic mixing
                 float dSphereDist = sdSphere(koniOrigin, BOUNDING_SPHERE_PARAMS);
-                float d2SphereDist = sdSphere(slingOrigin, BOUNDING_SPHERE_PARAMS);
-                
                 float2 d = float2(dSphereDist, MAT_DEFAULT);
-                float2 d2 = float2(d2SphereDist, MAT_DEFAULT);
-
                 if (dSphereDist <= MIN_HIT_DISTANCE) {
                     d = float2(sdKoniOptimized(koniOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_PRIMARY);
                 }
-
-                if (d2SphereDist <= MIN_HIT_DISTANCE) {
-                    d2 = float2(sdKoniOptimized(slingOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_SECONDARY);
+                
+                float d2SphereDist = sdSphere(slingOrigin, BOUNDING_SPHERE_PARAMS);
+                float2 d2 = float2(d2SphereDist, MAT_DEFAULT);
+                if (_SDFVolumeEnabled > 0.5f) {
+                    if (d2SphereDist <= MIN_HIT_DISTANCE) {
+                        d2 = float2(sdKoniOptimized(slingOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_SECONDARY);
+                    }
                 }
                 #else
                 float2 d = float2(sdKoniOptimized(koniOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_PRIMARY);
-                float2 d2 = float2(sdKoniOptimized(slingOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_SECONDARY);
+                if (_SDFVolumeEnabled > 0.5f) {
+                    float2 d2 = float2(sdKoniOptimized(slingOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_SECONDARY);
+                }
                 #endif
                 
                 // SDF volume operations
-                float3 pBake1 = mul(_WorldToBakeObj1, float4(p, 1.0)).xyz;
-                #ifndef BOUNDING_SPHERE_OFF
-                if (dSphereDist <= MIN_HIT_DISTANCE) {
+                if (_SDFVolumeEnabled > 0.5f) {
+                    float3 pBake1 = mul(_WorldToBakeObj1, float4(p, 1.0)).xyz;
+                    #ifndef BOUNDING_SPHERE_OFF
+                    if (dSphereDist <= MIN_HIT_DISTANCE) {
+                        float sdfValue = sampleSDFVolumeAnywhere(pBake1);
+                        d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
+                    }
+                    
+                    if (d2SphereDist <= MIN_HIT_DISTANCE) {
+                        float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
+                        float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
+                        float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
+                        float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
+                        d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
+                    }
+                    #else
                     float sdfValue = sampleSDFVolumeAnywhere(pBake1);
                     d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
-                }
-                
-                if (d2SphereDist <= MIN_HIT_DISTANCE) {
+                    
                     float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
                     float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
                     float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
                     float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
                     d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
+                    #endif
                 }
-                #else
-                float sdfValue = sampleSDFVolumeAnywhere(pBake1);
-                d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
-                
-                float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
-                float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
-                float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
-                float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
-                d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
-                #endif
 
-                d = opUnion(d, d2);
+                if (_SDFVolumeEnabled > 0.5f)
+                {
+                    d = opUnion(d, d2);
+                }
                 
-                #if defined(SHADER_API_D3D11) || defined(SHADER_API_VULKAN)
+                #if defined(SHADER_API_D3D11)
                 // Debug shape rendering
                 if (_DebugEnabled > 0.5) {
                     uint counter = 0;
@@ -497,6 +495,19 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 
                 return xProj * weights.x + yProj * weights.y + zProj * weights.z;
             }
+            
+            inline float4 triplanarMapRGBA(TEXTURE2D_PARAM(tex, texSampler), float4 texST, float3 p, float3 objectPos, float4 objectRot, float3 n) {
+                float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
+                float mipmap = 0.0;
+                float4 xProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.yz * texST.xy + texST.zw, mipmap);
+                float4 yProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xz * texST.xy + texST.zw, mipmap);
+                float4 zProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xy * texST.xy + texST.zw, mipmap);
+
+                float3 weights = pow(abs(rotateWithQuaternion(n, objectRot)), _TriplanarBlend);
+                weights /= (weights.x + weights.y + weights.z);
+                
+                return xProj * weights.x + yProj * weights.y + zProj * weights.z;
+            }
 
             inline float4 applyCancer(TEXTURE2D_PARAM(tex, texSampler), float3 p, float3 objectPos, float4 objectRot, float3 n) {
                 float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
@@ -504,19 +515,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float2 texCoords = -stickyPoint.xz * 17. + .5;
                 float4 xProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, texCoords, mipmap).rgba;
                 return xProj * float4(1., 1., 1., _BlendValue);
-            }
-
-            inline float triplanarMapByChannel(TEXTURE2D_PARAM(tex, texSampler), float4 texST, int channel, float3 p, float3 objectPos, float4 objectRot, float3 n) {
-                float3 stickyPoint = rotateWithQuaternion(p - objectPos, objectRot);
-                float mipmap = 0.0;
-                float xProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.yz * texST.xy + texST.zw, mipmap)[channel];
-                float yProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xz * texST.xy + texST.zw, mipmap)[channel];
-                float zProj = SAMPLE_TEXTURE2D_LOD(tex, texSampler, stickyPoint.xy * texST.xy + texST.zw, mipmap)[channel];
-
-                float3 weights = pow(abs(rotateWithQuaternion(n, objectRot)), _TriplanarBlend);
-                weights /= (weights.x + weights.y + weights.z);
-                
-                return xProj * weights.x + yProj * weights.y + zProj * weights.z;
             }
 
             // Lighting functions
@@ -563,6 +561,17 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float3 color = (diff + spec) * mainLight.color * NdotL + ambient * albedo.rgb;
                 return color * 1.2;
             }
+            
+            // Returns x = dist to entry, y = dist to exit. If no hit, x > y.
+            float2 intersectSphere(float3 ro, float3 rd, float3 sphereCenter, float sphereRadius) {
+                float3 oc = ro - sphereCenter;
+                float b = dot(oc, rd);
+                float c = dot(oc, oc) - sphereRadius * sphereRadius;
+                float h = b * b - c;
+                if(h < 0.0) return float2(1e5, -1e5); // No intersection
+                h = sqrt(h);
+                return float2(-b - h, -b + h);
+            }
 
             // Main ray marching function - now accepts camera position for stereo support
             RayMarchResult rayMarch(float3 ro, float3 rd) {
@@ -572,19 +581,34 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 result.depth = 0;
                 result.worldPos = float3(0, 0, 0);
                 
-                float t = 0.0;
-                float initialDist = map(ro).x;
-                bool startInsideObject = initialDist < 0;
-                
-                // Don't render if starting inside object
-                if (startInsideObject) {
-                    return result;
+                // Check intersection with Object 1 Bounding Sphere
+                float2 hit1 = intersectSphere(ro, rd, _ObjectOnePos, BOUNDING_SPHERE_PARAMS.radius);
+                // Check intersection with Object 2 Bounding Sphere
+                float2 hit2 = intersectSphere(ro, rd, _ObjectTwoPos, BOUNDING_SPHERE_PARAMS.radius);
+
+                // Find the earliest entry point and the latest exit point
+                float tStart = min(hit1.x, hit2.x);
+                float tEnd = max(hit1.y, hit2.y);
+
+                // If tStart is huge, we hit nothing.
+                // Also ensure tStart is not behind the camera (0.0)
+                tStart = max(0.0, tStart);
+
+                // If we missed everything or the objects are behind us
+                if (tStart > tEnd || tStart > 3.0) {
+                     return result;
                 }
+
+                // Jump the ray directly to the surface of the first bounding sphere
+                float t = tStart;
                 
                 Light mainLight = GetMainLight();
                 
+                // 64 iterations is plenty when we skip empty space
                 [loop]
                 for (int i = 0; i < 64; i++) {
+                    if(t > tEnd) break;
+
                     float3 p = ro + rd * t;
                     float2 d = map(p);
                     
@@ -612,10 +636,11 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                             #if defined(USE_HIGH_QUALITY)
                             N = triplanarMapNormal(TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpMap_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N);
                             
-                            float metallic = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 0, p, _ObjectOnePos, _ObjectOneRotQuat, N);
-                            float smoothness = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 3, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            // OPTIMIZATION: Sample texture once for both Metallic (R) and Smoothness (A)
+                            float4 metallicSmoothness = triplanarMapRGBA(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, p, _ObjectOnePos, _ObjectOneRotQuat, N);
+                            float metallic = 1.0 - metallicSmoothness.r;
+                            float smoothness = metallicSmoothness.a;
                             float roughness = 1.0 - smoothness;
-                            metallic = 1.0 - metallic;
 
                             float3 F0 = lerp(float3(0.04, 0.04, 0.04), _SpecularColor.rgb, metallic);
                             float3 lit = lightingCookTorrance(p, N, L, albedo, F0, roughness);
@@ -632,10 +657,11 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                             #if defined(USE_HIGH_QUALITY)
                             N = triplanarMapNormal(TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpMap_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
                             
-                            float metallic = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 0, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
-                            float smoothness = triplanarMapByChannel(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, 3, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            // OPTIMIZATION: Sample texture once for both Metallic (R) and Smoothness (A)
+                            float4 metallicSmoothness = triplanarMapRGBA(TEXTURE2D_ARGS(_MetallicGlossMap, sampler_MetallicGlossMap), _MetallicGlossMap_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N);
+                            float metallic = 1.0 - metallicSmoothness.r;
+                            float smoothness = metallicSmoothness.a;
                             float roughness = 1.0 - smoothness;
-                            metallic = 1.0 - metallic;
 
                             float3 F0 = lerp(float3(0.04, 0.04, 0.04), _SpecularColor.rgb, metallic);
                             float3 lit = lightingCookTorrance(p, N, L, albedo, F0, roughness);
@@ -815,6 +841,33 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             }
             ENDHLSL
         }
+
+        // Space Warp pass
+        Pass
+        {
+                Name "XRMotionVectors"
+                Tags { "LightMode" = "XRMotionVectors" }
+                ColorMask RGBA
+
+                // Stencil write for obj motion pixels
+                Stencil
+                {
+                WriteMask 1
+                        Ref 1
+                        Comp Always
+                        Pass Replace
+                }
+
+                HLSLPROGRAM
+                #pragma shader_feature_local _ALPHATEST_ON
+                #pragma multi_compile _ LOD_FADE_CROSSFADE
+                #pragma shader_feature_local_vertex _ADD_PRECOMPUTED_VELOCITY
+                #define APPLICATION_SPACE_WARP_MOTION 1
+
+                #include "Packages/com.unity.render-pipelines.universal/Shaders/BakedLitInput.hlsl"
+                #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+                ENDHLSL
+          }
     }
     
     FallBack "Hidden/Universal Render Pipeline/FallbackError"

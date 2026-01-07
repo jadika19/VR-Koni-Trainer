@@ -208,8 +208,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 fullscreenCloseButton.AddToClassList("button");
                 fullscreenContainer.Add(fullscreenCloseButton);
                 
-                VisualElement root = GetRoot(this);
-                root.Add(fullscreenContainer);
+                UIDocument uiDocument = UnityEngine.Object.FindFirstObjectByType<UIDocument>();
+                if (uiDocument == null)
+                {
+                    Debug.LogError("ImageGallery: No UIDocument found in scene");
+                    return;
+                }
+                uiDocument.rootVisualElement.Add(fullscreenContainer);
                 fullscreenContainer.Focus();
                 
                 fullscreenCloseButton.RegisterCallback<ClickEvent>(OnFullscreenClose);

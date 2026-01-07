@@ -1,34 +1,41 @@
 using UnityEngine;
-using UnityFx.Outline;
+using VR_Koni.QuickOutline.Scripts;
 
 public class OutlineManager : MonoBehaviour
 {
-    [Tooltip("Index of the layers (0, 1, 2) in OutlineLayerCollection.")]
-    [SerializeField] private int targetLayerIndex = 0; // Standard Layer #0 - Cutout Table Collection
-    
-    [SerializeField] private OutlineLayerCollection outlineLayerCollection;
-    [SerializeField] private OutlineSettings outlineSettings;
-    [SerializeField] private GameObject outlineObject;
+    [SerializeField] private Outline outlineObject;
 
     private void Awake()
     {
-        outlineLayerCollection[targetLayerIndex].Add(outlineObject);
-        outlineLayerCollection[targetLayerIndex].Enabled = true;
+        if (outlineObject == null)
+        {
+            Debug.LogError("OutlineManager: outlineObject is null");
+            enabled = false;
+        }
     }
     public void DisableOutline()
     {
-        outlineLayerCollection[targetLayerIndex].Enabled = false;
+        if (outlineObject)
+        {
+            outlineObject.enabled = false;
+        }
     }
     
     public void EnableOutline()
     {
-        outlineLayerCollection[targetLayerIndex].Enabled = true;
+        if (outlineObject)
+        {
+            outlineObject.enabled = true;
+        }
     }
 
     private void FixedUpdate()
     {
-        //Pulse Effect
-        outlineSettings.OutlineWidth = (int)Mathf.Lerp(5, 30, Mathf.PingPong(Time.time, 1));
+        if (outlineObject)
+        {
+            //Pulse Effect
+            outlineObject.OutlineWidth = (int)Mathf.Lerp(5, 30, Mathf.PingPong(Time.time, 1));
+        }
         
     }
     
