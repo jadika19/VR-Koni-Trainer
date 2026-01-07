@@ -1,29 +1,73 @@
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Helper;
+using UnityEngine.Localization;
+using VR_Koni.UserData;
+using UnityEngine;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
 {
     public class KoniInfoSubView: IUIView
     {
+        private const string TABLE = "UIAboutStringTable";
         public VisualElement RootElement { get; set; }
+        private Label appVersionLabel;
+        private Label dbVersionLabel;
+        private Label localDbPathLabel;
+        private Label localImagePathLabel;
+
+        private readonly LocalizedString _appVersion =
+            new LocalizedString(TABLE, "AppVersion");
+
+        private readonly LocalizedString _dbVersion =
+            new LocalizedString(TABLE, "AppDatabaseVersion");
+
+        private readonly LocalizedString _localDbPath =
+            new LocalizedString(TABLE, "LocalDatabasePath");
+
+        private readonly LocalizedString _localImagePath =
+            new LocalizedString(TABLE, "LocalImagePath");
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
+
+            appVersionLabel     = rootElement.Q<Label>("appVersionLabel");
+            dbVersionLabel      = rootElement.Q<Label>("appDbVersionLabel");
+            localDbPathLabel    = rootElement.Q<Label>("localDbPathLabel");
+            localImagePathLabel = rootElement.Q<Label>("localImagePathLabel");
+
+            _appVersion.StringChanged     += s => appVersionLabel.text = s;
+            _dbVersion.StringChanged      += s => dbVersionLabel.text = s;
+            _localDbPath.StringChanged    += s => localDbPathLabel.text = s;
+            _localImagePath.StringChanged += s => localImagePathLabel.text = s;
+
+            SetValues(
+                Application.version,
+                $"{DataManager.TARGET_DB_VERSION}",
+                DataManager.dbPath,
+                DataManager.surgeryDataPath
+            );
         }
 
-        public void SubscribeToEvents()
+        private void SetValues(
+            string appVersion,
+            string dbVersion,
+            string localDbPath,
+            string localImagePath)
         {
-            
+            _appVersion.Arguments     = new object[] { appVersion };
+            _dbVersion.Arguments      = new object[] { dbVersion };
+            _localDbPath.Arguments    = new object[] { localDbPath };
+            _localImagePath.Arguments = new object[] { localImagePath };
+
+            _appVersion.RefreshString();
+            _dbVersion.RefreshString();
+            _localDbPath.RefreshString();
+            _localImagePath.RefreshString();
         }
 
-        public void UnsubscribeFromEvents()
-        {
-            
-        }
-
-        public void ResetViewSelections()
-        {
-            
-        }
+        public void SubscribeToEvents() { }
+        public void UnsubscribeFromEvents() { }
+        public void ResetViewSelections() { }
     }
 }

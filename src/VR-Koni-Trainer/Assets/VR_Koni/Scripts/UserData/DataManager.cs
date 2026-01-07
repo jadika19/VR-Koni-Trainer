@@ -15,7 +15,7 @@ namespace VR_Koni.UserData
 {
     public class DataManager : MonoBehaviour
     {
-        private const int TARGET_DB_VERSION = 3;
+        public const int TARGET_DB_VERSION = 3;
 
         public static DataManager Instance { get; private set; }
 

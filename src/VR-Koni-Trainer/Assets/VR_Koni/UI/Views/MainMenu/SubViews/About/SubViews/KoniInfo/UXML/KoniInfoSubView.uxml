@@ -10,42 +10,13 @@
             </Bindings>
         </ui:Label>
         
-        <ui:Label text="AppVersion" class="text">
-            <Bindings>
-                <localize:LocalizedString property="text" 
-                                          table="UIAboutStringTable" 
-                                          entry="AppVersion"
-                />
-            </Bindings>
-        </ui:Label>
+        <ui:Label name="appVersionLabel" class="text" text="Version:" />
         
-        <ui:Label text="AppDatabaseVersion" class="text">
-            <Bindings>
-                <localize:LocalizedString property="text" 
-                                          table="UIAboutStringTable" 
-                                          entry="AppDatabaseVersion"
-                />
-            </Bindings>
-        </ui:Label>
+        <ui:Label name="appDbVersionLabel" class="text" text="Datenbankversion:" />
         
-        <ui:Label text="LocalDatabasePath" class="text">
-            <Bindings>
-                <localize:LocalizedString property="text" 
-                                          table="UIAboutStringTable" 
-                                          entry="LocalDatabasePath"
-                />
-            </Bindings>
-        </ui:Label>
+        <ui:Label name="localDbPathLabel" class="text" text="Lokale Daten:" />
         
-        <ui:Label text="LocalImagePath" class="text">
-            <Bindings>
-                <localize:LocalizedString property="text" 
-                                          table="UIAboutStringTable" 
-                                          entry="LocalImagePath"
-                />
-            </Bindings>
-        </ui:Label>
-        
+        <ui:Label name="localImagePathLabel" class="text" text="Bilder:" />
      
     </ui:VisualElement>
 </ui:UXML>
