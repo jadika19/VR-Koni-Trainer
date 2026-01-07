@@ -52,7 +52,6 @@ namespace VR_Koni.UserData
         private void SetSelectedPatient(int id)
         {
             selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
-            Debug.Log(selectedPatient);
         }
 
         private int FetchSelectedPatient() {
