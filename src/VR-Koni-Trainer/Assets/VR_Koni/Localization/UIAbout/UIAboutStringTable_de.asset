@@ -16,28 +16,33 @@ MonoBehaviour:
     m_Code: de
   m_SharedData: {fileID: 11400000, guid: ee38bad6cbd652940be53dc5b1cd0496, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 6044955675933016146
   m_TableData:
   - m_Id: 2433114693632
     m_Localized: VR-Koni-Trainer
     m_Metadata:
       m_Items: []
   - m_Id: 2743312834560
-    m_Localized: Version 1.0
+    m_Localized: 'Version: {0}'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 6044955675933016146
   - m_Id: 3065166946304
-    m_Localized: Datenbankversion 2.0
+    m_Localized: 'Datenbankversion: {0}'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 6044955675933016146
   - m_Id: 4009879396352
-    m_Localized: 'Lokale Daten: /My/Database/Path'
+    m_Localized: 'Lokale Daten: {0}'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 6044955675933016146
   - m_Id: 4537174712320
-    m_Localized: 'Bilder: /My/Image/Path'
+    m_Localized: 'Bilder: {0}'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 6044955675933016146
   - m_Id: 88563713564672
     m_Localized: "Die Software VR-Koni-Trainer der Hochschule Darmstadt (h_da) wird
       unter der **MIT-Lizenz** ver\xF6ffentlicht. Zus\xE4tzlich ist die Nutzung der
@@ -142,4 +147,13 @@ MonoBehaviour:
       m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 6044955675933016146
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2743312834560
+        - id: 3065166946304
+        - id: 4009879396352
+        - id: 4537174712320
