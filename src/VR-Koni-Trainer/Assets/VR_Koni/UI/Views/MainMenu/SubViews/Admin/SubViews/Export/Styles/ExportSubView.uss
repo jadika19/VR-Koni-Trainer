@@ -54,3 +54,11 @@
     flex-direction: column;
     flex-wrap: wrap;
 }
+
+#ExportStatisticsButton {
+    width: auto;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-left: auto;
+    align-self: flex-end;
+}
