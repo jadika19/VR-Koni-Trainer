@@ -31,6 +31,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private ComputeBuffer positionsBuffer;
         private ComputeBuffer rotationsBuffer;
         private bool isDirty = true;
+        private bool write = true;
         
         // Data to be set from external script
         private List<SDFShapes.TransformData> _recordedFrames = new List<SDFShapes.TransformData>();
@@ -129,6 +130,16 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             isDirty = true;
         }
+
+        private void MarkNonWrite()
+        {
+            write = false;
+        }
+
+        private void MarkWrite()
+        {
+            write = true;
+        }
         
         private void Update()
         {
@@ -185,6 +196,39 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             _recordedFrames = new List<SDFShapes.TransformData>(transformData);
             _sdfShape = sdfShape;
+            MarkWrite();
+            MarkDirty();
+        }
+
+        // public method to set the transform data and SDF shape from external script with reference to koni position used in operation room
+        public void SetSDFDataRebased(List<SDFShapes.TransformData> transformData, ISDFShape sdfShape, Transform origin)
+        {
+            //! IMPORTANT ... if you ever move the koni in the operation room, this solution will be completely f*cked ... to fix this, write the transform offset to DB as well
+            Vector3 refPos = new Vector3(0.7816359f, 0.79655f, 0f);
+            Quaternion refRot = new Quaternion(0.3535534f, -0.6123724f, 0.3535534f, 0.6123724f);
+            Vector3 refScale = new Vector3(5f, 5f, 5f);
+
+            Matrix4x4 R = Matrix4x4.TRS(refPos, refRot, refScale);
+            Matrix4x4 Rinv = R.inverse;
+            Matrix4x4 O = Matrix4x4.TRS(origin.position, origin.rotation, origin.lossyScale);
+            Matrix4x4 D = O * Rinv;
+            Quaternion deltaRot = origin.rotation * Quaternion.Inverse(refRot);
+
+            List<SDFShapes.TransformData> rebased = new (transformData.Count);
+
+            for (int i = 0; i < transformData.Count; i++)
+            {
+                SDFShapes.TransformData f = transformData[i];
+
+                f.position = D.MultiplyPoint3x4(f.position);
+                f.rotation = deltaRot * f.rotation;
+
+                rebased.Add(f);
+            }
+
+            _recordedFrames = rebased;
+            _sdfShape = sdfShape;
+            MarkNonWrite();
             MarkDirty();
         }
         
@@ -367,7 +411,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rayMarchingMaterial.SetVector("_SDFVolumeMin", _volumeMin);
                 rayMarchingMaterial.SetVector("_SDFVolumeMax", _volumeMax);
                 
-                GameManager.Instance.PostSurgery(_recordedFrames, completeVoxelVolume);
+                if (write) GameManager.Instance?.PostSurgery(_recordedFrames, completeVoxelVolume);
             }
             else
             {

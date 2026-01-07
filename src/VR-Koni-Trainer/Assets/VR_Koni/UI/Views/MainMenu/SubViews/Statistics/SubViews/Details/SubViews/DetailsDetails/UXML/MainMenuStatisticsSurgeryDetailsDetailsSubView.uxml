@@ -1,5 +1,4 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    
     <ui:VisualElement name="ContentContainer" class="">
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
@@ -35,7 +34,6 @@
                 </ui:Label>
             </ui:VisualElement>
         </ui:VisualElement>
-        
         <ui:VisualElement name="DetailsDetailsFailureReasonContainer">
             <ui:Label text="Failure Reason:" name="DetailsDetailsFailureReasonDescriptionLabel" class="statistics-subview-surgery-details-failure-reason">
                 <Bindings>
@@ -45,6 +43,6 @@
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
         </ui:VisualElement>
         <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100"/>
-        
+        <VR_Koni.UI.Common.Scripts.Components.CutoutViewer.CutoutViewer name="CutoutViewer" render-texture="project://database/Assets/VR_Koni/OperationRoom/Textures/RT_Viewer.renderTexture?fileID=8400000&amp;guid=b9d8abe22b76ed041b22932e50d2293d&amp;type=2#RT_Viewer"/>
     </ui:VisualElement>
 </ui:UXML>

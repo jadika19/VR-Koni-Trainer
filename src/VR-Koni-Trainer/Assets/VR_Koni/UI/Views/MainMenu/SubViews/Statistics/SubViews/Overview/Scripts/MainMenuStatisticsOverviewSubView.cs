@@ -26,11 +26,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private ScrollView scrollView;
         private DropdownField surgerySelector;
         private List<Surgery> allSurgeries = new();
+        private Button sortButton;
         private Image sortIcon;
         private bool sortDescending = true;
         private Sprite sortDownSprite;
         private Sprite sortUpSprite;
         private Label dateLabel;
+
+
         
         private readonly string[] surgeryDropdownKeys = new[]
         {
@@ -61,7 +64,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             dateLabel.Add(sortIcon);
             
             SetupLocalizedDropdownChoicesFromTable();
-            
+
             dateLabel.RegisterCallback<ClickEvent>(_ => OnSortButtonClicked());
             sortDownSprite = Resources.Load<Sprite>("UI/Icons/sort_down");
             sortUpSprite   = Resources.Load<Sprite>("UI/Icons/sort_up");
@@ -97,7 +100,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 sortIcon.MarkDirtyRepaint();
             }
         }
-
 
 
         private void OnSortButtonClicked()

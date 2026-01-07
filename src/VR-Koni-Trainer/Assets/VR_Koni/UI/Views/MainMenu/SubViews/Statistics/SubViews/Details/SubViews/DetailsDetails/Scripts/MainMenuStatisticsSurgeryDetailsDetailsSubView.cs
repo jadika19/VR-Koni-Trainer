@@ -1,5 +1,7 @@
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UserData;
@@ -21,6 +23,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label detailsDetailsFailureReasonDescriptionLabel;
         private Label detailsDetailsFailureReasonValueLabel;
         private ImageGallery imageGallery;
+
+        private Surgery surgery;
 
         public VisualElement RootElement { get; private set; }
 
@@ -56,6 +60,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         public void DisplaySurgeryDetails(Surgery surgery)
         {
             if (surgery == null) return;
+            this.surgery = surgery;
+            
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMM.ToString("F1") + " mm";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
@@ -68,6 +74,29 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             detailsDetailsFailureReasonValueLabel.text = failureReason;
 
             imageGallery.FolderPath = surgery.GetImagePath();
+
+            GameObject rayMarchingVolume = GameObject.Find("RayMarchingVolume");
+            SDFTextureGenerator generator = rayMarchingVolume.GetComponent<SDFTextureGenerator>();
+
+            ISDFShape slingShape = new SDFShapes.SlingParams(
+                                                             radius: 0.01225f,
+                                                             xScale: 0.8f,
+                                                             boxHeight: 0.0019f,
+                                                             extrusionHeight: 0.0005f
+                                                            );
+
+            RayMarchHelper helper = rayMarchingVolume.GetComponent<RayMarchHelper>();
+            if (helper == null || helper.object1 == null)
+            {
+                Debug.LogError("RayMarchHelper or targetObject missing on RayMarchingVolume.");
+                return;
+            }
+            
+            generator.SetSDFDataRebased(
+                                        surgery.frameData,
+                                        slingShape,
+                                        helper.object1
+                                       );
         }
     }
 }
