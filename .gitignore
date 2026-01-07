@@ -14,6 +14,12 @@
 ### JetBrains ###
 .idea
 
+### Unity ###
+.utmp
+
+### Licenses ###
+src/VR-Koni-Trainer/Assets/VR_Koni/Resources/Json/external_license.json*
+
 # temporary files which can be created if a process still has a handle open of a deleted file
 .fuse_hidden*
 

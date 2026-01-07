@@ -430,6 +430,7 @@ GameObject:
   - component: {fileID: 1767192439}
   - component: {fileID: 1767192437}
   - component: {fileID: 6232745470614056083}
+  - component: {fileID: 1403185104418899743}
   - component: {fileID: 6813159474857963248}
   m_Layer: 0
   m_Name: Main Camera
@@ -619,6 +620,18 @@ MonoBehaviour:
       m_Action: Rotation
       m_Flags: 0
     m_Flags: 0
+--- !u!114 &1403185104418899743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767192433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f210257b1e571f74aa837a23707d41e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Misc.SpaceWarpController
 --- !u!114 &6813159474857963248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1505,6 +1518,8 @@ GameObject:
   - component: {fileID: 905747751269663790}
   - component: {fileID: 3402223018126275733}
   - component: {fileID: 917893213222661286}
+  - component: {fileID: 5472223172811770148}
+  - component: {fileID: 4630097615518218825}
   m_Layer: 2
   m_Name: PlayerVariant
   m_TagString: Player
@@ -1691,6 +1706,31 @@ MonoBehaviour:
   triggerMenuLeft: {fileID: 236819374497489795, guid: c348712bda248c246b8c49b3db54643f,
     type: 3}
   target: {fileID: 5153288009874021950}
+--- !u!114 &5472223172811770148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717954561962503725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc57c8c1f804975459037482be717460, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Misc.FoveationController
+  strength: 1
+--- !u!114 &4630097615518218825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717954561962503725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e77c9304cce40646ae1861c98b71e70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Misc.QuestRefreshRateController
 --- !u!1 &1787516059220952802
 GameObject:
   m_ObjectHideFlags: 0
@@ -7842,7 +7882,7 @@ PrefabInstance:
     - target: {fileID: 2690795497190510875, guid: aa788f58037d03649911102b0771966e,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 31.865
       objectReference: {fileID: 0}
     - target: {fileID: 2690795497190510875, guid: aa788f58037d03649911102b0771966e,
         type: 3}
@@ -9109,7 +9149,7 @@ PrefabInstance:
     - target: {fileID: 8697337694165207079, guid: 4d28f6590e91f644e9731292f51c4f2c,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 40
+      value: 31.865
       objectReference: {fileID: 0}
     - target: {fileID: 8697337694165207079, guid: 4d28f6590e91f644e9731292f51c4f2c,
         type: 3}

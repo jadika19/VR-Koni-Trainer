@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4412592345120682140}
   - component: {fileID: 762083391834799929}
   - component: {fileID: 3276229671990676467}
-  - component: {fileID: 4306838225866249455}
+  - component: {fileID: 7437954923087629859}
   m_Layer: 0
   m_Name: pear
   m_TagString: Untagged
@@ -89,9 +89,10 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4306838225866249455
-MeshCollider:
+--- !u!136 &7437954923087629859
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -108,7 +109,8 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 419726150723840679, guid: ddb716943ff907c4e91d1d1a8db539d5, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.12742892
+  m_Height: 0.34
+  m_Direction: 1
+  m_Center: {x: 0.003123317, y: -0.038, z: -0.00059682876}

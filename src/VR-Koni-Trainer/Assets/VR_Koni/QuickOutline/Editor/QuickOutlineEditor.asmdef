@@ -1,0 +1,19 @@
+{
+    "name": "QuickOutlineEditor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c5ecc461727906345a35491a0440694f",
+        "GUID:d8a3feef64a782d4188655e3e9ac64ca"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

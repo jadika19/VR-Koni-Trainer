@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2862005820906028714}
   - component: {fileID: 1159739250501693711}
   - component: {fileID: 4034328054974891461}
-  - component: {fileID: 4524410494523013684}
+  - component: {fileID: 6361037238241525315}
   m_Layer: 0
   m_Name: apple
   m_TagString: Untagged
@@ -89,9 +89,10 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &4524410494523013684
-MeshCollider:
+--- !u!136 &6361037238241525315
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -108,7 +109,8 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3645058858012553506, guid: 0d60872da6cfa6d4998349949aa72b05, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.12512162
+  m_Height: 0.2370747
+  m_Direction: 1
+  m_Center: {x: 0.0010219924, y: -0.0049353875, z: -0.0031404123}

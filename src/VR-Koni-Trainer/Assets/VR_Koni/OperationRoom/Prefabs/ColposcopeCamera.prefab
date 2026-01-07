@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4561821913556423992}
   - component: {fileID: 107298314731972550}
   - component: {fileID: 139745202271431962}
+  - component: {fileID: 817211600108646602}
   m_Layer: 0
   m_Name: ColposcopeCamera
   m_TagString: Patient
@@ -253,3 +254,15 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &817211600108646602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3690697416901710988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f210257b1e571f74aa837a23707d41e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Misc.SpaceWarpController
