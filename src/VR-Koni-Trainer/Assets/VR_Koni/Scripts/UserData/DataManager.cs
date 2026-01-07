@@ -15,7 +15,7 @@ namespace VR_Koni.UserData
 {
     public class DataManager : MonoBehaviour
     {
-        public const int TARGET_DB_VERSION = 3;
+        public const int TARGET_DB_VERSION = 1;
 
         public static DataManager Instance { get; private set; }
 
@@ -126,8 +126,11 @@ namespace VR_Koni.UserData
         {
             switch (versionNumber)
             {
-                case 2:
+                case 1:
                     // V1 -> V2: add new Tables for admin_operation_settings and user_operation_settings
+                    // add selected_patient_so to admin_operation_settings & user_operation_settings
+                    // add onboarding_completed to user_preferences
+
                     using (IDbCommand cmd = con.CreateCommand())
                     {
                         cmd.CommandText = @"
@@ -165,13 +168,7 @@ namespace VR_Koni.UserData
                             INSERT OR IGNORE INTO admin_operation_settings (id) VALUES (1);
                         ";
                         cmd.ExecuteNonQuery();
-                    }
-                    break;
 
-                case 3:
-                    // V2 -> V3: add selected_patient_so to admin_operation_settings & user_operation_settings
-                    using (IDbCommand cmd = con.CreateCommand())
-                    {
                         cmd.CommandText = @"
                             ALTER TABLE admin_operation_settings
                             ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;
@@ -183,8 +180,15 @@ namespace VR_Koni.UserData
                             ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;
                         ";
                         cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            ALTER TABLE user_preferences ADD COLUMN onboarding_completed INTEGER DEFAULT 0;
+                        ";
+                        cmd.ExecuteNonQuery();
+
                     }
                     break;
+
                 default:
                     Debug.LogWarning($"No migration defined for version {versionNumber}");
                     break;
