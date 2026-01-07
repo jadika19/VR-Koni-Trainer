@@ -723,12 +723,132 @@ MonoBehaviour:
     m_Key: OnBoardingContinue
     m_Metadata:
       m_Items: []
-  - m_Id: 140001066589302784
-    m_Key: CutoutViewer
+  - m_Id: 138978855860768768
+    m_Key: MainMenuTutorialGenericTitle
     m_Metadata:
       m_Items: []
-  - m_Id: 140079985367658496
-    m_Key: SwitchCutoutViewer
+  - m_Id: 138978999628926976
+    m_Key: MainMenuTutorialGenericDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138979100409663488
+    m_Key: MainMenuTutorialGenericLink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981269644972032
+    m_Key: MainMenuTutorialValveIndexTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981329879371776
+    m_Key: MainMenuTutorialValveIndexDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981402948341760
+    m_Key: MainMenuTutorialValveIndexLink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981470296281088
+    m_Key: MainMenuTutorialMetaQuestTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981514953035776
+    m_Key: MainMenuTutorialMetaQuestDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981607445827584
+    m_Key: MainMenuTutorialMetaQuestLink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981680107950080
+    m_Key: MainMenuTutorialOculusTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981728992563200
+    m_Key: MainMenuTutorialOculusDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981785015881728
+    m_Key: MainMenuTutorialOculusLink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981851839533056
+    m_Key: MainMenuTutorialViveTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981896232046592
+    m_Key: MainMenuTutorialViveDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981940591005696
+    m_Key: MainMenuTutorialViveLink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140032575738466304
+    m_Key: LLETZScoreExplanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140032653991596032
+    m_Key: MainDirectionExplanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140032714565734400
+    m_Key: DepthGraphExplanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075907851526144
+    m_Key: MainMenuAdminSubViewPatientSelectionTabPatientsTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075909571190784
+    m_Key: MainMenuAdminSubViewPatientSelectionTabCutParametersTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075911123083264
+    m_Key: MainMenuAdminSubViewPatientSelectionTabAgeLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075911940972544
+    m_Key: MainMenuAdminSubViewPatientSelectionTabChildWishLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075912523980800
+    m_Key: MainMenuAdminSubViewPatientSelectionTabDiagnosisLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075913933266944
+    m_Key: MainMenuAdminSubViewPatientSelectionTabYesValue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076228942274560
+    m_Key: MainMenuAdminSubViewPatientSelectionTabNoValue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076241646821376
+    m_Key: MainMenuAdminSubViewPatientSelectionTabDifficultyEasy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076242376630272
+    m_Key: MainMenuAdminSubViewPatientSelectionTabDifficultyMedium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076243035136000
+    m_Key: MainMenuAdminSubViewPatientSelectionTabDifficultyHigh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076416150839296
+    m_Key: MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076417673371648
+    m_Key: MainMenuAdminSubViewPatientSelectionTabMedicationTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076419837632512
+    m_Key: MainMenuAdminSubViewPatientSelectionTabMinCutLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076576918511616
+    m_Key: MainMenuAdminSubViewPatientSelectionTabMaxCutLabel
     m_Metadata:
       m_Items: []
   m_Metadata:
