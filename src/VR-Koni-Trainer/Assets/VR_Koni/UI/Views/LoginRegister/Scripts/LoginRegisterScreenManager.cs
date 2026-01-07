@@ -25,6 +25,13 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
             dsgvoView.SetupVisualElements(rootElement.Q("DsgvoView"));
             quitButton = rootElement.Q<Button>("QuitButton");
             quitButton.focusable = false;
+            
+            VisualElement mainPanelHeader = rootElement.Q<VisualElement>("MainPanelHeader");
+            if (mainPanelHeader != null)
+            {
+                mainPanelHeader.pickingMode = PickingMode.Ignore;
+            }
+
             if (DataManager.Instance?.CurrentUser == null)
             {
                 LocalizationUtility.ApplySystemLocale();
