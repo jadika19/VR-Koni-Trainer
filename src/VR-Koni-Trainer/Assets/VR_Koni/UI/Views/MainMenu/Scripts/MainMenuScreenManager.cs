@@ -178,6 +178,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { settingsView, switchSettingsViewButton },
                 { adminView, switchAdminViewButton },
                 { aboutSubView, switchAboutViewButton },
+                { tutorialSubView, switchTutorialsViewButton },
             };
 
             viewsDictionary = new Dictionary<MainMenuView, IMainMenuView>
@@ -187,7 +188,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { MainMenuView.Guide, guideView },
                 { MainMenuView.Settings, settingsView },
                 { MainMenuView.Admin, adminView },
-                { MainMenuView.About, aboutSubView }
+                { MainMenuView.About, aboutSubView },
+                { MainMenuView.Tutorials, tutorialSubView }
             };
 
             SetAdminButtonVisibility();
