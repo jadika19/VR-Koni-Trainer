@@ -12,8 +12,8 @@ namespace VR_Koni
         // [Header("Shader Background")]
         // [SerializeField] private Material backgroundMaterial;
         // [SerializeField] private Vector2Int backgroundResolution = new(1024, 1024);
+        // [SerializeField] private Texture2D backgroundTexture;
 
-        [SerializeField] private Texture2D backgroundTexture;
 
         private GameObject currentUI;
         private RenderTexture backgroundRT;
@@ -48,28 +48,28 @@ namespace VR_Koni
         
             currentUI = Instantiate(isLoggedIn ? mainMenuUI : loginRegisterUI, transform);
             // TryAttachShaderBackground(currentUI);
-            TryAttachImageBackground(currentUI);
+            // TryAttachImageBackground(currentUI);
         }
 
-        private void TryAttachImageBackground(GameObject uiRoot)
-        {
-            var doc = uiRoot.GetComponent<UIDocument>();
-            if (doc == null)
-                return;
+        // private void TryAttachImageBackground(GameObject uiRoot)
+        // {
+        //     var doc = uiRoot.GetComponent<UIDocument>();
+        //     if (doc == null)
+        //         return;
 
-            var screen = doc.rootVisualElement.Q<VisualElement>("Screen");
-            if (screen == null)
-                return;
+        //     var screen = doc.rootVisualElement.Q<VisualElement>("Screen");
+        //     if (screen == null)
+        //         return;
 
-            if (backgroundTexture == null)
-            {
-                Debug.LogWarning($"{nameof(UILoginMainMenuLoader)}: Background texture is not assigned.");
-                return;
-            }
+        //     if (backgroundTexture == null)
+        //     {
+        //         Debug.LogWarning($"{nameof(UILoginMainMenuLoader)}: Background texture is not assigned.");
+        //         return;
+        //     }
 
-            screen.style.backgroundImage = new StyleBackground(backgroundTexture);
-            screen.style.unityBackgroundScaleMode = ScaleMode.ScaleAndCrop;
-        }
+        //     screen.style.backgroundImage = new StyleBackground(backgroundTexture);
+        //     screen.style.unityBackgroundScaleMode = ScaleMode.ScaleAndCrop;
+        // }
 
         // private void TryAttachShaderBackground(GameObject uiRoot)
         // {
