@@ -16,8 +16,6 @@
     min-width: 0;  
     align-content: center;
     justify-content: center;
-/*    margin-left: var(--space-s);
-    margin-right: var(--space-s);*/
 }
 
 .graphButton {
@@ -68,7 +66,6 @@
     border-right-width: 2px;
     border-bottom-width: 2px;
     border-left-width: 2px;
-   /* margin: 5px 0;*/
     flex-direction: row;
     min-height: 45px;
  
@@ -79,7 +76,6 @@
     border-right-width: 2px;
     border-bottom-width: 2px;
     border-left-width: 2px;
-/*    margin: 5px 20px 5px 30px;*/
     flex-direction: column;
     justify-content: space-between;
 }
@@ -129,7 +125,7 @@
     border-right-width: 0;
     border-bottom-width: 0;
     border-left-width: 0;
-    background-image: url("../../Images/icon_fullscreen.png");
+    background-image: url("../../../../../../../Common/Art/icon_fullscreen.png"); 
     background-color: var(--color-grey-rgba-trans-0);
 }
 
@@ -138,17 +134,6 @@
     width: 50%; 
     -unity-paragraph-spacing: 30px;
 }
-
-/*#Content{
-    background-color: var(--color-light-black-rgb);
-    flex-grow: 1;
-}*/
-
-/*#SummaryContainer{
-    background-color: var(--color-darker-grey-rgb);
-    flex-direction: row; 
-    flex-grow: 0;
-}*/
 
 #SummaryRightSide{
     width: 50%; 
@@ -181,8 +166,7 @@
 #CutoutDepthGraph{
     flex-grow: 1;
     margin: 10px;
-    -unity-background-scale-mode: scale-to-fit; 
-    background-image: url("../../Images/Graph Image.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .trend-container{
@@ -203,8 +187,6 @@
     width: 100%; 
     height: 100%;
 }
-
-
 
 #SurgeryDetailsContent, #OverviewContent, #OverviewListView{
     flex-grow: 1;
@@ -244,7 +226,6 @@
     flex-grow: 1;
     margin: 10px;
     -unity-background-scale-mode: scale-to-fit;
-    background-image: url("../../Images/Graph Image.png");
     display: none;
 }
 
@@ -253,18 +234,7 @@
     width: 100%;
 }
 
-/*#DetailsDetailsInformationContainer {
-    flex-direction: row;
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    padding-left: 2%;
-    padding-right: 2%;
-}*/
-
 .statistics-subview-surgery-details-information-box {
-/*    display: flex;
-    flex-direction: column;*/
     align-items: center;
     padding: 6px;
 }
@@ -284,7 +254,7 @@
     justify-content: space-between; 
     align-items: flex-start; 
     display: flex;
-    border-width: 0px;
+    border-width: 0;
     padding-bottom: var(--space-l);
 }
 
@@ -294,7 +264,6 @@
     justify-content: flex-start;
     flex: 1;
     min-width: 460px;
-    gap: 20px;
     padding-bottom: var(--space-m);
 }
 
@@ -324,10 +293,8 @@
     width: 260px;
     max-width: 260px;
     font-size: 12px;
-    text-align: center;
     color: var(--color-white-rgb);
     white-space: normal;
-    word-wrap: break-word;
     margin-bottom: var(--space-l);
 }
 

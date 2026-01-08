@@ -16,7 +16,7 @@
 .unity-tab__header-label {
     height: auto;
     font-size: var(--font-size-m);
-    -unity-font-style: var(--font-weight-bold);
+    -unity-font-style: var(--font-family-bold);
     -unity-font-definition: var(--font-family-bold);
     -unity-text-align: middle-center;
     align-self: center;

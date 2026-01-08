@@ -61,7 +61,7 @@
     justify-content: space-around;
     margin-left: 200px;
     position: absolute;
-    right: 0px;
+    right: 0;
 }
 
 #SubViewContent {
