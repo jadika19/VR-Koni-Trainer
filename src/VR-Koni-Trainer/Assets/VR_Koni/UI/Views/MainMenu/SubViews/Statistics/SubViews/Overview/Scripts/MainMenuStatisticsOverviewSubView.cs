@@ -54,6 +54,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             dateLabel = rootElement.Q<Label>("DateLabel");
             sortIcon = new Image();
             sortIcon.AddToClassList("clickable-entry");
+            sortIcon.AddToClassList("sort-icon");
             sortIcon.name = "SortIcon";
 
             if (surgerySelector == null)

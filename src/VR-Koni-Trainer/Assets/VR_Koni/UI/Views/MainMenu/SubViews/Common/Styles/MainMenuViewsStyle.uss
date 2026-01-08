@@ -71,7 +71,7 @@
 }
 
 .statistics-subview {
-    flex-grow: 1;
+/*    flex-grow: 1;*/
 }
 
 /*#ExportStatisticsRow {

@@ -60,7 +60,7 @@
             <ui:Toggle name="MirrorMovementControlsToggle"/>
         </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="HeadsetCalibrationRow" class="grid">
+<!--        <ui:VisualElement name="HeadsetCalibrationRow" class="grid">
             <ui:VisualElement name="HeadsetCalibrationLabelContainer" class="col col-6">
                 <ui:Label name="HeadsetCalibrationLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="label">
                     <Bindings>
@@ -75,6 +75,6 @@
                 </Bindings>
             </ui:Button>
             </ui:VisualElement>
-        </ui:VisualElement>
+        </ui:VisualElement>-->
     </ui:VisualElement>
 </ui:UXML>
