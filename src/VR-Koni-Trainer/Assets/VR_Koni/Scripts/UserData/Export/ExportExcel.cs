@@ -36,6 +36,7 @@ namespace VR_Koni.UserData.Export
             public List<Tuple<float, float>> DepthData { get; set; }
             public List<Tuple<float, float>> VelocityData { get; set; }
             public List<Tuple<float, float>> MainDirectionData { get; set; }
+            public string FailureReasons { get; set; }
         }
         
         /// Opens a folder dialog and starts the Excel export process.
@@ -78,23 +79,33 @@ namespace VR_Koni.UserData.Export
                         ImagePath = surgery.GetImagePath(), // Call on main thread
                         DepthData = surgery.GetDepthData(), // Call on main thread
                         VelocityData = surgery.GetVelocityData(), // Call on main thread
-                        MainDirectionData = surgery.GetMainDirectionData() // Call on main thread
+                        MainDirectionData = surgery.GetMainDirectionData(), // Call on main thread
+                        FailureReasons = surgery.GetFailureReasons() // Call on main thread
                     });
                 }
 
                 // Run the Excel creation on a background thread
                 await Task.Run(() =>
                 {
-                    Dictionary<string, List<SurgeryExportData>> userMapping = CreateUserMapping(surgeryExportData);
+                    try
+                    {
+                        Dictionary<string, List<SurgeryExportData>> userMapping = CreateUserMapping(surgeryExportData);
 
-                    excel = new ExcelPackage();
-                    ProcessUserData(userMapping);
-                    SaveExcelFile(filePath);
+                        excel = new ExcelPackage();
+                        ProcessUserData(userMapping);
+                        SaveExcelFile(filePath);
+                    }
+                    catch (Exception innerEx)
+                    {
+                        throw new Exception($"Background thread error: {innerEx.Message}\n{innerEx.StackTrace}", innerEx);
+                    }
                 });
+                
+                Debug.Log($"Excel file created successfully at: {filePath}");
             }
             catch (Exception ex)
             {
-                Debug.LogError($"Error creating Excel file: {ex.Message}");
+                Debug.LogError($"Error creating Excel file: {ex.Message}\n{ex. StackTrace}");
             }
             finally
             {
@@ -323,7 +334,7 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
             statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMM, 2);
-            statsSheet.Cells[$"I{row}"].Value = surgery.GetFailureReasons();
+            statsSheet.Cells[$"I{row}"].Value = surgeryData.FailureReasons;
         }
 
         /// Processes a single surgery's data and adds it to the graph sheet, including overview charts if needed.
@@ -470,7 +481,6 @@ namespace VR_Koni.UserData.Export
         private void SaveExcelFile(string filePath)
         {
             excel.SaveAs(new FileInfo(filePath));
-            Debug.Log($"Excel file created successfully at: {filePath}");
         }
     }
 }
