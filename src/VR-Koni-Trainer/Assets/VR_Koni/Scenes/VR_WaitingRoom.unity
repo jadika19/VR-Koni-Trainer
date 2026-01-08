@@ -161,7 +161,7 @@ Transform:
   m_GameObject: {fileID: 3386009}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -2.428, y: 1.4, z: 0}
+  m_LocalPosition: {x: -2.428, y: 1.12, z: 0}
   m_LocalScale: {x: 0.07, y: 0.07, z: 0.07}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1570,6 +1570,11 @@ PrefabInstance:
       propertyPath: 'm_Colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 1722501345}
+    - target: {fileID: 6034683685503829704, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.72
+      objectReference: {fileID: 0}
     - target: {fileID: 8189766595619322334, guid: d7c29ed4c060bca40b835ae49c7fc891,
         type: 3}
       propertyPath: m_Convex
@@ -1580,8 +1585,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: WaitingRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 8860473901488345222, guid: d7c29ed4c060bca40b835ae49c7fc891,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2c4f3b77b8bc9b24d94e8b0ca3640a89, type: 2}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8145513012092795520, guid: d7c29ed4c060bca40b835ae49c7fc891, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7c29ed4c060bca40b835ae49c7fc891, type: 3}
@@ -1963,11 +1974,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RayMarchHelper
   rayMarchMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
-  object1: {fileID: 691161380}
+  object1: {fileID: 0}
   obj1PosUniform: _ObjectOnePos
   obj1RotUniform: _ObjectOneRotQuat
   obj1WorldToBakeUniform: _WorldToBakeObj1
-  object2: {fileID: 1789530562}
+  object2: {fileID: 0}
   obj2PosUniform: _ObjectTwoPos
   obj2RotUniform: _ObjectTwoRotQuat
   obj2WorldToBakeUniform: _WorldToBakeObj2
