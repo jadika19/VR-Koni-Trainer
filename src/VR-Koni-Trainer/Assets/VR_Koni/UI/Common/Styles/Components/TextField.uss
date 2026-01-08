@@ -19,9 +19,10 @@
 }
 
 #unity-text-input{
-    border-radius: 10px;
+    border-radius: var(--radius-m);
 }
 
+/*
 .text{
     font-size: var(--font-size-login);
-}
+}*/

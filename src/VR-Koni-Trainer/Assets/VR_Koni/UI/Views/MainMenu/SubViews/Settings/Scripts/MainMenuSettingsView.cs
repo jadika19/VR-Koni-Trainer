@@ -91,7 +91,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             rightHandedButton.RegisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
             mirrorMovementControlsToggle.RegisterValueChangedCallback(MirrorMovementControlsToggleClicked);
             
-            headsetCalibrationButton.clicked += EnterHeadsetCalibrationVR;
+            //headsetCalibrationButton.clicked += EnterHeadsetCalibrationVR;
         }
 
         public void UnsubscribeFromEvents()
@@ -106,7 +106,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             rightHandedButton.UnregisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
             mirrorMovementControlsToggle.UnregisterValueChangedCallback(MirrorMovementControlsToggleClicked);
             
-            headsetCalibrationButton.clicked -= EnterHeadsetCalibrationVR;
+            //headsetCalibrationButton.clicked -= EnterHeadsetCalibrationVR;
         }
 
         public void ResetViewSelections()

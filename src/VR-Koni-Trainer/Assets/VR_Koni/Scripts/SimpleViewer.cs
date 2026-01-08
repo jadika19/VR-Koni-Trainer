@@ -84,7 +84,6 @@ namespace VR_Koni
             }
 
             target = newTarget;
-            Debug.Log(newTarget.name);
 
             if (resetOrbit)
             {
