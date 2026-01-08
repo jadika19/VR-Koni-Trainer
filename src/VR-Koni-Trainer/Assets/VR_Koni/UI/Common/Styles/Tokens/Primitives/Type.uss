@@ -4,10 +4,10 @@
     --font-family-bold: url("/Assets/VR_Koni/Resources/Fonts/Inter/Inter-Bold.ttf");
     
     /* font size */
-    --font-size-xs: 16px;  /* sehr klein – Labels */
-    --font-size-s:  18px;  /* klein – Buttons, Dropdown */
-    --font-size-m:  22px;  /* Standard – Body, Login */
-    --font-size-l:  30px;  /* groß – Subtitles */
-    --font-size-xl: 35px;  /* sehr groß – Subtitles */
-    --font-size-2xl: 40px; /* extra groß – Titles */
+    --font-size-xs: 16px;  /* very small – Labels */
+    --font-size-s:  18px;  /* small – Buttons, Dropdown */
+    --font-size-m:  22px;  /* standard – Body, Login */
+    --font-size-l:  30px;  /* large – Subtitles */
+    --font-size-xl: 35px;  /* very large – Subtitles */
+    --font-size-2xl: 40px; /* extra large – Titles */
 }
