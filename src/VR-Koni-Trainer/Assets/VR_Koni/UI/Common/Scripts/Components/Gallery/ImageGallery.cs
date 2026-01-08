@@ -39,7 +39,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             if (fullscreenContainer != null)
             {
                 fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
-                fullscreenContainer.Q<Button>("fullscreenCloseButton").UnregisterCallback<ClickEvent>(OnFullscreenClose);
             }
         }
         
@@ -195,7 +194,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 };
                 fullscreenContainer.Add(fullscreenImage);
 
-                Button fullscreenCloseButton = new Button()
+                Button fullscreenCloseButton = new Button(OnFullscreenClose)
                 {   name = "fullscreenCloseButton",
                     style =
                     {
@@ -216,8 +215,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 }
                 uiDocument.rootVisualElement.Add(fullscreenContainer);
                 fullscreenContainer.Focus();
-                
-                fullscreenCloseButton.RegisterCallback<ClickEvent>(OnFullscreenClose);
                 
                 fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
             }
@@ -240,7 +237,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
         }
 
         
-        private void OnFullscreenClose(ClickEvent evt)
+        private void OnFullscreenClose()
         {
             fullscreenContainer.style.display = DisplayStyle.None;
         }
