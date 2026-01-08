@@ -13,6 +13,10 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
         private Image _fullscreenImage; 
         private SimpleViewer _sceneController;
         private bool _isDragging = false;
+        
+        private Transform _cutoutTarget;
+        private Transform _donutTarget;
+        private bool _showingDonut = false;
 
         private LocalizedString openViewerButtonLocalized;
         private LocalizedString switchObjectButtonLocalized;
@@ -34,7 +38,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
             if (fullscreenContainer != null)
             {
                 fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
-                fullscreenContainer.Q<Button>("fullscreenCloseButton").UnregisterCallback<ClickEvent>(OnFullscreenClose);
                 
                 if (_fullscreenImage != null)
                 {
@@ -56,6 +59,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
                 Button openViewerButton = new Button();
                 openViewerButton.AddToClassList("button");
                 openViewerButton.AddToClassList("title");
+                openViewerButton.AddToClassList("cutout-viewer-button");
                 openViewerButton.text = openViewerButtonLocalized.GetLocalizedString();
                 openViewerButton.RegisterCallback<ClickEvent>( evt =>
                 {
@@ -73,6 +77,16 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
                 _sceneController = Object.FindFirstObjectByType<SimpleViewer>();
             }
             if (_sceneController != null) _sceneController.SetViewActive(true);
+            
+            if (_cutoutTarget == null)
+            {
+                _cutoutTarget = GameObject.Find("CutoutParent/Cutout")?.transform;
+            }
+
+            if (_donutTarget == null)
+            {
+                _donutTarget = GameObject.Find("RayMarchingVolume/Donut")?.transform;
+            }
 
             if (fullscreenContainer == null)
             {   
@@ -107,14 +121,14 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
                 
                 _fullscreenImage = fullscreenImage;
                 
-                _fullscreenImage.RegisterCallback<PointerDownEvent>(OnPointerDown);
-                _fullscreenImage.RegisterCallback<PointerMoveEvent>(OnPointerMove);
-                _fullscreenImage.RegisterCallback<PointerUpEvent>(OnPointerUp);
-                _fullscreenImage.RegisterCallback<WheelEvent>(OnWheel);
+                _fullscreenImage.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+                _fullscreenImage.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
+                _fullscreenImage.RegisterCallback<PointerUpEvent>(OnPointerUp, TrickleDown.TrickleDown);
+                _fullscreenImage.RegisterCallback<WheelEvent>(OnWheel, TrickleDown.TrickleDown);
 
                 fullscreenContainer.Add(fullscreenImage);
                 
-                Button fullscreenCloseButton = new Button()
+                Button fullscreenCloseButton = new Button(CloseView)
                 {   name = "fullscreenCloseButton",
                     style =
                     {
@@ -130,6 +144,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
                 Button switchObjectButton = new Button();
                 switchObjectButton.AddToClassList("button");
                 switchObjectButton.AddToClassList("title");
+                switchObjectButton.AddToClassList("cutout-viewer-button");
                 switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
                 switchObjectButton.RegisterCallback<ClickEvent>(evt =>
                 {
@@ -145,8 +160,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
 
                 uiDocument.rootVisualElement.Add(fullscreenContainer);
                 fullscreenContainer.Focus();
-                
-                fullscreenCloseButton.RegisterCallback<ClickEvent>(OnFullscreenClose);
                 
                 fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
             }
@@ -164,7 +177,19 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
         
         private void OnSwitchObjectClicked()
         {
-            Debug.Log("OnSwitchObjectClicked");
+            if (_sceneController == null) return;
+
+            _showingDonut = !_showingDonut;
+
+            Transform nextTarget = _showingDonut ? _donutTarget : _cutoutTarget;
+
+            if (nextTarget == null)
+            {
+                Debug.LogWarning("SwitchObject: target is null");
+                return;
+            }
+
+            _sceneController.SetTarget(nextTarget, resetOrbit: true);
         }
 
         private void OnPointerDown(PointerDownEvent evt)
@@ -210,11 +235,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
             {
                 CloseView();
             }
-        }
-        
-        private void OnFullscreenClose(ClickEvent evt)
-        {
-            CloseView();
         }
 
         private void CloseView()

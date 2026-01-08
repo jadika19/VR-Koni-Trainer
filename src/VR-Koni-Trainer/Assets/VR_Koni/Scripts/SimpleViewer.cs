@@ -20,8 +20,12 @@ namespace VR_Koni
         [SerializeField] private float maxDistance = 0.1f;
         
         private float rotX = 0f;
-        private float rotY = 0f;
-        private float distance = 0.05f; 
+        private float rotY = 90f;
+        private float distance = 0.08f;
+        private const float ROT_X_DONUT = 90f;
+        private const float ROT_Y_DONUT = 0f;
+        private const float ROT_X_CUTOUT = 0f;
+        private const float ROT_Y_CUTOUT = 90f;
 
         private void Start()
         {
@@ -70,5 +74,35 @@ namespace VR_Koni
                 if (isActive) ApplyTransform();
             }
         }
+        
+        public void SetTarget(Transform newTarget, bool resetOrbit = true)
+        {
+            if (newTarget == null)
+            {
+                Debug.LogWarning("SimpleViewer: newTarget is null");
+                return;
+            }
+
+            target = newTarget;
+            Debug.Log(newTarget.name);
+
+            if (resetOrbit)
+            {
+                if (newTarget.name == "Donut")
+                {
+                    rotX = ROT_X_DONUT;
+                    rotY = ROT_Y_DONUT;
+                }
+                else if (newTarget.name == "Cutout")
+                {
+                    rotX = ROT_X_CUTOUT;
+                    rotY = ROT_Y_CUTOUT;
+                }
+                distance = Mathf.Clamp(distance, minDistance, maxDistance);
+            }
+
+            ApplyTransform();
+        }
+
     }
 }
