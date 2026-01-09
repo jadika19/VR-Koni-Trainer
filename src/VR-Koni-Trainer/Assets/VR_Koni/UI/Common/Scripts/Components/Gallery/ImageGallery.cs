@@ -9,9 +9,9 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
     [UxmlElement]
     public partial class ImageGallery : VisualElement
     {
-        private Dictionary<string, Texture2D> images = new Dictionary<string, Texture2D>();
+        private Dictionary<string, Texture2D> images = new();
         
-        private ScrollView scrollView;
+        private VisualElement imageContainer;
         private VisualElement fullscreenContainer;
         
         private int imageHeight = 90;
@@ -37,37 +37,18 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
         private void OnDetach(DetachFromPanelEvent evt)
         {
             if (fullscreenContainer != null)
-            {
                 fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
-            }
         }
         
         
         private void AddVisualElements()
         {
-            if (scrollView == null)
-            {
-                scrollView = new ScrollView
-                            {
-                                mode = ScrollViewMode.Horizontal, 
-                                style = 
-                                { 
-                                    width = galleryWidth
-                                }
-                                
-                            };
-                            
-                Add(scrollView);
-            }
-            else
-            {
-                scrollView.style.width= galleryWidth; 
-                scrollView.Clear();
-            }
+            VisualElement rootElement = GetRoot(this);
+            imageContainer = rootElement.Q<VisualElement>("GalleryGridContainer");
 
             if (images == null) return;
             
-            foreach (var image in images)
+            foreach (KeyValuePair<string, Texture2D> image in images)
             {
                 AddGalleryImage(image.Value, image.Key);
             }
@@ -84,7 +65,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                                                        f.EndsWith(".jpeg"))
                                            .ToArray();
             
-            foreach (var file in imageFiles)
+            foreach (string file in imageFiles)
             {
                 byte[] imageData = File.ReadAllBytes(file);
                     
@@ -93,9 +74,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                     
                     
                 if (texture.LoadImage(imageData))
-                {   
                     images.Add(fileName, texture);
-                }
             }
         }
         
@@ -154,11 +133,11 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             fullscreenIcon.AddToClassList("fullscreen-icon");
             galleryImageContainer.Add(fullscreenIcon);
             
-            galleryImageContainer.RegisterCallback<ClickEvent>( evt => 
+            galleryImageContainer.RegisterCallback<ClickEvent>(_ => 
             {   
                 SetFullscreenImage(texture);
             });
-            scrollView.Add(galleryImageContainer);
+            imageContainer.Add(galleryImageContainer);
         }
         
         
@@ -207,7 +186,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                 fullscreenCloseButton.AddToClassList("button");
                 fullscreenContainer.Add(fullscreenCloseButton);
                 
-                UIDocument uiDocument = UnityEngine.Object.FindFirstObjectByType<UIDocument>();
+                UIDocument uiDocument = Object.FindFirstObjectByType<UIDocument>();
                 if (uiDocument == null)
                 {
                     Debug.LogError("ImageGallery: No UIDocument found in scene");
@@ -231,9 +210,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
         private void OnFullscreenKeyDown(KeyDownEvent evt)
         {
             if (evt.keyCode == KeyCode.Escape)
-            {
                 fullscreenContainer.style.display = DisplayStyle.None;
-            }
         }
 
         
