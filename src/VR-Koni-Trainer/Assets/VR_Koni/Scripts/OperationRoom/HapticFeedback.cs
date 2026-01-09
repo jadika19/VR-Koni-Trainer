@@ -5,6 +5,8 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using VR_Koni.Audio;
+using VR_Koni.Localization;
 using VR_Koni.SDF.Raymarching.Scripts;
 
 namespace VR_Koni.OperationRoom
@@ -21,6 +23,10 @@ namespace VR_Koni.OperationRoom
         [SerializeField] private SDFSling sdfSling;
         [SerializeField] private List<Transform> plasticPointTransforms;
 
+        [Header("Sound Feedback")]
+        [SerializeField] private AudioSource ttsAttentionSoundDe;
+        [SerializeField] private AudioSource ttsAttentionSoundEn;
+        
         // Private Fields
         private IXRSelectInteractor interactor;
 
@@ -81,12 +87,33 @@ namespace VR_Koni.OperationRoom
         
         private void CheckCollisionsWithDounut()
         {
-            foreach (Transform _ in plasticPointTransforms.Where(plasticPoint => sdfSling.SampleKoni(plasticPoint.position) < 0.0f))
+            foreach (Transform plasticPoint in plasticPointTransforms)
             {
-                TriggerHapticFeedbackOnSelectedController();
+                float sampleValue = sdfSling.SampleKoni(plasticPoint.position);
+    
+                if (sampleValue < 0.0f)
+                {
+                    TriggerHapticFeedbackOnSelectedController();
+        
+                    if (sampleValue < -0.001f && !sdfSling.IsRecording)
+                    {
+                        PlaySound();
+                    }
+                }
             }
         }
-
+        
+        private void PlaySound()
+        {
+            if(ttsAttentionSoundDe.isPlaying || ttsAttentionSoundEn.isPlaying)
+                return;
+            
+            if(LocalizationUtility.GetLocaleCode() == "de")
+                ttsAttentionSoundDe.Play();
+            else
+                ttsAttentionSoundEn.Play();
+        }
+        
         #endregion
     }
 }

@@ -191,15 +191,18 @@ namespace VR_Koni.OnBoarding
         
         public void UpdateOnbordingState(OnBoardingState newState)
         {
-            _currentState = newState;
-
-            if (_currentState != OnBoardingState.Lesson_Cutout || _currentState != OnBoardingState.Lesson_Lletz)
+            if (isTutorialActive)
             {
-                user.Preferences.IsOnboardingCompleted = (int)newState + 10;
-                DataManager.Instance.WriteCurrentUserPreferences();
-            }
+                _currentState = newState;
 
-            OnBoardingStateChanged?.Invoke(newState);
+                if (_currentState != OnBoardingState.Lesson_Cutout || _currentState != OnBoardingState.Lesson_Lletz)
+                {
+                    user.Preferences.IsOnboardingCompleted = (int)newState + 10;
+                    DataManager.Instance.WriteCurrentUserPreferences();
+                }
+
+                OnBoardingStateChanged?.Invoke(newState);
+            }
         }
         
         
