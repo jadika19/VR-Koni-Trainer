@@ -28,6 +28,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
         private LocalizedString popupCancelHeaderLocalized;
         private LocalizedString popupCancelBodyLocalized;
         private LocalizedString popupSuccsessButtonLocalized;
+        private PopupView popupView;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -82,6 +83,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
                 TableReference = "UIToolkitStringTableCollection",
                 TableEntryReference = "MainMenuAdminViewExportPopupSuccsessButton"
             };
+
+            popupView = new PopupView();
+            RootElement.Add(popupView);
         }
 
         public void SubscribeToEvents()
@@ -100,14 +104,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
         
         private void ShowConfirmationPopup()
         {
-            PopupScreenManager.Instance.ShowStandardPopup(
-                headerLocalized: popupHeaderLocalized,
-                descriptionLocalized: popupDescriptionLocalized,
-                leftButtonTextLocalized: popupLeftButtonText,
-                actionLeft: () => {},
-                rightButtonTextLocalized: popupRightButtonText,
-                actionRight: OnConfirmExport
-            );
+            if (popupView == null)
+            {
+                // Fallback: execute export directly if popup is not available
+                OnConfirmExport();
+                return;
+            }
+
+            popupView.Show(
+                header: popupHeaderLocalized,
+                description: popupDescriptionLocalized,
+                leftText: popupLeftButtonText,
+                onLeft: () => { },
+                rightText: popupRightButtonText,
+                onRight: OnConfirmExport);
         }
 
         private async void OnConfirmExport()
@@ -115,22 +125,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.Export.Scripts
             ExportExcel exportExcel = new ExportExcel();
             bool exportSuccessful = await exportExcel.InitializeExcelExport();
 
+            if (popupView == null) return;
+
             if (!exportSuccessful)
             {
-                PopupScreenManager.Instance.ShowStandardPopup(
-                                                 headerLocalized: popupCancelHeaderLocalized,
-                                                 descriptionLocalized: popupCancelBodyLocalized,
-                                                 leftButtonTextLocalized: popupSuccsessButtonLocalized,
-                                                 actionLeft: () => { }
-                                                );
+                popupView.Show(
+                    header: popupCancelHeaderLocalized,
+                    description: popupCancelBodyLocalized,
+                    leftText: popupSuccsessButtonLocalized,
+                    onLeft: () => { });
                 return;
             }
-            PopupScreenManager.Instance.ShowStandardPopup(
-                headerLocalized: popupSuccsessHeaderLocalized,
-                descriptionLocalized: popupSuccsessBodyLocalized,
-                leftButtonTextLocalized: popupSuccsessButtonLocalized,
-                actionLeft: () => { }
-            );
+
+            popupView.Show(
+                header: popupSuccsessHeaderLocalized,
+                description: popupSuccsessBodyLocalized,
+                leftText: popupSuccsessButtonLocalized,
+                onLeft: () => { });
         }
     }
 }

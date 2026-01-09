@@ -126,12 +126,17 @@ namespace VR_Koni
                 TableReference = ProjectConstants.UiToolKitLocalizationTableName,
                 TableEntryReference = "MainMenuScreenLogOutPopupRightButtonText"
             };
-            PopupScreenManager.Instance.ShowStandardPopup(headerLocalized: popupHeaderQuitLocalized,
-                                    descriptionLocalized: popupDescriptionQuitLocalized,
-                                    leftButtonTextLocalized: popupLeftButtonTextQuitLocalized,
-                                    actionLeft: null,
-                                    rightButtonTextLocalized: popupRightButtonTextQuitLocalized,
-                                    actionRight: () =>
+
+            PopupView popupView = new PopupView();
+            rootElement.Add(popupView);
+
+            popupView.Show(
+                header: popupHeaderQuitLocalized,
+                description: popupDescriptionQuitLocalized,
+                leftText: popupLeftButtonTextQuitLocalized,
+                onLeft: null,
+                rightText: popupRightButtonTextQuitLocalized,
+                onRight: () =>
                                     {
 #if UNITY_EDITOR
                                         //If the application is running in the Unity Editor, exit play mode.
@@ -140,8 +145,7 @@ namespace VR_Koni
                                             //If the application is running as a standalone build, quit the application.
                                             Application.Quit();
 #endif
-                                    }
-                                   );
+                });
         }
     }
 }

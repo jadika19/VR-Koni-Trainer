@@ -71,6 +71,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private LocalizedString cancelButtonLocalized;
         private LocalizedString statusLabelLocalized;
 
+        private PopupView popupView;
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
@@ -111,6 +113,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             
             // --- Setup Localization ---
             SetupLocalization();
+
+            popupView = new PopupView();
+            UIDocument uiDocument = UnityEngine.Object.FindFirstObjectByType<UIDocument>();
+            VisualElement root = uiDocument.rootVisualElement;
+            root.Add(popupView);
         }
 
         public void SubscribeToEvents()
@@ -167,14 +174,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         #region Export Statistics
         private void ShowExportConfirmationPopup()
         {
-            PopupScreenManager.Instance.ShowStandardPopup(
-                headerLocalized: popupHeaderLocalized,
-                descriptionLocalized: popupDescriptionLocalized,
-                leftButtonTextLocalized: popupLeftButtonText,
-                actionLeft: () => {},
-                rightButtonTextLocalized: popupRightButtonText,
-                actionRight: OnConfirmExport
-            );
+            if (popupView == null)
+            {
+                OnConfirmExport();
+                return;
+            }
+
+            popupView.Show(
+                header: popupHeaderLocalized,
+                description: popupDescriptionLocalized,
+                leftText: popupLeftButtonText,
+                onLeft: () => { },
+                rightText: popupRightButtonText,
+                onRight: OnConfirmExport);
         }
 
         private async void OnConfirmExport()
@@ -182,36 +194,42 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             ExportExcel exportExcel = new ExportExcel();
             bool exportSuccessful = await exportExcel.InitializeExcelExport();
 
+            if (popupView == null) return;
+
             if (!exportSuccessful)
             {
-                PopupScreenManager.Instance.ShowStandardPopup(
-                                                              headerLocalized: popupCancelHeaderLocalized,
-                                                              descriptionLocalized: popupCancelBodyLocalized,
-                                                              leftButtonTextLocalized: popupSuccessButtonLocalized,
-                                                              actionLeft: () => { }
-                                                             );
+                popupView.Show(
+                    header: popupCancelHeaderLocalized,
+                    description: popupCancelBodyLocalized,
+                    leftText: popupSuccessButtonLocalized,
+                    onLeft: () => { });
                 return;
             }
-            PopupScreenManager.Instance.ShowStandardPopup(
-                                                          headerLocalized: popupSuccessHeaderLocalized,
-                                                          descriptionLocalized: popupSuccessBodyLocalized,
-                                                          leftButtonTextLocalized: popupSuccessButtonLocalized,
-                                                          actionLeft: () => { }
-                                                         );
+
+            popupView.Show(
+                header: popupSuccessHeaderLocalized,
+                description: popupSuccessBodyLocalized,
+                leftText: popupSuccessButtonLocalized,
+                onLeft: () => { });
         }
     #endregion
         
         #region Upload Management
         private void ShowUploadConfirmationPopup()
         {
-            PopupScreenManager.Instance.ShowStandardPopup(
-                                             popupUploadHeaderLocalized,
-                                             popupUploadDescriptionLocalized,
-                                             popupUploadLeftButtonText,
-                                             () => {},
-                                             popupUploadRightButtonText,
-                                             OnConfirmUpload
-                                            );
+            if (popupView == null)
+            {
+                OnConfirmUpload();
+                return;
+            }
+
+            popupView.Show(
+                header: popupUploadHeaderLocalized,
+                description: popupUploadDescriptionLocalized,
+                leftText: popupUploadLeftButtonText,
+                onLeft: () => { },
+                rightText: popupUploadRightButtonText,
+                onRight: OnConfirmUpload);
         }
         private void RegisterProviders()
         {
@@ -301,21 +319,26 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     if (providerDropdown != null)
                         providerDropdown.SetEnabled(false);
 
-                    // Show popup with progress bar and cancel button
-                    PopupScreenManager.Instance.ShowWithProgress(
-                        popupProcessingHeaderLocalized,
-                        popupProcessingDescriptionLocalized,
-                        cancelButtonLocalized,
-                        () =>
-                        {
-                            // Cancel button clicked - cancel the upload
-                            uploadCancellationTokenSource?.Cancel();
-                            PopupScreenManager.Instance.Hide();
-                            UpdateStatus("Upload cancelled", true);
-                        }
-                    );
+                    if (popupView != null)
+                    {
+                        popupView.Show(
+                            header: popupProcessingHeaderLocalized,
+                            description: popupProcessingDescriptionLocalized,
+                            leftText: cancelButtonLocalized,
+                            onLeft: () =>
+                            {
+                                // Cancel button clicked - cancel the upload
+                                uploadCancellationTokenSource?.Cancel();
+                                popupView?.Hide();
+                                UpdateStatus("Upload cancelled", true);
+                            },
+                            rightText: null,
+                            onRight: null,
+                            showProgressBar: true);
+                    }
+                    
                     // Step 1: Export Excel file
-                    PopupScreenManager.Instance.UpdateProgress(0, uploadStatusExportingDataLocalized.GetLocalizedString());
+                    popupView?.UpdateProgress(0, uploadStatusExportingDataLocalized.GetLocalizedString());
                     
                     cancellationToken.ThrowIfCancellationRequested();
                     
@@ -323,7 +346,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
                     if (string.IsNullOrEmpty(excelFilePath))
                     {
-                        PopupScreenManager.Instance.Hide();
+                        popupView?.Hide();
                         UpdateStatus("Failed to export Excel file", true);
                         return;
                     }
@@ -331,7 +354,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     cancellationToken.ThrowIfCancellationRequested();
 
                     // Step 2: Prepare files for upload
-                    PopupScreenManager.Instance.UpdateProgress(10, uploadStatusPreparingDataLocalized.GetLocalizedString());
+                    popupView?.UpdateProgress(10, uploadStatusPreparingDataLocalized.GetLocalizedString());
                     
                     cancellationToken.ThrowIfCancellationRequested();
                     
@@ -342,7 +365,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     await DataManager.Instance.PrepareForUpload();
 
                     // Step 3: Create zip file
-                    PopupScreenManager.Instance.UpdateProgress(20, uploadStatusCreatingZipLocalized.GetLocalizedString());
+                    popupView?.UpdateProgress(20, uploadStatusCreatingZipLocalized.GetLocalizedString());
 
                     cancellationToken.ThrowIfCancellationRequested();
 
@@ -350,7 +373,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     {
                         cancellationToken.ThrowIfCancellationRequested();
                         float progressValue = 20 + (value * 30); // 20% to 50%
-                        PopupScreenManager.Instance.UpdateProgress(progressValue, uploadStatusCreatingZipLocalized.GetLocalizedString());
+                        popupView?.UpdateProgress(progressValue, uploadStatusCreatingZipLocalized.GetLocalizedString());
                     });
 
                     string zipPath = await uploadManager.CreateZipAsync(zipProgress);
@@ -358,7 +381,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     cancellationToken.ThrowIfCancellationRequested();
 
                     // Step 4: Upload
-                    PopupScreenManager.Instance.UpdateProgress(50, uploadStatusUploadingLocalized.GetLocalizedString());
+                    popupView?.UpdateProgress(50, uploadStatusUploadingLocalized.GetLocalizedString());
 
                     cancellationToken.ThrowIfCancellationRequested();
 
@@ -366,24 +389,25 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     {
                         cancellationToken.ThrowIfCancellationRequested();
                         float progressValue = 50 + (value * 50); // 50% to 100%
-                        PopupScreenManager.Instance.UpdateProgress(progressValue, uploadStatusUploadingLocalized.GetLocalizedString());
+                        popupView?.UpdateProgress(progressValue, uploadStatusUploadingLocalized.GetLocalizedString());
                     });
 
                     UploadResult result = await currentProvider.UploadAsync(zipPath, uploadProgress);
                     
                     cancellationToken.ThrowIfCancellationRequested();
                     
-                    // Step 5: Show popup based on upload result
-                    PopupScreenManager.Instance.Hide();
+                    popupView?.Hide();
                     
+                    // Step 5: Show popup based on upload result
+                    if (popupView == null) return;
+
                     if (result.Success)
                     {
-                        PopupScreenManager.Instance.ShowStandardPopup(
-                            popupUploadSuccessHeaderLocalized,
-                            popupUploadSuccessBodyLocalized,
-                            popupUploadSuccessButtonLocalized,
-                            () => {}
-                        );
+                        popupView.Show(
+                            header: popupUploadSuccessHeaderLocalized,
+                            description: popupUploadSuccessBodyLocalized,
+                            leftText: popupUploadSuccessButtonLocalized,
+                            onLeft: () => { });
 
                         UpdateStatus(result.Message, false);
 
@@ -392,12 +416,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                     }
                     else
                     {
-                        PopupScreenManager.Instance.ShowStandardPopup(
-                            popupUploadCancelHeaderLocalized,
-                            popupUploadCancelBodyLocalized,
-                            popupUploadSuccessButtonLocalized,
-                            () => {}
-                        );
+                        popupView.Show(
+                            header: popupUploadCancelHeaderLocalized,
+                            description: popupUploadCancelBodyLocalized,
+                            leftText: popupUploadSuccessButtonLocalized,
+                            onLeft: () => { });
 
                         UpdateStatus(result.Message, true);
                     }
@@ -421,8 +444,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 }
                 catch (OperationCanceledException)
                 {
-                    // Upload was canceled
-                    PopupScreenManager.Instance.Hide();
+                    popupView?.Hide();
                     UpdateStatus("Upload cancelled", true);
                     
                     // Cleanup on cancel
@@ -430,7 +452,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 }
                 catch (Exception ex)
                 {
-                    PopupScreenManager.Instance.Hide();
+                    popupView?.Hide();
                     UpdateStatus($"Upload error: {ex.Message}", true);
                     Debug.LogError($"Upload error: {ex}");
                 }

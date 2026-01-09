@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:src/VR-Koni-Trainer/Assets/VR_Koni/UI/Common/Styles/Components/Subview.uss.meta
 guid: ff1ce4f7116843a5883502b1f0cd8fa0
-========
-guid: 3bfe13fcf92da95469c80c3000149d73
->>>>>>>> main:src/VR-Koni-Trainer/Assets/VR_Koni/UI/Common/Styles/Token.uss.meta
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
