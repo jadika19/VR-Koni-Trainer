@@ -1,23 +1,35 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using VR_Koni.SDF.Raymarching.Scripts;
 
 namespace VR_Koni.OperationRoom
 {
     public class HapticFeedback : MonoBehaviour
     {
         // Serialized Fields
-        [Header("Collision Haptic Feedback")] [Range(0.0f, 1.0f)]
+        [Header("Collision Haptic Feedback")]
+        [Range(0.0f, 1.0f)]
         public float collisionHapticDuration = 0.1f;
 
         [Range(0.0f, 1.0f)] public float collisionHapticAmplitude = 0.5f;
+        
+        [SerializeField] private SDFSling sdfSling;
+        [SerializeField] private List<Transform> plasticPointTransforms;
 
         // Private Fields
         private IXRSelectInteractor interactor;
 
         #region Haptic Feedback
+        
+        private void FixedUpdate()
+        {
+            CheckCollisionsWithDounut();
+        }
 
         private void OnTriggerStay(Collider otherCollider)
         {
@@ -65,6 +77,14 @@ namespace VR_Koni.OperationRoom
         private void OnSelectExited(SelectExitEventArgs args)
         {
             interactor = null;
+        }
+        
+        private void CheckCollisionsWithDounut()
+        {
+            foreach (Transform _ in plasticPointTransforms.Where(plasticPoint => sdfSling.SampleKoni(plasticPoint.position) < 0.0f))
+            {
+                TriggerHapticFeedbackOnSelectedController();
+            }
         }
 
         #endregion
