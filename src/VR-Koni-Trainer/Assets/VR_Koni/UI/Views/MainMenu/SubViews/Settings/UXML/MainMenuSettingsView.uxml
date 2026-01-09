@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" xmlns:popup="VR_Koni.UI.Common.Scripts.Popup" editor-extension-mode="False">
     
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
     

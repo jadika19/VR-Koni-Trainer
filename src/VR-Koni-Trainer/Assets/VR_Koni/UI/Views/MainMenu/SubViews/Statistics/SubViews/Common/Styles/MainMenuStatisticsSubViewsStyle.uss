@@ -286,6 +286,7 @@
 .trend-outcome__chart-wrapper > .chart {
     height: 380px;
     min-height: 380px;
+    margin-bottom: 20px;
 }
 
 .trend-outcome__chart-note {

@@ -53,7 +53,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Label userNameLabel;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
-
+        private PopupView popupView;
+        
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
         public static MainMenuView? NextViewToSelect;
 
@@ -169,7 +170,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             quitButton = rootElement.Q<Button>("QuitButton");
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
-
+            
+            popupView = new PopupView();
+            rootElement.Add(popupView);
+            
             viewToButtonMap = new Dictionary<IMainMenuView, Button>
             {
                 { homeView, switchHomeViewButton },
@@ -273,6 +277,12 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void EnterVR()
         {
+            if (popupView == null)
+            {
+                ApplicationManager.SwitchToVROperation();
+                return;
+            }
+
             User user = DataManager.Instance?.CurrentUser;
             
             //checks state of onboarding via user preferences
@@ -282,105 +292,115 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             // Popup Logik
             if (onboardingCompleted == 0 || onboardingCompleted == null)
             {
-                PopupScreenManager.Instance.ShowVrPopup(
-                                                        headerLocalized: popupHeaderEnterVRLocalized,
-                                                        descriptionLocalized: popupDescriptionEnterVRLocalized,
-                                                        leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
-                                                        rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
-                                                        checkboxLabelLocalized: popupCheckboxLabelEnterVRLocalized,
-                                                        infoTipTextLocalized: popupInfoTipEnterVRLocalized,
-                                                        actionLeft: null,
-                                                        checkboxDefaultValue: true, //sets checkbox to checked by default
-                                                        checkboxInteractable: false, //user cannot uncheck the checkbox
-                                                        actionRight: () =>
-                                                        {
-                                                            //since checkbox is not interactable, this will always be true
-                                                            bool onboardingChecked = PopupScreenManager.Instance.popupView.CheckboxValue;
+                popupView.ShowVrPopup(
+                    header: popupHeaderEnterVRLocalized,
+                    description: popupDescriptionEnterVRLocalized,
+                    leftText: popupLeftButtonTextEnterVRLocalized,
+                    infoText: popupInfoTipEnterVRLocalized,
+                    checkbox: popupCheckboxLabelEnterVRLocalized,
+                    onLeft: null,
+                    checkboxDefaultValue: true, //sets checkbox to checked by default
+                    checkboxInteractable: false, //user cannot uncheck the checkbox
+                    rightText: popupRightButtonTextEnterVRLocalized,
+                    onRight: () =>
+                    {
+                        //since checkbox is not interactable, this will always be true
+                        bool onboardingChecked = popupView.CheckboxValue;
 
-                                                            if (onboardingChecked)
-                                                            {
-                                                                if (user != null) user.Preferences.IsOnboardingCompleted = 1;
-                                                                DataManager.Instance.WriteCurrentUserPreferences();
-                                                                UnsubscribeFromEvents();
-                                                                ApplicationManager.SwitchToVROperation();
-                                                            }
-                                                        }
-                                                       );
+                        if (onboardingChecked)
+                        {
+                            if (user != null) user.Preferences.IsOnboardingCompleted = 1;
+                            DataManager.Instance.WriteCurrentUserPreferences();
+                            UnsubscribeFromEvents();
+                            ApplicationManager.SwitchToVROperation();
+                        }
+                    }
+                );
             }
             else if (onboardingCompleted == 1 || onboardingCompleted == 2)
             {
-                PopupScreenManager.Instance.ShowVrPopup(
-                                                        headerLocalized: popupHeaderEnterVRLocalized,
-                                                        descriptionLocalized: popupDescriptionEnterVRLocalized,
-                                                        leftButtonTextLocalized: popupLeftButtonTextEnterVRLocalized,
-                                                        rightButtonTextLocalized: popupRightButtonTextEnterVRLocalized,
-                                                        checkboxLabelLocalized: popupCheckboxLabelEnterVRLocalized,
-                                                        checkboxDefaultValue: false,
-                                                        checkboxInteractable: true,
-                                                        infoTipTextLocalized: popupInfoTipEnterVRLocalized,
-                                                        actionLeft: null,
-                                                        actionRight: () =>
-                                                        {
-                                                            bool onboardingChecked = PopupScreenManager.Instance.popupView.CheckboxValue;
+                popupView.ShowVrPopup(
+                    header: popupHeaderEnterVRLocalized,
+                    description: popupDescriptionEnterVRLocalized,
+                    leftText: popupLeftButtonTextEnterVRLocalized,
+                    infoText: popupInfoTipEnterVRLocalized,
+                    checkbox: popupCheckboxLabelEnterVRLocalized,
+                    onLeft: null,
+                    checkboxDefaultValue: false,
+                    checkboxInteractable: true,
+                    rightText: popupRightButtonTextEnterVRLocalized,
+                    onRight: () =>
+                    {
+                        bool onboardingChecked = popupView.CheckboxValue;
 
-                                                            if (onboardingChecked)
-                                                            {
-                                                                user.Preferences.IsOnboardingCompleted = 1;
-                                                            }
-                                                            else
-                                                            {
-                                                                user.Preferences.IsOnboardingCompleted = 2;
-                                                            }
+                        if (onboardingChecked)
+                        {
+                            user.Preferences.IsOnboardingCompleted = 1;
+                        }
+                        else
+                        {
+                            user.Preferences.IsOnboardingCompleted = 2;
+                        }
 
-                                                            DataManager.Instance.WriteCurrentUserPreferences();
-                                                            UnsubscribeFromEvents();
-                                                            ApplicationManager.SwitchToVROperation();
-                                                        }
-                                                       );
+                        DataManager.Instance.WriteCurrentUserPreferences();
+                        UnsubscribeFromEvents();
+                        ApplicationManager.SwitchToVROperation();
+                    }
+                );
             }
             else if(onboardingCompleted >= 10)
             {
-                PopupScreenManager.Instance.ShowVrPopup(
-                                                        headerLocalized: popupHeaderEnterVRLocalized,
-                                                        descriptionLocalized: popupDescriptionEnterVRLocalized,
-                                                        leftButtonTextLocalized:
-                                                        popupLeftButtonTextEnterVRLocalized,
-                                                        rightButtonTextLocalized:
-                                                        popupRightButtonTextEnterVRLocalized,
-                                                        checkboxLabelLocalized: popupCheckboxLabelContinueOnboardingLocalized,
-                                                        checkboxDefaultValue: true,
-                                                        checkboxInteractable: true,
-                                                        infoTipTextLocalized: popupInfoTipEnterVRLocalized,
-                                                        actionLeft: null,
-                                                        actionRight: () =>
-                                                        {
-                                                            bool onboardingChecked = PopupScreenManager.Instance.popupView.CheckboxValue;
-                                                                  
-                                                            if (!onboardingChecked)
-                                                            {
-                                                                if (user != null) user.Preferences.IsOnboardingCompleted = 2;
-                                                                DataManager.Instance.WriteCurrentUserPreferences();
-                                                                UnsubscribeFromEvents();
-                                                                ApplicationManager.SwitchToVROperation();
-                                                            }
-                                                            else
-                                                            {
-                                                                UnsubscribeFromEvents();
-                                                                ApplicationManager.SwitchToVROperation();
-                                                            }
-                                                        }
-                                                       );
+                if (user != null)
+                {
+                    user.Preferences.IsOnboardingCompleted = 2;
+                    DataManager.Instance.WriteCurrentUserPreferences();
+                }
+                popupView.ShowVrPopup(
+                    header: popupHeaderEnterVRLocalized,
+                    description: popupDescriptionEnterVRLocalized,
+                    leftText: popupLeftButtonTextEnterVRLocalized,
+                    infoText: popupInfoTipEnterVRLocalized,
+                    checkbox: popupCheckboxLabelEnterVRLocalized,
+                    onLeft: null,
+                    checkboxDefaultValue: false,
+                    checkboxInteractable: true,
+                    rightText: popupRightButtonTextEnterVRLocalized,
+                    onRight: () =>
+                    {
+                        bool onboardingChecked = popupView.CheckboxValue;
+
+                        if (onboardingChecked)
+                        {
+                            user.Preferences.IsOnboardingCompleted = 1;
+                        }
+                        else
+                        {
+                            user.Preferences.IsOnboardingCompleted = 2;
+                        }
+
+                        DataManager.Instance.WriteCurrentUserPreferences();
+                        UnsubscribeFromEvents();
+                        ApplicationManager.SwitchToVROperation();
+                    }
+                );
             }
         }
 
         private void Logout()
         {
-            PopupScreenManager.Instance.ShowStandardPopup(headerLocalized: popupHeaderLogOutLocalized,
-                                                          descriptionLocalized: popupDescriptionLogOutLocalized,
-                                                          leftButtonTextLocalized: popupLeftButtonTextLogOutLocalized,
-                                                          actionLeft: null,
-                                                          rightButtonTextLocalized: popupRightButtonTextLogOutLocalized,
-                                                          actionRight: ApplicationManager.SwitchToLoginRegister);
+            if (popupView == null)
+            {
+                ApplicationManager.SwitchToLoginRegister();
+                return;
+            }
+
+            popupView.ShowStandardPopup(
+                header: popupHeaderLogOutLocalized,
+                description: popupDescriptionLogOutLocalized,
+                leftText: popupLeftButtonTextLogOutLocalized,
+                onLeft: null,
+                rightText: popupRightButtonTextLogOutLocalized,
+                onRight: ApplicationManager.SwitchToLoginRegister);
         }
 
         private void QuitButtonClicked()

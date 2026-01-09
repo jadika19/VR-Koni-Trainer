@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="True">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" xmlns:popup="VR_Koni.UI.Common.Scripts.Popup" editor-extension-mode="True">
     
     <Style src="../../../../../Common/Styles/MainMenuViewsStyle.uss" />
     <Style src="../Styles/ExportSubView.uss" />
@@ -20,7 +20,7 @@
                             </ui:Label>
                         </ui:VisualElement>
                         <ui:VisualElement class="col col-6">
-                            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue">
+                            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue row-button">
                                 <Bindings>
                                     <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportButtonLabelText"/>
                                 </Bindings>
