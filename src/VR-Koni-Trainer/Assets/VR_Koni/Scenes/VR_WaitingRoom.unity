@@ -431,8 +431,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 691161379}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.35355344, y: -0.6123724, z: 0.35355344, w: 0.6123724}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.3535534, y: 0.61237246, z: -0.3535534, w: 0.61237246}
+  m_LocalPosition: {x: -0.45000002, y: 0.13, z: -0.006}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1640,13 +1640,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1789530561}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.3535534, y: 0.61237246, z: -0.3535534, w: 0.61237246}
+  m_LocalPosition: {x: -5.530939, y: -21.594973, z: 5.281185}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 525880613}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 60, y: 90, z: 0}
 --- !u!114 &1789530566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1668,6 +1668,8 @@ MonoBehaviour:
   obj2PosUniform: _ObjectTwoPos
   obj2RotUniform: _ObjectTwoRotQuat
   obj2WorldToBakeUniform: _WorldToBakeObj2
+  renderFlags: {x: 0, y: 1, z: 1}
+  renderFlagsUniform: _RenderFlags
 --- !u!135 &1789530567
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1964,7 +1966,7 @@ Transform:
   m_GameObject: {fileID: 1834367295}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2, y: 1, z: -1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -1984,14 +1986,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RayMarchHelper
   rayMarchMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
-  object1: {fileID: 0}
+  object1: {fileID: 691161380}
   obj1PosUniform: _ObjectOnePos
   obj1RotUniform: _ObjectOneRotQuat
   obj1WorldToBakeUniform: _WorldToBakeObj1
-  object2: {fileID: 0}
+  object2: {fileID: 1789530562}
   obj2PosUniform: _ObjectTwoPos
   obj2RotUniform: _ObjectTwoRotQuat
   obj2WorldToBakeUniform: _WorldToBakeObj2
+  renderFlags: {x: 0, y: 1, z: 1}
+  renderFlagsUniform: _RenderFlags
 --- !u!1001 &1993643587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2195,6 +2199,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2418451553600980929, guid: 71ff33c07a9cb1c45b13742c10560796,
         type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418451553600980929, guid: 71ff33c07a9cb1c45b13742c10560796,
+        type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: d5df29694d998c849a4db981624982af, type: 2}
@@ -2279,7 +2288,10 @@ PrefabInstance:
       value: Column
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6842388127791857660, guid: 71ff33c07a9cb1c45b13742c10560796, type: 3}
+    - {fileID: 5624925733371583524, guid: 71ff33c07a9cb1c45b13742c10560796, type: 3}
+    - {fileID: 513953647716254831, guid: 71ff33c07a9cb1c45b13742c10560796, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 71ff33c07a9cb1c45b13742c10560796, type: 3}

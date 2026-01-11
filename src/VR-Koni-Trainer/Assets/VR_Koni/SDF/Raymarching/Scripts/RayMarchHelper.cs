@@ -16,7 +16,11 @@ public class RayMarchHelper : MonoBehaviour
     [SerializeField] private Transform object2;
     [SerializeField] private string obj2PosUniform = "_ObjectTwoPos";
     [SerializeField] private string obj2RotUniform = "_ObjectTwoRotQuat";
-    [SerializeField] private string obj2WorldToBakeUniform = "_WorldToBakeObj2";
+
+    [Header("Render Selection")]
+    // x: use individual flags (0 = render both), y: render object 1, z: render object 2
+    [SerializeField] private Vector3 renderFlags = new Vector3(0f, 1f, 1f);
+    [SerializeField] private string renderFlagsUniform = "_RenderFlags";
 
     private Matrix4x4 bake1LocalToWorld;
     private bool bakeCaptured1;
@@ -63,6 +67,8 @@ public class RayMarchHelper : MonoBehaviour
                 object2.rotation.x, object2.rotation.y, object2.rotation.z, object2.rotation.w));
         }
 
+        rayMarchMaterial.SetVector(renderFlagsUniform, (Vector4)renderFlags);
+
         ApplyPatientTextureIfNeeded();
     }
 
@@ -75,4 +81,8 @@ public class RayMarchHelper : MonoBehaviour
             lastTex = tex;
         }
     }
+
+    public void RenderBoth() => renderFlags = new Vector3(0f, 1f, 1f);
+    public void RenderOnlyObject1() => renderFlags = new Vector3(1f, 1f, 0f);
+    public void RenderOnlyObject2() => renderFlags = new Vector3(1f, 0f, 1f);
 }

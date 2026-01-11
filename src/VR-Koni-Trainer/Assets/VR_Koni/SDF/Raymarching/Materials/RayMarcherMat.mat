@@ -56,6 +56,7 @@ Material:
     m_Colors:
     - _Albedo_1: {r: 0.34718758, g: 0.8867924, b: 0.43712178, a: 1}
     - _Albedo_2: {r: 0.45490196, g: 0.37254903, b: 0.6745098, a: 1}
+    - _RenderFlags: {r: 0, g: 1, b: 1, a: 0}
     - _Shininess: {r: 0, g: 0, b: 0, a: 6.14}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

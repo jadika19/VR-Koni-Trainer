@@ -21,6 +21,9 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
         private LocalizedString openViewerButtonLocalized;
         private LocalizedString switchObjectButtonLocalized;
 
+        private RayMarchHelper _rayMarchHelper;
+        private MeshRenderer _columnRenderer;
+
         public CutoutViewer()
         {
             SetupLocalization();
@@ -86,6 +89,24 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
             if (_donutTarget == null)
             {
                 _donutTarget = GameObject.Find("RayMarchingVolume/Donut")?.transform;
+            }
+
+            if (_rayMarchHelper == null)
+            {
+                GameObject go = GameObject.Find("RayMarchingVolume");
+                _rayMarchHelper = go?.GetComponent<RayMarchHelper>();
+                if (_rayMarchHelper == null)
+                    Debug.LogWarning("CutoutViewer: No RayMarchHelper found in scene.");
+                else
+                    _rayMarchHelper.RenderOnlyObject2();
+            }
+
+            GameObject column = GameObject.Find("Column");
+            if (column != null)
+            {
+                _columnRenderer = column.GetComponentInChildren<MeshRenderer>(true);
+                if (_columnRenderer != null)
+                    _columnRenderer.enabled = true;
             }
 
             if (fullscreenContainer == null)
@@ -183,6 +204,12 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
 
             Transform nextTarget = _showingDonut ? _donutTarget : _cutoutTarget;
 
+            if (_rayMarchHelper != null)
+            {
+                if (_showingDonut) _rayMarchHelper.RenderOnlyObject1();
+                else               _rayMarchHelper.RenderOnlyObject2();
+            }
+
             if (nextTarget == null)
             {
                 Debug.LogWarning("SwitchObject: target is null");
@@ -244,6 +271,12 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
             {
                 _sceneController.SetViewActive(false);
             }
+            if (_rayMarchHelper != null)
+            {
+                _rayMarchHelper.RenderBoth();
+            }
+            if (_columnRenderer != null)
+                    _columnRenderer.enabled = false;
         }
 
         [UxmlAttribute]
