@@ -83,23 +83,27 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
             
             if (_cutoutTarget == null)
             {
-                _cutoutTarget = GameObject.Find("CutoutParent/Cutout")?.transform;
+                _cutoutTarget = GameObject.Find("CutoutViewer/CutoutParent/Cutout")?.transform;
             }
 
             if (_donutTarget == null)
             {
-                _donutTarget = GameObject.Find("RayMarchingVolume/Donut")?.transform;
+                _donutTarget = GameObject.Find("CutoutViewer/RayMarchingVolume/Donut")?.transform;
             }
 
             if (_rayMarchHelper == null)
             {
-                GameObject go = GameObject.Find("RayMarchingVolume");
+                GameObject go = GameObject.Find("CutoutViewer/RayMarchingVolume");
                 _rayMarchHelper = go?.GetComponent<RayMarchHelper>();
                 if (_rayMarchHelper == null)
                     Debug.LogWarning("CutoutViewer: No RayMarchHelper found in scene.");
-                else
-                    _rayMarchHelper.RenderOnlyObject2();
             }
+
+            if (_rayMarchHelper != null)
+                _rayMarchHelper.RenderOnlyObject2();
+
+            _showingDonut = false;
+            _sceneController.SetTarget(_cutoutTarget, resetOrbit: true);
 
             GameObject column = GameObject.Find("Column");
             if (column != null)

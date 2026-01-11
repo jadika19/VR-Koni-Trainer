@@ -50,9 +50,9 @@ namespace VR_Koni
             OnGameStateChanged?.Invoke(newState);
         }
 
-        public void PostSurgery(List<SDFShapes.TransformData> recording, float volume)
+        public void PostSurgery(List<SDFShapes.TransformData> recording, float volume, Transform koniTransform)
         {
-            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria);
+            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria, koniTransform);
             if (!loseCriteria.Contains(FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
                 DataManager.Instance.WriteSurgery(surgery);
             if (loseCriteria.Count == 0)

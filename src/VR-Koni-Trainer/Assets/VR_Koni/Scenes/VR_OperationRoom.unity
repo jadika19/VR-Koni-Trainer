@@ -930,6 +930,7 @@ MonoBehaviour:
   _boundsColor: {r: 0.05724919, g: 1, b: 0, a: 0.11372549}
   _showBoundsWhenSelected: 1
   _alwaysShowBounds: 0
+  koniTransform: {fileID: 1267913122}
   sdfCompute: {fileID: 7200000, guid: b98d4a2ccf0d1554a905085b25f27172, type: 3}
   rayMarchingMaterial: {fileID: 2100000, guid: 15f51969ba4ae1a46b97c4dbeff8ec73, type: 2}
 --- !u!114 &309975334
@@ -1038,7 +1039,8 @@ MonoBehaviour:
   object2: {fileID: 1163637712}
   obj2PosUniform: _ObjectTwoPos
   obj2RotUniform: _ObjectTwoRotQuat
-  obj2WorldToBakeUniform: _WorldToBakeObj2
+  renderFlags: {x: 0, y: 1, z: 1}
+  renderFlagsUniform: _RenderFlags
 --- !u!1 &322956545 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3619261867773552231, guid: 7138dd309bec341489bb9b0217278824,
@@ -20734,7 +20736,8 @@ MonoBehaviour:
   object2: {fileID: 1163637712}
   obj2PosUniform: _ObjectTwoPos
   obj2RotUniform: _ObjectTwoRotQuat
-  obj2WorldToBakeUniform: _WorldToBakeObj2
+  renderFlags: {x: 0, y: 1, z: 1}
+  renderFlagsUniform: _RenderFlags
 --- !u!1 &1267960771
 GameObject:
   m_ObjectHideFlags: 0
