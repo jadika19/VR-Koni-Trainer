@@ -49,8 +49,12 @@ namespace VR_Koni.UserData
         public List<SDFShapes.TransformData> frameData = new();
         private List<FailureChecker.LoseCriteria> loseCriteria = new();
 
+        public Vector3 KoniPosition {get; private set;}
+        public Quaternion KoniRotation {get; private set;}
+        public Vector3 KoniScale {get; private set;}
+
         public const string SQL_SELECT_HEADER =
-            "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason";
+            "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason, koni_transform";
         
         /// <summary>
         /// Constructor used when writing a new Surgery to the DB
@@ -61,7 +65,7 @@ namespace VR_Koni.UserData
         /// <param name="slingOnTime">Time the sling was on in milliseconds</param>
         /// <param name="contactTime">Contact time in milliseconds</param>
         /// <param name="loseCriteria">List of failure criteria applicable for this surgery attempt</param>
-        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria) 
+        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria, Transform koniTransform = null) 
         {
             if (DataManager.Instance.CurrentUser != null)
                 Username = DataManager.Instance.CurrentUser.Username;
@@ -99,6 +103,10 @@ namespace VR_Koni.UserData
 
             SlingOnTimeInSeconds = slingOnTime / THOUSAND;
             ContactTimeInSeconds = contactTime / THOUSAND;
+
+            KoniPosition = koniTransform.position;
+            KoniRotation = koniTransform.rotation;
+            KoniScale = new Vector3(5, 5, 5);
         }
         
         //Constructor for SurgeryLoadFromDB
@@ -118,8 +126,12 @@ namespace VR_Koni.UserData
             SlingOnTimeInSeconds = result.GetFloat(6);
             VolumeInMM = result.GetFloat(7);
             frameData = ParseTransformData(result.GetString(8));
-            CultureInfo usCultureInfo = new CultureInfo("en-US");
             loseCriteria = FailureChecker.ParseLoseCriteria(result.GetString(9));
+
+            string[] parts = result.GetString(10).Split(';');
+            KoniPosition = ParseVector3(parts[0]);
+            KoniRotation = ParseQuaternion(parts[1]);
+            KoniScale = new Vector3(5, 5, 5);
         }
 
         /// <summary>
@@ -146,6 +158,11 @@ namespace VR_Koni.UserData
                 $"{x.depth.ToString(FLOAT_FORMAT, usCultureInfo)}," +
                 $"{x.mainDirectionCoordinate.ToString(FLOAT_FORMAT, usCultureInfo)}," + 
                 $"{x.velocity.ToString(FLOAT_FORMAT, usCultureInfo)}>"));
+
+            string serializedKoniTransform =
+                $"{KoniPosition.ToString(FLOAT_FORMAT, usCultureInfo)};"+
+                $"{KoniRotation.ToString(FLOAT_FORMAT, usCultureInfo)};"+
+                $"{KoniScale.ToString(FLOAT_FORMAT, usCultureInfo)}";
             
             Dictionary<string, object> parameters = new Dictionary<string, object>
             {
@@ -159,6 +176,7 @@ namespace VR_Koni.UserData
                 ["@data"] = serializedFrameData,
                 ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => ((int)c))),
                 ["@finding_id"] = DataManager.Instance.selectedPatient.ID,
+                ["@koni_transform"] = serializedKoniTransform,
             };
 
             return parameters;
@@ -173,10 +191,10 @@ namespace VR_Koni.UserData
             return @"
                     INSERT INTO surgery (
                         username, timestamp, max_depth, lletz, contact_time, sling_on_time,
-                        volume, data, failure_reason, finding_id
+                        volume, data, failure_reason, finding_id, koni_transform
                     ) VALUES (
                         @username, @timestamp, @max_depth, @lletz, @contact_time,
-                        @sling_on_time, @volume, @data, @failure_reason, @finding_id
+                        @sling_on_time, @volume, @data, @failure_reason, @finding_id, @koni_transform
                     );";
         }
         

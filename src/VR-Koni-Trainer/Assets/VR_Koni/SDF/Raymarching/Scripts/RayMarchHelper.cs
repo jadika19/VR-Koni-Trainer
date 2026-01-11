@@ -22,25 +22,11 @@ public class RayMarchHelper : MonoBehaviour
     [SerializeField] private Vector3 renderFlags = new Vector3(0f, 1f, 1f);
     [SerializeField] private string renderFlagsUniform = "_RenderFlags";
 
-    private Matrix4x4 bake1LocalToWorld;
-    private bool bakeCaptured1;
-    private bool bakeCaptured2;
-
     private Texture lastTex;
 
     private void Start()
     {
         ApplyPatientTextureIfNeeded();
-        CaptureBakeTransforms();
-    }
-
-    public void CaptureBakeTransforms()
-    {
-        if (object1 != null)
-        {
-            bake1LocalToWorld = object1.localToWorldMatrix;
-            bakeCaptured1 = true;
-        }
     }
 
     private void Update()
@@ -52,12 +38,6 @@ public class RayMarchHelper : MonoBehaviour
             rayMarchMaterial.SetVector(obj1PosUniform, object1.position);
             rayMarchMaterial.SetVector(obj1RotUniform, new Vector4(
                 object1.rotation.x, object1.rotation.y, object1.rotation.z, object1.rotation.w));
-
-            if (bakeCaptured1)
-            {
-                Matrix4x4 worldToBake1 = bake1LocalToWorld * object1.worldToLocalMatrix;
-                rayMarchMaterial.SetMatrix(obj1WorldToBakeUniform, worldToBake1);
-            }
         }
 
         if (object2 != null)

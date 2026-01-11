@@ -15,7 +15,7 @@ namespace VR_Koni.UserData
 {
     public class DataManager : MonoBehaviour
     {
-        public const int TARGET_DB_VERSION = 1;
+        public const int TARGET_DB_VERSION = 2;
 
         public static DataManager Instance { get; private set; }
 
@@ -187,6 +187,17 @@ namespace VR_Koni.UserData
                         cmd.ExecuteNonQuery();
 
                     }
+                    break;
+
+                case 2:
+                    using (IDbCommand cmd = con.CreateCommand())
+                        {
+                            cmd.CommandText = @"
+                                ALTER TABLE surgery
+                                ADD COLUMN koni_transform BLOB DEFAULT '0.7816359,0.79655,0.0;0.3535534,-0.6123724,0.3535534,0.6123724;5.0,5.0,5.0';
+                                ";
+                            cmd.ExecuteNonQuery();
+                        }
                     break;
 
                 default:

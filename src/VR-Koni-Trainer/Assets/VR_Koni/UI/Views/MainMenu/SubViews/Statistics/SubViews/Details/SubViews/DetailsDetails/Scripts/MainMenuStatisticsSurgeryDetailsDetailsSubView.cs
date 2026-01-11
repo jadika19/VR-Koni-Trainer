@@ -91,12 +91,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 Debug.LogError("RayMarchHelper or targetObject missing on RayMarchingVolume.");
                 return;
             }
-            
+                     
             generator.SetSDFDataRebased(
-                                        surgery.frameData,
-                                        slingShape,
-                                        helper.object1
-                                       );
+                surgery.frameData,
+                slingShape,
+                helper.object1,
+                surgery.KoniPosition,
+                surgery.KoniRotation,
+                surgery.KoniScale
+            );
         }
     }
 }

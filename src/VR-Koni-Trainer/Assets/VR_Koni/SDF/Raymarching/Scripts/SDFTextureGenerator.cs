@@ -15,6 +15,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private Color _boundsColor = new Color(0.2f, 0.8f, 0.2f, 0.5f);
         [SerializeField] private bool _showBoundsWhenSelected = true;
         [SerializeField] private bool _alwaysShowBounds = false;
+        [SerializeField] private Transform koniTransform;
         
         [Header("References")]
         public ComputeShader sdfCompute;
@@ -203,12 +204,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         }
 
         // public method to set the transform data and SDF shape from external script with reference to koni position used in operation room
-        public void SetSDFDataRebased(List<SDFShapes.TransformData> transformData, ISDFShape sdfShape, Transform origin)
+        public void SetSDFDataRebased(List<SDFShapes.TransformData> transformData, ISDFShape sdfShape, Transform origin, Vector3 refPos, Quaternion refRot, Vector3 refScale)
         {
-            //! IMPORTANT ... if you ever move the koni in the operation room, this solution will be completely f*cked ... to fix this, write the transform offset to DB as well
-            Vector3 refPos = new Vector3(0.7816359f, 0.79655f, 0f);
-            Quaternion refRot = new Quaternion(0.3535534f, -0.6123724f, 0.3535534f, 0.6123724f);
-            Vector3 refScale = new Vector3(5f, 5f, 5f);
+            // //! IMPORTANT ... if you ever move the koni in the operation room, this solution will be completely f*cked ... to fix this, write the transform offset to DB as well
+            // Vector3 refPos = new Vector3(0.7816359f, 0.79655f, 0f);
+            // Quaternion refRot = new Quaternion(0.3535534f, -0.6123724f, 0.3535534f, 0.6123724f);
+            // Vector3 refScale = new Vector3(5f, 5f, 5f);
 
             Matrix4x4 R = Matrix4x4.TRS(refPos, refRot, refScale);
             Matrix4x4 Rinv = R.inverse;
@@ -413,13 +414,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rayMarchingMaterial.SetVector("_SDFVolumeMin", _volumeMin);
                 rayMarchingMaterial.SetVector("_SDFVolumeMax", _volumeMax);
                 rayMarchingMaterial.SetFloat("_SDFVolumeEnabled", 1.0f);
+                rayMarchingMaterial.SetVector("_SDFCapturePos", koniTransform.transform.position);
+                rayMarchingMaterial.SetVector("_SDFCaptureRotQuat", QuaternionToVector4(koniTransform.transform.rotation));
                 
-                if (write) GameManager.Instance?.PostSurgery(_recordedFrames, completeVoxelVolume);
+                if (write) GameManager.Instance?.PostSurgery(_recordedFrames, completeVoxelVolume, koniTransform);
             }
             else
             {
                 Debug.LogWarning("Raymarching material reference is missing!");
             }
+        }
+        
+        Vector4 QuaternionToVector4(Quaternion q) {
+            return new Vector4(q.x, q.y, q.z, q.w);
         }
         
         private void CleanupBuffers()

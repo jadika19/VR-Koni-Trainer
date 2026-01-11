@@ -79,7 +79,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float4 _ObjectOneRotQuat;
                 float3 _ObjectTwoPos;
                 float4 _ObjectTwoRotQuat;
-                float4x4 _WorldToBakeObj1;
 
                 // Material properties
                 float4 _Albedo_1;
@@ -101,6 +100,9 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float _SDFVolumeEnabled = 0;
                 float3 _SDFVolumeMin;
                 float3 _SDFVolumeMax;
+
+                float3 _SDFCapturePos;      // ObjectOne's position when SDF was captured
+                float4 _SDFCaptureRotQuat;  // ObjectOne's rotation when SDF was captured
 
                 float3 _RenderFlags;
             CBUFFER_END
@@ -356,8 +358,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 slingOrigin = rotateWithQuaternion(slingOrigin, _ObjectTwoRotQuat);
 
                 #ifndef BOUNDING_SPHERE_OFF
-                // Note: Actual intersection testing is now done in rayMarch before the loop.
-                // These checks inside map() are kept for the specific material logic mixing
                 float dSphereDist = sdSphere(koniOrigin, BOUNDING_SPHERE_PARAMS);
                 float2 d = float2(dSphereDist, MAT_DEFAULT);
                 if (dSphereDist <= MIN_HIT_DISTANCE) {
@@ -373,35 +373,45 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 }
                 #else
                 float2 d = float2(sdKoniOptimized(koniOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_PRIMARY);
+                float2 d2 = float2(1e5, MAT_DEFAULT);
                 if (_SDFVolumeEnabled > 0.5f) {
-                    float2 d2 = float2(sdKoniOptimized(slingOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_SECONDARY);
+                    d2 = float2(sdKoniOptimized(slingOrigin, PRECOMPUTED_KONI_PARAMS), MAT_KONI_SECONDARY);
                 }
                 #endif
                 
                 // SDF volume operations
                 if (_SDFVolumeEnabled > 0.5f) {
-                    float3 pBake1 = mul(_WorldToBakeObj1, float4(p, 1.0)).xyz;
                     #ifndef BOUNDING_SPHERE_OFF
                     if (dSphereDist <= MIN_HIT_DISTANCE) {
-                        float sdfValue = sampleSDFVolumeAnywhere(pBake1);
+                        // Transform current world point to ObjectOne's local space
+                        float3 localPoint = rotateWithQuaternion(p - _ObjectOnePos, _ObjectOneRotQuat);
+                        // Transform back to world space using the CAPTURE transform (where SDF was recorded)
+                        float3 sdfSamplePoint = rotateWithQuaternion(localPoint, getInverseRotation(_SDFCaptureRotQuat)) + _SDFCapturePos;
+                        float sdfValue = sampleSDFVolumeAnywhere(sdfSamplePoint);
                         d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
                     }
                     
                     if (d2SphereDist <= MIN_HIT_DISTANCE) {
+                        // Transform to ObjectTwo's local space
                         float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
-                        float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
-                        float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
-                        float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
+                        // Transform to capture space
+                        float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_SDFCaptureRotQuat)) + _SDFCapturePos;
+                        float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPoint);
                         d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
                     }
                     #else
-                    float sdfValue = sampleSDFVolumeAnywhere(pBake1);
+                    // Transform current world point to ObjectOne's local space
+                    float3 localPoint = rotateWithQuaternion(p - _ObjectOnePos, _ObjectOneRotQuat);
+                    // Transform back to world space using the CAPTURE transform
+                    float3 sdfSamplePoint = rotateWithQuaternion(localPoint, getInverseRotation(_SDFCaptureRotQuat)) + _SDFCapturePos;
+                    float sdfValue = sampleSDFVolumeAnywhere(sdfSamplePoint);
                     d = opDifference(float2(sdfValue, MAT_CUT_PRIMARY), d);
                     
-                    float3 localPoint = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
-                    float3 transformedPoint = rotateWithQuaternion(localPoint, getInverseRotation(_ObjectOneRotQuat)) + _ObjectOnePos;
-                    float3 transformedPointBake = mul(_WorldToBakeObj1, float4(transformedPoint, 1.0)).xyz;
-                    float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPointBake);
+                    // Transform to ObjectTwo's local space
+                    float3 localPoint2 = rotateWithQuaternion(p - _ObjectTwoPos, _ObjectTwoRotQuat);
+                    // Transform to capture space
+                    float3 transformedPoint = rotateWithQuaternion(localPoint2, getInverseRotation(_SDFCaptureRotQuat)) + _SDFCapturePos;
+                    float transformedSdfValue = sampleSDFVolumeAnywhere(transformedPoint);
                     d2 = opIntersection(float2(transformedSdfValue, MAT_CUT_SECONDARY), d2);
                     #endif
                 }
@@ -429,19 +439,19 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         counter++;
                     }
 
-                    for (uint i = 0; i < _DebugShapeTypeIDsAmount[SHAPE_TYPE_BOX]; i++) {
+                    for (uint j = 0; j < _DebugShapeTypeIDsAmount[SHAPE_TYPE_BOX]; j++) {
                         float3 pos = p - _DebugPositions[counter];
                         pos = rotateWithQuaternion(pos, _DebugRotations[counter]);
-                        float dist = sdBox(pos, _DebugBoxParams[i]);
+                        float dist = sdBox(pos, _DebugBoxParams[j]);
                         float matID = _DebugMatIDs[counter];
                         d = opUnion(float2(dist, matID), d);
                         counter++;
                     }
 
-                    for (uint i = 0; i < _DebugShapeTypeIDsAmount[SHAPE_TYPE_SLING]; i++) {
+                    for (uint k = 0; k < _DebugShapeTypeIDsAmount[SHAPE_TYPE_SLING]; k++) {
                         float3 pos = p - _DebugPositions[counter];
                         pos = rotateWithQuaternion(pos, _DebugRotations[counter]);
-                        float dist = sdSling(pos, _DebugSlingParams[i]);
+                        float dist = sdSling(pos, _DebugSlingParams[k]);
                         float matID = _DebugMatIDs[counter];
                         d = opUnion(float2(dist, matID), d);
                         counter++;
