@@ -48,6 +48,9 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
 
             if (images == null) return;
             
+            // Clear old images, if any were already added previously so we don't duplicate them
+            if (images.Count > 0) imageContainer.Clear();
+            
             foreach (KeyValuePair<string, Texture2D> image in images)
             {
                 AddGalleryImage(image.Value, image.Key);
