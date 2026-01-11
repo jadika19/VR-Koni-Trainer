@@ -31,6 +31,12 @@ namespace VR_Koni.Misc
                 }
             }
             
+            if (xrDisplaySubsystem == null)
+            {
+                enabled = false;
+                return;
+            }
+            
             xrDisplaySubsystem.foveatedRenderingFlags = XRDisplaySubsystem.FoveatedRenderingFlags.GazeAllowed;
             SetFRLevel();
         }
