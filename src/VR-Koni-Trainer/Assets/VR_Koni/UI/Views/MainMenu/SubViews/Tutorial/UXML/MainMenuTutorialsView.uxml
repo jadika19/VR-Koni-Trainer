@@ -1,25 +1,66 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements"
-         xmlns:uie="UnityEditor.UIElements"
-         xmlns:localize="UnityEngine.Localization"
-         editor-extension-mode="False">
-    
-    <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
-    <Style src="../../../../../Common/Styles/Components/Tab.uss" />
-    <Style src="../Styles/TutorialView.uss" />
-    
-    <ui:VisualElement name="Content" class="bottom-container">
-        <ui:ScrollView>
-            <ui:Label name="TutorialTitle"
-                      class="sub-title"
-                      text="TutorialTitlePlaceholder" />
-            
-            <ui:Label name="TutorialDescription"
-                      class="text long-text"
-                      text="TutorialDescriptionPlaceholder" />
-            
-            <ui:Label name="TutorialLinkLabel"
-                      class="text long-text"
-                      text="TutorialLinkPlaceholder" />
-        </ui:ScrollView>
-    </ui:VisualElement>
-</ui:UXML>
+
+    <ui:UXML xmlns:ui="UnityEngine.UIElements"
+             xmlns:localize="UnityEngine.Localization">
+
+        <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+        <Style src="../../../../../Common/Styles/Components/Tab.uss" />
+        <Style src="../Styles/TutorialView.uss" />
+
+        <ui:VisualElement name="Content" class="bottom-container">
+            <ui:ScrollView class="tutorial-scroll">
+                
+                <ui:VisualElement name="Content" class="main-container">
+                    <ui:Label name="MainTitle"
+                              class="main-title" />
+
+                    <ui:Label name="MainDescription"
+                              class="text-wrap" />
+
+
+                    <ui:Label name="TutorialTitle"
+                              class="tutorial-title"/>
+
+                    <ui:Label name="IntroText"
+                              class="tutorial-text"/>
+
+                    <ui:Label name="SetupLink"
+                              class="tutorial-link"/>
+                    
+
+                    <ui:Label name="HardwareText"
+                              class="tutorial-text"/>
+
+                    <ui:Label name="HardwareLink"
+                              class="tutorial-link"/>
+                    
+                    <ui:Label name="FitGuideText"
+                              class="tutorial-text"/>
+                    
+                    <ui:Label name="FitGuideLink"
+                              class="tutorial-link"/>
+
+                    <ui:Label name="FurtherTitle"
+                              class="tutorial-section-title"/>
+
+                    <ui:Label name="FurtherText"
+                              class="tutorial-text"/>
+                    
+                    <ui:Label name="LabLink"
+                              class="tutorial-link"/>
+                    
+                    <ui:Label name="LabLink2"
+                              class="tutorial-link"/>
+                    
+                    <ui:Label name="HalfLifeLink"
+                              class="tutorial-link"/>
+                    
+                    <ui:Label name="CommunityLink"
+                              class="tutorial-link"/>
+                    
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+    </ui:UXML>
+
+
+

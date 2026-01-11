@@ -840,23 +840,6 @@ MonoBehaviour:
       with movement and interaction in VR.
     m_Metadata:
       m_Items: []
-  - m_Id: 138981402948341760
-    m_Localized: "<b>Setting up and using the headset</b><br>\r\nFor the initial
-      setup of your Valve Index and SteamVR, refer to Valve\u2019s official guide:<br>\r\n<a
-      href=\"https://help.steampowered.com/en/faqs/view/7F7D-77FB-8CAA-4329\"><color=#4EA3FF>Official
-      SteamVR Valve Index setup guide</color></a><br><br>\r\nA step-by-step overview
-      of the hardware and connections is available here:<br>\r\n<a href=\"https://steamcdn-a.akamaihd.net/steam/apps/1059530/manuals/KitQSG_EN.pdf\"><color=#4EA3FF>Valve
-      Index Quick Start Guide (PDF)</color></a><br><br>\r\nFor information on optimal
-      fit, comfort, and headset adjustment, see:<br>\r\n<a href=\"https://help.steampowered.com/en/faqs/view/699A-ECD2-F839-760C\"><color=#4EA3FF>Valve
-      Index Fit Guide</color></a><br><br>\r\n<b>Further resources & getting started
-      in VR</b><br>\r\nIf you want to try out VR or test your setup, these titles
-      are a good starting point:<br>\r\n\u2022 <a href=\"https://store.steampowered.com/app/450390/The_Lab/\"><color=#4EA3FF>Steam
-      \u2013 The Lab (free VR demo)</color></a><br>\r\n\u2022 <a href=\"https://store.steampowered.com/app/546560/HalfLife_Alyx/\"><color=#4EA3FF>Steam
-      \u2013 Half-Life: Alyx (full premium VR experience)</color></a><br>\r\n\u2022
-      <a href=\"https://youtu.be/-O3eRKa3kCU\"><color=#4EA3FF>Community video on
-      Valve Index setup and fit</color></a>\r\n"
-    m_Metadata:
-      m_Items: []
   - m_Id: 138981470296281088
     m_Localized: "Meta Quest \u2013 Setup and Getting Started\r\n"
     m_Metadata:
@@ -869,19 +852,8 @@ MonoBehaviour:
       comfort options in VR.
     m_Metadata:
       m_Items: []
-  - m_Id: 138981607445827584
-    m_Localized: "<b>Setting up and using the headset</b><br>\r\nFor the initial
-      setup of your Meta Quest, you can follow the official setup video here:<br>\r\n<a
-      href=\"https://youtu.be/wPQQ6vHlIN0\"><color=#4EA3FF>Official Meta Quest setup
-      video</color></a><br><br>\r\nFor detailed help on setup, account options, and
-      basic features, see:<br>\r\n<a href=\"https://www.meta.com/de-de/help/quest/10004693912934783/\"><color=#4EA3FF>Meta
-      Quest help \u2013 setup & basics</color></a><br><br>\r\n<b>Further content
-      & getting started in VR</b><br>\r\nIf you would like to explore VR and get
-      used to the controls, these experiences are a good starting point:<br>\r\n\u2022
-      <a href=\"https://www.meta.com/de-de/experiences/first-encounters/6236169136472090/\"><color=#4EA3FF>Meta
-      Quest \u2013 First Encounters (free mixed-reality onboarding)</color></a><br>\r\n\u2022
-      <a href=\"https://store.steampowered.com/app/450390/The_Lab/\"><color=#4EA3FF>Steam
-      \u2013 The Lab (free VR demo, e.g. via Quest Link / Air Link)</color></a>\r\n"
+  - m_Id: 141808528161497088
+    m_Localized: Setting up and using the headset
     m_Metadata:
       m_Items: []
   - m_Id: 138981680107950080
@@ -894,20 +866,6 @@ MonoBehaviour:
       for the initial setup, key basic settings and a few recommended experiences
       that make it easy to get familiar with the controllers, core interactions and
       comfort options in VR.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138981785015881728
-    m_Localized: "<b>Setting up and using the headset</b><br>\nFor the initial setup
-      of your Meta Quest, you can follow the official setup video here:<br>\n<a href=\"https://youtu.be/wPQQ6vHlIN0\"><color=#4EA3FF>Official
-      Meta Quest setup video</color></a><br><br>\nFor detailed help on setup, account
-      options, and basic features, see:<br>\n<a href=\"https://www.meta.com/de-de/help/quest/10004693912934783/\"><color=#4EA3FF>Meta
-      Quest help \u2013 setup & basics</color></a><br><br>\n<b>Further content &
-      getting started in VR</b><br>\nIf you would like to explore VR and get used
-      to the controls, these experiences are a good starting point:<br>\n\u2022 <a
-      href=\"https://www.meta.com/de-de/experiences/first-encounters/6236169136472090/\"><color=#4EA3FF>Meta
-      Quest \u2013 First Encounters (free mixed-reality onboarding)</color></a><br>\n\u2022
-      <a href=\"https://store.steampowered.com/app/450390/The_Lab/\"><color=#4EA3FF>Steam
-      \u2013 The Lab (free VR demo, e.g. via Quest Link / Air Link)</color></a>\n"
     m_Metadata:
       m_Items: []
   - m_Id: 138981851839533056
@@ -1002,6 +960,188 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 140404442892283904
     m_Localized: Switch Cutout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804189497942016
+    m_Localized: Setting up and using the headset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804470856048640
+    m_Localized: "For the initial setup of your Valve Index and SteamVR, refer to
+      Valve\u2019s official guide:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804588988620800
+    m_Localized: Official SteamVR Valve Index setup guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804745855590400
+    m_Localized: https://help.steampowered.com/en/faqs/view/7F7D-77FB-8CAA-4329
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804835445923840
+    m_Localized: 'A step-by-step overview of the hardware and connections is available
+      here:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805175419428864
+    m_Localized: Valve Index Quick Start Guide (PDF)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805406982758400
+    m_Localized: https://steamcdn-a.akamaihd.net/steam/apps/1059530/manuals/KitQSG_EN.pdf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805493276368896
+    m_Localized: Further resources & getting started in VR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805580677275648
+    m_Localized: 'If you want to try out VR or test your setup, these titles are
+      a good starting point:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805659328864256
+    m_Localized: "Steam \u2013 The Lab (free VR demo)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805818808885248
+    m_Localized: https://store.steampowered.com/app/450390/The_Lab/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141808847746490368
+    m_Localized: 'For the initial setup of your Meta Quest, you can follow the official
+      setup video here:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809198176395264
+    m_Localized: Official Meta Quest setup video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809286340665344
+    m_Localized: https://youtu.be/wPQQ6vHlIN0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809350500933632
+    m_Localized: 'For detailed help on setup, account options, and basic features,
+      see:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809459720609792
+    m_Localized: "Meta Quest help \u2013 setup & basics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809568722182144
+    m_Localized: https://www.meta.com/de-de/help/quest/10004693912934783/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809659273011200
+    m_Localized: Further content & getting started in VR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809755133829120
+    m_Localized: 'If you would like to explore VR and get used to the controls, these
+      experiences are a good starting point:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809802458161152
+    m_Localized: First Encounters (free mixed-reality onboarding)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809933878288384
+    m_Localized: https://www.meta.com/de-de/experiences/first-encounters/6236169136472090/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141810074500718592
+    m_Localized: "Steam \u2013 The Lab (free VR demo, e.g. via Quest Link / Air Link)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141810177399578624
+    m_Localized: https://store.steampowered.com/app/450390/The_Lab/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141826197531123712
+    m_Localized: Setting up and using the headset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141826541354999808
+    m_Localized: 'For the initial setup of your Oculus, you can follow the official
+      setup video here:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141826792077910016
+    m_Localized: Official Oculus setup video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827191979630592
+    m_Localized: https://youtu.be/wPQQ6vHlIN0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827430862020608
+    m_Localized: 'For detailed help on setup, account options, and basic features,
+      see:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827696831225856
+    m_Localized: "Meta Quest help \u2013 setup & basics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827804826165248
+    m_Localized: https://www.meta.com/de-de/help/quest/10004693912934783/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827933318668288
+    m_Localized: Further content & getting started in VR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828060146032640
+    m_Localized: 'If you would like to explore VR and get used to the controls, these
+      experiences are a good starting point:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828220443942912
+    m_Localized: First Encounters (free mixed-reality onboarding)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828589072932864
+    m_Localized: https://www.meta.com/de-de/experiences/first-encounters/6236169136472090/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828675643367424
+    m_Localized: "Steam \u2013 The Lab (free VR demo, e.g. via Quest Link / Air Link)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828823257702400
+    m_Localized: https://store.steampowered.com/app/450390/The_Lab/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141836431221841920
+    m_Localized: "Steam \u2013 Half-Life: Alyx (full premium VR experience)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141836675586187264
+    m_Localized: https://store.steampowered.com/app/546560/HalfLife_Alyx/
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141841552487997440
+    m_Localized: Community video on Valve Index setup and fit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141841961793347584
+    m_Localized: https://youtu.be/-O3eRKa3kCU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141860728409677824
+    m_Localized: Valve Index Fit Guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141860740153729024
+    m_Localized: https://help.steampowered.com/en/faqs/view/699A-ECD2-F839-760C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141861654717521920
+    m_Localized: 'For information on optimal fit, comfort, and headset adjustment,
+      see:'
     m_Metadata:
       m_Items: []
   references:
