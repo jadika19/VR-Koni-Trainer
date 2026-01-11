@@ -19,13 +19,13 @@ namespace VR_Koni
         [SerializeField] private float minDistance = 0.02f;
         [SerializeField] private float maxDistance = 0.1f;
         
-        private float rotX = 0f;
-        private float rotY = 90f;
+        private float rotX = -90f;
+        private float rotY = 30f;
         private float distance = 0.08f;
-        private const float ROT_X_DONUT = 90f;
-        private const float ROT_Y_DONUT = 0f;
-        private const float ROT_X_CUTOUT = 0f;
-        private const float ROT_Y_CUTOUT = 90f;
+        private const float ROT_X_DONUT = -90f;
+        private const float ROT_Y_DONUT = 30f;
+        private const float ROT_X_CUTOUT = -90f;
+        private const float ROT_Y_CUTOUT = 30f;
 
         private void Start()
         {

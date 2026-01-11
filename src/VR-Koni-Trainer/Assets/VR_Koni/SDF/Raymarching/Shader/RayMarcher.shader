@@ -16,6 +16,8 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
         _MetallicGlossMap("Metallic (R) + Smoothness (A)", 2D) = "white" {}
         _CutTex("Cut Albedo (RGB)", 2D) = "white" {}
         _TriplanarBlend("Blend Sharpness", Float) = 1
+
+        _RenderFlags("Render Flags (useIndividual, obj1, obj2)", Vector) = (0, 1, 1, 0)
         
         // Space Warp
         [HideInInspector] _XRMotionVectorsPass("_XRMotionVectorsPass", Float) = 1.0
@@ -99,6 +101,8 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float _SDFVolumeEnabled = 0;
                 float3 _SDFVolumeMin;
                 float3 _SDFVolumeMax;
+
+                float3 _RenderFlags;
             CBUFFER_END
 
             // Texture declarations
@@ -404,7 +408,11 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
 
                 if (_SDFVolumeEnabled > 0.5f)
                 {
-                    d = opUnion(d, d2);
+                    d = (_RenderFlags.x < 0.5)
+                        ? opUnion(d, d2)
+                        : (_RenderFlags.y > 0.5)
+                            ? d
+                            : d2;
                 }
                 
                 #if defined(SHADER_API_D3D11)
