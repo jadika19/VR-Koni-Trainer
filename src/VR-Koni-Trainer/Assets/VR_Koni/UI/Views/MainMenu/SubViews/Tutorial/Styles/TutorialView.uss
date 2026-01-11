@@ -1,12 +1,55 @@
-.nav-bar {
+.main-container{
     display: flex;
     flex-direction: row;
+    overflow: hidden;
+    width: 100%;
+    flex-wrap: wrap;
 }
 
-.long-text {
-    white-space: normal;
+.main-title {
+    font-size: 26px;
+    unity-font-style: bold;
+    margin-bottom: var(--space-m);
 }
+
+.unity-label{
+    width: 100%;
+}
+
+.intro-text {
+    opacity: 0.85;
+    margin-bottom: var(--space-m);
+}
+
+.text-wrap{
+    white-space: revert-layer;
+}
+
 
 .bottom-container {
     max-height: 720px;
+}
+
+.tutorial-title {
+    font-size: var(--font-size-xl);
+    unity-font-style: bold;
+    margin-bottom: var(--space-m);
+}
+
+.tutorial-section-title {
+    margin-top: 16px;
+    font-size: var(--font-size-xl);
+    unity-font-style: bold;
+}
+
+.tutorial-text {
+    white-space: normal;
+    margin-bottom: var(--space-m);
+}
+
+.tutorial-link {
+    color: #4EA3FF;
+    text-decoration-line: underline;
+    margin-bottom: 10px;
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
