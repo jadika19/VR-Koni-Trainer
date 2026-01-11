@@ -29,6 +29,7 @@ namespace VR_Koni.OperationRoom
         
         // Private Fields
         private IXRSelectInteractor interactor;
+        private bool shouldPlayWarning = true;
 
         #region Haptic Feedback
         
@@ -62,6 +63,8 @@ namespace VR_Koni.OperationRoom
                 grabInteractable.selectEntered.AddListener(OnSelectEntered);
                 grabInteractable.selectExited.AddListener(OnSelectExited);
             }
+            
+            GameManager.Instance.OnGameStateChanged += OnGameStateChanged;
         }
 
         private void OnDisable()
@@ -73,6 +76,9 @@ namespace VR_Koni.OperationRoom
                 grabInteractable.selectEntered.RemoveListener(OnSelectEntered);
                 grabInteractable.selectExited.RemoveListener(OnSelectExited);
             }
+            
+            if (GameManager.Instance != null)
+                GameManager.Instance.OnGameStateChanged -= OnGameStateChanged;
         }
 
         private void OnSelectEntered(SelectEnterEventArgs args)
@@ -103,15 +109,35 @@ namespace VR_Koni.OperationRoom
             }
         }
         
+        private void OnGameStateChanged(GameManager.GameState newState)
+        {
+            if (newState is GameManager.GameState.OperationDone or GameManager.GameState.OperationFailed
+                                                                or GameManager.GameState.OperationFailedWithCutout)
+            {
+                shouldPlayWarning = false;
+                StopAllSounds();
+            }
+                
+        }
+
+        private void StopAllSounds()
+        {
+            ttsAttentionSoundDe?.Stop();
+            ttsAttentionSoundEn?.Stop();
+        }
+
         private void PlaySound()
         {
             if(ttsAttentionSoundDe.isPlaying || ttsAttentionSoundEn.isPlaying)
                 return;
             
-            if(LocalizationUtility.GetLocaleCode() == "de")
-                ttsAttentionSoundDe.Play();
-            else
-                ttsAttentionSoundEn.Play();
+            if (shouldPlayWarning)
+            {
+                if(LocalizationUtility.GetLocaleCode() == "de")
+                    ttsAttentionSoundDe.Play();
+                else
+                    ttsAttentionSoundEn.Play();
+            }
         }
         
         #endregion
