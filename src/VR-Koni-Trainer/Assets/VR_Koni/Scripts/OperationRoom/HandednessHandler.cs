@@ -15,6 +15,7 @@ namespace VR_Koni.OperationRoom
         [SerializeField] private bool scaleMirror = true;
         [SerializeField] private bool rotateMirror = false;
         [SerializeField] private string mirrorGameObjectName = "Room";
+        [SerializeField] private bool flip = false;
         private bool isLeftHanded = false;
         
         /// <summary>
@@ -50,31 +51,51 @@ namespace VR_Koni.OperationRoom
             isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
 
             if (!isLeftHanded) return;
-            
-            if (gameObjektTransform == null)
+
+            if (flip)
             {
-                Debug.LogError("No game object transform is set");
-                return;
+                Vector3 position = transform.position;
+                position.z *= -1;
+                transform.position = position;
             }
+            else
+            {   
+                if (gameObjektTransform == null)
+                {
+                    Debug.LogError("No game object transform is set");
+                    return;
+                }
 
-            // Calculate the middlepoint of the z-axis of the gameobject
-            Bounds bounds = CalculateBounds(gameObjektTransform);
-            float centerZ = bounds.center.z;
+                // Calculate the middlepoint of the z-axis of the gameobject
+                Bounds bounds = CalculateBounds(gameObjektTransform);
+                float centerZ = bounds.center.z;
 
-            // current position
-            Vector3 pos = transform.position;
+                // current position
+                Vector3 pos = transform.position;
 
-            // mirror on z-axis
-            float distanceToCenterZ = pos.z - centerZ;
-            pos.z = centerZ - distanceToCenterZ;
+                // mirror on z-axis
+                float distanceToCenterZ = pos.z - centerZ;
 
-            transform.position = pos;
+                pos.z = centerZ - distanceToCenterZ;
+ 
+
+                transform.position = pos;
+            }
             
             if(rotateMirror)
             {
-                Vector3 forward = transform.forward;
-                forward.z *= -1;
-                transform.rotation = Quaternion.LookRotation(forward, transform.up);
+                if (flip)
+                {
+                    Vector3 rotation = transform.rotation.eulerAngles;
+                    rotation.y = -rotation.y;
+                    transform.rotation = Quaternion.Euler(rotation);
+                }
+                else
+                {
+                    Vector3 forward = transform.forward;
+                    forward.z *= -1;
+                    transform.rotation = Quaternion.LookRotation(forward, transform.up);
+                }
             }
             
             if(scaleMirror){            // mirror scale on z-axis
