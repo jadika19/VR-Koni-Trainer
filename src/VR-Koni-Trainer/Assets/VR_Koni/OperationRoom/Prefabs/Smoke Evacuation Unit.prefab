@@ -1,0 +1,710 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &585009484730827026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 566867796608940601}
+  - component: {fileID: 1254274284754612481}
+  m_Layer: 0
+  m_Name: Evacuation Unit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &566867796608940601
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585009484730827026}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.25870106, z: 0, w: 0.96595746}
+  m_LocalPosition: {x: 1.1360004, y: 0, z: 0.93100035}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3902839824727703437}
+  - {fileID: 1003254222961273361}
+  m_Father: {fileID: 4208401584529921566}
+  m_LocalEulerAnglesHint: {x: 0, y: -29.986, z: 0}
+--- !u!114 &1254274284754612481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585009484730827026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d271d1eacd6b3f408288bd4ebde9859, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.HandednessHandler
+  scaleMirror: 0
+  rotateMirror: 1
+  mirrorGameObjectName: Smoke Evacuation Unit
+  flip: 1
+--- !u!1 &1498201454586335767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4165757664432522012}
+  - component: {fileID: 1271668355939492008}
+  - component: {fileID: 1666138196203792960}
+  - component: {fileID: 2056017868918175682}
+  - component: {fileID: 2681296160929625002}
+  - component: {fileID: 2776899503038378838}
+  - component: {fileID: 3257588870411479230}
+  m_Layer: 0
+  m_Name: Hose
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4165757664432522012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.000000014901161, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.0533003, y: 0, z: 0.6795001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4208401584529921566}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1271668355939492008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: -0.26883942
+        y: 0.1845
+        z: 0.048706472
+      TangentIn:
+        x: 0
+        y: 0
+        z: -0.066626504
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.066626504
+      Rotation:
+        value:
+          x: -0.09577562
+          y: 0.85966074
+          z: 0.009607839
+          w: -0.5017152
+    - Position:
+        x: -0.29338944
+        y: 0.40859994
+        z: -0.2319836
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.10780921
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.122189574
+      Rotation:
+        value:
+          x: 0.57791716
+          y: -0.6697658
+          z: -0.13684319
+          w: -0.44575718
+    - Position:
+        x: 0.08141053
+        y: 0.66699994
+        z: -0.31338358
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.113825515
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.09739115
+      Rotation:
+        value:
+          x: 0.72757447
+          y: -0.49141368
+          z: -0.08429534
+          w: -0.4712136
+    - Position:
+        x: -0.008389473
+        y: 0.89449996
+        z: -0.54748356
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.08915101
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.07015812
+      Rotation:
+        value:
+          x: 0.8781496
+          y: -0.32696658
+          z: -0.34353805
+          w: -0.06267148
+    - Position:
+        x: -0.16428941
+        y: 0.8794999
+        z: -0.68688357
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.061267465
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.055871908
+      Rotation:
+        value:
+          x: 0.74557203
+          y: -0.34123203
+          z: -0.5387823
+          w: 0.19338231
+    - Position:
+        x: -0.33440024
+        y: 0.9174
+        z: -0.68140006
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.028281726
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.015155865
+      Rotation:
+        value:
+          x: 0.5887688
+          y: -0.35826686
+          z: -0.31103614
+          w: 0.65441024
+    - Position:
+        x: -0.34387046
+        y: 0.8682666
+        z: -0.6794836
+      TangentIn:
+        x: 0
+        y: 0
+        z: -0.0129834665
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.0129834665
+      Rotation:
+        value:
+          x: 0.7102915
+          y: -0.011083836
+          z: 0.00724973
+          w: 0.70378315
+    m_MetaData:
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
+--- !u!33 &1666138196203792960
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  m_Mesh: {fileID: 0}
+--- !u!23 &2056017868918175682
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 16fc75bfea0d6884ea4213b1cb6dbee6, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2681296160929625002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24ef076d240d02541a19688423d7bcff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.HoseController
+  splineContainer: {fileID: 1271668355939492008}
+  startAnchor: {fileID: 3902839824727703437}
+  endAnchor: {fileID: 4773686951750953884}
+  hoseRenderer: {fileID: 2056017868918175682}
+  autoDistributeWeights: 0
+  knotWeights:
+  - 0
+  - 0.2
+  - 0.8
+  - 0.8
+  - 0.8
+  - 1
+  - 1
+  jiggleDecay: 2
+  maxJiggle: 0.08
+--- !u!114 &2776899503038378838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 222dc08d484f16869bdd89edd9d368fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineExtrude
+  m_Container: {fileID: 1271668355939492008}
+  m_TargetMesh: {fileID: 0}
+  m_RebuildOnSplineChange: 1
+  m_RebuildFrequency: 30
+  m_UpdateColliders: 1
+  m_Sides: 8
+  m_SegmentsPerUnit: 64
+  m_Capped: 0
+  m_Radius: 0.0045
+  m_Range: {x: 0, y: 1}
+  m_FlipNormals: 0
+  m_Shape:
+    rid: 7706932484155375823
+  references:
+    version: 2
+    RefIds:
+    - rid: 7706932484155375823
+      type: {class: Circle, ns: UnityEngine.Splines.ExtrusionShapes, asm: Unity.Splines}
+      data:
+        m_Sides: 6
+--- !u!114 &3257588870411479230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498201454586335767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 614ad32ac49bcce4c855d1f2d6f22a5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.HandednessHandlerSpline
+--- !u!1 &2268763007233508949
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4773686951750953884}
+  m_Layer: 0
+  m_Name: SpeculumHoseAttachment
+  m_TagString: Patient
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4773686951750953884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2268763007233508949}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.7097, y: 0.86802, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4208401584529921566}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7466925028904470905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3902839824727703437}
+  m_Layer: 0
+  m_Name: EvacuationUnitHoseAttachment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3902839824727703437
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7466925028904470905}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.4042, y: 0.18273, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 566867796608940601}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8961974346250166902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4208401584529921566}
+  m_Layer: 0
+  m_Name: Smoke Evacuation Unit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4208401584529921566
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8961974346250166902}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.50010586, z: 0, w: 0.86596435}
+  m_LocalPosition: {x: 1.136, y: 0, z: 0.931}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4165757664432522012}
+  - {fileID: 4773686951750953884}
+  - {fileID: 566867796608940601}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 60.014, z: 0}
+--- !u!1001 &749566879528979962
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 566867796608940601}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      propertyPath: m_Name
+      value: Smoke_Evacuation_Unit
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5886911740275371594}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6092021758374517189}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 97649cfc14ee75a428411e85e6259036,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7111884187521178654}
+  m_SourcePrefab: {fileID: 100100000, guid: 97649cfc14ee75a428411e85e6259036, type: 3}
+--- !u!1 &479517683452489899 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 97649cfc14ee75a428411e85e6259036,
+    type: 3}
+  m_PrefabInstance: {fileID: 749566879528979962}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &5886911740275371594
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479517683452489899}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 076d708f490b4924e9af1de5d6cbceab, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.3
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &6092021758374517189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479517683452489899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e970154974e41f7b4facd47fdb96cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Audio.AudioSourceFade
+  audioSource: {fileID: 0}
+  maxVolume: 1
+  FadeTime: 0
+--- !u!114 &7111884187521178654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479517683452489899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 884c061647b060e4e91d57ddefec174b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.SmokeExhaustSound
+  smokeExhaustAudioSource: {fileID: 0}
+--- !u!4 &1003254222961273361 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 97649cfc14ee75a428411e85e6259036,
+    type: 3}
+  m_PrefabInstance: {fileID: 749566879528979962}
+  m_PrefabAsset: {fileID: 0}

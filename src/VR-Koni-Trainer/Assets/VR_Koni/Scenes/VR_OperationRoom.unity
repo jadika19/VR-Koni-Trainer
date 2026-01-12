@@ -647,18 +647,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1298534424}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1298534423}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1298534425}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 585e3c32667b9ef449dd51a831693a3f,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1298534426}
     - targetCorrespondingSourceObject: {fileID: -5568371526223589888, guid: 585e3c32667b9ef449dd51a831693a3f,
         type: 3}
@@ -20934,131 +20922,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 203176480}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1298534423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1298534422}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e970154974e41f7b4facd47fdb96cfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Audio.AudioSourceFade
-  audioSource: {fileID: 1298534424}
-  maxVolume: 1
-  FadeTime: 0
---- !u!82 &1298534424
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1298534422}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 076d708f490b4924e9af1de5d6cbceab, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 0.3
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &1298534425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1298534422}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 884c061647b060e4e91d57ddefec174b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.OperationRoom.SmokeExhaustSound
-  smokeExhaustAudioSource: {fileID: 1298534424}
 --- !u!64 &1298534426
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -27554,6 +27417,7 @@ MonoBehaviour:
   scaleMirror: 0
   rotateMirror: 1
   mirrorGameObjectName: Room
+  flip: 0
 --- !u!1 &1939853380 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6307337490058219183, guid: 7138dd309bec341489bb9b0217278824,
@@ -29096,6 +28960,94 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1213226953}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4389075483506082968
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1666138196203792960, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681296160929625002, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: maxJiggle
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208401584529921566, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6092021758374517189, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7111884187521178654, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: smokeExhaustAudioSource
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8961974346250166902, guid: 9156ee795468b254da4aeb42d9551eb8,
+        type: 3}
+      propertyPath: m_Name
+      value: Smoke Evacuation Unit
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9156ee795468b254da4aeb42d9551eb8, type: 3}
 --- !u!1001 &8533960716746389632
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29189,3 +29141,4 @@ SceneRoots:
   - {fileID: 73752644}
   - {fileID: 300997113}
   - {fileID: 1447811051}
+  - {fileID: 4389075483506082968}
