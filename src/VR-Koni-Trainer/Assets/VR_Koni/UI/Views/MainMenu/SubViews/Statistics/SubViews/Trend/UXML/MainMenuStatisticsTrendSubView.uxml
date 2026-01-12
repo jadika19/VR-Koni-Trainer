@@ -14,7 +14,7 @@
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDepthButton" class="button statistics-subview-toggle-button">
-                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDepthInfo" table="UIToolkitStringTableCollection" tableentry="DepthGraphExplanation" hierarchydepth="4"/>
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDepthInfo" class="DepthInfo" table="UIToolkitStringTableCollection" tableentry="DepthGraphExplanation" hierarchydepth="4"/>
                     <Bindings>
                         <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel" />
                     </Bindings>
@@ -25,7 +25,7 @@
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDeviationButton" class="button statistics-subview-toggle-button">
-                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDeviationInfo" table="UIToolkitStringTableCollection" tableentry="MainDirectionExplanation" hierarchydepth="4"/>
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDeviationInfo" class="DeviationInfo" table="UIToolkitStringTableCollection" tableentry="MainDirectionExplanation" hierarchydepth="4"/>
                     <Bindings>
                         <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText" />
                     </Bindings>
