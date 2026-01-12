@@ -23,7 +23,7 @@
                 </Bindings>
             </ui:Label>
             <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header" tooltip="Shows how good you are in your last operiation" >
-                <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="OverviewLLETZInfo" table="UIToolkitStringTableCollection" tableentry="LLETZScoreExplanation" hierarchydepth="3"/>
+                <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="OverviewLLETZInfo" class="LLETZInfo" table="UIToolkitStringTableCollection" tableentry="LLETZScoreExplanation" hierarchydepth="3"/>
             </ui:Label>
             <ui:Label text="Max Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MaxDepthLabel" class="table-header">
                 <Bindings>

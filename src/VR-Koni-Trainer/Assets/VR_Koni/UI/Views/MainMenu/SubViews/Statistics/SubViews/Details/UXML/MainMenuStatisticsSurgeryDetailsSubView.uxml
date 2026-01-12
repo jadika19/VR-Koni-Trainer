@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
     
     <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss"/>
+    <Style src="../../../../../../../Common/Styles/Components/InfoHover.uss" />
     
     <ui:Template name="MainMenuStatisticsSurgeryDetailsDetailsSubView" src="../SubViews/DetailsDetails/UXML/MainMenuStatisticsSurgeryDetailsDetailsSubView.uxml" />
     <ui:Template name="MainMenuStatisticsDepthSubView" src="../../Common/SubViews/Depth/UXML/MainMenuStatisticsDepthSubView.uxml" />
@@ -16,6 +17,7 @@
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDepthButton" class="button statistics-subview-toggle-button title">
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailDepthInfo" class="DepthInfo" table="UIToolkitStringTableCollection" tableentry="DepthGraphExplanation" hierarchydepth="4"/>
                     <Bindings>
                         <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel"/>
                     </Bindings>
@@ -26,6 +28,7 @@
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDeviationButton" class="button statistics-subview-toggle-button title">
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailDeviationInfo" class="DeviationInfo" table="UIToolkitStringTableCollection" tableentry="MainDirectionExplanation" hierarchydepth="4"/>
                     <Bindings>
                         <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText"/>
                     </Bindings>
