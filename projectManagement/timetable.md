@@ -18,8 +18,17 @@
 ## 2026-01-14 - Excursion to Würzburg
 - 08:00 Departure from Darmstadt
 - 10:00 Arrival in Würzburg
+    - Recording and interview with Dr. Kiesel (should take place as early as possible, as he may need to leave at some point)
+	- In parallel: Backup of the current data and installation of the new version
+	- Fleischwurst operation
+	- Testing the new version and collecting feedback, especially on VR onboarding, patient selection, and the 3D object in 2D view
+	- Joint discussion of possible alternatives to the Ghost Loop
+	- Joint prioritization of tasks and topics to be addressed in the next semester
 - 14:00 Departure from Würzburg
 - 17:00 Arrival in Darmstadt
+
+## 2026-01-13 - Final testig before Würzburg
+- 18:00 Start (Optional, no attendance required)
 
 **Those who did not attend the excursion are required to work on the documentation.**
 
