@@ -17,11 +17,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 {
     public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString 
-        { 
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName, 
-            TableEntryReference = "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries" 
+        public LocalizedString ViewName => new LocalizedString
+        {
+            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
+            TableEntryReference = "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries"
         };
+
         public VisualElement RootElement { get; private set; }
         private ScrollView scrollView;
         private DropdownField surgerySelector;
@@ -34,23 +35,22 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private Label dateLabel;
 
 
-        
         private readonly string[] surgeryDropdownKeys = new[]
         {
             "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries",
             "MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries",
             "MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries"
         };
-        
+
         public event Action<Surgery> OnDetailsRequested;
-        
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
 
             scrollView = rootElement.Q<ScrollView>("OverviewListView");
             surgerySelector = rootElement.Q<DropdownField>("SurgeryDropdownSelector");
-            
+
             dateLabel = rootElement.Q<Label>("DateLabel");
             sortIcon = new Image();
             sortIcon.AddToClassList("clickable-entry");
@@ -63,23 +63,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
 
             dateLabel.Add(sortIcon);
-            
+
             SetupLocalizedDropdownChoicesFromTable();
 
             dateLabel.RegisterCallback<ClickEvent>(_ => OnSortButtonClicked());
             sortDownSprite = Resources.Load<Sprite>("UI/Icons/sort_down");
-            sortUpSprite   = Resources.Load<Sprite>("UI/Icons/sort_up");
+            sortUpSprite = Resources.Load<Sprite>("UI/Icons/sort_up");
             UpdateSortIcon();
 
-            
+
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
-            
+
             User user = DataManager.Instance?.CurrentUser;
             if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
             {
                 allSurgeries = user.Surgeries;
-                FillSurgeries(allSurgeries);
+                ApplyFilterAndSort();
             }
         }
 
@@ -97,7 +97,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 sortIcon.sprite = currentSprite;
                 sortIcon.style.width = 24;
                 sortIcon.style.height = 24;
-                
+
                 sortIcon.MarkDirtyRepaint();
             }
         }
@@ -110,17 +110,30 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             ApplyFilterAndSort();
         }
 
+        public void RefreshSurgeries()
+        {
+            User user = DataManager.Instance?.CurrentUser;
+            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
+            {
+                allSurgeries = user.Surgeries;
+                ApplyFilterAndSort();
+            }
+        }
+
         private void ApplyFilterAndSort()
         {
-            if (allSurgeries == null) 
+            if (allSurgeries == null)
                 return;
 
             string selected = surgerySelector?.value ?? "";
-            
+
             StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
-                    
-            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
-            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
+
+            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")
+                                    ?.GetLocalizedString() ?? "Failed";
+            string succeededKey =
+                table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ??
+                "Succeeded";
 
             List<Surgery> filtered = allSurgeries;
 
@@ -145,7 +158,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         //Loads the localization table and applies dropdown choices.
         private void SetupLocalizedDropdownChoicesFromTable()
         {
-            AsyncOperationHandle<StringTable> tableOp = LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
+            AsyncOperationHandle<StringTable> tableOp =
+                LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
 
             if (tableOp.IsDone)
             {
@@ -193,6 +207,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 surgerySelector.index = 0;
             }
         }
+
         public void SubscribeToEvents()
         {
             surgerySelector.RegisterValueChangedCallback(SurgerySelectorChanged);
@@ -218,9 +233,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             {
                 scrollView.contentContainer.Remove(child);
             }
-            
-            // Show latest surgeries first
-            surgeries.Reverse();
 
             foreach (Surgery surgery in surgeries)
             {
@@ -254,7 +266,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 maxDepthField.style.width = new StyleLength(150);
                 maxDepthField.name = "MaxDepthField";
                 maxDepthField.AddToClassList("table-entry");
-                
+
                 // Success column
                 Label successField = new((surgery.GetFailureReasons() != "") ? "x" : "✓");
                 successField.style.width = new StyleLength(75);
@@ -268,14 +280,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 entry.Add(lletzField);
                 entry.Add(maxDepthField);
                 entry.Add(successField);
-              
+
                 // Add to the scroll view
                 scrollView.Add(entry);
             }
         }
 
-     
-        
+
         /// <summary>
         /// Invokes the OnDetailsRequested event with the provided surgery details.
         /// This method is typically called when the "Details" button is clicked,
@@ -283,10 +294,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         /// for switching to the detailed view of the specified surgery.
         /// </summary>
         /// <param name="surgery">The surgery data to be passed to the event subscribers.</param>
-
         private void SwitchToDetailsView(Surgery surgery)
         {
-            OnDetailsRequested?.Invoke(surgery); 
+            OnDetailsRequested?.Invoke(surgery);
         }
     }
 }

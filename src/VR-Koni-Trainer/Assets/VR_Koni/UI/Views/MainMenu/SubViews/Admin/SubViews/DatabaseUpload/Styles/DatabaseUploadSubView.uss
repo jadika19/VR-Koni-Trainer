@@ -27,9 +27,8 @@
 .provider-dropdown {
     width: 30%;
     height: 40px;
-    margin-left: 702px;
     margin-bottom: 0;
-    position: absolute;
+    margin-left: auto;
 }
 
 .upload-column {
@@ -54,6 +53,5 @@
 }
 
 .row-button {
-    margin-left: 840px;
-    position: absolute;
+    margin-left: auto;
 }
