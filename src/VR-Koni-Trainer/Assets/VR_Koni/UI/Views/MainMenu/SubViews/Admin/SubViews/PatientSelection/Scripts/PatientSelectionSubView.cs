@@ -168,8 +168,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
         }
 
         private void UpdateDetails(PatientSO patient) {
-            if (patient == null)
-                return;
+
             
             patientNameLabel.text = patient.Name;
             patientAgeLabel.text = $"{ageLocalized.GetLocalizedString()}: {patient.Age}";
