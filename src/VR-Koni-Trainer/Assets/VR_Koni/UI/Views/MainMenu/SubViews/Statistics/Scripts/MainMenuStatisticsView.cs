@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
@@ -40,8 +41,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
             statisticsTabView = rootElement.Q<TabView>();
-            
-            VisualElement detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
+
+            VisualElement detailsRoot =
+                statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
             VisualElement overviewRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsOverviewSubView");
             VisualElement trendRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsTrendSubView");
 
@@ -49,14 +51,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             overviewSubView.SetupVisualElements(overviewRoot);
             trendSubView.SetupVisualElements(trendRoot);
 
-            allSubViews = new IMainMenuView[] { overviewSubView, trendSubView, surgeryDetailsSubView };
+            allSubViews = new IMainMenuView[]
+            {
+                overviewSubView, trendSubView, surgeryDetailsSubView
+            };
 
 
             overviewTab = statisticsTabView?
                           .Query<Tab>()
                           .Where(t => t.Q("MainMenuStatisticsOverviewSubView") != null)
                           .First();
-            
+
             surgeryDetailsSubView.RootElement.SetIsVisible(false);
 
             ApplyStatisticsAvailability();
@@ -114,8 +119,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 statisticsTabView.activeTabChanged -= OnActiveTabChanged;
             }
+
             overviewSubView.OnDetailsRequested -= SwitchToSurgeryDetailsWithSurgery;
-            
+
             foreach (IMainMenuView view in allSubViews)
             {
                 view.UnsubscribeFromEvents();
@@ -129,12 +135,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 view.ResetViewSelections();
             }
         }
-        
+
         private void OnOverviewTabHeaderClicked(ClickEvent evt)
         {
             SwitchToOverviewSubView();
         }
-        
+
         private void OnActiveTabChanged(Tab previousTab, Tab newTab)
         {
             if (newTab == null)
@@ -148,7 +154,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 ShowSubView(trendSubView);
             }
         }
-        
+
         private void ShowSubView(IMainMenuView selectedView)
         {
             foreach (IMainMenuView view in allSubViews)
@@ -171,7 +177,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 statisticsDetailTimestampLabel.RemoveFromClassList("selected");
             }
         }
-        
+
         private void SwitchToSurgeryDetailsWithSurgery(Surgery surgery)
         {
             foreach (IMainMenuView view in allSubViews)
@@ -183,6 +189,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
 
+            if (statisticsTabView != null && statisticsTabView.activeTab != null)
+            {
+                overviewTab.tabHeader.SetCheckedPseudoState(false);
+                overviewTab.SetCheckedPseudoState(false);
+            }
+
             if (statisticsDetailTimestampLabel != null)
             {
                 statisticsDetailTimestampLabel.text = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm");
@@ -192,6 +204,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void SwitchToOverviewSubView()
         {
+            overviewTab.tabHeader.SetCheckedPseudoState(true);
+            overviewTab.SetCheckedPseudoState(true);
             ShowSubView(overviewSubView);
         }
     }

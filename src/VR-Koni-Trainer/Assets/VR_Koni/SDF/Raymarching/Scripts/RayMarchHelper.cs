@@ -10,7 +10,6 @@ public class RayMarchHelper : MonoBehaviour
     [SerializeField] public Transform object1;
     [SerializeField] private string obj1PosUniform = "_ObjectOnePos";
     [SerializeField] private string obj1RotUniform = "_ObjectOneRotQuat";
-    [SerializeField] private string obj1WorldToBakeUniform = "_WorldToBakeObj1";
 
     [Header("Cutout")]
     [SerializeField] private Transform object2;
