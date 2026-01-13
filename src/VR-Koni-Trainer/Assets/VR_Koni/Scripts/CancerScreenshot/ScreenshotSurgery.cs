@@ -31,7 +31,7 @@ namespace VR_Koni.CancerScreenshot
         {
             if (state == GameManager.GameState.OperationDone)
             {
-                if (DataManager.Instance.CurrentUser.IsUser())
+                if (DataManager.Instance.CurrentUser != null)
                     StartCoroutine(CaptureMultipleAngles());
             }
         }
