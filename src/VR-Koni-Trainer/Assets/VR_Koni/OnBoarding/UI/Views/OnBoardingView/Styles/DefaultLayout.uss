@@ -61,3 +61,26 @@
 .lesson-text {
     white-space: revert-layer;
 }
+
+.end-onboarding-container {
+    position: absolute;
+    right: 12px;
+    top: 4px;
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+}
+
+.end-onboarding-button {
+    color: red;
+    background-color: transparent;
+    border-color: red;
+    border-radius: 8px;
+    -unity-font-style: bold;
+}
+
+.end-onboarding-button:hover {
+    color: rgba(255, 0, 0, 0.8);
+    border-color: rgba(255, 0, 0, 0.8);
+    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
+}

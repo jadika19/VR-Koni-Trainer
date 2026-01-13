@@ -71,6 +71,10 @@ MonoBehaviour:
     m_Key: Lesson_Sling_Grab_Index
     m_Metadata:
       m_Items: []
+  - m_Id: 10202633508945920
+    m_Key: EndOnboardingButton
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
