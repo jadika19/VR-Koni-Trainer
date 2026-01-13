@@ -53,7 +53,7 @@ public class RayMarchHelper : MonoBehaviour
 
     private void ApplyPatientTextureIfNeeded()
     {
-        Texture2D tex = DataManager.Instance?.selectedPatient.CervixCancerTexture;
+        Texture2D tex = DataManager.Instance.selectedPatient.CervixCancerTexture;
         if (tex != lastTex)
         {
             rayMarchMaterial.SetTexture("_CancerTex", tex);
