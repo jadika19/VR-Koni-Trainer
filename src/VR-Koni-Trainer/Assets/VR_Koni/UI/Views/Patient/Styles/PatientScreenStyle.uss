@@ -1,0 +1,47 @@
+.details {
+    width: 50%;
+    padding-left: var(--grid-gutter);
+    padding-right: var(--grid-gutter);
+    background-color: var(--blue-200-rgb);
+    justify-content: center;
+}
+
+.parameter-container {
+    width: 50%;
+    padding-left: var(--grid-gutter);
+    padding-right: var(--grid-gutter);
+    background-color: var(--blue-200-rgb);
+    justify-content: center;
+}
+
+.patient-description-container,
+.medication-container {
+    width: 100%;
+    padding-left: var(--grid-gutter);
+    padding-right: var(--grid-gutter);
+    margin-top: var(--grid-gutter-m);
+    background-color: var(--blue-200-rgb);
+    justify-content: center;
+}
+
+.title {
+    width: 100%;
+    font-size: var(--font-size-l);
+    color: var(--neutral-900-rgb);
+    -unity-text-align: middle-center;
+    margin-bottom: var(--space-m);
+    background-color: var(--blue-200-rgb);
+}
+
+.sub-title {
+    font-size: var(--font-size-m);
+    color: var(--neutral-900-rgb);
+    background-color: var(--blue-200-rgb);
+}
+
+.label {
+    font-size: var(--font-size-s);
+    color: var(--neutral-900-rgb);
+    background-color: var(--blue-200-rgb);
+    white-space: normal;
+}
