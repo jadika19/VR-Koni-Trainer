@@ -55,7 +55,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private float materialID = 0f;
     
         // The recorded transform data
-        private List<SDFShapes.TransformData> recordedFrames = new List<SDFShapes.TransformData>();
+        private List<SDFShapes.TransformData> recordedFrames = new List<SDFShapes.TransformData>(600);
     
         // Tracking variables
         private bool isRecording = false;

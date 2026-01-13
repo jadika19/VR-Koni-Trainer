@@ -96,16 +96,14 @@ namespace VR_Koni.OperationRoom
             foreach (Transform plasticPoint in plasticPointTransforms)
             {
                 float sampleValue = sdfSling.SampleKoni(plasticPoint.position);
-    
-                if (sampleValue < 0.0f)
-                {
-                    TriggerHapticFeedbackOnSelectedController();
-        
-                    if (sampleValue < -0.001f && !sdfSling.IsRecording)
-                    {
-                        PlaySound();
-                    }
-                }
+
+                if (!(sampleValue < 0.0f)) continue;
+                if (sdfSling.IsRecording) continue;
+                
+                TriggerHapticFeedbackOnSelectedController();
+                        
+                if (sampleValue < -0.001f)
+                    PlaySound();
             }
         }
         
