@@ -65,7 +65,7 @@ namespace VR_Koni.UserData
         /// <param name="slingOnTime">Time the sling was on in milliseconds</param>
         /// <param name="contactTime">Contact time in milliseconds</param>
         /// <param name="loseCriteria">List of failure criteria applicable for this surgery attempt</param>
-        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria, Transform koniTransform = null) 
+        public Surgery(List<SDFShapes.TransformData> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria, Transform koniTransform = null, int findingid = -1) 
         {
             if (DataManager.Instance.CurrentUser != null)
                 Username = DataManager.Instance.CurrentUser.Username;
@@ -107,6 +107,8 @@ namespace VR_Koni.UserData
             KoniPosition = koniTransform.position;
             KoniRotation = koniTransform.rotation;
             KoniScale = new Vector3(5, 5, 5);
+
+            FindingID = findingid == -1 ? DataManager.Instance.selectedPatient.ID : findingid;
         }
         
         //Constructor for SurgeryLoadFromDB
