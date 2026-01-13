@@ -29,7 +29,7 @@ Material:
         m_Scale: {x: 20, y: 20}
         m_Offset: {x: 0, y: 0}
     - _CancerTex:
-        m_Texture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
+        m_Texture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _CutTex:

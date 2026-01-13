@@ -29,7 +29,7 @@ namespace VR_Koni.UserData
         public float ContactTimeInSeconds { get; private set; }
         public float MaxDepthInMM { get; private set; }
         public double VolumeInMM { get; private set; }
-        
+        public int FindingID {get; private set;}
         // Internal data for velocity calculation
         private readonly Queue<float> velocityWindow = new Queue<float>();
         private float LastVelocity = 0f;
@@ -54,7 +54,7 @@ namespace VR_Koni.UserData
         public Vector3 KoniScale {get; private set;}
 
         public const string SQL_SELECT_HEADER =
-            "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason, koni_transform";
+            "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, volume, data, failure_reason, koni_transform, finding_id";
         
         /// <summary>
         /// Constructor used when writing a new Surgery to the DB
@@ -132,6 +132,7 @@ namespace VR_Koni.UserData
             KoniPosition = ParseVector3(parts[0]);
             KoniRotation = ParseQuaternion(parts[1]);
             KoniScale = new Vector3(5, 5, 5);
+            FindingID = result.GetInt16(11);
         }
 
         /// <summary>

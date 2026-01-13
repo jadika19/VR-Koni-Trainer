@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
@@ -113,6 +114,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 Debug.LogError("RayMarchHelper or targetObject missing on RayMarchingVolume.");
                 return;
             }
+            
+            helper.tex = DataManager.Instance.Patients.First(p => p.ID == surgery.FindingID).CervixCancerTexture;
                      
             generator.SetSDFDataRebased(
                 surgery.frameData,
