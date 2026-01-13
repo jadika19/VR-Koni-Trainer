@@ -1433,6 +1433,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 489138468236728780, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_Radius
+      value: 0.006
+      objectReference: {fileID: 0}
+    - target: {fileID: 489138468236728780, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1088808336095783363, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_Name
@@ -1486,6 +1496,26 @@ PrefabInstance:
     - target: {fileID: 2332196837203231224, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2673955231458055442, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156544495887019205, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7945520360609112026, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724115475587411740, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_RetainTransformParent
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

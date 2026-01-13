@@ -33,6 +33,12 @@ namespace VR_Koni
             
             ApplyTransform();
         }
+        
+        private void LateUpdate()
+        {
+            if (previewCamera == null || target == null) return;
+            ApplyTransform();
+        }
 
         public void OrbitCamera(Vector3 deltaPosition)
         {
