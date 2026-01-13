@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6ff34c392d170144a1bdc559b9977ea, type: 3}
+  m_Name: Patient 5
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
+  ID: 5
+  Name: Jana
+  Age: 24
+  ChildWish: 1
+  CancerDiagnosis: 1
+  MedicalHistory: "G0P0. Keine relevanten internistischen Vorerkrankungen. Nichtraucherin.
+    Keine bekannten Allergien. Keine Voroperationen.\n\nZytologisch PAP III D2. HPV-Test
+    positiv f\xFCr HPV 16. Kolposkopisch auff\xE4llige Transformationszone mit punktf\xF6rmigen
+    Gef\xE4\xDFen. Biopsie ergab eine CIN II.\n\nIndikation zur Konisation bei persistierender
+    Dysplasie unter besonderer Ber\xFCcksichtigung des bestehenden Kinderwunsches."
+  CurrentMedication: Keine Dauermedikation
+  CervixUIScreenshot: {fileID: 2800000, guid: c9981700346dd3f48b458740434fadf1, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
+  Difficulty: 1
+  IdealCuttingDepth: {x: 8, y: 10}
+  MaxDepthMm: 20

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6ff34c392d170144a1bdc559b9977ea, type: 3}
+  m_Name: Patient 6
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
+  ID: 6
+  Name: Katharina
+  Age: 38
+  ChildWish: 0
+  CancerDiagnosis: 1
+  MedicalHistory: "Hashimoto-Thyreoiditis. G2P1, eine vaginale Geburt. Eine Fehlgeburt
+    in der Vorgeschichte. Nichtraucherin. Keine bekannten Allergien.\n\nZytologisch
+    PAP IVa. HPV-Test positiv f\xFCr Hochrisiko-HPV (nicht 16/18). Kolposkopisch
+    auff\xE4llige Azetowei\xDFareale. Histologisch CIN III.\n\nIndikation zur Konisation
+    bei hochgradiger Dysplasie."
+  CurrentMedication: "Levothyroxin 75 \xB5g 1-0-0"
+  CervixUIScreenshot: {fileID: 2800000, guid: c9981700346dd3f48b458740434fadf1, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
+  Difficulty: 1
+  IdealCuttingDepth: {x: 12, y: 15}
+  MaxDepthMm: 20

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6ff34c392d170144a1bdc559b9977ea, type: 3}
+  m_Name: Patient 10
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
+  ID: 10
+  Name: Franziska
+  Age: 31
+  ChildWish: 1
+  CancerDiagnosis: 1
+  MedicalHistory: "Depressive Episode in Behandlung, psychiatrisch stabil. G0P0.
+    Nichtraucherin. Keine bekannten Allergien.\n\nZytologisch PAP IVa. HPV-Test positiv
+    f\xFCr HPV 16. Kolposkopisch auff\xE4llige Transformationszone. Histologisch
+    CIN III.\n\nIndikation zur Konisation bei hochgradiger Dysplasie unter Ber\xFCcksichtigung
+    psychosozialer Aspekte und Kinderwunsch."
+  CurrentMedication: Sertralin 50 mg 1-0-0
+  CervixUIScreenshot: {fileID: 2800000, guid: d6c9cc051c3ffd24e86100999ded61ad, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: ec5f095a80e040246941dcb688bddd1b, type: 3}
+  Difficulty: 1
+  IdealCuttingDepth: {x: 8, y: 10}
+  MaxDepthMm: 20

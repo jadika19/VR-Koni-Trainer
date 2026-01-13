@@ -2,6 +2,10 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
 using VR_Koni.ScriptableObjects;
+using VR_Koni.UserData;
+using System.Data;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
@@ -126,13 +130,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             patientList.Clear();
             patientList.style.flexDirection = FlexDirection.Column;
 
-            PatientSO[] patients = Resources.LoadAll<PatientSO>("UI/Patients");
+            List<PatientSO> patients = DataManager.Instance.Patients;
 
-            if (patients.Length == 0)
+            if (patients.Count == 0)
             {
                 Debug.LogError("No Patients found in Resources/UI/Patients!");
                 return;
             }
+
+            PatientCard selectedCard = patientList.Q<PatientCard>();
 
             foreach (PatientSO patient in patients)
             {
@@ -145,13 +151,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
                     SelectPatient(patient, card);
                 });
 
-
                 patientList.Add(card);
+
+                if (patient.ID == DataManager.Instance.selectedPatient.ID)
+                {
+                    selectedCard = card;
+                }
             }
 
-            PatientCard firstCard = patientList.Q<PatientCard>();
-            if (patients.Length > 0)
-                SelectPatient(patients[0], firstCard);
+            
+            if (patients.Count > 0)
+                SelectPatient(DataManager.Instance.selectedPatient, selectedCard);
             
         }
         
@@ -163,8 +173,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             }
 
             card.AddToClassList("selected");
-
             UpdateDetails(patient);
+            DataManager.Instance.SetSelectedPatient(patient.ID, true);
         }
 
         private void UpdateDetails(PatientSO patient) {

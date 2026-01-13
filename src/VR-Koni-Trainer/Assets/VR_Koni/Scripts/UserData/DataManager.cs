@@ -49,9 +49,25 @@ namespace VR_Koni.UserData
             SetSelectedPatient(FetchSelectedPatient());
         }
 
-        private void SetSelectedPatient(int id)
+        public void SetSelectedPatient(int id, bool updateDB = false)
         {
             selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+            if (updateDB)
+            {
+                using IDbConnection con = OpenConnection();
+                try {
+                    using (IDbCommand cmd = con.CreateCommand()) {
+                        cmd.CommandText = "UPDATE admin_operation_settings SET selected_patient_so = @patientID;";
+                        AddParams(cmd, new Dictionary<string, object> {
+                            ["@patientID"] = selectedPatient.ID
+                        });
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+                catch (SqliteException exp) {
+                    Debug.LogWarning($"Failed to update selected patient: {selectedPatient} with exception {exp.Data}");
+                }
+            }
         }
 
         private int FetchSelectedPatient() {
@@ -67,6 +83,8 @@ namespace VR_Koni.UserData
             while (result.Read()) {
                 selectedPatientID = result.GetInt16(0);
             }
+
+            Debug.Log(selectedPatientID);
 
             return selectedPatientID;
         }
