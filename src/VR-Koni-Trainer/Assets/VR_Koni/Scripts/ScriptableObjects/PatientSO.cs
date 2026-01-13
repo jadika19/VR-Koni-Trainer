@@ -33,7 +33,7 @@ namespace VR_Koni.ScriptableObjects
 
 
         [Tooltip("Medical history of the patient.")]
-        [TextArea(2, 8)]
+        [TextArea(2, 10)]
         public string MedicalHistory;
 
         [Tooltip("Current Medication of the patient.")]
@@ -59,7 +59,7 @@ namespace VR_Koni.ScriptableObjects
         public Vector2Int IdealCuttingDepth;
 
         [Tooltip("Maximum allowed cutting depth in mm.")]
-        public float MaxDepthMm;
+        public float MaxDepthMm = 20;
 
         private static readonly int runSalt = Guid.NewGuid().GetHashCode();
 
