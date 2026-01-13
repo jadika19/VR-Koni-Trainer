@@ -3,6 +3,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
+using VR_Koni.UI.Common.Scripts.Components.CutoutViewer;
 using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UserData;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
@@ -24,6 +25,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label detailsDetailsFailureReasonValueLabel;
         private ImageGallery imageGallery;
 
+        private VisualElement imageGalleryParent;
+        private VisualElement galleryGridContainer;
+        private CutoutViewer cutoutViewer;
+
         private Surgery surgery;
 
         public VisualElement RootElement { get; private set; }
@@ -40,6 +45,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             detailsDetailsFailureReasonDescriptionLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonDescriptionLabel");
             detailsDetailsFailureReasonValueLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonValueLabel");
             imageGallery = rootElement.Q<ImageGallery>("ImageGallery");
+            
+            imageGalleryParent = imageGallery.parent;
+            galleryGridContainer = imageGalleryParent.Q<VisualElement>("GalleryGridContainer");
+            cutoutViewer = imageGalleryParent.Q<CutoutViewer>("CutoutViewer");
         }
 
         public void SubscribeToEvents()
@@ -62,18 +71,31 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             if (surgery == null) return;
             this.surgery = surgery;
             
+            string failureReason = surgery.GetFailureReasons();
+            
+            // Clear all images in GalleryGridContainer when surgery failed
+            if (failureReason != "")
+            {
+                if (galleryGridContainer is { childCount: > 0 }) galleryGridContainer.Clear();
+
+                cutoutViewer.DisableButton();
+            }
+
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMM.ToString("F1") + " mm";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMM.ToString("F2") + " mm³";
-
-            string failureReason = surgery.GetFailureReasons();
+            
             detailDetailsFailureReasonContainer.style.display = failureReason != "" ? DisplayStyle.Flex : DisplayStyle.None;
             detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;
             detailsDetailsFailureReasonValueLabel.style.color = ChartColors.Orange;
             detailsDetailsFailureReasonValueLabel.text = failureReason;
 
-            imageGallery.FolderPath = surgery.GetImagePath();
+            if (failureReason == "")
+            {
+                cutoutViewer.EnableButton();
+                imageGallery.FolderPath = surgery.GetImagePath();
+            }
 
             GameObject rayMarchingVolume = GameObject.Find("RayMarchingVolume");
             SDFTextureGenerator generator = rayMarchingVolume.GetComponent<SDFTextureGenerator>();
