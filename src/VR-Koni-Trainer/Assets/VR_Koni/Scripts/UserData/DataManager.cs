@@ -13,11 +13,28 @@ using VR_Koni.ScriptableObjects;
 
 namespace VR_Koni.UserData
 {
-    public class DataManager : MonoBehaviour
+    public class DataManager
     {
-        public const int TARGET_DB_VERSION = 2;
+        private static DataManager instance;
+        
+        public static DataManager Instance {
+            get {
+                if (instance == null) {
+                    instance = new DataManager();
 
-        public static DataManager Instance { get; private set; }
+                    dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
+                    surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
+
+                    instance.Patients = Resources.LoadAll<PatientSO>("UI/Patients").ToList();
+                    instance.InitializeDatabase();
+                    instance.SetSelectedPatient(instance.FetchSelectedPatientID());
+                }
+                return instance;
+            }
+        }
+
+
+        public const int TARGET_DB_VERSION = 2;
 
         public User CurrentUser { get; private set; }
 
@@ -27,31 +44,30 @@ namespace VR_Koni.UserData
         public const string DEBUG_USER_NAME = "debug";
         public static string dbPath {get; private set;}
         public static string surgeryDataPath {get; private set;}
-
         public AdminOperationSettings AdminSettings { get; private set; }
 
-        private void Awake()
-        {
-            if (Instance != null && Instance != this)
-            {
-                Debug.LogWarning("Duplicate DataManager found. Destroying this instance.");
-                Destroy(gameObject);
-                return;
-            }
+        // private void Awake()
+        // {
+        //     if (Instance != null && Instance != this)
+        //     {
+        //         Debug.LogWarning("Duplicate DataManager found. Destroying this instance.");
+        //         Destroy(gameObject);
+        //         return;
+        //     }
 
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+        //     Instance = this;
+        //     DontDestroyOnLoad(gameObject);
 
-            dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
-            surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
+        //     dbPath = Path.Combine(Application.persistentDataPath, "koni.sqlite");
+        //     surgeryDataPath = Path.Combine(Application.persistentDataPath, "surgeries");
 
-            InitializeDatabase();
-            SetSelectedPatient(FetchSelectedPatient());
-        }
+        //     InitializeDatabase();
+        //     SetSelectedPatient(FetchSelectedPatient());
+        // }
 
         public void SetSelectedPatient(int id, bool updateDB = false)
         {
-            selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+            instance.selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
             if (updateDB)
             {
                 using IDbConnection con = OpenConnection();
@@ -70,7 +86,7 @@ namespace VR_Koni.UserData
             }
         }
 
-        private int FetchSelectedPatient() {
+        private int FetchSelectedPatientID() {
             string query = $@"
                 SELECT selected_patient_so
                 FROM admin_operation_settings;
@@ -83,8 +99,6 @@ namespace VR_Koni.UserData
             while (result.Read()) {
                 selectedPatientID = result.GetInt16(0);
             }
-
-            Debug.Log(selectedPatientID);
 
             return selectedPatientID;
         }
