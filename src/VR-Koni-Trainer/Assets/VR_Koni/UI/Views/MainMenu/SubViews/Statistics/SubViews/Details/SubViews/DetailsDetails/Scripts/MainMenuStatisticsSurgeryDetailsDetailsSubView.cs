@@ -115,7 +115,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 return;
             }
             
-            helper.tex = DataManager.Instance.Patients.First(p => p.ID == surgery.FindingID).CervixCancerTexture;
+            // helper.tex = DataManager.Instance.Patients.First(p => p.ID == surgery.FindingID).CervixCancerTexture;
+            // Debug.Log(DataManager.Instance.Patients.First(p => p.ID == surgery.FindingID));
+
+            DataManager.Instance.SetKoniTexture(surgery.FindingID);
                      
             generator.SetSDFDataRebased(
                 surgery.frameData,

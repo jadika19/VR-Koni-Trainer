@@ -46,6 +46,8 @@ namespace VR_Koni.UserData
         public static string surgeryDataPath {get; private set;}
         public AdminOperationSettings AdminSettings { get; private set; }
 
+        public Texture2D cancerText;
+
         // private void Awake()
         // {
         //     if (Instance != null && Instance != this)
@@ -67,7 +69,8 @@ namespace VR_Koni.UserData
 
         public void SetSelectedPatient(int id, bool updateDB = false)
         {
-            instance.selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+            selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+            cancerText = selectedPatient.CervixCancerTexture;
             if (updateDB)
             {
                 using IDbConnection con = OpenConnection();
@@ -84,6 +87,12 @@ namespace VR_Koni.UserData
                     Debug.LogWarning($"Failed to update selected patient: {selectedPatient} with exception {exp.Data}");
                 }
             }
+        }
+
+
+        public void SetKoniTexture(int id)
+        {
+            cancerText = Patients.First(p => p.ID == id).CervixCancerTexture;
         }
 
         private int FetchSelectedPatientID() {

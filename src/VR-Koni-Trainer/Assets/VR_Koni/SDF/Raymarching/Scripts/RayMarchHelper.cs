@@ -20,7 +20,6 @@ public class RayMarchHelper : MonoBehaviour
     // x: use individual flags (0 = render both), y: render object 1, z: render object 2
     [SerializeField] private Vector3 renderFlags = new Vector3(0f, 1f, 1f);
     [SerializeField] private string renderFlagsUniform = "_RenderFlags";
-    public Texture2D tex;
 
     private Texture lastTex;
 
@@ -54,7 +53,7 @@ public class RayMarchHelper : MonoBehaviour
 
     public void ApplyPatientTextureIfNeeded()
     {
-        tex ??= DataManager.Instance.selectedPatient.CervixCancerTexture;
+        Texture2D tex = DataManager.Instance.cancerText;
         if (tex != lastTex)
         {
             rayMarchMaterial.SetTexture("_CancerTex", tex);
