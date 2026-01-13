@@ -152,7 +152,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140075911123083264
-    m_Key: MainMenuAdminSubViewPatientSelectionTabAgeLabel
+    m_Key: ClippyAgeLabel
     m_Metadata:
       m_Items: []
   - m_Id: 136330898835111936

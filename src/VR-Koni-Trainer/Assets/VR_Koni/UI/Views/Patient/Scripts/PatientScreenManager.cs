@@ -60,7 +60,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             ageLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabAgeLabel"
+                TableEntryReference = "ClippyAgeLabel"
             };
             childWishLocalized = new LocalizedString
             {
@@ -116,7 +116,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
                 return;
 
             patientName.text = patient.Name;
-            patientAge.text = $"{ageLocalized.GetLocalizedString()}: {patient.Age}";
+            patientAge.text = $"{ageLocalized.GetLocalizedString()}: {patient.GetBirthDate():d}";
             patientChildWish.text = $"{childWishLocalized.GetLocalizedString()}: " +
                                     $"{(patient.ChildWish ? yesLocalized.GetLocalizedString() : noLocalized.GetLocalizedString())}";
             patientDiagnosis.text = $"{diagnosisLocalized.GetLocalizedString()}: CIN {patient.CancerDiagnosis}";
