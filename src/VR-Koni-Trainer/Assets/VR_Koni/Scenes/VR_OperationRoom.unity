@@ -974,6 +974,7 @@ MonoBehaviour:
   obj2RotUniform: _ObjectTwoRotQuat
   renderFlags: {x: 0, y: 1, z: 1}
   renderFlagsUniform: _RenderFlags
+  tex: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
 --- !u!1 &322956545 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3619261867773552231, guid: 7138dd309bec341489bb9b0217278824,
@@ -19232,7 +19233,7 @@ Transform:
   m_GameObject: {fileID: 899677923}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: 0, y: 0.004, z: 0}
+  m_LocalPosition: {x: 0, y: 0.0075, z: -0}
   m_LocalScale: {x: 0.035, y: 0.035, z: 0.035}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -20739,6 +20740,7 @@ MonoBehaviour:
   obj2RotUniform: _ObjectTwoRotQuat
   renderFlags: {x: 0, y: 1, z: 1}
   renderFlagsUniform: _RenderFlags
+  tex: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
 --- !u!1 &1267960771
 GameObject:
   m_ObjectHideFlags: 0
@@ -29149,6 +29151,8 @@ PrefabInstance:
     - {fileID: 4146360276018249990, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
     - {fileID: 2475691680444461636, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
     - {fileID: 2789515305924751747, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
+    - {fileID: 3800160384737547366, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
+    - {fileID: 8156978832542661862, guid: 3783af9c8c849bf4393b6ebe119b5fb8, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8527527069839969594, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
@@ -29171,15 +29175,15 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 626677501}
-    - targetCorrespondingSourceObject: {fileID: 3636818686976091692, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1201030283123068995, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6172418730229228072, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2538636998882597071, guid: 3783af9c8c849bf4393b6ebe119b5fb8,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}

@@ -448,7 +448,7 @@ PrefabInstance:
     - target: {fileID: 2267715618809518925, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 31.865
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2267715618809518925, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
@@ -833,7 +833,7 @@ PrefabInstance:
     - target: {fileID: 9100627657575697920, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 31.865
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 9100627657575697920, guid: 7138dd309bec341489bb9b0217278824,
         type: 3}
@@ -1544,7 +1544,7 @@ PrefabInstance:
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_LastFocusExited.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
@@ -1553,12 +1553,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
-      propertyPath: m_FirstFocusEntered.m_PersistentCalls.m_Calls.Array.size
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
+      propertyPath: m_FirstFocusEntered.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
       propertyPath: m_FirstHoverEntered.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
@@ -1569,6 +1579,11 @@ PrefabInstance:
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_LastHoverExited.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
@@ -1593,12 +1608,27 @@ PrefabInstance:
       objectReference: {fileID: 162954670415471273}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 162954670415471273}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
       propertyPath: m_FirstFocusEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 162954670415471273}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_FirstHoverEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 162954670415471273}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 162954670415471273}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
@@ -1623,6 +1653,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
       propertyPath: m_FirstFocusEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -1630,6 +1665,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_FirstHoverEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetSelected
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
@@ -1643,12 +1683,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetSelected
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
       propertyPath: m_LastFocusExited.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: VR_Koni.Debugging.MoveToPoint, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_LastHoverExited.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VR_Koni.Debugging.MoveToPoint, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: VR_Koni.Debugging.MoveToPoint, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
@@ -1663,6 +1718,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VR_Koni.Debugging.MoveToPoint, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstHoverEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
       propertyPath: m_LastFocusExited.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
@@ -1673,12 +1743,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
+      propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
       propertyPath: m_FirstFocusEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
       propertyPath: m_FirstHoverEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4227920114991447298, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5188623968348736597, guid: 749fc98d7d3000d4aa5f03231036b4ec,
@@ -1860,6 +1940,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: VR_Koni.Debugging.MoveToPoint, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724115475587411740, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstHoverEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8724115475587411740, guid: 749fc98d7d3000d4aa5f03231036b4ec,
+        type: 3}
+      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8724115475587411740, guid: 749fc98d7d3000d4aa5f03231036b4ec,
         type: 3}
