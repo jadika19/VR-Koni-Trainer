@@ -17,6 +17,8 @@ namespace VR_Koni.OperationRoom
         
         private Button nextLessonButton;
         private Button previousLessonButton;
+        private Button endOnBoardingButton;
+        private Button skipOnBoardingButton;
         
         private Label defaultText;
         private Label indexText;
@@ -46,6 +48,9 @@ namespace VR_Koni.OperationRoom
             previousLessonButton = rootElement.Q<Button>("PreviousLesson");
             defaultText = rootElement.Q<Label>("Default");
             indexText = rootElement.Q<Label>("Index");
+            
+            skipOnBoardingButton = rootElement.Q<Button>("SkipOnBoardingButton");
+            endOnBoardingButton = rootElement.Q<Button>("EndOnBoardingButton");
 
             if (nextLessonButton == null || previousLessonButton == null)
                 Debug.LogError("OnBoardingView: Button 'NextLesson' or 'PreviousLesson' not found in UXML!");
@@ -84,13 +89,18 @@ namespace VR_Koni.OperationRoom
         {
             nextLessonButton.clicked += OnNextLessonButtonClicked;
             previousLessonButton.clicked += OnPreviousLessonButtonClicked;
-            OnBoardingManager.Instance.OnBoardingStateChanged += OnBoardingStateChanged;
+            skipOnBoardingButton.clicked += EndOnboarding_OnClick;
+            endOnBoardingButton.clicked += EndOnboarding_OnClick;
+           
+           OnBoardingManager.Instance.OnBoardingStateChanged += OnBoardingStateChanged;
         }
 
         public override void UnsubscribeFromEvents()
         {
             nextLessonButton.clicked -= OnNextLessonButtonClicked;
             previousLessonButton.clicked -= OnPreviousLessonButtonClicked;
+            skipOnBoardingButton.clicked -= EndOnboarding_OnClick;
+            endOnBoardingButton.clicked -= EndOnboarding_OnClick;
 
             OnBoardingManager.Instance.OnBoardingStateChanged -= OnBoardingStateChanged;
         }
@@ -163,6 +173,7 @@ namespace VR_Koni.OperationRoom
         {
             nextLessonButton.SetIsVisible(true);
             previousLessonButton.SetIsVisible(true);
+            endOnBoardingButton.SetIsVisible(false);
             
             if ((int)state >= enumCount - 1 || state == OnBoardingManager.OnBoardingState.Lesson_Sling_Cut)
             {
@@ -173,6 +184,16 @@ namespace VR_Koni.OperationRoom
             {
                 previousLessonButton.SetIsVisible(false);
             }
+
+            if (state == OnBoardingManager.OnBoardingState.Lesson_Lletz)
+            {
+                endOnBoardingButton.SetIsVisible(true);
+            }
         }
+        private void EndOnboarding_OnClick()
+        {
+            OnBoardingManager.Instance.SkipOnBoarding();
+        }
+
     }
 }

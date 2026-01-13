@@ -107,6 +107,10 @@ MonoBehaviour:
       you grab it intuitively."
     m_Metadata:
       m_Items: []
+  - m_Id: 10202633508945920
+    m_Localized: Complete Onboarding
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -108,12 +108,14 @@ namespace VR_Koni.OnBoarding
             
             OnBoardingStateChanged += HandleOnBoardingStateChanged;
             ApplicationManager.OnSwitchToLoginOrMainMenu += SaveOnBoardingStatusOnLeaving;
+            GameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
         }
 
         private void OnDestroy()
         {
             OnBoardingStateChanged -= HandleOnBoardingStateChanged;
             ApplicationManager.OnSwitchToLoginOrMainMenu -= SaveOnBoardingStatusOnLeaving;
+            GameManager.OnRestartOperation -= SaveOnBoardingStatusOnLeaving;
         }
 
         private void HandleOnBoardingStateChanged(OnBoardingState newState)
@@ -372,6 +374,17 @@ namespace VR_Koni.OnBoarding
                     user.Preferences.IsOnboardingCompleted = 2;
                     DataManager.Instance.WriteCurrentUserPreferences();
                 }
+            }
+        }
+        
+        public void SkipOnBoarding()
+        {
+            if (isTutorialActive)
+            {
+                user.Preferences.IsOnboardingCompleted = 2;
+                DataManager.Instance.WriteCurrentUserPreferences();
+                
+                GameManager.Instance.RestartOperation();
             }
         }
     }

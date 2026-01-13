@@ -14,6 +14,9 @@
     <ui:Template name="Lesson_Start" src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/SubViews/Lesson_Start.uxml?fileID=9197481963319205126&amp;guid=14d074a30787c874499a0e5d39eaa347&amp;type=3#Lesson_Start"/>
     <Style src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/Styles/DefaultLayout.uss?fileID=7433441132597879392&amp;guid=1b291e65e93511947b865e1e14ab0bc3&amp;type=3#DefaultLayout"/>
     <ui:VisualElement name="ContainerElement" class="container" style="flex-grow: 1; flex-direction: column; flex-wrap: nowrap;">
+        <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container">
+            <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button"/>
+        </ui:VisualElement>
         <ui:VisualElement name="StepperContainer" class="stepper-container"/>
         <ui:VisualElement name="TutorialContainer" class="tutorial-container" style="overflow: hidden;">
             <ui:VisualElement name="SubViewElement" class="lessons-container" style="white-space: pre-wrap;">
@@ -41,6 +44,11 @@
             <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="UIToolkitStringTableCollection" entry="OnBoardingContinue"/>
+                </Bindings>
+            </ui:Button>
+            <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button">
+                <Bindings>
+                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:e1a67c4edfd96fb46b6bddfeee550284" entry="Id(10202633508945920)"/>
                 </Bindings>
             </ui:Button>
         </ui:VisualElement>

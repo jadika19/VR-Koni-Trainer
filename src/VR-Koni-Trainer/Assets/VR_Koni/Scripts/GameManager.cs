@@ -12,6 +12,7 @@ namespace VR_Koni
     {
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
+        public static event Action OnRestartOperation;
         public readonly List<FailureChecker.LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
@@ -93,6 +94,7 @@ namespace VR_Koni
             rayMarchingMaterial.SetTexture("_SDFTexture", null);
             //As we reset the whole scene, we do not need to clear the criteria
             //loseCriteria.Clear();
+            OnRestartOperation?.Invoke();
             UpdateGameState(GameState.OperationOngoing);
             ApplicationManager.SwitchToVROperation();
         }

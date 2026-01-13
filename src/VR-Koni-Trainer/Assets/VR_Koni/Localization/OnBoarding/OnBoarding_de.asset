@@ -117,6 +117,10 @@ MonoBehaviour:
       Schlinge in die Hand zu nehmen, greifen Sie sie intuitiv."
     m_Metadata:
       m_Items: []
+  - m_Id: 10202633508945920
+    m_Localized: "Onboarding abschlie\xDFen"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
