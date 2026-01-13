@@ -194,7 +194,7 @@ namespace VR_Koni.UserData
                         {
                             cmd.CommandText = @"
                                 ALTER TABLE surgery
-                                ADD COLUMN koni_transform BLOB DEFAULT '0.7816359,0.79655,0.0;0.3535534,-0.6123724,0.3535534,0.6123724;5.0,5.0,5.0';
+                                ADD COLUMN koni_transform BLOB DEFAULT '(0.7816359,0.79655,0.0);(0.3535534,-0.6123724,0.3535534,0.6123724);(5.0,5.0,5.0)';
                                 ";
                             cmd.ExecuteNonQuery();
                         }
