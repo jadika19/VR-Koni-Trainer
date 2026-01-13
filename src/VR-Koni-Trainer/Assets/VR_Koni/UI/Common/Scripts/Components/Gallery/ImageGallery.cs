@@ -238,8 +238,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             get => folderPath;
             set
             {
-                if (folderPath == value) return;
-                
                 folderPath = value;
                     
                 LoadImagesFromFolder(folderPath);

@@ -73,6 +73,16 @@ namespace VR_Koni.UI.Common.Scripts.Components.CutoutViewer
             }
         }
 
+        public void DisableButton()
+        {
+            buttonContainer.parent.style.display = DisplayStyle.None;
+        }
+
+        public void EnableButton()
+        {
+            buttonContainer.parent.style.display = DisplayStyle.Flex;
+        }
+
         private void SetFullscreenImage(RenderTexture texture)
         {
             if (_sceneController == null)
