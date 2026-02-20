@@ -75,6 +75,46 @@ MonoBehaviour:
     m_Key: EndOnboardingButton
     m_Metadata:
       m_Items: []
+  - m_Id: 11990399627530240
+    m_Key: OnBoardingButtonZoomOut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11991010028785664
+    m_Key: OnBoardingButtonZoomIn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11991812491415552
+    m_Key: OnBoardingButtonMove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11992603289686016
+    m_Key: OnBoardingButtonResetPosition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993061265739776
+    m_Key: OnBoardingButtonGrab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993137073590272
+    m_Key: OnBoardingButtonOpenMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993255852085248
+    m_Key: OnBoardingButtonTriggerUI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994385982132224
+    m_Key: OnBoardingButtonTrigger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994537140654080
+    m_Key: OnBoardingButtonAdjustViewDirection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994840942481408
+    m_Key: OnBoardingButtonTeleport
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

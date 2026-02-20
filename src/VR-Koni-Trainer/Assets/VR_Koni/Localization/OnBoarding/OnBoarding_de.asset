@@ -44,12 +44,12 @@ MonoBehaviour:
       rechten Thumbstick zum Drehen. \nFalls Ihnen in VR \xFCbel wird, k\xF6nnen
       Sie sich auch teleportieren. Neigen Sie dazu den rechten Thumbstick nach vorne
       und zeigen Sie auf den Boden an die Stelle, wo Sie hinm\xF6chten. Lassen Sie
-      dann die Taste los. \nUm sich perfekt vor dem Gyn\xE4kologiestuhl zu positionieren,
+      dann die Taste los. \nUm sich perfekt vor dem Untersuchungsstuhls zu positionieren,
       visieren Sie den Hocker an."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612160
-    m_Localized: "Passen Sie nun die H\xF6he des Gyn\xE4kologiestuhls an. \nSehen
+    m_Localized: "Passen Sie nun die H\xF6he des Untersuchungsstuhls an. \nSehen
       Sie nach rechts zum blinkenden Bedienfeld an der Wand. Dr\xFCcken Sie dort
       auf die Pfeile nach oben oder unten, um die f\xFCr Sie angenehmste Arbeitsh\xF6he
       einzustellen."
@@ -70,11 +70,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: "Greifen Sie nun die blinkende Elektroschlinge rechts von Ihnen.
-      \nBewegen Sie Ihre Hand langsam in ihre N\xE4he, als w\xFCrden Sie sie in der
-      realen Welt greifen wollen. \n\xD6ffnen Sie Ihre Hand und umschlie\xDFen Sie
-      den Controller so, dass Sie den markierten Greif-Knopf dr\xFCcken k\xF6nnen.
-      \nFahren Sie fort."
+    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. \nUm sie
+      aufzunehmen, f\xFChren Sie Ihre Hand zur Schlinge und halten Sie die Greifen-Taste
+      gedr\xFCckt; eine Vibration am Controller signalisiert Ihnen den korrekten
+      Greifpunkt."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
@@ -91,10 +90,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612166
-    m_Localized: "Starten Sie nun den Eingriff und f\xFChren Sie ihn erfolgreich
-      durch! \nSetzen Sie die Schlinge behutsam an und Aktivieren Sie die Schlinge,
-      um den Schnitt pr\xE4zise durchzuf\xFChren, und deaktivieren Sie sie nach Abschluss
-      des Schnitts."
+    m_Localized: "Starten Sie nun den Eingriff.\nWichtig: Die Schlinge muss aktiviert
+      sein, bevor sie das Gewebe ber\xFChrt. F\xFChren Sie den Schnitt in einer einzigen,
+      flie\xDFenden Bewegung vollendet durch und deaktivieren Sie die Schlinge erst
+      nach Abschluss des Schnitts."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612167
@@ -113,12 +112,53 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672
-    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. \nUm die
-      Schlinge in die Hand zu nehmen, greifen Sie sie intuitiv."
+    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. \nUm sie
+      aufzunehmen, greifen Sie intuitiv zu, wie Sie es im echten Leben tun w\xFCrden;
+      eine Vibration am Controller signalisiert Ihnen den korrekten Greifpunkt"
     m_Metadata:
       m_Items: []
   - m_Id: 10202633508945920
     m_Localized: "Onboarding abschlie\xDFen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11990399627530240
+    m_Localized: Verkleinern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11991010028785664
+    m_Localized: "Vergr\xF6\xDFern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11991812491415552
+    m_Localized: Bewegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11992603289686016
+    m_Localized: "Position zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993061265739776
+    m_Localized: Greifen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993137073590272
+    m_Localized: "Men\xFC \xF6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993255852085248
+    m_Localized: "Men\xFC bedienen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994385982132224
+    m_Localized: Schlinge aktivieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994537140654080
+    m_Localized: Blickrichtung anpassen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994840942481408
+    m_Localized: Teleportieren
     m_Metadata:
       m_Items: []
   references:
