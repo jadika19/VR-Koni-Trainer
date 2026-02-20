@@ -42,13 +42,13 @@ MonoBehaviour:
       thumbstick to turn. \nIf you feel sick in VR, you can also teleport. To do
       so, tilt the right thumbstick forward and point at the spot on the ground where
       you want to go. Then release the button. \nTo position yourself perfectly in
-      front of the gynecological chair, aim at the stool."
+      front of the examination chair, aim at the stool."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612160
-    m_Localized: "Now adjust the height of the gynecological chair. \nLook to the
-      right at the blinking control panel on the wall. Press the up or down arrows
-      there to set the most comfortable working height for you."
+    m_Localized: "Now adjust the height of the examination chair. \nLook to the right
+      at the blinking control panel on the wall. Press the up or down arrows there
+      to set the most comfortable working height for you."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612161
@@ -65,10 +65,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: "Now grab the blinking electric loop to your right. \nSlowly move
-      your hand close to it, as if you wanted to grab it in the real world. \nOpen
-      your hand and wrap it around the controller so that you can press the designated
-      grip button. \nContinue."
+    m_Localized: "The glowing sling serves as your surgical instrument.  \nTo pick
+      it up, move your hand to the loop and hold the Grip button; a controller vibration
+      will signal the correct grab point."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
@@ -84,9 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612166
-    m_Localized: "Now start the procedure and carry it out successfully! \nCarefully
-      place the loop and activate it to make the incision precisely, then deactivate
-      it after the incision is complete."
+    m_Localized: 'Begin the procedure now.
+
+      Important: The loop must be activated
+      before it touches the tissue. Complete the entire incision in a single, continuous
+      motion and deactivate the loop only once the cut is finished.'
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612167
@@ -103,12 +104,53 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672
-    m_Localized: "The glowing sling is your surgical instrument. \nTo pick it up,
-      you grab it intuitively."
+    m_Localized: "The glowing sling serves as your surgical instrument. \nTo pick
+      it up, reach out and grab it intuitively, just as you would in real life; a
+      controller vibration will signal the correct grab point."
     m_Metadata:
       m_Items: []
   - m_Id: 10202633508945920
     m_Localized: Complete Onboarding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11990399627530240
+    m_Localized: Zoom Out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11991010028785664
+    m_Localized: Zoom In
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11991812491415552
+    m_Localized: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11992603289686016
+    m_Localized: Reset Position
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993061265739776
+    m_Localized: Grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993137073590272
+    m_Localized: Open Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11993255852085248
+    m_Localized: Menu Interaction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994385982132224
+    m_Localized: Activate Sling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994537140654080
+    m_Localized: Adjust View Direction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11994840942481408
+    m_Localized: Teleport
     m_Metadata:
       m_Items: []
   references:
