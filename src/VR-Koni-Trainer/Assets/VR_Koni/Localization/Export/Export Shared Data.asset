@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Export Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Export
+  m_TableCollectionNameGuidString: 8b644cd5ab562fd4694f525ce5adfe47
+  m_Entries:
+  - m_Id: 266866330992640
+    m_Key: ExportConfirmHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992641
+    m_Key: ExportConfirmDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992642
+    m_Key: ExportConfirmButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992643
+    m_Key: ExportSuccessHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992644
+    m_Key: ExportSuccessBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992645
+    m_Key: ExportCancelledHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992646
+    m_Key: ExportCancelledBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992647
+    m_Key: ExportFailedHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992648
+    m_Key: ExportFailedBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992649
+    m_Key: UploadConfirmHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992650
+    m_Key: UploadConfirmDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992651
+    m_Key: UploadConfirmButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992652
+    m_Key: UploadSuccessHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992653
+    m_Key: UploadSuccessBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992654
+    m_Key: UploadCancelledHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992655
+    m_Key: UploadCancelledBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186944
+    m_Key: UploadFailedHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186945
+    m_Key: UploadFailedBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186946
+    m_Key: ProcessingHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186947
+    m_Key: ProcessingDescription
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186948
+    m_Key: CancelButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186949
+    m_Key: PhaseExporting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186950
+    m_Key: PhasePreparing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186951
+    m_Key: PhaseZipping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186952
+    m_Key: PhaseUploading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186953
+    m_Key: ProviderReady
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1354752679107100764
+  references:
+    version: 2
+    RefIds:
+    - rid: 1354752679107100764
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1771429879401

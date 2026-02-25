@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-German (de)
   m_GUID: 886ec6b5d25111d4e992c5bcf603cf49
   m_SerializeEntries:
+  - m_GUID: 164c2627e6befd849a50b046e1538478
+    m_Address: Export_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 23d4cdcffd46efb4194f1792e42e04c6
     m_Address: UIAboutStringTable_de
     m_ReadOnly: 1
@@ -36,6 +42,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 967a6829437e34244b7f507154350730
     m_Address: UIToolkitStringTableCollection_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa5ff845afa834142a1494fd14f90f8d
+    m_Address: Common_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de

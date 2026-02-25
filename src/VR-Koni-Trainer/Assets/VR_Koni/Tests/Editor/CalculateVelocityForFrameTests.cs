@@ -19,7 +19,7 @@ namespace VR_Koni.Tests.Editor
             {
                 new SDFShapes.TransformData { position = new Vector3(10, 0, 0) }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>());
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateVelocityForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act
@@ -39,7 +39,7 @@ namespace VR_Koni.Tests.Editor
                 new SDFShapes.TransformData { position = new Vector3(0, 0, 0), timestamp = 0f },
                 new SDFShapes.TransformData { position = new Vector3(0, 0, 0), timestamp = 1f }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>());
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateVelocityForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act
@@ -60,7 +60,7 @@ namespace VR_Koni.Tests.Editor
                 new SDFShapes.TransformData { position = new Vector3(0, 0, 0), timestamp = 0f },
                 new SDFShapes.TransformData { position = new Vector3(10, 0, 0), timestamp = 1f }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>());
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateVelocityForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act
@@ -82,7 +82,7 @@ namespace VR_Koni.Tests.Editor
                 new SDFShapes.TransformData { position = new Vector3(5, 0, 0), timestamp = 0.5f },
                 new SDFShapes.TransformData { position = new Vector3(15, 0, 0), timestamp = 1.0f }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>());
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateVelocityForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act

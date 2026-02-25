@@ -5,13 +5,13 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
+using VR_Koni.UI.Common.Scripts.Components.Dialog;
 using VR_Koni.UI.Common.Scripts.Helper;
-using VR_Koni.UI.Common.Scripts.Popup;
+using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Guide.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
-using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
@@ -53,7 +53,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Label userNameLabel;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
-        private PopupView popupView;
         
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
         public static MainMenuView? NextViewToSelect;
@@ -171,9 +170,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
             
-            popupView = new PopupView();
-            rootElement.Add(popupView);
-            
             viewToButtonMap = new Dictionary<IMainMenuView, Button>
             {
                 { homeView, switchHomeViewButton },
@@ -277,130 +273,53 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void EnterVR()
         {
-            if (popupView == null)
-            {
-                ApplicationManager.SwitchToVROperation();
-                return;
-            }
-
+            
             User user = DataManager.Instance?.CurrentUser;
             
+            
+            // onboarding: >=10 means user left onboarding unfinished, continue were paused
             //checks state of onboarding via user preferences
-            int? onboardingCompleted = user?.Preferences?.IsOnboardingCompleted;
-
-
-            // Popup Logik
-            if (onboardingCompleted == 0 || onboardingCompleted == null)
+            int onboardingCompleted = user?.Preferences?.IsOnboardingCompleted ?? 0;
+            bool showCheckbox = onboardingCompleted >= 2;
+            CheckboxContent checkBoxContent = new CheckboxContent(popupCheckboxLabelEnterVRLocalized, onboardingCompleted !=2);
+            DialogBuilder dialog = new DialogBuilder()
+                                   .WithHeader(popupHeaderEnterVRLocalized)
+                                   .WithDescription(popupDescriptionEnterVRLocalized)
+                                   .WithPrimaryButton(popupRightButtonTextEnterVRLocalized)
+                                   .WithSecondaryButton();
+            if (showCheckbox)
             {
-                popupView.ShowVrPopup(
-                    header: popupHeaderEnterVRLocalized,
-                    description: popupDescriptionEnterVRLocalized,
-                    leftText: popupLeftButtonTextEnterVRLocalized,
-                    infoText: popupInfoTipEnterVRLocalized,
-                    checkbox: popupCheckboxLabelEnterVRLocalized,
-                    onLeft: null,
-                    checkboxDefaultValue: true, //sets checkbox to checked by default
-                    checkboxInteractable: false, //user cannot uncheck the checkbox
-                    rightText: popupRightButtonTextEnterVRLocalized,
-                    onRight: () =>
-                    {
-                        //since checkbox is not interactable, this will always be true
-                        bool onboardingChecked = popupView.CheckboxValue;
-
-                        if (onboardingChecked)
-                        {
-                            if (user != null) user.Preferences.IsOnboardingCompleted = 1;
-                            DataManager.Instance.WriteCurrentUserPreferences();
-                            UnsubscribeFromEvents();
-                            ApplicationManager.SwitchToVROperation();
-                        }
-                    }
-                );
+                dialog.WithContent(checkBoxContent);
             }
-            else if (onboardingCompleted == 1 || onboardingCompleted == 2)
-            {
-                popupView.ShowVrPopup(
-                    header: popupHeaderEnterVRLocalized,
-                    description: popupDescriptionEnterVRLocalized,
-                    leftText: popupLeftButtonTextEnterVRLocalized,
-                    infoText: popupInfoTipEnterVRLocalized,
-                    checkbox: popupCheckboxLabelEnterVRLocalized,
-                    onLeft: null,
-                    checkboxDefaultValue: false,
-                    checkboxInteractable: true,
-                    rightText: popupRightButtonTextEnterVRLocalized,
-                    onRight: () =>
-                    {
-                        bool onboardingChecked = popupView.CheckboxValue;
 
-                        if (onboardingChecked)
-                        {
-                            user.Preferences.IsOnboardingCompleted = 1;
-                        }
-                        else
-                        {
-                            user.Preferences.IsOnboardingCompleted = 2;
-                        }
-
-                        DataManager.Instance.WriteCurrentUserPreferences();
-                        UnsubscribeFromEvents();
-                        ApplicationManager.SwitchToVROperation();
-                    }
-                );
-            }
-            else if(onboardingCompleted >= 10)
+            dialog.OnClose(confirmed =>
             {
-                if (user != null)
+                if (!confirmed) return;
+                if (showCheckbox && !checkBoxContent.Value)//user does not want to do the onboarding, unchecked box
                 {
                     user.Preferences.IsOnboardingCompleted = 2;
                     DataManager.Instance.WriteCurrentUserPreferences();
                 }
-                popupView.ShowVrPopup(
-                    header: popupHeaderEnterVRLocalized,
-                    description: popupDescriptionEnterVRLocalized,
-                    leftText: popupLeftButtonTextEnterVRLocalized,
-                    infoText: popupInfoTipEnterVRLocalized,
-                    checkbox: popupCheckboxLabelEnterVRLocalized,
-                    onLeft: null,
-                    checkboxDefaultValue: false,
-                    checkboxInteractable: true,
-                    rightText: popupRightButtonTextEnterVRLocalized,
-                    onRight: () =>
-                    {
-                        bool onboardingChecked = popupView.CheckboxValue;
-
-                        if (onboardingChecked)
-                        {
-                            user.Preferences.IsOnboardingCompleted = 1;
-                        }
-                        else
-                        {
-                            user.Preferences.IsOnboardingCompleted = 2;
-                        }
-
-                        DataManager.Instance.WriteCurrentUserPreferences();
-                        UnsubscribeFromEvents();
-                        ApplicationManager.SwitchToVROperation();
-                    }
-                );
-            }
+                UnsubscribeFromEvents();
+                ApplicationManager.SwitchToVROperation();
+            });
+            
+            RootElement.Add(dialog.Build());  
         }
 
         private void Logout()
         {
-            if (popupView == null)
-            {
-                ApplicationManager.SwitchToLoginRegister();
-                return;
-            }
-
-            popupView.ShowStandardPopup(
-                header: popupHeaderLogOutLocalized,
-                description: popupDescriptionLogOutLocalized,
-                leftText: popupLeftButtonTextLogOutLocalized,
-                onLeft: null,
-                rightText: popupRightButtonTextLogOutLocalized,
-                onRight: ApplicationManager.SwitchToLoginRegister);
+            Dialog dialog = new DialogBuilder()
+                            .WithHeader(popupHeaderLogOutLocalized)
+                            .WithDescription(popupDescriptionLogOutLocalized)
+                            .WithPrimaryButton(popupRightButtonTextLogOutLocalized)
+                            .WithSecondaryButton()
+                            .OnClose(confirmed =>
+                            {
+                                if (confirmed) ApplicationManager.SwitchToLoginRegister();
+                            })
+                            .Build();
+            RootElement.Add(dialog);
         }
 
         private void QuitButtonClicked()

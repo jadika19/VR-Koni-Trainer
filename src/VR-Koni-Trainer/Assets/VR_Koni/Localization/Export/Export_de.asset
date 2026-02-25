@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Export_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 8b644cd5ab562fd4694f525ce5adfe47, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 266866330992641
+    m_Localized: "Ich bin damit einverstanden, dass die exportierten Daten nur f\xFCr
+      akademische Zwecke und nicht f\xFCr die Benotung verwendet werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992640
+    m_Localized: "Export best\xE4tigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992642
+    m_Localized: Exportieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992643
+    m_Localized: Export erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992644
+    m_Localized: Die Excel-Datei wurde gespeichert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992645
+    m_Localized: Export abgebrochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992646
+    m_Localized: Der Export wurde abgebrochen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992647
+    m_Localized: Export fehlgeschlagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992648
+    m_Localized: 'Fehler: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992649
+    m_Localized: "Upload best\xE4tigen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992650
+    m_Localized: "Alle Daten werden an den ausgew\xE4hlten Anbieter hochgeladen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992651
+    m_Localized: Hochladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992652
+    m_Localized: Upload erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992653
+    m_Localized: Die Daten wurden erfolgreich hochgeladen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992654
+    m_Localized: Upload abgebrochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992655
+    m_Localized: Der Upload wurde abgebrochen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186944
+    m_Localized: Upload fehlgeschlagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186945
+    m_Localized: 'Fehler: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186946
+    m_Localized: "Verarbeitung l\xE4uft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186947
+    m_Localized: Bitte warten...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186948
+    m_Localized: Abbrechen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186949
+    m_Localized: Daten werden exportiert...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186950
+    m_Localized: Daten werden vorbereitet...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186951
+    m_Localized: ZIP wird erstellt...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186952
+    m_Localized: Daten werden hochgeladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186953
+    m_Localized: Bereit zum Hochladen
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

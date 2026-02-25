@@ -5,7 +5,6 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
-using VR_Koni.UI.Common.Scripts.Popup;
 using VR_Koni.Audio;
 using VR_Koni.GUI;
 using VR_Koni.UserData;
@@ -24,7 +23,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
         private Button rightHandedButton;
         private Toggle mirrorMovementControlsToggle;
         private Button headsetCalibrationButton;
-        private PopupView popupView;
         
 #region LocalizedStringsEnterHeadsetCalibrationVR
 
@@ -72,14 +70,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
                 DataManager.Instance.CurrentUser?.Preferences.MirrorMovementControls ?? false;
 
             headsetCalibrationButton = rootElement.Q<Button>("HeadsetCalibrationButton");
-            
-            popupView = new PopupView();
-            VisualElement popupHost = RootElement;
-            while (popupHost.parent != null)
-            {
-                popupHost = popupHost.parent;
-            }
-            popupHost.Add(popupView);
             
             // initialize the handedness
             UpdateHandednessUI(DataManager.Instance.CurrentUser?.Preferences.IsLeftHanded ?? false);
@@ -202,25 +192,5 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             DataManager.Instance.WriteCurrentUserPreferences();
         }
         
-        private void EnterHeadsetCalibrationVR()
-        {            
-            if (popupView == null)
-            {
-                ApplicationManager.SwitchToVRCalibration();
-                return;
-            }
-
-            popupView.Show(
-                header: popupHeaderEnterHeadsetCalibrationVRLocalized,
-                description: popupDescriptionEnterHeadsetCalibrationVRLocalized,
-                leftText: popupLeftButtonTextEnterVRLocalized,
-                onLeft: null,
-                rightText: popupRightButtonTextEnterVRLocalized,
-                onRight: () =>
-                {
-                    UnsubscribeFromEvents(); // So no button can be pressed while loading
-                    ApplicationManager.SwitchToVRCalibration();
-                });
-        }
     }
 }

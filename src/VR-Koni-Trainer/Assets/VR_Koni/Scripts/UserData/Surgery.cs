@@ -104,8 +104,12 @@ namespace VR_Koni.UserData
             SlingOnTimeInSeconds = slingOnTime / THOUSAND;
             ContactTimeInSeconds = contactTime / THOUSAND;
 
-            KoniPosition = koniTransform.position;
-            KoniRotation = koniTransform.rotation;
+            if (koniTransform is not null)
+            {
+                KoniPosition = koniTransform.position;
+                KoniRotation = koniTransform.rotation;
+            }
+
             KoniScale = new Vector3(5, 5, 5);
 
             FindingID = findingid == -1 ? DataManager.Instance.selectedPatient.ID : findingid;
