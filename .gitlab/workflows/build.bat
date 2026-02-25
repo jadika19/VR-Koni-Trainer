@@ -1,1 +1,1 @@
-"C:\Program Files\Unity\Hub\Editor\6000.3.0f1\Editor\Unity.exe" -batchmode -quit -buildWindows64Player ..\..\build\vr-koni-trainer.exe -projectpath .\src\VR-Koni-Trainer -logFile -
+"C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe" -batchmode -quit -buildWindows64Player ..\..\build\vr-koni-trainer.exe -projectpath .\src\VR-Koni-Trainer -logFile -
