@@ -48,9 +48,4 @@
     --color-slider-dragger-bg: var(--blue-600-rgb);
     --color-slider-dragger-border: var(--neutral-500-rgb);
     --color-slider-dragger-bg-hover: var(--blue-700-rgb);
-    
-    /* popup view */
-    --color-popup-overlay-bg: var(--overlay-strong);
-    --color-popup-container-bg: var(--color-surface);
-    --color-popup-text: var(--color-text-primary);
 }

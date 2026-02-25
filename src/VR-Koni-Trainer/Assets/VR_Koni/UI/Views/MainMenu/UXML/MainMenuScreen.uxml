@@ -6,7 +6,7 @@
     <ui:Template name="MainMenuTutorialsView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Tutorial/UXML/MainMenuTutorialsView.uxml?fileID=9197481963319205126&amp;guid=53951ee7a6a54d61a65895e5bf303035&amp;type=3#MainMenuTutorialsView" />
     <ui:Template name="MainMenuAdminView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Admin/UXML/MainMenuAdminView.uxml?fileID=9197481963319205126&amp;guid=717d950f1135cc842b336e3433a42061&amp;type=3#MainMenuAdminView" />
     <ui:Template name="MainMenuAboutView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/About/UXML/AboutSubView.uxml?fileID=9197481963319205126&amp;guid=12cdae806e114d8f9127f13b9e1efab0&amp;type=3#AboutSubView" />
-    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/Styles/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=b43838d69717a024db6a220e870d5598&amp;type=3#MainMenuStyle" />
+    <Style src="../Styles/MainMenuStyle.uss" />
     <ui:VisualElement name="Screen" class="screen grid-container">
         <ui:VisualElement name="UI" class="ui grid">
             <ui:VisualElement name="SideBar" class="panel-background col col-3">

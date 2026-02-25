@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
-using UnityEngine.UIElements;
-using UnityEngine.UI;
 
 namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
 {

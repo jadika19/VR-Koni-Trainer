@@ -25,7 +25,7 @@
 @import url("/Assets/VR_Koni/UI/Common/Styles/Components/LineChart.uss");
 @import url("/Assets/VR_Koni/UI/Common/Styles/Components/Subview.uss");
 @import url("/Assets/VR_Koni/UI/Common/Styles/Components/ImageGallery.uss");
-@import url("/Assets/VR_Koni/UI/Common/Styles/Components/PopupView.uss");
+@import url("/Assets/VR_Koni/UI/Common/Styles/Components/Dialog.uss");
 @import url("/Assets/VR_Koni/UI/Common/Styles/Cursor.uss");
 
 

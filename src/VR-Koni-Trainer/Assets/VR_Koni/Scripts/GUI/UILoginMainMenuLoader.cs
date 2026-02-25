@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Popup;
 
 namespace VR_Koni
 {

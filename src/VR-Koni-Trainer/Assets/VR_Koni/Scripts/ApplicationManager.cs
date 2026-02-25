@@ -7,9 +7,11 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.Localization;
-using VR_Koni.UI.Common.Scripts.Popup;
+using VR_Koni.UI.Common.Scripts.Components.Dialog;
+
 using VR_Koni.UI.Views.MainMenu.Scripts;
 using VR_Koni.UserData;
+using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
 
 namespace VR_Koni
 {
@@ -104,49 +106,28 @@ namespace VR_Koni
 
         public static void AskToQuit(VisualElement rootElement)
         {
-            LocalizedString popupHeaderQuitLocalized = new()
-            {
-                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-                TableEntryReference = "MainMenuScreenLogOutPopupHeaderText"
-            };
-
-            LocalizedString popupDescriptionQuitLocalized = new()
-            {
-                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-                TableEntryReference = "MainMenuScreenLogOutPopupDescriptionText"
-            };
-
-            LocalizedString popupLeftButtonTextQuitLocalized = new()
-            {
-                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-                TableEntryReference = "MainMenuScreenLogOutPopupLeftButtonText"
-            };
-
-            LocalizedString popupRightButtonTextQuitLocalized = new()
-            {
-                TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-                TableEntryReference = "MainMenuScreenLogOutPopupRightButtonText"
-            };
-
-            PopupView popupView = new PopupView();
-            rootElement.Add(popupView);
-
-            popupView.Show(
-                header: popupHeaderQuitLocalized,
-                description: popupDescriptionQuitLocalized,
-                leftText: popupLeftButtonTextQuitLocalized,
-                onLeft: null,
-                rightText: popupRightButtonTextQuitLocalized,
-                onRight: () =>
-                                    {
+            
+            var dialog = new DialogBuilder()
+                         .WithHeader(L("MainMenuScreenLogOutPopupHeaderText", ProjectConstants.UiToolKitLocalizationTableName))
+                         .WithDescription(L("MainMenuScreenLogOutPopupDescriptionText", ProjectConstants.UiToolKitLocalizationTableName))
+                         .WithPrimaryButton(L("MainMenuScreenLogOutPopupRightButtonText", ProjectConstants.UiToolKitLocalizationTableName))
+                         .WithSecondaryButton(L("MainMenuScreenLogOutPopupLeftButtonText", ProjectConstants.UiToolKitLocalizationTableName))
+                         .OnClose(confirmed =>
+                         {
+                             if (confirmed) {
 #if UNITY_EDITOR
-                                        //If the application is running in the Unity Editor, exit play mode.
-                                        EditorApplication.isPlaying = false;
-#else
-                                            //If the application is running as a standalone build, quit the application.
-                                            Application.Quit();
+                                 //If the application is running in the Unity Editor, exit play mode.
+                                 EditorApplication.isPlaying = false;
+#else                           //If the application is running as a standalone build, quit the application.
+                                Application.Quit();
 #endif
-                });
+                             }
+                         })
+                         .Build();
+
+            rootElement.Add(dialog);
+           
+            
         }
     }
 }

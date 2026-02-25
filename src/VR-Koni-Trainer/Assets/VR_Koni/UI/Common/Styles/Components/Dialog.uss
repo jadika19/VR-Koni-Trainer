@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Dialog Component
+   Requires: Dark.uss, Spacing.uss, Layout.uss (token definitions)
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   .dialog — Fullscreen-Overlay
+   -------------------------------------------------------------------------- */
+.dialog {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--overlay-strong);
+
+    /* Card zentrieren */
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* --------------------------------------------------------------------------
+   .dialog__card 
+   -------------------------------------------------------------------------- */
+.dialog__card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-l);
+    min-width: 320px;
+    max-width: 60%;
+    flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   .dialog__header-row — Flex container for icon + header label
+   -------------------------------------------------------------------------- */
+.dialog__header-row {
+    flex-direction: row;
+    align-items: center;
+    padding-top: var(--space-l);
+    padding-left: var(--space-l);
+    padding-right: var(--space-l);
+    padding-bottom: var(--space-xs);
+}
+
+
+/* --------------------------------------------------------------------------
+   .dialog__header-icon — Warning icon (hidden by default, shown in error)
+   -------------------------------------------------------------------------- */
+.dialog__header-icon {
+    display: none;
+    font-size: var(--font-size-l);
+    margin-right: var(--space-s);
+    flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   .dialog__header
+   -------------------------------------------------------------------------- */
+.dialog__header {
+    -unity-font-style: bold;
+    font-size: var(--font-size-l);
+    color: var(--color-text-primary);
+    padding: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   .dialog__content — Description and injected content
+   -------------------------------------------------------------------------- */
+.dialog__content {
+    padding-left: var(--space-l);
+    padding-right: var(--space-l);
+    padding-top: var(--space-xs);
+    padding-bottom: var(--space-m);
+    flex-shrink: 0;
+}
+
+.dialog__description {
+    font-size: var(--font-size-m);
+    color: var(--color-text-secondary);
+    white-space: normal;
+    padding-bottom: var(--space-s);
+}
+
+
+/* --------------------------------------------------------------------------
+   .dialog__buttons
+   -------------------------------------------------------------------------- */
+.dialog__buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-left: var(--space-l);
+    padding-right: var(--space-l);
+    padding-top: var(--space-s);
+    padding-bottom: var(--space-l);
+}
+
+.dialog__buttons > Button {
+   margin-left: var(--space-xs);
+}
+
+
+
+/* ==========================================================================
+   Error Variant  (.dialog--error modifier on .dialog__card)
+   ========================================================================== */
+
+/* Card: red left border as visual accent */
+.dialog--error {
+    border-left-width: 4px;
+    border-left-color: var(--color-danger);
+}
+
+/* Icon: visible and red */
+.dialog--error .dialog__header-icon {
+    display: flex;
+    color: var(--color-danger);
+}
+
+/* Header text: red */
+.dialog--error .dialog__header {
+    color: var(--color-danger);
+}
+
+
+/* ==========================================================================
+   ProgressContent
+   ========================================================================== */
+
+.progress-content {
+    padding-top: var(--space-s);
+    padding-bottom: var(--space-2xs);
+}
+
+/* ProgressBar — Track  */
+.progress-content__bar {
+    border-radius: var(--radius-s);
+    background-color: var(--color-slider-tracker-bg);
+    border-width: var(--border-width-s);
+    border-color: var(--color-slider-tracker-border);
+}
+
+/* ProgressBar — Fill */
+.progress-content__bar .unity-progress-bar__progress {
+    background-color: var(--color-accent);
+    border-radius: var(--radius-s);
+}
+
+/* ProgressBar  */
+.progress-content__bar .unity-progress-bar__title {
+    font-size: var( --font-size-m);
+    color: var(--color-text-primary);
+    height: 100px;
+    -unity-text-align: lower-center;
+}
+
+/* Error-Text */
+.progress-content__error {
+    display: none;
+    font-size: var(--font-size-m);
+    color: var(--color-danger);
+    padding-top: var(--space-xs);
+    white-space: normal;
+}
+
+
+/* ==========================================================================
+   CheckboxContent
+   ========================================================================== */
+
+.checkbox-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: var(--space-s);
+    padding-bottom: var(--space-2xs);
+}
+
+.checkbox-content__label {
+    font-size: var(--font-size-m);
+    color: var(--color-text-secondary);
+    flex-shrink: 1;
+    margin-right: var(--space-s);
+}
+
+/* Toggle — Checkmark-Styling */
+.checkbox-content__toggle .unity-toggle__checkmark {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-s);
+    border-width: var(--border-width-m);
+    border-color: var(--color-button-accent-bg);
+    color: var(--color-text-primary);
+    background-color: transparent;
+}
+
+.checkbox-content__toggle:checked .unity-toggle__checkmark {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.checkbox-content__toggle:hover .unity-toggle__checkmark {
+    border-color: var(--color-accent-hover);
+}
+
+.checkbox-content__toggle:disabled  {
+    background-color: var(--color-button-disbaled-bg);
+    border-color: var(--color-button-disbaled-bg);
+}

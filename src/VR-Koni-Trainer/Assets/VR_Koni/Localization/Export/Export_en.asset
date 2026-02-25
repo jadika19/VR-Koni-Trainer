@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Export_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 8b644cd5ab562fd4694f525ce5adfe47, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 266866330992641
+    m_Localized: I agree, that the exported data is to only be used for academic
+      purposes and not to grade any Individual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992640
+    m_Localized: Confirm Export
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992642
+    m_Localized: Export
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992643
+    m_Localized: Export Successful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992644
+    m_Localized: The Excel file has been saved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992645
+    m_Localized: Export Cancelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992646
+    m_Localized: The export was cancelled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992647
+    m_Localized: Export Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992648
+    m_Localized: 'Error: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992649
+    m_Localized: Confirm Upload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992650
+    m_Localized: All data will be uploaded to the selected provider.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992651
+    m_Localized: Upload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992652
+    m_Localized: Upload Successful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992653
+    m_Localized: Data has been uploaded successfully.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992654
+    m_Localized: Upload Cancelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866330992655
+    m_Localized: The upload was cancelled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186944
+    m_Localized: Upload Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186945
+    m_Localized: 'Error: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186946
+    m_Localized: Processing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186947
+    m_Localized: Please wait...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186948
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186949
+    m_Localized: Exporting data...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186950
+    m_Localized: Preparing data...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186951
+    m_Localized: Creating ZIP...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186952
+    m_Localized: Uploading data...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266866335186953
+    m_Localized: Ready to upload
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
