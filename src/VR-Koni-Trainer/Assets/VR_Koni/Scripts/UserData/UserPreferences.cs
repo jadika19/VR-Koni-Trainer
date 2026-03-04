@@ -12,14 +12,17 @@ namespace VR_Koni.UserData {
         public bool IsLeftHanded;
         public bool MirrorMovementControls;
         public int IsOnboardingCompleted;
-        public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom, onboarding_completed";
+        public string NextcloudUrl;
+        public const string SQL_SELECT_HEADER = "language, volume, is_left_handed, mirror_movement_controls, patient_height, person_height, magnifier_zoom, onboarding_completed, nextcloud_url";
         public const string UPSERT_QUERY = @"
                     INSERT INTO user_preferences (
                         username, language, volume, is_left_handed,
-                        mirror_movement_controls, patient_height, person_height, magnifier_zoom, onboarding_completed
+                        mirror_movement_controls, patient_height, person_height, magnifier_zoom, onboarding_completed, 
+                        nextcloud_url
                     ) VALUES (
                         @username, @language, @volume, @is_left_handed,
-                        @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom, @onboarding_completed
+                        @mirror_movement_controls, @patient_height, @person_height, @magnifier_zoom, 
+                        @onboarding_completed, @nextcloud_url
                     )
                     ON CONFLICT(username) DO UPDATE SET
                         language = excluded.language,
@@ -29,7 +32,8 @@ namespace VR_Koni.UserData {
                         patient_height = excluded.patient_height,
                         person_height = excluded.person_height,
                         magnifier_zoom = excluded.magnifier_zoom,
-                        onboarding_completed = excluded.onboarding_completed;
+                        onboarding_completed = excluded.onboarding_completed,
+                        nextcloud_url = excluded.nextcloud_url;
                 ";
         
         public UserPreferences()
@@ -42,6 +46,7 @@ namespace VR_Koni.UserData {
             PersonHeight = 0.0f;
             MagnifierZoom = 0;
             IsOnboardingCompleted = 0;
+            NextcloudUrl = "";
         }
         
         public UserPreferences(IDataReader preferencesResult) {
@@ -53,6 +58,7 @@ namespace VR_Koni.UserData {
             PersonHeight = preferencesResult.GetFloat(5);
             MagnifierZoom = preferencesResult.GetInt32(6);
             IsOnboardingCompleted = preferencesResult.GetInt32(7);
+            NextcloudUrl = preferencesResult.IsDBNull(8) ? "" : preferencesResult.GetString(8);
         }
     }
 }

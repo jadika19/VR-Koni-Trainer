@@ -52,26 +52,12 @@ namespace VR_Koni.UI.Common.Scripts.Components.Dialog
             header = L(key, table);
             return this;
         }
-
-        // Demo only
-        public DialogBuilder WithHeader(string  plainHeader)
-        {
-            header = L(plainHeader, ProjectConstants.StringTableCommon);
-            return this;
-        }
-
+        
         public DialogBuilder WithDescription(string key, string table)
         {
             description = L(key, table);
             return this;
         }
-        // Demo only
-        public DialogBuilder WithDescription(string plainDescription)
-        {
-            description = L(plainDescription, ProjectConstants.StringTableCommon);
-            return this;
-        }
-
         public DialogBuilder WithDescription(LocalizedString value)
         {
             description = value;
@@ -90,13 +76,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.Dialog
             return this;
         }
         
-        // Demo only
-        public DialogBuilder WithPrimaryButton(string plainButton)
-        {
-            primaryButtonText = L(plainButton, ProjectConstants.StringTableCommon);
-            return this;
-        }
-
         public DialogBuilder WithSecondaryButton(LocalizedString text = null)
         {
             secondaryButtonText = text ?? L("Cancel", ProjectConstants.StringTableCommon);

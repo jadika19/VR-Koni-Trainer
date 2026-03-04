@@ -60,7 +60,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 266866330992650
-    m_Localized: "Alle Daten werden an den ausgew\xE4hlten Anbieter hochgeladen."
+    m_Localized: "Ich bin damit einverstanden, dass die hochgeladenen Daten nur f\xFCr
+      akademische Zwecke und nicht f\xFCr die Benotung verwendet werden."
     m_Metadata:
       m_Items: []
   - m_Id: 266866330992651

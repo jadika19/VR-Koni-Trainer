@@ -60,7 +60,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 266866330992650
-    m_Localized: All data will be uploaded to the selected provider.
+    m_Localized: I agree, that the uploaded data is to only be used for academic
+      purposes and not to grade any Individual.
     m_Metadata:
       m_Items: []
   - m_Id: 266866330992651

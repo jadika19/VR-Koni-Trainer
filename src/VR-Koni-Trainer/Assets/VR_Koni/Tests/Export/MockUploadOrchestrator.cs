@@ -3,8 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using VR_Koni.Export.Domain;
-using VR_Koni.Export.Services;
+using VR_Koni.Features.Export.Data;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 
 namespace VR_Koni.Export.Tests

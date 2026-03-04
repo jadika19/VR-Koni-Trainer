@@ -1,6 +1,6 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
-using VR_Koni.Export.Domain;
+using VR_Koni.Features.Export.Data;
 
 namespace VR_Koni.Tests.Export
 {
