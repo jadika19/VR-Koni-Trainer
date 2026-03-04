@@ -4,8 +4,8 @@
     <Style src="../../../../../Common/Styles/Components/Tab.uss" />
     <Style src="../../../../../Common/Styles/Components/Toggle.uss" />
     
-    <ui:Template name="exportSubView" src="../SubViews/Export/UXML/ExportSubView.uxml" />
-    <ui:Template name="databaseUploadSubView" src="../SubViews/DatabaseUpload/UXML/DatabaseUploadSubView.uxml" />
+    <ui:Template name="exportSubView" src="../../../../../../Features/Export/Views/ExportView.uxml" />
+    <ui:Template name="databaseUploadSubView" src="../../../../../../Features/Export/Views/DatabaseUploadView.uxml" />
     <ui:Template name="patientSelectionSubView" src="../SubViews/PatientSelection/UXML/PatientSelectionSubView.uxml" />
     
     <ui:VisualElement name="Content" class="">

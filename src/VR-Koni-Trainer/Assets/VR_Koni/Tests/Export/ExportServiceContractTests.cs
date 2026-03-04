@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using NUnit.Framework;
-using VR_Koni.Export.Domain;
 using VR_Koni.Export.Tests;
+using VR_Koni.Features.Export.Data;
 
 namespace VR_Koni.Tests.Export
 {

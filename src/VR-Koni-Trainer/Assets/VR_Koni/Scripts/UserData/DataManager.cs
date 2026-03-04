@@ -34,7 +34,7 @@ namespace VR_Koni.UserData
         }
 
 
-        public const int TARGET_DB_VERSION = 2;
+        public const int TARGET_DB_VERSION = 3;
 
         public User CurrentUser { get; private set; }
 
@@ -239,6 +239,16 @@ namespace VR_Koni.UserData
                                 ";
                             cmd.ExecuteNonQuery();
                         }
+                    break;
+                case 3:
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                                ALTER TABLE user_preferences
+                                ADD COLUMN nextcloud_url TEXT DEFAULT '';
+                                ";
+                        cmd.ExecuteNonQuery();
+                    }
                     break;
 
                 default:
@@ -535,7 +545,8 @@ namespace VR_Koni.UserData
                     ["@patient_height"] = CurrentUser.Preferences.PatientHeight,
                     ["@person_height"] = CurrentUser.Preferences.PersonHeight,
                     ["@magnifier_zoom"] = CurrentUser.Preferences.MagnifierZoom,
-                    ["@onboarding_completed"] = CurrentUser.Preferences.IsOnboardingCompleted
+                    ["@onboarding_completed"] = CurrentUser.Preferences.IsOnboardingCompleted,
+                    ["@nextcloud_url"] = CurrentUser.Preferences.NextcloudUrl
                 };
 
                 using IDbCommand cmd = con.CreateCommand();

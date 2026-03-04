@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     patient_height REAL            DEFAULT 0.0,
     person_height  REAL            DEFAULT 0.0,
     magnifier_zoom INTEGER         DEFAULT 0,
-    onboarding_completed INTEGER     DEFAULT 0,
+    onboarding_completed INTEGER   DEFAULT 0,
+    nextcloud_url  TEXT            DEFAULT '', 
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
 

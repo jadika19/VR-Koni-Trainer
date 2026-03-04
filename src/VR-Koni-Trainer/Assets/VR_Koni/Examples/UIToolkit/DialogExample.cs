@@ -20,6 +20,7 @@ namespace VR_Koni.Examples.UIToolkit
     {
         private VisualElement root;
         private Label lastActionLabel;
+        private const string TABLE = "Export";
 
         // Currently open dialog (one at a time)
         private Dialog currentDialog;
@@ -62,8 +63,8 @@ namespace VR_Koni.Examples.UIToolkit
         private void ShowSimpleDialog()
         {
             Dialog dialog = new DialogBuilder()
-                            .WithHeader("Information")
-                            .WithDescription("This is a simple dialog with a single OK button.")
+                            .WithHeader("ExportConfirmHeader", TABLE)
+                            .WithDescription("ExportConfirmDescription", TABLE)
                             .WithPrimaryButton()
                             .OnClose(_ =>
                             {
@@ -81,8 +82,8 @@ namespace VR_Koni.Examples.UIToolkit
         private void ShowConfirmDialog()
         {
             Dialog dialog = new DialogBuilder()
-                            .WithHeader("Confirm Action")
-                            .WithDescription("Are you sure you want to proceed? This action cannot be undone.")
+                            .WithHeader("ExportConfirmHeader", TABLE)
+                            .WithDescription("ExportConfirmDescription", TABLE)
                             .WithPrimaryButton()
                             .WithSecondaryButton()
                             .OnClose(confirmed =>
@@ -101,8 +102,8 @@ namespace VR_Koni.Examples.UIToolkit
         private void ShowErrorDialog()
         {
             Dialog dialog = new DialogBuilder()
-                            .WithHeader("Export Failed")
-                            .WithDescription("Could not write file: Permission denied on /data/export.xlsx")
+                            .WithHeader("ExportConfirmHeader", TABLE)
+                            .WithDescription("ExportConfirmDescription", TABLE)
                             .WithPrimaryButton()
                             .AsError()
                             .OnClose(_ =>
@@ -125,8 +126,8 @@ namespace VR_Koni.Examples.UIToolkit
             CheckboxContent checkBoxContent = new CheckboxContent(new LocalizedString{ TableReference = "Common", TableEntryReference = "Ok" });
 
             Dialog dialog = new DialogBuilder()
-                            .WithHeader("Delete All Data")
-                            .WithDescription("This will remove all surgery records from the database.")
+                            .WithHeader("ExportConfirmHeader", TABLE)
+                            .WithDescription("ExportConfirmDescription", TABLE)
                             .WithPrimaryButton()
                             .WithSecondaryButton()
                             .WithContent(checkBoxContent)
@@ -154,9 +155,10 @@ namespace VR_Koni.Examples.UIToolkit
             bool cancelled = false;
 
             Dialog dialog = new DialogBuilder()
-                            .WithHeader("Exporting Data")
-                            .WithDescription("Please wait while the Excel file is being generated.")
-                            .WithPrimaryButton(new LocalizedString{ TableReference = "Common", TableEntryReference = "Cancel" })
+                            .WithHeader("ExportConfirmHeader", TABLE)
+                            .WithDescription("ExportConfirmDescription", TABLE)
+                            .WithPrimaryButton()
+                            .WithSecondaryButton()
                             .WithContent(progressContent)
                             .OnClose(_ =>
                             {
@@ -200,8 +202,8 @@ namespace VR_Koni.Examples.UIToolkit
 
             // Show success dialog
             Dialog success = new DialogBuilder()
-                             .WithHeader("Export Successful")
-                             .WithDescription("The file has been saved to /data/KoniExport.xlsx")
+                             .WithHeader("ExportConfirmHeader", TABLE)
+                             .WithDescription("ExportConfirmDescription", TABLE)
                              .WithPrimaryButton()
                              .OnClose(_ => LogAction("Success dialog closed"))
                              .Build();
@@ -218,9 +220,10 @@ namespace VR_Koni.Examples.UIToolkit
             ProgressContent progressContent = new ProgressContent(0f, "Starting upload...");
 
             Dialog dialog = new DialogBuilder()
-                            .WithHeader("Uploading Data")
-                            .WithDescription("Please wait while the data is being uploaded.")
-                            .WithPrimaryButton(new LocalizedString{ TableReference = "Common", TableEntryReference = "Cancel" })
+                            .WithHeader("ExportConfirmHeader", TABLE)
+                            .WithDescription("ExportConfirmDescription", TABLE)
+                            .WithPrimaryButton()
+                            .WithSecondaryButton()
                             .WithContent(progressContent)
                             .OnClose(_ =>
                             {
