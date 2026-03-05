@@ -9,7 +9,7 @@ using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
 using UnityEngine;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using Color = System.Drawing.Color;
 
 namespace VR_Koni.Features.Export.Data

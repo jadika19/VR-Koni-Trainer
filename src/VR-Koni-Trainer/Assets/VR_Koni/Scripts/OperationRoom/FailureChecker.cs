@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 
 using VR_Koni.GUI;
 using VR_Koni.SDF.Raymarching.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.OperationRoom
 {
@@ -28,20 +28,6 @@ namespace VR_Koni.OperationRoom
         private LayerMask hitLayers;
         private LayerMask cylinderMask;
         private LayerMask speculumMask;
-
-        public enum LoseCriteria
-        {
-            SURGERY_TOOK_TOO_LONG = -1,
-            TOOL_TOO_DEEP = -2,
-            TOOL_HANDLE_CONTACT_WITH_DONUT = -3,
-            TOOL_TURNED_ON_INSIDE = -4,
-            TOOL_TURNED_OFF_INSIDE = -5,
-            TOOL_DROPPED_INSIDE = -6,
-            TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE = -7,
-            TOOL_DROPPED_WHILE_ACTIVE = -8,
-            WIRE_HIT_WRONG_OBJECT = -9,
-            TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE = -10
-        }
 
         private void AddLoseCriteriaIfEnabled(LoseCriteria criteria)
         {
@@ -146,8 +132,8 @@ namespace VR_Koni.OperationRoom
         /// Checks if the tool is too deep inside the cervix.
         /// </summary>
         /// <remarks>
-        /// This method verifies the depth of the tool (in millimeters) while it is inside and recording.
-        /// If the depth exceeds the maximum allowed depth (`maxDepth`), it triggers a failure condition
+        /// This method verifies the Depth of the tool (in millimeters) while it is inside and recording.
+        /// If the Depth exceeds the maximum allowed Depth (`maxDepth`), it triggers a failure condition
         /// by adding the `TOOL_TOO_DEEP` lose criteria to the game manager.
         /// </remarks>
         private void CheckSlingDepth()

@@ -35,7 +35,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private bool write = true;
         
         // Data to be set from external script
-        private List<SDFShapes.TransformData> _recordedFrames = new List<SDFShapes.TransformData>();
+        private List<SurgeryFrame> _recordedFrames = new List<SurgeryFrame>();
         private ISDFShape _sdfShape;
         
         // Properties with change detection
@@ -195,16 +195,16 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         }
         
         // Public method to set the transform data and SDF shape from external script
-        public void SetSDFData(List<SDFShapes.TransformData> transformData, ISDFShape sdfShape)
+        public void SetSDFData(List<SurgeryFrame> transformData, ISDFShape sdfShape)
         {
-            _recordedFrames = new List<SDFShapes.TransformData>(transformData);
+            _recordedFrames = new List<SurgeryFrame>(transformData);
             _sdfShape = sdfShape;
             MarkWrite();
             MarkDirty();
         }
 
-        // public method to set the transform data and SDF shape from external script with reference to koni position used in operation room
-        public void SetSDFDataRebased(List<SDFShapes.TransformData> transformData, ISDFShape sdfShape, Transform origin, Vector3 refPos, Quaternion refRot, Vector3 refScale)
+        // public method to set the transform data and SDF shape from external script with reference to koni Position used in operation room
+        public void SetSDFDataRebased(List<SurgeryFrame> transformData, ISDFShape sdfShape, Transform origin, Vector3 refPos, Quaternion refRot, Vector3 refScale)
         {
             // //! IMPORTANT ... if you ever move the koni in the operation room, this solution will be completely f*cked ... to fix this, write the transform offset to DB as well
             // Vector3 refPos = new Vector3(0.7816359f, 0.79655f, 0f);
@@ -217,11 +217,11 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             Matrix4x4 D = O * Rinv;
             Quaternion deltaRot = origin.rotation * Quaternion.Inverse(refRot);
 
-            List<SDFShapes.TransformData> rebased = new (transformData.Count);
+            List<SurgeryFrame> rebased = new (transformData.Count);
 
             for (int i = 0; i < transformData.Count; i++)
             {
-                SDFShapes.TransformData f = transformData[i];
+                SurgeryFrame f = transformData[i];
 
                 f.position = D.MultiplyPoint3x4(f.position);
                 f.rotation = deltaRot * f.rotation;
@@ -248,10 +248,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             SDFShapes.AABB localAABB = _sdfShape.getAABB();
             
             // Initialize bounds with the first transformed AABB
-            SDFShapes.TransformData firstTransform = _recordedFrames[0];
-            quaternion firstRotation = new quaternion(firstTransform.rotation.x, firstTransform.rotation.y, 
-                                                     firstTransform.rotation.z, firstTransform.rotation.w);
-            float3 firstPosition = new float3(firstTransform.position.x, firstTransform.position.y, firstTransform.position.z);
+            SurgeryFrame firstFrame = _recordedFrames[0];
+            quaternion firstRotation = new quaternion(firstFrame.rotation.x, firstFrame.rotation.y, 
+                                                     firstFrame.rotation.z, firstFrame.rotation.w);
+            float3 firstPosition = new float3(firstFrame.position.x, firstFrame.position.y, firstFrame.position.z);
             
             SDFShapes.AABB transformedAABB = localAABB.Transform(firstRotation, firstPosition);
             float3 globalMin = transformedAABB.min;
@@ -329,13 +329,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             sdfTexture.filterMode = FilterMode.Bilinear;
             sdfTexture.Create();
             
-            // Prepare position and rotation data
+            // Prepare Position and Rotation data
             Vector3[] positions = new Vector3[_recordedFrames.Count];
             Vector4[] rotations = new Vector4[_recordedFrames.Count];
             
             for (int i = 0; i < _recordedFrames.Count; i++)
             {
-                SDFShapes.TransformData frame = _recordedFrames[i];
+                SurgeryFrame frame = _recordedFrames[i];
                 positions[i] = new Vector3(frame.position.x, frame.position.y, frame.position.z);
                 rotations[i] = new Vector4(frame.rotation.x, frame.rotation.y, frame.rotation.z, frame.rotation.w);
             }

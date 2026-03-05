@@ -3,7 +3,7 @@ using UnityEngine;
 using System.Collections;
 using System.IO;
 using System.Linq;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.CancerScreenshot
 {
@@ -47,7 +47,7 @@ namespace VR_Koni.CancerScreenshot
             string timestamp = System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
             screenshotBackground.SetActive(true);
 
-            // Right view (default rotation)
+            // Right view (default Rotation)
             cutoutCameraPivot.transform.localRotation = Quaternion.identity;
             yield return CaptureFromCamera(cutoutCamera, Path.Combine(folder, $"cutout_right_{timestamp}.png"));
 

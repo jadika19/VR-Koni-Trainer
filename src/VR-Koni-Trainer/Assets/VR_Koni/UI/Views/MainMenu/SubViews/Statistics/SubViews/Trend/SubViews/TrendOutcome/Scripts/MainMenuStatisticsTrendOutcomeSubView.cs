@@ -6,7 +6,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Common.Scripts.Helper;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using PieChart = VR_Koni.UI.Common.Scripts.Components.Charts.PieChart;
 
 

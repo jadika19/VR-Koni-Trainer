@@ -6,7 +6,7 @@ using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Common.Scripts.Components.CutoutViewer;
 using VR_Koni.UI.Common.Scripts.Helper;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts
@@ -83,9 +83,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             }
 
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
-            detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMM.ToString("F1") + " mm";
+            detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
-            detailsDetailsVolumeValueLabel.text = surgery.VolumeInMM.ToString("F2") + " mm³";
+            detailsDetailsVolumeValueLabel.text = surgery.VolumeInMm.ToString("F2") + " mm³";
             
             detailDetailsFailureReasonContainer.style.display = failureReason != "" ? DisplayStyle.Flex : DisplayStyle.None;
             detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;

@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 public class RadialMenuTrigger : MonoBehaviour
 {

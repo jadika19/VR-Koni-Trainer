@@ -125,7 +125,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
             //convert angle to radians
             float rad = Mathf.Deg2Rad * angle;
             
-            //calculate position of label
+            //calculate Position of label
             float labelRadius = radius + LABEL_RADIUS_OFFSET;
             float x = center.x + Mathf.Cos(rad) * (labelRadius /2);
             float y = center.y + Mathf.Sin(rad) * (labelRadius /2);

@@ -41,14 +41,14 @@ namespace VR_Koni.Misc
 
         void Update()
         {
-            // Update SpaceWarp with camera position and rotation
+            // Update SpaceWarp with camera Position and Rotation
             // if it is enabled in Project Settings.
             // Note, Depending on the headset, SpaceWarp may not need
-            // to be updated with the main camera’s current position
-            // or rotation. Refer to the headset’s specifications to
+            // to be updated with the main camera’s current Position
+            // or Rotation. Refer to the headset’s specifications to
             // determine if it’s required. If the headset *does not*
             // require SpaceWarp to be updated with the main camera's
-            // current position and rotation, then comment out the
+            // current Position and Rotation, then comment out the
             // following code.
             if (m_SpaceWarpFeatureEnabled)
             {

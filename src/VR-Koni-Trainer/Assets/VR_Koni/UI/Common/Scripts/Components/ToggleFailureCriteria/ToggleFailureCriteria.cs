@@ -2,7 +2,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 
 using VR_Koni.OperationRoom;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.UI.Common.Scripts.Components.ToggleFailureCriteria
 {

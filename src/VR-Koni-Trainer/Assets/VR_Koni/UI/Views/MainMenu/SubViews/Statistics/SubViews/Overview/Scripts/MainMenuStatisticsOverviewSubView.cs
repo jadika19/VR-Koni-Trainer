@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {
@@ -262,7 +262,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 lletzField.AddToClassList("table-entry");
 
                 // Max Depth column
-                Label maxDepthField = new(surgery.MaxDepthInMM.ToString("F1", CultureInfo.CurrentCulture));
+                Label maxDepthField = new(surgery.MaxDepthInMm.ToString("F1", CultureInfo.CurrentCulture));
                 maxDepthField.style.width = new StyleLength(150);
                 maxDepthField.name = "MaxDepthField";
                 maxDepthField.AddToClassList("table-entry");

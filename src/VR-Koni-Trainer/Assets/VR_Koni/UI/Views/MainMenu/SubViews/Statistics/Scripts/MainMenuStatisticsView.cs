@@ -7,7 +7,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using VR_Koni.Services;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts

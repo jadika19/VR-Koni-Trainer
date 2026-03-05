@@ -7,7 +7,7 @@ using VR_Koni.Features.Export.Data;
 using VR_Koni.GUI;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts

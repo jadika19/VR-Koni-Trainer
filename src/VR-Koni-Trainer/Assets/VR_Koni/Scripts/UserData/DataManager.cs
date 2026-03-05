@@ -503,7 +503,7 @@ namespace VR_Koni.UserData
                 SELECT {Surgery.SQL_SELECT_HEADER}
                 FROM surgery
                 WHERE surgery.username = '{username}'
-                ORDER BY timestamp ASC;
+                ORDER BY Timestamp ASC;
             ";
             List<Surgery> surgeryList = new();
 

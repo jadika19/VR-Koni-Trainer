@@ -15,7 +15,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
 {

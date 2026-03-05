@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 using VR_Koni;
 using VR_Koni.OperationRoom;
 using VR_Koni.UI.Common.Scripts.Helper;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 public class LooseView : IUIView
 {

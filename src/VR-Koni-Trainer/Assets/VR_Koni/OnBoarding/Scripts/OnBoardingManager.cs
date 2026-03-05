@@ -1,6 +1,6 @@
 using UnityEngine;
 using System;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.OnBoarding
 {

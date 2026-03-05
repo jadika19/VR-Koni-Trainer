@@ -1,5 +1,5 @@
 using UnityEngine;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 [ExecuteInEditMode]
 public class RayMarchHelper : MonoBehaviour

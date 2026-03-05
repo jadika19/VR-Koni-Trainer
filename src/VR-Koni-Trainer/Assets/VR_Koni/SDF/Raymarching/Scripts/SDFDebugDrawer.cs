@@ -237,7 +237,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             float3[] positionData = new float3[1] { position };
             float4[] rotationData = new float4[1] { rotation };
 
-            // Update just the specific position in the buffers
+            // Update just the specific Position in the buffers
             debugPositionsBuffer.SetData(positionData, 0, bufferIndex, 1);
             debugRotationsBuffer.SetData(rotationData, 0, bufferIndex, 1);
         }

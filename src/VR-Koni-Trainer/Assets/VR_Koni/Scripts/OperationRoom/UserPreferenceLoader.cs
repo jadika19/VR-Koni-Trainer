@@ -1,6 +1,6 @@
 using Unity.XR.CoreUtils;
 using UnityEngine;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.OperationRoom
 {

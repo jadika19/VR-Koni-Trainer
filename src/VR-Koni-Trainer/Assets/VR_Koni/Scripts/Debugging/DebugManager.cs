@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.SDF.Raymarching.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni.Debugging
 {
@@ -426,7 +426,7 @@ namespace VR_Koni.Debugging
                 Vector3 position = LerpOverPath(path, t);
                 Quaternion rotation = SlerpOverPath(rotations, t);
                 
-                // Move the snare to the new position
+                // Move the snare to the new Position
                 snareRigidbody.transform.position = position;
                 snareRigidbody.transform.rotation = rotation;
                 currentStep++;
@@ -458,7 +458,7 @@ namespace VR_Koni.Debugging
         /// </summary>
         /// <param name="vectors">This Array contains the "Checkpoints" of the path</param>
         /// <param name="time"></param>
-        /// <returns>The position at a given time</returns>
+        /// <returns>The Position at a given time</returns>
         /// <exception cref="Exception">Vectors input must have at least one value</exception>
         private static Vector3 LerpOverPath(Vector3[] vectors, float time){
             time = Mathf.Clamp01(time);
@@ -485,11 +485,11 @@ namespace VR_Koni.Debugging
         
         /// <summary>
         /// This method interpolates over an array of Quaternions ("Checkpoints") using spherical linear interpolation (Slerp).
-        /// Each segment takes the same amount of time regardless of the angular distance, so faster rotation occurs over longer arcs.
+        /// Each segment takes the same amount of time regardless of the angular distance, so faster Rotation occurs over longer arcs.
         /// </summary>
         /// <param name="rotations">Array of quaternion rotations (checkpoints)</param>
-        /// <param name="time">Normalized time (0 to 1) to interpolate along the rotation path</param>
-        /// <returns>The interpolated rotation at the given time</returns>
+        /// <param name="time">Normalized time (0 to 1) to interpolate along the Rotation path</param>
+        /// <returns>The interpolated Rotation at the given time</returns>
         /// <exception cref="Exception">Rotations input must have at least one value</exception>
         private static Quaternion SlerpOverPath(Quaternion[] rotations, float time){
             time = Mathf.Clamp01(time);

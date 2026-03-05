@@ -4,7 +4,7 @@ using UnityEngine;
 using VR_Koni.OnBoarding;
 using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 
 namespace VR_Koni
 {
@@ -51,7 +51,7 @@ namespace VR_Koni
             OnGameStateChanged?.Invoke(newState);
         }
 
-        public void PostSurgery(List<SDFShapes.TransformData> recording, float volume, Transform koniTransform)
+        public void PostSurgery(List<SurgeryFrame> recording, float volume, Transform koniTransform)
         {
             Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria, koniTransform);
             if (!loseCriteria.Contains(FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this

@@ -10,7 +10,7 @@ using VR_Koni.Localization;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
 
 using VR_Koni.UI.Views.MainMenu.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
 
 namespace VR_Koni
