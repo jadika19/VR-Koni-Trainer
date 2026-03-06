@@ -1,12 +1,12 @@
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Depth.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Deviation.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Velocity.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts;
 using VR_Koni.Domain;
+using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts
 {

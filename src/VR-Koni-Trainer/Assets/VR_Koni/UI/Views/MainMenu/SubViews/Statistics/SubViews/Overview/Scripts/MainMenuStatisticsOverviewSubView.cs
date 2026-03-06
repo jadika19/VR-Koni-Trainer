@@ -12,6 +12,7 @@ using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.Domain;
+using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {

@@ -4,10 +4,11 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
-using VR_Koni.UI.Common.Scripts.Components.CutoutViewer;
-using VR_Koni.UI.Common.Scripts.Helper;
-using VR_Koni.Domain;
+using VR_Koni.UI.Base;
+using VR_Koni.UserData;
+using CutoutViewer = VR_Koni.SDF.Raymarching.Scripts.CutoutViewer;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
+using Surgery = VR_Koni.Domain.Surgery;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts
 {
@@ -121,7 +122,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             DataManager.Instance.SetKoniTexture(surgery.FindingID);
                      
             generator.SetSDFDataRebased(
-                surgery.frameData,
+                surgery.SurgeryFrame,
                 slingShape,
                 helper.object1,
                 surgery.KoniPosition,

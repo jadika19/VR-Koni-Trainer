@@ -6,14 +6,16 @@
     "VR_Koni.Core",
     "VContainer",
     "Unity.Properties",
-    "Unity.Localization"
+    "Unity.Localization",
+    "VR_Koni.UI.Components",
+    "VR_Koni.UI.Base"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": false,
   "precompiledReferences": [],
-  "autoReferenced": false,
+  "autoReferenced": true, 
   "defineConstraints": [],
   "versionDefines": [],
   "noEngineReferences": false

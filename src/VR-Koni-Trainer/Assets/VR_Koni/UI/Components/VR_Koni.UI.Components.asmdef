@@ -1,0 +1,9 @@
+{
+  "name": "VR_Koni.UI.Components",
+  "rootNamespace": "",
+  "references": [
+    "Unity.Localization",
+    "VR_Koni.UI.Base"
+  ],
+  "autoReferenced": true
+}

@@ -1162,7 +1162,7 @@ PrefabInstance:
     - target: {fileID: 8406218352913400177, guid: d7c29ed4c060bca40b835ae49c7fc891,
         type: 3}
       propertyPath: m_Name
-      value: WaitingRoom
+      value: ConsultationRoom
       objectReference: {fileID: 0}
     - target: {fileID: 8860473901488345222, guid: d7c29ed4c060bca40b835ae49c7fc891,
         type: 3}

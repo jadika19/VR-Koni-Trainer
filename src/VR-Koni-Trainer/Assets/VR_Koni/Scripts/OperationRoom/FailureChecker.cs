@@ -6,6 +6,8 @@ using UnityEngine.Localization;
 using VR_Koni.GUI;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.Domain;
+using VR_Koni.UserData;
+using AdminOperationSettings = VR_Koni.Domain.AdminOperationSettings;
 
 namespace VR_Koni.OperationRoom
 {

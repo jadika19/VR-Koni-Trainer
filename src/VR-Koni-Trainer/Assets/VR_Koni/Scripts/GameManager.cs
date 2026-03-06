@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using VR_Koni.OnBoarding;
-using VR_Koni.OperationRoom;
-using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.Domain;
+using VR_Koni.OnBoarding;
+using VR_Koni.SDF.Raymarching.Scripts;
+using VR_Koni.UserData;
+using Surgery = VR_Koni.Domain.Surgery;
 
 namespace VR_Koni
 {
@@ -53,7 +54,20 @@ namespace VR_Koni
 
         public void PostSurgery(List<SurgeryFrame> recording, float volume, Transform koniTransform)
         {
-            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria, koniTransform);
+            // TODO Phase 1: replace DataManager calls with injected IUserRepository / IPatientSelectionService
+            Surgery surgery = new Surgery(
+                recording,
+                volume,
+                (float)activeSling.GetSlingOnTime(),
+                (float)activeSling.GetContactTime(),
+                loseCriteria,
+                DataManager.Instance.CurrentUser.Username,
+                DataManager.Instance.selectedPatient?.ID ?? -1,
+                0,  // TODO Phase 1: idealDepthMin from PatientSettings
+                0,  // TODO Phase 1: idealDepthMax from PatientSettings
+                koniTransform.position,
+                koniTransform.rotation
+            );
             if (!loseCriteria.Contains(LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
                 DataManager.Instance.WriteSurgery(surgery);
             if (loseCriteria.Count == 0)

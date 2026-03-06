@@ -9,6 +9,7 @@ using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
 using UnityEngine;
+using VR_Koni.Domain;
 using Color = System.Drawing.Color;
 
 namespace VR_Koni.UserData.Export
@@ -329,11 +330,11 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells[$"B{row}"].Hyperlink = new ExcelHyperLink(graphLink, UriKind.RelativeOrAbsolute);
             statsSheet.Cells[$"B{row}"].Value = surgery.Id;
             statsSheet.Cells[$"C{row}"].Value = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm:ss");
-            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMM, 2);
+            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMm, 2);
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
-            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMM, 2);
+            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMm, 2);
             statsSheet.Cells[$"I{row}"].Value = surgeryData.FailureReasons;
         }
 

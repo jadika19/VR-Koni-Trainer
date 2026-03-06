@@ -8,6 +8,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.Audio;
 using VR_Koni.GUI;
 using VR_Koni.Domain;
+using VR_Koni.UserData;
 using Object = UnityEngine.Object;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts

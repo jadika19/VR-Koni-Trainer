@@ -10,7 +10,7 @@ namespace VR_Koni.Domain
 
         public UserPrivileges  Privileges  { get; private set; }
         public string          Username    { get; private set; }
-        public List<Surgery>   Surgeries   { get; } = new();
+        public List<Surgery>   Surgeries { get; set; } = new();
         public UserPreferences Preferences { get; set; }
 
         public const string SQL_POST_QUERY = @"

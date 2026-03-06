@@ -8,6 +8,7 @@ using Mono.Data.Sqlite;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using VR_Koni.Domain;
 using VR_Koni.Localization;
 using VR_Koni.ScriptableObjects;
 
@@ -315,7 +316,7 @@ namespace VR_Koni.UserData
         {
             using IDbConnection con = OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = AdminOperationSettings.SQLSelectByIdQuery();
+            cmd.CommandText = AdminOperationSettings.SqlSelectByIdQuery();
 
             AddParams(cmd, new Dictionary<string, object> {
                 ["@id"] = AdminOperationSettings.SINGLETON_ID
@@ -336,7 +337,7 @@ namespace VR_Koni.UserData
 
             using IDbConnection con = OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = AdminOperationSettings.SQLUpdateQuery();
+            cmd.CommandText = AdminOperationSettings.SqlUpdateQuery();
 
             AddParams(cmd, AdminSettings.GetSqlParameters());
             cmd.ExecuteNonQuery();
@@ -572,7 +573,7 @@ namespace VR_Koni.UserData
         }
         
         
-        public List<Surgery> GetAllSurgeriesExceptAdmin()
+        public List<Domain.Surgery> GetAllSurgeriesExceptAdmin()
         {
             List<Surgery> allSurgeries = new();
             using IDbConnection con = OpenConnection();
@@ -592,7 +593,7 @@ namespace VR_Koni.UserData
         {
             using IDbConnection con = OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = Surgery.SQLPostQuery();
+            cmd.CommandText = Surgery.SqlPostQuery();
             AddParams(cmd, s.GetSqlParameters());
             cmd.ExecuteNonQuery();
             

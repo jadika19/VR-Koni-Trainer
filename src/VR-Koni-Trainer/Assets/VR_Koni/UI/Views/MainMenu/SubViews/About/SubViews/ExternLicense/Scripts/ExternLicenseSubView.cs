@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.ExternLicense.Scripts

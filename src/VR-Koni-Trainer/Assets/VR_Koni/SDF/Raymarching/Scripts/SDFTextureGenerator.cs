@@ -224,8 +224,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 SurgeryFrame f = transformData[i];
 
-                f.position = D.MultiplyPoint3x4(f.position);
-                f.rotation = deltaRot * f.rotation;
+                f.Position = D.MultiplyPoint3x4(f.Position);
+                f.Rotation = deltaRot * f.Rotation;
 
                 rebased.Add(f);
             }
@@ -250,9 +250,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             
             // Initialize bounds with the first transformed AABB
             SurgeryFrame firstFrame = _recordedFrames[0];
-            quaternion firstRotation = new quaternion(firstFrame.rotation.x, firstFrame.rotation.y, 
-                                                     firstFrame.rotation.z, firstFrame.rotation.w);
-            float3 firstPosition = new float3(firstFrame.position.x, firstFrame.position.y, firstFrame.position.z);
+            quaternion firstRotation = new quaternion(firstFrame.Rotation.x, firstFrame.Rotation.y, 
+                                                     firstFrame.Rotation.z, firstFrame.Rotation.w);
+            float3 firstPosition = new float3(firstFrame.Position.x, firstFrame.Position.y, firstFrame.Position.z);
             
             SDFShapes.AABB transformedAABB = localAABB.Transform(firstRotation, firstPosition);
             float3 globalMin = transformedAABB.min;
@@ -262,9 +262,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             for (int i = 1; i < _recordedFrames.Count; i++)
             {
                 var transformData = _recordedFrames[i];
-                quaternion rotation = new quaternion(transformData.rotation.x, transformData.rotation.y, 
-                                                   transformData.rotation.z, transformData.rotation.w);
-                float3 position = new float3(transformData.position.x, transformData.position.y, transformData.position.z);
+                quaternion rotation = new quaternion(transformData.Rotation.x, transformData.Rotation.y, 
+                                                   transformData.Rotation.z, transformData.Rotation.w);
+                float3 position = new float3(transformData.Position.x, transformData.Position.y, transformData.Position.z);
                 
                 transformedAABB = localAABB.Transform(rotation, position);
                 
@@ -337,8 +337,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             for (int i = 0; i < _recordedFrames.Count; i++)
             {
                 SurgeryFrame frame = _recordedFrames[i];
-                positions[i] = new Vector3(frame.position.x, frame.position.y, frame.position.z);
-                rotations[i] = new Vector4(frame.rotation.x, frame.rotation.y, frame.rotation.z, frame.rotation.w);
+                positions[i] = new Vector3(frame.Position.x, frame.Position.y, frame.Position.z);
+                rotations[i] = new Vector4(frame.Rotation.x, frame.Rotation.y, frame.Rotation.z, frame.Rotation.w);
             }
             
             // Create compute buffers

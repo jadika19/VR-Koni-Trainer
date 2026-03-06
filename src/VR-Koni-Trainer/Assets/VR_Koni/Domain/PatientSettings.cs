@@ -8,8 +8,9 @@ namespace VR_Koni.Domain
     /// </summary>
     public class PatientSettings
     {
-        public float IdealCutDepthMin { get; set; }
-        public float IdealCutDepthMax { get; set; }
+        public int PatientId { get; set; }
+        public int IdealCutDepthMin { get; set; }
+        public int IdealCutDepthMax { get; set; }
 
         public const string SQL_SELECT =
             "SELECT ideal_cut_depth_min, ideal_cut_depth_max " +
@@ -26,8 +27,8 @@ namespace VR_Koni.Domain
 
         public PatientSettings(IDataReader reader)
         {
-            IdealCutDepthMin = reader.GetFloat(0);
-            IdealCutDepthMax = reader.GetFloat(1);
+            IdealCutDepthMin = reader.GetInt16(0);
+            IdealCutDepthMax = reader.GetInt16(1);
         }
     }
 }

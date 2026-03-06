@@ -2,16 +2,14 @@ using System;
 using System.Collections;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.Localization;
-using VR_Koni.UI.Common.Scripts.Components.Dialog;
-
+using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Views.MainMenu.Scripts;
-using VR_Koni.Domain;
-using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
+using VR_Koni.UserData;
+using static VR_Koni.UI.Base.LocalizationHelper;
 
 namespace VR_Koni
 {
@@ -43,7 +41,7 @@ namespace VR_Koni
             DataManager.Instance?.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
             isLoggedIn = false;
-            SwitchToVRWaitingRoom();
+            SwitchToConsultationRoom();
             OnLoginStateChanged?.Invoke(false);
         }
 
@@ -51,7 +49,7 @@ namespace VR_Koni
         {
             OnSwitchToLoginOrMainMenu?.Invoke();
             isLoggedIn = true;
-            SwitchToVRWaitingRoom();
+            SwitchToConsultationRoom();
             OnLoginStateChanged?.Invoke(true);
         }
 
@@ -61,7 +59,7 @@ namespace VR_Koni
             OnSwitchToLoginOrMainMenu?.Invoke();
             isLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
-            SwitchToVRWaitingRoom();
+            SwitchToConsultationRoom();
             OnLoginStateChanged?.Invoke(true);
         }
 
@@ -81,11 +79,11 @@ namespace VR_Koni
         public static void SwitchToVRCalibration() =>
             instance.StartCoroutine( SceneHelper.LoadScene("VR_HeadsetCalibration", mode: LoadSceneMode.Single));
 
-        private static void SwitchToVRWaitingRoom()
+        private static void SwitchToConsultationRoom()
         {
-            if (SceneManager.GetSceneByName("VR_WaitingRoom").isLoaded == false)
+            if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded == false)
             {
-                instance.StartCoroutine( SceneHelper.LoadScene("VR_WaitingRoom", mode: LoadSceneMode.Single));
+                instance.StartCoroutine( SceneHelper.LoadScene("ConsultationRoom", mode: LoadSceneMode.Single));
             }
         }
         

@@ -1,5 +1,5 @@
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniLicense.Scripts
 {

@@ -2,8 +2,9 @@ using System;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.Domain;
+using VR_Koni.UI.Base;
+using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
 {

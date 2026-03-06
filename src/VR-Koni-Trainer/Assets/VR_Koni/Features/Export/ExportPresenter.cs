@@ -4,11 +4,10 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.Features.Export.Data;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
-using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
-using VR_Koni.Domain;
-using VR_Koni.UserData.Export;
+using VR_Koni.UI.Components.Dialog;
 
 namespace VR_Koni.Features.Export
 {
@@ -27,6 +26,7 @@ namespace VR_Koni.Features.Export
         private readonly IExcelExportService exportService;
         private readonly IUploadOrchestrator uploadOrchestrator;
         private readonly ExportViewModel viewModel;
+        private readonly IFolderPicker folderPicker;
         private IUploadProvider currentProvider;
 
         private VisualElement dialogLayer;
@@ -43,11 +43,12 @@ namespace VR_Koni.Features.Export
         public ExportPresenter(
             IExcelExportService exportService,
             IUploadOrchestrator uploadOrchestrator,
-            ExportViewModel viewModel)
+            ExportViewModel viewModel,  IFolderPicker folderPicker)
         {
             this.exportService = exportService;
             this.uploadOrchestrator = uploadOrchestrator;
             this.viewModel = viewModel;
+            this.folderPicker = folderPicker;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -154,7 +155,7 @@ namespace VR_Koni.Features.Export
             try
             {
                 // Open folder dialog (runs on main thread)
-                string targetDir = await CustomDialogBox.OpenSaveFolderDialogAsync();
+                string targetDir = await folderPicker.OpenSaveFolderDialogAsync();
                 if (string.IsNullOrEmpty(targetDir))
                 {
                     viewModel.Reset();
@@ -192,7 +193,7 @@ namespace VR_Koni.Features.Export
 
         public string GetSavedNextcloudUrl()
         {
-            return DataManager.Instance.CurrentUser?.Preferences?.NextcloudUrl ?? "";
+            return ""; // ToDo: replace DataManager.Instance.CurrentUser?.Preferences?.NextcloudUrl ?? "";
         }
         private void OnUploadClicked()
         {

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
 using VR_Koni.Domain;
+using VR_Koni.UserData;
 
 namespace VR_Koni.Magnifier
 {

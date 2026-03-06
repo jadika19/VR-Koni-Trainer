@@ -1,8 +1,9 @@
 using System.Linq;
 using UnityEngine.UIElements;
 using VR_Koni;
-using VR_Koni.UI.Common.Scripts.Helper;
-using VR_Koni.Domain;
+using VR_Koni.UI.Base;
+using VR_Koni.UserData;
+using Surgery = VR_Koni.Domain.Surgery;
 
 public class SuccessView : IUIView
 {
