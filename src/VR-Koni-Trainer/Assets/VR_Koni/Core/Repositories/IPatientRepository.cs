@@ -3,14 +3,15 @@ using System.Collections.Generic;
 namespace VR_Koni.Core.Repositories
 {
     /// <summary>
-    /// Definiert den Lesezugriff auf den Patienten-Katalog aus ScriptableObjects. Schreiboperationen sind zur Laufzeit nicht vorgesehen.
+    /// Defines read-only access to the patient catalog (ScriptableObjects at runtime).
+    /// Returns IPatientData so Core has no dependency on KoniTrainer.PatientSelection.
     /// </summary>
     public interface IPatientRepository
     {
-        /// <summary>Gibt alle verfügbaren Patienten-ScriptableObjects zurück.</summary>
-        IReadOnlyList<PatientSO> GetAll();
+        /// <summary>Returns all available patients.</summary>
+        IReadOnlyList<IPatientData> GetAll();
 
-        /// <summary>Gibt den Patienten mit der angegebenen ID zurück, oder null wenn nicht gefunden.</summary>
-        PatientSO GetById(int id);
+        /// <summary>Returns the patient with the given ID, or null if not found.</summary>
+        IPatientData GetById(int id);
     }
 }

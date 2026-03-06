@@ -1,7 +1,5 @@
 using System;
 using UnityEngine.Localization;
-using VR_Koni.UI.Common.Scripts.Components.Dialog;
-using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
 
 namespace VR_Koni.Features.Export
 {

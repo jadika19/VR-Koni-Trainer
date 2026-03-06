@@ -38,7 +38,7 @@ namespace VR_Koni.Tests.Editor
             var frames = GetDummyFrames();
         
             // ACT – Surgery-Objekt erstellen (führt interne Berechnungen aus)
-            var surgery = new Surgery(frames, 2f, 5000f, 3000f, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(frames, 2f, 5000f, 3000f, new List<LoseCriteria>());
         
             // ASSERT – Ergebnisse prüfen
             Assert.AreEqual(2000f, surgery.VolumeInMm, TEST_DELTA, "Volume should be correctly scaled in mm³");
@@ -61,7 +61,7 @@ namespace VR_Koni.Tests.Editor
             };
 
             // ACT
-            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ASSERT
             Assert.AreEqual(0, surgery.LLETZ, "LLETZ should be 0 if Depth is between 8 and 10 after multiplication");
@@ -80,7 +80,7 @@ namespace VR_Koni.Tests.Editor
             };
 
             // ACT
-            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ASSERT: LLETZ should be > 0 when MaxDepth < 8
             Assert.AreEqual(1, surgery.LLETZ, "LLETZ should be the difference from 8 when MaxDepth < 8");
@@ -99,7 +99,7 @@ namespace VR_Koni.Tests.Editor
             };
 
             // ACT
-            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ASSERT: LLETZ should be difference from 10+1 when MaxDepth > 10
             Assert.AreEqual(2, surgery.LLETZ, "LLETZ should handle Depth > 10 correctly according to constructor logic");
@@ -113,7 +113,7 @@ namespace VR_Koni.Tests.Editor
         public void GetSqlParameters_ContainsExpectedKeysAndFormats()
         {
             // ARRANGE
-            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ACT
             var dict = surgery.GetSqlParameters();
@@ -140,10 +140,10 @@ namespace VR_Koni.Tests.Editor
         public void GetSqlParameters_FailureReasonsAreStoredAsNumbers()
         {
             var frames = GetDummyFrames();
-            var criteria = new List<FailureChecker.LoseCriteria>
+            var criteria = new List<LoseCriteria>
             {
-                FailureChecker.LoseCriteria.SURGERY_TOOK_TOO_LONG,
-                FailureChecker.LoseCriteria.TOOL_TOO_DEEP
+                LoseCriteria.SURGERY_TOOK_TOO_LONG,
+                LoseCriteria.TOOL_TOO_DEEP
             };
             var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, criteria);
 
@@ -159,7 +159,7 @@ namespace VR_Koni.Tests.Editor
         public void GetDepthData_ReturnsRelativeTimestamps()
         {
             // ARRANGE
-            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ACT
             var depthData = surgery.GetDepthData();
@@ -176,7 +176,7 @@ namespace VR_Koni.Tests.Editor
         public void GetVelocityData_ReturnsExpectedNumberOfEntries()
         {
             // ARRANGE
-            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ACT
             var velData = surgery.GetVelocityData();
@@ -193,7 +193,7 @@ namespace VR_Koni.Tests.Editor
         public void GetMainDirectionData_PairsCoordinateAndDepth()
         {
             // ARRANGE
-            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
 
             // ACT
             var dirData = surgery.GetMainDirectionData();
@@ -211,7 +211,7 @@ namespace VR_Koni.Tests.Editor
         public void GetImagePath_ReturnsValidApplicationPath()
         {
             // ARRANGE
-            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>())
+            var surgery = new Surgery(GetDummyFrames(), 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>())
             {
                 Id = 42
             };
@@ -240,7 +240,7 @@ namespace VR_Koni.Tests.Editor
             };
         
             // ACT
-            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
         
             // ASSERT
             Assert.AreEqual(0f, surgery.MaxDepthInMm, "MaxDepth should be 0 when all frames have same Depth");
@@ -263,7 +263,7 @@ namespace VR_Koni.Tests.Editor
             var frames = new List<SurgeryFrame>();
         
             // ACT
-            var surgery = new Surgery(frames, 1f, 0f, 0f, new List<FailureChecker.LoseCriteria>());
+            var surgery = new Surgery(frames, 1f, 0f, 0f, new List<LoseCriteria>());
             
             // ASSERT
             Assert.AreEqual(0f, surgery.MaxDepthInMm, "MaxDepth should be 0 for empty frame list");

@@ -7,6 +7,7 @@ using System.Linq;
 using Mono.Data.Sqlite;
 using Unity.Mathematics;
 using UnityEngine;
+using VR_Koni.Domain;
 using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
 
@@ -47,7 +48,7 @@ namespace VR_Koni.UserData
         private const string TIMESTAMP_FORMAT = "dd.MM.yyyy HH:mm:ss";
         
         public List<SurgeryFrame> frameData = new();
-        private List<FailureChecker.LoseCriteria> loseCriteria = new();
+        private List<LoseCriteria> loseCriteria = new();
 
         public Vector3 KoniPosition {get; private set;}
         public Quaternion KoniRotation {get; private set;}
@@ -65,7 +66,7 @@ namespace VR_Koni.UserData
         /// <param name="slingOnTime">Time the sling was on in milliseconds</param>
         /// <param name="contactTime">Contact time in milliseconds</param>
         /// <param name="loseCriteria">List of failure criteria applicable for this surgery attempt</param>
-        public Surgery(List<SurgeryFrame> frameData, float volume, float slingOnTime, float contactTime, List<FailureChecker.LoseCriteria> loseCriteria, Transform koniTransform = null, int findingid = -1) 
+        public Surgery(List<SurgeryFrame> frameData, float volume, float slingOnTime, float contactTime, List<LoseCriteria> loseCriteria, Transform koniTransform = null, int findingid = -1) 
         {
             if (DataManager.Instance.CurrentUser != null)
                 Username = DataManager.Instance.CurrentUser.Username;
@@ -358,7 +359,7 @@ namespace VR_Koni.UserData
         public string GetFailureReasons()
         {
             string failureReasons = "";
-            foreach (FailureChecker.LoseCriteria criteria in loseCriteria)
+            foreach (LoseCriteria criteria in loseCriteria)
             {
                 failureReasons += (FailureChecker.GetLoseCriteriaAsString(criteria)) + "; ";
             }

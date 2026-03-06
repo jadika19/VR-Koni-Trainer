@@ -23,70 +23,70 @@ namespace VR_Koni.UserData
             "surgery_took_too_long, " +
             "tool_contact_with_speculum_while_active";
 
-        public static readonly FailureChecker.LoseCriteria[] ConfigurableLoseCriteria =
+        public static readonly LoseCriteria[] ConfigurableLoseCriteria =
         {
-            FailureChecker.LoseCriteria.SURGERY_TOOK_TOO_LONG,
-            FailureChecker.LoseCriteria.TOOL_TOO_DEEP,
-            FailureChecker.LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT,
-            FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE,
-            FailureChecker.LoseCriteria.TOOL_TURNED_OFF_INSIDE,
-            FailureChecker.LoseCriteria.TOOL_DROPPED_INSIDE,
-            FailureChecker.LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
-            FailureChecker.LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE,
-            FailureChecker.LoseCriteria.WIRE_HIT_WRONG_OBJECT,
-            FailureChecker.LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE
+            LoseCriteria.SURGERY_TOOK_TOO_LONG,
+            LoseCriteria.TOOL_TOO_DEEP,
+            LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT,
+            LoseCriteria.TOOL_TURNED_ON_INSIDE,
+            LoseCriteria.TOOL_TURNED_OFF_INSIDE,
+            LoseCriteria.TOOL_DROPPED_INSIDE,
+            LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
+            LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE,
+            LoseCriteria.WIRE_HIT_WRONG_OBJECT,
+            LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE
         };
 
-        public bool IsLoseCriteriaEnabled(FailureChecker.LoseCriteria criteria)
+        public bool IsLoseCriteriaEnabled(LoseCriteria criteria)
         {
             return criteria switch
             {
-                FailureChecker.LoseCriteria.SURGERY_TOOK_TOO_LONG                  => SurgeryTookTooLong,
-                FailureChecker.LoseCriteria.TOOL_TOO_DEEP                          => ToolTooDeep,
-                FailureChecker.LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT         => ToolHandleContactWithDonut,
-                FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE                  => ToolTurnedOnInside,
-                FailureChecker.LoseCriteria.TOOL_TURNED_OFF_INSIDE                 => ToolTurnedOffInside,
-                FailureChecker.LoseCriteria.TOOL_DROPPED_INSIDE                    => ToolDroppedInside,
-                FailureChecker.LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE=> ToolContactWithCylinderWhileActive,
-                FailureChecker.LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE              => ToolDroppedWhileActive,
-                FailureChecker.LoseCriteria.WIRE_HIT_WRONG_OBJECT                  => WireHitWrongObject,
-                FailureChecker.LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE=> ToolContactWithSpeculumWhileActive,
+                LoseCriteria.SURGERY_TOOK_TOO_LONG                  => SurgeryTookTooLong,
+                LoseCriteria.TOOL_TOO_DEEP                          => ToolTooDeep,
+                LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT         => ToolHandleContactWithDonut,
+                LoseCriteria.TOOL_TURNED_ON_INSIDE                  => ToolTurnedOnInside,
+                LoseCriteria.TOOL_TURNED_OFF_INSIDE                 => ToolTurnedOffInside,
+                LoseCriteria.TOOL_DROPPED_INSIDE                    => ToolDroppedInside,
+                LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE=> ToolContactWithCylinderWhileActive,
+                LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE              => ToolDroppedWhileActive,
+                LoseCriteria.WIRE_HIT_WRONG_OBJECT                  => WireHitWrongObject,
+                LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE=> ToolContactWithSpeculumWhileActive,
                 _ => true
             };
         }
 
-        public void SetLoseCriteriaEnabled(FailureChecker.LoseCriteria criteria, bool enabled)
+        public void SetLoseCriteriaEnabled(LoseCriteria criteria, bool enabled)
         {
             switch (criteria)
             {
-                case FailureChecker.LoseCriteria.SURGERY_TOOK_TOO_LONG:
+                case LoseCriteria.SURGERY_TOOK_TOO_LONG:
                     SurgeryTookTooLong = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_TOO_DEEP:
+                case LoseCriteria.TOOL_TOO_DEEP:
                     ToolTooDeep = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT:
+                case LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT:
                     ToolHandleContactWithDonut = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE:
+                case LoseCriteria.TOOL_TURNED_ON_INSIDE:
                     ToolTurnedOnInside = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_TURNED_OFF_INSIDE:
+                case LoseCriteria.TOOL_TURNED_OFF_INSIDE:
                     ToolTurnedOffInside = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_DROPPED_INSIDE:
+                case LoseCriteria.TOOL_DROPPED_INSIDE:
                     ToolDroppedInside = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE:
+                case LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE:
                     ToolContactWithCylinderWhileActive = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE:
+                case LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE:
                     ToolDroppedWhileActive = enabled;
                     break;
-                case FailureChecker.LoseCriteria.WIRE_HIT_WRONG_OBJECT:
+                case LoseCriteria.WIRE_HIT_WRONG_OBJECT:
                     WireHitWrongObject = enabled;
                     break;
-                case FailureChecker.LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE:
+                case LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE:
                     ToolContactWithSpeculumWhileActive = enabled;
                     break;
             }

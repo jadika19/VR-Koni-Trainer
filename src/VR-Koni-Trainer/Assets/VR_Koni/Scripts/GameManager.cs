@@ -13,7 +13,7 @@ namespace VR_Koni
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
         public static event Action OnRestartOperation;
-        public readonly List<FailureChecker.LoseCriteria> loseCriteria = new();
+        public readonly List<LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
         private SDFSling activeSling = null;
@@ -54,7 +54,7 @@ namespace VR_Koni
         public void PostSurgery(List<SurgeryFrame> recording, float volume, Transform koniTransform)
         {
             Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria, koniTransform);
-            if (!loseCriteria.Contains(FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
+            if (!loseCriteria.Contains(LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
                 DataManager.Instance.WriteSurgery(surgery);
             if (loseCriteria.Count == 0)
             {
@@ -67,7 +67,7 @@ namespace VR_Koni
             }
         }
 
-        public void AddLoseCriteria(FailureChecker.LoseCriteria criteria)
+        public void AddLoseCriteria(LoseCriteria criteria)
         {
             loseCriteria.Add(criteria);
             if (criteria < 0)
@@ -76,13 +76,13 @@ namespace VR_Koni
             }
         }
 
-        public void RemoveLoseCriteria(FailureChecker.LoseCriteria criteria)
+        public void RemoveLoseCriteria(LoseCriteria criteria)
         {
             loseCriteria.Remove(criteria);
             
         }
 
-        public List<FailureChecker.LoseCriteria> GetLoseCriteria()
+        public List<LoseCriteria> GetLoseCriteria()
         {
             return loseCriteria;
         }

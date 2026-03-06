@@ -4,26 +4,26 @@ using VR_Koni.Domain;
 namespace VR_Koni.Core.Repositories
 {
     /// <summary>
-    /// Definiert den Zugriff auf die Benutzertabelle in SQLite.
+    /// Defines access to the user table in SQLite.
     /// </summary>
     public interface IUserRepository
     {
-        /// <summary>Gibt den Benutzer mit dem angegebenen Benutzernamen zurück, oder null wenn nicht gefunden.</summary>
+        /// <summary>Returns the user with the given username, or null if not found.</summary>
         User GetByUsername(string username);
 
-        /// <summary>Gibt alle gespeicherten Benutzer zurück.</summary>
+        /// <summary>Returns all stored users.</summary>
         IReadOnlyList<User> GetAll();
 
-        /// <summary>Legt einen neuen Benutzer in der Datenbank an.</summary>
+        /// <summary>Inserts a new user into the database.</summary>
         void Insert(User user);
 
-        /// <summary>Aktualisiert die Daten eines bestehenden Benutzers.</summary>
+        /// <summary>Updates the data of an existing user.</summary>
         void Update(User user);
 
-        /// <summary>Löscht den Benutzer mit dem angegebenen Benutzernamen.</summary>
+        /// <summary>Deletes the user with the given username.</summary>
         void Delete(string username);
 
-        /// <summary>Gibt true zurück wenn der Benutzername bereits vergeben ist.</summary>
+        /// <summary>Returns true if the username is already taken.</summary>
         bool UsernameExists(string username);
     }
 }

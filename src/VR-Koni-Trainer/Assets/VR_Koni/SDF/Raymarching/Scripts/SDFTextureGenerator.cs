@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
+using VR_Koni.Domain;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {

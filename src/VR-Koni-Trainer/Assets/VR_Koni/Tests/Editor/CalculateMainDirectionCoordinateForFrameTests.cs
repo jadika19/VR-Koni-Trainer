@@ -20,7 +20,7 @@ namespace VR_Koni.Tests.Editor
                 new SurgeryFrame { Position = new Vector3(10, 0, 0) }
             };
             ReflectionHelper<Surgery> reflectionHelper =
-                new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(),null, -1);
+                new(frames, 1.0f, 0.5f, 0.2f, new List<LoseCriteria>(),null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateMainDirectionCoordinateForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act
@@ -40,7 +40,7 @@ namespace VR_Koni.Tests.Editor
                 new SurgeryFrame { Position = new Vector3(5, 5, 5) },
                 new SurgeryFrame { Position = new Vector3(5, 5, 5) }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateMainDirectionCoordinateForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act
@@ -60,7 +60,7 @@ namespace VR_Koni.Tests.Editor
                 new SurgeryFrame { Position = new Vector3(1, 2, 3) },
                 new SurgeryFrame { Position = new Vector3(4, 6, 3) }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateMainDirectionCoordinateForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act
@@ -80,7 +80,7 @@ namespace VR_Koni.Tests.Editor
             {
                 new SurgeryFrame { Position = new Vector3(1, 2, 3) }
             };
-            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<FailureChecker.LoseCriteria>(), null, -1);
+            ReflectionHelper<Surgery> reflectionHelper = new(frames, 1.0f, 0.5f, 0.2f, new List<LoseCriteria>(), null, -1);
             MethodInfo method = reflectionHelper.GetMethod("CalculateMainDirectionCoordinateForFrame", BindingFlags.Instance | BindingFlags.NonPublic);
 
             // Act

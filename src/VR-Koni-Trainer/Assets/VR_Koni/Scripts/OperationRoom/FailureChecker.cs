@@ -281,7 +281,7 @@ namespace VR_Koni.OperationRoom
             }
         }
 
-        public static LocalizedString GetLocalizedString(FailureChecker.LoseCriteria fc)
+        public static LocalizedString GetLocalizedString(LoseCriteria fc)
         {
             return loseCriteriaDict[fc];
         }

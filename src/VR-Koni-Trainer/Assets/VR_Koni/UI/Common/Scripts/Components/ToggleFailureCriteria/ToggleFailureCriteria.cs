@@ -1,8 +1,10 @@
-using UnityEngine.Localization;
+
 using UnityEngine.UIElements;
 
 using VR_Koni.OperationRoom;
 using VR_Koni.Domain;
+using VR_Koni.UserData;
+using AdminOperationSettings = VR_Koni.Domain.AdminOperationSettings;
 
 namespace VR_Koni.UI.Common.Scripts.Components.ToggleFailureCriteria
 {
@@ -24,7 +26,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.ToggleFailureCriteria
             {
                 mode = ScrollViewMode.Vertical,
             };
-            foreach (FailureChecker.LoseCriteria fc in AdminOperationSettings.ConfigurableLoseCriteria)
+            foreach (LoseCriteria fc in AdminOperationSettings.ConfigurableLoseCriteria)
             {
                 Toggle tmp = new Toggle
                 {
