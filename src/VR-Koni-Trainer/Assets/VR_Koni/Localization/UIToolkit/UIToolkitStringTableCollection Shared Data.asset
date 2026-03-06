@@ -439,14 +439,6 @@ MonoBehaviour:
     m_Key: MainMenuScreenManagerContinueOnboardingCheckboxLabel
     m_Metadata:
       m_Items: []
-  - m_Id: 50830119646900224
-    m_Key: MainMenuScreenManagerEnterHeadsetCalibrationVRPopupDescription
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50830070313496576
-    m_Key: MainMenuScreenManagerEnterHeadsetCalibrationVRPopupHeader
-    m_Metadata:
-      m_Items: []
   - m_Id: 140066178668470272
     m_Key: MainMenuScreenManagerEnterVRCheckboxLabel
     m_Metadata:
@@ -505,14 +497,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6149532114945
     m_Key: MainMenuSettingsViewHandednessLabelText
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50820530364854272
-    m_Key: MainMenuSettingsViewHeadsetCalibrationButtonText
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50820372042461184
-    m_Key: MainMenuSettingsViewHeadsetCalibrationLabelText
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114944

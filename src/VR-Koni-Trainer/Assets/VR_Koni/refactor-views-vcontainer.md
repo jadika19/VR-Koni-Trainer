@@ -15,7 +15,7 @@ The architecture design is documented in `koni-restructure.md`. This document is
 | Core asmdef first   | Yes — Phase 0 creates it                                                                    | Features need shared interfaces; without Core asmdef, every feature asmdef would reference Assembly-CSharp     |
 | DataManager removal | Via facade (Phase 1), deleted last (Phase 5)                                                | ~20 call sites can't be migrated at once; facade lets them coexist                                             |
 | Static events       | Replaced with plain C# events on services                                                   | Zero extra dependencies; subscribers inject the service and wire `+=`/`-=` in `IStartable.Start`/`IDisposable.Dispose` |
-| Feature order       | Authentication → Calibration → MainMenu → PatientSelection → Admin → Statistics → Operation | Least-coupled first; each phase leaves the app fully functional                                                |
+| Feature order       | Authentication → MainMenu → PatientSelection → Admin → Statistics → Operation | Least-coupled first; each phase leaves the app fully functional                                                |
 | ViewBase            | MonoBehaviour for screen-level views only                                                   | Sub-views (IView, plain C#) receive VisualElement from parent — no MonoBehaviour needed                        |
 
 ---
@@ -28,8 +28,7 @@ The architecture design is documented in `koni-restructure.md`. This document is
 | **1 — Data Layer**        | DataManager → Facade + 5 Repositories                              | Yes — repositories registered | Yes               |
 | **2 — Services**          | ISessionService, INavigationService, IPatientSelectionService      | Yes — services registered     | Yes               |
 | **3a — Authentication**   | LoginPresenter, RegisterPresenter, AuthenticationScope             | Yes                           | Yes               |
-| **3b — Calibration**      | CalibrationService, HeightAdjustmentView, CalibrationScope         | Yes                           | Yes               |
-| **3c — MainMenu**         | MainMenuTabController, sub-feature presenters, WaitingRoomScope    | Yes                           | Yes               |
+| **3b — MainMenu**         | MainMenuTabController, sub-feature presenters, WaitingRoomScope    | Yes                           | Yes               |
 | **3d — PatientSelection** | PatientSelectionPresenter, ViewModel, localization                 | Yes                           | Yes               |
 | **3e — Admin**            | AdminPresenter, AdminScope                                         | Yes                           | Yes               |
 | **3f — Statistics**       | 3 Presenters, StatisticsTabController, flattened nav               | Yes                           | Yes               |
@@ -936,8 +935,7 @@ If a feature assembly has **multiple ViewModels**, repeat the attribute once per
 | Phase | asmdef name                  | ViewModels inside         |
 |-------|------------------------------|---------------------------|
 | 3a    | `KoniTrainer.Authentication`   | —                         |
-| 3b    | `KoniTrainer.Calibration`      | —                         |
-| 3c    | `KoniTrainer.MainMenu`         | —                         |
+| 3b    | `KoniTrainer.MainMenu`         | —                         |
 | 3d    | `KoniTrainer.PatientSelection` | `PatientSelectionViewModel` |
 | 3e    | `KoniTrainer.Admin`            | `PatientSettingsViewModel`  |
 | 3f    | `KoniTrainer.Statistics`       | —                         |
@@ -1455,8 +1453,6 @@ namespace KoniTrainer.Core.Services
         /// <summary>Loads the operation scenes (MainScene + OperationRoom additive).</summary>
         void NavigateToOperation();
 
-        /// <summary>Loads the calibration scene.</summary>
-        void NavigateToCalibration();
     }
 
     public enum MainMenuTarget { Home, Statistics, Guide, Settings, Tutorials, Admin, About }
@@ -1600,8 +1596,6 @@ OperationRoomScope  (VR_OperationRoom scene, Scoped — child of Root)
 ├── ResultScreenPresenter
 └── OperationEntryPoint
 
-CalibrationScope  (VR_HeadsetCalibration scene, Scoped — child of Root)
-└── CalibrationService, HeightAdjustmentPresenter
 ```
 
 > **Rule of thumb:** Repositories and services have no knowledge of Unity types (`MonoBehaviour`, `VisualElement`, `SceneManager`) — they are plain C# and fully testable without a running Unity instance. Everything Unity-specific lives in presenters, entry points, and MonoBehaviours, which receive what they need via VContainer injection.
@@ -1662,10 +1656,14 @@ namespace KoniTrainer.Core.Infrastructure
 
 ### Phase 0 verification
 
-- [ ] Project compiles with zero errors after adding Core asmdef
-- [ ] Package Manager shows VContainer
+- [ ] Project compiles with zero errors (kleine UI-Fehler offen)
+- [x] Package Manager shows VContainer
 - [ ] `RootLifetimeScope` appears in VR_WaitingRoom scene
 - [ ] Play mode: no VContainer errors in console
+- [x] Domain-Assembly `VR_Koni.Domain` erstellt, alte Duplikate in `Scripts/UserData/` gelöscht
+- [x] `VR_Koni.UI.Base` + `VR_Koni.UI.Components` Assemblies erstellt
+- [x] `VR_Koni.Export` Assembly mit `IFolderPicker` Interface
+- [x] `GameManager.PostSurgery` auf neuen Surgery-Konstruktor migriert
 - [ ] Existing Export feature still works — `ExportFactory` is still in use, `ExportScope` is not introduced yet
 
 ---
@@ -2061,12 +2059,6 @@ namespace KoniTrainer.Core.Services
                 await SceneManager.LoadSceneAsync("VR_OperationRoom", LoadSceneMode.Additive);
         }
 
-        /// <summary>Loads the calibration scene VR_HeadsetCalibration.</summary>
-        public async void NavigateToCalibration()
-        {
-            using (LifetimeScope.EnqueueParent(_rootScope))
-                await SceneManager.LoadSceneAsync("VR_HeadsetCalibration", LoadSceneMode.Single);
-        }
     }
 }
 ```
@@ -2223,9 +2215,6 @@ RootLifetimeScope  (DontDestroyOnLoad — survives scene changes)
 │   ├── ResultScreenPresenter   ──subscribes──► OperationService.OperationCompleted
 │   └── MonoBehaviours: SDFSling, FailureChecker, HapticFeedback, HoseController
 │
-└── CalibrationScope  (VR_HeadsetCalibration — Scoped, child of Root)
-    ├── CalibrationService
-    └── HeightAdjustmentPresenter
 ```
 
 ---
@@ -2744,11 +2733,15 @@ namespace KoniTrainer.Core.Infrastructure
 
 ---
 
-# Phase 3b — Calibration Feature
+# ~~Phase 3b — Calibration Feature~~ DELETED
 
-Simple, isolated scene. No ViewModel needed.
+> Calibration scene and all related code removed from the project (2026-03-06). Phase 3b is skipped; former 3c–3h renumber to 3b–3g below.
 
-**New file:** `Assets/KoniTrainer/Features/Calibration/CalibrationScope.cs`
+---
+
+# Phase 3b — MainMenu Feature
+
+**New file:** `Assets/KoniTrainer/Features/MainMenu/WaitingRoomScope.cs`
 
 ```csharp
 using UnityEngine;
@@ -2756,269 +2749,14 @@ using UnityEngine.UIElements;
 using VContainer;
 using VContainer.Unity;
 
-namespace KoniTrainer.Calibration
+namespace KoniTrainer.MainMenu
 {
-    /// <summary>
-    /// VContainer scope for the VR_HeadsetCalibration scene. Registers CalibrationService and HeightAdjustmentPresenter as scoped dependencies.
-    /// </summary>
-    public class CalibrationScope : LifetimeScope
+    public class WaitingRoomScope : LifetimeScope
     {
-        [SerializeField] UIDocument calibrationDocument;
-
-        protected override void Configure(IContainerBuilder builder)
-        {
-            builder.RegisterComponent(calibrationDocument);
-            builder.Register<CalibrationService>(Lifetime.Scoped);
-            builder.RegisterEntryPoint<HeightAdjustmentPresenter>();
-            builder.RegisterEntryPoint<CalibrationEntryPoint>();
-        }
+        // see Phase 3b — MainMenu Feature below
     }
 }
 ```
-
-**New file:** `Assets/KoniTrainer/Features/Calibration/CalibrationService.cs`
-
-```csharp
-using System;
-using System.Collections.Generic;
-using UnityEngine;
-using VContainer.Unity;
-
-namespace KoniTrainer.Calibration
-{
-    /// <summary>
-    /// Encapsulates the logic for adjusting the height of the patient model.
-    /// Controlled by <c>HeightAdjustmentPresenter</c> and persists the
-    /// offset via <c>IPreferencesRepository</c>.
-    /// Implements <c>ITickable</c> so that VContainer calls <c>Tick()</c> per frame —
-    /// replaces <c>MonoBehaviour.Update()</c> from the old <c>HeightAdjustment.cs</c>.
-    /// </summary>
-    public class CalibrationService : ITickable, IDisposable
-    {
-        readonly IPreferencesRepository _prefs;
-
-        const float MinHeight = -0.219f;
-        const float MaxHeight =  0.389f;
-        const float Speed     =  0.01f;
-
-        bool  _isMoving;
-        int   _direction; // +1 = up, -1 = down
-        float _currentOffset;
-
-        Tuple<GameObject, Vector3>[] _patientObjects;
-
-        public CalibrationService(IPreferencesRepository prefs)
-        {
-            _prefs = prefs;
-            _currentOffset = _prefs.GetPreferences().PatientHeight;
-            InitPatientObjects();
-        }
-
-        void InitPatientObjects()
-        {
-            GameObject[] objs = GameObject.FindGameObjectsWithTag("Patient");
-            _patientObjects = new Tuple<GameObject, Vector3>[objs.Length];
-            for (int i = 0; i < objs.Length; i++)
-                _patientObjects[i] = new Tuple<GameObject, Vector3>(objs[i], objs[i].transform.position);
-        }
-
-        /// <summary>Starts continuous upward movement. Called from <c>HeightAdjustmentPresenter</c>.</summary>
-        public void StartMoveUp()   { _isMoving = true; _direction = +1; }
-
-        /// <summary>Starts continuous downward movement. Called from <c>HeightAdjustmentPresenter</c>.</summary>
-        public void StartMoveDown() { _isMoving = true; _direction = -1; }
-
-        /// <summary>
-        /// Stops the movement and persists the new offset in the database.
-        /// Called when the button is released or the pointer leaves it.
-        /// </summary>
-        public void StopMove()
-        {
-            _isMoving = false;
-            UserPreferences prefs = _prefs.GetPreferences();
-            prefs.PatientHeight = _currentOffset;
-            _prefs.SavePreferences(prefs);
-        }
-
-        /// <summary>
-        /// Moves all patient GameObjects continuously.
-        /// Called automatically per frame by VContainer (<c>ITickable</c>).
-        /// </summary>
-        public void Tick()
-        {
-            if (!_isMoving || _patientObjects == null) return;
-
-            _currentOffset = Mathf.Clamp(
-                _currentOffset + Speed * Time.deltaTime * _direction,
-                MinHeight, MaxHeight);
-
-            foreach (Tuple<GameObject, Vector3> entry in _patientObjects)
-            {
-                Vector3 pos = entry.Item1.transform.position;
-                pos.y = Mathf.Clamp(
-                    entry.Item2.y + _currentOffset,
-                    entry.Item2.y + MinHeight,
-                    entry.Item2.y + MaxHeight);
-                entry.Item1.transform.position = pos;
-            }
-        }
-
-        public void Dispose() { }
-    }
-}
-```
-
-**New file:** `Assets/KoniTrainer/Features/Calibration/HeightAdjustmentPresenter.cs`
-
-```csharp
-using System;
-using UnityEngine;
-using UnityEngine.UIElements;
-using VContainer.Unity;
-
-namespace KoniTrainer.Calibration
-{
-    /// <summary>
-    /// Connects the height up/down buttons in the calibration scene
-    /// to the <c>CalibrationService</c>.
-    /// Manages the active CSS class state ("active") for visual feedback.
-    /// Replaces the UI part of <c>HeightAdjustment.cs</c> (MonoBehaviour).
-    /// </summary>
-    public class HeightAdjustmentPresenter : IStartable, IDisposable
-    {
-        readonly CalibrationService _calibration;
-        readonly UIDocument _calibrationDoc;
-
-        VisualElement _upButton;
-        VisualElement _downButton;
-
-        public HeightAdjustmentPresenter(
-            CalibrationService calibration,
-            UIDocument calibrationDoc)
-        {
-            _calibration    = calibration;
-            _calibrationDoc = calibrationDoc;
-        }
-
-        /// <summary>
-        /// Queries the VisualElements and registers all pointer events.
-        /// Called automatically by VContainer as <c>IStartable</c>.
-        /// </summary>
-        public void Start()
-        {
-            VisualElement root = _calibrationDoc.rootVisualElement;
-            _upButton   = root.Q<VisualElement>("HeightUp");
-            _downButton = root.Q<VisualElement>("HeightDown");
-
-            if (_upButton == null || _downButton == null)
-            {
-                Debug.LogError("[HeightAdjustmentPresenter] HeightUp or HeightDown not found in UXML.");
-                return;
-            }
-
-            _upButton.RegisterCallback<PointerDownEvent>(OnUpDown);
-            _upButton.RegisterCallback<PointerUpEvent>(OnUpRelease);
-            _upButton.RegisterCallback<PointerLeaveEvent>(OnUpLeave);
-
-            _downButton.RegisterCallback<PointerDownEvent>(OnDownDown);
-            _downButton.RegisterCallback<PointerUpEvent>(OnDownRelease);
-            _downButton.RegisterCallback<PointerLeaveEvent>(OnDownLeave);
-        }
-
-        void OnUpDown(PointerDownEvent _)
-        {
-            _upButton.AddToClassList("active");
-            _calibration.StartMoveUp();
-        }
-
-        void OnUpRelease(PointerUpEvent _)   => StopAll();
-        void OnUpLeave(PointerLeaveEvent _)   => StopAll();
-
-        void OnDownDown(PointerDownEvent _)
-        {
-            _downButton.AddToClassList("active");
-            _calibration.StartMoveDown();
-        }
-
-        void OnDownRelease(PointerUpEvent _)   => StopAll();
-        void OnDownLeave(PointerLeaveEvent _)   => StopAll();
-
-        void StopAll()
-        {
-            _upButton.RemoveFromClassList("active");
-            _downButton.RemoveFromClassList("active");
-            _calibration.StopMove();
-        }
-
-        public void Dispose()
-        {
-            // Explicit unregister required — Unity UI Toolkit does NOT automatically
-            // clean up callbacks when the UIDocument is unloaded.
-            if (_upButton != null)
-            {
-                _upButton.UnregisterCallback<PointerDownEvent>(OnUpDown);
-                _upButton.UnregisterCallback<PointerUpEvent>(OnUpRelease);
-                _upButton.UnregisterCallback<PointerLeaveEvent>(OnUpLeave);
-            }
-            if (_downButton != null)
-            {
-                _downButton.UnregisterCallback<PointerDownEvent>(OnDownDown);
-                _downButton.UnregisterCallback<PointerUpEvent>(OnDownRelease);
-                _downButton.UnregisterCallback<PointerLeaveEvent>(OnDownLeave);
-            }
-        }
-    }
-}
-```
-
-**New file:** `Assets/KoniTrainer/Features/Calibration/CalibrationEntryPoint.cs`
-
-```csharp
-using UnityEngine.UIElements;
-using VContainer.Unity;
-
-namespace KoniTrainer.Calibration
-{
-    /// <summary>
-    /// Entry point for the calibration scene.
-    /// Binds <c>HeightAdjustmentPresenter</c> and shows the calibration screen.
-    /// </summary>
-    public class CalibrationEntryPoint : IStartable
-    {
-        readonly HeightAdjustmentPresenter _heightPresenter;
-        readonly INavigationService _navigation;
-
-        public CalibrationEntryPoint(
-            HeightAdjustmentPresenter heightPresenter,
-            INavigationService navigation)
-        {
-            _heightPresenter = heightPresenter;
-            _navigation      = navigation;
-        }
-
-        /// <summary>
-        /// Starts the height adjustment presenter.
-        /// VContainer calls Start() after all constructors.
-        /// </summary>
-        public void Start()
-        {
-            // HeightAdjustmentPresenter.Start() already called by VContainer (IStartable order)
-            // Nothing additional needed — CalibrationScope registers both as IStartable
-        }
-    }
-}
-```
-
-### Phase 3b verification
-
-- [ ] Height calibration screen opens from MainMenu
-- [ ] Height adjustment works (up/down controls)
-- [ ] "Done" navigates back to MainMenu
-- [ ] No references to old manager singleton
-
----
-
-# Phase 3c — MainMenu Feature
 
 This is the most extensive migration. `MainMenuScreenManager` is replaced by `MainMenuTabController` + independent sub-presenters. The TabController knows all sub-views, but the sub-presenters know nothing about each other.
 
@@ -3480,7 +3218,6 @@ namespace KoniTrainer.MainMenu
         Button _leftHandedButton;
         Button _rightHandedButton;
         Toggle _mirrorMovementToggle;
-        Button _headsetCalibrationButton;
 
         public SettingsPresenter(
             IPreferencesRepository prefs,
@@ -3505,7 +3242,6 @@ namespace KoniTrainer.MainMenu
             _leftHandedButton    = root.Q<Button>("LeftHandedButton");
             _rightHandedButton   = root.Q<Button>("RightHandedButton");
             _mirrorMovementToggle = root.Q<Toggle>("MirrorMovementControlsToggle");
-            _headsetCalibrationButton = root.Q<Button>("HeadsetCalibrationButton");
 
             // Initial values from stored preferences
             _volumeSlider.value = userPrefs.PreferredVolume;
@@ -3521,8 +3257,6 @@ namespace KoniTrainer.MainMenu
             _leftHandedButton.RegisterCallback<ClickEvent>(_ => OnHandednessClicked(true));
             _rightHandedButton.RegisterCallback<ClickEvent>(_ => OnHandednessClicked(false));
             _mirrorMovementToggle.RegisterValueChangedCallback(OnMirrorMovementChanged);
-            _headsetCalibrationButton.RegisterCallback<ClickEvent>(_ =>
-                _navigation.NavigateToCalibration());
         }
 
         void OnVolumeChanged(ChangeEvent<float> evt)

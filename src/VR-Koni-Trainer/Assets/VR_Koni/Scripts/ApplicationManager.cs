@@ -76,9 +76,6 @@ namespace VR_Koni
             }
         }
         
-        public static void SwitchToVRCalibration() =>
-            instance.StartCoroutine( SceneHelper.LoadScene("VR_HeadsetCalibration", mode: LoadSceneMode.Single));
-
         private static void SwitchToConsultationRoom()
         {
             if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded == false)
@@ -90,14 +87,6 @@ namespace VR_Koni
         public static void SwitchToVRTutorial()
         {
             throw new NotImplementedException();
-            //instance.StartCoroutine(LoadScenes());
-            //return;
-
-            // IEnumerator LoadScenes()
-            // {
-            //     yield return SceneHelper.LoadScene("VR_MainScene", mode: LoadSceneMode.Single);
-            //     yield return SceneHelper.LoadScene("<TBF>");
-            // }
         }
 
         public static void StartIEnumerator(IEnumerator coroutine) => instance.StartCoroutine(coroutine);

@@ -419,23 +419,6 @@ MonoBehaviour:
     m_Localized: Press any button to return to Main Menu.
     m_Metadata:
       m_Items: []
-  - m_Id: 50820372042461184
-    m_Localized: Headset Calibration
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50820530364854272
-    m_Localized: Start VR Headset Calibration
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50830070313496576
-    m_Localized: Start Calibration
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50830119646900224
-    m_Localized: You are about to start the Calibration. Make sure your VR headset
-      is on and ready before proceeding.
-    m_Metadata:
-      m_Items: []
   - m_Id: 48624477877952512
     m_Localized: About
     m_Metadata:

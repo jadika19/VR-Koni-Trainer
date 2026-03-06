@@ -23,35 +23,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
         private Button leftHandedButton;
         private Button rightHandedButton;
         private Toggle mirrorMovementControlsToggle;
-        private Button headsetCalibrationButton;
-        
-#region LocalizedStringsEnterHeadsetCalibrationVR
-
-        private readonly LocalizedString popupHeaderEnterHeadsetCalibrationVRLocalized = new()
-        {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterHeadsetCalibrationVRPopupHeader" //to change
-        };
-
-        private readonly LocalizedString popupDescriptionEnterHeadsetCalibrationVRLocalized = new()
-        {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterHeadsetCalibrationVRPopupDescription" //to change
-        };
-
-        private readonly LocalizedString popupLeftButtonTextEnterVRLocalized = new()
-        {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpLeftButtonText"
-        };
-
-        private readonly LocalizedString popupRightButtonTextEnterVRLocalized = new()
-        {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpRightButtonText"
-        };
-
-#endregion
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -70,7 +41,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             mirrorMovementControlsToggle.value =
                 DataManager.Instance.CurrentUser?.Preferences.MirrorMovementControls ?? false;
 
-            headsetCalibrationButton = rootElement.Q<Button>("HeadsetCalibrationButton");
             
             // initialize the handedness
             UpdateHandednessUI(DataManager.Instance.CurrentUser?.Preferences.IsLeftHanded ?? false);
@@ -91,7 +61,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             rightHandedButton.RegisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
             mirrorMovementControlsToggle.RegisterValueChangedCallback(MirrorMovementControlsToggleClicked);
             
-            //headsetCalibrationButton.clicked += EnterHeadsetCalibrationVR;
         }
 
         public void UnsubscribeFromEvents()
@@ -106,7 +75,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             rightHandedButton.UnregisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
             mirrorMovementControlsToggle.UnregisterValueChangedCallback(MirrorMovementControlsToggleClicked);
             
-            //headsetCalibrationButton.clicked -= EnterHeadsetCalibrationVR;
         }
 
         public void ResetViewSelections()
