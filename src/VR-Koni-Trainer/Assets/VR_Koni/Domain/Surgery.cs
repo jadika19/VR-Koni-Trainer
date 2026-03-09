@@ -80,7 +80,7 @@ namespace VR_Koni.Domain
                 .ToList();
 
             MaxDepthInMm = SurgeryFrame.Any()
-                ? SurgeryFrame.Max(f => f.Depth * -THOUSANDFLOAT)
+                ? SurgeryFrame.Max(f => f.Depth)
                 : 0f;
 
             LLETZ = MaxDepthInMm switch

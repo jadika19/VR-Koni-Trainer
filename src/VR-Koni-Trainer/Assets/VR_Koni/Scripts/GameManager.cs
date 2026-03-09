@@ -63,8 +63,8 @@ namespace VR_Koni
                 loseCriteria,
                 DataManager.Instance.CurrentUser.Username,
                 DataManager.Instance.selectedPatient?.ID ?? -1,
-                0,  // TODO Phase 1: idealDepthMin from PatientSettings
-                0,  // TODO Phase 1: idealDepthMax from PatientSettings
+                8,  // TODO Phase 1: idealDepthMin from PatientSettings
+                10,  // TODO Phase 1: idealDepthMax from PatientSettings
                 koniTransform.position,
                 koniTransform.rotation
             );
