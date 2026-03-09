@@ -1,0 +1,40 @@
+using VContainer;
+using VContainer.Unity;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
+using VR_Koni.Infrastructure.Database;
+using VR_Koni.Infrastructure.Database.Repositories;
+
+namespace VR_Koni.Core.Scopes
+{
+    public class RootLifetimeScope : LifetimeScope
+    {
+        protected override void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+            base.Awake();
+        }
+        protected override void Configure(IContainerBuilder builder)
+        {
+            // ── Phase 1: Infrastructure ──────────────────────────────────────────
+            builder.Register<DatabaseConnection>(Lifetime.Singleton)
+                   .WithParameter("dbPath", DataManager.dbPath); 
+
+            // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
+            builder.Register<IUserRepository,           SqliteUserRepository>(Lifetime.Singleton);
+            builder.Register<ISurgeryRepository,        SqliteSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<IPatientRepository,        ResourcePatientRepository>(Lifetime.Singleton);
+            builder.Register<IPatientSettingsRepository,SqlitePatientSettingsRepository>(Lifetime.Singleton);
+            builder.Register<IAdminSettingsRepository,  SqliteAdminSettingsRepository>(Lifetime.Singleton);
+            builder.Register<IPreferencesRepository,    SqlitePreferencesRepository>(Lifetime.Singleton);
+
+            // ── Phase 1: DataManager facade ──────────────────────────────────────
+            builder.RegisterComponent(DataManager.Instance); // facade until Phase 5
+
+            // ── Phase 2: Services (Singleton) ────────────────────────────────────
+            builder.Register<ISessionService,          SessionService>(Lifetime.Singleton);
+            builder.Register<INavigationService,       NavigationService>(Lifetime.Singleton);
+            builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
+        }
+    }
+}

@@ -3,7 +3,7 @@ using VR_Koni.Domain;
 
 namespace VR_Koni.Core.Repositories
 {
-    //// <summary>
+    /// <summary>
     /// Defines access to user-specific settings (language, volume, handedness, Nextcloud URL) in SQLite.
     /// </summary>
     public interface IPreferencesRepository

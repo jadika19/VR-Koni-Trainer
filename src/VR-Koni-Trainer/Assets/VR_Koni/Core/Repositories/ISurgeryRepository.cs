@@ -4,26 +4,26 @@ using VR_Koni.Domain;
 namespace VR_Koni.Core.Repositories
 {
     /// <summary>
-    /// Definiert den Zugriff auf Operationsdaten und zugehörige Frame-Daten in SQLite.
+    /// Defines access to surgery data and associated frame data in SQLite.
     /// </summary>
     public interface ISurgeryRepository
     {
-        /// <summary>Gibt die Operation mit der angegebenen ID zurück.</summary>
+        /// <summary>Returns the surgery with the given ID.</summary>
         Surgery GetById(int id);
 
-        /// <summary>Gibt alle Operationen des angegebenen Benutzers zurück.</summary>
+        /// <summary>Returns all surgeries for the given user.</summary>
         IReadOnlyList<Surgery> GetByUsername(string username);
 
-        /// <summary>Speichert eine neue Operation in der Datenbank.</summary>
+        /// <summary>Saves a new surgery to the database.</summary>
         void Insert(Surgery surgery);
 
-        /// <summary>Löscht die Operation mit der angegebenen ID.</summary>
+        /// <summary>Deletes the surgery with the given ID.</summary>
         void Delete(int id);
 
-        /// <summary>Speichert die binären Frame-Daten einer Operation auf dem Dateisystem.</summary>
+        /// <summary>Saves the binary frame data of a surgery to the file system.</summary>
         void SaveFrameData(int surgeryId, byte[] frameData);
 
-        /// <summary>Lädt die gespeicherten Frame-Daten einer Operation.</summary>
-        byte[] LoadFrameData(int surgeryId);
+        /// <summary>Loads the stored surgery frame data of a surgery.</summary>
+        byte[] LoadSurgeryFrameData(int surgeryId);
     }
 }
