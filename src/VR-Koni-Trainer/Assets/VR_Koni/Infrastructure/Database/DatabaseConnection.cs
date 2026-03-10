@@ -10,7 +10,7 @@ namespace VR_Koni.Infrastructure.Database
     /// </summary>
     public class DatabaseConnection
     {
-        private readonly string _connectionString;
+        private readonly string connectionString;
 
         /// <summary>Absolute file-system path to the SQLite database file.</summary>
         public string DbPath { get; }
@@ -18,13 +18,13 @@ namespace VR_Koni.Infrastructure.Database
         public DatabaseConnection(string dbPath)
         {
             DbPath            = dbPath;
-            _connectionString = $"URI=file:{dbPath}";
+            connectionString = $"URI=file:{dbPath}";
         }
 
         /// <summary>Opens a new SQLite connection. The caller is responsible for disposing it (using statement).</summary>
         public IDbConnection OpenConnection()
         {
-            var con = new SqliteConnection(_connectionString);
+            SqliteConnection con = new SqliteConnection(connectionString);
             con.Open();
             return con;
         }

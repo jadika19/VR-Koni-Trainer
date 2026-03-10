@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Security.Cryptography;
+using System.Text;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
 
@@ -25,7 +27,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbCommand cmd = con.CreateCommand();
             cmd.CommandText = "SELECT username, privilege FROM user WHERE username = @u;";
             AddParam(cmd, "@u", username);
-            using var reader = cmd.ExecuteReader();
+            using IDataReader reader = cmd.ExecuteReader();
             return !reader.Read() ? null : new User(reader.GetString(0), (User.UserPrivileges)reader.GetInt16(1));
         }
 
@@ -36,7 +38,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbCommand cmd = con.CreateCommand();
             cmd.CommandText = "SELECT username, privilege FROM user;";
             List<User> list = new List<User>();
-            using var reader = cmd.ExecuteReader();
+            using IDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
             {
                 list.Add(new User(reader.GetString(0), (User.UserPrivileges)reader.GetInt16(1)));
@@ -48,7 +50,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         public (string storedUsername, string hashedPassword, User.UserPrivileges privilege)? FindCredentials(string plainUsername)
         {
             // Try hashed username first (legacy migration), then plain text.
-            string hashedName = new SecureString(plainUsername).Hashed;
+            string hashedName = ToSHA256(plainUsername);
             (string, string, User.UserPrivileges)? row = TryGetCredentialsRow(hashedName);
             return row ?? TryGetCredentialsRow(plainUsername);
         }
@@ -136,6 +138,15 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             p.ParameterName = name;
             p.Value = value ?? DBNull.Value;
             cmd.Parameters.Add(p);
+        }
+
+        private static string ToSHA256(string s)
+        {
+            using SHA256 sha256 = SHA256.Create();
+            byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(s));
+            StringBuilder sb = new StringBuilder();
+            foreach (byte b in bytes) sb.Append(b.ToString("x2"));
+            return sb.ToString();
         }
     }
 }

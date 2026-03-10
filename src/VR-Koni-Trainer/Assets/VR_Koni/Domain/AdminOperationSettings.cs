@@ -33,8 +33,6 @@ namespace VR_Koni.Domain
         public bool WireHitWrongObject                 { get; set; } = true;
         public bool SurgeryTookTooLong                 { get; set; } = true;
         public bool ToolContactWithSpeculumWhileActive { get; set; } = true;
-
-        public AdminOperationSettings() { }
         
         public bool IsLoseCriteriaEnabled(LoseCriteria criteria) => criteria switch
         {

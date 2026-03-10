@@ -2,9 +2,8 @@ using System;
 using System.Data;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
-using VR_Koni.Infrastructure.Database;
 
-namespace VR_Koni.Core.Infrastructure.Database.Repositories
+namespace VR_Koni.Infrastructure.Database.Repositories
 {
     /// <summary>
     /// SQLite implementation of IAdminSettingsRepository. Extracts admin_operation_settings from DataManager.
@@ -12,19 +11,22 @@ namespace VR_Koni.Core.Infrastructure.Database.Repositories
     /// </summary>
     public class SqliteAdminSettingsRepository : IAdminSettingsRepository
     {
-        readonly DatabaseConnection _db;
+        private readonly DatabaseConnection db;
 
-        public SqliteAdminSettingsRepository(DatabaseConnection db) => _db = db;
+        public SqliteAdminSettingsRepository(DatabaseConnection db)
+        {
+            this.db = db;
+        }
 
         // Column order must match MapSettings's reader.GetValue(index) calls.
-        private const string SelectColumns =
+        private const string SELECT_COLUMNS =
             "id, tool_too_deep, tool_handle_contact_with_donut, " +
             "tool_turned_on_inside, tool_turned_off_inside, tool_dropped_inside, " +
             "tool_contact_with_cylinder_while_active, tool_dropped_while_active, " +
             "wire_hit_wrong_object, surgery_took_too_long, " +
             "tool_contact_with_speculum_while_active";
 
-        private const string UpdateSql = @"
+        private const string UPDATE_SQL = @"
             UPDATE admin_operation_settings SET
                 tool_too_deep                           = @tool_too_deep,
                 tool_handle_contact_with_donut          = @tool_handle_contact_with_donut,
@@ -43,11 +45,11 @@ namespace VR_Koni.Core.Infrastructure.Database.Repositories
         {
             // admin_operation_settings is a singleton table (always id = 1, not per-user).
             // The username parameter is accepted to satisfy the interface but is unused here.
-            using var con = _db.OpenConnection();
-            using var cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {SelectColumns} FROM admin_operation_settings WHERE id = @id;";
+            using IDbConnection con = db.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = $"SELECT {SELECT_COLUMNS} FROM admin_operation_settings WHERE id = @id;";
             AddParam(cmd, "@id", AdminOperationSettings.SINGLETON_ID);
-            using var reader = cmd.ExecuteReader();
+            using IDataReader reader = cmd.ExecuteReader();
             if (!reader.Read())
             {
                 UnityEngine.Debug.LogError("admin_operation_settings row is missing!");
@@ -59,9 +61,9 @@ namespace VR_Koni.Core.Infrastructure.Database.Repositories
         /// <inheritdoc/>
         public void Save(string username, AdminOperationSettings settings)
         {
-            using var con = _db.OpenConnection();
-            using var cmd = con.CreateCommand();
-            cmd.CommandText = UpdateSql;
+            using IDbConnection con = db.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = UPDATE_SQL;
             AddParam(cmd, "@id",                                      AdminOperationSettings.SINGLETON_ID);
             AddParam(cmd, "@tool_too_deep",                           settings.ToolTooDeep);
             AddParam(cmd, "@tool_handle_contact_with_donut",          settings.ToolHandleContactWithDonut);
@@ -106,7 +108,7 @@ namespace VR_Koni.Core.Infrastructure.Database.Repositories
 
         private static void AddParam(IDbCommand cmd, string name, object value)
         {
-            var p = cmd.CreateParameter();
+            IDbDataParameter p = cmd.CreateParameter();
             p.ParameterName = name;
             p.Value = value ?? DBNull.Value;
             cmd.Parameters.Add(p);

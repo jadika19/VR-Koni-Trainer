@@ -97,7 +97,7 @@ namespace VR_Koni.Domain
         /// Constructor used by SqliteSurgeryRepository when loading from the database.
         /// All string-encoded fields (frame data, loss criteria, transform) are pre-parsed by the repository.
         /// </summary>
-        internal Surgery(
+        public Surgery(
             int             id,
             string          username,
             DateTime        timestamp,
@@ -178,12 +178,12 @@ namespace VR_Koni.Domain
 
         public static List<SurgeryFrame> ParseSurgeryFrame(string input)
         {
-            var list = new List<SurgeryFrame>();
+            List<SurgeryFrame> list = new List<SurgeryFrame>();
             foreach (string entry in input.Split(';'))
             {
                 string t = entry.Trim().Trim('<', '>');
                 if (string.IsNullOrEmpty(t)) continue;
-                var p = SplitTopLevel(t);
+                List<string> p = SplitTopLevel(t);
                 list.Add(new SurgeryFrame()
                 {
                     Timestamp               = float.Parse(p[0], CultureInfo.InvariantCulture),

@@ -4,6 +4,7 @@ using System.Data;
 using System.Globalization;
 using System.Linq;
 using UnityEngine;
+using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
 
 namespace VR_Koni.Infrastructure.Database.Repositories
@@ -69,12 +70,16 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         
         public IReadOnlyList<Surgery> GetAllExcludingAdmin()
         {
-            using var con = db.OpenConnection();
-            using var cmd = con.CreateCommand();
+            using IDbConnection con = db.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
             cmd.CommandText = $"SELECT {SELECT_COLUMNS} FROM surgery WHERE username != 'admin' ORDER BY username;";
-            using var reader = cmd.ExecuteReader();
-            var list = new List<Surgery>();
-            while (reader.Read()) list.Add(MapSurgery(reader));
+            using IDataReader reader = cmd.ExecuteReader();
+            List<Surgery> list = new List<Surgery>();
+            while (reader.Read())
+            {
+                list.Add(MapSurgery(reader));
+            }
+
             return list;
         }
         
@@ -136,7 +141,8 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         public void SaveFrameData(int surgeryId, byte[] frameData) =>
             throw new NotImplementedException("Binary frame storage not yet implemented.");
         
-        public byte[] LoadFrameData(int surgeryId) =>
+        /// <inheritdoc/>
+        public byte[] LoadSurgeryFrameData(int surgeryId) =>
             throw new NotImplementedException("Binary frame storage not yet implemented.");
 
         // --- mapping ---
@@ -152,8 +158,8 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             float    contactTime = r.GetFloat(5);
             float    slingTime   = r.GetFloat(6);
             double   volume      = r.GetFloat(7);
-            var      frames      = Surgery.ParseLoseCriteria(r.GetString(8));
-            var      criteria    = Surgery.ParseLoseCriteria(r.GetString(9));
+            List<SurgeryFrame> frames   = Surgery.ParseSurgeryFrame(r.GetString(8));
+            List<LoseCriteria> criteria = Surgery.ParseLoseCriteria(r.GetString(9));
             string[] parts       = r.GetString(10).Split(';');
             Vector3    koniPos   = Surgery.ParseVector3(parts[0]);
             Quaternion koniRot   = Surgery.ParseQuaternion(parts[1]);
@@ -161,12 +167,12 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
             return new Surgery(id, username, timestamp, maxDepth, lletz,
                 contactTime, slingTime, volume, frames, criteria,
-                 parts, koniPos, koniRot, findingId);
+                koniPos, koniRot, findingId);
         }
 
         private static void AddParam(IDbCommand cmd, string name, object value)
         {
-            var p = cmd.CreateParameter();
+            IDbDataParameter p = cmd.CreateParameter();
             p.ParameterName = name;
             p.Value = value ?? DBNull.Value;
             cmd.Parameters.Add(p);

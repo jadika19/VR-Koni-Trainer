@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
+using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
-using VR_Koni.ScriptableObjects;
 
-namespace VR_Koni.Core.Infrastructure.Repositories
+namespace VR_Koni.Infrastructure.Resources
 {
     /// <summary>
     /// Read-only implementation of IPatientRepository backed by ScriptableObject assets.
@@ -12,21 +11,17 @@ namespace VR_Koni.Core.Infrastructure.Repositories
     /// </summary>
     public class ResourcePatientRepository : IPatientRepository
     {
-        private readonly IReadOnlyList<IPatientData> _patients;
+        private readonly IReadOnlyList<IPatientData> patients = UnityEngine.Resources.LoadAll<UnityEngine.ScriptableObject>("UI/Patients")
+                                                                           .OfType<IPatientData>()
+                                                                           .ToList();
 
-        public ResourcePatientRepository()
-        {
-            // Matches DataManager.Instance getter: Resources.LoadAll<PatientSO>("UI/Patients")
-            _patients = Resources.LoadAll<PatientSO>("UI/Patients")
-                                 .Cast<IPatientData>()
-                                 .ToList();
-        }
+        // Matches DataManager.Instance getter: Resources.LoadAll<PatientSO>("UI/Patients")
 
         /// <inheritdoc/>
-        public IReadOnlyList<IPatientData> GetAll() => _patients;
+        public IReadOnlyList<IPatientData> GetAll() => patients;
 
         /// <inheritdoc/>
         public IPatientData GetById(int id) =>
-            _patients.FirstOrDefault(p => p.ID == id);
+            patients.FirstOrDefault(p => p.ID == id);
     }
 }

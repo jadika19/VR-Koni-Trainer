@@ -11,16 +11,19 @@ namespace VR_Koni.Infrastructure.Database.Repositories
     /// </summary>
     public class SqlitePreferencesRepository : IPreferencesRepository
     {
-        readonly DatabaseConnection _db;
+        private readonly DatabaseConnection db;
 
-        public SqlitePreferencesRepository(DatabaseConnection db) => _db = db;
+        public SqlitePreferencesRepository(DatabaseConnection db)
+        {
+            this.db = db;
+        }
 
         // Column order must match MapPreferences's reader.GetXxx(index) calls.
-        private const string SelectColumns =
+        private const string SELECT_COLUMNS =
             "language, volume, is_left_handed, mirror_movement_controls, " +
             "patient_height, person_height, magnifier_zoom, onboarding_completed, nextcloud_url";
 
-        private const string UpsertSql = @"
+        private const string UPSERT_SQL = @"
             INSERT INTO user_preferences (
                 username, language, volume, is_left_handed,
                 mirror_movement_controls, patient_height, person_height,
@@ -44,11 +47,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         /// <inheritdoc/>
         public UserPreferences GetForUser(string username)
         {
-            using var con = _db.OpenConnection();
-            using var cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {SelectColumns} FROM user_preferences WHERE username = @u;";
+            using IDbConnection con = db.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = $"SELECT {SELECT_COLUMNS} FROM user_preferences WHERE username = @u;";
             AddParam(cmd, "@u", username);
-            using var reader = cmd.ExecuteReader();
+            using IDataReader reader = cmd.ExecuteReader();
             return reader.Read() ? MapPreferences(reader) : new UserPreferences();
         }
 
@@ -57,9 +60,9 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         {
             return Task.Run(() =>
             {
-                using var con = _db.OpenConnection();
-                using var cmd = con.CreateCommand();
-                cmd.CommandText = UpsertSql;
+                using IDbConnection con = db.OpenConnection();
+                using IDbCommand cmd = con.CreateCommand();
+                cmd.CommandText = UPSERT_SQL;
                 AddParam(cmd, "@username",                username);
                 AddParam(cmd, "@language",                prefs.PreferredLanguage);
                 AddParam(cmd, "@volume",                  prefs.PreferredVolume);
@@ -90,7 +93,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
         private static void AddParam(IDbCommand cmd, string name, object value)
         {
-            var p = cmd.CreateParameter();
+            IDbDataParameter p = cmd.CreateParameter();
             p.ParameterName = name;
             p.Value = value ?? DBNull.Value;
             cmd.Parameters.Add(p);

@@ -4,8 +4,11 @@ using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure.Database;
 using VR_Koni.Infrastructure.Database.Repositories;
+using VR_Koni.Infrastructure.Resources;
+using VR_Koni.Infrastructure.Services;
+using VR_Koni.UserData;
 
-namespace VR_Koni.Core.Scopes
+namespace VR_Koni
 {
     public class RootLifetimeScope : LifetimeScope
     {

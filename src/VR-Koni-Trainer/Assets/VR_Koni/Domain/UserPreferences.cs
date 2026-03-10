@@ -9,20 +9,12 @@ namespace VR_Koni.Domain
         public float PersonHeight { get; set; }
         public float PatientHeight { get; set; }
         public int MagnifierZoom { get; set; }
-        public double PreferredVolume { get; set; }
-        public string PreferredLanguage { get; set; }
-        public bool IsLeftHanded { get; set; }
-        public bool MirrorMovementControls { get; set; }
+        public double PreferredVolume { get; set; } = 1.0;
+        public string PreferredLanguage { get; set; } = "en";
+        public bool IsLeftHanded { get; set; } = false;
+        public bool MirrorMovementControls { get; set; } = false;
         public int IsOnboardingCompleted { get; set; }
         
         public string NextcloudUrl { get; set; }
-
-        public UserPreferences()
-        {
-            PreferredVolume = 1.0;
-            PreferredLanguage = "en";
-            IsLeftHanded = false;
-            MirrorMovementControls = false;
-        }
     }
 }

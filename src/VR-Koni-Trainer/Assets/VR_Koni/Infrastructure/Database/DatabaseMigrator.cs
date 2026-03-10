@@ -19,11 +19,14 @@ namespace VR_Koni.Infrastructure.Database
         ///   3 → user_preferences.nextcloud_url column
         ///   4 → patient_settings table
         /// </summary>
-        public const int TARGET_DB_VERSION = 4;
+        private const int TARGET_DB_VERSION = 4;
 
-        private readonly DatabaseConnection _db;
+        private readonly DatabaseConnection db;
 
-        public DatabaseMigrator(DatabaseConnection db) => _db = db;
+        public DatabaseMigrator(DatabaseConnection db)
+        {
+            this.db = db;
+        }
 
         /// <summary>
         /// Runs on startup. Creates the schema from crebas.sql for a fresh database,
@@ -31,16 +34,14 @@ namespace VR_Koni.Infrastructure.Database
         /// </summary>
         public void MigrateIfNeeded()
         {
-            using IDbConnection con = _db.OpenConnection();
+            using IDbConnection con = db.OpenConnection();
 
-            if (File.Exists(_db.DbPath))
-            {
+            if (File.Exists(db.DbPath))
                 RunMigrations(con);
-            }
             else
             {
                 // Fresh install: load schema from embedded SQL resource and stamp the version.
-                string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+                string crebas = UnityEngine.Resources.Load<TextAsset>("crebas.sql").text;
                 ExecuteNonQueryScript(con, crebas);
                 SetUserVersion(con, TARGET_DB_VERSION);
             }
