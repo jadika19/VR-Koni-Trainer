@@ -200,24 +200,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
             difficultyLabel.ClearClassList();
             difficultyLabel.AddToClassList("difficulty-label");
-
-            switch (patient.Difficulty)
-            {
-                case PatientDifficulty.Easy:
-                    difficultyLabel.text = difficultyEasy.GetLocalizedString();
-                    difficultyLabel.AddToClassList("difficulty-easy");
-                    break;
-
-                case PatientDifficulty.Medium:
-                    difficultyLabel.text = difficultyMedium.GetLocalizedString();
-                    difficultyLabel.AddToClassList("difficulty-medium");
-                    break;
-
-                case PatientDifficulty.Difficult:
-                    difficultyLabel.text = difficultyDifficult.GetLocalizedString();
-                    difficultyLabel.AddToClassList("difficulty-high");
-                    break;
-            }
         }
         
         private void AddDescriptionBlock(string title, string content)

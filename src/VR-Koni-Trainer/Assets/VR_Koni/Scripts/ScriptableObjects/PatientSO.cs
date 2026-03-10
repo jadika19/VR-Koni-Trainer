@@ -1,6 +1,6 @@
 using System;
-using System.Numerics;
 using UnityEngine;
+using VR_Koni.Core;
 
 namespace VR_Koni.ScriptableObjects
 {
@@ -9,7 +9,7 @@ namespace VR_Koni.ScriptableObjects
                         menuName = "KoniTrainer/Patient Data",
                         order = 1
                     )]
-    public class PatientSO : ScriptableObject
+    public class PatientSO : ScriptableObject, IPatientData
     {
         [Header("Patient Identification")]
         [Tooltip("Patient ID, needed to identify the patient in DB.")]
@@ -80,12 +80,18 @@ namespace VR_Koni.ScriptableObjects
             MinDepth: {IdealCuttingDepth.x}mm,
             MaxDepth: {IdealCuttingDepth.y}mm)";
         }
-    }
 
-    public enum PatientDifficulty
-    {
-        Easy = 1,
-        Medium = 2,
-        Difficult = 3
+        // IPatientData explicit implementations — public fields don't satisfy interface properties.
+        int               IPatientData.ID                 => ID;
+        string            IPatientData.Name               => Name;
+        int               IPatientData.Age                => Age;
+        bool              IPatientData.ChildWish          => ChildWish;
+        int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
+        string            IPatientData.MedicalHistory     => MedicalHistory;
+        string            IPatientData.CurrentMedication  => CurrentMedication;
+        Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
+        PatientDifficulty IPatientData.Difficulty         => Difficulty;
+        Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;
+        float             IPatientData.MaxDepthMm         => MaxDepthMm;
     }
 }
