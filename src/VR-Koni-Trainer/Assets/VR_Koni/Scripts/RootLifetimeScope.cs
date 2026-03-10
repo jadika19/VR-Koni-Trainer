@@ -21,7 +21,7 @@ namespace VR_Koni
         {
             // ── Phase 1: Infrastructure ──────────────────────────────────────────
             builder.Register<DatabaseConnection>(Lifetime.Singleton)
-                   .WithParameter("dbPath", DataManager.dbPath); 
+                   .WithParameter("dbPath", DataManager.DBPath); 
 
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
             builder.Register<IUserRepository,           SqliteUserRepository>(Lifetime.Singleton);

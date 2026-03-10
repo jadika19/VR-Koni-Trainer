@@ -14,6 +14,8 @@ namespace VR_Koni.Core.Repositories
         /// <summary>Returns all surgeries for the given user.</summary>
         IReadOnlyList<Surgery> GetByUsername(string username);
 
+        IReadOnlyList<Surgery> GetAllExcludingAdmin();
+
         /// <summary>Saves a new surgery to the database.</summary>
         void Insert(Surgery surgery);
 

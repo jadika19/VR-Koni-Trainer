@@ -66,7 +66,7 @@ namespace VR_Koni
         public static void SwitchToVROperation()
         {
             instance.StartCoroutine(LoadScenes());
-            DataManager.Instance.SetKoniTexture(DataManager.Instance.selectedPatient.ID);
+            DataManager.Instance.SetKoniTexture(DataManager.Instance.SelectedPatient.ID);
             return;
 
             IEnumerator LoadScenes()
