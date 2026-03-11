@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /mnt/c/repos/gitlab/vr-koni-trainer/src/VR-Koni-Trainer/Assets/VR_Koni/Scripts -name \"*Login*\" -o -name \"*Register*\" -o -name \"*Auth*\" 2>/dev/null | grep -v \".meta\")"
+    ]
+  }
+}
