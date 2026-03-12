@@ -43,10 +43,6 @@ MonoBehaviour:
     m_Key: AlreadyRegistered
     m_Metadata:
       m_Items: []
-  - m_Id: 729278087168
-    m_Key: PrivacyPolicy
-    m_Metadata:
-      m_Items: []
   - m_Id: 803819257856
     m_Key: PrivacyPolicyCheckbox
     m_Metadata:
@@ -77,6 +73,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1166328758272
     m_Key: UsernameTaken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358766354399232
+    m_Key: PrivacyPolicy
     m_Metadata:
       m_Items: []
   m_Metadata:
