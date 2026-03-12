@@ -26,6 +26,10 @@ MonoBehaviour:
     m_Localized: Abbrechen
     m_Metadata:
       m_Items: []
+  - m_Id: 7344735196577792
+    m_Localized: "Zur\xFCck"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

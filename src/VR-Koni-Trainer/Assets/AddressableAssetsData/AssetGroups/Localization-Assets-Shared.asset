@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46307b9c7288483489e86120a6267bbb
+    m_Address: Assets/VR_Koni/Localization/Auth/Auth Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 80cc38b1956b3464e9072af58520221b
     m_Address: Assets/VR_Koni/Localization/Common/Common Shared Data.asset
     m_ReadOnly: 1
