@@ -172,6 +172,7 @@ MonoBehaviour:
   loginDoc: {fileID: 311581595}
   mainMenuDoc: {fileID: 1328970112}
   loginRegisterScreenManager: {fileID: 311581593}
+  mainMenuScreenManager: {fileID: 1389473072}
 --- !u!1001 &113770420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1274,6 +1275,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1389473072 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6943508953341741766, guid: d6715efaec0bfd24b887636c2aa9e80b,
+    type: 3}
+  m_PrefabInstance: {fileID: 519624809}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3aaa6fa0ac84dd2b904cd355dd11c41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1538561622
 GameObject:
   m_ObjectHideFlags: 0

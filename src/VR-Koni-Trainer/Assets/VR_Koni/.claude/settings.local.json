@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(find /mnt/c/repos/gitlab/vr-koni-trainer/src/VR-Koni-Trainer/Assets/VR_Koni/Scripts -name \"*Login*\" -o -name \"*Register*\" -o -name \"*Auth*\" 2>/dev/null | grep -v \".meta\")"
+      "Bash(find /mnt/c/repos/gitlab/vr-koni-trainer/src/VR-Koni-Trainer/Assets/VR_Koni/Scripts -name \"*Login*\" -o -name \"*Register*\" -o -name \"*Auth*\" 2>/dev/null | grep -v \".meta\")",
+      "Bash(find /mnt/c/repos/gitlab/vr-koni-trainer/src/VR-Koni-Trainer/Assets/VR_Koni -name \"*Auth*\" -o -name \"*Login*View*\" | grep -E '\\\\.\\(cs|uxml|uss\\)$')",
+      "Bash(find /mnt/c/repos/gitlab/vr-koni-trainer/src/VR-Koni-Trainer/Assets/VR_Koni/Resources -name \"*Patient*\" -o -name \"*patient*\" 2>/dev/null | head -20)",
+      "Bash(grep -E \"\\\\.\\(uxml|uss\\)$\")"
     ]
   }
 }

@@ -143,6 +143,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         //  Patient tab
         // ═════════════════════════════════════════════════════════════════
 
+        public PatientSelectionSubView PatientSelectionSubView { get; private set; }
+
         private void SetupPatientTab()
         {
             VisualElement patientRoot =
@@ -154,8 +156,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 return;
             }
 
-            PatientSelectionSubView patientSubView = new PatientSelectionSubView();
-            patientSubView.SetupVisualElements(patientRoot);
+            PatientSelectionSubView = new PatientSelectionSubView();
+            PatientSelectionSubView.SetupVisualElements(patientRoot);
         }
     }
 }

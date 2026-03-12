@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
 
 namespace VR_Koni.Infrastructure.Services
 {
@@ -14,6 +15,7 @@ namespace VR_Koni.Infrastructure.Services
     {
         private readonly IPatientRepository         patientRepo;
         private readonly IPatientSettingsRepository patientSettingsRepo;
+        private readonly IAdminSettingsRepository   adminRepo;
 
         /// <inheritdoc/>
         public event Action<IPatientData> OnPatientSelected;
@@ -26,18 +28,20 @@ namespace VR_Koni.Infrastructure.Services
 
         public PatientSelectionService(
             IPatientRepository         patientRepo,
-            IPatientSettingsRepository patientSettingsRepo)
+            IPatientSettingsRepository patientSettingsRepo,
+            IAdminSettingsRepository   adminRepo)
         {
             this.patientRepo         = patientRepo;
             this.patientSettingsRepo = patientSettingsRepo;
+            this.adminRepo           = adminRepo;
         }
 
         /// <inheritdoc/>
         public void Initialize(string username)
         {
-            // SelectedPatientId persistence is not yet in AdminOperationSettings —
-            // fall back to the first patient until that field is added (future step).
-            SelectedPatient = patientRepo.GetAll().FirstOrDefault();
+            AdminOperationSettings settings = adminRepo.GetForUser(username);
+            SelectedPatient = patientRepo.GetById(settings.SelectedPatientId)
+                           ?? patientRepo.GetAll().FirstOrDefault();
         }
 
         /// <inheritdoc/>
@@ -46,6 +50,11 @@ namespace VR_Koni.Infrastructure.Services
             IPatientData patient = patientRepo.GetById(patientId);
             if (patient == null || patient == SelectedPatient) return;
             SelectedPatient = patient;
+
+            AdminOperationSettings settings = adminRepo.GetForUser(null);
+            settings.SelectedPatientId = patientId;
+            adminRepo.Save(null, settings);
+
             OnPatientSelected?.Invoke(patient);
         }
     }

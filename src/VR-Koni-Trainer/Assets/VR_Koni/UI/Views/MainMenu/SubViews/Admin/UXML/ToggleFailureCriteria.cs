@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Domain;
 using VR_Koni.OperationRoom;
@@ -17,6 +18,7 @@ namespace VR_Koni.UI.Components.ToggleFailureCriteria
 
         private void OnAttach(AttachToPanelEvent AttachToPanelEvent)
         {
+            if (!Application.isPlaying) return;
             var settings = DataManager.Instance.AdminSettings;
 
             scrollView = new ScrollView
@@ -46,6 +48,7 @@ namespace VR_Koni.UI.Components.ToggleFailureCriteria
 
         private void OnDetach(DetachFromPanelEvent evt)
         {
+            if (scrollView == null) return;
             scrollView.style.display = DisplayStyle.None;
         }
     }

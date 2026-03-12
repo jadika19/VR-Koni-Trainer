@@ -1,14 +1,19 @@
+using System;
 using UnityEngine.UIElements;
 using VContainer.Unity;
+using VR_Koni.Core.Services;
+using VR_Koni.Domain;
 using VR_Koni.Features.Authentication;
+using VR_Koni.Features.PatientSelection;
 using VR_Koni.Localization;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
+using VR_Koni.UI.Views.MainMenu.Scripts;
 using VR_Koni.UserData;
 
 namespace VR_Koni.Scopes
 {
-    public class ConsultationRoomEntryPoint : IStartable
+    public class ConsultationRoomEntryPoint : IStartable, IDisposable
     {
         private readonly UIDocument loginDoc;
         private readonly UIDocument mainMenuDoc;
@@ -18,6 +23,10 @@ namespace VR_Koni.Scopes
         private readonly LoginViewModel loginViewModel;
         private readonly RegisterViewModel registerViewModel;
         private readonly LoginRegisterScreenManager loginScreenManager;
+        private readonly IPatientSelectionService patientSelectionService;
+        private readonly PatientSelectionPresenter patientSelectionPresenter;
+        private readonly MainMenuScreenManager mainMenuScreenManager;
+        private readonly ISessionService session;
 
         public ConsultationRoomEntryPoint(
             UIDocument loginDoc,
@@ -27,29 +36,38 @@ namespace VR_Koni.Scopes
             DsgvoPresenter dsgvoPresenter,
             LoginViewModel loginViewModel,
             RegisterViewModel registerViewModel,
-            LoginRegisterScreenManager loginScreenManager)
+            LoginRegisterScreenManager loginScreenManager,
+            IPatientSelectionService patientSelectionService,
+            PatientSelectionPresenter patientSelectionPresenter,
+            MainMenuScreenManager mainMenuScreenManager,
+            ISessionService session)
         {
-            this.loginDoc           = loginDoc;
-            this.mainMenuDoc        = mainMenuDoc;
-            this.loginPresenter     = loginPresenter;
-            this.registerPresenter  = registerPresenter;
-            this.dsgvoPresenter     = dsgvoPresenter;
-            this.loginViewModel     = loginViewModel;
-            this.registerViewModel  = registerViewModel;
-            this.loginScreenManager = loginScreenManager;
+            this.loginDoc                   = loginDoc;
+            this.mainMenuDoc                = mainMenuDoc;
+            this.loginPresenter             = loginPresenter;
+            this.registerPresenter          = registerPresenter;
+            this.dsgvoPresenter             = dsgvoPresenter;
+            this.loginViewModel             = loginViewModel;
+            this.registerViewModel          = registerViewModel;
+            this.loginScreenManager         = loginScreenManager;
+            this.patientSelectionService    = patientSelectionService;
+            this.patientSelectionPresenter  = patientSelectionPresenter;
+            this.mainMenuScreenManager      = mainMenuScreenManager;
+            this.session                    = session;
         }
 
         public void Start()
         {
+            session.OnLoggedIn  += OnLoggedIn;
+            session.OnLoggedOut += OnLoggedOut;
+
             // Apply system locale if no user is logged in
-            if (DataManager.Instance?.CurrentUser == null)
+            if (session.CurrentUser == null)
                 LocalizationUtility.ApplySystemLocale();
 
-            // Inject ViewModels — sets dataSource and wires bindings on error labels + buttons
             loginScreenManager.LoginView.SetViewModel(loginViewModel);
             loginScreenManager.RegisterView.SetViewModel(registerViewModel);
 
-            // Wire presenter button callbacks
             loginPresenter.Bind(
                 loginScreenManager.LoginView,
                 onGoToRegister: loginScreenManager.SwitchToRegisterView,
@@ -65,15 +83,49 @@ namespace VR_Koni.Scopes
                 loginScreenManager.DsgvoView,
                 onBack: () => loginScreenManager.ShowPrivacyPolicy(false));
 
-            // Initial state: show login, hide main menu
+            loginDoc.rootVisualElement.SetIsVisible(true);
+            mainMenuDoc.rootVisualElement.SetIsVisible(false);
+
+            // Returning from VR — user is already authenticated, go straight to main menu
+            if (session.CurrentUser != null)
+                ShowMainMenu();
+        }
+
+        public void Dispose()
+        {
+            session.OnLoggedIn  -= OnLoggedIn;
+            session.OnLoggedOut -= OnLoggedOut;
+        }
+
+        // ── Session event handlers ────────────────────────────────────────────────
+
+        private void OnLoggedIn(User user)
+        {
+            DataManager.Instance.AcceptLogin(user);
+        }
+
+        private void OnLoggedOut()
+        {
+            DataManager.Instance.LogOutCurrentUser();
+            LocalizationUtility.ApplySystemLocale();
             loginDoc.rootVisualElement.SetIsVisible(true);
             mainMenuDoc.rootVisualElement.SetIsVisible(false);
         }
+
+        // ── Navigation ───────────────────────────────────────────────────────────
 
         private void ShowMainMenu()
         {
             loginDoc.rootVisualElement.SetIsVisible(false);
             mainMenuDoc.rootVisualElement.SetIsVisible(true);
+            mainMenuScreenManager.RefreshUserDisplay();
+            InitializePatientSelection();
+        }
+
+        private void InitializePatientSelection()
+        {
+            patientSelectionService.Initialize(session.CurrentUser?.Username ?? "");
+            patientSelectionPresenter.Bind(mainMenuScreenManager.AdminView.PatientSelectionSubView);
         }
     }
 }
