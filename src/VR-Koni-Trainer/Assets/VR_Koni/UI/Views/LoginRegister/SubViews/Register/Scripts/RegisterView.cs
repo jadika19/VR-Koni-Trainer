@@ -1,11 +1,8 @@
 using System;
 using Unity.Properties;
 using UnityEngine;
-using UnityEngine.Localization;
-using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Features.Authentication;
-using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
@@ -20,28 +17,9 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         public string Password              => passwordTextField.value;
         public string PasswordRepeat        => passwordRepeatTextField.value;
         public bool   DsgvoAccepted         => dsgvoToggle.value;
-
         /// <summary>Fired when user presses Enter on the password repeat field.</summary>
         public event Action OnSubmitRequested;
-
-        private readonly LocalizedString passwordPlaceholder = new()
-        {
-            TableReference      = ProjectConstants.StringTableAuth,
-            TableEntryReference = "PasswordPlaceholder"
-        };
-
-        private readonly LocalizedString passwordRepeatPlaceholder = new()
-        {
-            TableReference      = ProjectConstants.StringTableAuth,
-            TableEntryReference = "PasswordRepeatPlaceholder"
-        };
-
-        private readonly LocalizedString usernamePlaceholder = new()
-        {
-            TableReference      = ProjectConstants.StringTableAuth,
-            TableEntryReference = "UsernamePlaceholder"
-        };
-
+        
         private Toggle dsgvoToggle;
         private Label errorLabel;
 
@@ -73,17 +51,6 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordRepeatVisibilityButton.clicked += TogglePasswordRepeatVisibility;
             dsgvoToggle.RegisterValueChangedCallback(UpdateBorderColor);
 
-            // Register focus events for placeholders
-            usernameTextField.RegisterCallback<FocusInEvent>(OnUsernameFocusIn);
-            usernameTextField.RegisterCallback<FocusOutEvent>(OnUsernameFocusOut);
-            passwordTextField.RegisterCallback<FocusInEvent>(OnPasswordFocusIn);
-            passwordTextField.RegisterCallback<FocusOutEvent>(OnPasswordFocusOut);
-            passwordRepeatTextField.RegisterCallback<FocusInEvent>(OnPasswordRepeatFocusIn);
-            passwordRepeatTextField.RegisterCallback<FocusOutEvent>(OnPasswordRepeatFocusOut);
-
-            // Subscribe to locale change
-            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
-
             // Enter-Key Handling
             usernameTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
             usernameTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
@@ -100,18 +67,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordVisibilityButton.clicked       -= TogglePasswordVisibility;
             togglePasswordRepeatVisibilityButton.clicked -= TogglePasswordRepeatVisibility;
             dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
-
-            // Unregister focus events for placeholders
-            usernameTextField.UnregisterCallback<FocusInEvent>(OnUsernameFocusIn);
-            usernameTextField.UnregisterCallback<FocusOutEvent>(OnUsernameFocusOut);
-            passwordTextField.UnregisterCallback<FocusInEvent>(OnPasswordFocusIn);
-            passwordTextField.UnregisterCallback<FocusOutEvent>(OnPasswordFocusOut);
-            passwordRepeatTextField.UnregisterCallback<FocusInEvent>(OnPasswordRepeatFocusIn);
-            passwordRepeatTextField.UnregisterCallback<FocusOutEvent>(OnPasswordRepeatFocusOut);
-
-            // Unsubscribe from locale change
-            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-
+            
             usernameTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
             usernameTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
             passwordTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
@@ -149,31 +105,12 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
 
         public void ResetViewSelections()
         {
-            UpdatePlaceholders();
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
             passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, true);
             usernameTextField.Focus();
         }
 
-        /// <summary>
-        /// Updates the placeholder text in the username and password text fields.
-        /// </summary>
-        private void UpdatePlaceholders()
-        {
-            usernameTextField.value = usernamePlaceholder.GetLocalizedString();
-
-            passwordTextField.value = passwordPlaceholder.GetLocalizedString();
-            passwordTextField.isPasswordField = false;
-
-            passwordRepeatTextField.value = passwordRepeatPlaceholder.GetLocalizedString();
-            passwordRepeatTextField.isPasswordField = false;
-        }
-
-        private void OnLocaleChanged(Locale newLocale)
-        {
-            UpdatePlaceholders();
-        }
-
+        
         private void TogglePasswordVisibility()
         {
             passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
@@ -217,93 +154,9 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             vm.propertyChanged += (_, _) => errorLabel.SetIsVisible(vm.IsErrorVisible);
             errorLabel.SetIsVisible(false);
         }
-
-        // Methods to handle focus events
-        private void OnUsernameFocusIn(FocusInEvent evt)
-        {
-            ClearUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
-        }
-
-        private void OnUsernameFocusOut(FocusOutEvent evt)
-        {
-            RestoreUsernamePlaceholder(usernameTextField, usernamePlaceholder.GetLocalizedString());
-        }
-
-        private void OnPasswordFocusIn(FocusInEvent evt)
-        {
-            if (passwordTextField.value == passwordPlaceholder.GetLocalizedString())
-            {
-                passwordTextField.value = string.Empty;
-                passwordTextField.isPasswordField = true;
-            }
-        }
-
-        private void OnPasswordFocusOut(FocusOutEvent evt)
-        {
-            if (string.IsNullOrEmpty(passwordTextField.value))
-            {
-                passwordTextField.value = passwordPlaceholder.GetLocalizedString();
-                passwordTextField.isPasswordField = false;
-            }
-        }
-
-        private void OnPasswordRepeatFocusIn(FocusInEvent evt)
-        {
-            if (passwordRepeatTextField.value == passwordRepeatPlaceholder.GetLocalizedString())
-            {
-                passwordRepeatTextField.value = string.Empty;
-                passwordRepeatTextField.isPasswordField = true;
-            }
-        }
-
-        private void OnPasswordRepeatFocusOut(FocusOutEvent evt)
-        {
-            if (string.IsNullOrEmpty(passwordRepeatTextField.value))
-            {
-                passwordRepeatTextField.value = passwordRepeatPlaceholder.GetLocalizedString();
-                passwordRepeatTextField.isPasswordField = false;
-            }
-        }
-
-        // Clears the username-placeholder.
-        private void ClearUsernamePlaceholder(TextField textField, string placeholder)
-        {
-            ClearPlaceholder(textField, placeholder);
-        }
-
-        // Restores the username-placeholder.
-        private void RestoreUsernamePlaceholder(TextField textField, string placeholder)
-        {
-            RestorePlaceholder(textField, placeholder);
-        }
-
-        // Restores the placeholder if there is no input.
-        private void RestorePlaceholder(TextField textField, string placeholder)
-        {
-            if (string.IsNullOrEmpty(textField.value))
-                textField.value = placeholder;
-        }
-
-        // Clears the placeholder to take input.
-        private void ClearPlaceholder(TextField textField, string placeholder)
-        {
-            if (string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase))
-            {
-                textField.value = string.Empty;
-                textField.textEdition.placeholder = string.Empty;
-            }
-        }
-
-        private bool IsTextFieldEmptyOrPlaceholder(TextField textField, string placeholder)
-        {
-            return string.Equals(textField.value, placeholder, StringComparison.OrdinalIgnoreCase) ||
-                   string.IsNullOrEmpty(textField.value);
-        }
-
         // Clear all placeholders when switching to other screen.
         public void ClearAll()
         {
-            UpdatePlaceholders();
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
             passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, true);
             dsgvoToggle.value = false;
