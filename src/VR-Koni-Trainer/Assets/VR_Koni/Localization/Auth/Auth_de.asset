@@ -88,6 +88,10 @@ MonoBehaviour:
       Accounts erkl\xE4ren Sie sich mit dieser beschriebenen Datenverarbeitung einverstanden."
     m_Metadata:
       m_Items: []
+  - m_Id: 371765555265536
+    m_Localized: "\xD6ffne Datenschutzerkl\xE4rung."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

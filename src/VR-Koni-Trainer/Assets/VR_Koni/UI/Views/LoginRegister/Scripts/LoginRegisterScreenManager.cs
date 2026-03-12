@@ -23,6 +23,7 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
             loginView.SetupVisualElements(rootElement.Q("LoginView"));
             registerView.SetupVisualElements(rootElement.Q("RegisterView"));
             dsgvoView.SetupVisualElements(rootElement.Q("DsgvoView"));
+            dsgvoView.RootElement.SetIsVisible(false);
             quitButton = rootElement.Q<Button>("QuitButton");
             quitButton.focusable = false;
 

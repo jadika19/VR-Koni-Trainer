@@ -86,6 +86,10 @@ MonoBehaviour:
       an account, you agree to the described use and processing of your data."
     m_Metadata:
       m_Items: []
+  - m_Id: 371765555265536
+    m_Localized: Open Privacy Policy.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

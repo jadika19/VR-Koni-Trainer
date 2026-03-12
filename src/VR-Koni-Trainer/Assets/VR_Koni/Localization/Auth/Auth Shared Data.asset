@@ -47,10 +47,6 @@ MonoBehaviour:
     m_Key: PrivacyPolicyCheckbox
     m_Metadata:
       m_Items: []
-  - m_Id: 873339846656
-    m_Key: PrivacyPolicyText
-    m_Metadata:
-      m_Items: []
   - m_Id: 931074441216
     m_Key: PasswordImmutableHint
     m_Metadata:
@@ -76,6 +72,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358766354399232
+    m_Key: PrivacyPolicyText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371765555265536
     m_Key: PrivacyPolicy
     m_Metadata:
       m_Items: []

@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
+using VContainer;
+using VR_Koni.Core.Services;
+using VR_Koni.Domain;
 using VR_Koni.GUI;
-using VR_Koni.UI.Common.Scripts.Components.Dialog;
+using VR_Koni.UI.Base;
+using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
@@ -14,9 +19,6 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
-using VR_Koni.Domain;
-using VR_Koni.UI.Base;
-using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
@@ -29,6 +31,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly MainMenuGuideView guideView = new();
         private readonly MainMenuSettingsView settingsView = new();
         private readonly MainMenuAdminView adminView = new();
+        public MainMenuAdminView AdminView => adminView;
         private readonly AboutSubView aboutSubView = new();
         private readonly MainMenuTutorialsView tutorialSubView = new();
 
@@ -58,6 +61,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
         public static MainMenuView? NextViewToSelect;
+
+        [Inject] private ISessionService session;
 
 #region LocalizedStringsEnterVR
 
@@ -164,7 +169,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAboutViewButton = rootElement.Q<Button>("AboutButton");
             
             userNameLabel = rootElement.Q<Label>("UserButtonLabel");
-            userNameLabel.text = DataManager.Instance?.CurrentUser?.Username ?? "<ERROR>";
+            userNameLabel.text = DataManager.Instance?.CurrentUser?.Username ?? "";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");
@@ -248,29 +253,32 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private async void SwitchToView(ClickEvent _, IMainMenuView selectedView)
         {
-            foreach (IMainMenuView view in allViews)
+            try
             {
-                view.RootElement.SetIsVisible(false);
-            }
+                foreach (IMainMenuView view in allViews)
+                {
+                    view.RootElement.SetIsVisible(false);
+                }
 
-            await LocalizationSettings.InitializationOperation.Task;
+                await LocalizationSettings.InitializationOperation.Task;
 
-            AsyncOperationHandle<string> handle = selectedView.ViewName.GetLocalizedStringAsync();
-            string localizedViewName = await handle.Task;
+                AsyncOperationHandle<string> handle = selectedView.ViewName.GetLocalizedStringAsync();
+                string localizedViewName = await handle.Task;
 
-            viewHeader.text = localizedViewName;
+                viewHeader.text = localizedViewName;
 
-            selectedView.ResetViewSelections();
-            selectedView.RootElement.SetIsVisible(true);
-            UpdateSidebarButtonSelection(selectedView);
+                selectedView.ResetViewSelections();
+                selectedView.RootElement.SetIsVisible(true);
+                UpdateSidebarButtonSelection(selectedView);
             
-            //It is important that the statistics view is always reset to the overview. That is why this is done here.
-            if (selectedView is MainMenuStatisticsView statistics)
+                //It is important that the statistics view is always reset to the overview. That is why this is done here.
+                if (selectedView is MainMenuStatisticsView statistics)
+                    statistics.SwitchToOverviewSubView();
+            }
+            catch (Exception e)
             {
-                statistics.SwitchToOverviewSubView();
+                Debug.LogException( e );
             }
-            
-           
         }
 
         private void EnterVR()
@@ -290,16 +298,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                                    .WithPrimaryButton(popupRightButtonTextEnterVRLocalized)
                                    .WithSecondaryButton();
             if (showCheckbox)
-            {
                 dialog.WithContent(checkBoxContent);
-            }
 
             dialog.OnClose(confirmed =>
             {
                 if (!confirmed) return;
                 if (showCheckbox && !checkBoxContent.Value)//user does not want to do the onboarding, unchecked box
                 {
-                    user.Preferences.IsOnboardingCompleted = 2;
+                    if (user != null)
+                        user.Preferences.IsOnboardingCompleted = 2;
+
                     DataManager.Instance.WriteCurrentUserPreferences();
                 }
                 UnsubscribeFromEvents();
@@ -318,10 +326,21 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                             .WithSecondaryButton()
                             .OnClose(confirmed =>
                             {
-                                if (confirmed) ApplicationManager.SwitchToLoginRegister();
+                                if (confirmed) session.Logout();
                             })
                             .Build();
             RootElement.Add(dialog);
+        }
+
+        /// <summary>
+        /// Updates the username label and admin button after login or when returning from VR.
+        /// Called by ConsultationRoomEntryPoint whenever the main menu becomes visible.
+        /// </summary>
+        public void RefreshUserDisplay()
+        {
+            if (userNameLabel != null)
+                userNameLabel.text = DataManager.Instance?.CurrentUser?.Username ?? "";
+            SetAdminButtonVisibility();
         }
 
         private void QuitButtonClicked()

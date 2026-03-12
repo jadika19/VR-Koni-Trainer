@@ -80,26 +80,30 @@ namespace VR_Koni.UserData
             Patients = patientRepo.GetAll().OfType<PatientSO>().ToList();
         }
 
+        /// <summary>
+        /// Called after ISessionService has already authenticated the user.
+        /// Loads preferences + surgeries, applies in-game settings, and syncs SelectedPatient.
+        /// Does not re-verify credentials.
+        /// </summary>
+        public void AcceptLogin(User user)
+        {
+            UserPreferences preferences = prefsRepo.GetForUser(user.Username);
+            CurrentUser = new User(user.Username, user.Privileges, preferences);
+
+            IReadOnlyList<Surgery> surgeries = surgeryRepo.GetByUsername(user.Username);
+            foreach (Surgery s in surgeries)
+                CurrentUser.AddSurgery(s);
+
+            UpdatePreferencesInGame(preferences);
+            SetSelectedPatient(FetchSelectedPatientID());
+        }
+
         // ReSharper disable Unity.PerformanceAnalysis
         public void SetSelectedPatient(int id, bool updateDB = false)
         {
             SelectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? SelectedPatient;
-            CancerText = SelectedPatient.CervixCancerTexture;
-            if (updateDB)
-            {
-                AdminOperationSettings settings = adminRepo.GetForUser(CurrentUser?.Username);
-                // ToDo: selected_patient_so is persisted as part of admin settings save
-                // (keep the direct SQL here until AdminSettings gains a SelectedPatientId property in Phase 3e)
-                using IDbConnection con = OpenConnection();
-                using IDbCommand cmd = con.CreateCommand();
-                cmd.CommandText =
-                    $"UPDATE admin_operation_settings SET selected_patient_so = @id WHERE id = {AdminOperationSettings.SINGLETON_ID};";
-                IDbDataParameter p = cmd.CreateParameter();
-                p.ParameterName = "@id";
-                p.Value = SelectedPatient.ID;
-                cmd.Parameters.Add(p);
-                cmd.ExecuteNonQuery();
-            }
+            CancerText      = SelectedPatient?.CervixCancerTexture;
+            // DB persistence is now handled by PatientSelectionService → IAdminSettingsRepository
         }
 
 

@@ -6,7 +6,7 @@
         </ui:Label>
         <ui:ScrollView name="PrivacyPolicyScrollView" class="privacy-policy-scrollview">
             <ui:Label text="PrivacyPolicyText" name="PrivacyPolicyLabel" class="privacy-policy-text">
-                <localize:LocalizedString property="text" table="Auth" entry="PrivacyPolicy" />
+                <localize:LocalizedString property="text" table="Auth" entry="PrivacyPolicyText" />
             </ui:Label>
         </ui:ScrollView>
     </ui:VisualElement>
