@@ -21,7 +21,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         public string Password      => passwordTextField.value;
 
         /// <summary>Fired when user presses Enter on the password field.</summary>
-        public event Action SubmitRequested;
+        public event Action OnSubmitRequested;
 
         private Button togglePasswordVisibilityButton;
         private TextField usernameTextField, passwordTextField;
@@ -119,11 +119,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
                 dataSourcePath = new PropertyPath(nameof(LoginViewModel.IsNotLoading)),
                 bindingMode    = BindingMode.ToTarget
             });
-            vm.propertyChanged += (_, e) =>
-            {
-                if (e.PropertyName == nameof(LoginViewModel.IsErrorVisible))
-                    errorLabel.SetIsVisible(vm.IsErrorVisible);
-            };
+            vm.propertyChanged += (_, _) => errorLabel.SetIsVisible(vm.IsErrorVisible);
             errorLabel.SetIsVisible(false);
         }
 
@@ -187,9 +183,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private void RestorePlaceholder(TextField textField, string placeholder)
         {
             if (string.IsNullOrEmpty(textField.value))
-            {
                 textField.value = placeholder;
-            }
         }
 
         // Clears placeholder to take input.
@@ -237,13 +231,9 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private void HandleSubmit(object target)
         {
             if (ReferenceEquals(target, usernameTextField))
-            {
                 passwordTextField.Focus();
-            }
             else if (ReferenceEquals(target, passwordTextField))
-            {
-                SubmitRequested?.Invoke();
-            }
+                OnSubmitRequested?.Invoke();
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core.Services;
@@ -35,7 +36,7 @@ namespace VR_Koni.Features.Authentication
             this.view           = view;
             this.onLoginSuccess = onLoginSuccess;
             view.LoginButton.clicked += OnLoginClicked;
-            view.SubmitRequested     += OnLoginClicked;
+            view.OnSubmitRequested     += OnLoginClicked;
             onRegisterLinkClicked = _ => onGoToRegister?.Invoke();
             view.RegisterLink.RegisterCallback(onRegisterLinkClicked);
         }
@@ -46,23 +47,32 @@ namespace VR_Koni.Features.Authentication
 
         private async void OnLoginClicked()
         {
-            viewModel.ClearError();
-            viewModel.SetLoading(true);
-            LoginResult result = await SubmitAsync(view.Username, view.Password);
-            viewModel.SetLoading(false);
-            if (result.Success)
-                onLoginSuccess?.Invoke();
-            else
-                viewModel.SetError(result.Error == "InvalidCredentials"
-                    ? loginFailedMsg.GetLocalizedString()
-                    : "Server error");
+            try
+            {
+                viewModel.ClearError();
+                viewModel.SetLoading(true);
+                LoginResult result = await SubmitAsync(view.Username, view.Password);
+                viewModel.SetLoading(false);
+                if (result.Success)
+                    onLoginSuccess?.Invoke();
+                else
+                {
+                    viewModel.SetError(result.Error == "InvalidCredentials"
+                                           ? loginFailedMsg.GetLocalizedString()
+                                           : "Server error");
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogException( e );
+            }
         }
 
         public void Dispose()
         {
             if (view == null) return;
             view.LoginButton.clicked -= OnLoginClicked;
-            view.SubmitRequested     -= OnLoginClicked;
+            view.OnSubmitRequested     -= OnLoginClicked;
             if (view.RegisterLink != null)
                 view.RegisterLink.UnregisterCallback(onRegisterLinkClicked);
         }

@@ -22,7 +22,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         public bool   DsgvoAccepted         => dsgvoToggle.value;
 
         /// <summary>Fired when user presses Enter on the password repeat field.</summary>
-        public event Action SubmitRequested;
+        public event Action OnSubmitRequested;
 
         private readonly LocalizedString passwordPlaceholder = new()
         {
@@ -140,17 +140,11 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         private void HandleSubmit(object target)
         {
             if (ReferenceEquals(target, usernameTextField))
-            {
                 passwordTextField.Focus();
-            }
             else if (ReferenceEquals(target, passwordTextField))
-            {
                 passwordRepeatTextField.Focus();
-            }
             else if (ReferenceEquals(target, passwordRepeatTextField))
-            {
-                SubmitRequested?.Invoke();
-            }
+                OnSubmitRequested?.Invoke();
         }
 
         public void ResetViewSelections()
@@ -220,11 +214,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
                 dataSourcePath = new PropertyPath(nameof(RegisterViewModel.IsNotLoading)),
                 bindingMode    = BindingMode.ToTarget
             });
-            vm.propertyChanged += (_, e) =>
-            {
-                if (e.PropertyName == nameof(RegisterViewModel.IsErrorVisible))
-                    errorLabel.SetIsVisible(vm.IsErrorVisible);
-            };
+            vm.propertyChanged += (_, _) => errorLabel.SetIsVisible(vm.IsErrorVisible);
             errorLabel.SetIsVisible(false);
         }
 

@@ -53,7 +53,7 @@ namespace VR_Koni.Scopes
             loginPresenter.Bind(
                 loginScreenManager.LoginView,
                 onGoToRegister: loginScreenManager.SwitchToRegisterView,
-                onLoginSuccess: ShowMainMenu);
+                onLoginSuccess:  ShowMainMenu);
 
             registerPresenter.Bind(
                 loginScreenManager.RegisterView,

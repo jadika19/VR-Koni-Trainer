@@ -11,19 +11,19 @@ namespace VR_Koni.Features.Authentication
         public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
 
         [CreateProperty]
-        public string ErrorMessage { get => _errorMessage; private set { _errorMessage = value; Notify(); } }
-        private string _errorMessage;
+        public string ErrorMessage { get => errorMessage; private set { errorMessage = value; Notify(); } }
+        private string errorMessage;
 
         [CreateProperty]
-        public bool IsErrorVisible { get => _isErrorVisible; private set { _isErrorVisible = value; Notify(); } }
-        private bool _isErrorVisible;
+        public bool IsErrorVisible { get => isErrorVisible; private set { isErrorVisible = value; Notify(); } }
+        private bool isErrorVisible;
 
         [CreateProperty]
-        public bool IsNotLoading { get => !_isLoading; }
+        public bool IsNotLoading => !isLoading;
 
         [CreateProperty]
-        public bool IsLoading { get => _isLoading; private set { _isLoading = value; Notify(); Notify(nameof(IsNotLoading)); } }
-        private bool _isLoading;
+        public bool IsLoading { get => isLoading; private set { isLoading = value; Notify(); Notify(nameof(IsNotLoading)); } }
+        private bool isLoading;
 
         public void SetError(string message) { ErrorMessage = message; IsErrorVisible = true; }
         public void ClearError()             { ErrorMessage = null;    IsErrorVisible = false; }

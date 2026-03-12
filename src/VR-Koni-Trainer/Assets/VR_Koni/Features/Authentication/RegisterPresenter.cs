@@ -1,7 +1,7 @@
 using System;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core.Repositories;
@@ -61,7 +61,7 @@ namespace VR_Koni.Features.Authentication
             this.onRegisterSuccess = onRegisterSuccess;
 
             view.RegisterButton.clicked += OnRegisterClicked;
-            view.SubmitRequested        += OnRegisterClicked;
+            view.OnSubmitRequested        += OnRegisterClicked;
 
             onShowDsgvoClicked  = _ => onShowDsgvo?.Invoke();
             onGoToLoginClicked  = _ => onGoToLogin?.Invoke();
@@ -72,53 +72,60 @@ namespace VR_Koni.Features.Authentication
 
         private async void OnRegisterClicked()
         {
-            viewModel.ClearError();
-            view.SetDsgvoToggleError(false);
-
-            if (!view.DsgvoAccepted)
+            try
             {
-                view.SetDsgvoToggleError(true);
-                viewModel.SetError(dsgvoNotAcceptedMsg.GetLocalizedString());
-                return;
-            }
+                viewModel.ClearError();
+                view.SetDsgvoToggleError(false);
 
-            if (string.IsNullOrWhiteSpace(view.Username) || string.IsNullOrEmpty(view.Password))
+                if (!view.DsgvoAccepted)
+                {
+                    view.SetDsgvoToggleError(true);
+                    viewModel.SetError(dsgvoNotAcceptedMsg.GetLocalizedString());
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(view.Username) || string.IsNullOrEmpty(view.Password))
+                {
+                    viewModel.SetError(fieldsRequiredMsg.GetLocalizedString());
+                    return;
+                }
+
+                if (!view.Password.Equals(view.PasswordRepeat, StringComparison.Ordinal))
+                {
+                    viewModel.SetError(passwordMismatchMsg.GetLocalizedString());
+                    return;
+                }
+
+                if (userRepo.UsernameExists(view.Username))
+                {
+                    viewModel.SetError(usernameTakenMsg.GetLocalizedString());
+                    return;
+                }
+
+                viewModel.SetLoading(true);
+
+                string hashedPassword = ToSHA256(view.Password);
+                userRepo.Insert(new User(view.Username, User.UserPrivileges.Participant), hashedPassword);
+
+                LoginResult result = await session.LoginAsync(view.Username, view.Password);
+                viewModel.SetLoading(false);
+
+                if (result.Success)
+                    onRegisterSuccess?.Invoke();
+                else
+                    viewModel.SetError("Server error");
+            }
+            catch (Exception e)
             {
-                viewModel.SetError(fieldsRequiredMsg.GetLocalizedString());
-                return;
+                Debug.LogException( e );
             }
-
-            if (!view.Password.Equals(view.PasswordRepeat, StringComparison.Ordinal))
-            {
-                viewModel.SetError(passwordMismatchMsg.GetLocalizedString());
-                return;
-            }
-
-            if (userRepo.UsernameExists(view.Username))
-            {
-                viewModel.SetError(usernameTakenMsg.GetLocalizedString());
-                return;
-            }
-
-            viewModel.SetLoading(true);
-
-            string hashedPassword = ToSHA256(view.Password);
-            userRepo.Insert(new User(view.Username, User.UserPrivileges.Participant), hashedPassword);
-
-            LoginResult result = await session.LoginAsync(view.Username, view.Password);
-            viewModel.SetLoading(false);
-
-            if (result.Success)
-                onRegisterSuccess?.Invoke();
-            else
-                viewModel.SetError("Server error");
         }
 
         public void Dispose()
         {
             if (view == null) return;
             view.RegisterButton.clicked -= OnRegisterClicked;
-            view.SubmitRequested        -= OnRegisterClicked;
+            view.OnSubmitRequested        -= OnRegisterClicked;
             if (view.ShowPrivacyPolicyLink != null)
                 view.ShowPrivacyPolicyLink.UnregisterCallback(onShowDsgvoClicked);
             if (view.LinkToLoginLabel != null)
@@ -131,7 +138,10 @@ namespace VR_Koni.Features.Authentication
             byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(s));
             StringBuilder sb = new StringBuilder();
             foreach (byte b in bytes)
+            {
                 sb.Append(b.ToString("x2"));
+            }
+
             return sb.ToString();
         }
     }

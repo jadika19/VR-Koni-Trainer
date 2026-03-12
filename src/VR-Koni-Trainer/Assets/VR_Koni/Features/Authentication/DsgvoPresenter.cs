@@ -9,9 +9,9 @@ namespace VR_Koni.Features.Authentication
         private DsgvoView view;
         private EventCallback<ClickEvent> onGoBackClicked;
 
-        public void Bind(DsgvoView view, Action onBack)
+        public void Bind(DsgvoView parameterView, Action onBack)
         {
-            this.view     = view;
+            view     = parameterView;
             onGoBackClicked = _ => onBack?.Invoke();
             view.GoBackLabel.RegisterCallback(onGoBackClicked);
         }
