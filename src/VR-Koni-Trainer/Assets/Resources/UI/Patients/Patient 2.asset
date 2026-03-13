@@ -17,14 +17,8 @@ MonoBehaviour:
   Age: 35
   ChildWish: 0
   CancerDiagnosis: 1
-  MedicalHistory: "G2P2, zwei spontane vaginale Geburten. Keine relevanten internistischen
-    Vorerkrankungen. Keine Voroperationen. Nichtraucherin. Keine bekannten Allergien.\n\nZytologisch
-    PAP IVb. HPV-Test positiv f\xFCr HPV 18. In der Kolposkopie suspekter Befund
-    mit atypischen Gef\xE4\xDFstrukturen. Die gezielte Zervixbiopsie ergab eine hochgradige
-    zervikale intraepitheliale Neoplasie (CIN III).\n\nIndikation zur Konisation
-    bei hochgradiger Dysplasie mit dem Ziel des sicheren Ausschlusses eines invasiven
-    Karzinoms."
-  CurrentMedication: Keine Dauermedikation.
+  MedicalHistory: Laura_MedicalHistory
+  CurrentMedication: Laura_Medication
   CervixUIScreenshot: {fileID: 2800000, guid: 91b8a755988016c44b8a070cbc42dae2, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
   Difficulty: 1

@@ -17,13 +17,8 @@ MonoBehaviour:
   Age: 51
   ChildWish: 0
   CancerDiagnosis: 1
-  MedicalHistory: "Perimenopausal. G2P2, zwei vaginale Geburten. Keine relevanten
-    internistischen Vorerkrankungen. Nichtraucherin. Keine bekannten Allergien. Keine
-    Voroperationen am Geb\xE4rmutterhals.\n\nZytologisch PAP IVa. HPV-Test positiv
-    f\xFCr Hochrisiko-HPV. Kolposkopisch auff\xE4lliger Befund mit dichten Azetowei\xDFarealen.
-    Die Zervixbiopsie ergab eine CIN III.\n\nIndikation zur Konisation bei hochgradiger
-    Dysplasie. Aufgrund des Alters kein fertilit\xE4tserhaltender Fokus."
-  CurrentMedication: Keine Dauermedikation
+  MedicalHistory: Miriam_MedicalHistory
+  CurrentMedication: Miriam_Medication
   CervixUIScreenshot: {fileID: 2800000, guid: a55c8089f25ba064d986e6bf379b19da, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: 90cf233822ee55042ae7a728b74d9890, type: 3}
   Difficulty: 1

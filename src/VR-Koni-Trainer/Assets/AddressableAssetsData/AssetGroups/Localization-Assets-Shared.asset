@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 108a6d9b1f9d7d0459416130f4033f5b
   m_SerializeEntries:
+  - m_GUID: 107bdf5ba0a8f6d4bac1603a9f61a473
+    m_Address: Assets/VR_Koni/Localization/Patients/Patients Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 43d250f4c34d0604fad0b1c6e2fe2165
     m_Address: Assets/VR_Koni/Localization/CanvasOverKoni Shared Data.asset
     m_ReadOnly: 1

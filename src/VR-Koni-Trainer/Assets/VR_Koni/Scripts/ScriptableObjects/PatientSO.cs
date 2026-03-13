@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization;
 using VR_Koni.Core;
 
 namespace VR_Koni.ScriptableObjects
@@ -33,12 +34,10 @@ namespace VR_Koni.ScriptableObjects
 
 
         [Tooltip("Medical history of the patient.")]
-        [TextArea(2, 10)]
-        public string MedicalHistory;
+        [SerializeField] private LocalizedString medicalHistory;
 
-        [Tooltip("Current Medication of the patient.")]
-        [TextArea(2, 8)]
-        public string CurrentMedication;
+        [Tooltip("Current medication of the patient.")]
+        [SerializeField] private LocalizedString currentMedication;
         
 
         [Header("Textures")]
@@ -87,8 +86,8 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.Age                => Age;
         bool              IPatientData.ChildWish          => ChildWish;
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
-        string            IPatientData.MedicalHistory     => MedicalHistory;
-        string            IPatientData.CurrentMedication  => CurrentMedication;
+        string            IPatientData.MedicalHistory     => medicalHistory.GetLocalizedString();
+        string            IPatientData.CurrentMedication  => currentMedication.GetLocalizedString();
         Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
         PatientDifficulty IPatientData.Difficulty         => Difficulty;
         Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;

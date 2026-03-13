@@ -35,6 +35,7 @@ namespace VR_Koni
             // ── Phase 1: Infrastructure ──────────────────────────────────────────
             builder.Register<DatabaseConnection>(Lifetime.Singleton)
                    .WithParameter("dbPath", DataManager.DBPath);
+            builder.Register<DatabaseMigrator>(Lifetime.Transient);
 
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
             builder.Register<IUserRepository, SqliteUserRepository>(Lifetime.Singleton);
@@ -49,6 +50,8 @@ namespace VR_Koni
 
             builder.RegisterBuildCallback(resolver =>
             {
+                resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
+
                 DataManager.Instance.InjectRepositories(
                                                         resolver.Resolve<IUserRepository>(),
                                                         resolver.Resolve<ISurgeryRepository>(),

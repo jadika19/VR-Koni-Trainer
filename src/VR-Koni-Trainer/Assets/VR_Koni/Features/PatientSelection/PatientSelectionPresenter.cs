@@ -13,15 +13,10 @@ namespace VR_Koni.Features.PatientSelection
     {
         private readonly IPatientSelectionService service;
         private PatientSelectionSubView view;
+        private EventCallback<ClickEvent> saveClickCallback;
 
-        private readonly LocalizedString ageLabel        = L("MainMenuAdminSubViewPatientSelectionTabAgeLabel",          ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString yesLabel        = L("MainMenuAdminSubViewPatientSelectionTabYesValue",           ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString noLabel         = L("MainMenuAdminSubViewPatientSelectionTabNoValue",            ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString diagnosisLabel  = L("MainMenuAdminSubViewPatientSelectionTabDiagnosisLabel",     ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString medHistoryLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle",ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString medicationLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicationTitle",    ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString minCutLabel     = L("MainMenuAdminSubViewPatientSelectionTabMinCutLabel",        ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString maxCutLabel     = L("MainMenuAdminSubViewPatientSelectionTabMaxCutLabel",        ProjectConstants.UiToolKitLocalizationTableName);
+        private readonly LocalizedString medHistoryLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle", ProjectConstants.UiToolKitLocalizationTableName);
+        private readonly LocalizedString medicationLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicationTitle",     ProjectConstants.UiToolKitLocalizationTableName);
 
         public PatientSelectionPresenter(IPatientSelectionService service)
         {
@@ -62,17 +57,33 @@ namespace VR_Koni.Features.PatientSelection
                 card.EnableInClassList("selected", card.PatientId == patient.ID);
             }
 
-            bool childWish = patient.ChildWish;
+            (int dbMin, int dbMax) = service.GetCutSettings(patient.ID);
+            int minDepth = dbMin != 0 ? dbMin : (int)patient.IdealCuttingDepth.x;
+            int maxDepth = dbMax != 0 ? dbMax : (int)patient.IdealCuttingDepth.y;
+
             view.ShowDetails(
                 patient,
-                formattedAge:       $"{ageLabel.GetLocalizedString()}: {patient.Age}",
-                formattedChildWish: childWish ? yesLabel.GetLocalizedString() : noLabel.GetLocalizedString(),
-                formattedDiagnosis: $"{diagnosisLabel.GetLocalizedString()}: CIN {patient.CancerDiagnosis}",
+                formattedAge:       $"{patient.Age}",
+                formattedChildWish: patient.ChildWish ? "✓" : "✗",
+                formattedDiagnosis: $"CIN {patient.CancerDiagnosis}",
                 medHistoryTitle:    medHistoryLabel.GetLocalizedString(),
                 medicationTitle:    medicationLabel.GetLocalizedString(),
-                minCutLabel:        $"{minCutLabel.GetLocalizedString()}: {patient.IdealCuttingDepth.x} mm",
-                maxCutLabel:        $"{maxCutLabel.GetLocalizedString()}: {patient.IdealCuttingDepth.y} mm"
+                minDepth:           minDepth,
+                maxDepth:           maxDepth
             );
+
+            WireSaveButton(patient);
+        }
+
+        private void WireSaveButton(IPatientData patient)
+        {
+            if (saveClickCallback != null)
+                view.SaveCutDepthButton.UnregisterCallback<ClickEvent>(saveClickCallback);
+            saveClickCallback = _ => service.SaveCutSettings(
+                patient.ID,
+                view.MinDepthField.value,
+                view.MaxDepthField.value);
+            view.SaveCutDepthButton.RegisterCallback<ClickEvent>(saveClickCallback);
         }
 
         public void Dispose() { }

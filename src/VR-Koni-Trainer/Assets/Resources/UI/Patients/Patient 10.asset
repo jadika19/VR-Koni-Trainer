@@ -17,12 +17,8 @@ MonoBehaviour:
   Age: 31
   ChildWish: 1
   CancerDiagnosis: 1
-  MedicalHistory: "Depressive Episode in Behandlung, psychiatrisch stabil. G0P0.
-    Nichtraucherin. Keine bekannten Allergien.\n\nZytologisch PAP IVa. HPV-Test positiv
-    f\xFCr HPV 16. Kolposkopisch auff\xE4llige Transformationszone. Histologisch
-    CIN III.\n\nIndikation zur Konisation bei hochgradiger Dysplasie unter Ber\xFCcksichtigung
-    psychosozialer Aspekte und Kinderwunsch."
-  CurrentMedication: Sertralin 50 mg 1-0-0
+  MedicalHistory: Miriam_MedicalHistory
+  CurrentMedication: Miriam_Medication
   CervixUIScreenshot: {fileID: 2800000, guid: d6c9cc051c3ffd24e86100999ded61ad, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: ec5f095a80e040246941dcb688bddd1b, type: 3}
   Difficulty: 1

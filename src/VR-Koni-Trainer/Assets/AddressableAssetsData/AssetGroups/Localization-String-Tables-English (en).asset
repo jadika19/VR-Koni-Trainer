@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: 2337606e9d64fcc4fbda742c53202d73
   m_SerializeEntries:
+  - m_GUID: 3b85b6b4a9c8c1743a3d61a20d8a35c3
+    m_Address: Patients_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3d39c10f7db412b4d99daec359b25e7d
     m_Address: Auth_en
     m_ReadOnly: 1

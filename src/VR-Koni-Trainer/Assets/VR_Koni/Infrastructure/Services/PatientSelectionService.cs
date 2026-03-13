@@ -4,6 +4,7 @@ using System.Linq;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
+using PatientSettingsRecord = VR_Koni.Core.Repositories.PatientSettings;
 
 namespace VR_Koni.Infrastructure.Services
 {
@@ -56,6 +57,24 @@ namespace VR_Koni.Infrastructure.Services
             adminRepo.Save(null, settings);
 
             OnPatientSelected?.Invoke(patient);
+        }
+
+        /// <inheritdoc/>
+        public (int Min, int Max) GetCutSettings(int patientId)
+        {
+            var s = patientSettingsRepo.GetForPatient(patientId);
+            return (s.IdealCutDepthMin, s.IdealCutDepthMax);
+        }
+
+        /// <inheritdoc/>
+        public void SaveCutSettings(int patientId, int minDepth, int maxDepth)
+        {
+            patientSettingsRepo.Save(patientId, new PatientSettingsRecord
+            {
+                PatientId        = patientId,
+                IdealCutDepthMin = minDepth,
+                IdealCutDepthMax = maxDepth,
+            });
         }
     }
 }

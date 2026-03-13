@@ -15,8 +15,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
         public Label         PatientChildWishLabel    { get; private set; }
         public Label         PatientDiagnosisLabel    { get; private set; }
         public Image         PatientImage             { get; private set; }
-        public Label         MinDepthLabel            { get; private set; }
-        public Label         MaxDepthLabel            { get; private set; }
+        public IntegerField  MinDepthField            { get; private set; }
+        public IntegerField  MaxDepthField            { get; private set; }
+        public Button        SaveCutDepthButton       { get; private set; }
         public Label         DifficultyLabel          { get; private set; }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -30,8 +31,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientChildWishLabel    = root.Q<Label>("PatientChildWish");
             PatientDiagnosisLabel    = root.Q<Label>("PatientDiagnosis");
             PatientImage             = root.Q<Image>("PatientImage");
-            MinDepthLabel            = root.Q<Label>("MinDepth");
-            MaxDepthLabel            = root.Q<Label>("MaxDepth");
+            MinDepthField            = root.Q<IntegerField>("MinDepthField");
+            MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
+            SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
             DifficultyLabel          = root.Q<Label>("Difficulty");
 
             if (PatientList != null)
@@ -45,8 +47,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             string formattedDiagnosis,
             string medHistoryTitle,
             string medicationTitle,
-            string minCutLabel,
-            string maxCutLabel)
+            int minDepth,
+            int maxDepth)
         {
             PatientNameLabel.text      = patient.Name;
             PatientAgeLabel.text       = formattedAge;
@@ -61,8 +63,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
                          ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;
 
-            MinDepthLabel.text = minCutLabel;
-            MaxDepthLabel.text = maxCutLabel;
+            MinDepthField.value = minDepth;
+            MaxDepthField.value = maxDepth;
 
             DifficultyLabel.ClearClassList();
             DifficultyLabel.AddToClassList("difficulty-label");
