@@ -77,8 +77,13 @@ namespace VR_Koni.Scopes
 
         // UIDocument recreates its visual tree when SetActive(true) is called,
         // so all presenter bindings must be re-registered after every re-activation.
+        // Dispose first to avoid accumulating duplicate handlers on the LoginView events.
         private void BindPresenters()
         {
+            loginPresenter.Dispose();
+            registerPresenter.Dispose();
+            dsgvoPresenter.Dispose();
+
             loginScreenManager.LoginView.SetViewModel(loginViewModel);
             loginScreenManager.RegisterView.SetViewModel(registerViewModel);
 

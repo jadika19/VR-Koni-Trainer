@@ -117,6 +117,7 @@ namespace VR_Koni.Features.Authentication
             }
             catch (Exception e)
             {
+                viewModel.SetLoading(false);
                 Debug.LogException( e );
             }
         }
