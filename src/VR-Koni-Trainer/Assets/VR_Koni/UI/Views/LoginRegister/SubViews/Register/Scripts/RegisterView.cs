@@ -4,8 +4,9 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
-using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
+using VR_Koni.Domain;
+using VR_Koni.UI.Base;
 using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts

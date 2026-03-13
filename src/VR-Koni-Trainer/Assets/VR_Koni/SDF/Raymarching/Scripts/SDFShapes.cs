@@ -1,5 +1,6 @@
 using System;
 using Unity.Mathematics;
+using VR_Koni.Domain;
 using UnityEngine;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
@@ -53,7 +54,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
                 for (int i = 0; i < 8; i++)
                 {
-                    // Apply rotation and then translation to each corner
+                    // Apply Rotation and then translation to each corner
                     float3 transformedCorner = math.rotate(rotation, corners[i]) + position;
         
                     // Update min and max values
@@ -64,29 +65,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 // Create new AABB from min and max values
                 return new AABB(newMin, newMax);
             }
-        };
-        
-        [Serializable]
-        public struct TransformData
-        {
-            public float timestamp;
-            public Vector3 position;
-            public Quaternion rotation;
-            public float depth;
-            public float mainDirectionCoordinate;
-            public float velocity;
-
-            public TransformData(Transform transform, float depth, float timestamp)
-            {
-                position = transform.position;
-                rotation = transform.rotation;
-                this.depth = depth;
-                this.timestamp = timestamp;
-                
-                mainDirectionCoordinate = 0f;
-                velocity = 0f;
-            }
-        }
+        };  
         
         [Serializable]
         public struct SphereParams : ISDFShape

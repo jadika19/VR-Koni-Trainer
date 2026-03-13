@@ -424,23 +424,6 @@ MonoBehaviour:
     m_Localized: "Pressen Sie eine beliebige Taste um in das Hauptmen\xFC zu wechseln"
     m_Metadata:
       m_Items: []
-  - m_Id: 50820372042461184
-    m_Localized: Headset-Kalibrierung
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50820530364854272
-    m_Localized: Starte VR Headset-Kalibrierung
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50830070313496576
-    m_Localized: Kalibrierung starten
-    m_Metadata:
-      m_Items: []
-  - m_Id: 50830119646900224
-    m_Localized: "Sie k\xF6nnen nun die Kalibrierung starten. Stellen Sie sicher,
-      dass Ihr VR-Headset eingeschaltet und bereit ist, bevor Sie fortfahren."
-    m_Metadata:
-      m_Items: []
   - m_Id: 48624477877952512
     m_Localized: Version
     m_Metadata:

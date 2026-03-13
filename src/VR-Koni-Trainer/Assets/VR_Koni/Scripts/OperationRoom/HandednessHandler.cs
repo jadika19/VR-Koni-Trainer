@@ -1,4 +1,5 @@
 using UnityEngine;
+using VR_Koni.Domain;
 using VR_Koni.UserData;
 
 namespace VR_Koni.OperationRoom
@@ -70,7 +71,7 @@ namespace VR_Koni.OperationRoom
                 Bounds bounds = CalculateBounds(gameObjektTransform);
                 float centerZ = bounds.center.z;
 
-                // current position
+                // current Position
                 Vector3 pos = transform.position;
 
                 // mirror on z-axis

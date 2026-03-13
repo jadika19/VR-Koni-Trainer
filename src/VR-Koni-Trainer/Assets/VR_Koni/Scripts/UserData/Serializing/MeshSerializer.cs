@@ -7,7 +7,7 @@
  * by only serializing information that is present. It supports Vector4 UVs. The index
  * data may be stored as bytes, ushorts or ints depending on the actual highest used
  * vertex index within a submesh. It uses a tagging system for optional "chunks". The
- * base information only includes the vertex position array and the submesh count.
+ * base information only includes the vertex Position array and the submesh count.
  * Everything else is handled through optional chunks.
  * 
  * 
@@ -107,7 +107,7 @@ namespace B83.MeshTools
          *       - frames [ array of:
          *           - frameWeight [float]
          *           - array of [
-         *               - position delta [Vector3]
+         *               - Position delta [Vector3]
          *               - normal delta [Vector3]
          *               - tangent delta [Vector3]
          *             ]

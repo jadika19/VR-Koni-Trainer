@@ -2029,7 +2029,7 @@
             <remarks>
             <para>
             For n points, coefficients are calculated up to the maximum derivative order possible (n-1).
-            The current function value position specifies the "center" for surrounding coefficients.
+            The current function value Position specifies the "center" for surrounding coefficients.
             Selecting the first, middle or last positions represent forward, backwards and central difference methods.
             </para>
             </remarks>
@@ -2050,7 +2050,7 @@
             <summary>
             Gets the finite difference coefficients for a specified center and order.
             </summary>
-            <param name="center">Current function position with respect to coefficients. Must be within point range.</param>
+            <param name="center">Current function Position with respect to coefficients. Must be within point range.</param>
             <param name="order">Order of finite difference coefficients.</param>
             <returns>Vector of finite difference coefficients.</returns>
         </member>
@@ -2058,7 +2058,7 @@
             <summary>
             Gets the finite difference coefficients for all orders at a specified center.
             </summary>
-            <param name="center">Current function position with respect to coefficients. Must be within point range.</param>
+            <param name="center">Current function Position with respect to coefficients. Must be within point range.</param>
             <returns>Rectangular array of coefficients, with columns specifying order.</returns>
         </member>
         <member name="T:MathNet.Numerics.Differentiation.StepType">
@@ -10265,7 +10265,7 @@
             Continuous Univariate Rayleigh distribution.
             The Rayleigh distribution (pronounced /ˈreɪli/) is a continuous probability distribution. As an
             example of how it arises, the wind speed will have a Rayleigh distribution if the components of
-            the two-dimensional wind velocity vector are uncorrelated and normally distributed with equal variance.
+            the two-dimensional wind Velocity vector are uncorrelated and normally distributed with equal variance.
             For details about this distribution, see
             <a href="http://en.wikipedia.org/wiki/Rayleigh_distribution">Wikipedia - Rayleigh distribution</a>.
             </summary>
@@ -17823,12 +17823,12 @@
         <member name="M:MathNet.Numerics.LinearAlgebra.Double.Factorization.UserSvd.Drotg(System.Double@,System.Double@,System.Double@,System.Double@)">
             <summary>
             Given the Cartesian coordinates (da, db) of a point p, these function return the parameters da, db, c, and s
-            associated with the Givens rotation that zeros the y-coordinate of the point.
+            associated with the Givens Rotation that zeros the y-coordinate of the point.
             </summary>
-            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens rotation</param>
-            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens rotation</param>
-            <param name="c">Contains the parameter c associated with the Givens rotation</param>
-            <param name="s">Contains the parameter s associated with the Givens rotation</param>
+            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens Rotation</param>
+            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens Rotation</param>
+            <param name="c">Contains the parameter c associated with the Givens Rotation</param>
+            <param name="s">Contains the parameter s associated with the Givens Rotation</param>
             <remarks>This is equivalent to the DROTG LAPACK routine.</remarks>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Double.Factorization.UserSvd.Dnrm2Column(MathNet.Numerics.LinearAlgebra.Matrix{System.Double},System.Int32,System.Int32,System.Int32)">
@@ -17862,7 +17862,7 @@
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Double.Factorization.UserSvd.Drot(MathNet.Numerics.LinearAlgebra.Matrix{System.Double},System.Int32,System.Int32,System.Int32,System.Double,System.Double)">
             <summary>
-            Performs rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
+            Performs Rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
             each vector element of these vectors is replaced as follows: x(i) = c*x(i) + s*y(i); y(i) = c*y(i) - s*x(i)
             </summary>
             <param name="a">Source matrix</param>
@@ -18697,7 +18697,7 @@
             <summary>
             Build heap for double indices
             </summary>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Double.Vector"/></param>
@@ -18708,7 +18708,7 @@
             </summary>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Double.Vector"/></param>
-            <param name="begin">Root position</param>
+            <param name="begin">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Double.Solvers.ILUTPElementSorter.SortIntegersDecreasing(System.Int32[])">
@@ -18729,7 +18729,7 @@
             Build heap
             </summary>
             <param name="values">Target values array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Double.Solvers.ILUTPElementSorter.Sift(System.Int32[],System.Int32,System.Int32)">
@@ -18737,7 +18737,7 @@
             Sift values
             </summary>
             <param name="values">Target value array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Double.Solvers.ILUTPElementSorter.Exchange(System.Int32[],System.Int32,System.Int32)">
@@ -22104,12 +22104,12 @@
         <member name="M:MathNet.Numerics.LinearAlgebra.Single.Factorization.UserSvd.Drotg(System.Single@,System.Single@,System.Single@,System.Single@)">
             <summary>
             Given the Cartesian coordinates (da, db) of a point p, these function return the parameters da, db, c, and s
-            associated with the Givens rotation that zeros the y-coordinate of the point.
+            associated with the Givens Rotation that zeros the y-coordinate of the point.
             </summary>
-            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens rotation</param>
-            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens rotation</param>
-            <param name="c">Contains the parameter c associated with the Givens rotation</param>
-            <param name="s">Contains the parameter s associated with the Givens rotation</param>
+            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens Rotation</param>
+            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens Rotation</param>
+            <param name="c">Contains the parameter c associated with the Givens Rotation</param>
+            <param name="s">Contains the parameter s associated with the Givens Rotation</param>
             <remarks>This is equivalent to the DROTG LAPACK routine.</remarks>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Single.Factorization.UserSvd.Dnrm2Column(MathNet.Numerics.LinearAlgebra.Matrix{System.Single},System.Int32,System.Int32,System.Int32)">
@@ -22143,7 +22143,7 @@
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Single.Factorization.UserSvd.Drot(MathNet.Numerics.LinearAlgebra.Matrix{System.Single},System.Int32,System.Int32,System.Int32,System.Single,System.Single)">
             <summary>
-            Performs rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
+            Performs Rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
             each vector element of these vectors is replaced as follows: x(i) = c*x(i) + s*y(i); y(i) = c*y(i) - s*x(i)
             </summary>
             <param name="a">Source matrix</param>
@@ -22978,7 +22978,7 @@
             <summary>
             Build heap for double indices
             </summary>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Single.Vector"/></param>
@@ -22989,7 +22989,7 @@
             </summary>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Single.Vector"/></param>
-            <param name="begin">Root position</param>
+            <param name="begin">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Single.Solvers.ILUTPElementSorter.SortIntegersDecreasing(System.Int32[])">
@@ -23010,7 +23010,7 @@
             Build heap
             </summary>
             <param name="values">Target values array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Single.Solvers.ILUTPElementSorter.Sift(System.Int32[],System.Int32,System.Int32)">
@@ -23018,7 +23018,7 @@
             Sift values
             </summary>
             <param name="values">Target value array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Single.Solvers.ILUTPElementSorter.Exchange(System.Int32[],System.Int32,System.Int32)">
@@ -26363,12 +26363,12 @@
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex.Factorization.UserSvd.Srotg(System.Double@,System.Double@,System.Double@,System.Double@)">
             <summary>
             Given the Cartesian coordinates (da, db) of a point p, these function return the parameters da, db, c, and s
-            associated with the Givens rotation that zeros the y-coordinate of the point.
+            associated with the Givens Rotation that zeros the y-coordinate of the point.
             </summary>
-            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens rotation</param>
-            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens rotation</param>
-            <param name="c">Contains the parameter c associated with the Givens rotation</param>
-            <param name="s">Contains the parameter s associated with the Givens rotation</param>
+            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens Rotation</param>
+            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens Rotation</param>
+            <param name="c">Contains the parameter c associated with the Givens Rotation</param>
+            <param name="s">Contains the parameter s associated with the Givens Rotation</param>
             <remarks>This is equivalent to the DROTG LAPACK routine.</remarks>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex.Factorization.UserSvd.Cnrm2Column(MathNet.Numerics.LinearAlgebra.Matrix{System.Numerics.Complex},System.Int32,System.Int32,System.Int32)">
@@ -26402,7 +26402,7 @@
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex.Factorization.UserSvd.Csrot(MathNet.Numerics.LinearAlgebra.Matrix{System.Numerics.Complex},System.Int32,System.Int32,System.Int32,System.Double,System.Double)">
             <summary>
-            Performs rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
+            Performs Rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
             each vector element of these vectors is replaced as follows: x(i) = c*x(i) + s*y(i); y(i) = c*y(i) - s*x(i)
             </summary>
             <param name="a">Source matrix</param>
@@ -27237,7 +27237,7 @@
             <summary>
             Build heap for double indices
             </summary>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Vector`1"/></param>
@@ -27248,7 +27248,7 @@
             </summary>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Vector`1"/></param>
-            <param name="begin">Root position</param>
+            <param name="begin">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex.Solvers.ILUTPElementSorter.SortIntegersDecreasing(System.Int32[])">
@@ -27269,7 +27269,7 @@
             Build heap
             </summary>
             <param name="values">Target values array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex.Solvers.ILUTPElementSorter.Sift(System.Int32[],System.Int32,System.Int32)">
@@ -27277,7 +27277,7 @@
             Sift values
             </summary>
             <param name="values">Target value array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex.Solvers.ILUTPElementSorter.Exchange(System.Int32[],System.Int32,System.Int32)">
@@ -30594,12 +30594,12 @@
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex32.Factorization.UserSvd.Srotg(System.Single@,System.Single@,System.Single@,System.Single@)">
             <summary>
             Given the Cartesian coordinates (da, db) of a point p, these function return the parameters da, db, c, and s
-            associated with the Givens rotation that zeros the y-coordinate of the point.
+            associated with the Givens Rotation that zeros the y-coordinate of the point.
             </summary>
-            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens rotation</param>
-            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens rotation</param>
-            <param name="c">Contains the parameter c associated with the Givens rotation</param>
-            <param name="s">Contains the parameter s associated with the Givens rotation</param>
+            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens Rotation</param>
+            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens Rotation</param>
+            <param name="c">Contains the parameter c associated with the Givens Rotation</param>
+            <param name="s">Contains the parameter s associated with the Givens Rotation</param>
             <remarks>This is equivalent to the DROTG LAPACK routine.</remarks>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex32.Factorization.UserSvd.Cnrm2Column(MathNet.Numerics.LinearAlgebra.Matrix{MathNet.Numerics.Complex32},System.Int32,System.Int32,System.Int32)">
@@ -30633,7 +30633,7 @@
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex32.Factorization.UserSvd.Csrot(MathNet.Numerics.LinearAlgebra.Matrix{MathNet.Numerics.Complex32},System.Int32,System.Int32,System.Int32,System.Single,System.Single)">
             <summary>
-            Performs rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
+            Performs Rotation of points in the plane. Given two vectors x <paramref name="columnA"/> and y <paramref name="columnB"/>,
             each vector element of these vectors is replaced as follows: x(i) = c*x(i) + s*y(i); y(i) = c*y(i) - s*x(i)
             </summary>
             <param name="a">Source matrix</param>
@@ -31468,7 +31468,7 @@
             <summary>
             Build heap for double indices
             </summary>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Complex32.Vector"/></param>
@@ -31479,7 +31479,7 @@
             </summary>
             <param name="sortedIndices">Indices of <paramref name="values"/></param>
             <param name="values">Target <see cref="T:MathNet.Numerics.LinearAlgebra.Complex32.Vector"/></param>
-            <param name="begin">Root position</param>
+            <param name="begin">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex32.Solvers.ILUTPElementSorter.SortIntegersDecreasing(System.Int32[])">
@@ -31500,7 +31500,7 @@
             Build heap
             </summary>
             <param name="values">Target values array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex32.Solvers.ILUTPElementSorter.Sift(System.Int32[],System.Int32,System.Int32)">
@@ -31508,7 +31508,7 @@
             Sift values
             </summary>
             <param name="values">Target value array</param>
-            <param name="start">Root position</param>
+            <param name="start">Root Position</param>
             <param name="count">Length of <paramref name="values"/></param>
         </member>
         <member name="M:MathNet.Numerics.LinearAlgebra.Complex32.Solvers.ILUTPElementSorter.Exchange(System.Int32[],System.Int32,System.Int32)">
@@ -45215,12 +45215,12 @@
         <member name="M:MathNet.Numerics.Providers.LinearAlgebra.ManagedLinearAlgebraProvider.Drotg(System.Double@,System.Double@,System.Double@,System.Double@)">
             <summary>
             Given the Cartesian coordinates (da, db) of a point p, these function return the parameters da, db, c, and s
-            associated with the Givens rotation that zeros the y-coordinate of the point.
+            associated with the Givens Rotation that zeros the y-coordinate of the point.
             </summary>
-            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens rotation</param>
-            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens rotation</param>
-            <param name="c">Contains the parameter c associated with the Givens rotation</param>
-            <param name="s">Contains the parameter s associated with the Givens rotation</param>
+            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens Rotation</param>
+            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens Rotation</param>
+            <param name="c">Contains the parameter c associated with the Givens Rotation</param>
+            <param name="s">Contains the parameter s associated with the Givens Rotation</param>
             <remarks>This is equivalent to the DROTG LAPACK routine.</remarks>
         </member>
         <member name="M:MathNet.Numerics.Providers.LinearAlgebra.ManagedLinearAlgebraProvider.SvdSolve(System.Double[],System.Int32,System.Int32,System.Double[],System.Int32,System.Double[])">
@@ -45655,12 +45655,12 @@
         <member name="M:MathNet.Numerics.Providers.LinearAlgebra.ManagedLinearAlgebraProvider.Drotg(System.Single@,System.Single@,System.Single@,System.Single@)">
             <summary>
             Given the Cartesian coordinates (da, db) of a point p, these function return the parameters da, db, c, and s
-            associated with the Givens rotation that zeros the y-coordinate of the point.
+            associated with the Givens Rotation that zeros the y-coordinate of the point.
             </summary>
-            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens rotation</param>
-            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens rotation</param>
-            <param name="c">Contains the parameter c associated with the Givens rotation</param>
-            <param name="s">Contains the parameter s associated with the Givens rotation</param>
+            <param name="da">Provides the x-coordinate of the point p. On exit contains the parameter r associated with the Givens Rotation</param>
+            <param name="db">Provides the y-coordinate of the point p. On exit contains the parameter z associated with the Givens Rotation</param>
+            <param name="c">Contains the parameter c associated with the Givens Rotation</param>
+            <param name="s">Contains the parameter s associated with the Givens Rotation</param>
             <remarks>This is equivalent to the DROTG LAPACK routine.</remarks>
         </member>
         <member name="M:MathNet.Numerics.Providers.LinearAlgebra.ManagedLinearAlgebraProvider.SvdSolve(System.Single[],System.Int32,System.Int32,System.Single[],System.Int32,System.Single[])">

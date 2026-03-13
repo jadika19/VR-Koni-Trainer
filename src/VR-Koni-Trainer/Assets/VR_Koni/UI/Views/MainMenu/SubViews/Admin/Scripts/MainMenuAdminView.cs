@@ -2,13 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.Features.Export;
 using VR_Koni.Features.Export.Data;
 using VR_Koni.GUI;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
+using VR_Koni.Domain;
+using VR_Koni.Features.Export;
 using VR_Koni.UserData;
-using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
+using VR_Koni.UserData.Export;
+using static VR_Koni.UI.Base.LocalizationHelper;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 {

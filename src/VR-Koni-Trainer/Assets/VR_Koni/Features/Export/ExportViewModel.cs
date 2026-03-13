@@ -1,6 +1,5 @@
 using System;
 using Unity.Properties;
-using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Features.Export.Data;
 
@@ -21,7 +20,8 @@ namespace VR_Koni.Features.Export
     /// Implements INotifyBindablePropertyChanged so properties work with
     /// UI Toolkit data binding if needed later.
     /// </summary>
-    public class ExportViewModel : INotifyBindablePropertyChanged
+    [GeneratePropertyBag]
+    public partial class ExportViewModel : INotifyBindablePropertyChanged
     {
         public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
 

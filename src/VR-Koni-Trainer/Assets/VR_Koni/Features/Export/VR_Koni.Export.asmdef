@@ -1,0 +1,22 @@
+{
+	"name": "VR_Koni.Export",
+  "rootNamespace": "",
+  "references": [
+    "VR_Koni.Domain",
+    "VR_Koni.Core",
+    "VContainer",
+    "Unity.Properties",
+    "Unity.Localization",
+    "VR_Koni.UI.Components",
+    "VR_Koni.UI.Base"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true, 
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

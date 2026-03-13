@@ -1,0 +1,20 @@
+{
+    "name": "VR_Koni.Core",
+    "rootNamespace": "",
+    "references": [
+        "VContainer",
+        "Unity.Localization",
+        "Unity.Properties",
+        "Unity.Properties.UI",
+        "VR_Koni.Domain"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

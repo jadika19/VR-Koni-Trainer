@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.Localization;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
-using static VR_Koni.UI.Common.Scripts.Helper.LocalizationHelper;
+using VR_Koni.UI.Components.Dialog;
 
 namespace VR_Koni.Features.Export
 {
@@ -26,7 +26,7 @@ namespace VR_Koni.Features.Export
             return new DialogBuilder()
                 .WithHeader("ExportConfirmHeader", TABLE)
                 .WithDescription("ExportConfirmDescription", TABLE)
-                .WithPrimaryButton(L("ExportConfirmButton", TABLE))
+                .WithPrimaryButton(L("ExportConfirmButton"))
                 .WithSecondaryButton()
                 .OnClose(confirmed =>
                 {
@@ -68,7 +68,7 @@ namespace VR_Koni.Features.Export
         /// </summary>
         public static Dialog CreateExportFailed(string errorMessage, Action onDismiss)
         {
-            LocalizedString description = L("ExportFailedBody", TABLE);
+            LocalizedString description = L("ExportFailedBody");
             description.Arguments = new object[] { errorMessage ?? "Unknown error" };
 
             return new DialogBuilder()
@@ -132,7 +132,7 @@ namespace VR_Koni.Features.Export
         /// </summary>
         public static Dialog CreateUploadFailed(string errorMessage, Action onDismiss)
         {
-            LocalizedString description = L("UploadFailedBody", TABLE);
+            LocalizedString description = L("UploadFailedBody");
             description.Arguments = new object[] { errorMessage ?? "Unknown error" };
 
             return new DialogBuilder()
@@ -164,6 +164,12 @@ namespace VR_Koni.Features.Export
                 .WithPrimaryButton("Cancel", "Common")
                 .OnClose(_ => onCancel?.Invoke())
                 .Build();
+        }
+
+        private static LocalizedString L(string key)
+        {
+            return new LocalizedString { TableReference = TABLE, TableEntryReference = key };
+            
         }
     }
 }

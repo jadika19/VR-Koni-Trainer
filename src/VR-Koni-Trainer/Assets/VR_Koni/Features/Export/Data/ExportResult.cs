@@ -10,9 +10,9 @@ namespace VR_Koni.Features.Export.Data
     /// </summary>
     public class ExportResult
     {
-        public bool Success { get; private init; }
-        public string FilePath { get; private init; }
-        public string ErrorMessage { get; private init; }
+        public bool Success { get; private set; }
+        public string FilePath { get; private set; }
+        public string ErrorMessage { get; private set; }
 
         public bool IsCancelled => !Success && ErrorMessage == null;
 

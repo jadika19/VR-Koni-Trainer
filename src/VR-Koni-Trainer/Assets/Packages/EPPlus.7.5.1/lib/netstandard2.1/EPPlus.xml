@@ -289,7 +289,7 @@
         </member>
         <member name="P:OfficeOpenXml.ConditionalFormatting.Contracts.IExcelConditionalFormattingDataBarGroup.AxisPosition">
             <summary>
-            What position the axis between positive and negative values is to be put at.
+            What Position the axis between positive and negative values is to be put at.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ConditionalFormatting.Contracts.IExcelConditionalFormattingDataBarGroup.LowValue">
@@ -2258,17 +2258,17 @@
         </member>
         <member name="F:OfficeOpenXml.ConditionalFormatting.eExcelConditionalFormattingValueObjectPosition.Low">
             <summary>
-            The lower position for both TwoColorScale and ThreeColorScale
+            The lower Position for both TwoColorScale and ThreeColorScale
             </summary>
         </member>
         <member name="F:OfficeOpenXml.ConditionalFormatting.eExcelConditionalFormattingValueObjectPosition.Middle">
             <summary>
-            The middle position only for ThreeColorScale
+            The middle Position only for ThreeColorScale
             </summary>
         </member>
         <member name="F:OfficeOpenXml.ConditionalFormatting.eExcelConditionalFormattingValueObjectPosition.High">
             <summary>
-            The highest position for both TwoColorScale and ThreeColorScale
+            The highest Position for both TwoColorScale and ThreeColorScale
             </summary>
         </member>
         <member name="T:OfficeOpenXml.ConditionalFormatting.eExcelConditionalFormattingValueObjectNodeType">
@@ -2883,12 +2883,12 @@
         </member>
         <member name="T:OfficeOpenXml.ConditionalFormatting.eExcelDatabarAxisPosition">
             <summary>
-            The position of the axis between positive and negative numbers on databar
+            The Position of the axis between positive and negative numbers on databar
             </summary>
         </member>
         <member name="F:OfficeOpenXml.ConditionalFormatting.eExcelDatabarAxisPosition.Automatic">
             <summary>
-            (Display at a variable position based on negative values.)
+            (Display at a variable Position based on negative values.)
             This is the default.
             </summary>
         </member>
@@ -4332,7 +4332,7 @@
             <param name="rows">Number of rows</param>
             <param name="shift">If rows are shifted upwards</param>
             <param name="column">The column index</param>
-            <param name="pagePos">The page position</param>
+            <param name="pagePos">The page Position</param>
             <returns></returns>
         </member>
         <member name="M:OfficeOpenXml.Core.CellStore.CellStore`1.DeletePages(System.Int32,System.Int32,OfficeOpenXml.Core.CellStore.ColumnIndex{`0},System.Int32,System.Boolean)">
@@ -4342,7 +4342,7 @@
             <param name="fromRow">From row</param>
             <param name="rows">Number of rows</param>
             <param name="column">The column index</param>
-            <param name="pagePos">The page position</param>
+            <param name="pagePos">The page Position</param>
             <param name="shift">Shift cells or not</param>
             <returns>Return rows left to delete, for DeleteCells</returns>
         </member>
@@ -4657,8 +4657,8 @@
             </summary>
             <param name="sw">The streamwriter file info is written to</param>
             <param name="xml">The original XML</param>
-            <param name="startOfNode">Start position of the current node</param>
-            <param name="endOfNode">End position of the current node</param>
+            <param name="startOfNode">Start Position of the current node</param>
+            <param name="endOfNode">End Position of the current node</param>
         </member>
         <member name="M:OfficeOpenXml.Core.Worksheet.XmlWriter.WorksheetXmlWriter.UpdateColumnData(System.IO.StreamWriter,System.String)">
             <summary>
@@ -6174,17 +6174,17 @@
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.ChartEx.eColorValuePositionType.Number">
             <summary>
-            The position’s location on the gradient is determined the numerical value in the <see cref="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExValueColor.PositionValue"/> property.
+            The Position’s location on the gradient is determined the numerical value in the <see cref="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExValueColor.PositionValue"/> property.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.ChartEx.eColorValuePositionType.Percent">
             <summary>
-            The position’s location on the gradient is determined by a fixed percent value in the <see cref="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExValueColor.PositionValue"/> property, represented by the gradient. Ranges from 1 to 100 percent.
+            The Position’s location on the gradient is determined by a fixed percent value in the <see cref="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExValueColor.PositionValue"/> property, represented by the gradient. Ranges from 1 to 100 percent.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.ChartEx.eColorValuePositionType.Extreme">
             <summary>
-            The position is the minimum or maximum stop of the gradient.
+            The Position is the minimum or maximum stop of the gradient.
             </summary>
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.ChartEx.eFormulaDirection">
@@ -6334,7 +6334,7 @@
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.ChartEx.ePositionAlign">
             <summary>
-            The side position alignment of a chart element
+            The side Position alignment of a chart element
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.ChartEx.ePositionAlign.Min">
@@ -6681,7 +6681,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExAxis.TickLabelPosition">
             <summary>
-            Tick label position. This property does not apply to extended charts.
+            Tick label Position. This property does not apply to extended charts.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExAxis.DisplayUnit">
@@ -6814,7 +6814,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExDataLabel.Position">
             <summary>
-            The datalabel position
+            The datalabel Position
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExDataLabel.ShowValue">
@@ -6871,7 +6871,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExDataLabelCollection.Item(System.Int32)">
             <summary>
-            Returns tje data label at the specific position.  
+            Returns tje data label at the specific Position.  
             </summary>
             <param name="index">The index of the datalabel. 0-base.</param>
             <returns>Returns null if the data label does not exist in the collection</returns>
@@ -6971,12 +6971,12 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExLegend.PositionAlignment">
             <summary>
-            The side position alignment of the legend
+            The side Position alignment of the legend
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExLegend.Position">
             <summary>
-            The position of the Legend.
+            The Position of the Legend.
             </summary>
             <remarks>Setting the Position to TopRight will set the <see cref="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExLegend.Position"/> to Right and the <see cref="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExLegend.PositionAlignment" /> to Min</remarks>
         </member>
@@ -7176,12 +7176,12 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExTitle.PositionAlignment">
             <summary>
-            The side position alignment of the title
+            The side Position alignment of the title
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExTitle.Position">
             <summary>
-            The position if the title
+            The Position if the title
             </summary>
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.ChartEx.ExcelChartExValueColor">
@@ -8597,12 +8597,12 @@
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.eLayoutMode">
             <summary>
-            In which way to store the position of a chart element
+            In which way to store the Position of a chart element
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.eLayoutMode.Factor">
             <summary>
-            Store as an offset from labels default position.
+            Store as an offset from labels default Position.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.eLayoutMode.Edge">
@@ -9001,7 +9001,7 @@
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.eTickLabelPosition">
             <summary>
-            Axis label position
+            Axis label Position
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.Chart.eTickLabelPosition.High">
@@ -10046,9 +10046,9 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartCollection.Item(System.Int32)">
             <summary>
-            Returns a chart at the specific position.  
+            Returns a chart at the specific Position.  
             </summary>
-            <param name="PositionID">The position of the chart. 0-base</param>
+            <param name="PositionID">The Position of the chart. 0-base</param>
             <returns></returns>
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabel">
@@ -10059,7 +10059,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabel.Position">
             <summary>
-            The position of the data labels
+            The Position of the data labels
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabel.ShowValue">
@@ -10149,14 +10149,14 @@
         </member>
         <member name="M:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabel.GetPosText(OfficeOpenXml.Drawing.Chart.eLabelPosition)">
             <summary>
-            Translates the label position
+            Translates the label Position
             </summary>
-            <param name="pos">The position enum</param>
+            <param name="pos">The Position enum</param>
             <returns>The string</returns>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabel.GetPosEnum(System.String)">
             <summary>
-            Translates the enum position
+            Translates the enum Position
             </summary>
             <param name="pos">The string value to translate</param>
             <returns>The enum value</returns>
@@ -10198,7 +10198,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabelItem.Layout">
             <summary>
-            Define position for manual elements
+            Define Position for manual elements
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartDataLabelItem.Index">
@@ -10487,7 +10487,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartLegend.Position">
             <summary>
-            The position of the Legend
+            The Position of the Legend
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartLegend.Overlay">
@@ -10805,9 +10805,9 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartSeries`1.Item(System.Int32)">
             <summary>
-            Returns the serie at the specified position.  
+            Returns the serie at the specified Position.  
             </summary>
-            <param name="PositionID">The position of the series.</param>
+            <param name="PositionID">The Position of the series.</param>
             <returns></returns>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartSeries`1.Count">
@@ -10817,7 +10817,7 @@
         </member>
         <member name="M:OfficeOpenXml.Drawing.Chart.ExcelChartSeries`1.Delete(System.Int32)">
             <summary>
-            Delete the chart at the specific position
+            Delete the chart at the specific Position
             </summary>
             <param name="PositionID">Zero based</param>
         </member>
@@ -11346,7 +11346,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelChartTrendlineCollection.Item(System.Int32)">
             <summary>
-            Returns a chart trendline at the specific position.  
+            Returns a chart trendline at the specific Position.  
             </summary>
             <param name="index">The index in the collection. 0-base</param>
             <returns></returns>
@@ -11458,7 +11458,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelLayout.ManualLayout">
             <summary>
-            Manual layout settings for precise control of element position
+            Manual layout settings for precise control of element Position
             </summary>
         </member>
         <member name="T:OfficeOpenXml.Drawing.Chart.ExcelStandardChartWithLines">
@@ -11626,7 +11626,7 @@
             <summary>
             Manual layout for specifing positions of elements manually.
             For easiest use it is recommended to not change the modes of width or height.
-            Left and Top are used to determine x and y position
+            Left and Top are used to determine x and y Position
             Width and Height to define the width and height of the element.
             By default all elements originate from their default
             Use eLayoutMode.Edge to set origin to the edge of the chart for the relevant element.
@@ -11635,13 +11635,13 @@
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelManualLayout.LeftMode">
             <summary>
             Define mode for Left (x) attribute
-            Edge for origin point left chart edge, Factor for origin point DataLabel position
+            Edge for origin point left chart edge, Factor for origin point DataLabel Position
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelManualLayout.TopMode">
             <summary>
             Define mode for Top (y) attribute
-            Edge for origin point top chart edge, Factor for origin point DataLabel position
+            Edge for origin point top chart edge, Factor for origin point DataLabel Position
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Chart.ExcelManualLayout.WidthMode">
@@ -17673,22 +17673,22 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingComment.From">
             <summary>
-            From position. For comments only when Visible=true.
+            From Position. For comments only when Visible=true.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingComment.To">
             <summary>
-            To position. For comments only when Visible=true.
+            To Position. For comments only when Visible=true.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingComment.Row">
             <summary>
-            Row position for a comment
+            Row Position for a comment
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingComment.Column">
             <summary>
-            Column position for a comment
+            Column Position for a comment
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingComment.Fill">
@@ -17931,7 +17931,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingPictureFill.Position">
             <summary>
-            A string representing the pictures position
+            A string representing the pictures Position
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingPictureFill.Title">
@@ -17946,7 +17946,7 @@
         </member>
         <member name="T:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingPosition">
             <summary>
-            The position of a VML drawing. Used for comments
+            The Position of a VML drawing. Used for comments
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.ExcelVmlDrawingPosition.Row">
@@ -18000,7 +18000,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.VmlGradiantColor.Percent">
             <summary>
-            Percent position to insert the color. Range from 0-100
+            Percent Position to insert the color. Range from 0-100
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Vml.VmlGradiantColor.Color">
@@ -18080,7 +18080,7 @@
         </member>
         <member name="F:OfficeOpenXml.Drawing.ePresetCameraType.None">
             <summary>
-            No rotation
+            No Rotation
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.ePresetCameraType.IsometricBottomDown">
@@ -19638,7 +19638,7 @@
         </member>
         <member name="T:OfficeOpenXml.Drawing.eRectangleAlignment">
             <summary>
-            Describes how to position two rectangles relative to each other
+            Describes how to Position two rectangles relative to each other
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Drawing.eRectangleAlignment.Bottom">
@@ -21734,13 +21734,13 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawing.From">
             <summary>
-            Top Left position, if the shape is of the one- or two- cell anchor type
+            Top Left Position, if the shape is of the one- or two- cell anchor type
             Otherwise this propery is set to null
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawing.Position">
             <summary>
-            Top Left position, if the shape is of the absolute anchor type
+            Top Left Position, if the shape is of the absolute anchor type
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawing.Size">
@@ -21751,7 +21751,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawing.To">
             <summary>
-            Bottom right position
+            Bottom right Position
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawing.Hyperlink">
@@ -21775,7 +21775,7 @@
         <member name="M:OfficeOpenXml.Drawing.ExcelDrawing.SetPosition(System.Int32,System.Int32)">
             <summary>
             Set the top left corner of a drawing. 
-            Note that resizing columns / rows after using this function will effect the position of the drawing
+            Note that resizing columns / rows after using this function will effect the Position of the drawing
             </summary>
             <param name="PixelTop">Top pixel</param>
             <param name="PixelLeft">Left pixel</param>
@@ -21799,14 +21799,14 @@
         </member>
         <member name="M:OfficeOpenXml.Drawing.ExcelDrawing.ChangeCellAnchor(OfficeOpenXml.Drawing.eEditAs)">
             <summary>
-            This will change the cell anchor type without modifiying the position and size.
+            This will change the cell anchor type without modifiying the Position and size.
             </summary>
             <param name="type">The cell anchor type to change to</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.ExcelDrawing.SetPosition(System.Int32,System.Int32,System.Int32,System.Int32)">
             <summary>
             Set the top left corner of a drawing. 
-            Note that resizing columns / rows after using this function will effect the position of the drawing
+            Note that resizing columns / rows after using this function will effect the Position of the drawing
             </summary>
             <param name="Row">Start row - 0-based index.</param>
             <param name="RowOffsetPixels">Offset in pixels</param>
@@ -21869,7 +21869,7 @@
         </member>
         <member name="M:OfficeOpenXml.Drawing.ExcelDrawing.AdjustPositionAndSize">
             <summary>
-            Will adjust the position and size of the drawing according to changes in font of rows and to the Normal style.
+            Will adjust the Position and size of the drawing according to changes in font of rows and to the Normal style.
             This method will be called before save, so use it only if you need the coordinates of the drawing.
             </summary>
         </member>
@@ -21881,7 +21881,7 @@
             <param name="row">The top row where the drawing will be placed.</param>
             <param name="col">The left column where the drawing will be placed.</param>
             <param name="rowOffset">Row offset in pixels from the row start positions. int.MinValue </param>
-            <param name="colOffset">Column offset in pixels fromp the column start position</param>
+            <param name="colOffset">Column offset in pixels fromp the column start Position</param>
         </member>
         <member name="T:OfficeOpenXml.Drawing.ExcelDrawingAsType">
             <summary>
@@ -22692,9 +22692,9 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawings.Item(System.Int32)">
             <summary>
-            Returns the drawing at the specified position.  
+            Returns the drawing at the specified Position.  
             </summary>
-            <param name="PositionID">The position of the drawing. 0-base</param>
+            <param name="PositionID">The Position of the drawing. 0-base</param>
             <returns></returns>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawings.Item(System.String)">
@@ -23373,17 +23373,17 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawingSphereCoordinate.Latitude">
             <summary>
-            The latitude value of the rotation
+            The latitude value of the Rotation
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawingSphereCoordinate.Longitude">
             <summary>
-            The longitude value of the rotation
+            The longitude value of the Rotation
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawingSphereCoordinate.Revolution">
             <summary>
-            The revolution around the central axis in the rotation
+            The revolution around the central axis in the Rotation
             </summary>
         </member>
         <member name="M:OfficeOpenXml.Drawing.ExcelDrawingSphereCoordinate.InitXml">
@@ -23414,9 +23414,9 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawingsGroup.Item(System.Int32)">
             <summary>
-            Returns the drawing at the specified position.  
+            Returns the drawing at the specified Position.  
             </summary>
-            <param name="PositionID">The position of the drawing. 0-base</param>
+            <param name="PositionID">The Position of the drawing. 0-base</param>
             <returns></returns>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelDrawingsGroup.Item(System.String)">
@@ -23646,7 +23646,7 @@
         <member name="P:OfficeOpenXml.Drawing.ExcelPicture.Rotation">
             <summary>
             Rotation angle in degrees. Positive angles are clockwise. Negative angles are counter-clockwise.
-            Note that EPPlus will not size the image depending on the rotation, so some angles will reqire the <see cref="P:OfficeOpenXml.Drawing.ExcelDrawing.From"/> and <see cref="P:OfficeOpenXml.Drawing.ExcelDrawing.To"/> coordinates to be set accordingly.
+            Note that EPPlus will not size the image depending on the Rotation, so some angles will reqire the <see cref="P:OfficeOpenXml.Drawing.ExcelDrawing.From"/> and <see cref="P:OfficeOpenXml.Drawing.ExcelDrawing.To"/> coordinates to be set accordingly.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelPicture.HorizontalFlip">
@@ -24093,9 +24093,9 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Slicer.ExcelPivotTableSlicerItemCollection.Item(System.Int32)">
             <summary>
-            Get the value at the specific position in the collection
+            Get the value at the specific Position in the collection
             </summary>
-            <param name="index">The position</param>
+            <param name="index">The Position</param>
             <returns></returns>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Slicer.ExcelPivotTableSlicerItemCollection.GetByValue(System.Object)">
@@ -24614,7 +24614,7 @@
             <summary>
             Indexer for the colletion
             </summary>
-            <param name="index">The position in the list</param>
+            <param name="index">The Position in the list</param>
             <returns></returns>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Coloring.ExcelColorTransformCollection.Clear">
@@ -24624,7 +24624,7 @@
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Coloring.ExcelColorTransformCollection.RemoveAt(System.Int32)">
             <summary>
-            Remote item at a specific position
+            Remote item at a specific Position
             </summary>
             <param name="index">The postion in the list</param>
         </member>
@@ -25405,7 +25405,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Effect.ExcelDrawingReflectionEffect.StartPosition">
             <summary>
-            The start position along the alpha gradient ramp of the alpha value.
+            The start Position along the alpha gradient ramp of the alpha value.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Effect.ExcelDrawingReflectionEffect.StartOpacity">
@@ -25415,7 +25415,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Effect.ExcelDrawingReflectionEffect.EndPosition">
             <summary>
-            The end position along the alpha gradient ramp of the alpha value.
+            The end Position along the alpha gradient ramp of the alpha value.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Effect.ExcelDrawingReflectionEffect.EndOpacity">
@@ -25747,7 +25747,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColor.Position">
             <summary>
-            The position of color in a range from 0-100%
+            The Position of color in a range from 0-100%
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColor.Color">
@@ -25774,55 +25774,55 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.Item(System.Double)">
             <summary>
-            Gets the first occurance with the color with the specified position
+            Gets the first occurance with the color with the specified Position
             </summary>
-            <param name="position">The position in percentage</param>
+            <param name="Position">The Position in percentage</param>
             <returns>The color</returns>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.AddRgb(System.Double,System.Drawing.Color)">
             <summary>
-            Adds a RGB color at the specified position
+            Adds a RGB color at the specified Position
             </summary>
-            <param name="position">The position</param>
+            <param name="Position">The Position</param>
             <param name="color">The Color</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.AddRgbPercentage(System.Double,System.Double,System.Double,System.Double)">
             <summary>
-            Adds a RGB percentage color at the specified position
+            Adds a RGB percentage color at the specified Position
             </summary>
-            <param name="position">The position</param>
+            <param name="Position">The Position</param>
             <param name="redPercentage">The percentage of red</param>
             <param name="greenPercentage">The percentage of green</param>
             <param name="bluePercentage">The percentage of blue</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.AddScheme(System.Double,OfficeOpenXml.Drawing.eSchemeColor)">
             <summary>
-            Adds a theme color at the specified position
+            Adds a theme color at the specified Position
             </summary>
-            <param name="position">The position</param>
+            <param name="Position">The Position</param>
             <param name="color">The theme color</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.AddSystem(System.Double,OfficeOpenXml.Drawing.eSystemColor)">
             <summary>
-            Adds a system color at the specified position
+            Adds a system color at the specified Position
             </summary>
-            <param name="position">The position</param>
+            <param name="Position">The Position</param>
             <param name="color">The system color</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.AddHsl(System.Double,System.Double,System.Double,System.Double)">
             <summary>
-            Adds a HSL color at the specified position
+            Adds a HSL color at the specified Position
             </summary>
-            <param name="position">The position</param>
+            <param name="Position">The Position</param>
             <param name="hue">The hue part. Ranges from 0-360</param>
             <param name="saturation">The saturation part. Percentage</param>
             <param name="luminance">The luminance part. Percentage</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.AddPreset(System.Double,OfficeOpenXml.Drawing.ePresetColor)">
             <summary>
-            Adds a HSL color at the specified position
+            Adds a HSL color at the specified Position
             </summary>
-            <param name="position">The position</param>
+            <param name="Position">The Position</param>
             <param name="color">The preset color</param>
         </member>
         <member name="M:OfficeOpenXml.Drawing.Style.Fill.ExcelDrawingGradientFillColorList.GetEnumerator">
@@ -26082,7 +26082,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.ThreeD.ExcelDrawingScene3DCamera.Rotation">
             <summary>
-            Defines a rotation in 3D space
+            Defines a Rotation in 3D space
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.ThreeD.ExcelDrawingScene3DCamera.FieldOfViewAngle">
@@ -26113,7 +26113,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.ThreeD.ExcelDrawingScene3DLightRig.Rotation">
             <summary>
-            Defines a rotation in 3D space
+            Defines a Rotation in 3D space
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.Style.ThreeD.ExcelDrawingScene3DLightRig.Direction">
@@ -26133,7 +26133,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelTextBody.Anchor">
             <summary>
-            The anchoring position within the shape
+            The anchoring Position within the shape
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelTextBody.AnchorCenter">
@@ -26168,7 +26168,7 @@
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelTextBody.Rotation">
             <summary>
-            The rotation that is being applied to the text within the bounding box
+            The Rotation that is being applied to the text within the bounding box
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Drawing.ExcelTextBody.SpaceBetweenColumns">
@@ -27838,7 +27838,7 @@
         </member>
         <member name="M:OfficeOpenXml.ExcelCommentCollection.RemoveAt(System.Int32)">
             <summary>
-            Removes the comment at the specified position
+            Removes the comment at the specified Position
             </summary>
             <param name="Index">The index</param>
         </member>
@@ -29884,7 +29884,7 @@
         </member>
         <member name="P:OfficeOpenXml.ExcelProtection.LockWindows">
             <summary>
-            Locks the position of the workbook window.
+            Locks the Position of the workbook window.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ExcelProtection.LockRevision">
@@ -32665,7 +32665,7 @@
         </member>
         <member name="P:OfficeOpenXml.ExcelTextFormatColumn.Position">
             <summary>
-            The start position of the column, is equal to -1 if not set
+            The start Position of the column, is equal to -1 if not set
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ExcelTextFormatColumn.Length">
@@ -33126,7 +33126,7 @@
         </member>
         <member name="M:OfficeOpenXml.ExcelWorkbookView.SetWindowSize(System.Int32,System.Int32,System.Int32,System.Int32)">
             <summary>
-            Set the window position in twips
+            Set the window Position in twips
             </summary>
             <param name="left">Left coordinat</param>
             <param name="top">Top coordinat</param>
@@ -33229,7 +33229,7 @@
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheet.PositionId">
             <summary>
-            The position of the worksheet.
+            The Position of the worksheet.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheet.Index">
@@ -33355,7 +33355,7 @@
         <member name="M:OfficeOpenXml.ExcelWorksheet.GetAttributeLength(System.Xml.XmlReader)">
             <summary>
             Get the lenth of the attributes
-            Conditional formatting attributes can be extremly long som get length of the attributes to finetune position.
+            Conditional formatting attributes can be extremly long som get length of the attributes to finetune Position.
             </summary>
             <param name="xr"></param>
             <returns></returns>
@@ -33479,27 +33479,27 @@
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheet.InsertRow(System.Int32,System.Int32)">
             <summary>
-            Inserts new rows into the spreadsheet.  Existing rows below the position are 
+            Inserts new rows into the spreadsheet.  Existing rows below the Position are 
             shifted down.  All formula are updated to take account of the new row(s).
             </summary>
-            <param name="rowFrom">The position of the new row(s)</param>
+            <param name="rowFrom">The Position of the new row(s)</param>
             <param name="rows">Number of rows to insert</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheet.InsertRow(System.Int32,System.Int32,System.Int32)">
             <summary>
-            Inserts new rows into the spreadsheet.  Existing rows below the position are 
+            Inserts new rows into the spreadsheet.  Existing rows below the Position are 
             shifted down.  All formula are updated to take account of the new row(s).
             </summary>
-            <param name="rowFrom">The position of the new row(s)</param>
+            <param name="rowFrom">The Position of the new row(s)</param>
             <param name="rows">Number of rows to insert.</param>
             <param name="copyStylesFromRow">Copy Styles from this row. Applied to all inserted rows</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheet.InsertColumn(System.Int32,System.Int32)">
             <summary>
-            Inserts new columns into the spreadsheet.  Existing columns below the position are 
+            Inserts new columns into the spreadsheet.  Existing columns below the Position are 
             shifted down.  All formula are updated to take account of the new column(s).
             </summary>
-            <param name="columnFrom">The position of the new column(s)</param>
+            <param name="columnFrom">The Position of the new column(s)</param>
             <param name="columns">Number of columns to insert</param>        
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheet.InsertColumn(System.Int32,System.Int32,System.Int32)">
@@ -33507,7 +33507,7 @@
              Inserts new columns into the spreadsheet.  Existing column to the left are 
              shifted.  All formula are updated to take account of the new column(s).
              </summary>
-             <param name="columnFrom">The position of the new column(s)</param>
+             <param name="columnFrom">The Position of the new column(s)</param>
              <param name="columns">Number of columns to insert.</param>
              <param name="copyStylesFromColumn">Copy Styles from this column. Applied to all inserted columns</param>
         </member>
@@ -33928,7 +33928,7 @@
             <summary>
             Deletes a worksheet from the collection
             </summary>
-            <param name="Index">The position of the worksheet in the workbook</param>
+            <param name="Index">The Position of the worksheet in the workbook</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.Delete(System.String)">
             <summary>
@@ -33944,9 +33944,9 @@
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheets.Item(System.Int32)">
             <summary>
-            Returns the worksheet at the specified position. 
+            Returns the worksheet at the specified Position. 
             </summary>
-            <param name="PositionID">The position of the worksheet. Collection is zero-based or one-base depending on the Package.Compatibility.IsWorksheets1Based propery. Default is Zero based</param>
+            <param name="PositionID">The Position of the worksheet. Collection is zero-based or one-base depending on the Package.Compatibility.IsWorksheets1Based propery. Default is Zero based</param>
             <seealso cref="P:OfficeOpenXml.ExcelPackage.Compatibility"/>
             <returns></returns>
         </member>
@@ -33976,28 +33976,28 @@
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.MoveBefore(System.String,System.String)">
             <summary>
-            Moves the source worksheet to the position before the target worksheet
+            Moves the source worksheet to the Position before the target worksheet
             </summary>
             <param name="sourceName">The name of the source worksheet</param>
             <param name="targetName">The name of the target worksheet</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.MoveBefore(System.Int32,System.Int32)">
             <summary>
-            Moves the source worksheet to the position before the target worksheet
+            Moves the source worksheet to the Position before the target worksheet
             </summary>
             <param name="sourcePositionId">The id of the source worksheet</param>
             <param name="targetPositionId">The id of the target worksheet</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.MoveAfter(System.String,System.String)">
             <summary>
-            Moves the source worksheet to the position after the target worksheet
+            Moves the source worksheet to the Position after the target worksheet
             </summary>
             <param name="sourceName">The name of the source worksheet</param>
             <param name="targetName">The name of the target worksheet</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.MoveAfter(System.Int32,System.Int32)">
             <summary>
-            Moves the source worksheet to the position after the target worksheet
+            Moves the source worksheet to the Position after the target worksheet
             </summary>
             <param name="sourcePositionId">The id of the source worksheet</param>
             <param name="targetPositionId">The id of the target worksheet</param>
@@ -34012,7 +34012,7 @@
             <summary>
             Moves the source worksheet to the start of the worksheets collection
             </summary>
-            <param name="sourcePositionId">The position of the source worksheet</param>
+            <param name="sourcePositionId">The Position of the source worksheet</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.MoveToEnd(System.String)">
             <summary>
@@ -34024,7 +34024,7 @@
             <summary>
             Moves the source worksheet to the end of the worksheets collection
             </summary>
-            <param name="sourcePositionId">The position of the source worksheet</param>
+            <param name="sourcePositionId">The Position of the source worksheet</param>
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheets.Dispose">
             <summary>
@@ -34054,7 +34054,7 @@
         </member>
         <member name="T:OfficeOpenXml.ePanePosition">
             <summary>
-            The position of the pane.
+            The Position of the pane.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.ePanePosition.BottomLeft">
@@ -34106,12 +34106,12 @@
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheetView.ExcelWorksheetViewPaneSettings.XSplit">
             <summary>
-            The horizontal position of the split. 1/20 of a point if the pane is split. Number of columns in the top pane if this pane is frozen.
+            The horizontal Position of the split. 1/20 of a point if the pane is split. Number of columns in the top pane if this pane is frozen.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheetView.ExcelWorksheetViewPaneSettings.YSplit">
             <summary>
-            The vertical position of the split. 1/20 of a point if the pane is split. Number of rows in the left pane if this pane is frozen.
+            The vertical Position of the split. 1/20 of a point if the pane is split. Number of rows in the left pane if this pane is frozen.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheetView.ExcelWorksheetViewPaneSettings.TopLeftCell">
@@ -34131,7 +34131,7 @@
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheetView.ExcelWorksheetPanes.Position">
             <summary>
-            The position of the pane.
+            The Position of the pane.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.ExcelWorksheetView.ExcelWorksheetPanes.ActiveCellId">
@@ -34262,7 +34262,7 @@
         </member>
         <member name="M:OfficeOpenXml.ExcelWorksheetView.SplitPanesPixels(System.Int32,System.Int32)">
             <summary>
-            Split panes at the position in pixels from the top-left corner.
+            Split panes at the Position in pixels from the top-left corner.
             </summary>
             <param name="pixelsY">Vertical pixels</param>
             <param name="pixelsX">Horizontal pixels</param>
@@ -34270,7 +34270,7 @@
         <member name="M:OfficeOpenXml.ExcelWorksheetView.SplitPanes(System.Int32,System.Int32)">
             <summary>
             Split the window at the supplied row/column. 
-            The split is performed using the current width/height of the visible rows and columns, so any changes to column width or row heights after the split will not effect the split position.
+            The split is performed using the current width/height of the visible rows and columns, so any changes to column width or row heights after the split will not effect the split Position.
             To remove split call this method with zero as value of both paramerters or use <seealso cref="M:OfficeOpenXml.ExcelWorksheetView.UnFreezePanes"/>
             </summary>
             <param name="rowsTop">Splits the panes at the coordinate after this visible row. Zero mean no split on row level</param>
@@ -35638,8 +35638,8 @@
             <item><term>Alignment Right</term><term>{StyleClassPrefix}ar</term></item>
             <item><term>Default column width</term><term>{StyleClassPrefix}dcw</term></item>
             <item><term>Default row height</term><term>{StyleClassPrefix}drh</term></item>
-            <item><term>Image content and position</term><term>{StyleClassPrefix}image-{imageName}</term></item>
-            <item><term>Properties for an image, for example position or border settings</term><term>{StyleClassPrefix}image-prop-{imageName}</term></item>
+            <item><term>Image content and Position</term><term>{StyleClassPrefix}image-{imageName}</term></item>
+            <item><term>Properties for an image, for example Position or border settings</term><term>{StyleClassPrefix}image-prop-{imageName}</term></item>
             <item><term>Alignment for cells containing an image</term><term>{StyleClassPrefix}image-cell}</term></item>
             </list>
             <seealso cref="P:OfficeOpenXml.Export.HtmlExport.HtmlExportSettings.CellStyleClassName"/>
@@ -37722,46 +37722,46 @@
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.AddValueFilterColumn(System.Int32)">
             <summary>
-            Adds a value filter for the specified column position
+            Adds a value filter for the specified column Position
             </summary>
-            <param name="position">The column position</param>
+            <param name="Position">The column Position</param>
             <returns>The value filter</returns>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.AddCustomFilterColumn(System.Int32)">
             <summary>
-            Adds a custom filter for the specified column position
+            Adds a custom filter for the specified column Position
             </summary>
-            <param name="position">The column position</param>
+            <param name="Position">The column Position</param>
             <returns>The custom filter</returns>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.AddColorFilterColumn(System.Int32)">
             <summary>
-            Adds a color filter for the specified column position
+            Adds a color filter for the specified column Position
             Note: EPPlus doesn't filter color filters when <c>ApplyFilter</c> is called.
             </summary>
-            <param name="position">The column position</param>
+            <param name="Position">The column Position</param>
             <returns>The color filter</returns>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.AddIconFilterColumn(System.Int32)">
             <summary>
-            Adds a icon filter for the specified column position
+            Adds a icon filter for the specified column Position
             Note: EPPlus doesn't filter icon filters when <c>ApplyFilter</c> is called.
             </summary>
-            <param name="position">The column position</param>
+            <param name="Position">The column Position</param>
             <returns>The color filter</returns>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.AddTop10FilterColumn(System.Int32)">
             <summary>
-            Adds a top10 filter for the specified column position
+            Adds a top10 filter for the specified column Position
             </summary>
-            <param name="position">The column position</param>
+            <param name="Position">The column Position</param>
             <returns>The top 10 filter</returns>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.AddDynamicFilterColumn(System.Int32)">
             <summary>
-            Adds a dynamic filter for the specified column position
+            Adds a dynamic filter for the specified column Position
             </summary>
-            <param name="position">The column position</param>
+            <param name="Position">The column Position</param>
             <returns>The dynamic filter</returns>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.GetEnumerator">
@@ -37778,9 +37778,9 @@
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.RemoveAt(System.Int32)">
             <summary>
-            Remove the filter column with the position from the collection
+            Remove the filter column with the Position from the collection
             </summary>
-            <param name="position">The index of the column to remove</param>
+            <param name="Position">The index of the column to remove</param>
         </member>
         <member name="M:OfficeOpenXml.Filter.ExcelFilterColumnCollection.Remove(OfficeOpenXml.Filter.ExcelFilterColumn)">
             <summary>
@@ -38088,7 +38088,7 @@
         </member>
         <member name="P:OfficeOpenXml.FormulaParsing.FormulaCell.wsIndex">
             <summary>
-            NOTE: This is the position in the ExcelWorksheets._worksheets collection. Cannot be used direcly with Worksheets[] indexer.
+            NOTE: This is the Position in the ExcelWorksheets._worksheets collection. Cannot be used direcly with Worksheets[] indexer.
             </summary>
         </member>
         <member name="T:OfficeOpenXml.FormulaParsing.FormulaCellInfo">
@@ -39588,7 +39588,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToInt(System.Collections.Generic.IList{OfficeOpenXml.FormulaParsing.Excel.Functions.FunctionArgument},System.Int32,OfficeOpenXml.ExcelErrorValue@,System.Int32)">
             <summary>
-            Returns the value of the argument att the position of the 0-based index
+            Returns the value of the argument att the Position of the 0-based index
             <paramref name="index"/> as an integer.
             </summary>
             <param name="arguments"></param>
@@ -39600,7 +39600,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToInt(System.Collections.Generic.IList{OfficeOpenXml.FormulaParsing.Excel.Functions.FunctionArgument},System.Int32,System.Boolean,OfficeOpenXml.ExcelErrorValue@)">
             <summary>
-            Returns the value of the argument att the position of the 0-based index
+            Returns the value of the argument att the Position of the 0-based index
             </summary>
             <param name="arguments"></param>
             <param name="index"></param>
@@ -39611,7 +39611,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToInt(System.Collections.Generic.IList{OfficeOpenXml.FormulaParsing.Excel.Functions.FunctionArgument},System.Int32,OfficeOpenXml.FormulaParsing.Excel.Functions.RoundingMethod)">
             <summary>
-            Returns the value of the argument att the position of the 0-based
+            Returns the value of the argument att the Position of the 0-based
             <paramref name="index"/> as an integer.
             </summary>
             <param name="arguments"></param>
@@ -39622,7 +39622,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToString(System.Collections.Generic.IList{OfficeOpenXml.FormulaParsing.Excel.Functions.FunctionArgument},System.Int32)">
             <summary>
-            Returns the value of the argument att the position of the 0-based
+            Returns the value of the argument att the Position of the 0-based
             <paramref name="index"/> as a string.
             </summary>
             <param name="arguments"></param>
@@ -39631,7 +39631,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToDecimal(System.Object,OfficeOpenXml.ExcelErrorValue@)">
             <summary>
-            Returns the value of the argument att the position of the 0-based
+            Returns the value of the argument att the Position of the 0-based
             </summary>
             <param name="obj"></param>
             <param name="error">Will be set if the conversion generated an error</param>
@@ -39640,7 +39640,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToDecimal(System.Object,OfficeOpenXml.FormulaParsing.PrecisionAndRoundingStrategy,OfficeOpenXml.ExcelErrorValue@)">
             <summary>
-            Returns the value of the argument att the position of the 0-based
+            Returns the value of the argument att the Position of the 0-based
             </summary>
             <param name="obj"></param>
             <param name="precisionAndRoundingStrategy">strategy for handling precision and rounding of double values</param>
@@ -39650,7 +39650,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToDecimal(System.Collections.Generic.IList{OfficeOpenXml.FormulaParsing.Excel.Functions.FunctionArgument},System.Int32,OfficeOpenXml.ExcelErrorValue@,OfficeOpenXml.FormulaParsing.PrecisionAndRoundingStrategy)">
             <summary>
-            Returns the value of the argument att the position of the 0-based
+            Returns the value of the argument att the Position of the 0-based
             <paramref name="index"/> as a <see cref="T:System.Double"/>.
             </summary>
             <param name="arguments"></param>
@@ -39662,7 +39662,7 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunction.ArgToDecimal(System.Collections.Generic.IList{OfficeOpenXml.FormulaParsing.Excel.Functions.FunctionArgument},System.Int32,System.Double,OfficeOpenXml.ExcelErrorValue@)">
             <summary>
-            Returns the value of the argument att the position of the 0-based
+            Returns the value of the argument att the Position of the 0-based
             <paramref name="index"/> as a <see cref="T:System.Double"/>.
             If the the value is null, zero will be returned.
             </summary>
@@ -39990,9 +39990,9 @@
         </member>
         <member name="M:OfficeOpenXml.FormulaParsing.Excel.Functions.ExcelFunctionParametersInfo.GetParameterInfo(System.Int32)">
             <summary>
-            Get information about the parameter at the position at <paramref name="argumentIndex"/>
+            Get information about the parameter at the Position at <paramref name="argumentIndex"/>
             </summary>
-            <param name="argumentIndex">The position of the parameter</param>
+            <param name="argumentIndex">The Position of the parameter</param>
             <returns>The parameter informations</returns>
         </member>
         <member name="T:OfficeOpenXml.FormulaParsing.Excel.Functions.Finance.FinancialDayCount.DayCountBasis">
@@ -45563,7 +45563,7 @@
                <para>
                  If the method fails to find the requested signature, the stream Position
                  after completion of this method is unchanged. If the method succeeds in
-                 finding the requested signature, the stream position after completion is
+                 finding the requested signature, the stream Position after completion is
                  direct AFTER the signature found in the stream.
                </para>
              </remarks>
@@ -45736,7 +45736,7 @@
             </summary>
             <param name="offset">the offset point to seek to</param>
             <param name="origin">the reference point from which to seek</param>
-            <returns>The new position</returns>
+            <returns>The new Position</returns>
         </member>
         <member name="M:OfficeOpenXml.Packaging.Ionic.Zip.CountingStream.SetLength(System.Int64)">
              <summary>
@@ -46463,12 +46463,12 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntry.Timestamp">
              <summary>
-             The type of timestamp attached to the ZipEntry.
+             The type of Timestamp attached to the ZipEntry.
              </summary>
             
              <remarks>
              This property is valid only for a ZipEntry that was read from a zip archive.
-             It indicates the type of timestamp attached to the entry.
+             It indicates the type of Timestamp attached to the entry.
              </remarks>
             
              <seealso cref="P:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntry.EmitTimesInWindowsFormatWhenSaving"/>
@@ -47898,7 +47898,7 @@
                is provided, this method will throw.
              </para>
              <para>
-               The position on the stream is not reset by this method before it extracts.
+               The Position on the stream is not reset by this method before it extracts.
                You may want to call stream.Seek() before calling ZipEntry.Extract().
              </para>
              </remarks>
@@ -48154,7 +48154,7 @@
                is provided, this method will throw.
              </para>
              <para>
-               The position on the stream is not reset by this method before it extracts.
+               The Position on the stream is not reset by this method before it extracts.
                You may want to call stream.Seek() before calling ZipEntry.Extract().
              </para>
              </remarks>
@@ -48227,7 +48227,7 @@
                is because there is really only one source stream for the compressed
                content.  A call to OpenReader() seeks in the source stream, to the
                beginning of the compressed content.  A subsequent call to
-               OpenReader() on a different entry will seek to a different position
+               OpenReader() on a different entry will seek to a different Position
                in the source stream, as will a call to Extract() or one of its
                overloads.  This will corrupt the state for the decompressing stream
                from the original call to OpenReader().
@@ -48336,7 +48336,7 @@
         </member>
         <member name="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntry.ProcessExtraField(System.IO.Stream,System.Int16)">
             <summary>
-              At current cursor position in the stream, read the extra
+              At current cursor Position in the stream, read the extra
               field, and set the properties on the ZipEntry instance
               appropriately.  This can be called when processing the
               Extra field in the Central Directory, or in the local
@@ -48360,8 +48360,8 @@
         </member>
         <member name="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntry.PrepSourceStream">
              <summary>
-               Stores the position of the entry source stream, or, if the position is
-               already stored, seeks to that position.
+               Stores the Position of the entry source stream, or, if the Position is
+               already stored, seeks to that Position.
              </summary>
             
              <remarks>
@@ -48377,7 +48377,7 @@
             
              <para>
                The first time through, this method sets the _sourceStreamOriginalPosition
-               field. Subsequent calls to this method seek to that position.
+               field. Subsequent calls to this method seek to that Position.
              </para>
              </remarks>
         </member>
@@ -48412,7 +48412,7 @@
         </member>
         <member name="T:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntryTimestamp">
              <summary>
-               An enum that specifies the type of timestamp available on the ZipEntry.
+               An enum that specifies the type of Timestamp available on the ZipEntry.
              </summary>
             
              <remarks>
@@ -48466,22 +48466,22 @@
         </member>
         <member name="F:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntryTimestamp.DOS">
             <summary>
-            A DOS timestamp with 2-second precision.
+            A DOS Timestamp with 2-second precision.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntryTimestamp.Windows">
             <summary>
-            A Windows timestamp with 100-ns precision.
+            A Windows Timestamp with 100-ns precision.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntryTimestamp.Unix">
             <summary>
-            A Unix timestamp with 1-second precision.
+            A Unix Timestamp with 1-second precision.
             </summary>
         </member>
         <member name="F:OfficeOpenXml.Packaging.Ionic.Zip.ZipEntryTimestamp.InfoZip1">
             <summary>
-            A Unix timestamp with 1-second precision, stored in InfoZip v1 format.  This
+            A Unix Timestamp with 1-second precision, stored in InfoZip v1 format.  This
             format is outdated and is supported for reading archives only.
             </summary>
         </member>
@@ -48869,7 +48869,7 @@
             
              <para>
                This call collects metadata for the named file in the filesystem,
-               including the file attributes and the timestamp, and inserts that metadata
+               including the file attributes and the Timestamp, and inserts that metadata
                into the resulting ZipEntry.  Only when the application calls Save() on
                the <c>ZipFile</c>, does DotNetZip read the file from the filesystem and
                then write the content to the zip file archive.
@@ -49708,8 +49708,8 @@
              </para>
             
              <para>
-               The passed stream will be read from its current position. If
-               necessary, callers should set the position in the stream before
+               The passed stream will be read from its current Position. If
+               necessary, callers should set the Position in the stream before
                calling AddEntry(). This might be appropriate when using this method
                with a MemoryStream, for example.
              </para>
@@ -54130,7 +54130,7 @@
              <para>
                About timestamps: When extracting a file entry from a zip archive, the
                extracted file gets the last modified time of the entry as stored in
-               the archive. The archive may also store extended file timestamp
+               the archive. The archive may also store extended file Timestamp
                information, including last accessed and created times. If these are
                present in the <c>ZipEntry</c>, then the extracted file will also get
                these times.
@@ -54505,9 +54505,9 @@
              </para>
             
              <para>
-               Reading of zip content begins at the current position in the
+               Reading of zip content begins at the current Position in the
                stream.  This means if you have a stream that concatenates
-               regular data and zip data, if you position the open, readable
+               regular data and zip data, if you Position the open, readable
                stream at the start of the zip data, you will be able to read
                the zip archive using this constructor, or any of the ZipFile
                constructors that accept a <see cref="T:System.IO.Stream" /> as
@@ -54569,9 +54569,9 @@
              </para>
             
              <para>
-               Reading of zip content begins at the current position in the
+               Reading of zip content begins at the current Position in the
                stream.  This means if you have a stream that concatenates
-               regular data and zip data, if you position the open, readable
+               regular data and zip data, if you Position the open, readable
                stream at the start of the zip data, you will be able to read
                the zip archive using this constructor, or any of the ZipFile
                constructors that accept a <see cref="T:System.IO.Stream" /> as
@@ -54609,9 +54609,9 @@
             
              <remarks>
              <para>
-             Reading of zip content begins at the current position in the stream.  This
+             Reading of zip content begins at the current Position in the stream.  This
              means if you have a stream that concatenates regular data and zip data, if
-             you position the open, readable stream at the start of the zip data, you
+             you Position the open, readable stream at the start of the zip data, you
              will be able to read the zip archive using this constructor, or any of the
              ZipFile constructors that accept a <see cref="T:System.IO.Stream" /> as
              input. Some examples of where this might be useful: the zip content is
@@ -56635,7 +56635,7 @@
              <remarks>
              <para>
                Call this method just before calling <see cref="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.Read(System.Byte[],System.Int32,System.Int32)"/>,
-               to position the pointer in the zip file to the next entry that can be
+               to Position the pointer in the zip file to the next entry that can be
                read.  Subsequent calls to <c>Read()</c>, will decrypt and decompress the
                data in the zip file, until <c>Read()</c> returns 0.
              </para>
@@ -56643,7 +56643,7 @@
              <para>
                Each time you call <c>GetNextEntry()</c>, the pointer in the wrapped
                stream is moved to the next entry in the zip file.  If you call <see
-               cref="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.Seek(System.Int64,System.IO.SeekOrigin)"/>, and thus re-position the pointer within
+               cref="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.Seek(System.Int64,System.IO.SeekOrigin)"/>, and thus re-Position the pointer within
                the file, you will need to call <c>GetNextEntry()</c> again, to insure
                that the file pointer is positioned at the beginning of a zip entry.
              </para>
@@ -56718,10 +56718,10 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.Position">
             <summary>
-            Gets or sets the position of the underlying stream.
+            Gets or sets the Position of the underlying stream.
             </summary>
             <remarks>
-            Setting the position is equivalent to calling <c>Seek(value, SeekOrigin.Begin)</c>.
+            Setting the Position is equivalent to calling <c>Seek(value, SeekOrigin.Begin)</c>.
             </remarks>
         </member>
         <member name="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.Flush">
@@ -56751,7 +56751,7 @@
                Applications can intermix calls to <c>Seek()</c> with calls to <see
                cref="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.GetNextEntry"/>.  After a call to <c>Seek()</c>,
                <c>GetNextEntry()</c> will get the next <c>ZipEntry</c> that falls after
-               the current position in the input stream. You're on your own for finding
+               the current Position in the input stream. You're on your own for finding
                out just where to seek in the stream, to get to the various entries.
              </para>
             
@@ -56759,7 +56759,7 @@
             
              <param name="offset">the offset point to seek to</param>
              <param name="origin">the reference point from which to seek</param>
-             <returns>The new position</returns>
+             <returns>The new Position</returns>
         </member>
         <member name="M:OfficeOpenXml.Packaging.Ionic.Zip.ZipInputStream.SetLength(System.Int64)">
             <summary>
@@ -57159,11 +57159,11 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zip.ZipOutputStream.Timestamp">
              <summary>
-               The type of timestamp attached to the ZipEntry.
+               The type of Timestamp attached to the ZipEntry.
              </summary>
             
              <remarks>
-               Set this in order to specify the kind of timestamp that should be emitted
+               Set this in order to specify the kind of Timestamp that should be emitted
                into the zip file for each entry.
              </remarks>
         </member>
@@ -59062,7 +59062,7 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zlib.DeflateStream.Position">
              <summary>
-             The position of the stream pointer.
+             The Position of the stream pointer.
              </summary>
             
              <remarks>
@@ -59726,7 +59726,7 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zlib.GZipStream.Position">
              <summary>
-               The position of the stream pointer.
+               The Position of the stream pointer.
              </summary>
             
              <remarks>
@@ -60314,7 +60314,7 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zlib.ParallelDeflateOutputStream.Position">
             <summary>
-            Returns the current position of the output stream.
+            Returns the current Position of the output stream.
             </summary>
             <remarks>
               <para>
@@ -61486,7 +61486,7 @@
         </member>
         <member name="P:OfficeOpenXml.Packaging.Ionic.Zlib.ZlibStream.Position">
              <summary>
-               The position of the stream pointer.
+               The Position of the stream pointer.
              </summary>
             
              <remarks>
@@ -62286,9 +62286,9 @@
         </member>
         <member name="P:OfficeOpenXml.Sparkline.ExcelSparklineCollection.Item(System.Int32)">
             <summary>
-            Returns the sparklinegroup at the specified position.  
+            Returns the sparklinegroup at the specified Position.  
             </summary>
-            <param name="index">The position of the Sparklinegroup. 0-base</param>
+            <param name="index">The Position of the Sparklinegroup. 0-base</param>
             <returns></returns>
         </member>
         <member name="M:OfficeOpenXml.Sparkline.ExcelSparklineCollection.GetEnumerator">
@@ -62520,9 +62520,9 @@
         </member>
         <member name="P:OfficeOpenXml.Sparkline.ExcelSparklineGroupCollection.Item(System.Int32)">
             <summary>
-            Returns the sparklinegroup at the specified position.  
+            Returns the sparklinegroup at the specified Position.  
             </summary>
-            <param name="index">The position of the Sparklinegroup. 0-base</param>
+            <param name="index">The Position of the Sparklinegroup. 0-base</param>
             <returns></returns>
         </member>
         <member name="M:OfficeOpenXml.Sparkline.ExcelSparklineGroupCollection.GetEnumerator">
@@ -62650,7 +62650,7 @@
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfAlignment.TextRotation">
             <summary>
             String orientation in degrees. Values range from 0 to 180 or 255. 
-            Setting the rotation to 255 will align text vertically.
+            Setting the Rotation to 255 will align text vertically.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfAlignment.WrapText">
@@ -63142,37 +63142,37 @@
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFill.Left">
             <summary>
-            The left position of the inner rectangle (color 1). 
+            The left Position of the inner rectangle (color 1). 
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFill.Right">
             <summary>
-            The right position of the inner rectangle (color 1). 
+            The right Position of the inner rectangle (color 1). 
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFill.Top">
             <summary>
-            The top position of the inner rectangle (color 1). 
+            The top Position of the inner rectangle (color 1). 
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFill.Bottom">
             <summary>
-            The bottom position of the inner rectangle (color 1). 
+            The bottom Position of the inner rectangle (color 1). 
             </summary>
         </member>
         <member name="T:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColor">
             <summary>
-            Represents a position of a color in a gradient list for differencial styles.
+            Represents a Position of a color in a gradient list for differencial styles.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColor.Position">
             <summary>
-            The position of the color 
+            The Position of the color 
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColor.Color">
             <summary>
-            The color to use at the position
+            The color to use at the Position
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColor.HasValue">
@@ -63211,18 +63211,18 @@
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColorCollection.Item(System.Double)">
             <summary>
-            Gets the first occurance with the color with the specified position
+            Gets the first occurance with the color with the specified Position
             </summary>
-            <param name="position">The position in percentage</param>
+            <param name="Position">The Position in percentage</param>
             <returns>The color</returns>
         </member>
         <member name="M:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColorCollection.Add(System.Double)">
             <summary>
-            Adds a RGB color at the specified position
-            Where position is in percent
+            Adds a RGB color at the specified Position
+            Where Position is in percent
             </summary>
-            <param name="position">The position from 0 to 100%</param>
-            <returns>The gradient color position object</returns>
+            <param name="Position">The Position from 0 to 100%</param>
+            <returns>The gradient color Position object</returns>
         </member>
         <member name="P:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColorCollection.Count">
             <summary>
@@ -63242,9 +63242,9 @@
         </member>
         <member name="M:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColorCollection.RemoveAt(System.Double)">
             <summary>
-            Remove the style at the position from the collection.
+            Remove the style at the Position from the collection.
             </summary>
-            <param name="position"></param>
+            <param name="Position"></param>
         </member>
         <member name="M:OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColorCollection.Remove(OfficeOpenXml.Style.Dxf.ExcelDxfGradientFillColor)">
             <summary>
@@ -64795,25 +64795,25 @@
         </member>
         <member name="P:OfficeOpenXml.Style.ExcelGradientFill.Top">
             <summary>
-            The top position of the inner rectangle (color 1) in percentage format (from the top to the bottom). 
+            The top Position of the inner rectangle (color 1) in percentage format (from the top to the bottom). 
             Spans from 0 to 1
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.ExcelGradientFill.Bottom">
             <summary>
-            The bottom position of the inner rectangle (color 1) in percentage format (from the top to the bottom). 
+            The bottom Position of the inner rectangle (color 1) in percentage format (from the top to the bottom). 
             Spans from 0 to 1
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.ExcelGradientFill.Left">
             <summary>
-            The left position of the inner rectangle (color 1) in percentage format (from the left to the right). 
+            The left Position of the inner rectangle (color 1) in percentage format (from the left to the right). 
             Spans from 0 to 1
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.ExcelGradientFill.Right">
             <summary>
-            The right position of the inner rectangle (color 1) in percentage format (from the left to the right). 
+            The right Position of the inner rectangle (color 1) in percentage format (from the left to the right). 
             Spans from 0 to 1
             </summary>
         </member>
@@ -64915,7 +64915,7 @@
         <member name="P:OfficeOpenXml.Style.ExcelStyle.TextRotation">
             <summary>
             Text orientation in degrees. Values range from 0 to 180 or 255. 
-            Setting the rotation to 255 will align text vertically.
+            Setting the Rotation to 255 will align text vertically.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.ExcelStyle.Locked">
@@ -66024,7 +66024,7 @@
         </member>
         <member name="P:OfficeOpenXml.Style.XmlAccess.ExcelXfs.TextRotation">
             <summary>
-            Text rotation angle
+            Text Rotation angle
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Style.XmlAccess.ExcelXfs.Locked">
@@ -67253,35 +67253,35 @@
         </member>
         <member name="M:OfficeOpenXml.Table.ExcelTable.InsertRow(System.Int32,System.Int32,System.Boolean)">
             <summary>
-            Inserts one or more rows before the specified position in the table.
+            Inserts one or more rows before the specified Position in the table.
             </summary>
-            <param name="position">The position in the table where the row will be inserted. Default is in the end of the table. 0 will insert the row at the top. Any value larger than the number of rows in the table will insert a row at the bottom of the table.</param>
+            <param name="Position">The Position in the table where the row will be inserted. Default is in the end of the table. 0 will insert the row at the top. Any value larger than the number of rows in the table will insert a row at the bottom of the table.</param>
             <param name="rows">Number of rows to insert.</param>
-            <param name="copyStyles">Copy styles from the row above. If inserting a row at position 0, the first row will be used as a template.</param>
+            <param name="copyStyles">Copy styles from the row above. If inserting a row at Position 0, the first row will be used as a template.</param>
             <returns>The inserted range</returns>
         </member>
         <member name="M:OfficeOpenXml.Table.ExcelTable.DeleteRow(System.Int32,System.Int32)">
             <summary>
-            Deletes one or more rows at the specified position in the table.
+            Deletes one or more rows at the specified Position in the table.
             </summary>
-            <param name="position">The position in the table where the row will be deleted. 0 will delete the first row. </param>
+            <param name="Position">The Position in the table where the row will be deleted. 0 will delete the first row. </param>
             <param name="rows">Number of rows to delete.</param>
             <returns></returns>
         </member>
         <member name="M:OfficeOpenXml.Table.ExcelTable.InsertColumn(System.Int32,System.Int32,System.Boolean)">
             <summary>
-            Inserts one or more columns before the specified position in the table.
+            Inserts one or more columns before the specified Position in the table.
             </summary>
-            <param name="position">The position in the table where the column will be inserted. 0 will insert the column at the leftmost. Any value larger than the number of rows in the table will insert a row at the bottom of the table.</param>
+            <param name="Position">The Position in the table where the column will be inserted. 0 will insert the column at the leftmost. Any value larger than the number of rows in the table will insert a row at the bottom of the table.</param>
             <param name="columns">Number of rows to insert.</param>
             <param name="copyStyles">Copy styles from the column to the left.</param>
             <returns>The inserted range</returns>
         </member>
         <member name="M:OfficeOpenXml.Table.ExcelTable.DeleteColumn(System.Int32,System.Int32)">
             <summary>
-            Deletes one or more columns at the specified position in the table.
+            Deletes one or more columns at the specified Position in the table.
             </summary>
-            <param name="position">The position in the table where the column will be deleted.</param>
+            <param name="Position">The Position in the table where the column will be deleted.</param>
             <param name="columns">Number of rows to delete.</param>
             <returns>The deleted range</returns>
         </member>
@@ -67403,7 +67403,7 @@
         </member>
         <member name="P:OfficeOpenXml.Table.ExcelTableColumn.Position">
             <summary>
-            The position of the column
+            The Position of the column
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Table.ExcelTableColumn.Name">
@@ -67511,17 +67511,17 @@
         </member>
         <member name="M:OfficeOpenXml.Table.ExcelTableColumnCollection.Insert(System.Int32,System.Int32)">
             <summary>
-            Inserts one or more columns before the specified position in the table.
+            Inserts one or more columns before the specified Position in the table.
             </summary>
-            <param name="position">The position in the table where the column will be inserted. 0 will insert the column at the leftmost position. Any value larger than the number of rows in the table will insert a row at the end of the table.</param>
+            <param name="Position">The Position in the table where the column will be inserted. 0 will insert the column at the leftmost Position. Any value larger than the number of rows in the table will insert a row at the end of the table.</param>
             <param name="columns">Number of columns to insert.</param>
             <returns>The inserted range</returns>
         </member>
         <member name="M:OfficeOpenXml.Table.ExcelTableColumnCollection.Delete(System.Int32,System.Int32)">
             <summary>
-            Deletes one or more columns from the specified position in the table.
+            Deletes one or more columns from the specified Position in the table.
             </summary>
-            <param name="position">The position in the table where the column will be inserted. 0 will insert the column at the leftmost position. Any value larger than the number of rows in the table will insert a row at the end of the table.</param>
+            <param name="Position">The Position in the table where the column will be inserted. 0 will insert the column at the leftmost Position. Any value larger than the number of rows in the table will insert a row at the end of the table.</param>
             <param name="columns">Number of columns to insert.</param>
             <returns>The inserted range</returns>
         </member>
@@ -69033,9 +69033,9 @@
         </member>
         <member name="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.ValuesFieldPosition">
             <summary>
-            The position of the values in the row- or column- fields list. Position is dependent on <see cref="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.DataOnRows"/>.
-            If DataOnRows is true then the position is within the <see cref="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.ColumnFields"/> collection,
-            a value of false the position is within the <see cref="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.RowFields" /> collection.
+            The Position of the values in the row- or column- fields list. Position is dependent on <see cref="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.DataOnRows"/>.
+            If DataOnRows is true then the Position is within the <see cref="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.ColumnFields"/> collection,
+            a value of false the Position is within the <see cref="P:OfficeOpenXml.Table.PivotTable.ExcelPivotTable.RowFields" /> collection.
             A negative value or a value out of range of the add the "Σ values" field to the end of the collection.
             </summary>
         </member>
@@ -70176,7 +70176,7 @@
             Insert a new row/column field
             </summary>
             <param name="Field">The field</param>
-            <param name="Index">The position to insert the field</param>
+            <param name="Index">The Position to insert the field</param>
             <returns>The new field</returns>
         </member>
         <member name="M:OfficeOpenXml.Table.PivotTable.ExcelPivotTableRowColumnFieldCollection.Remove(OfficeOpenXml.Table.PivotTable.ExcelPivotTableField)">
@@ -70187,7 +70187,7 @@
         </member>
         <member name="M:OfficeOpenXml.Table.PivotTable.ExcelPivotTableRowColumnFieldCollection.RemoveAt(System.Int32)">
             <summary>
-            Remove a field at a specific position
+            Remove a field at a specific Position
             </summary>
             <param name="Index"></param>
         </member>
@@ -70613,7 +70613,7 @@
         </member>
         <member name="P:OfficeOpenXml.Table.PivotTable.ExcelPivotAreaReferenceBase.ByPosition">
             <summary>
-            Whether the item is referred to by position rather than item index.
+            Whether the item is referred to by Position rather than item index.
             </summary>
         </member>
         <member name="P:OfficeOpenXml.Table.PivotTable.ExcelPivotAreaReferenceBase.DefaultSubtotal">
@@ -71367,7 +71367,7 @@
         </member>
         <member name="M:OfficeOpenXml.ThreadedComments.ExcelWorksheetThreadedComments.RemoveAt(System.Int32)">
             <summary>
-            Removes the <see cref="T:OfficeOpenXml.ThreadedComments.ExcelThreadedCommentThread"/> index position in the collection
+            Removes the <see cref="T:OfficeOpenXml.ThreadedComments.ExcelThreadedCommentThread"/> index Position in the collection
             </summary>
             <param name="index">The index for the threaded comment to be removed</param>
         </member>
@@ -71833,7 +71833,7 @@
         <member name="M:OfficeOpenXml.Utils.XmlReaderHelper.ReadUntil(System.Xml.XmlReader,System.Xml.XmlNodeType,System.String[])">
             <summary>
             Read file until a tag in tagName is found or EOF.
-            This requires more careful consideration than when specifing depth.
+            This requires more careful consideration than when specifing Depth.
             As it will exit on endnodes and continue directly to end of file if nothing is found.
             </summary>
             <param name="xr">Handle to xml to read data from</param>
@@ -72461,34 +72461,34 @@
         </member>
         <member name="M:OfficeOpenXml.WorksheetZipStream.FindElementPos(System.String,System.String,System.Boolean,System.Int32)">
             <summary>
-            Returns the position in the xml document for an element. Either returns the position of the start element or the end element.
+            Returns the Position in the xml document for an element. Either returns the Position of the start element or the end element.
             </summary>
             <param name="xml">The xml to search</param>
             <param name="element">The element</param>
-            <param name="returnStartPos">If the position before the start element is returned. If false the end of the end element is returned.</param>
-            <param name="ix">The index position to start from</param>
-            <returns>The position of the element in the input xml</returns>        
+            <param name="returnStartPos">If the Position before the start element is returned. If false the end of the end element is returned.</param>
+            <param name="ix">The index Position to start from</param>
+            <returns>The Position of the element in the input xml</returns>        
         </member>
         <member name="M:OfficeOpenXml.WorksheetZipStream.FindLastElementPos(System.String,System.String,System.String,System.Boolean,System.Int32)">
             <summary>
-            Returns the position of the last instance of an element in the xml document. Either returns the position of the start element or the end element.
+            Returns the Position of the last instance of an element in the xml document. Either returns the Position of the start element or the end element.
             </summary>
             <param name="xml">The xml to search</param>
             <param name="element">The element</param>
             <param name="prefix">The namespace prefix, if any</param>
-            <param name="returnStartPos">If the position before the start element is returned. If false the end of the end element is returned.</param>
+            <param name="returnStartPos">If the Position before the start element is returned. If false the end of the end element is returned.</param>
             <param name="ix">The index</param>
-            <returns>The position of the element in the input xml</returns>
+            <returns>The Position of the element in the input xml</returns>
         </member>
         <member name="M:OfficeOpenXml.WorksheetZipStream.FindLastElementPosWithoutPrefix(System.String,System.String,System.Boolean,System.Int32)">
             <summary>
-            Returns the position of the last instance of an element in the xml document. Either returns the position of the start element or the end element.
+            Returns the Position of the last instance of an element in the xml document. Either returns the Position of the start element or the end element.
             </summary>
             <param name="xml">The xml to search</param>
             <param name="element">The element</param>
-            <param name="returnStartPos">If the position before the start element is returned. If false the end of the end element is returned.</param>
+            <param name="returnStartPos">If the Position before the start element is returned. If false the end of the end element is returned.</param>
             <param name="ix">The index</param>
-            <returns>The position of the element in the input xml</returns>
+            <returns>The Position of the element in the input xml</returns>
         </member>
         <member name="T:OfficeOpenXml.XmlHelper">
             <summary>

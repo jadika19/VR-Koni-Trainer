@@ -4,10 +4,11 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
-using VR_Koni.UI.Common.Scripts.Components.CutoutViewer;
-using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Base;
 using VR_Koni.UserData;
+using CutoutViewer = VR_Koni.SDF.Raymarching.Scripts.CutoutViewer;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
+using Surgery = VR_Koni.Domain.Surgery;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts
 {
@@ -83,9 +84,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             }
 
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
-            detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMM.ToString("F1") + " mm";
+            detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
-            detailsDetailsVolumeValueLabel.text = surgery.VolumeInMM.ToString("F2") + " mm³";
+            detailsDetailsVolumeValueLabel.text = surgery.VolumeInMm.ToString("F2") + " mm³";
             
             detailDetailsFailureReasonContainer.style.display = failureReason != "" ? DisplayStyle.Flex : DisplayStyle.None;
             detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;
@@ -121,7 +122,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             DataManager.Instance.SetKoniTexture(surgery.FindingID);
                      
             generator.SetSDFDataRebased(
-                surgery.frameData,
+                surgery.SurgeryFrame,
                 slingShape,
                 helper.object1,
                 surgery.KoniPosition,

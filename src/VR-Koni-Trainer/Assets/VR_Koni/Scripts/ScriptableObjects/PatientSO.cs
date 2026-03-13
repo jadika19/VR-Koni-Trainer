@@ -55,10 +55,10 @@ namespace VR_Koni.ScriptableObjects
 
 
         [Header("Cutting Depth Settings (in mm)")]
-        [Tooltip("Minimal and maximal cutting depth for ideal cut.")]
+        [Tooltip("Minimal and maximal cutting Depth for ideal cut.")]
         public Vector2Int IdealCuttingDepth;
 
-        [Tooltip("Maximum allowed cutting depth in mm.")]
+        [Tooltip("Maximum allowed cutting Depth in mm.")]
         public float MaxDepthMm = 20;
 
         private static readonly int runSalt = Guid.NewGuid().GetHashCode();

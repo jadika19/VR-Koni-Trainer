@@ -1,5 +1,5 @@
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Dsgvo.Scripts

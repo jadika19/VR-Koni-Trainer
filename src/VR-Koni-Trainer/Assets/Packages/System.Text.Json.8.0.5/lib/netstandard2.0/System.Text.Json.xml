@@ -134,9 +134,9 @@ The current <paramref name="reader" /> token does not start or represent a value
       <returns>One of the enumeration values that indicates how comments are handled.</returns>
     </member>
     <member name="P:System.Text.Json.JsonDocumentOptions.MaxDepth">
-      <summary>Gets or sets the maximum depth allowed when parsing JSON data, with the default (that is, 0) indicating a maximum depth of 64.</summary>
-      <exception cref="T:System.ArgumentOutOfRangeException">The max depth is set to a negative value.</exception>
-      <returns>The maximum depth allowed when parsing JSON data.</returns>
+      <summary>Gets or sets the maximum Depth allowed when parsing JSON data, with the default (that is, 0) indicating a maximum Depth of 64.</summary>
+      <exception cref="T:System.ArgumentOutOfRangeException">The max Depth is set to a negative value.</exception>
+      <returns>The maximum Depth allowed when parsing JSON data.</returns>
     </member>
     <member name="T:System.Text.Json.JsonElement">
       <summary>Represents a specific JSON value within a <see cref="T:System.Text.Json.JsonDocument" />.</summary>
@@ -545,7 +545,7 @@ The current <paramref name="reader" /> token does not start or represent a value
         <code data-dev-comment-type="langword">true</code> if the enumerator was successfully advanced to the next element; <code data-dev-comment-type="langword">false</code> if the enumerator has passed the end of the collection.</returns>
     </member>
     <member name="M:System.Text.Json.JsonElement.ArrayEnumerator.Reset">
-      <summary>Sets the enumerator to its initial position, which is before the first element in the collection.</summary>
+      <summary>Sets the enumerator to its initial Position, which is before the first element in the collection.</summary>
     </member>
     <member name="M:System.Text.Json.JsonElement.ArrayEnumerator.System#Collections#Generic#IEnumerable&lt;System#Text#Json#JsonElement&gt;#GetEnumerator">
       <summary>Returns an enumerator that iterates through a collection.</summary>
@@ -556,12 +556,12 @@ The current <paramref name="reader" /> token does not start or represent a value
       <returns>An enumerator that can be used to iterate through the collection.</returns>
     </member>
     <member name="P:System.Text.Json.JsonElement.ArrayEnumerator.Current">
-      <summary>Gets the element in the collection at the current position of the enumerator.</summary>
-      <returns>The element in the collection at the current position of the enumerator.</returns>
+      <summary>Gets the element in the collection at the current Position of the enumerator.</summary>
+      <returns>The element in the collection at the current Position of the enumerator.</returns>
     </member>
     <member name="P:System.Text.Json.JsonElement.ArrayEnumerator.System#Collections#IEnumerator#Current">
-      <summary>Gets the element in the collection at the current position of the enumerator.</summary>
-      <returns>The element in the collection at the current position of the enumerator.</returns>
+      <summary>Gets the element in the collection at the current Position of the enumerator.</summary>
+      <returns>The element in the collection at the current Position of the enumerator.</returns>
     </member>
     <member name="T:System.Text.Json.JsonElement.ObjectEnumerator">
       <summary>Represents an enumerator for the properties of a JSON object.</summary>
@@ -579,7 +579,7 @@ The current <paramref name="reader" /> token does not start or represent a value
         <code data-dev-comment-type="langword">true</code> if the enumerator was successfully advanced to the next element; <code data-dev-comment-type="langword">false</code> if the enumerator has passed the end of the collection.</returns>
     </member>
     <member name="M:System.Text.Json.JsonElement.ObjectEnumerator.Reset">
-      <summary>Sets the enumerator to its initial position, which is before the first element in the collection.</summary>
+      <summary>Sets the enumerator to its initial Position, which is before the first element in the collection.</summary>
     </member>
     <member name="M:System.Text.Json.JsonElement.ObjectEnumerator.System#Collections#Generic#IEnumerable&lt;System#Text#Json#JsonProperty&gt;#GetEnumerator">
       <summary>Returns an enumerator that iterates through a collection.</summary>
@@ -590,12 +590,12 @@ The current <paramref name="reader" /> token does not start or represent a value
       <returns>An enumerator that can be used to iterate through the collection.</returns>
     </member>
     <member name="P:System.Text.Json.JsonElement.ObjectEnumerator.Current">
-      <summary>Gets the element in the collection at the current position of the enumerator.</summary>
-      <returns>The element in the collection at the current position of the enumerator.</returns>
+      <summary>Gets the element in the collection at the current Position of the enumerator.</summary>
+      <returns>The element in the collection at the current Position of the enumerator.</returns>
     </member>
     <member name="P:System.Text.Json.JsonElement.ObjectEnumerator.System#Collections#IEnumerator#Current">
-      <summary>Gets the element in the collection at the current position of the enumerator.</summary>
-      <returns>The element in the collection at the current position of the enumerator.</returns>
+      <summary>Gets the element in the collection at the current Position of the enumerator.</summary>
+      <returns>The element in the collection at the current Position of the enumerator.</returns>
     </member>
     <member name="T:System.Text.Json.JsonEncodedText">
       <summary>Provides methods to transform UTF-8 or UTF-16 encoded text into a form that is suitable for JSON.</summary>
@@ -666,7 +666,7 @@ The current <paramref name="reader" /> token does not start or represent a value
       <summary>Gets the UTF-16 encoded representation of the pre-encoded JSON text as a <see cref="T:System.String" />.</summary>
     </member>
     <member name="T:System.Text.Json.JsonException">
-      <summary>Defines a custom exception object that is thrown when invalid JSON text is encountered, the defined maximum depth is passed, or the JSON text is not compatible with the type of a property on an object.</summary>
+      <summary>Defines a custom exception object that is thrown when invalid JSON text is encountered, the defined maximum Depth is passed, or the JSON text is not compatible with the type of a property on an object.</summary>
     </member>
     <member name="M:System.Text.Json.JsonException.#ctor">
       <summary>Initializes a new instance of the <see cref="T:System.Text.Json.JsonException" /> class.</summary>
@@ -810,17 +810,17 @@ The current <paramref name="reader" /> token does not start or represent a value
       <returns>One of the enumeration values that indicates how comments are handled.</returns>
     </member>
     <member name="P:System.Text.Json.JsonReaderOptions.MaxDepth">
-      <summary>Gets or sets the maximum depth allowed when reading JSON, with the default (that is, 0) indicating a maximum depth of 64.</summary>
-      <exception cref="T:System.ArgumentOutOfRangeException">The maximum depth is being set to a negative value.</exception>
-      <returns>The maximum depth allowed when reading JSON.</returns>
+      <summary>Gets or sets the maximum Depth allowed when reading JSON, with the default (that is, 0) indicating a maximum Depth of 64.</summary>
+      <exception cref="T:System.ArgumentOutOfRangeException">The maximum Depth is being set to a negative value.</exception>
+      <returns>The maximum Depth allowed when reading JSON.</returns>
     </member>
     <member name="T:System.Text.Json.JsonReaderState">
       <summary>Defines an opaque type that holds and saves all the relevant state information, which must be provided to the <see cref="T:System.Text.Json.Utf8JsonReader" /> to continue reading after processing incomplete data.</summary>
     </member>
     <member name="M:System.Text.Json.JsonReaderState.#ctor(System.Text.Json.JsonReaderOptions)">
       <summary>Constructs a new <see cref="T:System.Text.Json.JsonReaderState" /> instance.</summary>
-      <param name="options">Defines the customized behavior of the <see cref="T:System.Text.Json.Utf8JsonReader" /> that is different from the JSON RFC (for example how to handle comments, or the maximum depth allowed when reading). By default, the <see cref="T:System.Text.Json.Utf8JsonReader" /> follows the JSON RFC strictly (comments within the JSON are invalid) and reads up to a maximum depth of 64.</param>
-      <exception cref="T:System.ArgumentException">The maximum depth is set to a non-positive value (&lt; 0).</exception>
+      <param name="options">Defines the customized behavior of the <see cref="T:System.Text.Json.Utf8JsonReader" /> that is different from the JSON RFC (for example how to handle comments, or the maximum Depth allowed when reading). By default, the <see cref="T:System.Text.Json.Utf8JsonReader" /> follows the JSON RFC strictly (comments within the JSON are invalid) and reads up to a maximum Depth of 64.</param>
+      <exception cref="T:System.ArgumentException">The maximum Depth is set to a non-positive value (&lt; 0).</exception>
     </member>
     <member name="P:System.Text.Json.JsonReaderState.Options">
       <summary>Gets the custom behavior to use when reading JSON data using the <see cref="T:System.Text.Json.Utf8JsonReader" /> struct that may deviate from strict adherence to the JSON specification, which is the default behavior.</summary>
@@ -2118,10 +2118,10 @@ There is remaining data in the stream.</exception>
       <summary>Gets a value that indicates whether the current instance has been locked for user modification.</summary>
     </member>
     <member name="P:System.Text.Json.JsonSerializerOptions.MaxDepth">
-      <summary>Gets or sets the maximum depth allowed when serializing or deserializing JSON, with the default value of 0 indicating a maximum depth of 64.</summary>
+      <summary>Gets or sets the maximum Depth allowed when serializing or deserializing JSON, with the default value of 0 indicating a maximum Depth of 64.</summary>
       <exception cref="T:System.InvalidOperationException">This property was set after serialization or deserialization has occurred.</exception>
-      <exception cref="T:System.ArgumentOutOfRangeException">The max depth is set to a negative value.</exception>
-      <returns>The maximum depth allowed when serializing or deserializing JSON.</returns>
+      <exception cref="T:System.ArgumentOutOfRangeException">The max Depth is set to a negative value.</exception>
+      <returns>The maximum Depth allowed when serializing or deserializing JSON.</returns>
     </member>
     <member name="P:System.Text.Json.JsonSerializerOptions.NumberHandling">
       <summary>Gets or sets an object that specifies how number types should be handled when serializing or deserializing.</summary>
@@ -2247,8 +2247,8 @@ There is remaining data in the stream.</exception>
         <see langword="true" /> if the JSON output is formatted; <see langword="false" /> if the JSON is written without any extra white space. The default is <see langword="false" />.</returns>
     </member>
     <member name="P:System.Text.Json.JsonWriterOptions.MaxDepth">
-      <summary>Gets or sets the maximum depth allowed when writing JSON, with the default (that is, 0) indicating a max depth of 1000.</summary>
-      <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the max depth is set to a negative value.</exception>
+      <summary>Gets or sets the maximum Depth allowed when writing JSON, with the default (that is, 0) indicating a max Depth of 1000.</summary>
+      <exception cref="T:System.ArgumentOutOfRangeException">Thrown when the max Depth is set to a negative value.</exception>
     </member>
     <member name="P:System.Text.Json.JsonWriterOptions.SkipValidation">
       <summary>Gets or sets a value that indicates whether the <see cref="T:System.Text.Json.Utf8JsonWriter" /> should skip structural validation and allow the user to write invalid JSON.</summary>
@@ -4173,7 +4173,7 @@ There is remaining data in the stream.</exception>
       <summary>Gets or sets the type of the parameter.</summary>
     </member>
     <member name="P:System.Text.Json.Serialization.Metadata.JsonParameterInfoValues.Position">
-      <summary>Gets or sets the zero-based position of the parameter in the formal parameter list.</summary>
+      <summary>Gets or sets the zero-based Position of the parameter in the formal parameter list.</summary>
     </member>
     <member name="T:System.Text.Json.Serialization.Metadata.JsonPolymorphismOptions">
       <summary>Defines polymorphic configuration for a specified base type.</summary>
@@ -4546,7 +4546,7 @@ A parameterless factory is not supported for the current metadata <see cref="P:S
     <member name="M:System.Text.Json.Utf8JsonReader.#ctor(System.Buffers.ReadOnlySequence{System.Byte},System.Text.Json.JsonReaderOptions)">
       <summary>Initializes a new instance of the <see cref="T:System.Text.Json.Utf8JsonReader" /> structure that processes a read-only sequence of UTF-8 encoded text using the specified options.</summary>
       <param name="jsonData">The UTF-8 encoded JSON text to process.</param>
-      <param name="options">Options that define customized behavior of the <see cref="T:System.Text.Json.Utf8JsonReader" /> that differs from the JSON RFC (for example, how to handle comments or maximum depth allowed when reading). By default, the <see cref="T:System.Text.Json.Utf8JsonReader" /> follows the JSON RFC strictly; comments within the JSON are invalid, and the maximum depth is 64.</param>
+      <param name="options">Options that define customized behavior of the <see cref="T:System.Text.Json.Utf8JsonReader" /> that differs from the JSON RFC (for example, how to handle comments or maximum Depth allowed when reading). By default, the <see cref="T:System.Text.Json.Utf8JsonReader" /> follows the JSON RFC strictly; comments within the JSON are invalid, and the maximum Depth is 64.</param>
     </member>
     <member name="M:System.Text.Json.Utf8JsonReader.#ctor(System.ReadOnlySpan{System.Byte},System.Boolean,System.Text.Json.JsonReaderState)">
       <summary>Initializes a new instance of the <see cref="T:System.Text.Json.Utf8JsonReader" /> structure that processes a read-only span of UTF-8 encoded text and indicates whether the input contains all the text to process.</summary>
@@ -4558,7 +4558,7 @@ A parameterless factory is not supported for the current metadata <see cref="P:S
     <member name="M:System.Text.Json.Utf8JsonReader.#ctor(System.ReadOnlySpan{System.Byte},System.Text.Json.JsonReaderOptions)">
       <summary>Initializes a new instance of the <see cref="T:System.Text.Json.Utf8JsonReader" /> structure that processes a read-only span of UTF-8 encoded text using the specified options.</summary>
       <param name="jsonData">The UTF-8 encoded JSON text to process.</param>
-      <param name="options">Options that define customized behavior of the <see cref="T:System.Text.Json.Utf8JsonReader" /> that differs from the JSON RFC (for example, how to handle comments or maximum depth allowed when reading). By default, the <see cref="T:System.Text.Json.Utf8JsonReader" /> follows the JSON RFC strictly; comments within the JSON are invalid, and the maximum depth is 64.</param>
+      <param name="options">Options that define customized behavior of the <see cref="T:System.Text.Json.Utf8JsonReader" /> that differs from the JSON RFC (for example, how to handle comments or maximum Depth allowed when reading). By default, the <see cref="T:System.Text.Json.Utf8JsonReader" /> follows the JSON RFC strictly; comments within the JSON are invalid, and the maximum Depth is 64.</param>
     </member>
     <member name="M:System.Text.Json.Utf8JsonReader.CopyString(System.Span{System.Byte})">
       <summary>Copies the current JSON token value from the source, unescaped, as UTF-8 bytes to a buffer.</summary>
@@ -4758,7 +4758,7 @@ The JSON token value represents a number less than <see cref="F:System.UInt64.Mi
         
 -or-
 
-The current depth exceeds the recursive limit set by the maximum depth.</exception>
+The current Depth exceeds the recursive limit set by the maximum Depth.</exception>
       <returns>
         <see langword="true" /> if the token was read successfully; otherwise, <see langword="false" />.</returns>
     </member>
@@ -4769,7 +4769,7 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
 
 -or-
 
-The current depth exceeds the recursive limit set by the maximum depth.</exception>
+The current Depth exceeds the recursive limit set by the maximum Depth.</exception>
     </member>
     <member name="M:System.Text.Json.Utf8JsonReader.TryGetByte(System.Byte@)">
       <summary>Tries to parse the current JSON token value from the source as a <see cref="T:System.Byte" /> and returns a value that indicates whether the operation succeeded.</summary>
@@ -4882,7 +4882,7 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
           
 -or -
 
-The current depth exceeds the recursive limit set by the maximum depth.</exception>
+The current Depth exceeds the recursive limit set by the maximum Depth.</exception>
       <returns>
         <see langword="true" /> if there was enough data for the children to be skipped successfully; otherwise, <see langword="false" />.</returns>
     </member>
@@ -4912,8 +4912,8 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
       <returns>The total number of bytes consumed so far.</returns>
     </member>
     <member name="P:System.Text.Json.Utf8JsonReader.CurrentDepth">
-      <summary>Gets the depth of the current token.</summary>
-      <returns>The depth of the current token.</returns>
+      <summary>Gets the Depth of the current token.</summary>
+      <returns>The Depth of the current token.</returns>
     </member>
     <member name="P:System.Text.Json.Utf8JsonReader.CurrentState">
       <summary>Gets the current <see cref="T:System.Text.Json.Utf8JsonReader" /> state to pass to a <see cref="T:System.Text.Json.Utf8JsonReader" /> constructor with more data.</summary>
@@ -5401,7 +5401,7 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
       <exception cref="T:System.Text.Json.JsonException">
         <paramref name="skipInputValidation" /> is <see langword="false" />, and the input
              is not a valid, complete, single JSON value according to the JSON RFC
-             or the input JSON exceeds a recursive depth of 64.</exception>
+             or the input JSON exceeds a recursive Depth of 64.</exception>
     </member>
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteRawValue(System.ReadOnlySpan{System.Byte},System.Boolean)">
       <summary>Writes the input as JSON content. It is expected that the input content is a single complete JSON value.</summary>
@@ -5410,7 +5410,7 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
         <see langword="false" /> to validate if the input is an RFC 8259-compliant JSON payload; <see langword="true" /> otherwise.</param>
       <exception cref="T:System.ArgumentException">The length of the input is zero or equal to <see cref="F:System.Int32.MaxValue">Int32.MaxValue</see>.</exception>
       <exception cref="T:System.Text.Json.JsonException">
-        <paramref name="skipInputValidation" /> is <see langword="false" />, and the input is not a valid, complete, single JSON value according to the JSON RFC, or the input JSON exceeds a recursive depth of 64.</exception>
+        <paramref name="skipInputValidation" /> is <see langword="false" />, and the input is not a valid, complete, single JSON value according to the JSON RFC, or the input JSON exceeds a recursive Depth of 64.</exception>
     </member>
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteRawValue(System.ReadOnlySpan{System.Char},System.Boolean)">
       <summary>Writes the input as JSON content. It is expected that the input content is a single complete JSON value.</summary>
@@ -5419,7 +5419,7 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
         <see langword="false" /> to validate if the input is an RFC 8259-compliant JSON payload; <see langword="true" /> otherwise.</param>
       <exception cref="T:System.ArgumentException">The length of the input is zero or greater than 715,827,882 (<see cref="F:System.Int32.MaxValue">Int32.MaxValue</see> / 3).</exception>
       <exception cref="T:System.Text.Json.JsonException">
-        <paramref name="skipInputValidation" /> is <see langword="false" />, and the input is not a valid, complete, single JSON value according to the JSON RFC, or the input JSON exceeds a recursive depth of 64.</exception>
+        <paramref name="skipInputValidation" /> is <see langword="false" />, and the input is not a valid, complete, single JSON value according to the JSON RFC, or the input JSON exceeds a recursive Depth of 64.</exception>
     </member>
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteRawValue(System.String,System.Boolean)">
       <summary>Writes the input as JSON content. It is expected that the input content is a single complete JSON value.</summary>
@@ -5430,11 +5430,11 @@ The current depth exceeds the recursive limit set by the maximum depth.</excepti
         <paramref name="json" /> is <see langword="null" />.</exception>
       <exception cref="T:System.ArgumentException">The length of the input is zero or greater than 715,827,882 (<see cref="F:System.Int32.MaxValue">Int32.MaxValue</see> / 3).</exception>
       <exception cref="T:System.Text.Json.JsonException">
-        <paramref name="skipInputValidation" /> is <see langword="false" />, and the input is not a valid, complete, single JSON value according to the JSON RFC, or the input JSON exceeds a recursive depth of 64.</exception>
+        <paramref name="skipInputValidation" /> is <see langword="false" />, and the input is not a valid, complete, single JSON value according to the JSON RFC, or the input JSON exceeds a recursive Depth of 64.</exception>
     </member>
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteStartArray">
       <summary>Writes the beginning of a JSON array.</summary>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000.
 
 -or-
 
@@ -5444,7 +5444,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
       <summary>Writes the beginning of a JSON array with a property name specified as a read-only span of bytes as the key.</summary>
       <param name="utf8PropertyName">The UTF-8 encoded property name of the JSON array to be written.</param>
       <exception cref="T:System.ArgumentException">The specified property name is too large.</exception>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000.
 
 -or-
        
@@ -5454,7 +5454,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
       <summary>Writes the beginning of a JSON array with a property name specified as a read-only character span as the key.</summary>
       <param name="propertyName">The UTF-16 encoded property name of the JSON array to be transcoded and written as UTF-8.</param>
       <exception cref="T:System.ArgumentException">The specified property name is too large.</exception>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000.
 
 -or-
        
@@ -5464,7 +5464,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
       <summary>Writes the beginning of a JSON array with a property name specified as a string as the key.</summary>
       <param name="propertyName">The UTF-16 encoded property name of the JSON array to be transcoded and written as UTF-8.</param>
       <exception cref="T:System.ArgumentException">The specified property name is too large.</exception>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000.
 
 -or-
        
@@ -5474,7 +5474,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteStartArray(System.Text.Json.JsonEncodedText)">
       <summary>Writes the beginning of a JSON array with a pre-encoded property name as the key.</summary>
       <param name="propertyName">The JSON encoded property name of the JSON array to be transcoded and written as UTF-8.</param>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON has exceeded the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON has exceeded the maximum Depth of 1,000.
     
 -or-
 
@@ -5482,7 +5482,7 @@ Validation is enabled, and this method would result in writing invalid JSON.</ex
     </member>
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteStartObject">
       <summary>Writes the beginning of a JSON object.</summary>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000.
 
 -or-
 
@@ -5492,7 +5492,7 @@ Validation is enabled, and the operation would result in writing invalid JSON.</
       <summary>Writes the beginning of a JSON object with a property name specified as a read-only span of bytes as the key.</summary>
       <param name="utf8PropertyName">The UTF-8 encoded property name of the JSON object to be written.</param>
       <exception cref="T:System.ArgumentException">The specified property name is too large.</exception>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000. 
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000. 
 
 -or-
        
@@ -5502,7 +5502,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
       <summary>Writes the beginning of a JSON object with a property name specified as a read-only character span as the key.</summary>
       <param name="propertyName">The UTF-16 encoded property name of the JSON object to be transcoded and written as UTF-8.</param>
       <exception cref="T:System.ArgumentException">The specified property name is too large.</exception>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000. 
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000. 
 
 -or-
        
@@ -5512,7 +5512,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
       <summary>Writes the beginning of a JSON object with a property name specified as a string as the key.</summary>
       <param name="propertyName">The UTF-16 encoded property name of the JSON object to be transcoded and written as UTF-8.</param>
       <exception cref="T:System.ArgumentException">The specified property name is too large.</exception>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON exceeds the maximum depth of 1,000. 
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON exceeds the maximum Depth of 1,000. 
 
 -or-
        
@@ -5522,7 +5522,7 @@ Validation is enabled, and this write operation would produce invalid JSON.</exc
     <member name="M:System.Text.Json.Utf8JsonWriter.WriteStartObject(System.Text.Json.JsonEncodedText)">
       <summary>Writes the beginning of a JSON object with a pre-encoded property name as the key.</summary>
       <param name="propertyName">The JSON encoded property name of the JSON object to be transcoded and written as UTF-8.</param>
-      <exception cref="T:System.InvalidOperationException">The depth of the JSON has exceeded the maximum depth of 1,000.
+      <exception cref="T:System.InvalidOperationException">The Depth of the JSON has exceeded the maximum Depth of 1,000.
           
 -or-
 
@@ -5774,8 +5774,8 @@ Validation is enabled, and this method would result in writing invalid JSON.</ex
       <returns>The number of bytes written so far by the <see cref="T:System.Text.Json.Utf8JsonWriter" /> that have not yet been flushed to the output and committed.</returns>
     </member>
     <member name="P:System.Text.Json.Utf8JsonWriter.CurrentDepth">
-      <summary>Gets the depth of the current token.</summary>
-      <returns>The depth of the current token.</returns>
+      <summary>Gets the Depth of the current token.</summary>
+      <returns>The Depth of the current token.</returns>
     </member>
     <member name="P:System.Text.Json.Utf8JsonWriter.Options">
       <summary>Gets the custom behavior when writing JSON using this instance, which indicates whether to format the output while writing, whether to skip structural JSON validation, and which characters to escape.</summary>
