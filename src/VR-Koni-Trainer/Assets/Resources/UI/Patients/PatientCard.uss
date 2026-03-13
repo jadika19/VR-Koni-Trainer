@@ -24,12 +24,10 @@
     background-color: var(--color-button-bg-hover);
 }
 
-.patient-card.selected {
+.patient-card.selected .patient-card-content {
     background-color: var(--color-button-bg-selected);
-    border-top-width: 2px;
-    border-left-width: 2px;
-    border-right-width: 2px;
-    border-color: var(--color-button-bg-selected);
+    border-left-width: 3px;
+    border-color: var(--color-accent);
 }
 
 .patient-card-text-row {

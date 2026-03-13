@@ -57,10 +57,9 @@ namespace VR_Koni.Features.PatientSelection
 
         private void ShowAndHighlight(IPatientData patient)
         {
-            foreach (VisualElement child in view.PatientList.Children())
+            foreach (PatientCard card in view.PatientList.Query<PatientCard>().ToList())
             {
-                child.EnableInClassList("selected",
-                    child is PatientCard card && card.PatientId == patient.ID);
+                card.EnableInClassList("selected", card.PatientId == patient.ID);
             }
 
             bool childWish = patient.ChildWish;
