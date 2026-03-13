@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
+using VR_Koni.UI.Components.Dialog;
 
 namespace VR_Koni.Examples.UIToolkit
 {

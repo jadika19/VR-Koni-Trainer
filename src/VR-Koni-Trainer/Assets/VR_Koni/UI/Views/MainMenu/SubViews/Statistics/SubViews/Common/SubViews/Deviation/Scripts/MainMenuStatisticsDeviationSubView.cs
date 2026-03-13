@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
-using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Common.Scripts;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
+using VR_Koni.UI.Base;
 using LineChart = VR_Koni.UI.Common.Scripts.Components.Charts.LineChart;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Deviation.Scripts

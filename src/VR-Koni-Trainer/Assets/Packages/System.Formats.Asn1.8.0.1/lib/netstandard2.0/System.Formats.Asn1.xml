@@ -1026,8 +1026,8 @@ The contents are not valid under the current encoding rules.</exception>
       <returns>The bytes of the next encoded value.</returns>
     </member>
     <member name="M:System.Formats.Asn1.AsnReader.PeekTag">
-      <summary>Read the encoded tag at the next data position, without advancing the reader.</summary>
-      <exception cref="T:System.Formats.Asn1.AsnContentException">A tag could not be decoded at the reader's current position.</exception>
+      <summary>Read the encoded tag at the next data Position, without advancing the reader.</summary>
+      <exception cref="T:System.Formats.Asn1.AsnContentException">A tag could not be decoded at the reader's current Position.</exception>
       <returns>The decoded tag value.</returns>
     </member>
     <member name="M:System.Formats.Asn1.AsnReader.ReadBitString(System.Int32@,System.Nullable{System.Formats.Asn1.Asn1Tag})">

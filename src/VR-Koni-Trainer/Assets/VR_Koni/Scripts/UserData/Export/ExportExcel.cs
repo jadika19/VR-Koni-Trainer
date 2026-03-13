@@ -9,6 +9,7 @@ using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
 using UnityEngine;
+using VR_Koni.Domain;
 using Color = System.Drawing.Color;
 
 namespace VR_Koni.UserData.Export
@@ -216,7 +217,7 @@ namespace VR_Koni.UserData.Export
                 "2. This Excel document contains data on surgeries.",
                 "3. Each surgery is represented by a row in the Overview table. You can click on the Username to navigate to the detailed statistics for the user, or on the SurgeryID to view the charts and images of the specific surgery.",
                 "4. The data is organized in different tables, 2 for each user: _data holds all summarised data for all surgeries of a given user and _chart holds all data and charts of this user.",
-                "5. The Graphs table contains detailed charts for each surgery, including depth over time, depth over main direction, velocity over time and main direction over time.",
+                "5. The Graphs table contains detailed charts for each surgery, including Depth over time, Depth over main direction, Velocity over time and main direction over time.",
                 "6. This export uses the original usernames as stored in the system."
             };
 
@@ -329,11 +330,11 @@ namespace VR_Koni.UserData.Export
             statsSheet.Cells[$"B{row}"].Hyperlink = new ExcelHyperLink(graphLink, UriKind.RelativeOrAbsolute);
             statsSheet.Cells[$"B{row}"].Value = surgery.Id;
             statsSheet.Cells[$"C{row}"].Value = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm:ss");
-            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMM, 2);
+            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMm, 2);
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
-            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMM, 2);
+            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMm, 2);
             statsSheet.Cells[$"I{row}"].Value = surgeryData.FailureReasons;
         }
 
@@ -382,9 +383,9 @@ namespace VR_Koni.UserData.Export
             for (int i = 0; i < depthData.Count; i++)
             {
                 graphSheet.Cells[dataRow + i + 1, TIME_COLUMN].Value = depthData[i].Item1; // time
-                graphSheet.Cells[dataRow + i + 1, DEPTH_COLUMN].Value = depthData[i].Item2; // depth
+                graphSheet.Cells[dataRow + i + 1, DEPTH_COLUMN].Value = depthData[i].Item2; // Depth
                 graphSheet.Cells[dataRow + i + 1, MAIN_DIRECTION_COLUMN].Value = deviationData[i].Item1; // main direction
-                graphSheet.Cells[dataRow + i + 1, VELOCITY_COLUMN].Value = velocityData[i].Item2; // velocity
+                graphSheet.Cells[dataRow + i + 1, VELOCITY_COLUMN].Value = velocityData[i].Item2; // Velocity
             }
             
             
@@ -410,7 +411,7 @@ namespace VR_Koni.UserData.Export
             overviewNumberOfSurgeries++;
         }
         
-        /// Initializes an XY scatter chart with titles, position, and formatting.
+        /// Initializes an XY scatter chart with titles, Position, and formatting.
         private ExcelChart InitChart(ExcelWorksheet sheet, [CanBeNull] Surgery s, int row, int columnOffset, string label, string xLabel, string yLabel)
         {
             ExcelChart chart = s == null ? sheet.Drawings.AddChart(label + "Overview", eChartType.XYScatterLines) : sheet.Drawings.AddChart(label + "_Chart_Surgery_" + s.Id, eChartType.XYScatterLines);

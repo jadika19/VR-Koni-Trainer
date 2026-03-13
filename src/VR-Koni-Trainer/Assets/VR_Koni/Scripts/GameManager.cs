@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VR_Koni.Domain;
 using VR_Koni.OnBoarding;
-using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UserData;
+using Surgery = VR_Koni.Domain.Surgery;
 
 namespace VR_Koni
 {
@@ -13,7 +14,7 @@ namespace VR_Koni
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
         public static event Action OnRestartOperation;
-        public readonly List<FailureChecker.LoseCriteria> loseCriteria = new();
+        public readonly List<LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
         private SDFSling activeSling = null;
@@ -51,10 +52,23 @@ namespace VR_Koni
             OnGameStateChanged?.Invoke(newState);
         }
 
-        public void PostSurgery(List<SDFShapes.TransformData> recording, float volume, Transform koniTransform)
+        public void PostSurgery(List<SurgeryFrame> recording, float volume, Transform koniTransform)
         {
-            Surgery surgery = new Surgery(recording, volume, activeSling.GetSlingOnTime(), activeSling.GetContactTime(), loseCriteria, koniTransform);
-            if (!loseCriteria.Contains(FailureChecker.LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
+            // TODO Phase 1: replace DataManager calls with injected IUserRepository / IPatientSelectionService
+            Surgery surgery = new Surgery(
+                recording,
+                volume,
+                (float)activeSling.GetSlingOnTime(),
+                (float)activeSling.GetContactTime(),
+                loseCriteria,
+                DataManager.Instance.CurrentUser.Username,
+                DataManager.Instance.selectedPatient?.ID ?? -1,
+                8,  // TODO Phase 1: idealDepthMin from PatientSettings
+                10,  // TODO Phase 1: idealDepthMax from PatientSettings
+                koniTransform.position,
+                koniTransform.rotation
+            );
+            if (!loseCriteria.Contains(LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
                 DataManager.Instance.WriteSurgery(surgery);
             if (loseCriteria.Count == 0)
             {
@@ -67,7 +81,7 @@ namespace VR_Koni
             }
         }
 
-        public void AddLoseCriteria(FailureChecker.LoseCriteria criteria)
+        public void AddLoseCriteria(LoseCriteria criteria)
         {
             loseCriteria.Add(criteria);
             if (criteria < 0)
@@ -76,13 +90,13 @@ namespace VR_Koni
             }
         }
 
-        public void RemoveLoseCriteria(FailureChecker.LoseCriteria criteria)
+        public void RemoveLoseCriteria(LoseCriteria criteria)
         {
             loseCriteria.Remove(criteria);
             
         }
 
-        public List<FailureChecker.LoseCriteria> GetLoseCriteria()
+        public List<LoseCriteria> GetLoseCriteria()
         {
             return loseCriteria;
         }

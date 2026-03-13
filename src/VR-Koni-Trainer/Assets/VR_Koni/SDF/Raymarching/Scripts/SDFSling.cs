@@ -4,6 +4,7 @@ using System.Diagnostics;
 using Unity.Mathematics;
 using UnityEngine;
 using VR_Koni.Audio;
+using VR_Koni.Domain;
 using Debug = UnityEngine.Debug;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
@@ -22,7 +23,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [Header("Recording Settings")]
         [SerializeField] private bool autoSendToGenerator = true;
         [SerializeField] private float maxDistancePerFrame = 0.1f; // Maximum distance before interpolation
-        [SerializeField] private float maxAnglePerFrame = 10f; // Maximum rotation angle before interpolation
+        [SerializeField] private float maxAnglePerFrame = 10f; // Maximum Rotation angle before interpolation
         [SerializeField] private int maxInterpolationSteps = 10;
         
         [Header("Recording Controls")]
@@ -55,17 +56,17 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private float materialID = 0f;
     
         // The recorded transform data
-        private List<SDFShapes.TransformData> recordedFrames = new List<SDFShapes.TransformData>(600);
+        private List<SurgeryFrame> recordedFrames = new List<SurgeryFrame>(600);
     
         // Tracking variables
         private bool isRecording = false;
-        private SDFShapes.TransformData lastRecordedFrame;
+        private SurgeryFrame lastRecordedSurgeryFrame;
         private float recordingStartTime = 0f;
         private Stopwatch _contactStopwatch = new Stopwatch();
         private Stopwatch _slingOnStopwatch = new Stopwatch();
 
         // Public accessor for the recorded data
-        public List<SDFShapes.TransformData> RecordedFrames => recordedFrames;
+        public List<SurgeryFrame> RecordedFrames => recordedFrames;
         
         // Bool for GameStateCheck
         private bool isOnGoing = false;
@@ -175,7 +176,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         }
         
         /// <summary>
-        /// Starts recording the target transform's position and rotation each frame.
+        /// Starts recording the target transform's Position and Rotation each frame.
         /// </summary>
         /// <param name="overwrite">If true, clears previous recording data.</param>
         public void StartRecording(bool overwrite = true)
@@ -202,16 +203,16 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
             _currentDepth = initialDepth;
             _isInside = (initialDepth < 0.0f);
-            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, initialDepth, 0);
-            lastRecordedFrame = currentFrame;
+            SurgeryFrame currentSurgeryFrame = new SurgeryFrame(targetTransform, initialDepth, 0);
+            lastRecordedSurgeryFrame = currentSurgeryFrame;
             if(_isInside)
             {
-                recordedFrames.Add(currentFrame);
+                recordedFrames.Add(currentSurgeryFrame);
             }
         
             // Capture initial state
-            //lastRecordedFrame = new SDFShapes.TransformData(targetTransform, 0.0f, 0f);
-            //recordedFrames.Add(lastRecordedFrame);
+            //lastRecordedSurgeryFrame = new SDFShapes.SurgeryFrame(targetTransform, 0.0f, 0f);
+            //recordedFrames.Add(lastRecordedSurgeryFrame);
             
             if (activeSlingSound != null && !activeSlingSound.IsPlaying)
             {
@@ -263,9 +264,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
 
             // String depthString = "";
-            // foreach (SDFShapes.TransformData transformData in recordedFrames)
+            // foreach (SDFShapes.SurgeryFrame transformData in recordedFrames)
             // {
-            //     depthString += $"{transformData.depth * (-100)}.{transformData.timestamp} ";
+            //     depthString += $"{transformData.Depth * (-100)}.{transformData.Timestamp} ";
             // }
             // Debug.Log(depthString);
         }
@@ -338,32 +339,32 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 return;
             
             float currentTime = Time.time - recordingStartTime;
-            SDFShapes.TransformData currentFrame = new SDFShapes.TransformData(targetTransform, _currentDepth, currentTime);
+            SurgeryFrame currentSurgeryFrame = new SurgeryFrame(targetTransform, _currentDepth, currentTime);
             
             if (recordedFrames.Count == 0)
             {
                 // First frame
-                //recordedFrames.Add(currentFrame);
-                //lastRecordedFrame = currentFrame;
+                //recordedFrames.Add(currentSurgeryFrame);
+                //lastRecordedSurgeryFrame = currentSurgeryFrame;
                 //return;
             }
             
             // Check if we need interpolation
-            float distance = Vector3.Distance(currentFrame.position, lastRecordedFrame.position);
-            float angle = Quaternion.Angle(currentFrame.rotation, lastRecordedFrame.rotation);
+            float distance = Vector3.Distance(currentSurgeryFrame.Position, lastRecordedSurgeryFrame.Position);
+            float angle = Quaternion.Angle(currentSurgeryFrame.Rotation, lastRecordedSurgeryFrame.Rotation);
             
-            if (distance > maxDistancePerFrame || angle > maxAnglePerFrame || _isInside != (lastRecordedFrame.depth < 0.0f))
+            if (distance > maxDistancePerFrame || angle > maxAnglePerFrame || _isInside != (lastRecordedSurgeryFrame.Depth < 0.0f))
             {
                 // Interpolate between last and current frame
-                InterpolateBetweenFrames(lastRecordedFrame, currentFrame);
+                InterpolateBetweenFrames(lastRecordedSurgeryFrame, currentSurgeryFrame);
             }
-            else if (HasTransformChanged(currentFrame, lastRecordedFrame) && _isInside)
+            else if (HasTransformChanged(currentSurgeryFrame, lastRecordedSurgeryFrame) && _isInside)
             {
                 // Normal recording
-                recordedFrames.Add(currentFrame);
+                recordedFrames.Add(currentSurgeryFrame);
             }
             
-            lastRecordedFrame = currentFrame;
+            lastRecordedSurgeryFrame = currentSurgeryFrame;
             UpdateInspectorStatus();
         }
 
@@ -381,7 +382,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     //c = Color.red;
                 }
         
-                //Debug.DrawRay(position, rotation * ellipsePoint, c);
+                //Debug.DrawRay(Position, Rotation * ellipsePoint, c);
                 //Debug.Log("Max Depth: " + maxDepth);
             }
             return maxDepth;
@@ -423,11 +424,11 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             return float.MaxValue;
         }
         
-        private void InterpolateBetweenFrames(SDFShapes.TransformData startFrame, SDFShapes.TransformData endFrame)
+        private void InterpolateBetweenFrames(SurgeryFrame startFrame, SurgeryFrame endFrame)
         {
             // Debug.Log("Interpolating frames");
-            float distance = Vector3.Distance(endFrame.position, startFrame.position);
-            float angle = Quaternion.Angle(endFrame.rotation, startFrame.rotation);
+            float distance = Vector3.Distance(endFrame.Position, startFrame.Position);
+            float angle = Quaternion.Angle(endFrame.Rotation, startFrame.Rotation);
             
             // Calculate how many interpolation steps we need
             int positionSteps = Mathf.CeilToInt(distance / maxDistancePerFrame);
@@ -449,19 +450,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 float t = (float)i / steps;
                 
-                Vector3 interpolatedPosition = Vector3.Lerp(startFrame.position, endFrame.position, t);
-                Quaternion interpolatedRotation = Quaternion.Slerp(startFrame.rotation, endFrame.rotation, t);
-                float interpolatedTime = Mathf.Lerp(startFrame.timestamp, endFrame.timestamp, t);
+                Vector3 interpolatedPosition = Vector3.Lerp(startFrame.Position, endFrame.Position, t);
+                Quaternion interpolatedRotation = Quaternion.Slerp(startFrame.Rotation, endFrame.Rotation, t);
+                float interpolatedTime = Mathf.Lerp(startFrame.Timestamp, endFrame.Timestamp, t);
                 float interpolatedDepth = SampleDepth(interpolatedPosition, interpolatedRotation);
                 
-                SDFShapes.TransformData interpolatedFrame = new SDFShapes.TransformData
+                SurgeryFrame interpolatedFrame = new SurgeryFrame
                 {
-                    position = interpolatedPosition,
-                    rotation = interpolatedRotation,
-                    depth = interpolatedDepth,
-                    timestamp = interpolatedTime
+                    Position = interpolatedPosition,
+                    Rotation = interpolatedRotation,
+                    Depth = interpolatedDepth,
+                    Timestamp = interpolatedTime
                 };
-                lastRecordedFrame = interpolatedFrame;
+                lastRecordedSurgeryFrame = interpolatedFrame;
                 _isInside = (interpolatedDepth < 0.0f);
                 if (_isInside)
                 {
@@ -470,14 +471,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
         }
     
-        private bool HasTransformChanged(SDFShapes.TransformData current, SDFShapes.TransformData previous)
+        private bool HasTransformChanged(SurgeryFrame current, SurgeryFrame previous)
         {
-            // Check position change
-            if (Vector3.SqrMagnitude(current.position - previous.position) > 0.0f)
+            // Check Position change
+            if (Vector3.SqrMagnitude(current.Position - previous.Position) > 0.0f)
                 return true;
             
-            // Check rotation change
-            if (Quaternion.Angle(current.rotation, previous.rotation) > 0.0f)
+            // Check Rotation change
+            if (Quaternion.Angle(current.Rotation, previous.Rotation) > 0.0f)
                 return true;
             
             return false;

@@ -4,7 +4,6 @@
           editor-extension-mode="False">
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
-    <Style src="../../../../../Common/Styles/Components/Tab.uss" />
     
     <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="../SubViews/Details/UXML/MainMenuStatisticsSurgeryDetailsSubView.uxml" />
     <ui:Template name="MainMenuStatisticsOverviewSubView" src="../SubViews/Overview/UXML/MainMenuStatisticsOverviewSubView.uxml" />

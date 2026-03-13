@@ -9,7 +9,7 @@ using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
 using UnityEngine;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using Color = System.Drawing.Color;
 
 namespace VR_Koni.Features.Export.Data
@@ -48,12 +48,12 @@ namespace VR_Koni.Features.Export.Data
         /// </summary>
         private class SurgeryExportData
         {
-            public Surgery Surgery { get; init; }
-            public string ImagePath { get; init; }
-            public List<Tuple<float, float>> DepthData { get; init; }
-            public List<Tuple<float, float>> VelocityData { get; init; }
-            public List<Tuple<float, float>> MainDirectionData { get; init; }
-            public string FailureReasons { get; init; }
+            public Surgery Surgery { get; set; }
+            public string ImagePath { get; set; }
+            public List<Tuple<float, float>> DepthData { get; set; }
+            public List<Tuple<float, float>> VelocityData { get; set; }
+            public List<Tuple<float, float>> MainDirectionData { get; set; }
+            public string FailureReasons { get; set; }
         }
 
         /// <summary>
@@ -397,11 +397,11 @@ namespace VR_Koni.Features.Export.Data
             statsSheet.Cells[$"B{row}"].Hyperlink = new ExcelHyperLink(graphLink, UriKind.RelativeOrAbsolute);
             statsSheet.Cells[$"B{row}"].Value = surgery.Id;
             statsSheet.Cells[$"C{row}"].Value = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm:ss");
-            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMM, 2);
+            statsSheet.Cells[$"D{row}"].Value = Math.Round(surgery.MaxDepthInMm, 2);
             statsSheet.Cells[$"E{row}"].Value = surgery.LLETZ;
             statsSheet.Cells[$"F{row}"].Value = TimeSpan.FromSeconds(surgery.ContactTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
             statsSheet.Cells[$"G{row}"].Value = TimeSpan.FromSeconds(surgery.SlingOnTimeInSeconds).ToString(@"hh\:mm\:ss\.ff");
-            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMM, 2);
+            statsSheet.Cells[$"H{row}"].Value = Math.Round(surgery.VolumeInMm, 2);
             statsSheet.Cells[$"I{row}"].Value = surgeryData.FailureReasons;
         }
 

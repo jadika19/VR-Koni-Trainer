@@ -12,7 +12,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
-                <ui:Label text="Max depth" class="statistics-subview-surgery-details-information-box-label">
+                <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
                         <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsMaxDepthLabelText"/>
                     </Bindings>
@@ -48,6 +48,6 @@
                 <ui:VisualElement name="GalleryGridContainer" class="galleryGridContainer" style="flex-grow: 1;"/>
             </ui:VisualElement>
         </VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery>
-        <VR_Koni.UI.Common.Scripts.Components.CutoutViewer.CutoutViewer name="CutoutViewer" render-texture="project://database/Assets/VR_Koni/OperationRoom/Textures/RT_Viewer.renderTexture?fileID=8400000&amp;guid=b9d8abe22b76ed041b22932e50d2293d&amp;type=2#RT_Viewer"/>
+        <VR_Koni.SDF.Raymarching.Scripts.CutoutViewer name="CutoutViewer" render-texture="project://database/Assets/VR_Koni/OperationRoom/Textures/RT_Viewer.renderTexture?fileID=8400000&amp;guid=b9d8abe22b76ed041b22932e50d2293d&amp;type=2#RT_Viewer"/>
     </ui:VisualElement>
 </ui:UXML>

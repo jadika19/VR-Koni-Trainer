@@ -1,7 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
     
     <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss"/>
-    <Style src="../../../../../../../Common/Styles/Components/InfoHover.uss" />
     
     <ui:Template name="MainMenuStatisticsSurgeryDetailsDetailsSubView" src="../SubViews/DetailsDetails/UXML/MainMenuStatisticsSurgeryDetailsDetailsSubView.uxml" />
     <ui:Template name="MainMenuStatisticsDepthSubView" src="../../Common/SubViews/Depth/UXML/MainMenuStatisticsDepthSubView.uxml" />

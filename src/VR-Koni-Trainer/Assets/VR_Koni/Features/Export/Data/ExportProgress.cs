@@ -9,9 +9,9 @@ namespace VR_Koni.Features.Export.Data
     /// </summary>
     public class ExportProgress
     {
-        public ExportPhase Phase { get; init; }
-        public float Percent { get; init; }
-        public string StatusMessageKey { get; init; }
+        public ExportPhase Phase { get; set; }
+        public float Percent { get; set; }
+        public string StatusMessageKey { get; set; }
 
         public ExportProgress(ExportPhase phase, float percent, string statusMessageKey)
         {

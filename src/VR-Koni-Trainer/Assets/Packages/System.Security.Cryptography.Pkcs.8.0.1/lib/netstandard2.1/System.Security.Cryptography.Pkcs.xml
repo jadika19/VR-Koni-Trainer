@@ -216,7 +216,7 @@ The <paramref name="recipientIdentifierType" /> value is not supported.</excepti
       <param name="recipient">A <see cref="T:System.Security.Cryptography.Pkcs.CmsRecipient" /> object that represents the recipient to add to the <see cref="T:System.Security.Cryptography.Pkcs.CmsRecipientCollection" /> collection.</param>
       <exception cref="T:System.ArgumentNullException">
         <paramref name="recipient" /> is <see langword="null" />.</exception>
-      <returns>If the method succeeds, the method returns an <see cref="T:System.Int32" /> value that represents the zero-based position where the recipient is to be inserted.  
+      <returns>If the method succeeds, the method returns an <see cref="T:System.Int32" /> value that represents the zero-based Position where the recipient is to be inserted.  
   
  If the method fails, it throws an exception.</returns>
     </member>
@@ -1353,13 +1353,13 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <summary>Represents a time-stamping request from IETF RFC 3161.</summary>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.CreateFromData(System.ReadOnlySpan{System.Byte},System.Security.Cryptography.HashAlgorithmName,System.Security.Cryptography.Oid,System.Nullable{System.ReadOnlyMemory{System.Byte}},System.Boolean,System.Security.Cryptography.X509Certificates.X509ExtensionCollection)">
-      <summary>Creates a timestamp request by hashing the provided data with a specified algorithm.</summary>
-      <param name="data">The data to timestamp, which will be hashed by this method.</param>
-      <param name="hashAlgorithm">The hash algorithm to use with this timestamp request.</param>
-      <param name="requestedPolicyId">The Object Identifier (OID) for a timestamp policy the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
+      <summary>Creates a Timestamp request by hashing the provided data with a specified algorithm.</summary>
+      <param name="data">The data to Timestamp, which will be hashed by this method.</param>
+      <param name="hashAlgorithm">The hash algorithm to use with this Timestamp request.</param>
+      <param name="requestedPolicyId">The Object Identifier (OID) for a Timestamp policy the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
       <param name="nonce">An optional nonce (number used once) to uniquely identify this request to pair it with the response. The value is interpreted as an unsigned big-endian integer and may be normalized to the encoding format.</param>
       <param name="requestSignerCertificates">
-        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued timestamp token; otherwise, <see langword="false" />.</param>
+        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued Timestamp token; otherwise, <see langword="false" />.</param>
       <param name="extensions">An optional collection of extensions to include in the request.</param>
       <exception cref="T:System.ArgumentException">
         <paramref name="hashAlgorithm" />.<see cref="P:System.Security.Cryptography.HashAlgorithmName.Name" /> is <see langword="null" /> or <see cref="F:System.String.Empty" />.</exception>
@@ -1368,26 +1368,26 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>An <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest" /> representing the chosen values.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.CreateFromHash(System.ReadOnlyMemory{System.Byte},System.Security.Cryptography.HashAlgorithmName,System.Security.Cryptography.Oid,System.Nullable{System.ReadOnlyMemory{System.Byte}},System.Boolean,System.Security.Cryptography.X509Certificates.X509ExtensionCollection)">
-      <summary>Create a timestamp request using a pre-computed hash value and the name of the hash algorithm.</summary>
+      <summary>Create a Timestamp request using a pre-computed hash value and the name of the hash algorithm.</summary>
       <param name="hash">The pre-computed hash value to be timestamped.</param>
       <param name="hashAlgorithm">The hash algorithm used to produce <paramref name="hash" />.</param>
-      <param name="requestedPolicyId">The Object Identifier (OID) for the timestamp policy that the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
+      <param name="requestedPolicyId">The Object Identifier (OID) for the Timestamp policy that the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
       <param name="nonce">An optional value used to uniquely match a request to a response, or <see langword="null" /> to not include a nonce in the request.</param>
       <param name="requestSignerCertificates">
-        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued timestamp token; otherwise, <see langword="false" />.</param>
+        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued Timestamp token; otherwise, <see langword="false" />.</param>
       <param name="extensions">An optional collection of extensions to include in the request.</param>
       <exception cref="T:System.Security.Cryptography.CryptographicException">
         <paramref name="hashAlgorithm" /> is not a known hash algorithm.</exception>
       <returns>An <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest" /> representing the chosen values.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.CreateFromHash(System.ReadOnlyMemory{System.Byte},System.Security.Cryptography.Oid,System.Security.Cryptography.Oid,System.Nullable{System.ReadOnlyMemory{System.Byte}},System.Boolean,System.Security.Cryptography.X509Certificates.X509ExtensionCollection)">
-      <summary>Create a timestamp request using a pre-computed hash value and the Object Identifier for the hash algorithm.</summary>
+      <summary>Create a Timestamp request using a pre-computed hash value and the Object Identifier for the hash algorithm.</summary>
       <param name="hash">The pre-computed hash value to be timestamped.</param>
       <param name="hashAlgorithmId">The Object Identifier (OID) for the hash algorithm that produced <paramref name="hash" />.</param>
-      <param name="requestedPolicyId">The Object Identifier (OID) for a timestamp policy the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
+      <param name="requestedPolicyId">The Object Identifier (OID) for a Timestamp policy the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
       <param name="nonce">An optional nonce (number used once) to uniquely identify this request to pair it with the response. The value is interpreted as an unsigned big-endian integer and may be normalized to the encoding format.</param>
       <param name="requestSignerCertificates">
-        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued timestamp token; otherwise, <see langword="false" />.</param>
+        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued Timestamp token; otherwise, <see langword="false" />.</param>
       <param name="extensions">An optional collection of extensions to include in the request.</param>
       <exception cref="T:System.ArgumentNullException">
         <paramref name="hashAlgorithmId" /> is <see langword="null" />.</exception>
@@ -1396,13 +1396,13 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>An <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest" /> representing the chosen values.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.CreateFromSignerInfo(System.Security.Cryptography.Pkcs.SignerInfo,System.Security.Cryptography.HashAlgorithmName,System.Security.Cryptography.Oid,System.Nullable{System.ReadOnlyMemory{System.Byte}},System.Boolean,System.Security.Cryptography.X509Certificates.X509ExtensionCollection)">
-      <summary>Creates a timestamp request by hashing the signature of the provided signer with a specified algorithm.</summary>
-      <param name="signerInfo">The CMS signer information to build a timestamp request for.</param>
-      <param name="hashAlgorithm">The hash algorithm to use with this timestamp request.</param>
-      <param name="requestedPolicyId">The Object Identifier (OID) for the timestamp policy that the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
+      <summary>Creates a Timestamp request by hashing the signature of the provided signer with a specified algorithm.</summary>
+      <param name="signerInfo">The CMS signer information to build a Timestamp request for.</param>
+      <param name="hashAlgorithm">The hash algorithm to use with this Timestamp request.</param>
+      <param name="requestedPolicyId">The Object Identifier (OID) for the Timestamp policy that the Timestamp Authority (TSA) should use, or <see langword="null" /> to express no preference.</param>
       <param name="nonce">An optional nonce (number used once) to uniquely identify this request to pair it with the response. The value is interpreted as an unsigned big-endian integer and may be normalized to the encoding format.</param>
       <param name="requestSignerCertificates">
-        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued timestamp token; otherwise, <see langword="false" />.</param>
+        <see langword="true" /> to indicate the Timestamp Authority (TSA) must include the signing certificate in the issued Timestamp token; otherwise, <see langword="false" />.</param>
       <param name="extensions">An optional collection of extensions to include in the request.</param>
       <exception cref="T:System.ArgumentNullException">
         <paramref name="signerInfo" /> is <see langword="null" />.</exception>
@@ -1413,31 +1413,31 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>An <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest" /> representing the chosen values.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.Encode">
-      <summary>Encodes the timestamp request and returns it as a byte array.</summary>
-      <returns>A byte array containing the DER-encoded timestamp request.</returns>
+      <summary>Encodes the Timestamp request and returns it as a byte array.</summary>
+      <returns>A byte array containing the DER-encoded Timestamp request.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.GetExtensions">
       <summary>Gets a collection with a copy of the extensions present on this request.</summary>
       <returns>A collection with a copy of the extensions present on this request.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.GetMessageHash">
-      <summary>Gets the data hash for this timestamp request.</summary>
-      <returns>The data hash for this timestamp request as a read-only memory value.</returns>
+      <summary>Gets the data hash for this Timestamp request.</summary>
+      <returns>The data hash for this Timestamp request as a read-only memory value.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.GetNonce">
-      <summary>Gets the nonce for this timestamp request.</summary>
-      <returns>The nonce for this timestamp request as a read-only memory value, if one was present; otherwise, <see langword="null" />.</returns>
+      <summary>Gets the nonce for this Timestamp request.</summary>
+      <returns>The nonce for this Timestamp request as a read-only memory value, if one was present; otherwise, <see langword="null" />.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.ProcessResponse(System.ReadOnlyMemory{System.Byte},System.Int32@)">
-      <summary>Combines an encoded timestamp response with this request to produce a <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampToken" />.</summary>
-      <param name="responseBytes">The DER encoded timestamp response.</param>
+      <summary>Combines an encoded Timestamp response with this request to produce a <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampToken" />.</summary>
+      <param name="responseBytes">The DER encoded Timestamp response.</param>
       <param name="bytesConsumed">When this method returns, the number of bytes that were read from <paramref name="responseBytes" />. This parameter is treated as uninitialized.</param>
-      <returns>The timestamp token from the response that corresponds to this request.</returns>
+      <returns>The Timestamp token from the response that corresponds to this request.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.TryDecode(System.ReadOnlyMemory{System.Byte},System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest@,System.Int32@)">
       <summary>Attemps to interpret the contents of <paramref name="encodedBytes" /> as a DER-encoded Timestamp Request.</summary>
-      <param name="encodedBytes">The buffer containing a DER-encoded timestamp request.</param>
-      <param name="request">When this method returns, the successfully decoded timestamp request if decoding succeeded, or <see langword="null" /> if decoding failed. This parameter is treated as uninitialized.</param>
+      <param name="encodedBytes">The buffer containing a DER-encoded Timestamp request.</param>
+      <param name="request">When this method returns, the successfully decoded Timestamp request if decoding succeeded, or <see langword="null" /> if decoding failed. This parameter is treated as uninitialized.</param>
       <param name="bytesConsumed">When this method returns, the number of bytes that were read from <paramref name="encodedBytes" />. This parameter is treated as uninitialized.</param>
       <returns>
         <see langword="true" /> if <paramref name="encodedBytes" /> was successfully interpreted as a Timestamp Request; otherwise, <see langword="false" />.</returns>
@@ -1463,9 +1463,9 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>The policy ID for the request, or <see langword="null" /> when no policy ID was requested.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.RequestSignerCertificate">
-      <summary>Gets a value indicating whether or not the request indicated that the timestamp authority certificate is required to be in the response.</summary>
+      <summary>Gets a value indicating whether or not the request indicated that the Timestamp authority certificate is required to be in the response.</summary>
       <returns>
-        <see langword="true" /> if the response must include the timestamp authority certificate; otherwise, <see langword="false" />.</returns>
+        <see langword="true" /> if the response must include the Timestamp authority certificate; otherwise, <see langword="false" />.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampRequest.Version">
       <summary>Gets the data format version number for this request.</summary>
@@ -1514,7 +1514,7 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampToken.VerifySignatureForSignerInfo(System.Security.Cryptography.Pkcs.SignerInfo,System.Security.Cryptography.X509Certificates.X509Certificate2@,System.Security.Cryptography.X509Certificates.X509Certificate2Collection)">
       <summary>Verifies that the current token is a valid time-stamp token for the provided <see cref="T:System.Security.Cryptography.Pkcs.SignerInfo" />.</summary>
-      <param name="signerInfo">The CMS signer information to verify the timestamp was built for.</param>
+      <param name="signerInfo">The CMS signer information to verify the Timestamp was built for.</param>
       <param name="signerCertificate">When this method returns, the certificate from the Timestamp Authority (TSA) that signed this token, or <see langword="null" /> if a signer certificate cannot be determined. This parameter is treated as uninitialized.</param>
       <param name="extraCandidates">An optional collection of certificates to consider as the Timestamp Authority (TSA) certificates, in addition to any certificates that may be included within the token.</param>
       <exception cref="T:System.ArgumentNullException">
@@ -1527,7 +1527,7 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>The details of this time-stamp token as a <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo" />.</returns>
     </member>
     <member name="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo">
-      <summary>Represents the timestamp token information class defined in RFC3161 as TSTInfo.</summary>
+      <summary>Represents the Timestamp token information class defined in RFC3161 as TSTInfo.</summary>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.#ctor(System.Security.Cryptography.Oid,System.Security.Cryptography.Oid,System.ReadOnlyMemory{System.Byte},System.ReadOnlyMemory{System.Byte},System.DateTimeOffset,System.Nullable{System.Int64},System.Boolean,System.Nullable{System.ReadOnlyMemory{System.Byte}},System.Nullable{System.ReadOnlyMemory{System.Byte}},System.Security.Cryptography.X509Certificates.X509ExtensionCollection)">
       <summary>Initializes a new instance of the <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo" /> class with the specified parameters.</summary>
@@ -1535,13 +1535,13 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <param name="hashAlgorithmId">A hash algorithm OID of the data to be timestamped.</param>
       <param name="messageHash">A hash value of the data to be timestamped.</param>
       <param name="serialNumber">An integer assigned by the TSA to the <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo" />.</param>
-      <param name="timestamp">The timestamp encoded in the token.</param>
-      <param name="accuracyInMicroseconds">The accuracy with which <paramref name="timestamp" /> is compared. Also see <paramref name="isOrdering" />.</param>
+      <param name="Timestamp">The Timestamp encoded in the token.</param>
+      <param name="accuracyInMicroseconds">The accuracy with which <paramref name="Timestamp" /> is compared. Also see <paramref name="isOrdering" />.</param>
       <param name="isOrdering">
-        <see langword="true" /> to ensure that every timestamp token from the same TSA can always be ordered based on the <paramref name="timestamp" />, regardless of the accuracy; <see langword="false" /> to make <paramref name="timestamp" /> indicate when token has been created by the TSA.</param>
-      <param name="nonce">The nonce associated with this timestamp token. Using a nonce always allows to detect replays, and hence its use is recommended.</param>
+        <see langword="true" /> to ensure that every Timestamp token from the same TSA can always be ordered based on the <paramref name="Timestamp" />, regardless of the accuracy; <see langword="false" /> to make <paramref name="Timestamp" /> indicate when token has been created by the TSA.</param>
+      <param name="nonce">The nonce associated with this Timestamp token. Using a nonce always allows to detect replays, and hence its use is recommended.</param>
       <param name="timestampAuthorityName">The hint in the TSA name identification. The actual identification of the entity that signed the response will always occur through the use of the certificate identifier.</param>
-      <param name="extensions">The extension values associated with the timestamp.</param>
+      <param name="extensions">The extension values associated with the Timestamp.</param>
       <exception cref="T:System.Security.Cryptography.CryptographicException">The ASN.1 data is corrupted.</exception>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Encode">
@@ -1549,16 +1549,16 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>The encoded TSTInfo value.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.GetExtensions">
-      <summary>Gets the extension values associated with the timestamp.</summary>
-      <returns>The extension values associated with the timestamp.</returns>
+      <summary>Gets the extension values associated with the Timestamp.</summary>
+      <returns>The extension values associated with the Timestamp.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.GetMessageHash">
       <summary>Gets the data representing the message hash.</summary>
       <returns>The data representing the message hash.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.GetNonce">
-      <summary>Gets the nonce associated with this timestamp token.</summary>
-      <returns>The nonce associated with this timestamp token.</returns>
+      <summary>Gets the nonce associated with this Timestamp token.</summary>
+      <returns>The nonce associated with this Timestamp token.</returns>
     </member>
     <member name="M:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.GetSerialNumber">
       <summary>Gets an integer assigned by the TSA to the <see cref="T:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo" />.</summary>
@@ -1588,30 +1588,30 @@ The contents of <paramref name="source" /> do not represent an ASN.1-BER-encoded
       <returns>The accuracy with which <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" /> is compared.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.HasExtensions">
-      <summary>Gets a value indicating whether there are any extensions associated with this timestamp token.</summary>
+      <summary>Gets a value indicating whether there are any extensions associated with this Timestamp token.</summary>
       <returns>
-        <see langword="true" /> if there are any extensions associated with this timestamp token; <see langword="false" /> otherwise.</returns>
+        <see langword="true" /> if there are any extensions associated with this Timestamp token; <see langword="false" /> otherwise.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.HashAlgorithmId">
       <summary>Gets an OID of the hash algorithm.</summary>
       <returns>An OID of the hash algorithm.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.IsOrdering">
-      <summary>Gets a value indicating if every timestamp token from the same TSA can always be ordered based on the <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" />, regardless of the accuracy. If the value is <see langword="false" />, <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" /> indicates when the token has been created by the TSA.</summary>
+      <summary>Gets a value indicating if every Timestamp token from the same TSA can always be ordered based on the <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" />, regardless of the accuracy. If the value is <see langword="false" />, <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" /> indicates when the token has been created by the TSA.</summary>
       <returns>
-        <see langword="true" /> if every timestamp token from the same TSA can always be ordered based on the <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" />; <see langword="false" /> otherwise.</returns>
+        <see langword="true" /> if every Timestamp token from the same TSA can always be ordered based on the <see cref="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp" />; <see langword="false" /> otherwise.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.PolicyId">
       <summary>Gets an OID representing the TSA's policy under which the response was produced.</summary>
       <returns>An OID representing the TSA's policy under which the response was produced.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Timestamp">
-      <summary>Gets the timestamp encoded in the token.</summary>
-      <returns>The timestamp encoded in the token.</returns>
+      <summary>Gets the Timestamp encoded in the token.</summary>
+      <returns>The Timestamp encoded in the token.</returns>
     </member>
     <member name="P:System.Security.Cryptography.Pkcs.Rfc3161TimestampTokenInfo.Version">
-      <summary>Gets the version of the timestamp token.</summary>
-      <returns>The version of the timestamp token.</returns>
+      <summary>Gets the version of the Timestamp token.</summary>
+      <returns>The version of the Timestamp token.</returns>
     </member>
     <member name="T:System.Security.Cryptography.Pkcs.SignedCms">
       <summary>The <see cref="T:System.Security.Cryptography.Pkcs.SignedCms" /> class enables signing and verifying of CMS/PKCS #7 messages.</summary>

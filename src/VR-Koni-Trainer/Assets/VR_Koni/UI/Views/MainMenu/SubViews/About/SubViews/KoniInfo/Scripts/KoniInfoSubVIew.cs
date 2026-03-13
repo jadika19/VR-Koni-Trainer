@@ -1,8 +1,9 @@
 using UnityEngine.UIElements;
-using VR_Koni.UI.Common.Scripts.Helper;
 using UnityEngine.Localization;
-using VR_Koni.UserData;
+using VR_Koni.Domain;
 using UnityEngine;
+using VR_Koni.UI.Base;
+using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
 {

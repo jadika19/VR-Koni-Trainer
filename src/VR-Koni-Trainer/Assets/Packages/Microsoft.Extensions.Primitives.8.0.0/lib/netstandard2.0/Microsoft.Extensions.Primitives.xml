@@ -142,7 +142,7 @@
             Appends a substring to the end of the current <see cref="T:Microsoft.Extensions.Primitives.InplaceStringBuilder"/> instance.
             </summary>
             <param name="value">The string that contains the substring to append.</param>
-            <param name="offset">The starting position of the substring within value.</param>
+            <param name="offset">The starting Position of the substring within value.</param>
             <param name="count">The number of characters in value to append.</param>
         </member>
         <member name="M:Microsoft.Extensions.Primitives.InplaceStringBuilder.Append(System.Char)">
@@ -217,10 +217,10 @@
         </member>
         <member name="P:Microsoft.Extensions.Primitives.StringSegment.Item(System.Int32)">
             <summary>
-            Gets the <see cref="T:System.Char"/> at a specified position in the current <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
+            Gets the <see cref="T:System.Char"/> at a specified Position in the current <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
             </summary>
             <param name="index">The offset into the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/></param>
-            <returns>The <see cref="T:System.Char"/> at a specified position.</returns>
+            <returns>The <see cref="T:System.Char"/> at a specified Position.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
             <paramref name="index"/> is greater than or equal to <see cref="P:Microsoft.Extensions.Primitives.StringSegment.Length"/> or less than zero.
             </exception>
@@ -234,9 +234,9 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.AsSpan(System.Int32)">
             <summary>
             Gets a <see cref="T:System.ReadOnlySpan`1"/> from the current <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> that starts
-            at the position specified by <paramref name="start"/>, and has the remaining length.
+            at the Position specified by <paramref name="start"/>, and has the remaining length.
             </summary>
-            <param name="start">The zero-based starting character position in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
+            <param name="start">The zero-based starting character Position in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
             <returns>A <see cref="T:System.ReadOnlySpan`1"/> with the remaining chars that begins at <paramref name="start"/> in
             this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
@@ -246,9 +246,9 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.AsSpan(System.Int32,System.Int32)">
             <summary>
             Gets a <see cref="T:System.ReadOnlySpan`1"/> from the current <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> that starts
-            at the position specified by <paramref name="start"/>, and has the specified <paramref name="length"/>.
+            at the Position specified by <paramref name="start"/>, and has the specified <paramref name="length"/>.
             </summary>
-            <param name="start">The zero-based starting character position in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
+            <param name="start">The zero-based starting character Position in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
             <param name="length">The number of characters in the span.</param>
             <returns>A <see cref="T:System.ReadOnlySpan`1"/> with <paramref name="length"/> that begins at
             <paramref name="start"/> in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</returns>
@@ -266,7 +266,7 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.Compare(Microsoft.Extensions.Primitives.StringSegment,Microsoft.Extensions.Primitives.StringSegment,System.StringComparison)">
             <summary>
             Compares substrings of two specified <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> objects using the specified rules,
-            and returns an integer that indicates their relative position in the sort order.
+            and returns an integer that indicates their relative Position in the sort order.
             </summary>
             <param name="a">The first <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> to compare.</param>
             <param name="b">The second <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> to compare.</param>
@@ -391,9 +391,9 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.Substring(System.Int32)">
             <summary>
             Retrieves a substring from this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
-            The substring starts at the position specified by <paramref name="offset"/> and has the remaining length.
+            The substring starts at the Position specified by <paramref name="offset"/> and has the remaining length.
             </summary>
-            <param name="offset">The zero-based starting character position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
+            <param name="offset">The zero-based starting character Position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
             <returns>A <see cref="T:System.String"/> that is equivalent to the substring of remaining length that begins at
             <paramref name="offset"/> in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/></returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
@@ -403,9 +403,9 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.Substring(System.Int32,System.Int32)">
             <summary>
             Retrieves a substring from this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
-            The substring starts at the position specified by <paramref name="offset"/> and has the specified <paramref name="length"/>.
+            The substring starts at the Position specified by <paramref name="offset"/> and has the specified <paramref name="length"/>.
             </summary>
-            <param name="offset">The zero-based starting character position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
+            <param name="offset">The zero-based starting character Position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
             <param name="length">The number of characters in the substring.</param>
             <returns>A <see cref="T:System.String"/> that is equivalent to the substring of <paramref name="length"/> that begins at
             <paramref name="offset"/> in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/></returns>
@@ -417,9 +417,9 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.Subsegment(System.Int32)">
             <summary>
             Retrieves a <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> that represents a substring from this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
-            The <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> starts at the position specified by <paramref name="offset"/>.
+            The <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> starts at the Position specified by <paramref name="offset"/>.
             </summary>
-            <param name="offset">The zero-based starting character position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
+            <param name="offset">The zero-based starting character Position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
             <returns>A <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> that begins at <paramref name="offset"/> in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>
             whose length is the remainder.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
@@ -429,9 +429,9 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.Subsegment(System.Int32,System.Int32)">
             <summary>
             Retrieves a <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> that represents a substring from this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
-            The <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> starts at the position specified by <paramref name="offset"/> and has the specified <paramref name="length"/>.
+            The <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> starts at the Position specified by <paramref name="offset"/> and has the specified <paramref name="length"/>.
             </summary>
-            <param name="offset">The zero-based starting character position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
+            <param name="offset">The zero-based starting character Position of a substring in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.</param>
             <param name="length">The number of characters in the substring.</param>
             <returns>A <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> that is equivalent to the substring of <paramref name="length"/> that begins at <paramref name="offset"/> in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/></returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
@@ -445,9 +445,9 @@
             The search starts at <paramref name="start"/> and examines a specified number of <paramref name="count"/> character positions.
             </summary>
             <param name="c">The Unicode character to seek.</param>
-            <param name="start">The zero-based index position at which the search starts. </param>
+            <param name="start">The zero-based index Position at which the search starts. </param>
             <param name="count">The number of characters to examine.</param>
-            <returns>The zero-based index position of <paramref name="c"/> from the beginning of the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> if that character is found, or -1 if it is not.</returns>
+            <returns>The zero-based index Position of <paramref name="c"/> from the beginning of the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> if that character is found, or -1 if it is not.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
             <paramref name="start"/> or <paramref name="count"/> is less than zero, or <paramref name="start"/> + <paramref name="count"/> is
             greater than <see cref="P:Microsoft.Extensions.Primitives.StringSegment.Length"/>.
@@ -459,8 +459,8 @@
             The search starts at <paramref name="start"/>.
             </summary>
             <param name="c">The Unicode character to seek.</param>
-            <param name="start">The zero-based index position at which the search starts. </param>
-            <returns>The zero-based index position of <paramref name="c"/> from the beginning of the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> if that character is found, or -1 if it is not.</returns>
+            <param name="start">The zero-based index Position at which the search starts. </param>
+            <returns>The zero-based index Position of <paramref name="c"/> from the beginning of the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> if that character is found, or -1 if it is not.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
             <paramref name="start"/> is greater than or equal to <see cref="P:Microsoft.Extensions.Primitives.StringSegment.Length"/> or less than zero.
             </exception>
@@ -470,18 +470,18 @@
             Gets the zero-based index of the first occurrence of the character <paramref name="c"/> in this <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/>.
             </summary>
             <param name="c">The Unicode character to seek.</param>
-            <returns>The zero-based index position of <paramref name="c"/> from the beginning of the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> if that character is found, or -1 if it is not.</returns>
+            <returns>The zero-based index Position of <paramref name="c"/> from the beginning of the <see cref="T:Microsoft.Extensions.Primitives.StringSegment"/> if that character is found, or -1 if it is not.</returns>
         </member>
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.IndexOfAny(System.Char[],System.Int32,System.Int32)">
             <summary>
             Reports the zero-based index of the first occurrence in this instance of any character in a specified array
-            of Unicode characters. The search starts at a specified character position and examines a specified number
+            of Unicode characters. The search starts at a specified character Position and examines a specified number
             of character positions.
             </summary>
             <param name="anyOf">A Unicode character array containing one or more characters to seek.</param>
-            <param name="startIndex">The search starting position.</param>
+            <param name="startIndex">The search starting Position.</param>
             <param name="count">The number of character positions to examine.</param>
-            <returns>The zero-based index position of the first occurrence in this instance where any character in <paramref name="anyOf"/>
+            <returns>The zero-based index Position of the first occurrence in this instance where any character in <paramref name="anyOf"/>
             was found; -1 if no character in <paramref name="anyOf"/> was found.</returns>
             <exception cref="T:System.ArgumentNullException">
             <paramref name="anyOf"/> is <see langword="null" />.
@@ -494,11 +494,11 @@
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.IndexOfAny(System.Char[],System.Int32)">
             <summary>
             Reports the zero-based index of the first occurrence in this instance of any character in a specified array
-            of Unicode characters. The search starts at a specified character position.
+            of Unicode characters. The search starts at a specified character Position.
             </summary>
             <param name="anyOf">A Unicode character array containing one or more characters to seek.</param>
-            <param name="startIndex">The search starting position.</param>
-            <returns>The zero-based index position of the first occurrence in this instance where any character in <paramref name="anyOf"/>
+            <param name="startIndex">The search starting Position.</param>
+            <returns>The zero-based index Position of the first occurrence in this instance where any character in <paramref name="anyOf"/>
             was found; -1 if no character in <paramref name="anyOf"/> was found.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">
             <paramref name="startIndex"/> is greater than or equal to <see cref="P:Microsoft.Extensions.Primitives.StringSegment.Length"/> or less than zero.
@@ -510,15 +510,15 @@
             of Unicode characters.
             </summary>
             <param name="anyOf">A Unicode character array containing one or more characters to seek.</param>
-            <returns>The zero-based index position of the first occurrence in this instance where any character in <paramref name="anyOf"/>
+            <returns>The zero-based index Position of the first occurrence in this instance where any character in <paramref name="anyOf"/>
             was found; -1 if no character in <paramref name="anyOf"/> was found.</returns>
         </member>
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.LastIndexOf(System.Char)">
             <summary>
-            Reports the zero-based index position of the last occurrence of a specified Unicode character within this instance.
+            Reports the zero-based index Position of the last occurrence of a specified Unicode character within this instance.
             </summary>
             <param name="value">The Unicode character to seek.</param>
-            <returns>The zero-based index position of value if that character is found, or -1 if it is not.</returns>
+            <returns>The zero-based index Position of value if that character is found, or -1 if it is not.</returns>
         </member>
         <member name="M:Microsoft.Extensions.Primitives.StringSegment.Trim">
             <summary>
@@ -996,7 +996,7 @@
         </member>
         <member name="P:Microsoft.Extensions.Primitives.StringValues.Enumerator.Current">
             <summary>
-            Gets the element at the current position of the enumerator.
+            Gets the element at the current Position of the enumerator.
             </summary>
         </member>
         <member name="M:Microsoft.Extensions.Primitives.StringValues.Enumerator.Dispose">
@@ -1046,7 +1046,7 @@
             <see cref="F:System.Text.ValueStringBuilder._pos"/> whichever is greater.
             </summary>
             <param name="additionalCapacityBeyondPos">
-            Number of chars requested beyond current position.
+            Number of chars requested beyond current Position.
             </param>
         </member>
         <member name="P:System.SR.Argument_InvalidOffsetLength">

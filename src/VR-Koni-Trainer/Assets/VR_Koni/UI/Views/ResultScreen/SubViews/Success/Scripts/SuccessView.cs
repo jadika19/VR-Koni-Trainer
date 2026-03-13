@@ -1,8 +1,9 @@
 using System.Linq;
 using UnityEngine.UIElements;
 using VR_Koni;
-using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Base;
 using VR_Koni.UserData;
+using Surgery = VR_Koni.Domain.Surgery;
 
 public class SuccessView : IUIView
 {
@@ -44,7 +45,7 @@ public class SuccessView : IUIView
             Surgery s = DataManager.Instance.CurrentUser.Surgeries.Last();
 
             LLETZScoreLabel.text = s.LLETZ.ToString();
-            maximumDepthLabel.text = s.MaxDepthInMM.ToString("F1") + " mm";
+            maximumDepthLabel.text = s.MaxDepthInMm.ToString("F1") + " mm";
             contactTimeLabel.text = s.ContactTimeInSeconds.ToString("F2") + " s";
         }
     }

@@ -40,10 +40,10 @@ namespace VR_Koni.OnBoarding
         [SerializeField, Tooltip("The time within the frame that the curve will be updated. If this Bezier Curve is attached to a transform that is updating before render, then enabling updates in Before Render will keep the line connected without delay.")]
         UpdateType m_UpdateTrackingType = UpdateType.Update;
 
-        [SerializeField, Tooltip("The transform that determines the position, handle rotation, and handle scale of the start point of the bezier curve.")]
+        [SerializeField, Tooltip("The transform that determines the Position, handle Rotation, and handle scale of the start point of the bezier curve.")]
         Transform m_StartPoint;
 
-        [SerializeField, Tooltip("The transform that determines the position, handle rotation, and handle scale of the end point of the bezier curve.")]
+        [SerializeField, Tooltip("The transform that determines the Position, handle Rotation, and handle scale of the end point of the bezier curve.")]
         Transform m_EndPoint;
 
         [SerializeField, Tooltip("Controls the scale factor of the curve's start bezier handle.")]

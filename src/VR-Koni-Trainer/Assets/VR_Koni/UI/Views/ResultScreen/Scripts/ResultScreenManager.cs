@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni;
 using VR_Koni.Audio;
-using VR_Koni.UI.Common.Scripts.Helper;
+using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.MainMenu.Scripts;
 
 public class ResultScreenManager : UIManager

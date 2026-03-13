@@ -10,13 +10,13 @@ namespace VR_Koni.Magnifier
         [SerializeField] private Camera colposcopeCamera;
 
         [Header("Positional Hysteresis")]
-        [Tooltip("How fast the virtual anchor follows the head position.")]
+        [Tooltip("How fast the virtual anchor follows the head Position.")]
         [SerializeField] private float positionDragSpeed = 2.0f; 
         [Tooltip("Meters: Distance required to break the connection.")]
         [SerializeField] private float breakDistance = 0.1f; 
 
         [Header("Rotational Hysteresis")]
-        [Tooltip("How fast the virtual anchor follows the head rotation.")]
+        [Tooltip("How fast the virtual anchor follows the head Rotation.")]
         [SerializeField] private float rotationDragSpeed = 2.0f;
         [Tooltip("Degrees: Angle difference required to break the connection.")]
         [SerializeField] private float breakAngle = 15.0f;

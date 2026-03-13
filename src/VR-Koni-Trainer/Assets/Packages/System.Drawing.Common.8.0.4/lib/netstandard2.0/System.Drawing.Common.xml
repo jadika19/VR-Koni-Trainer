@@ -882,7 +882,7 @@
     </member>
     <member name="M:System.Drawing.CharacterRange.#ctor(System.Int32,System.Int32)">
       <summary>Initializes a new instance of the <see cref="T:System.Drawing.CharacterRange" /> structure, specifying a range of character positions within a string.</summary>
-      <param name="First">The position of the first character in the range. For example, if <paramref name="First" /> is set to 0, the first position of the range is position 0 in the string.</param>
+      <param name="First">The Position of the first character in the range. For example, if <paramref name="First" /> is set to 0, the first Position of the range is Position 0 in the string.</param>
       <param name="Length">The number of positions in the range.</param>
     </member>
     <member name="M:System.Drawing.CharacterRange.Equals(System.Drawing.CharacterRange)">
@@ -916,8 +916,8 @@
         <see langword="true" /> to indicate the either the <see cref="P:System.Drawing.CharacterRange.First" /> or <see cref="P:System.Drawing.CharacterRange.Length" /> values of the two <see cref="T:System.Drawing.CharacterRange" /> objects differ; otherwise, <see langword="false" />.</returns>
     </member>
     <member name="P:System.Drawing.CharacterRange.First">
-      <summary>Gets or sets the position in the string of the first character of this <see cref="T:System.Drawing.CharacterRange" />.</summary>
-      <returns>The first position of this <see cref="T:System.Drawing.CharacterRange" />.</returns>
+      <summary>Gets or sets the Position in the string of the first character of this <see cref="T:System.Drawing.CharacterRange" />.</summary>
+      <returns>The first Position of this <see cref="T:System.Drawing.CharacterRange" />.</returns>
     </member>
     <member name="P:System.Drawing.CharacterRange.Length">
       <summary>Gets or sets the number of positions in this <see cref="T:System.Drawing.CharacterRange" />.</summary>
@@ -1082,7 +1082,7 @@
     </member>
     <member name="P:System.Drawing.Drawing2D.Blend.Factors">
       <summary>Gets or sets an array of blend factors for the gradient.</summary>
-      <returns>An array of blend factors that specify the percentages of the starting color and the ending color to be used at the corresponding position.</returns>
+      <returns>An array of blend factors that specify the percentages of the starting color and the ending color to be used at the corresponding Position.</returns>
     </member>
     <member name="P:System.Drawing.Drawing2D.Blend.Positions">
       <summary>Gets or sets an array of blend positions for the gradient.</summary>
@@ -2200,13 +2200,13 @@
       <summary>Resets the <see cref="P:System.Drawing.Drawing2D.LinearGradientBrush.Transform" /> property to identity.</summary>
     </member>
     <member name="M:System.Drawing.Drawing2D.LinearGradientBrush.RotateTransform(System.Single)">
-      <summary>Rotates the local geometric transform by the specified amount. This method prepends the rotation to the transform.</summary>
-      <param name="angle">The angle of rotation.</param>
+      <summary>Rotates the local geometric transform by the specified amount. This method prepends the Rotation to the transform.</summary>
+      <param name="angle">The angle of Rotation.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.LinearGradientBrush.RotateTransform(System.Single,System.Drawing.Drawing2D.MatrixOrder)">
       <summary>Rotates the local geometric transform by the specified amount in the specified order.</summary>
-      <param name="angle">The angle of rotation.</param>
-      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies whether to append or prepend the rotation matrix.</param>
+      <param name="angle">The angle of Rotation.</param>
+      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies whether to append or prepend the Rotation matrix.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.LinearGradientBrush.ScaleTransform(System.Single,System.Single)">
       <summary>Scales the local geometric transform by the specified amounts. This method prepends the scaling matrix to the transform.</summary>
@@ -2406,24 +2406,24 @@
       <summary>Resets this <see cref="T:System.Drawing.Drawing2D.Matrix" /> to have the elements of the identity matrix.</summary>
     </member>
     <member name="M:System.Drawing.Drawing2D.Matrix.Rotate(System.Single)">
-      <summary>Prepend to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> a clockwise rotation, around the origin and by the specified angle.</summary>
-      <param name="angle">The angle of the rotation, in degrees.</param>
+      <summary>Prepend to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> a clockwise Rotation, around the origin and by the specified angle.</summary>
+      <param name="angle">The angle of the Rotation, in degrees.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.Matrix.Rotate(System.Single,System.Drawing.Drawing2D.MatrixOrder)">
-      <summary>Applies a clockwise rotation of an amount specified in the <paramref name="angle" /> parameter, around the origin (zero x and y coordinates) for this <see cref="T:System.Drawing.Drawing2D.Matrix" />.</summary>
-      <param name="angle">The angle (extent) of the rotation, in degrees.</param>
-      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies the order (append or prepend) in which the rotation is applied to this <see cref="T:System.Drawing.Drawing2D.Matrix" />.</param>
+      <summary>Applies a clockwise Rotation of an amount specified in the <paramref name="angle" /> parameter, around the origin (zero x and y coordinates) for this <see cref="T:System.Drawing.Drawing2D.Matrix" />.</summary>
+      <param name="angle">The angle (extent) of the Rotation, in degrees.</param>
+      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies the order (append or prepend) in which the Rotation is applied to this <see cref="T:System.Drawing.Drawing2D.Matrix" />.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.Matrix.RotateAt(System.Single,System.Drawing.PointF)">
-      <summary>Applies a clockwise rotation to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> around the point specified in the <paramref name="point" /> parameter, and by prepending the rotation.</summary>
-      <param name="angle">The angle (extent) of the rotation, in degrees.</param>
-      <param name="point">A <see cref="T:System.Drawing.PointF" /> that represents the center of the rotation.</param>
+      <summary>Applies a clockwise Rotation to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> around the point specified in the <paramref name="point" /> parameter, and by prepending the Rotation.</summary>
+      <param name="angle">The angle (extent) of the Rotation, in degrees.</param>
+      <param name="point">A <see cref="T:System.Drawing.PointF" /> that represents the center of the Rotation.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.Matrix.RotateAt(System.Single,System.Drawing.PointF,System.Drawing.Drawing2D.MatrixOrder)">
-      <summary>Applies a clockwise rotation about the specified point to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> in the specified order.</summary>
-      <param name="angle">The angle of the rotation, in degrees.</param>
-      <param name="point">A <see cref="T:System.Drawing.PointF" /> that represents the center of the rotation.</param>
-      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies the order (append or prepend) in which the rotation is applied.</param>
+      <summary>Applies a clockwise Rotation about the specified point to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> in the specified order.</summary>
+      <param name="angle">The angle of the Rotation, in degrees.</param>
+      <param name="point">A <see cref="T:System.Drawing.PointF" /> that represents the center of the Rotation.</param>
+      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies the order (append or prepend) in which the Rotation is applied.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.Matrix.Scale(System.Single,System.Single)">
       <summary>Applies the specified scale vector to this <see cref="T:System.Drawing.Drawing2D.Matrix" /> by prepending the scale vector.</summary>
@@ -2566,13 +2566,13 @@
       <summary>Resets the <see cref="P:System.Drawing.Drawing2D.PathGradientBrush.Transform" /> property to identity.</summary>
     </member>
     <member name="M:System.Drawing.Drawing2D.PathGradientBrush.RotateTransform(System.Single)">
-      <summary>Rotates the local geometric transform by the specified amount. This method prepends the rotation to the transform.</summary>
-      <param name="angle">The angle (extent) of rotation.</param>
+      <summary>Rotates the local geometric transform by the specified amount. This method prepends the Rotation to the transform.</summary>
+      <param name="angle">The angle (extent) of Rotation.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.PathGradientBrush.RotateTransform(System.Single,System.Drawing.Drawing2D.MatrixOrder)">
       <summary>Rotates the local geometric transform by the specified amount in the specified order.</summary>
-      <param name="angle">The angle (extent) of rotation.</param>
-      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies whether to append or prepend the rotation matrix.</param>
+      <param name="angle">The angle (extent) of Rotation.</param>
+      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies whether to append or prepend the Rotation matrix.</param>
     </member>
     <member name="M:System.Drawing.Drawing2D.PathGradientBrush.ScaleTransform(System.Single,System.Single)">
       <summary>Scales the local geometric transform by the specified amounts. This method prepends the scaling matrix to the transform.</summary>
@@ -5652,13 +5652,13 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
         <see cref="T:System.Drawing.Drawing2D.GraphicsState" /> that represents the state to which to restore this <see cref="T:System.Drawing.Graphics" />.</param>
     </member>
     <member name="M:System.Drawing.Graphics.RotateTransform(System.Single)">
-      <summary>Applies the specified rotation to the transformation matrix of this <see cref="T:System.Drawing.Graphics" />.</summary>
-      <param name="angle">Angle of rotation in degrees.</param>
+      <summary>Applies the specified Rotation to the transformation matrix of this <see cref="T:System.Drawing.Graphics" />.</summary>
+      <param name="angle">Angle of Rotation in degrees.</param>
     </member>
     <member name="M:System.Drawing.Graphics.RotateTransform(System.Single,System.Drawing.Drawing2D.MatrixOrder)">
-      <summary>Applies the specified rotation to the transformation matrix of this <see cref="T:System.Drawing.Graphics" /> in the specified order.</summary>
-      <param name="angle">Angle of rotation in degrees.</param>
-      <param name="order">Member of the <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> enumeration that specifies whether the rotation is appended or prepended to the matrix transformation.</param>
+      <summary>Applies the specified Rotation to the transformation matrix of this <see cref="T:System.Drawing.Graphics" /> in the specified order.</summary>
+      <param name="angle">Angle of Rotation in degrees.</param>
+      <param name="order">Member of the <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> enumeration that specifies whether the Rotation is appended or prepended to the matrix transformation.</param>
     </member>
     <member name="M:System.Drawing.Graphics.Save">
       <summary>Saves the current state of this <see cref="T:System.Drawing.Graphics" /> and identifies the saved state with a <see cref="T:System.Drawing.Drawing2D.GraphicsState" />.</summary>
@@ -6163,9 +6163,9 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <returns>The number of frames in the specified dimension.</returns>
     </member>
     <member name="M:System.Drawing.Image.GetPixelFormatSize(System.Drawing.Imaging.PixelFormat)">
-      <summary>Returns the color depth, in number of bits per pixel, of the specified pixel format.</summary>
+      <summary>Returns the color Depth, in number of bits per pixel, of the specified pixel format.</summary>
       <param name="pixfmt">The <see cref="T:System.Drawing.Imaging.PixelFormat" /> member that specifies the format for which to find the size.</param>
-      <returns>The color depth of the specified pixel format.</returns>
+      <returns>The color Depth of the specified pixel format.</returns>
     </member>
     <member name="M:System.Drawing.Image.GetPropertyItem(System.Int32)">
       <summary>Gets the specified property item from this <see cref="T:System.Drawing.Image" />.</summary>
@@ -6212,7 +6212,7 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
     </member>
     <member name="M:System.Drawing.Image.RotateFlip(System.Drawing.RotateFlipType)">
       <summary>Rotates, flips, or rotates and flips the <see cref="T:System.Drawing.Image" />.</summary>
-      <param name="rotateFlipType">A <see cref="T:System.Drawing.RotateFlipType" /> member that specifies the type of rotation and flip to apply to the image.</param>
+      <param name="rotateFlipType">A <see cref="T:System.Drawing.RotateFlipType" /> member that specifies the type of Rotation and flip to apply to the image.</param>
     </member>
     <member name="M:System.Drawing.Image.Save(System.IO.Stream,System.Drawing.Imaging.ImageCodecInfo,System.Drawing.Imaging.EncoderParameters)">
       <summary>Saves this image to the specified stream, with the specified encoder and image encoder parameters.</summary>
@@ -7522,7 +7522,7 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <summary>An <see cref="T:System.Drawing.Imaging.Encoder" /> object that is initialized with the globally unique identifier for the chrominance table parameter category.</summary>
     </member>
     <member name="F:System.Drawing.Imaging.Encoder.ColorDepth">
-      <summary>An <see cref="T:System.Drawing.Imaging.Encoder" /> object that is initialized with the globally unique identifier for the color depth parameter category.</summary>
+      <summary>An <see cref="T:System.Drawing.Imaging.Encoder" /> object that is initialized with the globally unique identifier for the color Depth parameter category.</summary>
     </member>
     <member name="F:System.Drawing.Imaging.Encoder.ColorSpace">
       <summary>Represents an encoder that's initialized with the globally unique identifier for the color space category.</summary>
@@ -8568,7 +8568,7 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <param name="data">An array of bytes that contains the record data.</param>
     </member>
     <member name="T:System.Drawing.Imaging.MetafileFrameUnit">
-      <summary>Specifies the unit of measurement for the rectangle used to size and position a metafile. This is specified during the creation of the <see cref="T:System.Drawing.Imaging.Metafile" /> object.</summary>
+      <summary>Specifies the unit of measurement for the rectangle used to size and Position a metafile. This is specified during the creation of the <see cref="T:System.Drawing.Imaging.Metafile" /> object.</summary>
     </member>
     <member name="F:System.Drawing.Imaging.MetafileFrameUnit.Document">
       <summary>The unit of measurement is 1/300 of an inch.</summary>
@@ -8745,7 +8745,7 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <summary>The pixel data contains alpha values that are not premultiplied.</summary>
     </member>
     <member name="F:System.Drawing.Imaging.PixelFormat.Canonical">
-      <summary>The default pixel format of 32 bits per pixel. The format specifies 24-bit color depth and an 8-bit alpha channel.</summary>
+      <summary>The default pixel format of 32 bits per pixel. The format specifies 24-bit color Depth and an 8-bit alpha channel.</summary>
     </member>
     <member name="F:System.Drawing.Imaging.PixelFormat.DontCare">
       <summary>No pixel format is specified.</summary>
@@ -8941,13 +8941,13 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <summary>Resets the geometric transformation matrix for this <see cref="T:System.Drawing.Pen" /> to identity.</summary>
     </member>
     <member name="M:System.Drawing.Pen.RotateTransform(System.Single)">
-      <summary>Rotates the local geometric transformation by the specified angle. This method prepends the rotation to the transformation.</summary>
-      <param name="angle">The angle of rotation.</param>
+      <summary>Rotates the local geometric transformation by the specified angle. This method prepends the Rotation to the transformation.</summary>
+      <param name="angle">The angle of Rotation.</param>
     </member>
     <member name="M:System.Drawing.Pen.RotateTransform(System.Single,System.Drawing.Drawing2D.MatrixOrder)">
       <summary>Rotates the local geometric transformation by the specified angle in the specified order.</summary>
-      <param name="angle">The angle of rotation.</param>
-      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies whether to append or prepend the rotation matrix.</param>
+      <param name="angle">The angle of Rotation.</param>
+      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> that specifies whether to append or prepend the Rotation matrix.</param>
     </member>
     <member name="M:System.Drawing.Pen.ScaleTransform(System.Single,System.Single)">
       <summary>Scales the local geometric transformation by the specified factors. This method prepends the scaling matrix to the transformation.</summary>
@@ -10498,7 +10498,7 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <returns>The document name to display while printing the document. The default is "document".</returns>
     </member>
     <member name="P:System.Drawing.Printing.PrintDocument.OriginAtMargins">
-      <summary>Gets or sets a value indicating whether the position of a graphics object associated with a page is located just inside the user-specified margins or at the top-left corner of the printable area of the page.</summary>
+      <summary>Gets or sets a value indicating whether the Position of a graphics object associated with a page is located just inside the user-specified margins or at the top-left corner of the printable area of the page.</summary>
       <returns>
         <see langword="true" /> if the graphics origin starts at the page margins; <see langword="false" /> if the graphics origin is at the top-left corner of the printable page. The default is <see langword="false" />.</returns>
     </member>
@@ -11461,52 +11461,52 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <summary>Specifies how much an image is rotated and the axis used to flip the image.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate180FlipNone">
-      <summary>Specifies a 180-degree clockwise rotation without flipping.</summary>
+      <summary>Specifies a 180-degree clockwise Rotation without flipping.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate180FlipX">
-      <summary>Specifies a 180-degree clockwise rotation followed by a horizontal flip.</summary>
+      <summary>Specifies a 180-degree clockwise Rotation followed by a horizontal flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate180FlipXY">
-      <summary>Specifies a 180-degree clockwise rotation followed by a horizontal and vertical flip.</summary>
+      <summary>Specifies a 180-degree clockwise Rotation followed by a horizontal and vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate180FlipY">
-      <summary>Specifies a 180-degree clockwise rotation followed by a vertical flip.</summary>
+      <summary>Specifies a 180-degree clockwise Rotation followed by a vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate270FlipNone">
-      <summary>Specifies a 270-degree clockwise rotation without flipping.</summary>
+      <summary>Specifies a 270-degree clockwise Rotation without flipping.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate270FlipX">
-      <summary>Specifies a 270-degree clockwise rotation followed by a horizontal flip.</summary>
+      <summary>Specifies a 270-degree clockwise Rotation followed by a horizontal flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate270FlipXY">
-      <summary>Specifies a 270-degree clockwise rotation followed by a horizontal and vertical flip.</summary>
+      <summary>Specifies a 270-degree clockwise Rotation followed by a horizontal and vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate270FlipY">
-      <summary>Specifies a 270-degree clockwise rotation followed by a vertical flip.</summary>
+      <summary>Specifies a 270-degree clockwise Rotation followed by a vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate90FlipNone">
-      <summary>Specifies a 90-degree clockwise rotation without flipping.</summary>
+      <summary>Specifies a 90-degree clockwise Rotation without flipping.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate90FlipX">
-      <summary>Specifies a 90-degree clockwise rotation followed by a horizontal flip.</summary>
+      <summary>Specifies a 90-degree clockwise Rotation followed by a horizontal flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate90FlipXY">
-      <summary>Specifies a 90-degree clockwise rotation followed by a horizontal and vertical flip.</summary>
+      <summary>Specifies a 90-degree clockwise Rotation followed by a horizontal and vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.Rotate90FlipY">
-      <summary>Specifies a 90-degree clockwise rotation followed by a vertical flip.</summary>
+      <summary>Specifies a 90-degree clockwise Rotation followed by a vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.RotateNoneFlipNone">
-      <summary>Specifies no clockwise rotation and no flipping.</summary>
+      <summary>Specifies no clockwise Rotation and no flipping.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.RotateNoneFlipX">
-      <summary>Specifies no clockwise rotation followed by a horizontal flip.</summary>
+      <summary>Specifies no clockwise Rotation followed by a horizontal flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.RotateNoneFlipXY">
-      <summary>Specifies no clockwise rotation followed by a horizontal and vertical flip.</summary>
+      <summary>Specifies no clockwise Rotation followed by a horizontal and vertical flip.</summary>
     </member>
     <member name="F:System.Drawing.RotateFlipType.RotateNoneFlipY">
-      <summary>Specifies no clockwise rotation followed by a vertical flip.</summary>
+      <summary>Specifies no clockwise Rotation followed by a vertical flip.</summary>
     </member>
     <member name="T:System.Drawing.SolidBrush">
       <summary>Defines a brush of a single color. Brushes are used to fill graphics shapes, such as rectangles, ellipses, pies, polygons, and paths. This class cannot be inherited.</summary>
@@ -11831,10 +11831,10 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <summary>Specifies that text is aligned in the center of the layout rectangle.</summary>
     </member>
     <member name="F:System.Drawing.StringAlignment.Far">
-      <summary>Specifies that text is aligned far from the origin position of the layout rectangle. In a left-to-right layout, the far position is right. In a right-to-left layout, the far position is left.</summary>
+      <summary>Specifies that text is aligned far from the origin Position of the layout rectangle. In a left-to-right layout, the far Position is right. In a right-to-left layout, the far Position is left.</summary>
     </member>
     <member name="F:System.Drawing.StringAlignment.Near">
-      <summary>Specifies the text be aligned near the layout. In a left-to-right layout, the near position is left. In a right-to-left layout, the near position is right.</summary>
+      <summary>Specifies the text be aligned near the layout. In a left-to-right layout, the near Position is left. In a right-to-left layout, the near Position is right.</summary>
     </member>
     <member name="T:System.Drawing.StringDigitSubstitute">
       <summary>The <see cref="T:System.Drawing.StringDigitSubstitute" /> enumeration specifies how to substitute digits in a string according to a user's locale or language.</summary>
@@ -12545,13 +12545,13 @@ The <see cref="T:System.Drawing.Graphics" /> object has a transform applied othe
       <summary>Resets the <see langword="Transform" /> property of this <see cref="T:System.Drawing.TextureBrush" /> object to identity.</summary>
     </member>
     <member name="M:System.Drawing.TextureBrush.RotateTransform(System.Single)">
-      <summary>Rotates the local geometric transformation of this <see cref="T:System.Drawing.TextureBrush" /> object by the specified amount. This method prepends the rotation to the transformation.</summary>
-      <param name="angle">The angle of rotation.</param>
+      <summary>Rotates the local geometric transformation of this <see cref="T:System.Drawing.TextureBrush" /> object by the specified amount. This method prepends the Rotation to the transformation.</summary>
+      <param name="angle">The angle of Rotation.</param>
     </member>
     <member name="M:System.Drawing.TextureBrush.RotateTransform(System.Single,System.Drawing.Drawing2D.MatrixOrder)">
       <summary>Rotates the local geometric transformation of this <see cref="T:System.Drawing.TextureBrush" /> object by the specified amount in the specified order.</summary>
-      <param name="angle">The angle of rotation.</param>
-      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> enumeration that specifies whether to append or prepend the rotation matrix.</param>
+      <param name="angle">The angle of Rotation.</param>
+      <param name="order">A <see cref="T:System.Drawing.Drawing2D.MatrixOrder" /> enumeration that specifies whether to append or prepend the Rotation matrix.</param>
     </member>
     <member name="M:System.Drawing.TextureBrush.ScaleTransform(System.Single,System.Single)">
       <summary>Scales the local geometric transformation of this <see cref="T:System.Drawing.TextureBrush" /> object by the specified amounts. This method prepends the scaling matrix to the transformation.</summary>

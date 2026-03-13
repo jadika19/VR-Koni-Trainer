@@ -6,7 +6,6 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
-using VR_Koni.UI.Common.Scripts.Helper;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
@@ -15,6 +14,9 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
+using VR_Koni.Domain;
+using VR_Koni.UI.Base;
+using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts

@@ -162,7 +162,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void DrawAABBGizmo()
         {
-            // Transform the AABB to world space with rotation and position
+            // Transform the AABB to world space with Rotation and Position
             SDFShapes.AABB AABB = shape.getAABB().Transform(transform.rotation, transform.position);
             
             // Calculate center and size for the gizmo
