@@ -50,8 +50,6 @@ namespace VR_Koni.QuickOutline.Editor
                 UnityEditor.SceneManagement.EditorSceneManager.CloseScene(openScene, true);
             }
 
-            UnityEditor.SceneManagement.EditorSceneManager.CloseScene(tempScene, true);
-
             // Also scan all prefabs that have Outline components
             var prefabGuids = AssetDatabase.FindAssets("t: Prefab");
             foreach (var guid in prefabGuids)
