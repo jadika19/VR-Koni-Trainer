@@ -154,7 +154,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
                 patientList.Add(card);
 
-                if (patient.ID == DataManager.Instance.selectedPatient.ID)
+                if (patient.ID == DataManager.Instance.SelectedPatient.ID)
                 {
                     selectedCard = card;
                 }
@@ -162,7 +162,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
             
             if (patients.Count > 0)
-                SelectPatient(DataManager.Instance.selectedPatient, selectedCard);
+                SelectPatient(DataManager.Instance.SelectedPatient, selectedCard);
             
         }
         
@@ -200,24 +200,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
             difficultyLabel.ClearClassList();
             difficultyLabel.AddToClassList("difficulty-label");
-
-            switch (patient.Difficulty)
-            {
-                case PatientDifficulty.Easy:
-                    difficultyLabel.text = difficultyEasy.GetLocalizedString();
-                    difficultyLabel.AddToClassList("difficulty-easy");
-                    break;
-
-                case PatientDifficulty.Medium:
-                    difficultyLabel.text = difficultyMedium.GetLocalizedString();
-                    difficultyLabel.AddToClassList("difficulty-medium");
-                    break;
-
-                case PatientDifficulty.Difficult:
-                    difficultyLabel.text = difficultyDifficult.GetLocalizedString();
-                    difficultyLabel.AddToClassList("difficulty-high");
-                    break;
-            }
         }
         
         private void AddDescriptionBlock(string title, string content)

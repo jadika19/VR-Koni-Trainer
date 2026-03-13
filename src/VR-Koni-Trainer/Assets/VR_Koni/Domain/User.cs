@@ -12,11 +12,7 @@ namespace VR_Koni.Domain
         public string          Username    { get; private set; }
         public List<Surgery>   Surgeries { get; set; } = new();
         public UserPreferences Preferences { get; set; }
-
-        public const string SQL_POST_QUERY = @"
-            INSERT INTO user (username, password, privilege)
-            VALUES (@username, @password, @privilege);";
-
+        
         public User(string username, UserPrivileges privilege, UserPreferences preferences = null)
         {
             Username    = username;

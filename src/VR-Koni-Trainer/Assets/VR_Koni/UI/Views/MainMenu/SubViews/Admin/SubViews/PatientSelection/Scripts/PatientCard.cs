@@ -35,21 +35,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             difficultyDot.RemoveFromClassList("difficulty-easy");
             difficultyDot.RemoveFromClassList("difficulty-medium");
             difficultyDot.RemoveFromClassList("difficulty-high");
-
-            switch (patient.Difficulty)
-            {
-                case PatientDifficulty.Easy:
-                    difficultyDot.AddToClassList("difficulty-easy");
-                    break;
-
-                case PatientDifficulty.Medium:
-                    difficultyDot.AddToClassList("difficulty-medium");
-                    break;
-
-                case PatientDifficulty.Difficult:
-                    difficultyDot.AddToClassList("difficulty-high");
-                    break;
-            }
+            
         }
     }
 }

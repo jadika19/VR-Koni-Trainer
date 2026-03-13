@@ -28,7 +28,7 @@ The architecture design is documented in `koni-restructure.md`. This document is
 | **1 — Data Layer**        | DataManager → Facade + 5 Repositories                              | Yes — repositories registered | Yes               |
 | **2 — Services**          | ISessionService, INavigationService, IPatientSelectionService      | Yes — services registered     | Yes               |
 | **3a — Authentication**   | LoginPresenter, RegisterPresenter, AuthenticationScope             | Yes                           | Yes               |
-| **3b — MainMenu**         | MainMenuTabController, sub-feature presenters, WaitingRoomScope    | Yes                           | Yes               |
+| **3b — MainMenu**         | MainMenuTabController, sub-feature presenters, ConsultationRoomScope    | Yes                           | Yes               |
 | **3d — PatientSelection** | PatientSelectionPresenter, ViewModel, localization                 | Yes                           | Yes               |
 | **3e — Admin**            | AdminPresenter, AdminScope                                         | Yes                           | Yes               |
 | **3f — Statistics**       | 3 Presenters, StatisticsTabController, flattened nav               | Yes                           | Yes               |
@@ -252,37 +252,18 @@ namespace KoniTrainer.Domain
 ### `PatientSettings.cs`
 
 ```csharp
-using System.Data;
-
 namespace KoniTrainer.Domain
 {
     /// <summary>
-    /// Per-patient training parameters stored in SQLite.
-    /// Loaded by PatientSelectionService; falls back to PatientSO defaults when no row exists.
+    /// Per-patient training parameters. Admin-editable overrides for PatientSO defaults.
+    /// Loaded by IPatientSettingsRepository; value 0 means "no override set".
+    /// SQL mapping lives in SqlitePatientSettingsRepository.
     /// </summary>
     public class PatientSettings
     {
-        public float IdealCutDepthMin { get; set; }
-        public float IdealCutDepthMax { get; set; }
-
-        public const string SQL_SELECT =
-            "SELECT ideal_cut_depth_min, ideal_cut_depth_max " +
-            "FROM patient_settings WHERE patient_id = @patient_id;";
-
-        public const string UPSERT_QUERY = @"
-            INSERT INTO patient_settings (patient_id, ideal_cut_depth_min, ideal_cut_depth_max)
-            VALUES (@patient_id, @ideal_cut_depth_min, @ideal_cut_depth_max)
-            ON CONFLICT(patient_id) DO UPDATE SET
-                ideal_cut_depth_min = excluded.ideal_cut_depth_min,
-                ideal_cut_depth_max = excluded.ideal_cut_depth_max;";
-
-        public PatientSettings() { }
-
-        public PatientSettings(IDataReader reader)
-        {
-            IdealCutDepthMin = reader.GetFloat(0);
-            IdealCutDepthMax = reader.GetFloat(1);
-        }
+        public int PatientId         { get; set; }
+        public int IdealCutDepthMin  { get; set; }
+        public int IdealCutDepthMax  { get; set; }
     }
 }
 ```
@@ -291,62 +272,26 @@ namespace KoniTrainer.Domain
 
 ```csharp
 using System;
-using System.Data;
 
 namespace KoniTrainer.Domain
 {
     [Serializable]
     public class UserPreferences
     {
-        public float  PersonHeight          { get; set; }
-        public float  PatientHeight         { get; set; }
-        public int    MagnifierZoom         { get; set; }
-        public double PreferredVolume       { get; set; }
-        public string PreferredLanguage     { get; set; }
-        public bool   IsLeftHanded          { get; set; }
+        public float  PersonHeight           { get; set; }
+        public float  PatientHeight          { get; set; }
+        public int    MagnifierZoom          { get; set; }
+        public double PreferredVolume        { get; set; }
+        public string PreferredLanguage      { get; set; }
+        public bool   IsLeftHanded           { get; set; }
         public bool   MirrorMovementControls { get; set; }
-        public int    IsOnboardingCompleted { get; set; }
-
-        public const string SQL_SELECT_HEADER =
-            "language, volume, is_left_handed, mirror_movement_controls, " +
-            "patient_height, person_height, magnifier_zoom, onboarding_completed";
-
-        public const string UPSERT_QUERY = @"
-            INSERT INTO user_preferences (
-                username, language, volume, is_left_handed,
-                mirror_movement_controls, patient_height, person_height,
-                magnifier_zoom, onboarding_completed
-            ) VALUES (
-                @username, @language, @volume, @is_left_handed,
-                @mirror_movement_controls, @patient_height, @person_height,
-                @magnifier_zoom, @onboarding_completed
-            )
-            ON CONFLICT(username) DO UPDATE SET
-                language                 = excluded.language,
-                volume                   = excluded.volume,
-                is_left_handed           = excluded.is_left_handed,
-                mirror_movement_controls = excluded.mirror_movement_controls,
-                patient_height           = excluded.patient_height,
-                person_height            = excluded.person_height,
-                magnifier_zoom           = excluded.magnifier_zoom,
-                onboarding_completed     = excluded.onboarding_completed;";
+        public int    IsOnboardingCompleted  { get; set; }
+        public string NextcloudUrl           { get; set; }
 
         public UserPreferences()
         {
             PreferredVolume   = 1.0;
             PreferredLanguage = "en";
-        }
-
-        public UserPreferences(IDataReader reader)
-        {
-            PreferredLanguage      = reader.GetString(0);
-            PreferredVolume        = reader.GetFloat(1);
-            IsLeftHanded           = reader.GetBoolean(2);
-            MirrorMovementControls = reader.GetBoolean(3);
-            PatientHeight          = reader.GetFloat(4);
-            PersonHeight           = reader.GetFloat(5);
-            MagnifierZoom          = reader.GetInt32(6);
-            IsOnboardingCompleted  = reader.GetInt32(7);
         }
     }
 }
@@ -369,10 +314,6 @@ namespace KoniTrainer.Domain
         public string          Username    { get; private set; }
         public List<Surgery>   Surgeries   { get; } = new();
         public UserPreferences Preferences { get; set; }
-
-        public const string SQL_POST_QUERY = @"
-            INSERT INTO user (username, password, privilege)
-            VALUES (@username, @password, @privilege);";
 
         public User(string username, UserPrivileges privilege, UserPreferences preferences = null)
         {
@@ -398,7 +339,6 @@ namespace KoniTrainer.Domain
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Data;
 
 namespace KoniTrainer.Domain
 {
@@ -406,13 +346,6 @@ namespace KoniTrainer.Domain
     public class AdminOperationSettings
     {
         public const int SINGLETON_ID = 1;
-
-        public const string SQL_SELECT_HEADER =
-            "id, tool_too_deep, tool_handle_contact_with_donut, " +
-            "tool_turned_on_inside, tool_turned_off_inside, tool_dropped_inside, " +
-            "tool_contact_with_cylinder_while_active, tool_dropped_while_active, " +
-            "wire_hit_wrong_object, surgery_took_too_long, " +
-            "tool_contact_with_speculum_while_active";
 
         public static readonly LoseCriteria[] ConfigurableLoseCriteria =
         {
@@ -428,8 +361,6 @@ namespace KoniTrainer.Domain
             LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE
         };
 
-        private int Id = SINGLETON_ID;
-
         public bool ToolTooDeep                        { get; set; } = true;
         public bool ToolHandleContactWithDonut         { get; set; } = true;
         public bool ToolTurnedOnInside                 { get; set; } = true;
@@ -440,23 +371,6 @@ namespace KoniTrainer.Domain
         public bool WireHitWrongObject                 { get; set; } = true;
         public bool SurgeryTookTooLong                 { get; set; } = true;
         public bool ToolContactWithSpeculumWhileActive { get; set; } = true;
-
-        public AdminOperationSettings() { }
-
-        public AdminOperationSettings(IDataReader reader)
-        {
-            Id                               = reader.GetInt32(0);
-            ToolTooDeep                      = ToBool(reader.GetValue(1));
-            ToolHandleContactWithDonut       = ToBool(reader.GetValue(2));
-            ToolTurnedOnInside               = ToBool(reader.GetValue(3));
-            ToolTurnedOffInside              = ToBool(reader.GetValue(4));
-            ToolDroppedInside                = ToBool(reader.GetValue(5));
-            ToolContactWithCylinderWhileActive = ToBool(reader.GetValue(6));
-            ToolDroppedWhileActive           = ToBool(reader.GetValue(7));
-            WireHitWrongObject               = ToBool(reader.GetValue(8));
-            SurgeryTookTooLong               = ToBool(reader.GetValue(9));
-            ToolContactWithSpeculumWhileActive = ToBool(reader.GetValue(10));
-        }
 
         public bool IsLoseCriteriaEnabled(LoseCriteria criteria) => criteria switch
         {
@@ -489,47 +403,6 @@ namespace KoniTrainer.Domain
                 case LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE: ToolContactWithSpeculumWhileActive = enabled; break;
             }
         }
-
-        public static string SQLSelectByIdQuery() => $@"
-            SELECT {SQL_SELECT_HEADER}
-            FROM admin_operation_settings WHERE id = @id;";
-
-        public static string SQLUpdateQuery() => @"
-            UPDATE admin_operation_settings SET
-                tool_too_deep                           = @tool_too_deep,
-                tool_handle_contact_with_donut          = @tool_handle_contact_with_donut,
-                tool_turned_on_inside                   = @tool_turned_on_inside,
-                tool_turned_off_inside                  = @tool_turned_off_inside,
-                tool_dropped_inside                     = @tool_dropped_inside,
-                tool_contact_with_cylinder_while_active = @tool_contact_with_cylinder_while_active,
-                tool_dropped_while_active               = @tool_dropped_while_active,
-                wire_hit_wrong_object                   = @wire_hit_wrong_object,
-                surgery_took_too_long                   = @surgery_took_too_long,
-                tool_contact_with_speculum_while_active = @tool_contact_with_speculum_while_active
-            WHERE id = @id;";
-
-        public Dictionary<string, object> GetSqlParameters() => new()
-        {
-            ["@id"]                                      = Id,
-            ["@tool_too_deep"]                           = ToolTooDeep,
-            ["@tool_handle_contact_with_donut"]          = ToolHandleContactWithDonut,
-            ["@tool_turned_on_inside"]                   = ToolTurnedOnInside,
-            ["@tool_turned_off_inside"]                  = ToolTurnedOffInside,
-            ["@tool_dropped_inside"]                     = ToolDroppedInside,
-            ["@tool_contact_with_cylinder_while_active"] = ToolContactWithCylinderWhileActive,
-            ["@tool_dropped_while_active"]               = ToolDroppedWhileActive,
-            ["@wire_hit_wrong_object"]                   = WireHitWrongObject,
-            ["@surgery_took_too_long"]                   = SurgeryTookTooLong,
-            ["@tool_contact_with_speculum_while_active"] = ToolContactWithSpeculumWhileActive
-        };
-
-        private static bool ToBool(object value) => value switch
-        {
-            bool b => b,
-            long l => l != 0,
-            int  i => i != 0,
-            _      => value != null && value.ToString() != "0"
-        };
     }
 }
 ```
@@ -547,7 +420,6 @@ Key changes from the original:
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -575,10 +447,6 @@ namespace KoniTrainer.Domain
         public Vector3    KoniPosition { get; private set; }
         public Quaternion KoniRotation { get; private set; }
         public Vector3    KoniScale    { get; private set; }
-
-        public const string SQL_SELECT_HEADER =
-            "id, username, timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-            "volume, data, failure_reason, koni_transform, finding_id";
 
         private const int    WindowSize        = 8;
         private const float  THOUSANDFLOAT     = 1000f;
@@ -645,26 +513,6 @@ namespace KoniTrainer.Domain
             KoniScale            = new Vector3(5, 5, 5);
         }
 
-        /// <summary>Constructor used when loading a row from the database.</summary>
-        public Surgery(IDataReader result)
-        {
-            Id                   = result.GetInt16(0);
-            Username             = result.GetString(1);
-            Timestamp            = DateTime.ParseExact(result.GetString(2), TIMESTAMP_FORMAT, CultureInfo.InvariantCulture);
-            MaxDepthInMM         = result.GetFloat(3);
-            LLETZ                = result.GetInt32(4);
-            ContactTimeInSeconds = result.GetFloat(5);
-            SlingOnTimeInSeconds = result.GetFloat(6);
-            VolumeInMM           = result.GetFloat(7);
-            frameData            = ParseFrameData(result.GetString(8));
-            loseCriteria         = ParseLoseCriteria(result.GetString(9));
-            string[] parts       = result.GetString(10).Split(';');
-            KoniPosition         = ParseVector3(parts[0]);
-            KoniRotation         = ParseQuaternion(parts[1]);
-            KoniScale            = new Vector3(5, 5, 5);
-            FindingID            = result.GetInt16(11);
-        }
-
         // --- public helpers ---
 
         /// <summary>True when the surgery had no failure criteria.</summary>
@@ -707,52 +555,49 @@ namespace KoniTrainer.Domain
         public string GetImagePath() =>
             Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
 
-        public Dictionary<string, object> GetSqlParameters()
+        // --- note ---
+        // SQL column list, INSERT query, and parameter building live in SqliteSurgeryRepository.
+        // Surgery is a pure domain model. The internal constructor below is the only entry
+        // point for loading from the database — no IDataReader dependency.
+
+        /// <summary>
+        /// Internal constructor used by SqliteSurgeryRepository when loading from the database.
+        /// All string-encoded fields (frame data, loss criteria, transform) are pre-parsed by the repository.
+        /// </summary>
+        internal Surgery(
+            int             id,
+            string          username,
+            DateTime        timestamp,
+            float           maxDepthInMm,
+            int             lletz,
+            float           contactTimeInSeconds,
+            float           slingOnTimeInSeconds,
+            double          volumeInMm,
+            List<SurgeryFrame>     surgeryFrame,
+            List<LoseCriteria>     loseCriteria,
+            Vector3         koniPosition,
+            Quaternion      koniRotation,
+            int             findingId)
         {
-            var us = CultureInfo.InvariantCulture;
-            var de = new CultureInfo("de-DE");
-
-            string frames = string.Join(";", frameData.Select(x =>
-                $"<{x.timestamp.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.position.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.rotation.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.depth.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.mainDirectionCoordinate.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.velocity.ToString(FLOAT_FORMAT, us)}>"));
-
-            string koni =
-                $"{KoniPosition.ToString(FLOAT_FORMAT, us)};" +
-                $"{KoniRotation.ToString(FLOAT_FORMAT, us)};" +
-                $"{KoniScale.ToString(FLOAT_FORMAT, us)}";
-
-            return new Dictionary<string, object>
-            {
-                ["@username"]       = Username,
-                ["@timestamp"]      = Timestamp.ToString(TIMESTAMP_FORMAT, de),
-                ["@max_depth"]      = MaxDepthInMM.ToString(MAX_DEPTH_FORMAT, us),
-                ["@lletz"]          = LLETZ,
-                ["@contact_time"]   = ContactTimeInSeconds.ToString(FLOAT_FORMAT, us),
-                ["@sling_on_time"]  = SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, us),
-                ["@volume"]         = VolumeInMM.ToString(FLOAT_FORMAT, us),
-                ["@data"]           = frames,
-                ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => (int)c)),
-                ["@finding_id"]     = FindingID,
-                ["@koni_transform"] = koni
-            };
+            Id                   = id;
+            Username             = username;
+            Timestamp            = timestamp;
+            MaxDepthInMm         = maxDepthInMm;
+            LLETZ                = lletz;
+            ContactTimeInSeconds = contactTimeInSeconds;
+            SlingOnTimeInSeconds = slingOnTimeInSeconds;
+            VolumeInMm           = volumeInMm;
+            SurgeryFrame         = surgeryFrame;
+            this.loseCriteria    = loseCriteria;
+            KoniPosition         = koniPosition;
+            KoniRotation         = koniRotation;
+            KoniScale            = new Vector3(5, 5, 5);
+            FindingID            = findingId;
         }
 
-        public static string SQLPostQuery() => @"
-            INSERT INTO surgery (
-                username, timestamp, max_depth, lletz, contact_time, sling_on_time,
-                volume, data, failure_reason, finding_id, koni_transform
-            ) VALUES (
-                @username, @timestamp, @max_depth, @lletz, @contact_time,
-                @sling_on_time, @volume, @data, @failure_reason, @finding_id, @koni_transform
-            );";
+        // --- private parsing --- (changed to internal static so SqliteSurgeryRepository can call them)
 
-        // --- private parsing ---
-
-        private List<FrameData> ParseFrameData(string input)
+        internal static List<SurgeryFrame> ParseSurgeryFrame(string input)
         {
             var list = new List<FrameData>();
             foreach (string entry in input.Split(';'))
@@ -773,7 +618,7 @@ namespace KoniTrainer.Domain
             return list;
         }
 
-        private static Vector3 ParseVector3(string s)
+        internal static Vector3 ParseVector3(string s)
         {
             string[] n = s.Trim('(', ')').Split(',');
             return new Vector3(
@@ -782,7 +627,7 @@ namespace KoniTrainer.Domain
                 float.Parse(n[2], CultureInfo.InvariantCulture));
         }
 
-        private static Quaternion ParseQuaternion(string s)
+        internal static Quaternion ParseQuaternion(string s)
         {
             string[] n = s.Trim('(', ')').Split(',');
             return new Quaternion(
@@ -792,7 +637,7 @@ namespace KoniTrainer.Domain
                 float.Parse(n[3], CultureInfo.InvariantCulture));
         }
 
-        private static List<string> SplitTopLevel(string s)
+        internal static List<string> SplitTopLevel(string s)
         {
             var result = new List<string>();
             int depth = 0, start = 0;
@@ -1015,6 +860,71 @@ No other changes to the class are needed — the `partial` keyword is purely a s
 
 ---
 
+## Step 0.2d — Create KoniTrainer.Infrastructure.asmdef
+
+`KoniTrainer.Infrastructure` owns all concrete implementations that touch external systems: SQLite repositories, database migration, and resource loading. Keeping these out of `KoniTrainer.Core` means Core never needs a reference to `Mono.Data.Sqlite` — Core stays a pure interface/service assembly.
+
+**Assembly dependency order (complete):**
+
+```
+KoniTrainer.Domain          plain C# models — no Unity, no VContainer   (autoReferenced: true)
+       ↑
+KoniTrainer.Core            interfaces + service contracts               (autoReferenced: true)
+       ↑
+KoniTrainer.Infrastructure  SQLite repos, DatabaseConnection, migrator   (autoReferenced: false)
+       ↑
+Assembly-CSharp             MonoBehaviours, RootLifetimeScope, DataManager
+```
+
+> `autoReferenced: false` for Infrastructure — only `Assembly-CSharp` (and eventually test assemblies) reference it. Feature assemblies depend only on `KoniTrainer.Core` interfaces, never on concrete Infrastructure types.
+
+**New file:** `Assets/VR_Koni/Infrastructure/KoniTrainer.Infrastructure.asmdef`
+
+```json
+{
+    "name": "KoniTrainer.Infrastructure",
+    "rootNamespace": "KoniTrainer.Infrastructure",
+    "references": [
+        "KoniTrainer.Domain",
+        "KoniTrainer.Core",
+        "VContainer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Mono.Data.Sqlite.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
+```
+
+**Folder structure for Infrastructure:**
+
+```
+Assets/VR_Koni/Infrastructure/
+├── KoniTrainer.Infrastructure.asmdef
+├── Database/
+│   ├── DatabaseConnection.cs        ← Step 1.1
+│   ├── DatabaseMigrator.cs          ← Step 1.0 (new)
+│   └── Sqlite/
+│       ├── SqliteUserRepository.cs
+│       ├── SqliteSurgeryRepository.cs
+│       ├── SqlitePreferencesRepository.cs
+│       ├── SqliteAdminSettingsRepository.cs
+│       └── SqlitePatientSettingsRepository.cs
+└── Resources/
+    └── ResourcePatientRepository.cs
+```
+
+> **`RootLifetimeScope` stays in `Assembly-CSharp`** (at `Assets/VR_Koni/Scripts/Infrastructure/Scopes/RootLifetimeScope.cs`). It must reference `DataManager` which lives in `Assembly-CSharp`, and custom assemblies cannot reference `Assembly-CSharp`. `Assembly-CSharp` auto-references all assemblies with `autoReferenced: true` plus `KoniTrainer.Infrastructure` via explicit reference, so `RootLifetimeScope` can see all types.
+
+---
+
 ## Step 0.3 — Create Core Domain Interfaces
 
 Move or create the following files under `Assets/KoniTrainer/Core/`. These are **interfaces only** — no implementations yet.
@@ -1035,10 +945,16 @@ namespace KoniTrainer.Core.Repositories
         /// <summary>Returns all stored users.</summary>
         IReadOnlyList<User> GetAll();
 
-        /// <summary>Inserts a new user into the database.</summary>
-        void Insert(User user);
+        /// <summary>
+        /// Looks up stored credentials for login. Tries the hashed form of the username first
+        /// (legacy migration), then plain text. Returns null if no matching user exists.
+        /// </summary>
+        (string storedUsername, string hashedPassword, User.UserPrivileges privilege)? FindCredentials(string plainUsername);
 
-        /// <summary>Updates the data of an existing user.</summary>
+        /// <summary>Inserts a new user and creates a default user_preferences row.</summary>
+        void Insert(User user, string hashedPassword);
+
+        /// <summary>Updates the privilege of an existing user.</summary>
         void Update(User user);
 
         /// <summary>Deletes the user with the given username.</summary>
@@ -1046,6 +962,12 @@ namespace KoniTrainer.Core.Repositories
 
         /// <summary>Returns true if the username is already taken.</summary>
         bool UsernameExists(string username);
+
+        /// <summary>
+        /// Renames all rows that reference the old hashed username to the plain-text username.
+        /// Used once during login when a legacy hashed-username account is detected.
+        /// </summary>
+        void MigrateHashedUsername(string hashedUsername, string plainUsername);
     }
 }
 ```
@@ -1256,150 +1178,11 @@ namespace KoniTrainer.Core.Repositories
         void Save(int patientId, PatientSettings settings);
     }
 
-    /// <summary>
-    /// Contains admin-editable cutting depth parameters for a single patient. Value 0 means "no override set".
-    /// </summary>
-    public class PatientSettings
-    {
-        /// <summary>Database key of the associated patient.</summary>
-        public int PatientId      { get; set; }
-
-        /// <summary>Minimum cutting depth in millimeters. Override for PatientSO.IdealCuttingDepth.x</summary>
-        public int IdealCutDepthMin  { get; set; }  // Override for PatientSO.IdealCuttingDepth.x
-
-        /// <summary>Maximum cutting depth in millimeters. Override for PatientSO.IdealCuttingDepth.y</summary>
-        public int IdealCutDepthMax  { get; set; }  // Override for PatientSO.IdealCuttingDepth.y
-    }
 }
+// PatientSettings lives in KoniTrainer.Domain — no duplicate definition here.
 ```
 
-### PatientSettingsViewModel — Bindable Properties
-
-Used in Phase 3e by `AdminPresenter` to bind the cutting depth fields to the UXML panel.
-
-```csharp
-// Features/Admin/PatientSettingsViewModel.cs
-using System.Runtime.CompilerServices;
-using Unity.Properties;
-
-[assembly: GeneratePropertyBag(typeof(KoniTrainer.Admin.PatientSettingsViewModel))]
-
-namespace KoniTrainer.Admin
-{
-    /// <summary>
-    /// Bindable ViewModel for the admin cutting depth configuration of a patient. Set by AdminPresenter as the UXML data source.
-    /// </summary>
-    public partial class PatientSettingsViewModel : INotifyBindablePropertyChanged
-    {
-        public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
-
-        int _minCutDepthMm;
-        int _maxCutDepthMm;
-
-        // TwoWay binding: IntegerField in UXML writes directly into these properties.
-        /// <summary>Minimum cutting depth in millimeters. TwoWay-bound to the IntegerField in the admin panel.</summary>
-        [CreateProperty]
-        public int IdealCutDepthMin
-        {
-            get => _minCutDepthMm;
-            set { _minCutDepthMm = value; Notify(); }
-        }
-
-        /// <summary>Maximum cutting depth in millimeters. TwoWay-bound to the IntegerField in the admin panel.</summary>
-        [CreateProperty]
-        public int IdealCutDepthMax
-        {
-            get => _maxCutDepthMm;
-            set { _maxCutDepthMm = value; Notify(); }
-        }
-
-        // Loads values from SQLite (or SO defaults if no override has been saved yet).
-        /// <summary>
-        /// Populates the ViewModel with SQLite overrides or SO defaults when no override is set.
-        /// </summary>
-        public void LoadFrom(PatientSettings settings, PatientSO patient)
-        {
-            IdealCutDepthMin = settings.IdealCutDepthMin != 0
-                ? settings.IdealCutDepthMin
-                : patient.IdealCuttingDepth.x;
-            IdealCutDepthMax = settings.IdealCutDepthMax != 0
-                ? settings.IdealCutDepthMax
-                : patient.IdealCuttingDepth.y;
-        }
-
-        /// <summary>Creates a PatientSettings domain object from the current ViewModel values.</summary>
-        public PatientSettings ToModel(int patientId) => new PatientSettings
-        {
-            PatientId    = patientId,
-            IdealCutDepthMin = IdealCutDepthMin,
-            IdealCutDepthMax = IdealCutDepthMax,
-        };
-
-        void Notify([CallerMemberName] string prop = "") =>
-            propertyChanged?.Invoke(this, new BindablePropertyChangedEventArgs(prop));
-    }
-}
-```
-
-### UXML — PatientSettingsPanel
-
-```xml
-<!-- Features/Admin/PatientSettingsView.uxml -->
-<!-- data-source is set by AdminPresenter:
-     panel.dataSource = _patientSettingsViewModel;           -->
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:VisualElement name="PatientSettingsPanel" class="settings-panel">
-
-        <ui:Label text="Cutting Depth (mm)" class="settings-section-title"/>
-
-        <ui:VisualElement class="settings-row">
-            <ui:Label text="Min (IdealCuttingDepth.x)"/>
-            <ui:IntegerField name="MinDepthField"
-                             data-source-path="IdealCutDepthMin"
-                             binding-mode="TwoWay"/>
-        </ui:VisualElement>
-
-        <ui:VisualElement class="settings-row">
-            <ui:Label text="Max (IdealCuttingDepth.y)"/>
-            <ui:IntegerField name="MaxDepthField"
-                             data-source-path="IdealCutDepthMax"
-                             binding-mode="TwoWay"/>
-        </ui:VisualElement>
-
-        <ui:Button name="SaveSettingsButton" text="Save"/>
-
-    </ui:VisualElement>
-</ui:UXML>
-```
-
-### Wiring in AdminPresenter (Phase 3e)
-
-```csharp
-public void Bind(VisualElement root)
-{
-    var panel = root.Q("PatientSettingsPanel");
-    panel.dataSource = _patientSettingsViewModel;
-
-    // On patient change: populate ViewModel with SO default + SQLite override
-    _patientSelectionService.PatientSelected += OnPatientSelected;
-
-    root.Q<Button>("SaveSettingsButton")
-        .RegisterCallback<ClickEvent>(_ =>
-        {
-            var settings = _patientSettingsViewModel.ToModel(
-                _patientSelectionService.SelectedPatient.ID);
-            _patientSettingsRepo.Save(settings.PatientId, settings);
-        });
-}
-
-void OnPatientSelected(PatientSO patient)
-{
-    var stored = _patientSettingsRepo.GetForPatient(patient.ID);
-    _patientSettingsViewModel.LoadFrom(stored, patient);
-}
-```
-
-> **TwoWay binding** means: the admin types a value into the `IntegerField` — the UXML binding system writes it immediately back into `IdealCutDepthMin`/`IdealCutDepthMax`. No `RegisterValueChangedCallback` needed. The Save button reads the ViewModel and calls `_patientSettingsRepo.Save()`.
+> **PatientSettingsViewModel, PatientSettingsView.uxml, and AdminPresenter wiring** are documented in **Phase 3e — Admin**. They do not belong in Phase 0.
 
 `Core/Services/ISessionService.cs`
 
@@ -1427,7 +1210,20 @@ namespace KoniTrainer.Core.Services
     /// <summary>
     /// Carries the result of a login attempt: success flag and optional error message.
     /// </summary>
-    public record LoginResult(bool Success, string ErrorMessage = null);
+    public class LoginResult
+    {
+        public bool   Success      { get; }
+        public string ErrorMessage { get; }
+
+        public LoginResult(bool success, string errorMessage = null)
+        {
+            Success      = success;
+            ErrorMessage = errorMessage;
+        }
+
+        public static LoginResult Ok()                   => new LoginResult(true);
+        public static LoginResult Fail(string message)   => new LoginResult(false, message);
+    }
 }
 ```
 
@@ -1444,10 +1240,10 @@ namespace KoniTrainer.Core.Services
         /// <summary>Pending tab target for the next MainMenu load. Consumed once on read (null afterwards).</summary>
         MainMenuTarget? PendingMainMenuTarget { get; }
 
-        /// <summary>Loads the WaitingRoom scene and shows the login screen.</summary>
+        /// <summary>Loads the ConsultationRoom scene and shows the login screen.</summary>
         void NavigateToLogin();
 
-        /// <summary>Loads the WaitingRoom scene and optionally opens a specific tab directly.</summary>
+        /// <summary>Loads the ConsultationRoom scene and optionally opens a specific tab directly.</summary>
         void NavigateToMainMenu(MainMenuTarget? target = null);
 
         /// <summary>Loads the operation scenes (MainScene + OperationRoom additive).</summary>
@@ -1562,7 +1358,7 @@ All repositories and services are registered as **Singleton** in `RootLifetimeSc
 | Interface                | Implementation          | Purpose                                                                  | Holds State?                                   | Injected into                                                                                    |
 |--------------------------|-------------------------|--------------------------------------------------------------------------|------------------------------------------------|--------------------------------------------------------------------------------------------------|
 | `ISessionService`          | `SessionService`          | Login/logout, current user, events `LoggedIn`/`LoggedOut`                    | Yes — `CurrentUser`                              | `LoginPresenter`, `RegisterPresenter`, `MainMenuTabController`, `HomePresenter`, `PatientSelectionService` |
-| `INavigationService`       | `NavigationService`       | Scene navigation (`LoadSceneAsync` + `EnqueueParent`), pending tab selection | Yes — `PendingMainMenuTarget`                    | `LoginPresenter`, `MainMenuTabController`, `WaitingRoomEntryPoint`, `ResultScreenPresenter`              |
+| `INavigationService`       | `NavigationService`       | Scene navigation (`LoadSceneAsync` + `EnqueueParent`), pending tab selection | Yes — `PendingMainMenuTarget`                    | `LoginPresenter`, `MainMenuTabController`, `ConsultationRoomEntryPoint`, `ResultScreenPresenter`              |
 | `IPatientSelectionService` | `PatientSelectionService` | Patient selection, merge SO + SQLite settings, event `PatientSelected`     | Yes — `SelectedPatient`, `SelectedPatientSettings` | `PatientSelectionPresenter`, `AdminPresenter`, `OperationEntryPoint`                                   |
 
 ### Where things live
@@ -1580,7 +1376,7 @@ RootLifetimeScope  (DontDestroyOnLoad — survives scene changes)
 ├── INavigationService           │  Phase 2, Singleton
 └── IPatientSelectionService     ┘
 
-WaitingRoomScope  (VR_WaitingRoom scene, Scoped — child of Root)
+ConsultationRoomScope  (VR_ConsultationRoom scene, Scoped — child of Root)
 ├── LoginPresenter, RegisterPresenter, DsgvoPresenter
 ├── MainMenuTabController
 ├── HomePresenter, SettingsPresenter, GuidePresenter, TutorialsPresenter, AboutPresenter
@@ -1588,7 +1384,7 @@ WaitingRoomScope  (VR_WaitingRoom scene, Scoped — child of Root)
 ├── AdminPresenter
 ├── ExportPresenter, ExportViewModel, IExcelExportService, IUploadOrchestrator
 ├── StatisticsTabController, StatisticsOverviewPresenter, StatisticsDetailPresenter, StatisticsTrendPresenter
-└── WaitingRoomEntryPoint
+└── ConsultationRoomEntryPoint
 
 OperationRoomScope  (VR_OperationRoom scene, Scoped — child of Root)
 ├── OperationService, FailureEvaluator, SurgeryRecorder
@@ -1616,17 +1412,21 @@ namespace KoniTrainer.Core.Infrastructure
 {
     /// <summary>
     /// Application-wide composition root. Lives on a DontDestroyOnLoad GameObject.
-    /// Add this MonoBehaviour to a "RootScope" GameObject in VR_WaitingRoom.
+    /// Add this MonoBehaviour to a "RootScope" GameObject in VR_ConsultationRoom.
     /// In VContainer Inspector, set "Don't Destroy On Load" to true.
     /// </summary>
     public class RootLifetimeScope : LifetimeScope
     {
         protected override void Configure(IContainerBuilder builder)
         {
+            // ── Phase 1: Infrastructure ──────────────────────────────────────────
+            builder.Register<DatabaseConnection>(Lifetime.Singleton)
+                .WithParameter("dbPath", DataManager.dbPath);
+
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
             builder.Register<IUserRepository,           SqliteUserRepository>(Lifetime.Singleton);
             builder.Register<ISurgeryRepository,        SqliteSurgeryRepository>(Lifetime.Singleton);
-            builder.Register<IPatientRepository,        SqlitePatientRepository>(Lifetime.Singleton);
+            builder.Register<IPatientRepository,        ResourcePatientRepository>(Lifetime.Singleton);
             builder.Register<IPatientSettingsRepository,SqlitePatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository,  SqliteAdminSettingsRepository>(Lifetime.Singleton);
             builder.Register<IPreferencesRepository,    SqlitePreferencesRepository>(Lifetime.Singleton);
@@ -1649,7 +1449,7 @@ namespace KoniTrainer.Core.Infrastructure
 
 ### Scene setup
 
-1. Open `VR_WaitingRoom.unity`
+1. Open `VR_ConsultationRoom.unity`
 2. Create empty GameObject named `RootScope`
 3. Add `RootLifetimeScope` component
 4. In the Inspector, enable **"Don't Destroy On Load"** (VContainer LifetimeScope option)
@@ -1658,7 +1458,7 @@ namespace KoniTrainer.Core.Infrastructure
 
 - [ ] Project compiles with zero errors (kleine UI-Fehler offen)
 - [x] Package Manager shows VContainer
-- [ ] `RootLifetimeScope` appears in VR_WaitingRoom scene
+- [ ] `RootLifetimeScope` appears in VR_ConsultationRoom scene
 - [ ] Play mode: no VContainer errors in console
 - [x] Domain-Assembly `VR_Koni.Domain` erstellt, alte Duplikate in `Scripts/UserData/` gelöscht
 - [x] `VR_Koni.UI.Base` + `VR_Koni.UI.Components` Assemblies erstellt
@@ -1674,30 +1474,232 @@ The goal is to extract SQLite logic out of `DataManager` into repository classes
 
 ---
 
-## Step 1.1 — SQLiteConnection Wrapper
+## Step 1.0 — DatabaseMigrator
 
-**New file:** `Assets/KoniTrainer/Core/Infrastructure/Database/DatabaseConnection.cs`
+The migration logic currently buried in `DataManager` (private methods `RunMigrations`, `MigrateDB`, `GetUserVersion`, `SetUserVersion`, `ExecuteNonQueryScript`) moves to a dedicated `DatabaseMigrator` class in `KoniTrainer.Infrastructure`. This keeps all versioning knowledge in one place and makes it independently testable.
+
+**New file:** `Assets/VR_Koni/Infrastructure/Database/DatabaseMigrator.cs`
 
 ```csharp
-using System;
+using System.Data;
+using System.IO;
+using Mono.Data.Sqlite;
+using UnityEngine;
+using KoniTrainer.Infrastructure.Database;
+
+namespace KoniTrainer.Infrastructure.Database
+{
+    /// <summary>
+    /// Owns all SQLite schema versioning. Called once at application startup via
+    /// RootLifetimeScope.RegisterBuildCallback, before any repository is used.
+    /// </summary>
+    public class DatabaseMigrator
+    {
+        /// <summary>
+        /// Increment this constant whenever a new migration case is added.
+        /// Current migrations:
+        ///   1 → admin_operation_settings, user_operation_settings, selected_patient_so, onboarding_completed
+        ///   2 → surgery.koni_transform column
+        ///   3 → user_preferences.nextcloud_url column
+        ///   4 → patient_settings table
+        /// </summary>
+        public const int TARGET_DB_VERSION = 4;
+
+        private readonly DatabaseConnection _db;
+
+        public DatabaseMigrator(DatabaseConnection db) => _db = db;
+
+        /// <summary>
+        /// Runs on startup. Creates the schema from crebas.sql for a fresh database,
+        /// or runs missing migrations for an existing one.
+        /// </summary>
+        public void MigrateIfNeeded()
+        {
+            using IDbConnection con = _db.OpenConnection();
+
+            if (File.Exists(_db.DbPath))
+            {
+                RunMigrations(con);
+            }
+            else
+            {
+                // Fresh install: load schema from embedded SQL resource and stamp the version.
+                string crebas = Resources.Load<TextAsset>("crebas.sql").text;
+                ExecuteNonQueryScript(con, crebas);
+                SetUserVersion(con, TARGET_DB_VERSION);
+            }
+        }
+
+        private void RunMigrations(IDbConnection con)
+        {
+            int userVersion = GetUserVersion(con);
+            while (userVersion < TARGET_DB_VERSION)
+            {
+                int nextVersion = userVersion + 1;
+                MigrateDB(con, nextVersion);
+                SetUserVersion(con, nextVersion);
+                userVersion = nextVersion;
+            }
+        }
+
+        private static int GetUserVersion(IDbConnection con)
+        {
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = "PRAGMA user_version;";
+            return System.Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        private static void SetUserVersion(IDbConnection con, int version)
+        {
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = $"PRAGMA user_version = {version};";
+            cmd.ExecuteNonQuery();
+        }
+
+        private static void MigrateDB(IDbConnection con, int versionNumber)
+        {
+            switch (versionNumber)
+            {
+                case 1:
+                    // V1 → V2: admin_operation_settings, user_operation_settings,
+                    //           selected_patient_so, onboarding_completed column.
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            CREATE TABLE IF NOT EXISTS admin_operation_settings (
+                                id INTEGER PRIMARY KEY CHECK (id = 1),
+                                tool_too_deep                            BOOLEAN NOT NULL DEFAULT 1,
+                                tool_handle_contact_with_donut           BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_on_inside                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_off_inside                   BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_inside                      BOOLEAN NOT NULL DEFAULT 1,
+                                tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
+                                wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
+                                surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_contact_with_speculum_while_active  BOOLEAN NOT NULL DEFAULT 1
+                            );";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            CREATE TABLE IF NOT EXISTS user_operation_settings (
+                                username                                 VARCHAR(256) PRIMARY KEY,
+                                surgery_took_too_long                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_too_deep                            BOOLEAN NOT NULL DEFAULT 1,
+                                tool_handle_contact_with_donut           BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_on_inside                    BOOLEAN NOT NULL DEFAULT 1,
+                                tool_turned_off_inside                   BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_inside                      BOOLEAN NOT NULL DEFAULT 1,
+                                tool_contact_with_cylinder_while_active  BOOLEAN NOT NULL DEFAULT 1,
+                                tool_dropped_while_active                BOOLEAN NOT NULL DEFAULT 1,
+                                wire_hit_wrong_object                    BOOLEAN NOT NULL DEFAULT 1,
+                                CONSTRAINT fk_uops_user
+                                    FOREIGN KEY (username) REFERENCES user(username) ON DELETE CASCADE
+                            );
+                            INSERT OR IGNORE INTO admin_operation_settings (id) VALUES (1);";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            ALTER TABLE admin_operation_settings
+                            ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            ALTER TABLE user_operation_settings
+                            ADD COLUMN selected_patient_so INTEGER NOT NULL DEFAULT 1;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            ALTER TABLE user_preferences
+                            ADD COLUMN onboarding_completed INTEGER DEFAULT 0;";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                case 2:
+                    // V2 → V3: surgery.koni_transform column.
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            ALTER TABLE surgery
+                            ADD COLUMN koni_transform BLOB DEFAULT '(0.7816359,0.79655,0.0);(0.3535534,-0.6123724,0.3535534,0.6123724);(5.0,5.0,5.0)';";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                case 3:
+                    // V3 → V4: user_preferences.nextcloud_url column.
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            ALTER TABLE user_preferences
+                            ADD COLUMN nextcloud_url TEXT DEFAULT '';";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                case 4:
+                    // V4 → V5: patient_settings table for admin-editable per-patient parameters.
+                    // 0 = no override set; PatientSO default applies at operation start.
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = @"
+                            CREATE TABLE IF NOT EXISTS patient_settings (
+                                patient_id            INTEGER PRIMARY KEY,
+                                ideal_cut_depth_min   INTEGER NOT NULL DEFAULT 0,
+                                ideal_cut_depth_max   INTEGER NOT NULL DEFAULT 0
+                            );";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                default:
+                    Debug.LogWarning($"[DatabaseMigrator] No migration defined for version {versionNumber}");
+                    break;
+            }
+        }
+
+        private static void ExecuteNonQueryScript(IDbConnection con, string script)
+        {
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = script;
+            cmd.ExecuteNonQuery();
+        }
+    }
+}
+```
+
+> **Adding future migrations:** increment `TARGET_DB_VERSION` and add a new `case` to `MigrateDB`. Never modify existing cases — they represent deployed database states.
+
+## Step 1.1 — SQLiteConnection Wrapper
+
+**New file:** `Assets/VR_Koni/Infrastructure/Database/DatabaseConnection.cs`
+
+```csharp
+using System.Data;
 using Mono.Data.Sqlite;
 
-namespace KoniTrainer.Core.Infrastructure.Database
+namespace KoniTrainer.Infrastructure.Database
 {
     /// <summary>
     /// Thin injectable wrapper around a SQLite connection string.
     /// Repositories call OpenConnection() to get a short-lived IDbConnection.
+    /// DatabaseMigrator uses DbPath for the File.Exists fresh-install check.
     /// </summary>
     public class DatabaseConnection
     {
-        readonly string _connectionString;
+        private readonly string _connectionString;
+
+        /// <summary>Absolute file-system path to the SQLite database file.</summary>
+        public string DbPath { get; }
 
         public DatabaseConnection(string dbPath)
         {
+            DbPath            = dbPath;
             _connectionString = $"URI=file:{dbPath}";
         }
 
-        /// <summary>Opens a new SQLite connection and returns it in the open state. The caller is responsible for closing it (using).</summary>
+        /// <summary>Opens a new SQLite connection. The caller is responsible for disposing it (using statement).</summary>
         public IDbConnection OpenConnection()
         {
             var con = new SqliteConnection(_connectionString);
@@ -1708,31 +1710,58 @@ namespace KoniTrainer.Core.Infrastructure.Database
 }
 ```
 
-Register in `RootLifetimeScope`:
+Register in `RootLifetimeScope` and run migration before any repository is used:
 
 ```csharp
+// In RootLifetimeScope.Configure():
 builder.Register<DatabaseConnection>(Lifetime.Singleton)
-    .WithParameter(DataManager.dbPath);
+    .WithParameter("dbPath", DataManager.dbPath);
+builder.Register<DatabaseMigrator>(Lifetime.Singleton);
+
+// In RootLifetimeScope.RegisterBuildCallback (see Step 0.4):
+resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();   // ← must run before DataManager.Instance
 ```
 
 ---
 
 ## Step 1.2 — Create Repository Implementations
 
-Create one file per repository in the feature they belong to. During Phase 1 all SQLite implementations live under `Assets/KoniTrainer/Core/Infrastructure/Database/Repositories/` (they move to feature folders in Phase 3).
+All implementations live under `Assets/VR_Koni/Infrastructure/` inside `KoniTrainer.Infrastructure.asmdef` (see Step 0.2d):
 
-For each repository, copy the exact SQL from `DataManager.cs`, removing it from there once the facade calls the new class instead.
+- SQLite repositories → `Infrastructure/Database/Sqlite/`
+- Resource-based repositories → `Infrastructure/Resources/`
 
-**Example — SqliteUserRepository.cs:**
+> **Namespace note:** Phase 1 repositories use `VR_Koni.Domain` types (current source) and `VR_Koni.Core.Repositories` interfaces. When Phase 0 domain migration to `KoniTrainer.Domain` is complete, update only the `using` directives — the SQL and mapping logic is identical.
+
+> **AddParam helper:** Every repository uses the same private static helper to build parameters without `SqliteParameter` constructor overload issues:
+> ```csharp
+> private static void AddParam(IDbCommand cmd, string name, object value)
+> {
+>     var p = cmd.CreateParameter();
+>     p.ParameterName = name;
+>     p.Value = value ?? DBNull.Value;
+>     cmd.Parameters.Add(p);
+> }
+> ```
+
+---
+
+### SqliteUserRepository.cs
 
 ```csharp
-using KoniTrainer.Core.Infrastructure.Database;
-using KoniTrainer.Core.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using Mono.Data.Sqlite;
+using VR_Koni.Core.Infrastructure.Database;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
+using VR_Koni.UserData;
 
-namespace KoniTrainer.Core.Infrastructure.Database.Repositories
+namespace VR_Koni.Core.Infrastructure.Database.Repositories
 {
     /// <summary>
-    /// SQLite implementation of IUserRepository. Reads and writes user records in the user table.
+    /// SQLite implementation of IUserRepository. Extracts user CRUD from DataManager.
     /// </summary>
     public class SqliteUserRepository : IUserRepository
     {
@@ -1740,124 +1769,600 @@ namespace KoniTrainer.Core.Infrastructure.Database.Repositories
 
         public SqliteUserRepository(DatabaseConnection db) => _db = db;
 
-        /// <summary>Returns the user with the given username, or null if not found.</summary>
+        /// <inheritdoc/>
         public User GetByUsername(string username)
         {
             using var con = _db.OpenConnection();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = "SELECT * FROM user WHERE username = @u";
-            cmd.Parameters.Add(new SqliteParameter("@u", username));
+            cmd.CommandText = "SELECT username, privilege FROM user WHERE username = @u;";
+            AddParam(cmd, "@u", username);
             using var reader = cmd.ExecuteReader();
-            return reader.Read() ? new User(reader) : null;
+            if (!reader.Read()) return null;
+            return new User(reader.GetString(0), (User.UserPrivileges)reader.GetInt16(1));
         }
 
-        // ... other IUserRepository methods — move code from DataManager
+        /// <inheritdoc/>
+        public IReadOnlyList<User> GetAll()
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "SELECT username, privilege FROM user;";
+            var list = new List<User>();
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+                list.Add(new User(reader.GetString(0), (User.UserPrivileges)reader.GetInt16(1)));
+            return list;
+        }
+
+        /// <inheritdoc/>
+        public (string storedUsername, string hashedPassword, User.UserPrivileges privilege)? FindCredentials(string plainUsername)
+        {
+            // Try hashed username first (legacy migration), then plain text.
+            string hashedName = new SecureString(plainUsername).Hashed;
+            var row = TryGetCredentialsRow(hashedName);
+            return row ?? TryGetCredentialsRow(plainUsername);
+        }
+
+        private (string, string, User.UserPrivileges)? TryGetCredentialsRow(string username)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "SELECT username, password, privilege FROM user WHERE username = @u;";
+            AddParam(cmd, "@u", username);
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read()) return null;
+            return (reader.GetString(0), reader.GetString(1), (User.UserPrivileges)reader.GetInt16(2));
+        }
+
+        /// <inheritdoc/>
+        public void Insert(User user, string hashedPassword)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+
+            // Insert user row
+            cmd.CommandText = "INSERT INTO user (username, password, privilege) VALUES (@username, @password, @privilege);";
+            AddParam(cmd, "@username", user.Username);
+            AddParam(cmd, "@password", hashedPassword);
+            AddParam(cmd, "@privilege", (int)user.Privileges);
+            cmd.ExecuteNonQuery();
+
+            // Create default user_preferences row (language only; other columns have DB defaults)
+            cmd.Parameters.Clear();
+            cmd.CommandText = "INSERT INTO user_preferences (username, language) VALUES (@username, @language);";
+            AddParam(cmd, "@username", user.Username);
+            AddParam(cmd, "@language", user.Preferences.PreferredLanguage);
+            cmd.ExecuteNonQuery();
+        }
+
+        /// <inheritdoc/>
+        public void Update(User user)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "UPDATE user SET privilege = @privilege WHERE username = @username;";
+            AddParam(cmd, "@username", user.Username);
+            AddParam(cmd, "@privilege", (int)user.Privileges);
+            cmd.ExecuteNonQuery();
+        }
+
+        /// <inheritdoc/>
+        public void Delete(string username)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "DELETE FROM user WHERE username = @u;";
+            AddParam(cmd, "@u", username);
+            cmd.ExecuteNonQuery();
+        }
+
+        /// <inheritdoc/>
+        public bool UsernameExists(string username)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "SELECT COUNT(1) FROM user WHERE username = @u;";
+            AddParam(cmd, "@u", username);
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        }
+
+        /// <inheritdoc/>
+        public void MigrateHashedUsername(string hashedUsername, string plainUsername)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            // Three tables reference username — all must be updated atomically.
+            cmd.CommandText = @"
+                UPDATE user             SET username = @new WHERE username = @old;
+                UPDATE user_preferences SET username = @new WHERE username = @old;
+                UPDATE surgery          SET username = @new WHERE username = @old;";
+            AddParam(cmd, "@new", plainUsername);
+            AddParam(cmd, "@old", hashedUsername);
+            cmd.ExecuteNonQuery();
+        }
+
+        private static void AddParam(IDbCommand cmd, string name, object value)
+        {
+            var p = cmd.CreateParameter();
+            p.ParameterName = name;
+            p.Value = value ?? DBNull.Value;
+            cmd.Parameters.Add(p);
+        }
     }
 }
 ```
-
-Repeat for: `SqliteSurgeryRepository`, `ResourcePatientRepository`, `SqlitePatientSettingsRepository`, `SqlitePreferencesRepository`, `SqliteAdminSettingsRepository`.
 
 ---
 
-## Step 1.2.1 — Database Migration: `patient_settings`
-
-The `patient_settings` table does not yet exist in the database. It must be created via migration. The existing migration pattern in `DataManager.cs` uses `PRAGMA user_version` and a `switch` block — the current database is at version 3 (two migration cases present). The new migration becomes **case 3** (V3 → V4).
-
-`DataManager.cs` **— extend MigrateDB:**
+### SqliteSurgeryRepository.cs
 
 ```csharp
-case 3:
-    // V3 -> V4: new table patient_settings for admin-editable
-    // per-patient parameters (cutting depth override relative to PatientSO).
-    // 0 = no override set, SO default applies.
-    using (IDbCommand cmd = con.CreateCommand())
-    {
-        cmd.CommandText = @"
-            CREATE TABLE IF NOT EXISTS patient_settings (
-                patient_id      INTEGER PRIMARY KEY,
-                ideal_cut_depth_min   INTEGER NOT NULL DEFAULT 0,
-                ideal_cut_depth_max   INTEGER NOT NULL DEFAULT 0
-            );
-        ";
-        cmd.ExecuteNonQuery();
-    }
-    break;
-```
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using Mono.Data.Sqlite;
+using VR_Koni.Core.Infrastructure.Database;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
 
-`SqlitePatientSettingsRepository.cs` **— complete implementation:**
-
-```csharp
-using KoniTrainer.Core.Infrastructure.Database;
-using KoniTrainer.Core.Repositories;
-
-namespace KoniTrainer.Core.Infrastructure.Database.Repositories
+namespace VR_Koni.Core.Infrastructure.Database.Repositories
 {
     /// <summary>
-    /// SQLite implementation of IPatientSettingsRepository. Reads and writes admin cutting depth overrides in the patient_settings table.
+    /// SQLite implementation of ISurgeryRepository. Extracts surgery read/write from DataManager.
+    /// SQL and serialization that previously lived in Surgery.cs now lives here.
     /// </summary>
-    public class SqlitePatientSettingsRepository : IPatientSettingsRepository
+    public class SqliteSurgeryRepository : ISurgeryRepository
     {
         readonly DatabaseConnection _db;
 
-        public SqlitePatientSettingsRepository(DatabaseConnection db) => _db = db;
+        public SqliteSurgeryRepository(DatabaseConnection db) => _db = db;
 
-        /// <summary>
-        /// Returns the stored settings for the given patient.
-        /// Returns an empty PatientSettings object with value 0 if no override has been saved yet.
-        /// </summary>
-        public PatientSettings GetForPatient(int patientId)
+        // Column order must match MapSurgery's reader.GetXxx(index) calls.
+        private const string SelectColumns =
+            "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
+            "volume, data, failure_reason, koni_transform, finding_id";
+
+        private const string InsertSql = @"
+            INSERT INTO surgery (
+                username, Timestamp, max_depth, lletz, contact_time, sling_on_time,
+                volume, data, failure_reason, finding_id, koni_transform
+            ) VALUES (
+                @username, @Timestamp, @max_depth, @lletz, @contact_time,
+                @sling_on_time, @volume, @data, @failure_reason, @finding_id, @koni_transform
+            );";
+
+        private const string FLOAT_FORMAT      = "F7";
+        private const string MAX_DEPTH_FORMAT  = "F1";
+        private const string TIMESTAMP_FORMAT  = "dd.MM.yyyy HH:mm:ss";
+
+        /// <inheritdoc/>
+        public Surgery GetById(int id)
         {
             using var con = _db.OpenConnection();
             using var cmd = con.CreateCommand();
-            cmd.CommandText = @"
-                SELECT patient_id, ideal_cut_depth_min, ideal_cut_depth_max
-                FROM patient_settings
-                WHERE patient_id = @id;
-            ";
-            cmd.Parameters.Add(new SqliteParameter("@id", patientId));
+            cmd.CommandText = $"SELECT {SelectColumns} FROM surgery WHERE id = @id;";
+            AddParam(cmd, "@id", id);
             using var reader = cmd.ExecuteReader();
-
-            // If no row present: return empty object with value 0.
-            // 0 signals "no override" — OperationEntryPoint then uses the SO default.
-            if (!reader.Read())
-                return new PatientSettings { PatientId = patientId };
-
-            return new PatientSettings
-            {
-                PatientId     = reader.GetInt32(0),
-                IdealCutDepthMin = reader.GetInt32(1),
-                IdealCutDepthMax = reader.GetInt32(2),
-            };
+            return reader.Read() ? MapSurgery(reader) : null;
         }
 
-        /// <summary>Saves or overwrites the cutting depth overrides for the given patient via INSERT OR REPLACE.</summary>
-        public void Save(int patientId, PatientSettings settings)
+        /// <inheritdoc/>
+        public IReadOnlyList<Surgery> GetByUsername(string username)
         {
             using var con = _db.OpenConnection();
             using var cmd = con.CreateCommand();
-            // INSERT OR REPLACE: creates the row if not present, otherwise overwrites.
-            cmd.CommandText = @"
-                INSERT OR REPLACE INTO patient_settings
-                    (patient_id, ideal_cut_depth_min, ideal_cut_depth_max)
-                VALUES
-                    (@id, @min, @max);
-            ";
-            cmd.Parameters.Add(new SqliteParameter("@id",  patientId));
-            cmd.Parameters.Add(new SqliteParameter("@min", settings.IdealCutDepthMin));
-            cmd.Parameters.Add(new SqliteParameter("@max", settings.IdealCutDepthMax));
+            cmd.CommandText = $"SELECT {SelectColumns} FROM surgery WHERE username = @u ORDER BY Timestamp ASC;";
+            AddParam(cmd, "@u", username);
+            using var reader = cmd.ExecuteReader();
+            var list = new List<Surgery>();
+            while (reader.Read()) list.Add(MapSurgery(reader));
+            return list;
+        }
+
+        /// <inheritdoc/>
+        public IReadOnlyList<Surgery> GetAllExcludingAdmin()
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = $"SELECT {SelectColumns} FROM surgery WHERE username != 'admin' ORDER BY username;";
+            using var reader = cmd.ExecuteReader();
+            var list = new List<Surgery>();
+            while (reader.Read()) list.Add(MapSurgery(reader));
+            return list;
+        }
+
+        /// <inheritdoc/>
+        public void Insert(Surgery surgery)
+        {
+            CultureInfo us = CultureInfo.InvariantCulture;
+            CultureInfo de = new CultureInfo("de-DE");
+
+            string frames = string.Join(";", surgery.SurgeryFrame.Select(x =>
+                $"<{x.Timestamp.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Position.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Rotation.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Depth.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.MainDirectionCoordinate.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Velocity.ToString(FLOAT_FORMAT, us)}>"));
+
+            string koni =
+                $"{surgery.KoniPosition.ToString(FLOAT_FORMAT, us)};" +
+                $"{surgery.KoniRotation.ToString(FLOAT_FORMAT, us)};" +
+                $"{surgery.KoniScale.ToString(FLOAT_FORMAT, us)}";
+
+            string failureReasons = string.Join(',', surgery.GetLoseCriteriaIds());
+
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = InsertSql;
+            AddParam(cmd, "@username",       surgery.Username);
+            AddParam(cmd, "@Timestamp",      surgery.Timestamp.ToString(TIMESTAMP_FORMAT, de));
+            AddParam(cmd, "@max_depth",      surgery.MaxDepthInMm.ToString(MAX_DEPTH_FORMAT, us));
+            AddParam(cmd, "@lletz",          surgery.LLETZ);
+            AddParam(cmd, "@contact_time",   surgery.ContactTimeInSeconds.ToString(FLOAT_FORMAT, us));
+            AddParam(cmd, "@sling_on_time",  surgery.SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, us));
+            AddParam(cmd, "@volume",         surgery.VolumeInMm.ToString(FLOAT_FORMAT, us));
+            AddParam(cmd, "@data",           frames);
+            AddParam(cmd, "@failure_reason", failureReasons);
+            AddParam(cmd, "@finding_id",     surgery.FindingID);
+            AddParam(cmd, "@koni_transform", koni);
             cmd.ExecuteNonQuery();
+
+            // Retrieve the auto-assigned row ID and write it back to the domain object.
+            cmd.Parameters.Clear();
+            cmd.CommandText = "SELECT last_insert_rowid();";
+            surgery.Id = Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        /// <inheritdoc/>
+        public void Delete(int id)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = "DELETE FROM surgery WHERE id = @id;";
+            AddParam(cmd, "@id", id);
+            cmd.ExecuteNonQuery();
+        }
+
+        // Frame data is stored inline in the surgery row (the `data` TEXT column).
+        // SaveFrameData / LoadFrameData are reserved for future binary frame storage.
+        /// <inheritdoc/>
+        public void SaveFrameData(int surgeryId, byte[] frameData) =>
+            throw new NotImplementedException("Binary frame storage not yet implemented.");
+
+        /// <inheritdoc/>
+        public byte[] LoadFrameData(int surgeryId) =>
+            throw new NotImplementedException("Binary frame storage not yet implemented.");
+
+        // --- mapping ---
+
+        private static Surgery MapSurgery(IDataReader r)
+        {
+            // Column index order matches SelectColumns exactly.
+            int      id          = r.GetInt16(0);
+            string   username    = r.GetString(1);
+            DateTime timestamp   = DateTime.ParseExact(r.GetString(2), TIMESTAMP_FORMAT, CultureInfo.InvariantCulture);
+            float    maxDepth    = r.GetFloat(3);
+            int      lletz       = r.GetInt32(4);
+            float    contactTime = r.GetFloat(5);
+            float    slingTime   = r.GetFloat(6);
+            double   volume      = r.GetFloat(7);
+            var      frames      = Surgery.ParseSurgeryFrame(r.GetString(8));
+            var      criteria    = Surgery.ParseLoseCriteria(r.GetString(9));
+            string[] parts       = r.GetString(10).Split(';');
+            Vector3    koniPos   = Surgery.ParseVector3(parts[0]);
+            Quaternion koniRot   = Surgery.ParseQuaternion(parts[1]);
+            int      findingId   = r.GetInt16(11);
+
+            return new Surgery(id, username, timestamp, maxDepth, lletz,
+                contactTime, slingTime, volume, frames, criteria,
+                koniPos, koniRot, findingId);
+        }
+
+        private static void AddParam(IDbCommand cmd, string name, object value)
+        {
+            var p = cmd.CreateParameter();
+            p.ParameterName = name;
+            p.Value = value ?? DBNull.Value;
+            cmd.Parameters.Add(p);
         }
     }
 }
 ```
 
-> **Why** `DEFAULT 0` **instead of** `NOT NULL DEFAULT x`**?** `0` is the sentinel value for "no override". The alternative would be `NULL`, but `NOT NULL DEFAULT 0` avoids null handling in C# code and keeps the merge logic in `OperationEntryPoint` directly readable:
->
+> **`GetLoseCriteriaIds()`** is a helper that must be added to `Surgery` in the domain model, returning the raw integer values of the loss criteria list:
 > ```csharp
-> int minDepth = settings.IdealCutDepthMin != 0 ? settings.IdealCutDepthMin : patient.IdealCuttingDepth.x;
-> int maxDepth = settings.IdealCutDepthMax != 0 ? settings.IdealCutDepthMax : patient.IdealCuttingDepth.y;
+> // Surgery.cs — add alongside GetFailureReasons()
+> /// <summary>Returns the integer values of all loss criteria for DB serialization.</summary>
+> public IReadOnlyList<int> GetLoseCriteriaIds() =>
+>     loseCriteria.Select(c => (int)c).ToList();
 > ```
+
+> **`GetAllExcludingAdmin()`** must also be added to `ISurgeryRepository`:
+> ```csharp
+> /// <summary>Returns all surgeries, excluding entries from the admin/debug user, ordered by username.</summary>
+> IReadOnlyList<Surgery> GetAllExcludingAdmin();
+> ```
+
+---
+
+### SqlitePreferencesRepository.cs
+
+```csharp
+using System;
+using System.Data;
+using System.Threading.Tasks;
+using Mono.Data.Sqlite;
+using VR_Koni.Core.Infrastructure.Database;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
+
+namespace VR_Koni.Core.Infrastructure.Database.Repositories
+{
+    /// <summary>
+    /// SQLite implementation of IPreferencesRepository. Extracts user_preferences read/write from DataManager.
+    /// </summary>
+    public class SqlitePreferencesRepository : IPreferencesRepository
+    {
+        readonly DatabaseConnection _db;
+
+        public SqlitePreferencesRepository(DatabaseConnection db) => _db = db;
+
+        // Column order must match MapPreferences's reader.GetXxx(index) calls.
+        private const string SelectColumns =
+            "language, volume, is_left_handed, mirror_movement_controls, " +
+            "patient_height, person_height, magnifier_zoom, onboarding_completed, nextcloud_url";
+
+        private const string UpsertSql = @"
+            INSERT INTO user_preferences (
+                username, language, volume, is_left_handed,
+                mirror_movement_controls, patient_height, person_height,
+                magnifier_zoom, onboarding_completed, nextcloud_url
+            ) VALUES (
+                @username, @language, @volume, @is_left_handed,
+                @mirror_movement_controls, @patient_height, @person_height,
+                @magnifier_zoom, @onboarding_completed, @nextcloud_url
+            )
+            ON CONFLICT(username) DO UPDATE SET
+                language                 = excluded.language,
+                volume                   = excluded.volume,
+                is_left_handed           = excluded.is_left_handed,
+                mirror_movement_controls = excluded.mirror_movement_controls,
+                patient_height           = excluded.patient_height,
+                person_height            = excluded.person_height,
+                magnifier_zoom           = excluded.magnifier_zoom,
+                onboarding_completed     = excluded.onboarding_completed,
+                nextcloud_url            = excluded.nextcloud_url;";
+
+        /// <inheritdoc/>
+        public UserPreferences GetForUser(string username)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = $"SELECT {SelectColumns} FROM user_preferences WHERE username = @u;";
+            AddParam(cmd, "@u", username);
+            using var reader = cmd.ExecuteReader();
+            return reader.Read() ? MapPreferences(reader) : new UserPreferences();
+        }
+
+        /// <inheritdoc/>
+        public Task SaveAsync(string username, UserPreferences prefs)
+        {
+            return Task.Run(() =>
+            {
+                using var con = _db.OpenConnection();
+                using var cmd = con.CreateCommand();
+                cmd.CommandText = UpsertSql;
+                AddParam(cmd, "@username",                username);
+                AddParam(cmd, "@language",                prefs.PreferredLanguage);
+                AddParam(cmd, "@volume",                  prefs.PreferredVolume);
+                AddParam(cmd, "@is_left_handed",          prefs.IsLeftHanded);
+                AddParam(cmd, "@mirror_movement_controls", prefs.MirrorMovementControls);
+                AddParam(cmd, "@patient_height",          prefs.PatientHeight);
+                AddParam(cmd, "@person_height",           prefs.PersonHeight);
+                AddParam(cmd, "@magnifier_zoom",          prefs.MagnifierZoom);
+                AddParam(cmd, "@onboarding_completed",    prefs.IsOnboardingCompleted);
+                AddParam(cmd, "@nextcloud_url",           prefs.NextcloudUrl);
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        private static UserPreferences MapPreferences(IDataReader r) => new UserPreferences
+        {
+            // Column index order matches SelectColumns exactly.
+            PreferredLanguage      = r.GetString(0),
+            PreferredVolume        = r.GetFloat(1),
+            IsLeftHanded           = r.GetBoolean(2),
+            MirrorMovementControls = r.GetBoolean(3),
+            PatientHeight          = r.GetFloat(4),
+            PersonHeight           = r.GetFloat(5),
+            MagnifierZoom          = r.GetInt32(6),
+            IsOnboardingCompleted  = r.GetInt32(7),
+            NextcloudUrl           = r.IsDBNull(8) ? "" : r.GetString(8),
+        };
+
+        private static void AddParam(IDbCommand cmd, string name, object value)
+        {
+            var p = cmd.CreateParameter();
+            p.ParameterName = name;
+            p.Value = value ?? DBNull.Value;
+            cmd.Parameters.Add(p);
+        }
+    }
+}
+```
+
+---
+
+### SqliteAdminSettingsRepository.cs
+
+```csharp
+using System.Collections.Generic;
+using System.Data;
+using Mono.Data.Sqlite;
+using VR_Koni.Core.Infrastructure.Database;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
+
+namespace VR_Koni.Core.Infrastructure.Database.Repositories
+{
+    /// <summary>
+    /// SQLite implementation of IAdminSettingsRepository. Extracts admin_operation_settings from DataManager.
+    /// There is always exactly one row (id = AdminOperationSettings.SINGLETON_ID = 1).
+    /// </summary>
+    public class SqliteAdminSettingsRepository : IAdminSettingsRepository
+    {
+        readonly DatabaseConnection _db;
+
+        public SqliteAdminSettingsRepository(DatabaseConnection db) => _db = db;
+
+        // Column order must match MapSettings's reader.GetValue(index) calls.
+        private const string SelectColumns =
+            "id, tool_too_deep, tool_handle_contact_with_donut, " +
+            "tool_turned_on_inside, tool_turned_off_inside, tool_dropped_inside, " +
+            "tool_contact_with_cylinder_while_active, tool_dropped_while_active, " +
+            "wire_hit_wrong_object, surgery_took_too_long, " +
+            "tool_contact_with_speculum_while_active";
+
+        private const string UpdateSql = @"
+            UPDATE admin_operation_settings SET
+                tool_too_deep                           = @tool_too_deep,
+                tool_handle_contact_with_donut          = @tool_handle_contact_with_donut,
+                tool_turned_on_inside                   = @tool_turned_on_inside,
+                tool_turned_off_inside                  = @tool_turned_off_inside,
+                tool_dropped_inside                     = @tool_dropped_inside,
+                tool_contact_with_cylinder_while_active = @tool_contact_with_cylinder_while_active,
+                tool_dropped_while_active               = @tool_dropped_while_active,
+                wire_hit_wrong_object                   = @wire_hit_wrong_object,
+                surgery_took_too_long                   = @surgery_took_too_long,
+                tool_contact_with_speculum_while_active = @tool_contact_with_speculum_while_active
+            WHERE id = @id;";
+
+        /// <inheritdoc/>
+        public AdminOperationSettings GetForUser(string username)
+        {
+            // admin_operation_settings is a singleton table (always id = 1, not per-user).
+            // The username parameter is accepted to satisfy the interface but is unused here.
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = $"SELECT {SelectColumns} FROM admin_operation_settings WHERE id = @id;";
+            AddParam(cmd, "@id", AdminOperationSettings.SINGLETON_ID);
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read())
+            {
+                UnityEngine.Debug.LogError("admin_operation_settings row is missing!");
+                return new AdminOperationSettings();
+            }
+            return MapSettings(reader);
+        }
+
+        /// <inheritdoc/>
+        public void Save(string username, AdminOperationSettings settings)
+        {
+            using var con = _db.OpenConnection();
+            using var cmd = con.CreateCommand();
+            cmd.CommandText = UpdateSql;
+            AddParam(cmd, "@id",                                      AdminOperationSettings.SINGLETON_ID);
+            AddParam(cmd, "@tool_too_deep",                           settings.ToolTooDeep);
+            AddParam(cmd, "@tool_handle_contact_with_donut",          settings.ToolHandleContactWithDonut);
+            AddParam(cmd, "@tool_turned_on_inside",                   settings.ToolTurnedOnInside);
+            AddParam(cmd, "@tool_turned_off_inside",                  settings.ToolTurnedOffInside);
+            AddParam(cmd, "@tool_dropped_inside",                     settings.ToolDroppedInside);
+            AddParam(cmd, "@tool_contact_with_cylinder_while_active", settings.ToolContactWithCylinderWhileActive);
+            AddParam(cmd, "@tool_dropped_while_active",               settings.ToolDroppedWhileActive);
+            AddParam(cmd, "@wire_hit_wrong_object",                   settings.WireHitWrongObject);
+            AddParam(cmd, "@surgery_took_too_long",                   settings.SurgeryTookTooLong);
+            AddParam(cmd, "@tool_contact_with_speculum_while_active", settings.ToolContactWithSpeculumWhileActive);
+            cmd.ExecuteNonQuery();
+        }
+
+        private static AdminOperationSettings MapSettings(IDataReader r)
+        {
+            // id at index 0 is read but not stored on the domain object (it is always SINGLETON_ID).
+            // ToBool handles SQLite's integer representation of BOOLEAN columns.
+            return new AdminOperationSettings
+            {
+                ToolTooDeep                        = ToBool(r.GetValue(1)),
+                ToolHandleContactWithDonut         = ToBool(r.GetValue(2)),
+                ToolTurnedOnInside                 = ToBool(r.GetValue(3)),
+                ToolTurnedOffInside                = ToBool(r.GetValue(4)),
+                ToolDroppedInside                  = ToBool(r.GetValue(5)),
+                ToolContactWithCylinderWhileActive = ToBool(r.GetValue(6)),
+                ToolDroppedWhileActive             = ToBool(r.GetValue(7)),
+                WireHitWrongObject                 = ToBool(r.GetValue(8)),
+                SurgeryTookTooLong                 = ToBool(r.GetValue(9)),
+                ToolContactWithSpeculumWhileActive = ToBool(r.GetValue(10)),
+            };
+        }
+
+        // SQLite stores BOOLEAN as INTEGER (0/1) or LONG. Accept all three representations.
+        private static bool ToBool(object value) => value switch
+        {
+            bool b => b,
+            long l => l != 0,
+            int  i => i != 0,
+            _      => value != null && value.ToString() != "0"
+        };
+
+        private static void AddParam(IDbCommand cmd, string name, object value)
+        {
+            var p = cmd.CreateParameter();
+            p.ParameterName = name;
+            p.Value = value ?? DBNull.Value;
+            cmd.Parameters.Add(p);
+        }
+    }
+}
+```
+
+---
+
+### ResourcePatientRepository.cs
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using VR_Koni.Core.Repositories;
+using VR_Koni.ScriptableObjects;
+
+namespace VR_Koni.Core.Infrastructure.Repositories
+{
+    /// <summary>
+    /// Read-only implementation of IPatientRepository backed by ScriptableObject assets.
+    /// Loads from Resources/UI/Patients/ at construction time — no SQLite access.
+    /// </summary>
+    public class ResourcePatientRepository : IPatientRepository
+    {
+        private readonly IReadOnlyList<IPatientData> _patients;
+
+        public ResourcePatientRepository()
+        {
+            // Matches DataManager.Instance getter: Resources.LoadAll<PatientSO>("UI/Patients")
+            _patients = Resources.LoadAll<PatientSO>("UI/Patients")
+                .Cast<IPatientData>()
+                .ToList();
+        }
+
+        /// <inheritdoc/>
+        public IReadOnlyList<IPatientData> GetAll() => _patients;
+
+        /// <inheritdoc/>
+        public IPatientData GetById(int id) =>
+            _patients.FirstOrDefault(p => p.ID == id);
+    }
+}
+```
+
+> **Note:** `PatientSO` must implement `IPatientData` (defined in `KoniTrainer.Core` / `VR_Koni.Core`). Add `IPatientData` to the `PatientSO` class declaration:
+> ```csharp
+> public class PatientSO : ScriptableObject, IPatientData { ... }
+> ```
+> The interface properties (`ID`, `Name`, `Age`, etc.) already exist as public fields on `PatientSO` — add the interface declaration only, no other changes needed.
+
+---
 
 ---
 
@@ -1868,35 +2373,169 @@ namespace KoniTrainer.Core.Infrastructure.Database.Repositories
 Add private repository fields and `InjectRepositories` method. Keep all existing public methods — they now delegate:
 
 ```csharp
-// NEW fields
-private IUserRepository _userRepo;
-private ISurgeryRepository _surgeryRepo;
-private IPatientRepository _patientRepo;
+// ── NEW: repository fields ────────────────────────────────────────────────
+private IUserRepository            _userRepo;
+private ISurgeryRepository         _surgeryRepo;
+private IPatientRepository         _patientRepo;
 private IPatientSettingsRepository _patientSettingsRepo;
-private IPreferencesRepository _prefsRepo;
-private IAdminSettingsRepository _adminRepo;
+private IPreferencesRepository     _prefsRepo;
+private IAdminSettingsRepository   _adminRepo;
 
-// Called once from RootLifetimeScope after container build
+// Called once from RootLifetimeScope.RegisterBuildCallback after container build.
 public void InjectRepositories(
-    IUserRepository userRepo,
-    ISurgeryRepository surgeryRepo,
-    IPatientRepository patientRepo,
+    IUserRepository            userRepo,
+    ISurgeryRepository         surgeryRepo,
+    IPatientRepository         patientRepo,
     IPatientSettingsRepository patientSettingsRepo,
-    IPreferencesRepository prefsRepo,
-    IAdminSettingsRepository adminRepo)
+    IPreferencesRepository     prefsRepo,
+    IAdminSettingsRepository   adminRepo)
 {
-    _userRepo = userRepo;
-    _surgeryRepo = surgeryRepo;
-    _patientRepo = patientRepo;
+    _userRepo            = userRepo;
+    _surgeryRepo         = surgeryRepo;
+    _patientRepo         = patientRepo;
     _patientSettingsRepo = patientSettingsRepo;
-    _prefsRepo = prefsRepo;
-    _adminRepo = adminRepo;
+    _prefsRepo           = prefsRepo;
+    _adminRepo           = adminRepo;
+
+    // Reload Patients from repository so DataManager.Patients stays in sync.
+    Patients = _patientRepo.GetAll().OfType<PatientSO>().ToList();
 }
 
-// EXISTING public methods — change body to delegate:
-public User GetUser(string username) => _userRepo.GetByUsername(username);
-public void WriteSurgery(Surgery surgery) => _surgeryRepo.Insert(surgery);
-// ... etc. for all methods
+// ── EXISTING public methods — bodies replaced with repository delegation ──
+
+// SetSelectedPatient: local state update + optional DB persistence via adminRepo.
+// The SQL in the body is REMOVED and replaced:
+public void SetSelectedPatient(int id, bool updateDB = false)
+{
+    selectedPatient = Patients.FirstOrDefault(p => p.ID == id) ?? selectedPatient;
+    cancerText = selectedPatient.CervixCancerTexture;
+    if (updateDB)
+    {
+        var settings = _adminRepo.GetForUser(CurrentUser?.Username);
+        // selected_patient_so is persisted as part of admin settings save
+        // (or keep the direct SQL here until AdminSettings gains a SelectedPatientId property in Phase 3e)
+        using IDbConnection con = OpenConnection();
+        using IDbCommand cmd = con.CreateCommand();
+        cmd.CommandText = "UPDATE admin_operation_settings SET selected_patient_so = @id;";
+        var p = cmd.CreateParameter(); p.ParameterName = "@id"; p.Value = selectedPatient.ID;
+        cmd.Parameters.Add(p);
+        cmd.ExecuteNonQuery();
+    }
+}
+
+// SetKoniTexture: pure local state — no DB, no change needed.
+// public void SetKoniTexture(int id) { ... } — unchanged
+
+// FetchSelectedPatientID is now private and reads from admin_operation_settings.
+// It is called from InitializeDatabase() before repositories are injected,
+// so it still uses OpenConnection() directly. No change required.
+
+// InitializeDatabase: no change — still owns migration and initial admin settings load.
+// RunMigrations / MigrateDB / GetUserVersion / SetUserVersion: no change.
+
+// LoadAdminOperationSettings → delegate to _adminRepo
+private void LoadAdminOperationSettings()
+{
+    AdminSettings = _adminRepo?.GetForUser(CurrentUser?.Username)
+                   ?? LoadAdminOperationSettingsDirect(); // fallback before repo is injected
+}
+private AdminOperationSettings LoadAdminOperationSettingsDirect()
+{
+    using IDbConnection con = OpenConnection();
+    using IDbCommand cmd = con.CreateCommand();
+    cmd.CommandText = AdminOperationSettings.SqlSelectByIdQuery();
+    var p = cmd.CreateParameter(); p.ParameterName = "@id"; p.Value = AdminOperationSettings.SINGLETON_ID;
+    cmd.Parameters.Add(p);
+    using IDataReader reader = cmd.ExecuteReader();
+    return reader.Read() ? new AdminOperationSettings(reader) : new AdminOperationSettings();
+}
+
+// SaveAdminOperationSettings → delegate to _adminRepo
+public void SaveAdminOperationSettings()
+{
+    if (AdminSettings == null) return;
+    _adminRepo.Save(CurrentUser?.Username, AdminSettings);
+}
+
+// CreateUser → delegate to _userRepo
+public bool CreateUser(string username, string password)
+{
+    try
+    {
+        var user = new User(username, User.UserPrivileges.Participant);
+        _userRepo.Insert(user, new SecureString(password).Hashed);
+        return true;
+    }
+    catch (Exception ex)
+    {
+        Debug.LogWarning($"Failed to create user {username}: {ex.Message}");
+        return false;
+    }
+}
+
+// LogInUser → delegate to _userRepo, _prefsRepo, _surgeryRepo
+public bool LogInUser(string clearname, string password)
+{
+    try
+    {
+        var creds = _userRepo.FindCredentials(clearname);
+        if (creds == null) return false;
+
+        var (storedUsername, hashedPw, privilege) = creds.Value;
+        if (!new SecureString(hashedPw, true).CheckString(password)) return false;
+
+        UserPreferences preferences = _prefsRepo.GetForUser(storedUsername);
+        CurrentUser = new User(clearname, privilege, preferences);
+
+        var surgeries = _surgeryRepo.GetByUsername(storedUsername);
+        foreach (var s in surgeries) CurrentUser.AddSurgery(s);
+
+        UpdatePreferencesInGame(preferences);
+
+        bool isHashed = storedUsername == new SecureString(clearname).Hashed;
+        if (isHashed) _userRepo.MigrateHashedUsername(storedUsername, clearname);
+
+        return true;
+    }
+    catch (Exception ex)
+    {
+        Debug.LogError($"Error during login: {ex.Message}");
+        return false;
+    }
+}
+
+// LogOutCurrentUser: pure local state — no change.
+// public void LogOutCurrentUser() { CurrentUser = null; }
+
+// SortSurgeries: pure in-memory sort — no change.
+
+// WriteCurrentUserPreferences → delegate to _prefsRepo
+public bool WriteCurrentUserPreferences()
+{
+    if (CurrentUser == null) return false;
+    try
+    {
+        _prefsRepo.SaveAsync(CurrentUser.Username, CurrentUser.Preferences).GetAwaiter().GetResult();
+        return true;
+    }
+    catch (Exception ex) when (ex is SqliteException)
+    {
+        return false;
+    }
+}
+
+// GetAllSurgeriesExceptAdmin → delegate to _surgeryRepo
+public List<Surgery> GetAllSurgeriesExceptAdmin() =>
+    _surgeryRepo.GetAllExcludingAdmin().ToList();
+
+// WriteSurgery → delegate to _surgeryRepo (repo also writes back the new Id)
+public void WriteSurgery(Surgery s)
+{
+    _surgeryRepo.Insert(s);          // sets s.Id from last_insert_rowid()
+    CurrentUser?.AddSurgery(s);
+}
+
+// PrepareForUpload: closes connections — no change (no repository delegation needed).
 ```
 
 Wire the facade in `RootLifetimeScope`:
@@ -1923,10 +2562,16 @@ builder.RegisterBuildCallback(resolver =>
 
 ### Phase 1 verification
 
-- [ ] All 6 repository classes compile
-- [ ] Play mode: login, view statistics, export — all work via facade
-- [ ] `DataManager` still has the same public API — no call sites changed
-- [ ] `git diff --stat` shows only DataManager + new repository files; no logic regressions
+- [ ] Project compiles with zero errors after adding all 6 repository classes
+- [ ] `TARGET_DB_VERSION` changed from 3 to 4; migration case 4 creates `patient_settings` table
+- [ ] Existing migration cases 1–3 are untouched
+- [ ] Play mode: login (including legacy hashed-username accounts), view statistics, export — all work
+- [ ] `DataManager` public API unchanged — no existing call sites require modification
+- [ ] `WriteSurgery` correctly writes back the DB-assigned `Id` to the `Surgery` object
+- [ ] `WriteCurrentUserPreferences` persists all 9 preference columns including `nextcloud_url`
+- [ ] `LoadAdminOperationSettings` falls back to direct SQL when called before repo injection
+- [ ] `git diff --stat` shows only `DataManager.cs` + 6 new repository files; no logic regressions
+- [ ] `PatientSO` implements `IPatientData` — Unity project still compiles after adding the interface
 
 ---
 
@@ -2034,20 +2679,20 @@ namespace KoniTrainer.Core.Services
 
         public NavigationService(LifetimeScope rootScope) => _rootScope = rootScope;
 
-        /// <summary>Loads VR_WaitingRoom and shows the login screen.</summary>
+        /// <summary>Loads VR_ConsultationRoom and shows the login screen.</summary>
         public async void NavigateToLogin()
         {
             using (LifetimeScope.EnqueueParent(_rootScope))
-                await SceneManager.LoadSceneAsync("VR_WaitingRoom", LoadSceneMode.Single);
+                await SceneManager.LoadSceneAsync("VR_ConsultationRoom", LoadSceneMode.Single);
         }
 
-        /// <summary>Loads VR_WaitingRoom and optionally stores a tab target for WaitingRoomEntryPoint.</summary>
+        /// <summary>Loads VR_ConsultationRoom and optionally stores a tab target for ConsultationRoomEntryPoint.</summary>
         public async void NavigateToMainMenu(MainMenuTarget? target = null)
         {
             _pending = target;
-            if (SceneManager.GetActiveScene().name == "VR_WaitingRoom") return;
+            if (SceneManager.GetActiveScene().name == "VR_ConsultationRoom") return;
             using (LifetimeScope.EnqueueParent(_rootScope))
-                await SceneManager.LoadSceneAsync("VR_WaitingRoom", LoadSceneMode.Single);
+                await SceneManager.LoadSceneAsync("VR_ConsultationRoom", LoadSceneMode.Single);
         }
 
         /// <summary>Loads VR_MainScene and then VR_OperationRoom additively.</summary>
@@ -2177,9 +2822,9 @@ RootLifetimeScope  (DontDestroyOnLoad — survives scene changes)
 │  ├── INavigationService       (state: PendingMainMenuTarget)
 │  └── IPatientSelectionService (events: PatientSelected)
 │
-├── WaitingRoomScope  (VR_WaitingRoom — Scoped, child of Root)
+├── ConsultationRoomScope  (VR_ConsultationRoom — Scoped, child of Root)
 │   │
-│   ├── WaitingRoomEntryPoint [IStartable]
+│   ├── ConsultationRoomEntryPoint [IStartable]
 │   │   └─ decides at start: show Login OR show MainMenu
 │   │
 │   ├── LoginPresenter          ──calls──► ISessionService.LoginAsync()
@@ -2306,17 +2951,17 @@ User        LoginView(UXML)   LoginPresenter    SessionService    NavigationServ
  │               │                 │───────────────────────────────────►│
  │               │                 │                 │ EnqueueParent    │
  │               │                 │                 │ + LoadSceneAsync │
- │               │                 │                 │ "VR_WaitingRoom" │
+ │               │                 │                 │ "VR_ConsultationRoom" │
 ```
 
 **What happens after the scene loads?**
 
 ```
-VR_WaitingRoom reloads
+VR_ConsultationRoom reloads
        │
-       └─► WaitingRoomScope.Configure() — registers all presenters
+       └─► ConsultationRoomScope.Configure() — registers all presenters
                │
-               └─► WaitingRoomEntryPoint.Start()
+               └─► ConsultationRoomEntryPoint.Start()
                          │
                          ├─ _session.IsLoggedIn == true
                          │
@@ -2396,8 +3041,8 @@ namespace KoniTrainer.Authentication
             _navigation = navigation;
         }
 
-        // Called from WaitingRoomEntryPoint (or Scene startup)
-        /// <summary>Wires all UXML elements and registers the login button callback. Must be called by WaitingRoomEntryPoint.</summary>
+        // Called from ConsultationRoomEntryPoint (or Scene startup)
+        /// <summary>Wires all UXML elements and registers the login button callback. Must be called by ConsultationRoomEntryPoint.</summary>
         public void Bind(VisualElement root)
         {
             _root = root;
@@ -2459,7 +3104,7 @@ namespace KoniTrainer.Authentication
 
         /// <summary>
         /// Binds the presenter to the DSGVO panel subtree.
-        /// Must be called by WaitingRoomEntryPoint before the panel is visible.
+        /// Must be called by ConsultationRoomEntryPoint before the panel is visible.
         /// </summary>
         public void Bind(VisualElement root)
         {
@@ -2522,7 +3167,7 @@ namespace KoniTrainer.Authentication
 
         /// <summary>
         /// Binds the presenter to the given VisualElement subtree.
-        /// Must be called by WaitingRoomEntryPoint before the panel is visible.
+        /// Must be called by ConsultationRoomEntryPoint before the panel is visible.
         /// </summary>
         public void Bind(VisualElement root)
         {
@@ -2598,11 +3243,11 @@ namespace KoniTrainer.Authentication
 
 ---
 
-## Step 3a.3 — WaitingRoomScope
+## Step 3a.3 — ConsultationRoomScope
 
-All WaitingRoom presenters (Authentication + MainMenu) live in one scene scope, as shown in koni-restructure.md. Authentication gets its own scope only if it's in a separate scene; here both screens share `VR_WaitingRoom`.
+All ConsultationRoom presenters (Authentication + MainMenu) live in one scene scope, as shown in koni-restructure.md. Authentication gets its own scope only if it's in a separate scene; here both screens share `VR_ConsultationRoom`.
 
-**New file:** `Assets/KoniTrainer/Core/Infrastructure/Scopes/WaitingRoomScope.cs`
+**New file:** `Assets/KoniTrainer/Core/Infrastructure/Scopes/ConsultationRoomScope.cs`
 
 ```csharp
 using KoniTrainer.Authentication;
@@ -2614,9 +3259,9 @@ using UnityEngine.UIElements;
 namespace KoniTrainer.Core.Infrastructure
 {
     /// <summary>
-    /// VContainer scope for the VR_WaitingRoom scene. Registers all authentication and MainMenu presenters as scoped dependencies.
+    /// VContainer scope for the VR_ConsultationRoom scene. Registers all authentication and MainMenu presenters as scoped dependencies.
     /// </summary>
-    public class WaitingRoomScope : LifetimeScope
+    public class ConsultationRoomScope : LifetimeScope
     {
         // Inspector-wired UIDocuments from the scene
         [SerializeField] UIDocument loginDocument;
@@ -2635,13 +3280,13 @@ namespace KoniTrainer.Core.Infrastructure
 
             // Remaining presenters added in Phase 3c (MainMenu)
 
-            builder.RegisterEntryPoint<WaitingRoomEntryPoint>();
+            builder.RegisterEntryPoint<ConsultationRoomEntryPoint>();
         }
     }
 }
 ```
 
-**New file:** `Assets/KoniTrainer/Core/Infrastructure/Scopes/WaitingRoomEntryPoint.cs`
+**New file:** `Assets/KoniTrainer/Core/Infrastructure/Scopes/ConsultationRoomEntryPoint.cs`
 
 ```csharp
 using KoniTrainer.Authentication;
@@ -2654,11 +3299,11 @@ using VContainer.Unity;
 namespace KoniTrainer.Core.Infrastructure
 {
     /// <summary>
-    /// Entry point for the WaitingRoom scene. Decides at startup whether to show Login or
+    /// Entry point for the ConsultationRoom scene. Decides at startup whether to show Login or
     /// MainMenu and binds the corresponding presenters to their
     /// VisualElement subtrees. Called by VContainer as <c>IStartable</c>.
     /// </summary>
-    public class WaitingRoomEntryPoint : IStartable
+    public class ConsultationRoomEntryPoint : IStartable
     {
         readonly LoginPresenter        _login;
         readonly RegisterPresenter     _register;
@@ -2668,7 +3313,7 @@ namespace KoniTrainer.Core.Infrastructure
         readonly UIDocument            _mainMenuDoc;
         readonly ISessionService       _session;
 
-        public WaitingRoomEntryPoint(
+        public ConsultationRoomEntryPoint(
             LoginPresenter        login,
             RegisterPresenter     register,
             DsgvoPresenter        dsgvo,
@@ -2716,9 +3361,9 @@ namespace KoniTrainer.Core.Infrastructure
 
 ### Scene setup for Phase 3a
 
-1. Open `VR_WaitingRoom.unity`
+1. Open `VR_ConsultationRoom.unity`
 2. Remove `LoginRegisterScreenManager` MonoBehaviour (or disable it)
-3. Create empty GameObject `WaitingRoomScope`, add `WaitingRoomScope` component
+3. Create empty GameObject `ConsultationRoomScope`, add `ConsultationRoomScope` component
 4. Set `parentReference` to `RootLifetimeScope`
 5. Wire `loginDocument` and `mainMenuDocument` Inspector fields to the existing `UIDocument` components in the scene
 
@@ -2741,7 +3386,7 @@ namespace KoniTrainer.Core.Infrastructure
 
 # Phase 3b — MainMenu Feature
 
-**New file:** `Assets/KoniTrainer/Features/MainMenu/WaitingRoomScope.cs`
+**New file:** `Assets/KoniTrainer/Features/MainMenu/ConsultationRoomScope.cs`
 
 ```csharp
 using UnityEngine;
@@ -2751,7 +3396,7 @@ using VContainer.Unity;
 
 namespace KoniTrainer.MainMenu
 {
-    public class WaitingRoomScope : LifetimeScope
+    public class ConsultationRoomScope : LifetimeScope
     {
         // see Phase 3b — MainMenu Feature below
     }
@@ -2765,7 +3410,7 @@ This is the most extensive migration. `MainMenuScreenManager` is replaced by `Ma
 ## Component Diagram: MainMenu
 
 ```
-WaitingRoomEntryPoint.Start()
+ConsultationRoomEntryPoint.Start()
         │
         ├─ IsLoggedIn? No ──► LoginPresenter.Bind(loginRoot)
         │
@@ -2821,7 +3466,7 @@ User    MainMenuTabController    SessionService    NavigationService
  │            │                   │                  │
  │            │ NavigateToLogin() │                  │
  │            │─────────────────────────────────────►│
- │            │                   │                  │ LoadSceneAsync("VR_WaitingRoom")
+ │            │                   │                  │ LoadSceneAsync("VR_ConsultationRoom")
  │            │                   │                  │
  │            │ IDisposable.Dispose()                │
  │            │ LoggedOut -= OnLoggedOut  ◄───────────┘
@@ -2885,7 +3530,7 @@ namespace KoniTrainer.MainMenu
 
         /// <summary>
         /// Wires all tab buttons and sub-presenters to the given UXML root and activates the initial tab.
-        /// Must be called by WaitingRoomEntryPoint when the user is logged in.
+        /// Must be called by ConsultationRoomEntryPoint when the user is logged in.
         /// </summary>
         public void Bind(VisualElement root)
         {
@@ -3302,10 +3947,10 @@ namespace KoniTrainer.MainMenu
 
 ---
 
-## Step 3c.3 — Final WaitingRoomScope (complete Configure)
+## Step 3c.3 — Final ConsultationRoomScope (complete Configure)
 
-`WaitingRoomScope` accumulates registrations across Phases 3a → 3c → 3d → 3e → 3f.
-Below is the **final consolidated** version after all WaitingRoom phases are complete:
+`ConsultationRoomScope` accumulates registrations across Phases 3a → 3c → 3d → 3e → 3f.
+Below is the **final consolidated** version after all ConsultationRoom phases are complete:
 
 ```csharp
 using KoniTrainer.Admin;
@@ -3320,10 +3965,10 @@ using VContainer.Unity;
 namespace KoniTrainer.Core.Infrastructure
 {
     /// <summary>
-    /// Final VContainer scope for VR_WaitingRoom after all migration phases.
+    /// Final VContainer scope for VR_ConsultationRoom after all migration phases.
     /// Registers authentication, MainMenu, admin, statistics, and export presenters.
     /// </summary>
-    public class WaitingRoomScope : LifetimeScope
+    public class ConsultationRoomScope : LifetimeScope
     {
         [SerializeField] UIDocument loginDocument;
         [SerializeField] UIDocument mainMenuDocument;
@@ -3370,7 +4015,7 @@ namespace KoniTrainer.Core.Infrastructure
             builder.Register<StatisticsDetailPresenter>(Lifetime.Scoped);
             builder.Register<StatisticsTrendPresenter>(Lifetime.Scoped);
 
-            builder.RegisterEntryPoint<WaitingRoomEntryPoint>();
+            builder.RegisterEntryPoint<ConsultationRoomEntryPoint>();
         }
     }
 }
@@ -3727,7 +4372,7 @@ namespace KoniTrainer.PatientSelection
 }
 ```
 
-Register in `WaitingRoomScope`:
+Register in `ConsultationRoomScope`:
 
 ```csharp
 builder.Register<PatientSelectionPresenter>(Lifetime.Scoped);
@@ -3934,7 +4579,7 @@ namespace KoniTrainer.Admin
 }
 ```
 
-Register Export services and `AdminPresenter` together in `WaitingRoomScope`. There is no separate `ExportScope`:
+Register Export services and `AdminPresenter` together in `ConsultationRoomScope`. There is no separate `ExportScope`:
 
 ```csharp
 // Export services — registered here for the first time with VContainer
@@ -4318,7 +4963,7 @@ namespace KoniTrainer.Statistics
 }
 ```
 
-Register in `WaitingRoomScope`:
+Register in `ConsultationRoomScope`:
 
 ```csharp
 builder.Register<StatisticsTabController>(Lifetime.Scoped);
@@ -5356,7 +6001,7 @@ grep -r "static event"           Assets/ --include="*.cs" | grep -v ".meta"
 
 | Element              | Convention                           | Example                                                            |
 |----------------------|--------------------------------------|--------------------------------------------------------------------|
-| LifetimeScope        | `{Scene}Scope`                         | `WaitingRoomScope`, `OperationRoomScope`, `CalibrationScope`             |
+| LifetimeScope        | `{Scene}Scope`                         | `ConsultationRoomScope`, `OperationRoomScope`, `CalibrationScope`             |
 | Presenter            | `{View}Presenter`                      | `LoginPresenter`, `AdminPresenter`                                     |
 | TabController        | `{Feature}TabController`               | `MainMenuTabController`, `StatisticsTabController`                     |
 | ViewModel            | `{Feature}ViewModel`                   | `PatientSelectionViewModel`                                          |
@@ -5372,7 +6017,7 @@ grep -r "static event"           Assets/ --include="*.cs" | grep -v ".meta"
 | 0     | `RootLifetimeScope.cs`, `KoniTrainer.Core.asmdef`, 5 repository interfaces, 3 service interfaces, 3 event structs | —                                                                         |
 | 1     | 5 repository implementations, `DatabaseConnection.cs`                                                           | (DataManager gutted to facade)                                            |
 | 2     | `SessionService.cs`, `NavigationService.cs`, `PatientSelectionService.cs`                                           | —                                                                         |
-| 3a    | `LoginPresenter.cs`, `RegisterPresenter.cs`, `DsgvoPresenter.cs`, `WaitingRoomScope.cs`                               | `LoginRegisterScreenManager.cs`                                             |
+| 3a    | `LoginPresenter.cs`, `RegisterPresenter.cs`, `DsgvoPresenter.cs`, `ConsultationRoomScope.cs`                               | `LoginRegisterScreenManager.cs`                                             |
 | 3b    | `CalibrationScope.cs`, `CalibrationService.cs`, `HeightAdjustmentPresenter.cs`                                      | Old calibration manager                                                   |
 | 3c    | `MainMenuTabController.cs`, `HomePresenter.cs`, `SettingsPresenter.cs`, etc.                                        | `MainMenuScreenManager.cs`                                                  |
 | 3d    | `PatientSelectionPresenter.cs`, `PatientSelectionViewModel.cs`                                                    | `PatientSelectionSubView.cs` (old)                                          |

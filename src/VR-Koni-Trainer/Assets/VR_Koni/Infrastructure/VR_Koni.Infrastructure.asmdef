@@ -1,0 +1,20 @@
+{
+  "name": "VR_Koni.Infrastructure",
+  "rootNamespace": "",
+  "references": [
+    "VR_Koni.Domain",
+    "VR_Koni.Core",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Mono.Data.Sqlite.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

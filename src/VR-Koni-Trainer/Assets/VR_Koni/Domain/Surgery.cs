@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -28,11 +27,7 @@ namespace VR_Koni.Domain
         public Vector3    KoniPosition { get; private set; }
         public Quaternion KoniRotation { get; private set; }
         public Vector3    KoniScale    { get; private set; }
-
-        public const string SQL_SELECT_HEADER =
-            "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-            "volume, data, failure_reason, koni_transform, finding_id";
-
+        
         private const int    WINDOW_SIZE        = 8;
         private const float  THOUSANDFLOAT     = 1000f;
         private const int    THOUSAND          = 1000;
@@ -97,27 +92,41 @@ namespace VR_Koni.Domain
             KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
         }
-
-        /// <summary>Constructor used when loading a row from the database.</summary>
-        public Surgery(IDataReader result)
+        
+        /// <summary>
+        /// Constructor used by SqliteSurgeryRepository when loading from the database.
+        /// All string-encoded fields (frame data, loss criteria, transform) are pre-parsed by the repository.
+        /// </summary>
+        public Surgery(
+            int             id,
+            string          username,
+            DateTime        timestamp,
+            float           maxDepthInMm,
+            int             lletz,
+            float           contactTimeInSeconds,
+            float           slingOnTimeInSeconds,
+            double          volumeInMm,
+            List<SurgeryFrame>     surgeryFrame,
+            List<LoseCriteria>     loseCriteria,
+            Vector3         koniPosition,
+            Quaternion      koniRotation,
+            int             findingId)
         {
-            Id                   = result.GetInt16(0);
-            Username             = result.GetString(1);
-            Timestamp            = DateTime.ParseExact(result.GetString(2), TIMESTAMP_FORMAT, CultureInfo.InvariantCulture);
-            MaxDepthInMm         = result.GetFloat(3);
-            LLETZ                = result.GetInt32(4);
-            ContactTimeInSeconds = result.GetFloat(5);
-            SlingOnTimeInSeconds = result.GetFloat(6);
-            VolumeInMm           = result.GetFloat(7);
-            SurgeryFrame            = ParseSurgeryFrame(result.GetString(8));
-            loseCriteria         = ParseLoseCriteria(result.GetString(9));
-            string[] parts       = result.GetString(10).Split(';');
-            KoniPosition         = ParseVector3(parts[0]);
-            KoniRotation         = ParseQuaternion(parts[1]);
+            Id                   = id;
+            Username             = username;
+            Timestamp            = timestamp;
+            MaxDepthInMm         = maxDepthInMm;
+            LLETZ                = lletz;
+            ContactTimeInSeconds = contactTimeInSeconds;
+            SlingOnTimeInSeconds = slingOnTimeInSeconds;
+            VolumeInMm           = volumeInMm;
+            SurgeryFrame         = surgeryFrame;
+            this.loseCriteria    = loseCriteria;
+            KoniPosition         = koniPosition;
+            KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
-            FindingID            = result.GetInt16(11);
+            FindingID            = findingId;
         }
-
         // --- public helpers ---
 
         /// <summary>True when the surgery had no failure criteria.</summary>
@@ -159,53 +168,15 @@ namespace VR_Koni.Domain
 
         public string GetImagePath() =>
             Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
+        
+        /// <summary>Returns the integer values of all loss criteria for DB serialization.</summary>
+        public IReadOnlyList<int> GetLoseCriteriaIds() =>
+            loseCriteria.Select(c => (int)c).ToList();
+        
+        
+        // ---  parsing ---
 
-        public Dictionary<string, object> GetSqlParameters()
-        {
-            CultureInfo us = CultureInfo.InvariantCulture;
-            CultureInfo de = new CultureInfo("de-DE");
-
-            string frames = string.Join(";", SurgeryFrame.Select(x =>
-                $"<{x.Timestamp.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Position.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Rotation.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Depth.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.MainDirectionCoordinate.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Velocity.ToString(FLOAT_FORMAT, us)}>"));
-
-            string koni =
-                $"{KoniPosition.ToString(FLOAT_FORMAT, us)};" +
-                $"{KoniRotation.ToString(FLOAT_FORMAT, us)};" +
-                $"{KoniScale.ToString(FLOAT_FORMAT, us)}";
-
-            return new Dictionary<string, object>
-            {
-                ["@username"]       = Username,
-                ["@Timestamp"]      = Timestamp.ToString(TIMESTAMP_FORMAT, de),
-                ["@max_depth"]      = MaxDepthInMm.ToString(MAX_DEPTH_FORMAT, us),
-                ["@lletz"]          = LLETZ,
-                ["@contact_time"]   = ContactTimeInSeconds.ToString(FLOAT_FORMAT, us),
-                ["@sling_on_time"]  = SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, us),
-                ["@volume"]         = VolumeInMm.ToString(FLOAT_FORMAT, us),
-                ["@data"]           = frames,
-                ["@failure_reason"] = string.Join(',', loseCriteria.Select(c => (int)c)),
-                ["@finding_id"]     = FindingID,
-                ["@koni_transform"] = koni
-            };
-        }
-
-        public static string SqlPostQuery() => @"
-            INSERT INTO surgery (
-                username, Timestamp, max_depth, lletz, contact_time, sling_on_time,
-                volume, data, failure_reason, finding_id, koni_transform
-            ) VALUES (
-                @username, @Timestamp, @max_depth, @lletz, @contact_time,
-                @sling_on_time, @volume, @data, @failure_reason, @finding_id, @koni_transform
-            );";
-
-        // --- private parsing ---
-
-        private List<SurgeryFrame> ParseSurgeryFrame(string input)
+        public static List<SurgeryFrame> ParseSurgeryFrame(string input)
         {
             List<SurgeryFrame> list = new List<SurgeryFrame>();
             foreach (string entry in input.Split(';'))
@@ -213,7 +184,7 @@ namespace VR_Koni.Domain
                 string t = entry.Trim().Trim('<', '>');
                 if (string.IsNullOrEmpty(t)) continue;
                 List<string> p = SplitTopLevel(t);
-                list.Add(new SurgeryFrame
+                list.Add(new SurgeryFrame()
                 {
                     Timestamp               = float.Parse(p[0], CultureInfo.InvariantCulture),
                     Position                = ParseVector3(p[1]),
@@ -226,7 +197,7 @@ namespace VR_Koni.Domain
             return list;
         }
 
-        private static Vector3 ParseVector3(string s)
+        public static Vector3 ParseVector3(string s)
         {
             string[] n = s.Trim('(', ')').Split(',');
             return new Vector3(
@@ -235,7 +206,7 @@ namespace VR_Koni.Domain
                 float.Parse(n[2], CultureInfo.InvariantCulture));
         }
 
-        private static Quaternion ParseQuaternion(string s)
+        public static Quaternion ParseQuaternion(string s)
         {
             string[] n = s.Trim('(', ')').Split(',');
             return new Quaternion(
