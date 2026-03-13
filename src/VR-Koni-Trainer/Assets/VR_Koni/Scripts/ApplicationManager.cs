@@ -1,15 +1,18 @@
 using System;
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
+using UnityEngine.XR.Management;
 using VR_Koni.GUI;
 using VR_Koni.Localization;
 using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Views.MainMenu.Scripts;
 using VR_Koni.UserData;
 using static VR_Koni.UI.Base.LocalizationHelper;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace VR_Koni
 {
@@ -69,6 +72,9 @@ namespace VR_Koni
 
             IEnumerator LoadScenes()
             {
+                yield return XRGeneralSettings.Instance.Manager.InitializeLoader();
+                if (XRGeneralSettings.Instance.Manager.activeLoader != null)
+                    XRGeneralSettings.Instance.Manager.StartSubsystems();
                 yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
                 yield return SceneHelper.LoadScene("VR_OperationRoom");
             }
@@ -76,6 +82,13 @@ namespace VR_Koni
 
         private static void SwitchToConsultationRoom()
         {
+            var xr = XRGeneralSettings.Instance?.Manager;
+            if (xr != null && xr.isInitializationComplete)
+            {
+                xr.StopSubsystems();
+                xr.DeinitializeLoader();
+            }
+
             if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
                 instance.StartCoroutine(SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single));
         }
