@@ -71,7 +71,7 @@ namespace VR_Koni
 
             IEnumerator LoadScenes()
             {
-                yield return SceneHelper.LoadScene("VR_MainScene", mode: LoadSceneMode.Single);
+                yield return SceneHelper.LoadScene("VR_MainScene", mode: LoadSceneMode.Single); // clear any other scenes
                 yield return SceneHelper.LoadScene("VR_OperationRoom");
             }
         }

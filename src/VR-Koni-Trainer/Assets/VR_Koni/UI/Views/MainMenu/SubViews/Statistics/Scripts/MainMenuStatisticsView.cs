@@ -131,6 +131,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void ResetViewSelections()
         {
+            ApplyStatisticsAvailability();
             foreach (IMainMenuView view in allSubViews)
             {
                 view.ResetViewSelections();
@@ -167,7 +168,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
             if (selectedView == trendSubView)
             {
-                trendSubView.LoadTrendCharts(trendSubView.AllSurgeries);
+                trendSubView.Reload();
             }
 
             selectedView.RootElement.SetIsVisible(true);

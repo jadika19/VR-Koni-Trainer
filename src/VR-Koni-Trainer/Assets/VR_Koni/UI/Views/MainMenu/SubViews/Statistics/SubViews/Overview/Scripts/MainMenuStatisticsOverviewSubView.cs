@@ -219,7 +219,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             surgerySelector.UnregisterValueChangedCallback(SurgerySelectorChanged);
         }
 
-        public void ResetViewSelections() {}
+        public void ResetViewSelections() => RefreshSurgeries();
 
         //Surgery dropdown filter logic
         private void SurgerySelectorChanged(ChangeEvent<string> evt)

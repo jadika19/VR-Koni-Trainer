@@ -41,7 +41,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         private Button trendDepthButton;
         private Button trendVelocityButton;
         private Button trendDeviationButton;
-        private List<Surgery> allSurgeries;
+        private List<Surgery> allSurgeries = new List<Surgery>();
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -230,6 +230,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             lastSelectedStatisticsSubViewButton?.RemoveFromClassList("selected");
             selectedButton?.AddToClassList("selected");
             lastSelectedStatisticsSubViewButton = selectedButton;
+        }
+
+        public void Reload()
+        {
+            allSurgeries = DataManager.Instance?.CurrentUser?.Surgeries ?? new List<Surgery>();
+            LoadTrendCharts(allSurgeries);
         }
 
         public void LoadTrendCharts(List<Surgery> surgeries)

@@ -124,6 +124,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.SubViews.
             AddDataToPieCharts();
         }
 
-        public void ResetViewSelections() {}
+        public void ResetViewSelections()
+        {
+            winLossPieChart.ClearData();
+            lletzScorePieChart.ClearData();
+            AddDataToPieCharts();
+        }
     }
 }
