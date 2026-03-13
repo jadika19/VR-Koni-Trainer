@@ -37,8 +37,8 @@ namespace VR_Koni.UserData.Export
             UploadOrchestrator uploadOrchestrator = new UploadOrchestrator(
                                                                            exportService,
                                                                            uploadManager,
-                                                                           () => DataManager.dbPath,
-                                                                           () => DataManager.surgeryDataPath,
+                                                                           () => DataManager.DBPath,
+                                                                           () => DataManager.SurgeryDataPath,
                                                                            () => DataManager.Instance.PrepareForUpload());
 
             ExportViewModel viewModel = new ExportViewModel();

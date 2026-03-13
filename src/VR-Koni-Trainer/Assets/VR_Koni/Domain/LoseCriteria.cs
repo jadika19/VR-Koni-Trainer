@@ -17,4 +17,5 @@ namespace VR_Koni.Domain
         WIRE_HIT_WRONG_OBJECT                   = -9,
         TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE = -10
     }
+    
 }

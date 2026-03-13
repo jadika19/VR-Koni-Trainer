@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Data;
 
 namespace VR_Koni.Domain
 {
@@ -8,13 +6,6 @@ namespace VR_Koni.Domain
     public class AdminOperationSettings
     {
         public const int SINGLETON_ID = 1;
-
-        public const string SQL_SELECT_HEADER =
-            "id, tool_too_deep, tool_handle_contact_with_donut, " +
-            "tool_turned_on_inside, tool_turned_off_inside, tool_dropped_inside, " +
-            "tool_contact_with_cylinder_while_active, tool_dropped_while_active, " +
-            "wire_hit_wrong_object, surgery_took_too_long, " +
-            "tool_contact_with_speculum_while_active";
 
         public static readonly LoseCriteria[] ConfigurableLoseCriteria =
         {
@@ -42,24 +33,7 @@ namespace VR_Koni.Domain
         public bool WireHitWrongObject                 { get; set; } = true;
         public bool SurgeryTookTooLong                 { get; set; } = true;
         public bool ToolContactWithSpeculumWhileActive { get; set; } = true;
-
-        public AdminOperationSettings() { }
-
-        public AdminOperationSettings(IDataReader reader)
-        {
-            id                               = reader.GetInt32(0);
-            ToolTooDeep                      = ToBool(reader.GetValue(1));
-            ToolHandleContactWithDonut       = ToBool(reader.GetValue(2));
-            ToolTurnedOnInside               = ToBool(reader.GetValue(3));
-            ToolTurnedOffInside              = ToBool(reader.GetValue(4));
-            ToolDroppedInside                = ToBool(reader.GetValue(5));
-            ToolContactWithCylinderWhileActive = ToBool(reader.GetValue(6));
-            ToolDroppedWhileActive           = ToBool(reader.GetValue(7));
-            WireHitWrongObject               = ToBool(reader.GetValue(8));
-            SurgeryTookTooLong               = ToBool(reader.GetValue(9));
-            ToolContactWithSpeculumWhileActive = ToBool(reader.GetValue(10));
-        }
-
+        
         public bool IsLoseCriteriaEnabled(LoseCriteria criteria) => criteria switch
         {
             LoseCriteria.SURGERY_TOOK_TOO_LONG                   => SurgeryTookTooLong,
@@ -91,39 +65,6 @@ namespace VR_Koni.Domain
                 case LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE: ToolContactWithSpeculumWhileActive = enabled; break;
             }
         }
-
-        public static string SqlSelectByIdQuery() => $@"
-            SELECT {SQL_SELECT_HEADER}
-            FROM admin_operation_settings WHERE id = @id;";
-
-        public static string SqlUpdateQuery() => @"
-            UPDATE admin_operation_settings SET
-                tool_too_deep                           = @tool_too_deep,
-                tool_handle_contact_with_donut          = @tool_handle_contact_with_donut,
-                tool_turned_on_inside                   = @tool_turned_on_inside,
-                tool_turned_off_inside                  = @tool_turned_off_inside,
-                tool_dropped_inside                     = @tool_dropped_inside,
-                tool_contact_with_cylinder_while_active = @tool_contact_with_cylinder_while_active,
-                tool_dropped_while_active               = @tool_dropped_while_active,
-                wire_hit_wrong_object                   = @wire_hit_wrong_object,
-                surgery_took_too_long                   = @surgery_took_too_long,
-                tool_contact_with_speculum_while_active = @tool_contact_with_speculum_while_active
-            WHERE id = @id;";
-
-        public Dictionary<string, object> GetSqlParameters() => new()
-        {
-            ["@id"]                                      = id,
-            ["@tool_too_deep"]                           = ToolTooDeep,
-            ["@tool_handle_contact_with_donut"]          = ToolHandleContactWithDonut,
-            ["@tool_turned_on_inside"]                   = ToolTurnedOnInside,
-            ["@tool_turned_off_inside"]                  = ToolTurnedOffInside,
-            ["@tool_dropped_inside"]                     = ToolDroppedInside,
-            ["@tool_contact_with_cylinder_while_active"] = ToolContactWithCylinderWhileActive,
-            ["@tool_dropped_while_active"]               = ToolDroppedWhileActive,
-            ["@wire_hit_wrong_object"]                   = WireHitWrongObject,
-            ["@surgery_took_too_long"]                   = SurgeryTookTooLong,
-            ["@tool_contact_with_speculum_while_active"] = ToolContactWithSpeculumWhileActive
-        };
 
         private static bool ToBool(object value) => value switch
         {

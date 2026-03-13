@@ -62,7 +62,7 @@ namespace VR_Koni
                 (float)activeSling.GetContactTime(),
                 loseCriteria,
                 DataManager.Instance.CurrentUser.Username,
-                DataManager.Instance.selectedPatient?.ID ?? -1,
+                DataManager.Instance.SelectedPatient?.ID ?? -1,
                 8,  // TODO Phase 1: idealDepthMin from PatientSettings
                 10,  // TODO Phase 1: idealDepthMax from PatientSettings
                 koniTransform.position,

@@ -55,7 +55,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         public void ApplyPatientTextureIfNeeded()
         {
-            Texture2D tex = DataManager.Instance.cancerText;
+            Texture2D tex = DataManager.Instance.CancerText;
             if (tex != lastTex)
             {
                 rayMarchMaterial.SetTexture("_CancerTex", tex);

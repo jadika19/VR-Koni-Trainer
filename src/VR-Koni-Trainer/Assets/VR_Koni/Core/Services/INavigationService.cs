@@ -1,0 +1,23 @@
+namespace VR_Koni.Core.Services
+{
+    /// <summary>
+    /// Defines scene transition operations and holds a pending MainMenu tab target.
+    /// </summary>
+    public interface INavigationService
+    {
+        /// <summary>Pending tab target for the next MainMenu load. Consumed once on read (null afterwards).</summary>
+        MainMenuTarget? PendingMainMenuTarget { get; }
+
+        /// <summary>Loads the ConsultationRoom scene and shows the login screen.</summary>
+        void NavigateToLogin();
+
+        /// <summary>Loads the ConsultationRoom scene and optionally opens a specific tab directly.</summary>
+        void NavigateToMainMenu(MainMenuTarget? target = null);
+
+        /// <summary>Loads the operation scenes (MainScene + OperationRoom additive).</summary>
+        void NavigateToOperation();
+
+    }
+
+    public enum MainMenuTarget { Home, Statistics, Guide, Settings, Tutorials, Admin, About }
+}

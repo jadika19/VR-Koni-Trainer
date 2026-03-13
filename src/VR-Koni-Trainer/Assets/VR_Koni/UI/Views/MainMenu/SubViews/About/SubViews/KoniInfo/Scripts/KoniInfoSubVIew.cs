@@ -45,8 +45,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
             SetValues(
                 Application.version,
                 $"{DataManager.TARGET_DB_VERSION}",
-                DataManager.dbPath,
-                DataManager.surgeryDataPath
+                DataManager.DBPath,
+                DataManager.SurgeryDataPath
             );
         }
 

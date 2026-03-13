@@ -36,7 +36,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
-            patientData = DataManager.Instance.selectedPatient;
+            patientData = DataManager.Instance.SelectedPatient;
             InitializeLocalization();
 
             patientName = rootElement.Q<Label>("PatientName");

@@ -143,7 +143,7 @@ namespace VR_Koni.OperationRoom
             if (!sdfSling.IsInside || !sdfSling.IsRecording) return;
 
             float depth = sdfSling.CurrentDepth * -1000f;
-            if (depth > DataManager.Instance.selectedPatient.MaxDepthMm)
+            if (depth > DataManager.Instance.SelectedPatient.MaxDepthMm)
                 AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_TOO_DEEP);
         }
 
