@@ -108,6 +108,7 @@ namespace VR_Koni.Scopes
         {
             DataManager.Instance.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
+            loginScreenManager.SwitchToLoginView();
             loginDoc.rootVisualElement.SetIsVisible(true);
             mainMenuDoc.rootVisualElement.SetIsVisible(false);
         }

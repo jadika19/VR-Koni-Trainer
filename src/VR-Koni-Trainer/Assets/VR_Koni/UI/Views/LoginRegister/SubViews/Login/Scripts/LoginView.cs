@@ -82,6 +82,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         
         public void ClearAll()
         {
+            usernameTextField.value = string.Empty;
+            passwordTextField.value = string.Empty;
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
             errorLabel.text = string.Empty;
             errorLabel.SetIsVisible(false);
