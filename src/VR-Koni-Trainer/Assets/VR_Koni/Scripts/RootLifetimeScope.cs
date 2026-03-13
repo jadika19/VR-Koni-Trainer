@@ -12,8 +12,17 @@ namespace VR_Koni
 {
     public class RootLifetimeScope : LifetimeScope
     {
+        // TODO: Replace with a dedicated persistent Bootstrap scene that is never unloaded,
+        //       so RootLifetimeScope lives there once and ConsultationRoom / VR scenes
+        //       load additively. Until then, this guard prevents a duplicate scope (and a
+        //       fresh SessionService with CurrentUser = null) from being created each time
+        //       the ConsultationRoom scene reloads after returning from VR.
+        private static RootLifetimeScope instance;
+
         protected override void Awake()
         {
+            if (instance != null) { Destroy(gameObject); return; }
+            instance = this;
             DontDestroyOnLoad(gameObject);
             base.Awake();
         }

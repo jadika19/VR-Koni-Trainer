@@ -83,8 +83,8 @@ namespace VR_Koni.Scopes
                 loginScreenManager.DsgvoView,
                 onBack: () => loginScreenManager.ShowPrivacyPolicy(false));
 
-            loginDoc.rootVisualElement.SetIsVisible(true);
-            mainMenuDoc.rootVisualElement.SetIsVisible(false);
+            loginDoc.gameObject.SetActive(true);
+            mainMenuDoc.gameObject.SetActive(false);
 
             // Returning from VR — user is already authenticated, go straight to main menu
             if (session.CurrentUser != null)
@@ -109,16 +109,16 @@ namespace VR_Koni.Scopes
             DataManager.Instance.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
             loginScreenManager.SwitchToLoginView();
-            loginDoc.rootVisualElement.SetIsVisible(true);
-            mainMenuDoc.rootVisualElement.SetIsVisible(false);
+            loginDoc.gameObject.SetActive(true);
+            mainMenuDoc.gameObject.SetActive(false);
         }
 
         // ── Navigation ───────────────────────────────────────────────────────────
 
         private void ShowMainMenu()
         {
-            loginDoc.rootVisualElement.SetIsVisible(false);
-            mainMenuDoc.rootVisualElement.SetIsVisible(true);
+            loginDoc.gameObject.SetActive(false);
+            mainMenuDoc.gameObject.SetActive(true);
             mainMenuScreenManager.RefreshUserDisplay();
             InitializePatientSelection();
         }

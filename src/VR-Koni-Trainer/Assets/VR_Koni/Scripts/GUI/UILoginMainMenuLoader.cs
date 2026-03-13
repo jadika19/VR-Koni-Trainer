@@ -19,7 +19,7 @@ namespace VR_Koni
     
         private void Awake()
         {
-            ChangeUIDocument(ApplicationManager.isLoggedIn);
+            ChangeUIDocument(ApplicationManager.IsLoggedIn);
             ApplicationManager.OnLoginStateChanged += ChangeUIDocument;
         }
 

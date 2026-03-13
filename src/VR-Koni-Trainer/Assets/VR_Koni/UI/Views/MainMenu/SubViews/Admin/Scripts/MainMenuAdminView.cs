@@ -107,6 +107,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         private void RegisterProviders()
         {
+            availableProviders.Clear();
+
             // Load persisted URL from current user's preferences
             string savedUrl = exportPresenter?.GetSavedNextcloudUrl();
 

@@ -21,8 +21,8 @@ namespace VR_Koni
 
         public delegate void LoginHandler(bool isLoggedIn);
 
-        public static bool isLoggedIn = false;
-        
+        public static bool IsLoggedIn;
+
         private void Awake()
         {
             if (instance)
@@ -34,13 +34,13 @@ namespace VR_Koni
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
-        
+
         public static void SwitchToLoginRegister()
         {
             OnSwitchToLoginOrMainMenu?.Invoke();
             DataManager.Instance?.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
-            isLoggedIn = false;
+            IsLoggedIn = false;
             SwitchToConsultationRoom();
             OnLoginStateChanged?.Invoke(false);
         }
@@ -48,16 +48,15 @@ namespace VR_Koni
         public static void SwitchToMainMenu()
         {
             OnSwitchToLoginOrMainMenu?.Invoke();
-            isLoggedIn = true;
+            IsLoggedIn = true;
             SwitchToConsultationRoom();
             OnLoginStateChanged?.Invoke(true);
         }
 
-
         public static void SwitchToMainMenu(MainMenuScreenManager.MainMenuView mainMenuView)
         {
             OnSwitchToLoginOrMainMenu?.Invoke();
-            isLoggedIn = true;
+            IsLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
             SwitchToConsultationRoom();
             OnLoginStateChanged?.Invoke(true);
@@ -65,25 +64,22 @@ namespace VR_Koni
 
         public static void SwitchToVROperation()
         {
-            instance.StartCoroutine(LoadScenes());
             DataManager.Instance.SetKoniTexture(DataManager.Instance.SelectedPatient.ID);
-            return;
+            instance.StartCoroutine(LoadScenes());
 
             IEnumerator LoadScenes()
             {
-                yield return SceneHelper.LoadScene("VR_MainScene", mode: LoadSceneMode.Single); // clear any other scenes
+                yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
                 yield return SceneHelper.LoadScene("VR_OperationRoom");
             }
         }
-        
+
         private static void SwitchToConsultationRoom()
         {
-            if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded == false)
-            {
-                instance.StartCoroutine( SceneHelper.LoadScene("ConsultationRoom", mode: LoadSceneMode.Single));
-            }
+            if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+                instance.StartCoroutine(SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single));
         }
-        
+
         public static void SwitchToVRTutorial()
         {
             throw new NotImplementedException();
@@ -93,28 +89,25 @@ namespace VR_Koni
 
         public static void AskToQuit(VisualElement rootElement)
         {
-            
-            var dialog = new DialogBuilder()
-                         .WithHeader(L("MainMenuScreenLogOutPopupHeaderText", ProjectConstants.UiToolKitLocalizationTableName))
-                         .WithDescription(L("MainMenuScreenLogOutPopupDescriptionText", ProjectConstants.UiToolKitLocalizationTableName))
-                         .WithPrimaryButton(L("MainMenuScreenLogOutPopupRightButtonText", ProjectConstants.UiToolKitLocalizationTableName))
-                         .WithSecondaryButton(L("MainMenuScreenLogOutPopupLeftButtonText", ProjectConstants.UiToolKitLocalizationTableName))
-                         .OnClose(confirmed =>
-                         {
-                             if (confirmed) {
+            Dialog dialog = new DialogBuilder()
+                            .WithHeader(L("MainMenuScreenLogOutPopupHeaderText", ProjectConstants.UiToolKitLocalizationTableName))
+                            .WithDescription(L("MainMenuScreenLogOutPopupDescriptionText", ProjectConstants.UiToolKitLocalizationTableName))
+                            .WithPrimaryButton(L("MainMenuScreenLogOutPopupRightButtonText", ProjectConstants.UiToolKitLocalizationTableName))
+                            .WithSecondaryButton(L("MainMenuScreenLogOutPopupLeftButtonText", ProjectConstants.UiToolKitLocalizationTableName))
+                            .OnClose(confirmed =>
+                            {
+                                if (confirmed)
+                                {
 #if UNITY_EDITOR
-                                 //If the application is running in the Unity Editor, exit play mode.
-                                 EditorApplication.isPlaying = false;
-#else                           //If the application is running as a standalone build, quit the application.
-                                Application.Quit();
+                                    EditorApplication.isPlaying = false;
+#else
+                                    Application.Quit();
 #endif
-                             }
-                         })
-                         .Build();
+                                }
+                            })
+                            .Build();
 
             rootElement.Add(dialog);
-           
-            
         }
     }
 }

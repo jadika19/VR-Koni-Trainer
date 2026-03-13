@@ -9,6 +9,8 @@ namespace VR_Koni.Infrastructure.Services
     /// <summary>
     /// Implements scene transitions via Unity SceneManager and holds a pending
     /// MainMenu tab target between scene changes.
+    /// VR_MainScene is always kept loaded as the persistent root scene.
+    /// ConsultationRoom and VR_OperationRoom are swapped in/out additively.
     /// </summary>
     public class NavigationService : INavigationService
     {
@@ -31,9 +33,12 @@ namespace VR_Koni.Infrastructure.Services
         {
             try
             {
-                using (LifetimeScope.EnqueueParent(rootScope))
+                if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
+                    await SceneManager.UnloadSceneAsync("VR_OperationRoom");
+                if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
                 {
-                    await SceneManager.LoadSceneAsync("ConsultationRoom", LoadSceneMode.Single);
+                    using (LifetimeScope.EnqueueParent(rootScope))
+                        await SceneManager.LoadSceneAsync("ConsultationRoom", LoadSceneMode.Additive);
                 }
             }
             catch (Exception e) { Debug.LogError($"[NavigationService] NavigateToLogin failed: {e.Message}"); }
@@ -45,11 +50,11 @@ namespace VR_Koni.Infrastructure.Services
             try
             {
                 pending = target;
-                if (SceneManager.GetActiveScene().name == "ConsultationRoom") return;
+                if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded) return;
+                if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
+                    await SceneManager.UnloadSceneAsync("VR_OperationRoom");
                 using (LifetimeScope.EnqueueParent(rootScope))
-                {
-                    await SceneManager.LoadSceneAsync("ConsultationRoom", LoadSceneMode.Single);
-                }
+                    await SceneManager.LoadSceneAsync("ConsultationRoom", LoadSceneMode.Additive);
             }
             catch (Exception e) { Debug.LogError($"[NavigationService] NavigateToMainMenu failed: {e.Message}"); }
         }
@@ -59,15 +64,9 @@ namespace VR_Koni.Infrastructure.Services
         {
             try
             {
-                using (LifetimeScope.EnqueueParent(rootScope))
-                {
-                    await SceneManager.LoadSceneAsync("VR_MainScene", LoadSceneMode.Single);
-                }
-
-                using (LifetimeScope.EnqueueParent(rootScope))
-                {
-                    await SceneManager.LoadSceneAsync("VR_OperationRoom", LoadSceneMode.Additive);
-                }
+                if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+                    await SceneManager.UnloadSceneAsync("ConsultationRoom");
+                await SceneManager.LoadSceneAsync("VR_OperationRoom", LoadSceneMode.Additive);
             }
             catch (Exception e) { Debug.LogError($"[NavigationService] NavigateToOperation failed: {e.Message}"); }
         }
