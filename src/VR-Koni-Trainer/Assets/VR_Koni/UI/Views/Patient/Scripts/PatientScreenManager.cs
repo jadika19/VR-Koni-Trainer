@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.ScriptableObjects;
-using VR_Koni.Domain;
+using VR_Koni.Core;
 using VR_Koni.UI.Base;
 using VR_Koni.UserData;
 
@@ -10,7 +9,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
 {
     public class PatientScreenManager : UIManager
     {
-        private PatientSO patientData;
+        private IPatientData patientData;
 
         private Label patientName;
         private Label patientAge;
@@ -111,7 +110,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
 
         public override void ResetViewSelections() {}
 
-        private void SetPatientData(PatientSO patient)
+        private void SetPatientData(IPatientData patient)
         {
             if (patient == null)
                 return;

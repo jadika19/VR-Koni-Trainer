@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
-using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Serialization;
 using VR_Koni.Core;
 
 namespace VR_Koni.ScriptableObjects
@@ -33,11 +34,13 @@ namespace VR_Koni.ScriptableObjects
         public int CancerDiagnosis;
 
 
-        [Tooltip("Medical history of the patient.")]
-        [SerializeField] private LocalizedString medicalHistory;
+        [Tooltip("Key in the Patients localization table.")]
+        [FormerlySerializedAs("MedicalHistory")]
+        [SerializeField] private string medicalHistoryKey;
 
-        [Tooltip("Current medication of the patient.")]
-        [SerializeField] private LocalizedString currentMedication;
+        [Tooltip("Key in the Patients localization table.")]
+        [FormerlySerializedAs("CurrentMedication")]
+        [SerializeField] private string currentMedicationKey;
         
 
         [Header("Textures")]
@@ -86,8 +89,8 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.Age                => Age;
         bool              IPatientData.ChildWish          => ChildWish;
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
-        string            IPatientData.MedicalHistory     => medicalHistory.GetLocalizedString();
-        string            IPatientData.CurrentMedication  => currentMedication.GetLocalizedString();
+        string            IPatientData.MedicalHistory     => string.IsNullOrEmpty(medicalHistoryKey)    ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", medicalHistoryKey);
+        string            IPatientData.CurrentMedication  => string.IsNullOrEmpty(currentMedicationKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", currentMedicationKey);
         Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
         PatientDifficulty IPatientData.Difficulty         => Difficulty;
         Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;
