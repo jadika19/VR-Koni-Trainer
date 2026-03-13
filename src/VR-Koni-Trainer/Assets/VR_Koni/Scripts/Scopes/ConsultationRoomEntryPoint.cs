@@ -65,6 +65,20 @@ namespace VR_Koni.Scopes
             if (session.CurrentUser == null)
                 LocalizationUtility.ApplySystemLocale();
 
+            loginDoc.gameObject.SetActive(true);
+            mainMenuDoc.gameObject.SetActive(false);
+
+            BindPresenters();
+
+            // Returning from VR — user is already authenticated, go straight to main menu
+            if (session.CurrentUser != null)
+                ShowMainMenu();
+        }
+
+        // UIDocument recreates its visual tree when SetActive(true) is called,
+        // so all presenter bindings must be re-registered after every re-activation.
+        private void BindPresenters()
+        {
             loginScreenManager.LoginView.SetViewModel(loginViewModel);
             loginScreenManager.RegisterView.SetViewModel(registerViewModel);
 
@@ -82,13 +96,6 @@ namespace VR_Koni.Scopes
             dsgvoPresenter.Bind(
                 loginScreenManager.DsgvoView,
                 onBack: () => loginScreenManager.ShowPrivacyPolicy(false));
-
-            loginDoc.gameObject.SetActive(true);
-            mainMenuDoc.gameObject.SetActive(false);
-
-            // Returning from VR — user is already authenticated, go straight to main menu
-            if (session.CurrentUser != null)
-                ShowMainMenu();
         }
 
         public void Dispose()
@@ -108,9 +115,10 @@ namespace VR_Koni.Scopes
         {
             DataManager.Instance.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
-            loginScreenManager.SwitchToLoginView();
             loginDoc.gameObject.SetActive(true);
             mainMenuDoc.gameObject.SetActive(false);
+            BindPresenters();
+            loginScreenManager.SwitchToLoginView();
         }
 
         // ── Navigation ───────────────────────────────────────────────────────────
