@@ -110,11 +110,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             // Load persisted URL from current user's preferences
             string savedUrl = exportPresenter?.GetSavedNextcloudUrl();
 
-            NextcloudPublicShareProvider nextcloudProvider = new(
+            NextcloudPublicShareUploadProvider nextcloudUploadProvider = new(
                                                                  initialUrl: savedUrl,
                                                                  onUrlChanged: url => SaveNextcloudUrl(url));
 
-            availableProviders.Add(nextcloudProvider.DisplayName, nextcloudProvider);
+            availableProviders.Add(nextcloudUploadProvider.DisplayName, nextcloudUploadProvider);
         }
 
         private void SaveNextcloudUrl(string url)

@@ -14,7 +14,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
     /// <summary>
     /// Upload provider for Nextcloud public shares
     /// </summary>
-    public class NextcloudPublicShareProvider : IUploadProvider
+    public class NextcloudPublicShareUploadProvider : IUploadProvider
     {
         private TextField urlField;
         private Label validationLabel;
@@ -37,7 +37,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         
         public string DisplayName => GetLocalizedString(displayNameLocalized);
 
-        private static string uxmlPath => "UI/Providers/UXML/NextcloudPublicShare";
+        private static string uxmlPath => "UI/Providers/UXML/NextcloudPublicShareUpload";
         
         public bool IsReady
         {
@@ -56,7 +56,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         public event Action<bool> OnReadyStateChanged;
         
-        public NextcloudPublicShareProvider(string initialUrl = "", Action<string> onUrlChanged = null)
+        public NextcloudPublicShareUploadProvider(string initialUrl = "", Action<string> onUrlChanged = null)
         {
             this.initialUrl = initialUrl ?? "";
             this.onUrlChanged = onUrlChanged;
