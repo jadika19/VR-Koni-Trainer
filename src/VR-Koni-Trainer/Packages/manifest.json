@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "jp.hadashikick.vcontainer": "file:jp.hadashikick.vcontainer",
     "com.andywiecko.burst.triangulator": "https://github.com/andywiecko/BurstTriangulator.git",
     "com.github-glitchenzo.nugetforunity": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
     "com.nol1fe.delaunator": "https://github.com/nol1fe/delaunator-sharp.git?path=DelaunatorSharp.Unity",
@@ -19,9 +18,10 @@
     "com.unity.vectorgraphics": "3.0.0-preview.2",
     "com.unity.xr.hands": "1.7.3",
     "com.unity.xr.interaction.toolkit": "3.3.1",
-    "com.unity.xr.management": "4.5.3",
-    "com.unity.xr.meta-openxr": "2.4.0",
+    "com.unity.xr.management": "4.5.4",
+    "com.unity.xr.meta-openxr": "2.5.0",
     "com.unity.xr.openxr": "1.16.1",
+    "jp.hadashikick.vcontainer": "file:jp.hadashikick.vcontainer",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
