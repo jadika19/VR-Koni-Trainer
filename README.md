@@ -63,4 +63,4 @@ Instructions for setting-up the recommended **toolchain** and some other necessa
 
 ## Discord
 
-Discord Server to organize yourselves: https://discord.gg/Ae8tZR5kFt
+Discord Server to organize yourselves: https://discord.gg/sSeJ2MGC
