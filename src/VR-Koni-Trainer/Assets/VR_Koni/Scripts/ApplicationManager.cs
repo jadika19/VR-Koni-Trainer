@@ -74,9 +74,34 @@ namespace VR_Koni
 
             IEnumerator LoadScenes()
             {
-                yield return XRGeneralSettings.Instance.Manager.InitializeLoader();
-                if (XRGeneralSettings.Instance.Manager.activeLoader != null)
-                    XRGeneralSettings.Instance.Manager.StartSubsystems();
+                var xr = XRGeneralSettings.Instance?.Manager;
+                if (xr != null)
+                {
+                    if (!xr.isInitializationComplete)
+                    {
+                        Debug.Log("[ApplicationManager] Initializing XR loader.");
+                        yield return xr.InitializeLoader();
+                    }
+                    else
+                    {
+                        Debug.Log("[ApplicationManager] XR loader already initialized; skipping InitializeLoader.");
+                    }
+
+                    if (xr.activeLoader != null)
+                    {
+                        Debug.Log("[ApplicationManager] Starting XR subsystems.");
+                        xr.StartSubsystems();
+                    }
+                    else
+                    {
+                        Debug.LogWarning("[ApplicationManager] XR loader is not available; continuing without XR subsystems.");
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("[ApplicationManager] XR manager is not available; continuing without XR subsystems.");
+                }
+
                 yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
                 yield return SceneHelper.LoadScene("VR_OperationRoom");
             }
