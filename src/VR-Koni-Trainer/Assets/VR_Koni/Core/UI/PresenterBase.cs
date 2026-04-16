@@ -19,6 +19,8 @@ namespace VR_Koni.Core.UI
 
         public void Unbind()
         {
+            if (View == null) return;
+
             OnUnbind();
             View = null;
         }
