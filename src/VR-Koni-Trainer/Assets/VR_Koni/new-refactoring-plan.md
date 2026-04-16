@@ -73,6 +73,10 @@
     [DefaultExecutionOrder] that runs it before -100. If a MonoBehaviour itself needs to
     run early (e.g. [DefaultExecutionOrder(-50)]), read injected deps in Start() instead of
     Awake(), or restructure to use an explicit Initialize() called after injection.
+  - UIManager lifecycle: screens that need injected dependencies before querying UI must
+    override `RequiresExplicitInitialize => true`; their composition root activates the
+    UIDocument, then calls `Initialize()`. Do not add per-screen setup/subscription guard
+    booleans; `UIManager` owns idempotent setup, subscribe, unsubscribe, and reinitialize.
 -->
 
 ## Phase Completion Log
@@ -87,6 +91,7 @@
 | Phase 2 — MainMenu root MVP | ✅ Done | 810-refactoring-datamanager-UT | MainMenuPresenter, services registered in RootLifetimeScope |
 | ⚡ UIPanelSettingsSwitcher fix | ✅ Done | 814-extract-services | Quest bugs: OnEnable init, SwitchDeferred coroutine, Reinitialize(). Phase 6.2 USS variants still pending. |
 | ⚡ FormNavigationManipulator | ✅ Done | 814-extract-services | UI/Base/FormNavigationManipulator.cs — Tab/Enter form nav, wired in LoginView + RegisterView |
+| ⚡ UIManager explicit initialization | ✅ Done | 814-extract-services | UIManager.Initialize() added; dependency-sensitive screens opt in with RequiresExplicitInitialize; MainMenu initialized from ConsultationRoomEntryPoint |
 | Phase 3a — SettingsPresenter | ✅ Implemented | 814-extract-services | Core/UI/PresenterBase.cs + ISettingsView.cs created; SettingsPresenter in UI/MainMenu/Settings/; MainMenuSettingsView implements ISettingsView; lambda unsubscription bug fixed with named methods |
 | Phase 3b — Export / Admin | ⏳ Pending | | |
 | Phase 3c — StatisticsPresenter | ✅ Implemented | 814-extract-services | IStatisticsView + StatisticsPresenter added; statistics data pushed from ISurgeryRepository; static StatisticsService removed |
@@ -228,6 +233,42 @@ deps in `Start()` instead — or restructure to use an explicit `Initialize()` c
 
 Check for this whenever adding `[Inject]` to any MonoBehaviour that has an existing
 `[DefaultExecutionOrder]` attribute.
+
+---
+
+## UIManager initialization lifecycle
+
+`UIManager` owns idempotent UI Toolkit setup and event subscription. By default, existing
+UI managers still initialize from `OnEnable()`:
+
+```
+OnEnable() -> SetupVisualElements(root) -> SubscribeToEvents()
+OnDisable() -> UnsubscribeFromEvents() only if subscription happened
+Reinitialize() -> unsubscribe, rebuild root, setup, subscribe, OnReinitialized()
+```
+
+If a screen manager needs injected dependencies before it can safely query or construct
+its view tree, it must opt into explicit initialization:
+
+```csharp
+protected override bool RequiresExplicitInitialize => true;
+```
+
+The composition root then controls the order:
+
+```csharp
+mainMenuDoc.gameObject.SetActive(true);
+mainMenuScreenManager.Initialize();
+```
+
+This is the preferred solution for injection/lifecycle ordering issues. Do not add
+screen-local `isSetupComplete`, `eventsSubscribed`, or deferred `SetupVisualElements()`
+workarounds. Put lifecycle idempotency in `UIManager`; keep screen managers focused on
+querying elements and binding presenters.
+
+Use explicit initialization for screens that construct plain C# sub-views from injected
+dependencies, for example `MainMenuScreenManager` creating `MainMenuAdminView` from
+`ExportPresenter`, `ISessionService`, and repositories.
 
 ---
 

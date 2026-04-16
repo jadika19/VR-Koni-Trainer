@@ -132,6 +132,7 @@ namespace VR_Koni.Scopes
         {
             loginDoc.gameObject.SetActive(false);
             mainMenuDoc.gameObject.SetActive(true);
+            mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
             InitializePatientSelection();
         }

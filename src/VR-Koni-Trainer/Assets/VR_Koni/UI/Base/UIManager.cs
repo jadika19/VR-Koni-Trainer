@@ -9,16 +9,57 @@ namespace VR_Koni.UI.Base
         public VisualElement RootElement { get; private set; }
 
         private UIDocument uiDoc;
+        private bool initialized;
+        private bool subscribed;
+
+        /// <summary>
+        /// Override when dependencies must be injected before SetupVisualElements() runs.
+        /// The composition root must then call Initialize() after injection/activation.
+        /// </summary>
+        protected virtual bool RequiresExplicitInitialize => false;
+
+        protected virtual void Awake()
+        {
+            uiDoc = GetComponent<UIDocument>();
+        }
+
+        public void Initialize()
+        {
+            initialized = true;
+
+            if (isActiveAndEnabled)
+                InitializeVisualTree();
+        }
 
         private void OnEnable()
         {
-            uiDoc = GetComponent<UIDocument>();
-            RootElement = uiDoc.rootVisualElement;
-            SetupVisualElements(RootElement);
-            SubscribeToEvents();
+            if (RequiresExplicitInitialize && !initialized)
+                return;
+
+            InitializeVisualTree();
         }
 
-        private void OnDisable() => UnsubscribeFromEvents();
+        private void OnDisable()
+        {
+            if (!subscribed) return;
+
+            UnsubscribeFromEvents();
+            subscribed = false;
+        }
+
+        private bool InitializeVisualTree()
+        {
+            if (subscribed) return true;
+
+            uiDoc ??= GetComponent<UIDocument>();
+            RootElement = uiDoc.rootVisualElement;
+            if (RootElement == null) return false;
+
+            SetupVisualElements(RootElement);
+            SubscribeToEvents();
+            subscribed = true;
+            return true;
+        }
 
         /// <summary>
         /// Called by UIPanelSettingsSwitcher after a panelSettings change causes UIDocument
@@ -26,13 +67,17 @@ namespace VR_Koni.UI.Base
         /// </summary>
         public void Reinitialize()
         {
+            if (RequiresExplicitInitialize && !initialized) return;
             if (!isActiveAndEnabled) return;
-            UnsubscribeFromEvents();
-            RootElement = uiDoc.rootVisualElement;
-            if (RootElement == null) return;
-            SetupVisualElements(RootElement);
-            SubscribeToEvents();
-            OnReinitialized();
+
+            if (subscribed)
+            {
+                UnsubscribeFromEvents();
+                subscribed = false;
+            }
+
+            if (InitializeVisualTree())
+                OnReinitialized();
         }
 
         /// <summary>

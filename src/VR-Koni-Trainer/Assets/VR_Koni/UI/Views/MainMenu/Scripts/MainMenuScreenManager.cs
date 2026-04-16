@@ -65,6 +65,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
         public static MainMenuView? NextViewToSelect;
+        protected override bool RequiresExplicitInitialize => true;
 
         [Inject] private ISessionService session;
 
@@ -72,24 +73,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private StatisticsPresenter statisticsPresenter;
 
         [Inject]
-        public void InjectSettings(SettingsPresenter settingsPresenter)
-        {
-            this.settingsPresenter = settingsPresenter;
-        }
-
-        [Inject]
-        public void InjectStatistics(StatisticsPresenter statisticsPresenter)
-        {
-            this.statisticsPresenter = statisticsPresenter;
-        }
-
-        [Inject]
-        public void InjectAdmin(
+        public void InjectDependencies(
+            SettingsPresenter settingsPresenter,
+            StatisticsPresenter statisticsPresenter,
             ExportPresenter exportPresenter,
             ISessionService sessionService,
             IPreferencesRepository prefsRepo,
             IAdminSettingsRepository adminSettingsRepo)
         {
+            this.settingsPresenter = settingsPresenter;
+            this.statisticsPresenter = statisticsPresenter;
             adminView = new MainMenuAdminView(exportPresenter, sessionService, prefsRepo, adminSettingsRepo);
         }
 
