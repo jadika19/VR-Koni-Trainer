@@ -1,12 +1,19 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
+using VR_Koni.Core.UI;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
-    public class PatientSelectionSubView
+    public class PatientSelectionSubView : IPatientSelectionView
     {
         private VisualElement root;
+        private int selectedPatientId;
+
+        public event Action<int> OnPatientSelected;
+        public event Action<int, int, int> OnCutDepthSaveRequested;
 
         public ScrollView    PatientList              { get; private set; }
         public ScrollView    PatientDescriptionScroll { get; private set; }
@@ -38,6 +45,25 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
             if (PatientList != null)
                 PatientList.style.flexDirection = FlexDirection.Column;
+
+            if (SaveCutDepthButton != null)
+                SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
+        }
+
+        public void LoadPatients(IReadOnlyList<IPatientData> patients, IPatientData currentSelection)
+        {
+            PatientList.Clear();
+
+            foreach (IPatientData patient in patients ?? Array.Empty<IPatientData>())
+            {
+                PatientCard card = new();
+                card.Bind(patient);
+                card.RegisterCallback<ClickEvent>(_ => OnPatientSelected?.Invoke(patient.ID));
+                PatientList.Add(card);
+            }
+
+            if (currentSelection != null)
+                SetSelectedPatientId(currentSelection.ID);
         }
 
         public void ShowDetails(
@@ -77,7 +103,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             });
         }
 
+        public void SetSelectedPatientId(int patientId)
+        {
+            selectedPatientId = patientId;
+
+            foreach (PatientCard card in PatientList.Query<PatientCard>().ToList())
+            {
+                card.EnableInClassList("selected", card.PatientId == patientId);
+            }
+        }
+
         public void ResetViewSelections() { }
+
+        private void OnSaveCutDepthClicked()
+        {
+            if (selectedPatientId <= 0) return;
+            OnCutDepthSaveRequested?.Invoke(selectedPatientId, MinDepthField.value, MaxDepthField.value);
+        }
 
         private void AddDescriptionBlock(string title, string content)
         {

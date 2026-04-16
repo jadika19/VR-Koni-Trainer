@@ -17,6 +17,7 @@ namespace VR_Koni.Infrastructure.Services
         private readonly IPatientRepository         patientRepo;
         private readonly IPatientSettingsRepository patientSettingsRepo;
         private readonly IAdminSettingsRepository   adminRepo;
+        private string currentUsername;
 
         /// <inheritdoc/>
         public event Action<IPatientData> OnPatientSelected;
@@ -40,6 +41,7 @@ namespace VR_Koni.Infrastructure.Services
         /// <inheritdoc/>
         public void Initialize(string username)
         {
+            currentUsername = username;
             AdminOperationSettings settings = adminRepo.GetForUser(username);
             SelectedPatient = patientRepo.GetById(settings.SelectedPatientId)
                            ?? patientRepo.GetAll().FirstOrDefault();
@@ -52,9 +54,9 @@ namespace VR_Koni.Infrastructure.Services
             if (patient == null || patient == SelectedPatient) return;
             SelectedPatient = patient;
 
-            AdminOperationSettings settings = adminRepo.GetForUser(null);
+            AdminOperationSettings settings = adminRepo.GetForUser(currentUsername);
             settings.SelectedPatientId = patientId;
-            adminRepo.Save(null, settings);
+            adminRepo.Save(currentUsername, settings);
 
             OnPatientSelected?.Invoke(patient);
         }

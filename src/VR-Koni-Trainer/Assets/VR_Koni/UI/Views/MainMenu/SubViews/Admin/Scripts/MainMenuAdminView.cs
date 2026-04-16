@@ -7,6 +7,7 @@ using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.Export;
 using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.PatientSelection;
 using VR_Koni.GUI;
 using VR_Koni.UI.Components.ToggleFailureCriteria;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
@@ -41,6 +42,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private readonly ISessionService sessionService;
         private readonly IPreferencesRepository prefsRepo;
         private readonly IAdminSettingsRepository adminSettingsRepo;
+        private readonly PatientSelectionPresenter patientSelectionPresenter;
 
         // ─── Export / Upload ────────────────────────────────────────────
         private VisualElement dialogLayer;
@@ -56,12 +58,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             ExportPresenter exportPresenter,
             ISessionService sessionService,
             IPreferencesRepository prefsRepo,
-            IAdminSettingsRepository adminSettingsRepo)
+            IAdminSettingsRepository adminSettingsRepo,
+            PatientSelectionPresenter patientSelectionPresenter)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
             this.prefsRepo = prefsRepo;
             this.adminSettingsRepo = adminSettingsRepo;
+            this.patientSelectionPresenter = patientSelectionPresenter;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -112,10 +116,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         public void SubscribeToEvents()
         {
+            if (PatientSelectionSubView != null)
+                patientSelectionPresenter?.Bind(PatientSelectionSubView);
         }
 
         public void UnsubscribeFromEvents()
         {
+            patientSelectionPresenter?.Unbind();
         }
 
         public void ResetViewSelections()

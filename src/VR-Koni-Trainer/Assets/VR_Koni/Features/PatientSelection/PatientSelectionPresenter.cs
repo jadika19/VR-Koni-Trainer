@@ -1,19 +1,16 @@
 using System;
 using UnityEngine.Localization;
-using UnityEngine.UIElements;
 using VR_Koni.Core;
+using VR_Koni.Core.UI;
 using VR_Koni.GUI;
-using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
 using VR_Koni.UserData;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
 namespace VR_Koni.Features.PatientSelection
 {
-    public class PatientSelectionPresenter : IDisposable
+    public class PatientSelectionPresenter : PresenterBase<IPatientSelectionView>, IDisposable
     {
         private readonly IPatientSelectionService service;
-        private PatientSelectionSubView view;
-        private EventCallback<ClickEvent> saveClickCallback;
 
         private readonly LocalizedString medHistoryLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle", ProjectConstants.UiToolKitLocalizationTableName);
         private readonly LocalizedString medicationLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicationTitle",     ProjectConstants.UiToolKitLocalizationTableName);
@@ -23,45 +20,45 @@ namespace VR_Koni.Features.PatientSelection
             this.service = service;
         }
 
-        public void Bind(PatientSelectionSubView view)
+        protected override void OnBind()
         {
-            this.view = view;
-            BuildPatientList();
+            View.OnPatientSelected += HandlePatientSelected;
+            View.OnCutDepthSaveRequested += HandleCutDepthSaveRequested;
+            View.LoadPatients(service.AllPatients, service.SelectedPatient);
+
             if (service.SelectedPatient != null)
                 ShowAndHighlight(service.SelectedPatient);
         }
 
-        private void BuildPatientList()
+        protected override void OnUnbind()
         {
-            view.PatientList.Clear();
-            foreach (IPatientData patient in service.AllPatients)
-            {
-                PatientCard card = new();
-                card.Bind(patient);
-                card.RegisterCallback<ClickEvent>(_ => OnCardClicked(patient));
-                view.PatientList.Add(card);
-            }
+            View.OnPatientSelected -= HandlePatientSelected;
+            View.OnCutDepthSaveRequested -= HandleCutDepthSaveRequested;
         }
 
-        private void OnCardClicked(IPatientData patient)
+        private void HandlePatientSelected(int patientId)
         {
-            service.SelectPatient(patient.ID);
-            DataManager.Instance.SetSelectedPatient(patient.ID, false); // legacy CancerText sync
-            ShowAndHighlight(patient);
+            service.SelectPatient(patientId);
+            DataManager.Instance.SetSelectedPatient(patientId, false); // legacy CancerText sync until 3e removes DataManager callers.
+
+            if (service.SelectedPatient != null)
+                ShowAndHighlight(service.SelectedPatient);
+        }
+
+        private void HandleCutDepthSaveRequested(int patientId, int minDepth, int maxDepth)
+        {
+            service.SaveCutSettings(patientId, minDepth, maxDepth);
         }
 
         private void ShowAndHighlight(IPatientData patient)
         {
-            foreach (PatientCard card in view.PatientList.Query<PatientCard>().ToList())
-            {
-                card.EnableInClassList("selected", card.PatientId == patient.ID);
-            }
+            View.SetSelectedPatientId(patient.ID);
 
             (int dbMin, int dbMax) = service.GetCutSettings(patient.ID);
             int minDepth = dbMin != 0 ? dbMin : (int)patient.IdealCuttingDepth.x;
             int maxDepth = dbMax != 0 ? dbMax : (int)patient.IdealCuttingDepth.y;
 
-            view.ShowDetails(
+            View.ShowDetails(
                 patient,
                 formattedAge:       $"{patient.Age}",
                 formattedChildWish: patient.ChildWish ? "✓" : "✗",
@@ -71,21 +68,11 @@ namespace VR_Koni.Features.PatientSelection
                 minDepth:           minDepth,
                 maxDepth:           maxDepth
             );
-
-            WireSaveButton(patient);
         }
 
-        private void WireSaveButton(IPatientData patient)
+        public void Dispose()
         {
-            if (saveClickCallback != null)
-                view.SaveCutDepthButton.UnregisterCallback<ClickEvent>(saveClickCallback);
-            saveClickCallback = _ => service.SaveCutSettings(
-                patient.ID,
-                view.MinDepthField.value,
-                view.MaxDepthField.value);
-            view.SaveCutDepthButton.RegisterCallback<ClickEvent>(saveClickCallback);
+            Unbind();
         }
-
-        public void Dispose() { }
     }
 }

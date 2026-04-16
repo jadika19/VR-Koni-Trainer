@@ -76,6 +76,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         public void InjectDependencies(
             SettingsPresenter settingsPresenter,
             StatisticsPresenter statisticsPresenter,
+            PatientSelectionPresenter patientSelectionPresenter,
             ExportPresenter exportPresenter,
             ISessionService sessionService,
             IPreferencesRepository prefsRepo,
@@ -83,7 +84,12 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
-            adminView = new MainMenuAdminView(exportPresenter, sessionService, prefsRepo, adminSettingsRepo);
+            adminView = new MainMenuAdminView(
+                exportPresenter,
+                sessionService,
+                prefsRepo,
+                adminSettingsRepo,
+                patientSelectionPresenter);
         }
 
 #region LocalizedStringsEnterVR

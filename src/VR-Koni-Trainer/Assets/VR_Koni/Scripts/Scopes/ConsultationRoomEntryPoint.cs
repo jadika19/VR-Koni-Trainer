@@ -4,7 +4,6 @@ using VContainer.Unity;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.Authentication;
-using VR_Koni.Features.PatientSelection;
 using VR_Koni.Localization;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
@@ -24,9 +23,9 @@ namespace VR_Koni.Scopes
         private readonly RegisterViewModel registerViewModel;
         private readonly LoginRegisterScreenManager loginScreenManager;
         private readonly IPatientSelectionService patientSelectionService;
-        private readonly PatientSelectionPresenter patientSelectionPresenter;
         private readonly MainMenuScreenManager mainMenuScreenManager;
         private readonly ISessionService session;
+        private string initializedPatientSelectionForUser;
 
         public ConsultationRoomEntryPoint(
             UIDocument loginDoc,
@@ -38,7 +37,6 @@ namespace VR_Koni.Scopes
             RegisterViewModel registerViewModel,
             LoginRegisterScreenManager loginScreenManager,
             IPatientSelectionService patientSelectionService,
-            PatientSelectionPresenter patientSelectionPresenter,
             MainMenuScreenManager mainMenuScreenManager,
             ISessionService session)
         {
@@ -51,7 +49,6 @@ namespace VR_Koni.Scopes
             this.registerViewModel          = registerViewModel;
             this.loginScreenManager         = loginScreenManager;
             this.patientSelectionService    = patientSelectionService;
-            this.patientSelectionPresenter  = patientSelectionPresenter;
             this.mainMenuScreenManager      = mainMenuScreenManager;
             this.session                    = session;
         }
@@ -119,6 +116,7 @@ namespace VR_Koni.Scopes
         private void OnLoggedOut()
         {
             DataManager.Instance.LogOutCurrentUser();
+            initializedPatientSelectionForUser = null;
             LocalizationUtility.ApplySystemLocale();
             loginDoc.gameObject.SetActive(true);
             mainMenuDoc.gameObject.SetActive(false);
@@ -132,15 +130,19 @@ namespace VR_Koni.Scopes
         {
             loginDoc.gameObject.SetActive(false);
             mainMenuDoc.gameObject.SetActive(true);
+            EnsurePatientSelectionInitialized();
             mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
-            InitializePatientSelection();
         }
 
-        private void InitializePatientSelection()
+        private void EnsurePatientSelectionInitialized()
         {
-            patientSelectionService.Initialize(session.CurrentUser?.Username ?? "");
-            patientSelectionPresenter.Bind(mainMenuScreenManager.AdminView.PatientSelectionSubView);
+            string username = session.CurrentUser?.Username;
+            if (string.IsNullOrEmpty(username)) return;
+            if (initializedPatientSelectionForUser == username) return;
+
+            patientSelectionService.Initialize(username);
+            initializedPatientSelectionForUser = username;
         }
     }
 }
