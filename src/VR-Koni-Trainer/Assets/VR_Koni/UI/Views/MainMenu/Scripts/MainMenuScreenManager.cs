@@ -10,6 +10,7 @@ using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.Export;
+using VR_Koni.Features.PatientSelection;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.GUI;
