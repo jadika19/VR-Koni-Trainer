@@ -104,7 +104,7 @@
 .depth-row {
     flex-direction: row;
     align-items: center;
-    min-width: 50px;
+    min-height: 34px;
     margin-bottom: var(--space-2xs);
 }
 
@@ -115,7 +115,20 @@
 
 .depth-field {
     width: 60px;
+    height: 30px;
+    min-height: 30px;
     margin-left: var(--space-xs);
+}
+
+.depth-field .unity-base-field__input,
+.depth-field .unity-text-input {
+    height: 30px;
+    min-height: 30px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    -unity-text-align: middle-center;
 }
 
 .depth-unit {
