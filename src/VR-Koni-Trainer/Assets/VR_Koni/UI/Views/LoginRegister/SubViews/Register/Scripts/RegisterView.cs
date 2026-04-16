@@ -1,6 +1,5 @@
 using System;
 using Unity.Properties;
-using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Features.Authentication;
 using VR_Koni.UI.Base;
@@ -17,9 +16,10 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         public string Password              => passwordTextField.value;
         public string PasswordRepeat        => passwordRepeatTextField.value;
         public bool   DsgvoAccepted         => dsgvoToggle.value;
-        /// <summary>Fired when user presses Enter on the password repeat field.</summary>
+        /// <summary>Fired when Enter is pressed on the last field or the register button is clicked.</summary>
         public event Action OnSubmitRequested;
-        
+
+        private FormNavigationManipulator formNav;
         private Toggle dsgvoToggle;
         private Label errorLabel;
 
@@ -50,15 +50,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordVisibilityButton.clicked       += TogglePasswordVisibility;
             togglePasswordRepeatVisibilityButton.clicked += TogglePasswordRepeatVisibility;
             dsgvoToggle.RegisterValueChangedCallback(UpdateBorderColor);
-
-            // Enter-Key Handling
-            usernameTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
-            usernameTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
-            passwordTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
-            passwordTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
-            passwordRepeatTextField.RegisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
-            passwordRepeatTextField.RegisterCallback<NavigationSubmitEvent>(OnSubmit);
-
+            formNav = new FormNavigationManipulator(() => OnSubmitRequested?.Invoke(), usernameTextField, passwordTextField, passwordRepeatTextField);
+            RootElement.AddManipulator(formNav);
             // NOTE: RegisterButton.clicked, ShowPrivacyPolicyLink and LinkToLoginLabel are wired by Presenter
         }
 
@@ -67,40 +60,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordVisibilityButton.clicked       -= TogglePasswordVisibility;
             togglePasswordRepeatVisibilityButton.clicked -= TogglePasswordRepeatVisibility;
             dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
-            
-            usernameTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
-            usernameTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
-            passwordTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
-            passwordTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
-            passwordRepeatTextField.UnregisterCallback<KeyDownEvent>(InputFieldOnEnterPressed, TrickleDown.TrickleDown);
-            passwordRepeatTextField.UnregisterCallback<NavigationSubmitEvent>(OnSubmit);
-        }
-
-        private void OnSubmit(NavigationSubmitEvent evt)
-        {
-            HandleSubmit(evt.currentTarget);
-            evt.StopPropagation();
-            evt.StopImmediatePropagation();
-        }
-
-        private void InputFieldOnEnterPressed(KeyDownEvent evt)
-        {
-            if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
-            {
-                HandleSubmit(evt.currentTarget);
-                evt.StopPropagation();
-                evt.StopImmediatePropagation();
-            }
-        }
-
-        private void HandleSubmit(object target)
-        {
-            if (ReferenceEquals(target, usernameTextField))
-                passwordTextField.Focus();
-            else if (ReferenceEquals(target, passwordTextField))
-                passwordRepeatTextField.Focus();
-            else if (ReferenceEquals(target, passwordRepeatTextField))
-                OnSubmitRequested?.Invoke();
+            if (formNav != null) { RootElement.RemoveManipulator(formNav); formNav = null; }
         }
 
         public void ResetViewSelections()

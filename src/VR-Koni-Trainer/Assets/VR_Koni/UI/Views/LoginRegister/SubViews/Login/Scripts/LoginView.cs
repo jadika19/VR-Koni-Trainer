@@ -1,6 +1,5 @@
 using System;
 using Unity.Properties;
-using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Features.Authentication;
 using VR_Koni.UI.Base;
@@ -17,11 +16,12 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         public string Username      => usernameTextField.value.Trim();
         public string Password      => passwordTextField.value;
 
-        /// <summary>Fired when user presses Enter on the password field.</summary>
+        /// <summary>Fired when Enter is pressed on the last field or the login button is clicked.</summary>
         public event Action OnSubmitRequested;
 
         private Button togglePasswordVisibilityButton;
         private TextField usernameTextField, passwordTextField;
+        private FormNavigationManipulator formNav;
         private Label errorLabel;
         
         public void SetupVisualElements(VisualElement rootElement)
@@ -41,13 +41,15 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         public void SubscribeToEvents()
         {
             togglePasswordVisibilityButton.clicked += TogglePasswordVisibility;
-            
+            formNav = new FormNavigationManipulator(() => OnSubmitRequested?.Invoke(), usernameTextField, passwordTextField);
+            RootElement.AddManipulator(formNav);
             // NOTE: LoginButton.clicked and RegisterLink click are wired by Presenter
         }
 
         public void UnsubscribeFromEvents()
         {
             togglePasswordVisibilityButton.clicked -= TogglePasswordVisibility;
+            if (formNav != null) { RootElement.RemoveManipulator(formNav); formNav = null; }
         }
 
         public void ResetViewSelections()
@@ -89,29 +91,5 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
             errorLabel.SetIsVisible(false);
         }
 
-        private void OnSubmit(NavigationSubmitEvent evt)
-        {
-            HandleSubmit(evt.currentTarget);
-            evt.StopPropagation();
-            evt.StopImmediatePropagation();
-        }
-
-        private void InputFieldOnEnterPressed(KeyDownEvent evt)
-        {
-            if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
-            {
-                HandleSubmit(evt.currentTarget);
-                evt.StopPropagation();
-                evt.StopImmediatePropagation();
-            }
-        }
-
-        private void HandleSubmit(object target)
-        {
-            if (ReferenceEquals(target, usernameTextField))
-                passwordTextField.Focus();
-            else if (ReferenceEquals(target, passwordTextField))
-                OnSubmitRequested?.Invoke();
-        }
     }
 }
