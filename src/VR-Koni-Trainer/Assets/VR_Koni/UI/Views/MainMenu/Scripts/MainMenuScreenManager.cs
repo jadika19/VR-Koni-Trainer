@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 using VContainer;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
+using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Components.Dialog;
@@ -63,6 +64,14 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         public static MainMenuView? NextViewToSelect;
 
         [Inject] private ISessionService session;
+
+        private SettingsPresenter settingsPresenter;
+
+        [Inject]
+        public void InjectSettings(SettingsPresenter settingsPresenter)
+        {
+            this.settingsPresenter = settingsPresenter;
+        }
 
 #region LocalizedStringsEnterVR
 
@@ -221,6 +230,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             {
                 view.SubscribeToEvents();
             }
+
+            settingsPresenter.Bind(settingsView);
         }
 
         public override void UnsubscribeFromEvents()
@@ -242,6 +253,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 foreach (IMainMenuView view in allViews)
                     view.UnsubscribeFromEvents();
             }
+
+            settingsPresenter?.Unbind();
         }
 
         public override void ResetViewSelections()

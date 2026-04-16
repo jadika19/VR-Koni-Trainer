@@ -4,6 +4,7 @@ using VContainer;
 using VContainer.Unity;
 using VR_Koni.Features.Authentication;
 using VR_Koni.Features.PatientSelection;
+using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
 
@@ -31,6 +32,7 @@ namespace VR_Koni.Scopes
             builder.Register<RegisterPresenter>(Lifetime.Scoped);
             builder.Register<DsgvoPresenter>(Lifetime.Scoped);
             builder.Register<PatientSelectionPresenter>(Lifetime.Scoped);
+            builder.Register<SettingsPresenter>(Lifetime.Scoped);
 
             // EntryPoint: UIDocuments disambiguated by parameter name
             builder.RegisterEntryPoint<ConsultationRoomEntryPoint>()

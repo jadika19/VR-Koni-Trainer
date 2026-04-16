@@ -87,7 +87,7 @@
 | Phase 2 — MainMenu root MVP | ✅ Done | 810-refactoring-datamanager-UT | MainMenuPresenter, services registered in RootLifetimeScope |
 | ⚡ UIPanelSettingsSwitcher fix | ✅ Done | 814-extract-services | Quest bugs: OnEnable init, SwitchDeferred coroutine, Reinitialize(). Phase 6.2 USS variants still pending. |
 | ⚡ FormNavigationManipulator | ✅ Done | 814-extract-services | UI/Base/FormNavigationManipulator.cs — Tab/Enter form nav, wired in LoginView + RegisterView |
-| Phase 3a — SettingsPresenter | ⏳ Pending | 814-extract-services | |
+| Phase 3a — SettingsPresenter | ✅ Implemented | 814-extract-services | Core/UI/PresenterBase.cs + ISettingsView.cs created; SettingsPresenter in UI/MainMenu/Settings/; MainMenuSettingsView implements ISettingsView; lambda unsubscription bug fixed with named methods |
 | Phase 3b — Export / Admin | ⏳ Pending | | |
 | Phase 3c — StatisticsPresenter | ⏳ Pending | | |
 | Phase 3d — PatientSelectionPresenter | ⏳ Pending | | |

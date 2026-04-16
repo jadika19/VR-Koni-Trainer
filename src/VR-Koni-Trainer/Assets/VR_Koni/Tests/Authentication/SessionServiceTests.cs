@@ -28,7 +28,7 @@ namespace VR_Koni.Tests.Authentication
         public void SetUp()
         {
             repo    = new MockUserRepository();
-            service = new SessionService(repo);
+            service = new SessionService(repo, new MockPreferencesRepository());
         }
 
         // ─── Happy path ──────────────────────────────────────────────────────────
