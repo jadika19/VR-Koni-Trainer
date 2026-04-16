@@ -65,6 +65,7 @@ namespace VR_Koni
             builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
             builder.Register<INavigationService, NavigationService>(Lifetime.Singleton);
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
+            builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
         }
     }
 }
