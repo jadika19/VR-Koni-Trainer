@@ -20,6 +20,8 @@ namespace VR_Koni.Scopes
             builder.RegisterComponentInHierarchy<FailureChecker>();
             builder.RegisterComponentInHierarchy<PatientScreenManager>();
             builder.RegisterComponentInHierarchy<UserPreferenceLoader>();
+
+            builder.RegisterEntryPoint<OperationRoomEntryPoint>();
         }
     }
 }

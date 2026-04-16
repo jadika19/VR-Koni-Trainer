@@ -10,6 +10,8 @@ namespace VR_Koni.UI.Views.Patient.Scripts
 {
     public class PatientScreenManager : UIManager
     {
+        protected override bool RequiresExplicitInitialize => true;
+
         private Label patientName;
         private Label patientAge;
         private Label patientChildWish;

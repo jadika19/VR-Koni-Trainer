@@ -14,14 +14,14 @@ namespace VR_Koni.OperationRoom
             this.sessionService = sessionService;
         }
 
-        private void Start()
+        public void Apply()
         {
             GameObject[] PatientArray = GameObject.FindGameObjectsWithTag("Patient");
+            float patientHeight = sessionService.CurrentUser?.Preferences?.PatientHeight ?? 0f;
 
             foreach (GameObject patient in PatientArray)
             {
-                float yTransition = patient.transform.position.y +
-                                    (sessionService.CurrentUser?.Preferences?.PatientHeight ?? 0f);
+                float yTransition = patient.transform.position.y + patientHeight;
 
                 patient.transform.position = new Vector3(
                                                          patient.transform.position.x,

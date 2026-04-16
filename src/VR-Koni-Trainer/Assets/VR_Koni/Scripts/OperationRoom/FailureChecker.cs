@@ -18,6 +18,7 @@ namespace VR_Koni.OperationRoom
         private IPatientSelectionService patientService;
         private AdminOperationSettings adminSettings;
         private bool isFailureCheckActive = true;
+        private bool subscribed;
         
         // in millimeters
         private readonly float depthBuffer = 1f;
@@ -112,20 +113,37 @@ namespace VR_Koni.OperationRoom
             this.gameManager = gameManager;
             this.patientService = patientService;
             adminSettings = adminRepo.GetForUser(null);
+            TrySubscribe();
         }
 
         private void OnEnable()
         {
-            sdfSling.OnRecordingStateChanged += CheckRecordingStateChanged;
-            sdfSling.OnInsideStateChanged += CheckInsideStateChanged;
-            gameManager.OnGameStateChanged += HandleGameStateChanged;
+            TrySubscribe();
         }
 
         private void OnDisable()
         {
+            Unsubscribe();
+        }
+
+        private void TrySubscribe()
+        {
+            if (subscribed || gameManager == null || sdfSling == null) return;
+
+            sdfSling.OnRecordingStateChanged += CheckRecordingStateChanged;
+            sdfSling.OnInsideStateChanged += CheckInsideStateChanged;
+            gameManager.OnGameStateChanged += HandleGameStateChanged;
+            subscribed = true;
+        }
+
+        private void Unsubscribe()
+        {
+            if (!subscribed) return;
+
             sdfSling.OnRecordingStateChanged -= CheckRecordingStateChanged;
             sdfSling.OnInsideStateChanged -= CheckInsideStateChanged;
             gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            subscribed = false;
         }
 
         private void HandleGameStateChanged(GameManager.GameState newState)

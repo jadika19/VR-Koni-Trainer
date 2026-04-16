@@ -10,6 +10,8 @@ using VR_Koni.UI.Base;
 
 public class ResultScreenManager : UIManager, IResultView
 {
+    protected override bool RequiresExplicitInitialize => true;
+
     public VisualElement rootElement { get; private set; }
     private Button repeatOperationButton;
     private Button backToMainMenuButton;
