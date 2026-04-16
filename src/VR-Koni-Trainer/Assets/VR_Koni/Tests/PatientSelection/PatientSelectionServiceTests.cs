@@ -19,6 +19,7 @@ namespace VR_Koni.Tests.PatientSelection
         public string            MedicalHistory    { get; set; } = "";
         public string            CurrentMedication { get; set; } = "";
         public Texture2D         CervixUIScreenshot { get; set; }
+        public Texture2D         CervixCancerTexture { get; set; }
         public PatientDifficulty Difficulty        { get; set; }
         public Vector2Int        IdealCuttingDepth { get; set; }
         public float             MaxDepthMm        { get; set; }

@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.OnBoarding;
 using VR_Koni.SDF.Raymarching.Scripts;
-using VR_Koni.UserData;
 using Surgery = VR_Koni.Domain.Surgery;
 
 namespace VR_Koni
@@ -13,11 +15,16 @@ namespace VR_Koni
     {
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
+        public event Action<Surgery> OnOperationCompleted;
         public static event Action OnRestartOperation;
         public readonly List<LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
         private SDFSling activeSling = null;
+        private ISessionService sessionService;
+        private IPatientSelectionService patientService;
+        private ISurgeryRepository surgeryRepo;
+        private INavigationService navigationService;
 
         public GameManager()
         {
@@ -25,6 +32,19 @@ namespace VR_Koni
             {
                 Instance = this;
             }
+        }
+
+        [Inject]
+        public void Construct(
+            ISessionService sessionService,
+            IPatientSelectionService patientService,
+            ISurgeryRepository surgeryRepo,
+            INavigationService navigationService)
+        {
+            this.sessionService = sessionService;
+            this.patientService = patientService;
+            this.surgeryRepo = surgeryRepo;
+            this.navigationService = navigationService;
         }
 
         public void SetActiveSling(SDFSling sling)
@@ -44,7 +64,6 @@ namespace VR_Koni
         {
             // TODO: Change to Select Screen when further in development
             UpdateGameState(GameState.OperationOngoing);
-            _ = DataManager.Instance; // Creates singleton
         }
 
         private void UpdateGameState(GameState newState)
@@ -54,22 +73,25 @@ namespace VR_Koni
 
         public void PostSurgery(List<SurgeryFrame> recording, float volume, Transform koniTransform)
         {
-            // TODO Phase 1: replace DataManager calls with injected IUserRepository / IPatientSelectionService
             Surgery surgery = new Surgery(
                 recording,
                 volume,
                 (float)activeSling.GetSlingOnTime(),
                 (float)activeSling.GetContactTime(),
                 loseCriteria,
-                DataManager.Instance.CurrentUser.Username,
-                DataManager.Instance.SelectedPatient?.ID ?? -1,
+                sessionService.CurrentUser.Username,
+                patientService.SelectedPatient?.ID ?? -1,
                 8,  // TODO Phase 1: idealDepthMin from PatientSettings
                 10,  // TODO Phase 1: idealDepthMax from PatientSettings
                 koniTransform.position,
                 koniTransform.rotation
             );
             if (!loseCriteria.Contains(LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
-                DataManager.Instance.WriteSurgery(surgery);
+            {
+                surgeryRepo.Insert(surgery);
+                OnOperationCompleted?.Invoke(surgery);
+            }
+
             if (loseCriteria.Count == 0)
             {
                 OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.OnBoardingState.Lesson_Cutout);
@@ -111,7 +133,7 @@ namespace VR_Koni
             //loseCriteria.Clear();
             OnRestartOperation?.Invoke();
             UpdateGameState(GameState.OperationOngoing);
-            ApplicationManager.SwitchToVROperation();
+            navigationService.NavigateToOperation();
         }
     }
 }

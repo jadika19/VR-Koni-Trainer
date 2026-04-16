@@ -1,16 +1,15 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VContainer;
 using VR_Koni.Core;
+using VR_Koni.Features.Operation;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.Patient.Scripts
 {
     public class PatientScreenManager : UIManager
     {
-        private IPatientData patientData;
-
         private Label patientName;
         private Label patientAge;
         private Label patientChildWish;
@@ -32,10 +31,16 @@ namespace VR_Koni.UI.Views.Patient.Scripts
         private LocalizedString minCutLocalized;
         private LocalizedString maxCutLocalized;
         private LocalizedString diagnosisLocalized;
+        private PatientScreenPresenter patientPresenter;
+
+        [Inject]
+        public void Construct(PatientScreenPresenter patientPresenter)
+        {
+            this.patientPresenter = patientPresenter;
+        }
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
-            patientData = DataManager.Instance.SelectedPatient;
             InitializeLocalization();
 
             patientName = rootElement.Q<Label>("PatientName");
@@ -49,8 +54,6 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             patientDescriptionText = rootElement.Q<Label>("patient-description-text");
             medicationDescriptionTitle = rootElement.Q<Label>("medication-description-title");
             medicationDescriptionText = rootElement.Q<Label>("medication-description-text");
-
-            SetPatientData(patientData);
         }
 
         private void InitializeLocalization()
@@ -104,13 +107,19 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             };
         }
 
-        public override void SubscribeToEvents() {}
+        public override void SubscribeToEvents()
+        {
+            patientPresenter.Bind(this);
+        }
 
-        public override void UnsubscribeFromEvents() {}
+        public override void UnsubscribeFromEvents()
+        {
+            patientPresenter.Unbind();
+        }
 
         public override void ResetViewSelections() {}
 
-        private void SetPatientData(IPatientData patient)
+        public void ShowPatient(IPatientData patient)
         {
             if (patient == null)
                 return;

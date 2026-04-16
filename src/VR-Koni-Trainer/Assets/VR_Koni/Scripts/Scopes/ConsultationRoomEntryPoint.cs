@@ -25,6 +25,7 @@ namespace VR_Koni.Scopes
         private readonly IPatientSelectionService patientSelectionService;
         private readonly MainMenuScreenManager mainMenuScreenManager;
         private readonly ISessionService session;
+        private readonly INavigationService navigationService;
         private string initializedPatientSelectionForUser;
 
         public ConsultationRoomEntryPoint(
@@ -38,7 +39,8 @@ namespace VR_Koni.Scopes
             LoginRegisterScreenManager loginScreenManager,
             IPatientSelectionService patientSelectionService,
             MainMenuScreenManager mainMenuScreenManager,
-            ISessionService session)
+            ISessionService session,
+            INavigationService navigationService)
         {
             this.loginDoc                   = loginDoc;
             this.mainMenuDoc                = mainMenuDoc;
@@ -51,6 +53,7 @@ namespace VR_Koni.Scopes
             this.patientSelectionService    = patientSelectionService;
             this.mainMenuScreenManager      = mainMenuScreenManager;
             this.session                    = session;
+            this.navigationService          = navigationService;
         }
 
         public void Start()
@@ -131,9 +134,28 @@ namespace VR_Koni.Scopes
             loginDoc.gameObject.SetActive(false);
             mainMenuDoc.gameObject.SetActive(true);
             EnsurePatientSelectionInitialized();
+            ApplyPendingMainMenuTarget();
             mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
             mainMenuScreenManager.SelectInitialView();
+        }
+
+        private void ApplyPendingMainMenuTarget()
+        {
+            MainMenuTarget? pendingTarget = navigationService.PendingMainMenuTarget;
+            if (!pendingTarget.HasValue) return;
+
+            MainMenuScreenManager.NextViewToSelect = pendingTarget.Value switch
+            {
+                MainMenuTarget.Home => MainMenuScreenManager.MainMenuView.Home,
+                MainMenuTarget.Statistics => MainMenuScreenManager.MainMenuView.Statistics,
+                MainMenuTarget.Guide => MainMenuScreenManager.MainMenuView.Guide,
+                MainMenuTarget.Settings => MainMenuScreenManager.MainMenuView.Settings,
+                MainMenuTarget.Tutorials => MainMenuScreenManager.MainMenuView.Tutorials,
+                MainMenuTarget.Admin => MainMenuScreenManager.MainMenuView.Admin,
+                MainMenuTarget.About => MainMenuScreenManager.MainMenuView.About,
+                _ => MainMenuScreenManager.MainMenuView.Home
+            };
         }
 
         private void EnsurePatientSelectionInitialized()

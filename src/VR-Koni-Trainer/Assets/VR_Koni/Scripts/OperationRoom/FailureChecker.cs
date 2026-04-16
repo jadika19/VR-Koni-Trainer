@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
+using VContainer;
 
 using VR_Koni.GUI;
+using VR_Koni.Core.Repositories;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.Domain;
-using VR_Koni.UserData;
 using AdminOperationSettings = VR_Koni.Domain.AdminOperationSettings;
 
 namespace VR_Koni.OperationRoom
@@ -14,6 +15,8 @@ namespace VR_Koni.OperationRoom
     public class FailureChecker : MonoBehaviour
     {
         private GameManager gameManager;
+        private IPatientSelectionService patientService;
+        private AdminOperationSettings adminSettings;
         private bool isFailureCheckActive = true;
         
         // in millimeters
@@ -33,8 +36,7 @@ namespace VR_Koni.OperationRoom
 
         private void AddLoseCriteriaIfEnabled(LoseCriteria criteria)
         {
-            AdminOperationSettings settings = DataManager.Instance.AdminSettings;
-            if (settings == null || settings.IsLoseCriteriaEnabled(criteria))
+            if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
             {
                 gameManager.AddLoseCriteria(criteria);
             }
@@ -98,8 +100,18 @@ namespace VR_Koni.OperationRoom
 
         private void Awake()
         {
-            gameManager = GameManager.Instance;
             SetLayerMasks();
+        }
+
+        [Inject]
+        public void Construct(
+            GameManager gameManager,
+            IPatientSelectionService patientService,
+            IAdminSettingsRepository adminRepo)
+        {
+            this.gameManager = gameManager;
+            this.patientService = patientService;
+            adminSettings = adminRepo.GetForUser(null);
         }
 
         private void OnEnable()
@@ -143,7 +155,8 @@ namespace VR_Koni.OperationRoom
             if (!sdfSling.IsInside || !sdfSling.IsRecording) return;
 
             float depth = sdfSling.CurrentDepth * -1000f;
-            if (depth > DataManager.Instance.SelectedPatient.MaxDepthMm)
+            float maxDepth = patientService.SelectedPatient?.MaxDepthMm ?? 20f;
+            if (depth > maxDepth)
                 AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_TOO_DEEP);
         }
 

@@ -1,20 +1,24 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
+using VR_Koni.UserData;
 
 namespace VR_Koni.Infrastructure.Services
 {
     /// <summary>
     /// Implements scene transitions via Unity SceneManager and holds a pending
     /// MainMenu tab target between scene changes.
-    /// VR_MainScene is always kept loaded as the persistent root scene.
-    /// ConsultationRoom and VR_OperationRoom are swapped in/out additively.
+    /// Operation loads start XR before entering VR_MainScene / VR_OperationRoom;
+    /// consultation loads stop XR before returning to the 2D UI scene.
     /// </summary>
     public class NavigationService : INavigationService
     {
         private readonly LifetimeScope rootScope;
+        private readonly IPatientSelectionService patientSelectionService;
         private MainMenuTarget? pending;
 
         /// <inheritdoc/>
@@ -23,52 +27,105 @@ namespace VR_Koni.Infrastructure.Services
             get { MainMenuTarget? t = pending; pending = null; return t; }
         }
 
-        public NavigationService(LifetimeScope rootScope)
+        public NavigationService(LifetimeScope rootScope, IPatientSelectionService patientSelectionService)
         {
             this.rootScope = rootScope;
+            this.patientSelectionService = patientSelectionService;
         }
 
         /// <inheritdoc/>
-        public async void NavigateToLogin()
+        public void NavigateToLogin()
         {
             try
             {
-                if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
-                    await SceneManager.UnloadSceneAsync("VR_OperationRoom");
-                if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
-                {
-                    using (LifetimeScope.EnqueueParent(rootScope))
-                        await SceneManager.LoadSceneAsync("ConsultationRoom", LoadSceneMode.Additive);
-                }
+                pending = null;
+                ApplicationManager.StartIEnumerator(NavigateToConsultationRoom());
             }
             catch (Exception e) { Debug.LogError($"[NavigationService] NavigateToLogin failed: {e.Message}"); }
         }
 
         /// <inheritdoc/>
-        public async void NavigateToMainMenu(MainMenuTarget? target = null)
+        public void NavigateToMainMenu(MainMenuTarget? target = null)
         {
             try
             {
                 pending = target;
-                if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded) return;
-                if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
-                    await SceneManager.UnloadSceneAsync("VR_OperationRoom");
-                using (LifetimeScope.EnqueueParent(rootScope))
-                    await SceneManager.LoadSceneAsync("ConsultationRoom", LoadSceneMode.Additive);
+                ApplicationManager.StartIEnumerator(NavigateToConsultationRoom());
             }
             catch (Exception e) { Debug.LogError($"[NavigationService] NavigateToMainMenu failed: {e.Message}"); }
         }
 
         /// <inheritdoc/>
-        public async void NavigateToOperation()
+        public void NavigateToOperation()
         {
             try
             {
-                if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
-                    await SceneManager.UnloadSceneAsync("ConsultationRoom");
-                await SceneManager.LoadSceneAsync("VR_OperationRoom", LoadSceneMode.Additive);
+                ApplicationManager.StartIEnumerator(NavigateToOperationRoutine());
             }
             catch (Exception e) { Debug.LogError($"[NavigationService] NavigateToOperation failed: {e.Message}"); }
+        }
+
+        private IEnumerator NavigateToConsultationRoom()
+        {
+            var xr = XRGeneralSettings.Instance?.Manager;
+            if (xr != null && xr.isInitializationComplete)
+            {
+                xr.StopSubsystems();
+                xr.DeinitializeLoader();
+            }
+
+            if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+            {
+                using (LifetimeScope.EnqueueParent(rootScope))
+                    yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
+            }
+        }
+
+        private IEnumerator NavigateToOperationRoutine()
+        {
+            var selectedPatient = patientSelectionService.SelectedPatient;
+            if (selectedPatient != null)
+            {
+                DataManager.Instance.CancerText = selectedPatient.CervixCancerTexture;
+            }
+            else
+            {
+                Debug.LogWarning("[NavigationService] No selected patient available before operation load.");
+            }
+
+            var xr = XRGeneralSettings.Instance?.Manager;
+            if (xr != null)
+            {
+                if (!xr.isInitializationComplete)
+                {
+                    Debug.Log("[NavigationService] Initializing XR loader.");
+                    yield return xr.InitializeLoader();
+                }
+                else
+                {
+                    Debug.Log("[NavigationService] XR loader already initialized; skipping InitializeLoader.");
+                }
+
+                if (xr.activeLoader != null)
+                {
+                    Debug.Log("[NavigationService] Starting XR subsystems.");
+                    xr.StartSubsystems();
+                }
+                else
+                {
+                    Debug.LogWarning("[NavigationService] XR loader is not available; continuing without XR subsystems.");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("[NavigationService] XR manager is not available; continuing without XR subsystems.");
+            }
+
+            using (LifetimeScope.EnqueueParent(rootScope))
+            {
+                yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
+                yield return SceneHelper.LoadScene("VR_OperationRoom");
+            }
         }
     }
 }

@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
 using VR_Koni;
 using VR_Koni.Audio;
+using VR_Koni.Core.Services;
+using VR_Koni.Core.UI;
+using VR_Koni.Features.Operation;
 using VR_Koni.UI.Base;
-using VR_Koni.UI.Views.MainMenu.Scripts;
 
-public class ResultScreenManager : UIManager
+public class ResultScreenManager : UIManager, IResultView
 {
     public VisualElement rootElement { get; private set; }
     private Button repeatOperationButton;
@@ -17,6 +20,21 @@ public class ResultScreenManager : UIManager
     [Header("Audio")]
     [SerializeField] private AudioSource successAudio;
     [SerializeField] private AudioSource looseAudio;
+
+    private ResultPresenter resultPresenter;
+    private GameManager gameManager;
+    private INavigationService navigationService;
+
+    [Inject]
+    public void Construct(
+        ResultPresenter resultPresenter,
+        GameManager gameManager,
+        INavigationService navigationService)
+    {
+        this.resultPresenter = resultPresenter;
+        this.gameManager = gameManager;
+        this.navigationService = navigationService;
+    }
     
     public override void SetupVisualElements(VisualElement rootElement)
     {
@@ -34,7 +52,8 @@ public class ResultScreenManager : UIManager
         repeatOperationButton.clicked += RepeatOperationButtonClicked;
         backToMainMenuButton.clicked += BackToMainMenuButtonClicked;
 
-        GameManager.Instance.OnGameStateChanged += OnGameStateChanged;
+        gameManager.OnGameStateChanged += OnGameStateChanged;
+        resultPresenter.Bind(this);
     }
 
     public override void UnsubscribeFromEvents()
@@ -44,7 +63,8 @@ public class ResultScreenManager : UIManager
         repeatOperationButton.clicked -= RepeatOperationButtonClicked;
         backToMainMenuButton.clicked -= BackToMainMenuButtonClicked;
 
-        GameManager.Instance.OnGameStateChanged -= OnGameStateChanged;
+        resultPresenter.Unbind();
+        gameManager.OnGameStateChanged -= OnGameStateChanged;
     }
 
     public override void ResetViewSelections()
@@ -56,13 +76,23 @@ public class ResultScreenManager : UIManager
     private void RepeatOperationButtonClicked()
     {
         Debug.Log("[ResultScreen] Repeat operation clicked.");
-        GameManager.Instance.RestartOperation();
+        gameManager.RestartOperation();
     }
 
     private void BackToMainMenuButtonClicked()
     {
         Debug.Log("[ResultScreen] Back to main menu clicked.");
-        ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
+        navigationService.NavigateToMainMenu(MainMenuTarget.Statistics);
+    }
+
+    public void ShowSuccess(int lletz, float maxDepth, float contactTime)
+    {
+        successView.ShowResults(lletz, maxDepth, contactTime);
+    }
+
+    public void ShowFailure(string description)
+    {
+        looseView.ShowMistake(description);
     }
 
     private void OnGameStateChanged(GameManager.GameState newState)
@@ -75,6 +105,7 @@ public class ResultScreenManager : UIManager
                 successAudio.Play();
                 break;
             case GameManager.GameState.OperationFailed:
+            case GameManager.GameState.OperationFailedWithCutout:
                 RootElement.SetIsVisible(true);
                 looseView.RootElement.SetIsVisible(true);
                 looseAudio.Play();

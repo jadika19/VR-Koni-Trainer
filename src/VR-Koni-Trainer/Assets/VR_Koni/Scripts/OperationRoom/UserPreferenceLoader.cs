@@ -1,20 +1,27 @@
-using Unity.XR.CoreUtils;
 using UnityEngine;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.OperationRoom
 {
     public class UserPreferenceLoader : MonoBehaviour
     {
-        void Start()
+        private ISessionService sessionService;
+
+        [Inject]
+        public void Construct(ISessionService sessionService)
+        {
+            this.sessionService = sessionService;
+        }
+
+        private void Start()
         {
             GameObject[] PatientArray = GameObject.FindGameObjectsWithTag("Patient");
 
             foreach (GameObject patient in PatientArray)
             {
                 float yTransition = patient.transform.position.y +
-                                    DataManager.Instance.CurrentUser.Preferences.PatientHeight;
+                                    (sessionService.CurrentUser?.Preferences?.PatientHeight ?? 0f);
 
                 patient.transform.position = new Vector3(
                                                          patient.transform.position.x,

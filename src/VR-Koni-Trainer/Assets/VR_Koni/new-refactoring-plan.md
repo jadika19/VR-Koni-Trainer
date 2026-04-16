@@ -96,7 +96,7 @@
 | Phase 3b — Export / Admin | ⏳ Pending | | |
 | Phase 3c — StatisticsPresenter | ✅ Implemented | 814-extract-services | IStatisticsView + StatisticsPresenter added; statistics data pushed from ISurgeryRepository; static StatisticsService removed |
 | Phase 3d — PatientSelectionPresenter | ✅ Implemented | 814-extract-services | IPatientSelectionView added; patient selection presenter bound from Admin lifecycle; service initialized once per active user |
-| Phase 3e — Operation room (GameManager, ResultPresenter) | 🚧 In progress | 814-extract-services | IPatientData texture prerequisite + OperationRoomScope component added; blocked on Unity Editor scene wiring for 3e.1 |
+| Phase 3e — Operation room (GameManager, ResultPresenter) | ✅ Implemented | 814-extract-services | GameManager, result UI, FailureChecker, PatientScreen, HeightAdjustment, UserPreferenceLoader moved to injected services; NavigationService preserves XR transition; Unity runtime verification pending |
 | Phase 3f — OnBoardingManager | ⏳ Pending | | |
 | Phase 3g — NavigationService callers | ⏳ Pending | | |
 | Phase 3h — VR misc (SDFSling, HapticFeedback, …) | ⏳ Pending | | |
