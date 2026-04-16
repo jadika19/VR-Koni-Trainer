@@ -9,6 +9,7 @@ using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Chart;
 using OfficeOpenXml.Style;
 using UnityEngine;
+using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
 using Color = System.Drawing.Color;
 
@@ -37,7 +38,7 @@ namespace VR_Koni.Features.Export.Data
         private const int OVERVIEW_CHART_ROW_SIZE = 22;
         private const int IMAGE_ROW_SIZE = 19;
 
-        private readonly Func<List<Surgery>> loadSurgeries;
+        private readonly ISurgeryRepository surgeryRepository;
 
         private ExcelPackage excel;
 
@@ -56,19 +57,9 @@ namespace VR_Koni.Features.Export.Data
             public string FailureReasons { get; set; }
         }
 
-        /// <summary>
-        /// Creates a new ExcelExportService.
-        /// 
-        /// When vContainer is introduced, replace the Func with ISurgeryRepository.
-        /// For now, wire as: new ExcelExportService(() => DataManager.Instance.GetAllSurgeriesExceptAdmin())
-        /// </summary>
-        /// <param name="loadSurgeries">
-        /// Function that returns all exportable surgeries.
-        /// Called on the main thread.
-        /// </param>
-        public ExcelExportService(Func<List<Surgery>> loadSurgeries)
+        public ExcelExportService(ISurgeryRepository surgeryRepository)
         {
-            this.loadSurgeries = loadSurgeries;
+            this.surgeryRepository = surgeryRepository;
         }
 
         public async Task<ExportResult> ExportAsync(
@@ -91,7 +82,7 @@ namespace VR_Koni.Features.Export.Data
 
                 ct.ThrowIfCancellationRequested();
 
-                List<Surgery> surgeries = loadSurgeries();
+                List<Surgery> surgeries = new List<Surgery>(surgeryRepository.GetAllExcludingAdmin());
                 List<SurgeryExportData> exportData = PreResolveSurgeryData(surgeries);
 
                 progress?.Report(new ExportProgress(

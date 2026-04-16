@@ -2,11 +2,17 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
 using VContainer.Unity;
+using VR_Koni.Core;
 using VR_Koni.Features.Authentication;
+using VR_Koni.Features.Export;
+using VR_Koni.Features.Export.Data;
 using VR_Koni.Features.PatientSelection;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
+using VR_Koni.UserData;
+using VR_Koni.UserData.Export;
 
 namespace VR_Koni.Scopes
 {
@@ -33,6 +39,16 @@ namespace VR_Koni.Scopes
             builder.Register<DsgvoPresenter>(Lifetime.Scoped);
             builder.Register<PatientSelectionPresenter>(Lifetime.Scoped);
             builder.Register<SettingsPresenter>(Lifetime.Scoped);
+
+            // Export feature
+            builder.Register<IExcelExportService, ExcelExportService>(Lifetime.Transient);
+            builder.Register<UploadManager>(Lifetime.Transient);
+            builder.Register<IUploadOrchestrator, UploadOrchestrator>(Lifetime.Transient)
+                   .WithParameter("dbPath", DataManager.DBPath)
+                   .WithParameter("surgeryDataPath", DataManager.SurgeryDataPath);
+            builder.Register<ExportViewModel>(Lifetime.Scoped);
+            builder.Register<IFolderPicker, SimpleFileBrowserFolderPicker>(Lifetime.Scoped);
+            builder.Register<ExportPresenter>(Lifetime.Scoped);
 
             // EntryPoint: UIDocuments disambiguated by parameter name
             builder.RegisterEntryPoint<ConsultationRoomEntryPoint>()

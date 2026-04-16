@@ -1,8 +1,7 @@
-using UnityEngine;
+using System;
 using UnityEngine.UIElements;
 using VR_Koni.Domain;
 using VR_Koni.OperationRoom;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Components.ToggleFailureCriteria
 {
@@ -10,21 +9,23 @@ namespace VR_Koni.UI.Components.ToggleFailureCriteria
     public partial class ToggleFailureCriteria : VisualElement
     {
         private ScrollView scrollView;
+
         public ToggleFailureCriteria()
         {
-            RegisterCallback<AttachToPanelEvent>(OnAttach);
             RegisterCallback<DetachFromPanelEvent>(OnDetach);
         }
 
-        private void OnAttach(AttachToPanelEvent AttachToPanelEvent)
+        /// <summary>
+        /// Builds the failure-criteria toggle list from the given settings.
+        /// Must be called from the admin view after the element is found in the visual tree.
+        /// </summary>
+        /// <param name="settings">Admin operation settings to read/write.</param>
+        /// <param name="onSave">Called whenever a toggle changes; caller is responsible for persisting settings.</param>
+        public void Initialize(AdminOperationSettings settings, Action onSave)
         {
-            if (!Application.isPlaying) return;
-            var settings = DataManager.Instance.AdminSettings;
+            scrollView?.RemoveFromHierarchy();
+            scrollView = new ScrollView { mode = ScrollViewMode.Vertical };
 
-            scrollView = new ScrollView
-            {
-                mode = ScrollViewMode.Vertical,
-            };
             foreach (LoseCriteria fc in AdminOperationSettings.ConfigurableLoseCriteria)
             {
                 Toggle tmp = new Toggle
@@ -34,15 +35,14 @@ namespace VR_Koni.UI.Components.ToggleFailureCriteria
                 };
                 tmp.SetBinding("text", FailureChecker.GetLocalizedString(fc));
                 tmp.AddToClassList("unity-toggle");
-                
                 tmp.RegisterValueChangedCallback(e =>
                 {
-                    bool isOn = e.newValue;
-                    settings.SetLoseCriteriaEnabled(fc, isOn);
-                    DataManager.Instance.SaveAdminOperationSettings();
+                    settings.SetLoseCriteriaEnabled(fc, e.newValue);
+                    onSave?.Invoke();
                 });
                 scrollView.Add(tmp);
             }
+
             Add(scrollView);
         }
 

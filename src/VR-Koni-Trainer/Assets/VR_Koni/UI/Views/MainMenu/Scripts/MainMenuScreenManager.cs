@@ -6,8 +6,10 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VContainer;
+using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
+using VR_Koni.Features.Export;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.GUI;
 using VR_Koni.UI.Base;
@@ -31,7 +33,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly MainMenuStatisticsView statisticsView = new();
         private readonly MainMenuGuideView guideView = new();
         private readonly MainMenuSettingsView settingsView = new();
-        private readonly MainMenuAdminView adminView = new();
+        private MainMenuAdminView adminView;
         public MainMenuAdminView AdminView => adminView;
         private readonly AboutSubView aboutSubView = new();
         private readonly MainMenuTutorialsView tutorialSubView = new();
@@ -71,6 +73,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         public void InjectSettings(SettingsPresenter settingsPresenter)
         {
             this.settingsPresenter = settingsPresenter;
+        }
+
+        [Inject]
+        public void InjectAdmin(
+            ExportPresenter exportPresenter,
+            ISessionService sessionService,
+            IPreferencesRepository prefsRepo,
+            IAdminSettingsRepository adminSettingsRepo)
+        {
+            adminView = new MainMenuAdminView(exportPresenter, sessionService, prefsRepo, adminSettingsRepo);
         }
 
 #region LocalizedStringsEnterVR
