@@ -167,7 +167,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
 #endregion
 
-        private void Start()
+        public void SelectInitialView()
         {
             MainMenuView target = NextViewToSelect ?? MainMenuView.Home;
             SwitchToView(null, viewsDictionary[target]);

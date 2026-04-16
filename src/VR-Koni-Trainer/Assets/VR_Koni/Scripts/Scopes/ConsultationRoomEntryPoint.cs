@@ -133,6 +133,7 @@ namespace VR_Koni.Scopes
             EnsurePatientSelectionInitialized();
             mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
+            mainMenuScreenManager.SelectInitialView();
         }
 
         private void EnsurePatientSelectionInitialized()
