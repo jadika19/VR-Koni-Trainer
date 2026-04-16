@@ -55,11 +55,13 @@ public class ResultScreenManager : UIManager
 
     private void RepeatOperationButtonClicked()
     {
+        Debug.Log("[ResultScreen] Repeat operation clicked.");
         GameManager.Instance.RestartOperation();
     }
 
     private void BackToMainMenuButtonClicked()
     {
+        Debug.Log("[ResultScreen] Back to main menu clicked.");
         ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
     }
 

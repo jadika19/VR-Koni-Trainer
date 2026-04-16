@@ -103,6 +103,7 @@ namespace VR_Koni
 
         public void RestartOperation()
         {
+            Debug.Log("[GameManager] RestartOperation called.");
             rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
             rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
             rayMarchingMaterial.SetTexture("_SDFTexture", null);

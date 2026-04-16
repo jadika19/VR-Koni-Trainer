@@ -58,6 +58,7 @@ namespace VR_Koni
 
         public static void SwitchToMainMenu(MainMenuScreenManager.MainMenuView mainMenuView)
         {
+            Debug.Log($"[ApplicationManager] SwitchToMainMenu target={mainMenuView}.");
             OnSwitchToLoginOrMainMenu?.Invoke();
             IsLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
@@ -67,6 +68,7 @@ namespace VR_Koni
 
         public static void SwitchToVROperation()
         {
+            Debug.Log("[ApplicationManager] SwitchToVROperation.");
             DataManager.Instance.SetKoniTexture(DataManager.Instance.SelectedPatient.ID);
             instance.StartCoroutine(LoadScenes());
 
@@ -82,6 +84,7 @@ namespace VR_Koni
 
         private static void SwitchToConsultationRoom()
         {
+            Debug.Log("[ApplicationManager] SwitchToConsultationRoom.");
             var xr = XRGeneralSettings.Instance?.Manager;
             if (xr != null && xr.isInitializationComplete)
             {
@@ -90,7 +93,14 @@ namespace VR_Koni
             }
 
             if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+            {
+                Debug.Log("[ApplicationManager] Loading ConsultationRoom.");
                 instance.StartCoroutine(SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single));
+            }
+            else
+            {
+                Debug.Log("[ApplicationManager] ConsultationRoom already loaded; no scene load started.");
+            }
         }
 
         public static void SwitchToVRTutorial()
