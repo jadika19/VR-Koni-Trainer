@@ -92,6 +92,7 @@ namespace VR_Koni.ScriptableObjects
         string            IPatientData.MedicalHistory     => string.IsNullOrEmpty(medicalHistoryKey)    ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", medicalHistoryKey);
         string            IPatientData.CurrentMedication  => string.IsNullOrEmpty(currentMedicationKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", currentMedicationKey);
         Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
+        Texture2D         IPatientData.CervixCancerTexture => CervixCancerTexture;
         PatientDifficulty IPatientData.Difficulty         => Difficulty;
         Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;
         float             IPatientData.MaxDepthMm         => MaxDepthMm;
