@@ -225,21 +225,22 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         public override void UnsubscribeFromEvents()
         {
-            switchHomeViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchStatisticsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchGuideViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchSettingsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchTutorialsViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchAdminViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchAboutViewButton.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            
-            startVRButton.clicked -= EnterVR;
-            logoutButton.clicked -= Logout;
-            quitButton.clicked -= QuitButtonClicked;
+            switchHomeViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchStatisticsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchGuideViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchSettingsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchTutorialsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchAdminViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            switchAboutViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
 
-            foreach (IMainMenuView view in allViews)
+            if (startVRButton != null) startVRButton.clicked -= EnterVR;
+            if (logoutButton  != null) logoutButton.clicked  -= Logout;
+            if (quitButton    != null) quitButton.clicked    -= QuitButtonClicked;
+
+            if (allViews != null)
             {
-                view.UnsubscribeFromEvents();
+                foreach (IMainMenuView view in allViews)
+                    view.UnsubscribeFromEvents();
             }
         }
 
@@ -249,6 +250,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             {
                 view.ResetViewSelections();
             }
+        }
+
+        // After UIPanelSettingsSwitcher rebuilds the panel (presence change), restore the home view.
+        protected override void OnReinitialized()
+        {
+            if (viewsDictionary != null)
+                SwitchToView(null, viewsDictionary[MainMenuView.Home]);
         }
 
         private async void SwitchToView(ClickEvent _, IMainMenuView selectedView)
