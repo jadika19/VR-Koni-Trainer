@@ -7,6 +7,7 @@ using VR_Koni.Features.Authentication;
 using VR_Koni.Features.Export;
 using VR_Koni.Features.Export.Data;
 using VR_Koni.Features.PatientSelection;
+using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
@@ -39,6 +40,7 @@ namespace VR_Koni.Scopes
             builder.Register<DsgvoPresenter>(Lifetime.Scoped);
             builder.Register<PatientSelectionPresenter>(Lifetime.Scoped);
             builder.Register<SettingsPresenter>(Lifetime.Scoped);
+            builder.Register<StatisticsPresenter>(Lifetime.Scoped);
 
             // Export feature
             builder.Register<IExcelExportService, ExcelExportService>(Lifetime.Transient);

@@ -12,7 +12,6 @@ using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.Domain;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {
@@ -74,14 +73,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
 
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
-
-
-            User user = DataManager.Instance?.CurrentUser;
-            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
-            {
-                allSurgeries = user.Surgeries;
-                ApplyFilterAndSort();
-            }
         }
 
         private void OnSelectedLocaleChanged(Locale locale)
@@ -111,14 +102,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             ApplyFilterAndSort();
         }
 
-        public void RefreshSurgeries()
+        public void LoadSurgeries(List<Surgery> surgeries)
         {
-            User user = DataManager.Instance?.CurrentUser;
-            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
-            {
-                allSurgeries = user.Surgeries;
-                ApplyFilterAndSort();
-            }
+            allSurgeries = surgeries ?? new List<Surgery>();
+            ApplyFilterAndSort();
         }
 
         private void ApplyFilterAndSort()
@@ -217,9 +204,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         public void UnsubscribeFromEvents()
         {
             surgerySelector.UnregisterValueChangedCallback(SurgerySelectorChanged);
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
         }
 
-        public void ResetViewSelections() => RefreshSurgeries();
+        public void ResetViewSelections() => ApplyFilterAndSort();
 
         //Surgery dropdown filter logic
         private void SurgerySelectorChanged(ChangeEvent<string> evt)

@@ -12,7 +12,6 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Vel
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.SubViews.TrendOutcome.Scripts;
 using VR_Koni.Domain;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 {
@@ -23,7 +22,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         
         private IUIView[] allSubViews;
         private DropdownField surgeryTrendSelector;
-        public List<Surgery> AllSurgeries => allSurgeries;
 
         
         private readonly string[] surgeryDropdownKeys = {
@@ -66,14 +64,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             
             SetupLocalizedDropdownChoicesFromTable();
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+        }
 
-            
-            User user = DataManager.Instance?.CurrentUser;
-            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
-            {
-                allSurgeries = user.Surgeries;
-                LoadTrendCharts(allSurgeries);
-            }
+        public void LoadSurgeries(List<Surgery> surgeries)
+        {
+            allSurgeries = surgeries ?? new List<Surgery>();
+            outcomeSubView.LoadSurgeries(allSurgeries);
+            LoadTrendCharts(allSurgeries);
         }
 
         private void OnSelectedLocaleChanged(Locale locale)
@@ -154,6 +151,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             trendVelocityButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
             trendDeviationButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
             surgeryTrendSelector.UnregisterValueChangedCallback(SurgeryTrendSelectorChanged);
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
             
             foreach (IUIView view in allSubViews)
             {
@@ -195,6 +193,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             {
                 view.ResetViewSelections();
             }
+
+            if (allSurgeries != null && allSurgeries.Count > 0)
+                LoadTrendCharts(allSurgeries);
         }
         
         private void SwitchToView(ClickEvent _, IUIView selectedView)
@@ -230,12 +231,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             lastSelectedStatisticsSubViewButton?.RemoveFromClassList("selected");
             selectedButton?.AddToClassList("selected");
             lastSelectedStatisticsSubViewButton = selectedButton;
-        }
-
-        public void Reload()
-        {
-            allSurgeries = DataManager.Instance?.CurrentUser?.Surgeries ?? new List<Surgery>();
-            LoadTrendCharts(allSurgeries);
         }
 
         public void LoadTrendCharts(List<Surgery> surgeries)

@@ -10,6 +10,7 @@ using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.Export;
+using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.GUI;
 using VR_Koni.UI.Base;
@@ -68,11 +69,18 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         [Inject] private ISessionService session;
 
         private SettingsPresenter settingsPresenter;
+        private StatisticsPresenter statisticsPresenter;
 
         [Inject]
         public void InjectSettings(SettingsPresenter settingsPresenter)
         {
             this.settingsPresenter = settingsPresenter;
+        }
+
+        [Inject]
+        public void InjectStatistics(StatisticsPresenter statisticsPresenter)
+        {
+            this.statisticsPresenter = statisticsPresenter;
         }
 
         [Inject]
@@ -244,6 +252,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             }
 
             settingsPresenter.Bind(settingsView);
+            statisticsPresenter.Bind(statisticsView);
         }
 
         public override void UnsubscribeFromEvents()
@@ -267,6 +276,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             }
 
             settingsPresenter?.Unbind();
+            statisticsPresenter?.Unbind();
         }
 
         public override void ResetViewSelections()
@@ -303,6 +313,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 selectedView.ResetViewSelections();
                 selectedView.RootElement.SetIsVisible(true);
                 UpdateSidebarButtonSelection(selectedView);
+                if (selectedView == statisticsView)
+                    statisticsPresenter?.RefreshData();
             
                 //It is important that the statistics view is always reset to the overview. That is why this is done here.
                 if (selectedView is MainMenuStatisticsView statistics)

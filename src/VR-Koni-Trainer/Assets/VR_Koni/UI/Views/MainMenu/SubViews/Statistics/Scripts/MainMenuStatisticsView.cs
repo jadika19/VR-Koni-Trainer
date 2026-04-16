@@ -1,19 +1,19 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core.UI;
+using VR_Koni.Domain;
 using VR_Koni.GUI;
 using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts;
-using VR_Koni.Domain;
-using VR_Koni.Services;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 {
-    public class MainMenuStatisticsView : IMainMenuView
+    public class MainMenuStatisticsView : IMainMenuView, IStatisticsView
     {
         public LocalizedString ViewName => new LocalizedString
         {
@@ -63,37 +63,29 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                           .Where(t => t.Q("MainMenuStatisticsOverviewSubView") != null)
                           .First();
 
-            surgeryDetailsSubView.RootElement.SetIsVisible(false);
-
-            ApplyStatisticsAvailability();
-
-            if (DataManager.Instance?.CurrentUser != null && StatisticsService.HasAnyOperationForCurrentUser())
-            {
-                ShowSubView(overviewSubView);
-            }
+            surgeryDetailsSubView.RootElement?.SetIsVisible(false);
+            statisticsTabView?.SetIsVisible(false);
+            statisticsContentRoot?.SetIsVisible(false);
+            statisticsEmptyState?.SetIsVisible(true);
         }
 
-
-        private void ApplyStatisticsAvailability()
+        public void LoadData(List<Surgery> surgeries)
         {
-            if (DataManager.Instance?.CurrentUser == null)
+            bool hasSurgeries = surgeries != null && surgeries.Count > 0;
+
+            statisticsTabView?.SetIsVisible(hasSurgeries);
+            statisticsContentRoot?.SetIsVisible(hasSurgeries);
+            statisticsEmptyState?.SetIsVisible(!hasSurgeries);
+
+            if (!hasSurgeries)
             {
-                statisticsTabView?.SetIsVisible(false);
-                statisticsContentRoot?.SetIsVisible(false);
-                statisticsEmptyState?.SetIsVisible(true);
+                surgeryDetailsSubView.RootElement?.SetIsVisible(false);
                 return;
             }
 
-            bool hasOps = StatisticsService.HasAnyOperationForCurrentUser();
-
-            statisticsTabView?.SetIsVisible(hasOps);
-            statisticsContentRoot?.SetIsVisible(hasOps);
-            statisticsEmptyState?.SetIsVisible(!hasOps);
-
-            if (!hasOps)
-            {
-                surgeryDetailsSubView.RootElement?.SetIsVisible(false);
-            }
+            overviewSubView.LoadSurgeries(surgeries);
+            trendSubView.LoadSurgeries(surgeries);
+            ShowSubView(overviewSubView);
         }
 
         public void SubscribeToEvents()
@@ -122,6 +114,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             }
 
             overviewSubView.OnDetailsRequested -= SwitchToSurgeryDetailsWithSurgery;
+            overviewTab?.tabHeader.UnregisterCallback<ClickEvent>(OnOverviewTabHeaderClicked);
 
             foreach (IMainMenuView view in allSubViews)
             {
@@ -131,7 +124,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void ResetViewSelections()
         {
-            ApplyStatisticsAvailability();
             foreach (IMainMenuView view in allSubViews)
             {
                 view.ResetViewSelections();
@@ -165,12 +157,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             }
 
             selectedView.ResetViewSelections();
-
-            if (selectedView == trendSubView)
-            {
-                trendSubView.Reload();
-            }
-
             selectedView.RootElement.SetIsVisible(true);
 
             if (statisticsDetailTimestampLabel != null)
@@ -206,8 +192,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void SwitchToOverviewSubView()
         {
-            overviewTab.tabHeader.SetCheckedPseudoState(true);
-            overviewTab.SetCheckedPseudoState(true);
+            overviewTab?.tabHeader.SetCheckedPseudoState(true);
+            overviewTab?.SetCheckedPseudoState(true);
             ShowSubView(overviewSubView);
         }
     }

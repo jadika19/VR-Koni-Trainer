@@ -89,7 +89,7 @@
 | ⚡ FormNavigationManipulator | ✅ Done | 814-extract-services | UI/Base/FormNavigationManipulator.cs — Tab/Enter form nav, wired in LoginView + RegisterView |
 | Phase 3a — SettingsPresenter | ✅ Implemented | 814-extract-services | Core/UI/PresenterBase.cs + ISettingsView.cs created; SettingsPresenter in UI/MainMenu/Settings/; MainMenuSettingsView implements ISettingsView; lambda unsubscription bug fixed with named methods |
 | Phase 3b — Export / Admin | ⏳ Pending | | |
-| Phase 3c — StatisticsPresenter | ⏳ Pending | | |
+| Phase 3c — StatisticsPresenter | ✅ Implemented | 814-extract-services | IStatisticsView + StatisticsPresenter added; statistics data pushed from ISurgeryRepository; static StatisticsService removed |
 | Phase 3d — PatientSelectionPresenter | ⏳ Pending | | |
 | Phase 3e — Operation room (GameManager, ResultPresenter) | ⏳ Pending | | |
 | Phase 3f — OnBoardingManager | ⏳ Pending | | |
