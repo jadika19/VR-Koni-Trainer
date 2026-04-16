@@ -6,6 +6,7 @@ using VR_Koni.Infrastructure.Database;
 using VR_Koni.Infrastructure.Database.Repositories;
 using VR_Koni.Infrastructure.Resources;
 using VR_Koni.Infrastructure.Services;
+using VR_Koni.Services;
 using VR_Koni.UserData;
 
 namespace VR_Koni
@@ -63,7 +64,7 @@ namespace VR_Koni
 
             // ── Phase 2: Services (Singleton) ────────────────────────────────────
             builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
-            builder.Register<INavigationService, NavigationService>(Lifetime.Singleton);
+            builder.Register<INavigationService, ApplicationNavigationService>(Lifetime.Singleton);
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
             builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
         }
