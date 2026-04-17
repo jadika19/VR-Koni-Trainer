@@ -3458,7 +3458,7 @@ In `RestartOperation()`:
 In `Start()`:
 - Remove `_ = DataManager.Instance;` (no longer needed)
 
-Note: keep `GameManager.Instance` static field only until steps 3e.5–3e.7 are complete in this same phase. Once `ResultScreenManager`, `SuccessView`, and `LooseView` no longer reference it, remove the static field at the end of Phase 3e.
+Note: keep `GameManager.Instance` static field through Phase 3e. `ResultScreenManager`, `SuccessView`, and `LooseView` must stop using it in 3e, but other VR-room callers are migrated in Phase 3h. Remove the static field in Phase 3h after those remaining callers are injected.
 
 #### 3e.3 Add event to GameManager
 
@@ -3639,7 +3639,7 @@ public void ShowResults(int lletz, float maxDepth, float contactTime)
 }
 ```
 
-Note: `GameManager.Instance` static field can now be removed at the **end of Phase 3e** (not deferred to Phase 4), since both `SuccessView` and `LooseView` (see 3e.7 below) are fully decoupled and `ResultPresenter` receives `GameManager` via `Bind()`.
+Note: after this step, `SuccessView` and `LooseView` no longer require `GameManager.Instance`. Do not remove the static field yet; Phase 3h owns the remaining VR-room `GameManager.Instance` callers and removes the field once they are migrated.
 
 #### 3e.7 Strip LooseView
 
@@ -4033,7 +4033,10 @@ A comprehensive source scan found these files still using singletons, not yet co
 | `Scripts/OperationRoom/HapticFeedback.cs` | `GameManager.Instance` | inject `GameManager` |
 | `Scripts/OperationRoom/SmokeExhaustSound.cs` | `GameManager.Instance` | inject `GameManager` |
 | `Scripts/OperationRoom/TeleportPlayer.cs` | `GameManager.Instance` | inject `GameManager` |
+| `SDF/Raymarching/Scripts/SDFTextureGenerator.cs` | `GameManager.Instance?.PostSurgery(...)` | inject `GameManager` |
+| `Scripts/Magnifier/HeadTriggerDetection.cs` | `GameManager.Instance.OnGameStateChanged` | inject `GameManager` |
 | `Scripts/CancerScreenshot/ScreenshotSurgery.cs` (class: `ObjectScreenshot`) | `GameManager.Instance` + `DataManager.Instance.CurrentUser.Surgeries.Last()` | inject `GameManager` + `ISessionService`; subscribe `OnOperationCompleted` |
+| `Scripts/GameManager.cs` | `public static GameManager Instance` | remove after all Phase 3h `GameManager.Instance` callers are migrated |
 | `Scripts/OperationRoom/HandednessHandler.cs` | `DataManager.Instance.CurrentUser.Preferences.IsLeftHanded` | inject `ISessionService` |
 | `Scripts/OperationRoom/RadialMenu/RadialMenuTrigger.cs` | `DataManager.Instance.CurrentUser.Preferences.IsLeftHanded` | inject `ISessionService` |
 | `Scripts/OperationRoom/SwapInputActions.cs` | `DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls` | inject `ISessionService` |
@@ -4247,6 +4250,71 @@ namespace VR_Koni.CancerScreenshot
 > `GameManager.OnOperationCompleted` was added in Phase 3e.3 and passes the `Surgery` directly.
 > The `CancerScreenshot(GameManager.GameState)` method is removed — its logic is now in `HandleOperationCompleted(Surgery)`.
 > Remove `using VR_Koni.UserData;`.
+
+---
+
+### 3h.5b Inject into SDFTextureGenerator
+
+**File**: `Assets/VR_Koni/SDF/Raymarching/Scripts/SDFTextureGenerator.cs`
+
+Add to `OperationRoomScope`: `builder.RegisterComponentInHierarchy<SDFTextureGenerator>();`
+
+```csharp
+// ADD field:
+private GameManager gameManager;
+
+[Inject]
+public void Construct(GameManager gameManager)
+{
+    this.gameManager = gameManager;
+}
+```
+
+Replace the surgery write call:
+
+```csharp
+// REMOVE:
+if (write) GameManager.Instance?.PostSurgery(_recordedFrames, completeVoxelVolume, koniTransform);
+
+// ADD:
+if (write) gameManager?.PostSurgery(_recordedFrames, completeVoxelVolume, koniTransform);
+```
+
+---
+
+### 3h.5c Inject into HeadTriggerDetection
+
+**File**: `Assets/VR_Koni/Scripts/Magnifier/HeadTriggerDetection.cs`
+
+Add to `OperationRoomScope`: `builder.RegisterComponentInHierarchy<HeadTriggerDetection>();`
+
+```csharp
+// ADD field:
+private GameManager gameManager;
+
+[Inject]
+public void Construct(GameManager gameManager)
+{
+    this.gameManager = gameManager;
+}
+```
+
+Replace the event subscription:
+
+```csharp
+// Start() — REPLACE:
+GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
+
+// WITH:
+gameManager.OnGameStateChanged += HandleGameStateChanged;
+
+// OnDestroy() — REPLACE:
+GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
+
+// WITH:
+if (gameManager != null)
+    gameManager.OnGameStateChanged -= HandleGameStateChanged;
+```
 
 ---
 
@@ -4534,9 +4602,11 @@ public class OperationRoomScope : LifetimeScope
 
         // Phase 3h additions:
         builder.RegisterComponentInHierarchy<SDFSling>();
+        builder.RegisterComponentInHierarchy<SDFTextureGenerator>();
         builder.RegisterComponentInHierarchy<HapticFeedback>();
         builder.RegisterComponentInHierarchy<SmokeExhaustSound>();
         builder.RegisterComponentInHierarchy<TeleportPlayer>();
+        builder.RegisterComponentInHierarchy<HeadTriggerDetection>();
         builder.RegisterComponentInHierarchy<ObjectScreenshot>();
         builder.RegisterComponentInHierarchy<HandednessHandler>();
         builder.RegisterComponentInHierarchy<SwapInputActions>();
@@ -4550,7 +4620,37 @@ public class OperationRoomScope : LifetimeScope
 
 ---
 
-### 3h.10 Verification
+### 3h.10 Remove GameManager static Instance
+
+**File**: `Assets/VR_Koni/Scripts/GameManager.cs`
+
+After the Phase 3h steps above have replaced the remaining `GameManager.Instance` callers with injected `GameManager`, remove the singleton accessor:
+
+```csharp
+// REMOVE:
+public static GameManager Instance;
+
+// REMOVE:
+public GameManager()
+{
+    if (Instance == null)
+    {
+        Instance = this;
+    }
+}
+```
+
+Then search the project:
+
+```text
+GameManager.Instance
+```
+
+Expected result: **0 hits**.
+
+---
+
+### 3h.11 Verification
 
 - VR operation scene loads: all singletons resolved, 0 errors in console ✓
 - Handedness mirroring: left-handed user → scene objects are mirrored ✓
@@ -4569,7 +4669,7 @@ public class OperationRoomScope : LifetimeScope
 
 Do this ONLY after all features have presenters (Phases 1–3 complete, all `DataManager.Instance` callers migrated).
 
-> **Phase 3h** (appended at end of document for discovery reasons) must be complete before Phase 4. It covers the remaining VR operation room singletons: `SDFSling`, `HapticFeedback`, `SmokeExhaustSound`, `TeleportPlayer`, `ObjectScreenshot`, `HandednessHandler`, `RadialMenuTrigger`, `SwapInputActions`, `RayMarchHelper`, and the statistics details texture lookup.
+> **Phase 3h** (appended at end of document for discovery reasons) must be complete before Phase 4. It covers the remaining VR operation room singletons: `SDFSling`, `SDFTextureGenerator`, `HapticFeedback`, `SmokeExhaustSound`, `TeleportPlayer`, `HeadTriggerDetection`, `ObjectScreenshot`, `HandednessHandler`, `RadialMenuTrigger`, `SwapInputActions`, `RayMarchHelper`, and the statistics details texture lookup.
 
 ### 4.1 Confirm zero remaining callers
 
@@ -4578,7 +4678,7 @@ Run these searches in the project (not in `.cs.meta`, not in markdown docs):
 - `ApplicationManager.Switch` → 0 hits (except ApplicationManager.cs itself)
 - `ApplicationManager.AskToQuit` → 0 hits (or migrate this call too, see 4.4)
 - `MainMenuScreenManager.NextViewToSelect` → 0 callers outside its own declaration before deleting the compatibility field
-- `GameManager.Instance` → 0 hits (except GameManager.cs itself)
+- `GameManager.Instance` → 0 hits
 - `OnBoardingManager.Instance` → 0 hits (except OnBoardingManager.cs itself)
 - `StatisticsService.` (old static) → 0 hits
 - `DataManager.Instance.CancerText` → 0 hits
@@ -4689,7 +4789,7 @@ Delete in order. Verify 0 callers before each deletion.
 | `Assets/VR_Koni/Scripts/Services/StatisticsService.cs` (old static) | Delete | Phase 3c complete ✓ |
 | `Assets/VR_Koni/Scripts/UserData/DataManager.cs` | Delete | All phases complete |
 | `Assets/VR_Koni/Scripts/ApplicationManager.cs` | Delete `SwitchTo*` methods and stale login-state compatibility; keep `AskToQuit` as a static utility or move it | All phases complete |
-| `Assets/VR_Koni/Scripts/GameManager.cs` | Keep class; remove `static Instance` field | Phase 3e complete |
+| `Assets/VR_Koni/Scripts/GameManager.cs` | Keep class; remove `static Instance` field | Phase 3h complete |
 | `Assets/VR_Koni/OnBoarding/Scripts/OnBoardingManager.cs` | Keep class; remove `static Instance` field | Phase 3f complete |
 
 > Do **not** delete `GameManager.cs` or `OnBoardingManager.cs` entirely — they own significant runtime logic. Just remove the singleton accessors.
@@ -4885,7 +4985,7 @@ If either issue remains, stop after documenting the remaining blockers and keep 
 | `Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Trend/SubViews/TrendOutcome/Scripts/MainMenuStatisticsTrendOutcomeSubView.cs` | 3c | AddDataToPieCharts accepts List<Surgery> param |
 | `Assets/VR_Koni/UI/Views/MainMenu/SubViews/Admin/SubViews/PatientSelection/Scripts/PatientSelectionSubView.cs` | 3d | Accept IPatientData, fire OnPatientSelected event, remove DataManager |
 | `Assets/VR_Koni/Features/MainMenu/MainMenuPresenter.cs` | 2 | MainMenu root presenter; Phase 3d does not own patient-selection initialization anymore |
-| `Assets/VR_Koni/Scripts/GameManager.cs` | 3e | [Inject] ISurgeryRepository + ISessionService + IPatientSelectionService + INavigationService; remove DataManager, remove static Instance |
+| `Assets/VR_Koni/Scripts/GameManager.cs` | 3e / 3h | 3e: [Inject] ISurgeryRepository + ISessionService + IPatientSelectionService + INavigationService; remove DataManager. 3h: remove static Instance after remaining GameManager.Instance callers are migrated |
 | `Assets/VR_Koni/UI/Views/ResultScreen/Scripts/ResultScreenManager.cs` | 3e | [Inject] ResultPresenter + GameManager + INavigationService; replace GameManager.Instance and ApplicationManager calls |
 | `Assets/VR_Koni/UI/Views/ResultScreen/SubViews/Success/Scripts/SuccessView.cs` | 3e | Remove GameManager.Instance subscription; add ShowResults(lletz, depth, contact) |
 | `Assets/VR_Koni/UI/Views/ResultScreen/SubViews/Loose/Scripts/LooseView.cs` | 3e | Remove GameManager.Instance subscription; add ShowMistake(description) |
@@ -4896,9 +4996,11 @@ If either issue remains, stop after documenting the remaining blockers and keep 
 | `Assets/VR_Koni/Scripts/OperationRoom/RadialMenu/Actions/SwitchToLoginRegister.cs` | 3g | [Inject] INavigationService; replace ApplicationManager.SwitchToLoginRegister() |
 | `Assets/VR_Koni/Scripts/OperationRoom/RadialMenu/Actions/SwitchToMainMenu.cs` | 3g | [Inject] INavigationService; replace ApplicationManager.SwitchToMainMenu() |
 | `Assets/VR_Koni/SDF/Raymarching/Scripts/SDFSling.cs` | 3h | [Inject] GameManager; replace GameManager.Instance; null-guard for [ExecuteInEditMode] |
+| `Assets/VR_Koni/SDF/Raymarching/Scripts/SDFTextureGenerator.cs` | 3h | [Inject] GameManager; replace GameManager.Instance?.PostSurgery |
 | `Assets/VR_Koni/Scripts/OperationRoom/HapticFeedback.cs` | 3h | [Inject] GameManager; replace GameManager.Instance |
 | `Assets/VR_Koni/Scripts/OperationRoom/SmokeExhaustSound.cs` | 3h | [Inject] GameManager; replace GameManager.Instance |
 | `Assets/VR_Koni/Scripts/OperationRoom/TeleportPlayer.cs` | 3h | [Inject] GameManager; replace GameManager.Instance |
+| `Assets/VR_Koni/Scripts/Magnifier/HeadTriggerDetection.cs` | 3h | [Inject] GameManager; replace GameManager.Instance event subscription |
 | `Assets/VR_Koni/Scripts/CancerScreenshot/ScreenshotSurgery.cs` | 3h | [Inject] GameManager + ISessionService; subscribe OnOperationCompleted; remove User.Surgeries.Last() |
 | `Assets/VR_Koni/Scripts/OperationRoom/HandednessHandler.cs` | 3h | [Inject] ISessionService; replace DataManager.Instance.CurrentUser.Preferences.IsLeftHanded |
 | `Assets/VR_Koni/Scripts/OperationRoom/RadialMenu/RadialMenuTrigger.cs` | 3h | [Inject] ISessionService; fix lambda-subscription bug; replace DataManager |
