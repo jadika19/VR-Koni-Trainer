@@ -1,17 +1,19 @@
 using UnityEngine;
 using System;
-using VR_Koni.UserData;
-using User = VR_Koni.Domain.User;
+using VContainer;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.OnBoarding
 {
     public class OnBoardingManager : MonoBehaviour
     {
-        public static OnBoardingManager Instance;
         public event Action<OnBoardingState> OnBoardingStateChanged;
 
-        private User user;
         private int? onboardingCompleted;
+        private ISessionService sessionService;
+        private IPreferencesRepository prefsRepo;
+        private GameManager gameManager;
         
         private OnBoardingState _currentState;
         public OnBoardingState CurrentState => _currentState;
@@ -94,29 +96,37 @@ namespace VR_Koni.OnBoarding
         
         private Callout[] _allCallouts;
 
+        [Inject]
+        public void Construct(
+            ISessionService sessionService,
+            IPreferencesRepository prefsRepo,
+            GameManager gameManager)
+        {
+            this.sessionService = sessionService;
+            this.prefsRepo = prefsRepo;
+            this.gameManager = gameManager;
+        }
+
         private void Awake()
         {
-           if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-            
-            user = DataManager.Instance?.CurrentUser;
-            onboardingCompleted = user?.Preferences?.IsOnboardingCompleted;
-            
             OnBoardingStateChanged += HandleOnBoardingStateChanged;
-            ApplicationManager.OnSwitchToLoginOrMainMenu += SaveOnBoardingStatusOnLeaving;
-            GameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
         }
 
         private void OnDestroy()
         {
+            SaveOnBoardingStatusOnLeaving();
             OnBoardingStateChanged -= HandleOnBoardingStateChanged;
-            ApplicationManager.OnSwitchToLoginOrMainMenu -= SaveOnBoardingStatusOnLeaving;
-            GameManager.OnRestartOperation -= SaveOnBoardingStatusOnLeaving;
+            if (gameManager != null)
+            {
+                gameManager.OnRestartOperation -= SaveOnBoardingStatusOnLeaving;
+                gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            }
+        }
+
+        private void HandleGameStateChanged(GameManager.GameState newState)
+        {
+            if (newState == GameManager.GameState.OperationDone)
+                UpdateOnbordingState(OnBoardingState.Lesson_Cutout);
         }
 
         private void HandleOnBoardingStateChanged(OnBoardingState newState)
@@ -200,8 +210,10 @@ namespace VR_Koni.OnBoarding
 
                 if (_currentState != OnBoardingState.Lesson_Cutout || _currentState != OnBoardingState.Lesson_Lletz)
                 {
-                    user.Preferences.IsOnboardingCompleted = (int)newState + 10;
-                    DataManager.Instance.WriteCurrentUserPreferences();
+                    var user = sessionService.CurrentUser;
+                    if (user != null)
+                        user.Preferences.IsOnboardingCompleted = (int)newState + 10;
+                    SaveCurrentUserPreferences();
                 }
 
                 OnBoardingStateChanged?.Invoke(newState);
@@ -221,7 +233,10 @@ namespace VR_Koni.OnBoarding
 
         void Start()
         {
-            isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
+            onboardingCompleted = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted;
+            isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
+            gameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
+            gameManager.OnGameStateChanged += HandleGameStateChanged;
 
             if (isLeftHanded)
             {
@@ -372,8 +387,10 @@ namespace VR_Koni.OnBoarding
             {
                 if (_currentState == OnBoardingState.Lesson_Cutout || _currentState == OnBoardingState.Lesson_Lletz)
                 {
-                    user.Preferences.IsOnboardingCompleted = 2;
-                    DataManager.Instance.WriteCurrentUserPreferences();
+                    var user = sessionService.CurrentUser;
+                    if (user != null)
+                        user.Preferences.IsOnboardingCompleted = 2;
+                    SaveCurrentUserPreferences();
                 }
             }
         }
@@ -382,10 +399,27 @@ namespace VR_Koni.OnBoarding
         {
             if (isTutorialActive)
             {
-                user.Preferences.IsOnboardingCompleted = 2;
-                DataManager.Instance.WriteCurrentUserPreferences();
+                var user = sessionService.CurrentUser;
+                if (user != null)
+                    user.Preferences.IsOnboardingCompleted = 2;
+                SaveCurrentUserPreferences();
                 
-                GameManager.Instance.RestartOperation();
+                gameManager.RestartOperation();
+            }
+        }
+
+        private async void SaveCurrentUserPreferences()
+        {
+            var user = sessionService.CurrentUser;
+            if (user == null) return;
+
+            try
+            {
+                await prefsRepo.SaveAsync(user.Username, user.Preferences);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[OnBoardingManager] Failed to save prefs: {ex}");
             }
         }
     }

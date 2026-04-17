@@ -5,7 +5,6 @@ using VContainer;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
-using VR_Koni.OnBoarding;
 using VR_Koni.SDF.Raymarching.Scripts;
 using Surgery = VR_Koni.Domain.Surgery;
 
@@ -16,7 +15,7 @@ namespace VR_Koni
         public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
         public event Action<Surgery> OnOperationCompleted;
-        public static event Action OnRestartOperation;
+        public event Action OnRestartOperation;
         public readonly List<LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
@@ -94,7 +93,6 @@ namespace VR_Koni
 
             if (loseCriteria.Count == 0)
             {
-                OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.OnBoardingState.Lesson_Cutout);
                 OnGameStateChanged?.Invoke(GameState.OperationDone);
             }
             else
