@@ -466,7 +466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Scopes.OperationRoomScope
   parentReference:
-    TypeName: RootLifetimeScope
+    TypeName: VR_Koni.RootLifetimeScope
   autoRun: 1
   autoInjectGameObjects: []
 --- !u!4 &176886861
