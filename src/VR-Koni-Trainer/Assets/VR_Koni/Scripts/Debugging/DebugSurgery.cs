@@ -55,7 +55,12 @@ namespace VR_Koni.Debugging
 
         private void Start()
         {
-            DataManager.Instance.LogInDebugUser();
+            if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
+                return;
+
+            if (DataManager.Instance.CurrentUser == null)
+                DataManager.Instance.LogInDebugUser();
+
             StartCoroutine(LoadScenes());
         }
 

@@ -25,7 +25,7 @@ namespace VR_Koni.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
-            ApplySettings(PresenceManager.Instance.IsUserPresent);
+            StartCoroutine(SwitchDeferred(PresenceManager.Instance.IsUserPresent));
         }
 
         private void OnDestroy()
@@ -43,7 +43,10 @@ namespace VR_Koni.GUI
 
         private IEnumerator SwitchDeferred(bool isPresent)
         {
-            uiDocument.panelSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
+            PanelSettings targetSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
+            if (uiDocument.panelSettings != targetSettings)
+                uiDocument.panelSettings = targetSettings;
+
             yield return null; // wait for UIDocument to rebuild its visual tree
             ApplyStyles(uiDocument.rootVisualElement, isPresent);
             uiManager?.Reinitialize();

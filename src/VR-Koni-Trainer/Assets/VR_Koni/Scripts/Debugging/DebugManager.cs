@@ -55,6 +55,9 @@ namespace VR_Koni.Debugging
 
         private void OnEnable()
         {
+            if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
+                return;
+
             if (DataManager.Instance.CurrentUser != null)
             {
                 if (DataManager.Instance.CurrentUser.Username == DataManager.DEBUG_USER_NAME)

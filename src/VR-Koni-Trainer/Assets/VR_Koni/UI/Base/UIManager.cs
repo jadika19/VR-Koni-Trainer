@@ -27,7 +27,12 @@ namespace VR_Koni.UI.Base
         {
             initialized = true;
 
-            if (isActiveAndEnabled)
+            if (!isActiveAndEnabled)
+                return;
+
+            if (subscribed)
+                Reinitialize();
+            else
                 InitializeVisualTree();
         }
 

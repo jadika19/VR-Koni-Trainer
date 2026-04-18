@@ -13,7 +13,9 @@ namespace VR_Koni.Services
     {
         private readonly LifetimeScope rootScope;
         private readonly IPatientSelectionService patientSelectionService;
+        private readonly ISessionService sessionService;
         private MainMenuTarget? pending;
+        private bool isNavigating;
 
         public MainMenuTarget? PendingMainMenuTarget
         {
@@ -22,39 +24,86 @@ namespace VR_Koni.Services
 
         public ApplicationNavigationService(
             LifetimeScope rootScope,
-            IPatientSelectionService patientSelectionService)
+            IPatientSelectionService patientSelectionService,
+            ISessionService sessionService)
         {
             this.rootScope = rootScope;
             this.patientSelectionService = patientSelectionService;
+            this.sessionService = sessionService;
+            ApplicationManager.SetNavigationService(this);
         }
 
         public void NavigateToLogin()
         {
-            try
-            {
-                pending = null;
-                ApplicationManager.StartIEnumerator(NavigateToConsultationRoom());
-            }
-            catch (Exception e) { Debug.LogError($"[ApplicationNavigationService] NavigateToLogin failed: {e.Message}"); }
+            if (IsNavigationRunning(nameof(NavigateToLogin))) return;
+
+            pending = null;
+            sessionService.Logout();
+            StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToLogin));
         }
 
         public void NavigateToMainMenu(MainMenuTarget? target = null)
         {
-            try
-            {
-                pending = target;
-                ApplicationManager.StartIEnumerator(NavigateToConsultationRoom());
-            }
-            catch (Exception e) { Debug.LogError($"[ApplicationNavigationService] NavigateToMainMenu failed: {e.Message}"); }
+            if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
+
+            pending = target;
+            StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToMainMenu));
         }
 
         public void NavigateToOperation()
         {
+            if (IsNavigationRunning(nameof(NavigateToOperation))) return;
+
+            StartNavigation(NavigateToOperationRoutine(), nameof(NavigateToOperation));
+        }
+
+        private bool IsNavigationRunning(string operationName)
+        {
+            if (isNavigating)
+            {
+                Debug.LogWarning($"[ApplicationNavigationService] Ignoring {operationName}; navigation is already running.");
+                return true;
+            }
+
+            return false;
+        }
+
+        private void StartNavigation(IEnumerator routine, string operationName)
+        {
             try
             {
-                ApplicationManager.StartIEnumerator(NavigateToOperationRoutine());
+                isNavigating = true;
+                ApplicationManager.StartIEnumerator(RunNavigation(routine, operationName));
             }
-            catch (Exception e) { Debug.LogError($"[ApplicationNavigationService] NavigateToOperation failed: {e.Message}"); }
+            catch (Exception e)
+            {
+                isNavigating = false;
+                Debug.LogError($"[ApplicationNavigationService] {operationName} failed to start: {e.Message}");
+            }
+        }
+
+        private IEnumerator RunNavigation(IEnumerator routine, string operationName)
+        {
+            while (true)
+            {
+                object current;
+                try
+                {
+                    if (!routine.MoveNext())
+                        break;
+
+                    current = routine.Current;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"[ApplicationNavigationService] {operationName} failed: {e}");
+                    break;
+                }
+
+                yield return current;
+            }
+
+            isNavigating = false;
         }
 
         private IEnumerator NavigateToConsultationRoom()

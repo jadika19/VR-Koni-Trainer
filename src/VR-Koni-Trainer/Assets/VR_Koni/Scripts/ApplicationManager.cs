@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using UnityEngine.XR.Management;
+using VR_Koni.Core.Services;
 using VR_Koni.GUI;
 using VR_Koni.Localization;
 using VR_Koni.UI.Components.Dialog;
@@ -19,12 +20,18 @@ namespace VR_Koni
     public class ApplicationManager : MonoBehaviour
     {
         private static ApplicationManager instance;
+        private static INavigationService navigationService;
         public static event LoginHandler OnLoginStateChanged;
         public static event Action OnSwitchToLoginOrMainMenu;
 
         public delegate void LoginHandler(bool isLoggedIn);
 
         public static bool IsLoggedIn;
+
+        public static void SetNavigationService(INavigationService service)
+        {
+            navigationService = service;
+        }
 
         private void Awake()
         {
@@ -40,6 +47,15 @@ namespace VR_Koni
 
         public static void SwitchToLoginRegister()
         {
+            if (navigationService != null)
+            {
+                OnSwitchToLoginOrMainMenu?.Invoke();
+                IsLoggedIn = false;
+                navigationService.NavigateToLogin();
+                OnLoginStateChanged?.Invoke(false);
+                return;
+            }
+
             OnSwitchToLoginOrMainMenu?.Invoke();
             DataManager.Instance?.LogOutCurrentUser();
             LocalizationUtility.ApplySystemLocale();
@@ -50,6 +66,15 @@ namespace VR_Koni
 
         public static void SwitchToMainMenu()
         {
+            if (navigationService != null)
+            {
+                OnSwitchToLoginOrMainMenu?.Invoke();
+                IsLoggedIn = true;
+                navigationService.NavigateToMainMenu();
+                OnLoginStateChanged?.Invoke(true);
+                return;
+            }
+
             OnSwitchToLoginOrMainMenu?.Invoke();
             IsLoggedIn = true;
             SwitchToConsultationRoom();
@@ -59,6 +84,16 @@ namespace VR_Koni
         public static void SwitchToMainMenu(MainMenuScreenManager.MainMenuView mainMenuView)
         {
             Debug.Log($"[ApplicationManager] SwitchToMainMenu target={mainMenuView}.");
+
+            if (navigationService != null)
+            {
+                OnSwitchToLoginOrMainMenu?.Invoke();
+                IsLoggedIn = true;
+                navigationService.NavigateToMainMenu(ToMainMenuTarget(mainMenuView));
+                OnLoginStateChanged?.Invoke(true);
+                return;
+            }
+
             OnSwitchToLoginOrMainMenu?.Invoke();
             IsLoggedIn = true;
             MainMenuScreenManager.NextViewToSelect = mainMenuView;
@@ -69,6 +104,13 @@ namespace VR_Koni
         public static void SwitchToVROperation()
         {
             Debug.Log("[ApplicationManager] SwitchToVROperation.");
+
+            if (navigationService != null)
+            {
+                navigationService.NavigateToOperation();
+                return;
+            }
+
             DataManager.Instance.SetKoniTexture(DataManager.Instance.SelectedPatient.ID);
             instance.StartCoroutine(LoadScenes());
 
@@ -134,6 +176,21 @@ namespace VR_Koni
         }
 
         public static void StartIEnumerator(IEnumerator coroutine) => instance.StartCoroutine(coroutine);
+
+        private static MainMenuTarget ToMainMenuTarget(MainMenuScreenManager.MainMenuView mainMenuView)
+        {
+            return mainMenuView switch
+            {
+                MainMenuScreenManager.MainMenuView.Home => MainMenuTarget.Home,
+                MainMenuScreenManager.MainMenuView.Statistics => MainMenuTarget.Statistics,
+                MainMenuScreenManager.MainMenuView.Guide => MainMenuTarget.Guide,
+                MainMenuScreenManager.MainMenuView.Settings => MainMenuTarget.Settings,
+                MainMenuScreenManager.MainMenuView.Tutorials => MainMenuTarget.Tutorials,
+                MainMenuScreenManager.MainMenuView.Admin => MainMenuTarget.Admin,
+                MainMenuScreenManager.MainMenuView.About => MainMenuTarget.About,
+                _ => MainMenuTarget.Home
+            };
+        }
 
         public static void AskToQuit(VisualElement rootElement)
         {
