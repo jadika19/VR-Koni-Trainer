@@ -72,6 +72,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
+        private INavigationService navigationService;
 
         [Inject]
         public void InjectDependencies(
@@ -81,10 +82,12 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             ExportPresenter exportPresenter,
             ISessionService sessionService,
             IPreferencesRepository prefsRepo,
-            IAdminSettingsRepository adminSettingsRepo)
+            IAdminSettingsRepository adminSettingsRepo,
+            INavigationService navigationService)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
+            this.navigationService = navigationService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
                 sessionService,
@@ -348,15 +351,24 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             dialog.OnClose(confirmed =>
             {
                 if (!confirmed) return;
-                if (showCheckbox && !checkBoxContent.Value)//user does not want to do the onboarding, unchecked box
+                if (showCheckbox && user != null)
                 {
-                    if (user != null)
+                    if (checkBoxContent.Value)
+                    {
+                        // Completed onboarding is replayed from the beginning.
+                        // Interrupted onboarding (>=10) keeps its stored resume point.
+                        if (onboardingCompleted == 2)
+                            user.Preferences.IsOnboardingCompleted = 0;
+                    }
+                    else
+                    {
                         user.Preferences.IsOnboardingCompleted = 2;
+                    }
 
                     DataManager.Instance.WriteCurrentUserPreferences();
                 }
                 UnsubscribeFromEvents();
-                ApplicationManager.SwitchToVROperation();
+                navigationService.NavigateToOperation();
             });
             
             RootElement.Add(dialog.Build());  
