@@ -31,6 +31,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 {
     public class MainMenuScreenManager : UIManager
     {
+        private const string Trace = "[VRKONI_FLOW]";
+
         private IMainMenuView[] allViews;
         private readonly MainMenuHomeView homeView = new();
         private readonly MainMenuStatisticsView statisticsView = new();
@@ -177,12 +179,14 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         public void SelectInitialView()
         {
             MainMenuView target = NextViewToSelect ?? MainMenuView.Home;
+            Debug.Log($"{Trace} MainMenu.SelectInitialView target={target} viewsReady={viewsDictionary != null}");
             SwitchToView(null, viewsDictionary[target]);
             NextViewToSelect = null;
         }
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
+            Debug.Log($"{Trace} MainMenu.SetupVisualElements rootNull={rootElement == null}");
             allViews = new IMainMenuView[]
             {
                 homeView, statisticsView, guideView, settingsView, adminView, aboutSubView, tutorialSubView
@@ -212,6 +216,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             quitButton = rootElement.Q<Button>("QuitButton");
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
+            Debug.Log($"{Trace} MainMenu.SetupVisualElements buttons start={startVRButton != null} logout={logoutButton != null} quit={quitButton != null} header={viewHeader != null}");
             
             viewToButtonMap = new Dictionary<IMainMenuView, Button>
             {
@@ -241,6 +246,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         public override void SubscribeToEvents()
         {
+            Debug.Log($"{Trace} MainMenu.SubscribeToEvents rootHash={RootElement?.GetHashCode() ?? 0}");
             switchHomeViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, homeView);
             switchStatisticsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, statisticsView);
             switchGuideViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, guideView);
@@ -264,6 +270,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         public override void UnsubscribeFromEvents()
         {
+            Debug.Log($"{Trace} MainMenu.UnsubscribeFromEvents rootHash={RootElement?.GetHashCode() ?? 0}");
             switchHomeViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchStatisticsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchGuideViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
@@ -297,6 +304,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         // After UIDocument rebuilds the panel, restore the last selected view.
         protected override void OnReinitialized()
         {
+            Debug.Log($"{Trace} MainMenu.OnReinitialized selected={GetViewDebugName(selectedView)} viewsReady={viewsDictionary != null}");
             if (selectedView != null)
                 SwitchToView(null, selectedView);
             else if (viewsDictionary != null)
@@ -309,6 +317,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             this.selectedView = selectedView;
             int switchVersion = ++viewSwitchVersion;
+            Debug.Log($"{Trace} MainMenu.SwitchToView begin view={GetViewDebugName(selectedView)} version={switchVersion} active={isActiveAndEnabled} rootHash={RootElement?.GetHashCode() ?? 0}");
 
             try
             {
@@ -318,7 +327,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 string localizedViewName = await handle.Task;
 
                 if (switchVersion != viewSwitchVersion || !isActiveAndEnabled)
+                {
+                    Debug.Log($"{Trace} MainMenu.SwitchToView stale view={GetViewDebugName(selectedView)} version={switchVersion} latest={viewSwitchVersion} active={isActiveAndEnabled}");
                     return;
+                }
 
                 viewHeader.text = localizedViewName;
 
@@ -334,6 +346,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 //It is important that the statistics view is always reset to the overview. That is why this is done here.
                 if (selectedView is MainMenuStatisticsView statistics)
                     statistics.SwitchToOverviewSubView();
+
+                Debug.Log($"{Trace} MainMenu.SwitchToView applied view={GetViewDebugName(selectedView)} version={switchVersion}");
             }
             catch (Exception e)
             {
@@ -343,6 +357,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void EnterVR()
         {
+            Debug.Log($"{Trace} MainMenu.EnterVR");
             
             User user = session?.CurrentUser ?? DataManager.Instance?.CurrentUser;
             
@@ -380,6 +395,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void Logout()
         {
+            Debug.Log($"{Trace} MainMenu.Logout clicked");
             Dialog dialog = new DialogBuilder()
                             .WithHeader(popupHeaderLogOutLocalized)
                             .WithDescription(popupDescriptionLogOutLocalized)
@@ -406,7 +422,21 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void QuitButtonClicked()
         {
+            Debug.Log($"{Trace} MainMenu.Quit clicked");
             ApplicationManager.AskToQuit(RootElement);
+        }
+
+        private string GetViewDebugName(IMainMenuView view)
+        {
+            if (view == null) return "null";
+            if (view == homeView) return nameof(homeView);
+            if (view == statisticsView) return nameof(statisticsView);
+            if (view == guideView) return nameof(guideView);
+            if (view == settingsView) return nameof(settingsView);
+            if (view == adminView) return nameof(adminView);
+            if (view == aboutSubView) return nameof(aboutSubView);
+            if (view == tutorialSubView) return nameof(tutorialSubView);
+            return view.GetType().Name;
         }
 
         /// <summary>

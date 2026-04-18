@@ -6,6 +6,8 @@ namespace VR_Koni.UI.Base
     [RequireComponent(typeof(UIDocument))]
     public abstract class UIManager : MonoBehaviour, IUIView
     {
+        private const string Trace = "[VRKONI_FLOW]";
+
         public VisualElement RootElement { get; private set; }
 
         private UIDocument uiDoc;
@@ -25,6 +27,7 @@ namespace VR_Koni.UI.Base
 
         public void Initialize()
         {
+            Debug.Log($"{Trace} {GetType().Name}.Initialize active={isActiveAndEnabled} subscribed={subscribed}");
             initialized = true;
 
             if (!isActiveAndEnabled)
@@ -38,6 +41,7 @@ namespace VR_Koni.UI.Base
 
         private void OnEnable()
         {
+            Debug.Log($"{Trace} {GetType().Name}.OnEnable initialized={initialized} requiresExplicit={RequiresExplicitInitialize}");
             if (RequiresExplicitInitialize && !initialized)
                 return;
 
@@ -46,6 +50,7 @@ namespace VR_Koni.UI.Base
 
         private void OnDisable()
         {
+            Debug.Log($"{Trace} {GetType().Name}.OnDisable subscribed={subscribed}");
             if (!subscribed) return;
 
             UnsubscribeFromEvents();
@@ -54,10 +59,12 @@ namespace VR_Koni.UI.Base
 
         private bool InitializeVisualTree()
         {
+            Debug.Log($"{Trace} {GetType().Name}.InitializeVisualTree subscribed={subscribed}");
             if (subscribed) return true;
 
             uiDoc ??= GetComponent<UIDocument>();
             RootElement = uiDoc.rootVisualElement;
+            Debug.Log($"{Trace} {GetType().Name}.InitializeVisualTree rootNull={RootElement == null} rootHash={RootElement?.GetHashCode() ?? 0}");
             if (RootElement == null) return false;
 
             SetupVisualElements(RootElement);
@@ -72,6 +79,7 @@ namespace VR_Koni.UI.Base
         /// </summary>
         public void Reinitialize()
         {
+            Debug.Log($"{Trace} {GetType().Name}.Reinitialize active={isActiveAndEnabled} initialized={initialized} subscribed={subscribed}");
             if (RequiresExplicitInitialize && !initialized) return;
             if (!isActiveAndEnabled) return;
 

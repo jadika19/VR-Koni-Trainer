@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
@@ -14,6 +15,8 @@ namespace VR_Koni.Scopes
 {
     public class ConsultationRoomEntryPoint : IStartable, IDisposable
     {
+        private const string Trace = "[VRKONI_FLOW]";
+
         private readonly UIDocument loginDoc;
         private readonly UIDocument mainMenuDoc;
         private readonly LoginPresenter loginPresenter;
@@ -58,6 +61,7 @@ namespace VR_Koni.Scopes
 
         public void Start()
         {
+            Debug.Log($"{Trace} ConsultationRoomEntryPoint.Start user={session.CurrentUser?.Username ?? "null"}");
             session.OnLoggedIn  += OnLoggedIn;
             session.OnLoggedOut += OnLoggedOut;
 
@@ -80,6 +84,7 @@ namespace VR_Koni.Scopes
         // Dispose first to avoid accumulating duplicate handlers on the LoginView events.
         private void BindPresenters()
         {
+            Debug.Log($"{Trace} ConsultationRoomEntryPoint.BindPresenters");
             loginPresenter.Dispose();
             registerPresenter.Dispose();
             dsgvoPresenter.Dispose();
@@ -113,11 +118,13 @@ namespace VR_Koni.Scopes
 
         private void OnLoggedIn(User user)
         {
+            Debug.Log($"{Trace} ConsultationRoomEntryPoint.OnLoggedIn user={user?.Username ?? "null"}");
             DataManager.Instance.AcceptLogin(user);
         }
 
         private void OnLoggedOut()
         {
+            Debug.Log($"{Trace} ConsultationRoomEntryPoint.OnLoggedOut");
             DataManager.Instance.LogOutCurrentUser();
             initializedPatientSelectionForUser = null;
             LocalizationUtility.ApplySystemLocale();
@@ -131,18 +138,22 @@ namespace VR_Koni.Scopes
 
         private void ShowMainMenu()
         {
+            Debug.Log($"{Trace} ShowMainMenu begin loginActive={loginDoc.gameObject.activeSelf} mainActive={mainMenuDoc.gameObject.activeSelf}");
             loginDoc.gameObject.SetActive(false);
             mainMenuDoc.gameObject.SetActive(true);
             EnsurePatientSelectionInitialized();
             ApplyPendingMainMenuTarget();
+            Debug.Log($"{Trace} ShowMainMenu before Initialize next={MainMenuScreenManager.NextViewToSelect?.ToString() ?? "null"}");
             mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
             mainMenuScreenManager.SelectInitialView();
+            Debug.Log($"{Trace} ShowMainMenu end");
         }
 
         private void ApplyPendingMainMenuTarget()
         {
             MainMenuTarget? pendingTarget = navigationService.PendingMainMenuTarget;
+            Debug.Log($"{Trace} ApplyPendingMainMenuTarget pending={pendingTarget?.ToString() ?? "null"}");
             if (!pendingTarget.HasValue) return;
 
             MainMenuScreenManager.NextViewToSelect = pendingTarget.Value switch
@@ -161,6 +172,7 @@ namespace VR_Koni.Scopes
         private void EnsurePatientSelectionInitialized()
         {
             string username = session.CurrentUser?.Username;
+            Debug.Log($"{Trace} EnsurePatientSelectionInitialized username={username ?? "null"} initialized={initializedPatientSelectionForUser ?? "null"}");
             if (string.IsNullOrEmpty(username)) return;
             if (initializedPatientSelectionForUser == username) return;
 

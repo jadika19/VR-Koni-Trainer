@@ -11,6 +11,8 @@ namespace VR_Koni.Services
 {
     public class ApplicationNavigationService : INavigationService
     {
+        private const string Trace = "[VRKONI_FLOW]";
+
         private readonly LifetimeScope rootScope;
         private readonly IPatientSelectionService patientSelectionService;
         private readonly ISessionService sessionService;
@@ -19,7 +21,13 @@ namespace VR_Koni.Services
 
         public MainMenuTarget? PendingMainMenuTarget
         {
-            get { MainMenuTarget? target = pending; pending = null; return target; }
+            get
+            {
+                MainMenuTarget? target = pending;
+                Debug.Log($"{Trace} PendingMainMenuTarget consume target={target?.ToString() ?? "null"}");
+                pending = null;
+                return target;
+            }
         }
 
         public ApplicationNavigationService(
@@ -35,6 +43,7 @@ namespace VR_Koni.Services
 
         public void NavigateToLogin()
         {
+            Debug.Log($"{Trace} NavigateToLogin requested isNavigating={isNavigating}");
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
 
             pending = null;
@@ -44,6 +53,7 @@ namespace VR_Koni.Services
 
         public void NavigateToMainMenu(MainMenuTarget? target = null)
         {
+            Debug.Log($"{Trace} NavigateToMainMenu requested target={target?.ToString() ?? "null"} isNavigating={isNavigating}");
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
             pending = target;
@@ -52,6 +62,7 @@ namespace VR_Koni.Services
 
         public void NavigateToOperation()
         {
+            Debug.Log($"{Trace} NavigateToOperation requested isNavigating={isNavigating}");
             if (IsNavigationRunning(nameof(NavigateToOperation))) return;
 
             StartNavigation(NavigateToOperationRoutine(), nameof(NavigateToOperation));
@@ -73,6 +84,7 @@ namespace VR_Koni.Services
             try
             {
                 isNavigating = true;
+                Debug.Log($"{Trace} {operationName} start");
                 ApplicationManager.StartIEnumerator(routine);
             }
             catch (Exception e)
@@ -86,22 +98,27 @@ namespace VR_Koni.Services
         {
             try
             {
+                Debug.Log($"{Trace} NavigateToConsultationRoom begin loaded={SceneManager.GetSceneByName("ConsultationRoom").isLoaded}");
                 var xr = XRGeneralSettings.Instance?.Manager;
                 if (xr != null && xr.isInitializationComplete)
                 {
+                    Debug.Log($"{Trace} NavigateToConsultationRoom stop XR");
                     xr.StopSubsystems();
                     xr.DeinitializeLoader();
                 }
 
                 if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
                 {
+                    Debug.Log($"{Trace} NavigateToConsultationRoom load ConsultationRoom");
                     using (LifetimeScope.EnqueueParent(rootScope))
                         yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
                 }
+                Debug.Log($"{Trace} NavigateToConsultationRoom end active={SceneManager.GetActiveScene().name}");
             }
             finally
             {
                 isNavigating = false;
+                Debug.Log($"{Trace} NavigateToConsultationRoom clear isNavigating");
             }
         }
 
@@ -109,6 +126,7 @@ namespace VR_Koni.Services
         {
             try
             {
+                Debug.Log($"{Trace} NavigateToOperationRoutine begin active={SceneManager.GetActiveScene().name}");
                 var selectedPatient = patientSelectionService.SelectedPatient;
                 if (selectedPatient != null)
                 {
@@ -149,13 +167,17 @@ namespace VR_Koni.Services
 
                 using (LifetimeScope.EnqueueParent(rootScope))
                 {
+                    Debug.Log($"{Trace} NavigateToOperationRoutine load VR_MainScene");
                     yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
+                    Debug.Log($"{Trace} NavigateToOperationRoutine load VR_OperationRoom");
                     yield return SceneHelper.LoadScene("VR_OperationRoom");
                 }
+                Debug.Log($"{Trace} NavigateToOperationRoutine end active={SceneManager.GetActiveScene().name}");
             }
             finally
             {
                 isNavigating = false;
+                Debug.Log($"{Trace} NavigateToOperationRoutine clear isNavigating");
             }
         }
     }

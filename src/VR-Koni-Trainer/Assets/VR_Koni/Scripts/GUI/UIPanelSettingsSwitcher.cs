@@ -8,6 +8,8 @@ namespace VR_Koni.GUI
     [RequireComponent(typeof(UIDocument))]
     public class UIPanelSettingsSwitcher : MonoBehaviour
     {
+        private const string Trace = "[VRKONI_FLOW]";
+
         [SerializeField] private PanelSettings screenSpacePanelSettings;
         [SerializeField] private PanelSettings worldSpacePanelSettings;
         private UIDocument uiDocument;
@@ -26,6 +28,7 @@ namespace VR_Koni.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
+            Debug.Log($"{Trace} UIPanelSettingsSwitcher.OnEnable object={name} present={PresenceManager.Instance.IsUserPresent} panel={uiDocument.panelSettings?.name ?? "null"}");
             StartCoroutine(SwitchDeferred(PresenceManager.Instance.IsUserPresent));
         }
 
@@ -39,6 +42,7 @@ namespace VR_Koni.GUI
         // for the new rootVisualElement to be ready, then re-init UIManager.
         private void OnPresenceChanged(bool isPresent)
         {
+            Debug.Log($"{Trace} UIPanelSettingsSwitcher.OnPresenceChanged object={name} present={isPresent}");
             StartCoroutine(SwitchDeferred(isPresent));
         }
 
@@ -46,15 +50,20 @@ namespace VR_Koni.GUI
         {
             int version = ++switchVersion;
             PanelSettings targetSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
+            Debug.Log($"{Trace} UIPanelSettingsSwitcher.SwitchDeferred begin object={name} version={version} present={isPresent} current={uiDocument.panelSettings?.name ?? "null"} target={targetSettings?.name ?? "null"}");
             if (uiDocument.panelSettings != targetSettings)
                 uiDocument.panelSettings = targetSettings;
 
             yield return null; // wait for UIDocument to rebuild its visual tree
 
             if (version != switchVersion || !isActiveAndEnabled)
+            {
+                Debug.Log($"{Trace} UIPanelSettingsSwitcher.SwitchDeferred skip object={name} version={version} latest={switchVersion} active={isActiveAndEnabled}");
                 yield break;
+            }
 
             ApplyStyles(uiDocument.rootVisualElement, isPresent);
+            Debug.Log($"{Trace} UIPanelSettingsSwitcher.SwitchDeferred reinitialize object={name} version={version} rootNull={uiDocument.rootVisualElement == null}");
             uiManager?.Reinitialize();
         }
 
