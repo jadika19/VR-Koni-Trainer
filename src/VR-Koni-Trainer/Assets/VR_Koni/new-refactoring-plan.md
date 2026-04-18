@@ -5772,3 +5772,214 @@ Tests should cover:
 - No MonoBehavior, no PlayMode required ✓
 
 ---
+
+## Phase 8 — Lifecycle Stabilization and Student-Safe Architecture [planning]
+
+### Goal
+
+Make the scene, XR, onboarding, and UI lifecycle deterministic enough that future students can change features without accidentally creating timing-dependent bugs.
+
+The main rule for this phase:
+
+> Do not solve lifecycle bugs by adding delays. Make ownership and readiness explicit.
+
+This phase is intentionally architectural. It should be planned and reviewed before implementation. The work can be split into smaller sub-phases later.
+
+### Lessons learned from the operation/main-menu/onboarding race
+
+The hardest bugs were not caused by one broken button or one broken view. They came from unclear ownership across lifecycle boundaries:
+
+- scene loading and unloading
+- XR loader start/stop
+- `UIDocument.rootVisualElement` rebuilds
+- `PanelSettings` switching between screen-space and world-space UI
+- async localization continuations
+- static compatibility paths such as `ApplicationManager` / `GameManager.Instance`
+- onboarding changing the normal operation flow
+- UI managers believing they were initialized while their visual tree was stale
+
+Logging and `yield return null` can hide these bugs by changing timing. If a bug disappears when logs are added, treat it as a lifecycle ownership problem, not as a solved problem.
+
+### 8.1 Define one UI lifecycle contract
+
+Every `UIManager` should follow the same documented lifecycle:
+
+1. Dependencies are injected.
+2. The owning scene/entry point activates the UI object.
+3. The current `UIDocument.rootVisualElement` is bound.
+4. Events are subscribed exactly once for that current visual tree.
+5. View state is restored after every rebuild.
+6. Events are unsubscribed when the visual tree is stale or the object is disabled.
+
+The base `UIManager` should own visual-tree validity checks. Individual screens should not guess whether their `RootElement` is still current.
+
+The base contract should explicitly handle:
+
+- first initialization
+- reactivation after scene return
+- `PanelSettings` changes
+- `UIDocument` visual-tree replacement
+- stale roots detached from a panel
+- replaying the current screen state after rebind
+
+Future students should not need to understand Unity UI Toolkit internals to safely add a new screen.
+
+### 8.2 Replace timing fixes with readiness events
+
+Avoid these patterns for lifecycle correctness:
+
+- `yield return null` as a readiness guarantee
+- two-frame waits
+- `Invoke("DelayedStartup", 2.0f)`
+- fixing races by adding `Debug.Log`
+- async methods that apply critical UI visibility only after an awaited operation
+
+Prefer explicit readiness signals:
+
+- `OnPanelReady`
+- `OnSceneReady`
+- `OnOperationReady`
+- `OnXrReady`
+- `OnCurrentStateReplayed`
+
+If a class subscribes after a state transition already happened, the current state must be replayed immediately. This is especially important for result screens, onboarding screens, and main-menu target selection.
+
+### 8.3 Make navigation a real state machine
+
+Navigation should have one owner. It should know:
+
+- current app mode
+- target scene
+- pending main-menu target
+- whether XR is starting or stopping
+- whether a transition is already running
+- whether the operation is being started fresh, repeated, debug-started, or started through onboarding
+
+The following paths should converge into the same navigation pipeline:
+
+- login -> main menu
+- main menu -> operation
+- operation failed -> repeat operation
+- operation failed -> main menu
+- operation done -> onboarding continuation
+- onboarding skipped -> operation restart
+- debug surgery -> result screen
+- result screen -> main menu
+- logout -> login
+
+There should not be a static fallback path and an injected path doing the same navigation. During the transition phases this was useful, but the final architecture should have one implementation.
+
+### 8.4 Separate operation flow from onboarding flow
+
+Onboarding currently influences operation start, operation result, repeat operation, and completion persistence. This makes it easy to miss one path.
+
+Introduce clear responsibilities:
+
+- `OperationFlowService`
+  - starts an operation
+  - restarts an operation
+  - receives operation result state
+  - owns the transition from ongoing -> success/failure/result
+
+- `OnboardingFlowService`
+  - decides whether onboarding should be shown
+  - resolves persisted progress into a resume state
+  - owns onboarding completion/skipping
+  - saves onboarding progress
+  - never loads scenes directly
+
+- `INavigationService`
+  - only changes scenes/app modes
+  - does not decide onboarding progress
+  - does not know operation result details
+
+The operation room should be able to ask: "what mode am I in?" without directly reading magic onboarding numbers.
+
+### 8.5 Remove static compatibility paths completely
+
+Static compatibility helped during incremental refactoring, but it makes ownership ambiguous.
+
+After Phase 4 is complete, the codebase should have no production callers of:
+
+- `ApplicationManager.SwitchTo...`
+- `GameManager.Instance`
+- `DataManager.Instance` for current-user or operation-flow decisions
+- static "pending" state for navigation, except where explicitly justified and documented
+
+If a static bridge still exists temporarily, it must delegate to the injected service and log a warning in development builds only.
+
+### 8.6 Make return-to-main-menu deterministic
+
+Every path returning from VR to the main menu should execute the same sequence:
+
+1. Stop XR subsystems if active.
+2. Load `ConsultationRoom`.
+3. Build the `ConsultationRoomScope`.
+4. Activate the correct UI document.
+5. Initialize UI managers.
+6. Bind the current visual tree.
+7. Apply the pending main-menu target.
+8. Restore the selected view synchronously.
+9. Refresh user-dependent data.
+
+No onboarding, debug, repeat-operation, or result-screen path should bypass this sequence.
+
+Critical UI visibility should be synchronous. Async localization may update labels later, but it must not be required before the selected view becomes visible.
+
+### 8.7 Add lifecycle Play Mode smoke tests
+
+Presenter unit tests are useful, but these lifecycle bugs need Play Mode coverage or a small test harness.
+
+Add smoke tests for:
+
+- existing user -> start operation -> fail -> back to statistics
+- existing user -> start operation -> fail -> repeat -> fail -> back to statistics
+- existing user -> start with onboarding -> operation -> back to statistics
+- new user -> onboarding -> operation -> back to statistics
+- completed onboarding user -> operation -> back to statistics
+- debug surgery -> result screen -> back to statistics
+- headset present/not-present panel switch while main menu is active
+- logout after returning from operation
+
+Each test should verify at least:
+
+- the expected scene is active
+- the expected main-menu view is visible
+- the navigation buttons are clickable
+- the selected sidebar state matches the visible view
+- no duplicate event subscriptions fire
+
+### 8.8 Student implementation checklist
+
+Before adding or changing any scene flow, answer these questions in the merge request:
+
+- Who owns initialization?
+- Who owns state restoration?
+- Can the `UIDocument` visual tree rebuild?
+- What happens if localization completes late?
+- What happens if the scene is loaded again?
+- What happens if XR is still stopping or starting?
+- What happens if onboarding is active?
+- What happens if the same action is triggered twice?
+- Is there exactly one navigation path?
+- Is there a smoke test for returning to the main menu?
+
+Before adding or changing any UI screen, answer:
+
+- Which class owns the view state?
+- Does the view replay its current state after `UIManager.Reinitialize()`?
+- Are event subscriptions removed from stale visual trees?
+- Is critical visibility applied synchronously?
+- Are async operations guarded against stale continuations?
+
+### 8.9 Recommended phase boundary
+
+Stop Phase 8 when:
+
+- return-to-main-menu behavior is identical for normal, repeated, onboarding, and debug operations
+- no lifecycle correctness depends on frame delays or logging
+- static navigation/game-manager compatibility paths are removed or isolated
+- at least the Play Mode smoke tests in 8.7 exist
+- the student checklist in 8.8 is used for new lifecycle-related changes
+
+Do not start broad visual redesign or platform-specific layout work inside this phase. Keep it focused on ownership, determinism, and testability.
