@@ -14,6 +14,7 @@ namespace VR_Koni.OnBoarding
         private ISessionService sessionService;
         private IPreferencesRepository prefsRepo;
         private GameManager gameManager;
+        private GameObject screenObject;
         
         private OnBoardingState _currentState;
         public OnBoardingState CurrentState => _currentState;
@@ -125,8 +126,20 @@ namespace VR_Koni.OnBoarding
 
         private void HandleGameStateChanged(GameManager.GameState newState)
         {
-            if (newState == GameManager.GameState.OperationDone)
-                UpdateOnbordingState(OnBoardingState.Lesson_Cutout);
+            switch (newState)
+            {
+                case GameManager.GameState.OperationDone:
+                    SetScreenActive(false);
+                    UpdateOnbordingState(OnBoardingState.Lesson_Cutout);
+                    break;
+                case GameManager.GameState.OperationFailed:
+                case GameManager.GameState.OperationFailedWithCutout:
+                    SetScreenActive(false);
+                    break;
+                case GameManager.GameState.OperationOngoing:
+                    SetScreenActive(onboardingCompleted != 2);
+                    break;
+            }
         }
 
         private void HandleOnBoardingStateChanged(OnBoardingState newState)
@@ -235,6 +248,7 @@ namespace VR_Koni.OnBoarding
         {
             onboardingCompleted = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted;
             isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
+            screenObject = transform.Find("Screen")?.gameObject;
             gameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
             gameManager.OnGameStateChanged += HandleGameStateChanged;
 
@@ -288,7 +302,7 @@ namespace VR_Koni.OnBoarding
                 calloutAffordanceTriggerUI,
             };
 
-            if (onboardingCompleted != 2) transform.Find("Screen").gameObject.SetActive(true);
+            SetScreenActive(onboardingCompleted != 2);
             
             Invoke("DelayedStartup", 2.0f);
             
@@ -397,15 +411,24 @@ namespace VR_Koni.OnBoarding
         
         public void SkipOnBoarding()
         {
-            if (isTutorialActive)
-            {
-                var user = sessionService.CurrentUser;
-                if (user != null)
-                    user.Preferences.IsOnboardingCompleted = 2;
-                SaveCurrentUserPreferences();
-                
-                gameManager.RestartOperation();
-            }
+            var user = sessionService.CurrentUser;
+            if (user != null)
+                user.Preferences.IsOnboardingCompleted = 2;
+            onboardingCompleted = 2;
+            isTutorialActive = false;
+            SetScreenActive(false);
+            SaveCurrentUserPreferences();
+
+            gameManager.RestartOperation();
+        }
+
+        private void SetScreenActive(bool active)
+        {
+            if (screenObject == null)
+                screenObject = transform.Find("Screen")?.gameObject;
+
+            if (screenObject != null)
+                screenObject.SetActive(active);
         }
 
         private async void SaveCurrentUserPreferences()
