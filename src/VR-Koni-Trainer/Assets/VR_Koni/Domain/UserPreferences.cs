@@ -13,6 +13,10 @@ namespace VR_Koni.Domain
         public string PreferredLanguage { get; set; } = "en";
         public bool IsLeftHanded { get; set; } = false;
         public bool MirrorMovementControls { get; set; } = false;
+        /// <summary>
+        /// Persisted onboarding state. See OnboardingProgress for the integer values;
+        /// kept as int for compatibility with existing hospital installations.
+        /// </summary>
         public int IsOnboardingCompleted { get; set; }
         
         public string NextcloudUrl { get; set; }

@@ -11,7 +11,7 @@ namespace VR_Koni.OnBoarding
         public static OnBoardingManager Instance;
         public event Action<OnBoardingState> OnBoardingStateChanged;
 
-        private int? onboardingCompleted;
+        private int onboardingProgress;
         private ISessionService sessionService;
         private IPreferencesRepository prefsRepo;
         private GameManager gameManager;
@@ -147,7 +147,7 @@ namespace VR_Koni.OnBoarding
                     SetScreenActive(false);
                     break;
                 case GameManager.GameState.OperationOngoing:
-                    SetScreenActive(onboardingCompleted != 2);
+                    SetScreenActive(!OnboardingProgress.IsCompleted(onboardingProgress));
                     break;
             }
         }
@@ -231,12 +231,9 @@ namespace VR_Koni.OnBoarding
             {
                 _currentState = newState;
 
-                if (_currentState != OnBoardingState.Lesson_Cutout || _currentState != OnBoardingState.Lesson_Lletz)
+                if (!OnboardingProgress.IsCompletionState(_currentState))
                 {
-                    var user = sessionService.CurrentUser;
-                    if (user != null)
-                        user.Preferences.IsOnboardingCompleted = (int)newState + 10;
-                    SaveCurrentUserPreferences();
+                    SaveOnboardingProgress(OnboardingProgress.FromState(newState));
                 }
 
                 OnBoardingStateChanged?.Invoke(newState);
@@ -256,7 +253,8 @@ namespace VR_Koni.OnBoarding
 
         void Start()
         {
-            onboardingCompleted = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted;
+            onboardingProgress = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted
+                              ?? OnboardingProgress.NotStarted;
             isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
             screenObject = transform.Find("Screen")?.gameObject;
             gameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
@@ -312,7 +310,7 @@ namespace VR_Koni.OnBoarding
                 calloutAffordanceTriggerUI,
             };
 
-            SetScreenActive(onboardingCompleted != 2);
+            SetScreenActive(!OnboardingProgress.IsCompleted(onboardingProgress));
             
             Invoke("DelayedStartup", 2.0f);
             
@@ -329,20 +327,11 @@ namespace VR_Koni.OnBoarding
         {
             if (isDebugModeActive) UpdateOnbordingState(OnBoardingState.Lesson_Start);
 
-            if (onboardingCompleted == 2) return;
-
-            OnBoardingState? newState = onboardingCompleted switch
-            {
-                0 or 1 or 10 => OnBoardingState.Lesson_Start,
-                >= 11        => OnBoardingState.Lesson_Start + (onboardingCompleted - 10),
-                _            => null
-            };
-
-            if (newState.HasValue)
+            if (OnboardingProgress.TryGetResumeState(onboardingProgress, out OnBoardingState newState))
             {
                 isTutorialActive = true;
                 
-                UpdateOnbordingState(newState.Value);
+                UpdateOnbordingState(newState);
             }
         }
 
@@ -411,23 +400,16 @@ namespace VR_Koni.OnBoarding
             {
                 if (_currentState == OnBoardingState.Lesson_Cutout || _currentState == OnBoardingState.Lesson_Lletz)
                 {
-                    var user = sessionService.CurrentUser;
-                    if (user != null)
-                        user.Preferences.IsOnboardingCompleted = 2;
-                    SaveCurrentUserPreferences();
+                    SaveOnboardingProgress(OnboardingProgress.Completed);
                 }
             }
         }
         
         public void SkipOnBoarding()
         {
-            var user = sessionService.CurrentUser;
-            if (user != null)
-                user.Preferences.IsOnboardingCompleted = 2;
-            onboardingCompleted = 2;
+            SaveOnboardingProgress(OnboardingProgress.Completed);
             isTutorialActive = false;
             SetScreenActive(false);
-            SaveCurrentUserPreferences();
 
             gameManager.RestartOperation();
         }
@@ -439,6 +421,17 @@ namespace VR_Koni.OnBoarding
 
             if (screenObject != null)
                 screenObject.SetActive(active);
+        }
+
+        private void SaveOnboardingProgress(int progress)
+        {
+            onboardingProgress = progress;
+
+            var user = sessionService.CurrentUser;
+            if (user != null)
+                user.Preferences.IsOnboardingCompleted = progress;
+
+            SaveCurrentUserPreferences();
         }
 
         private async void SaveCurrentUserPreferences()

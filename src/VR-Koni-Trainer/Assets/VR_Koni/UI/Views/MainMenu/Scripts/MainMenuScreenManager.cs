@@ -11,6 +11,7 @@ using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.Export;
 using VR_Koni.Features.PatientSelection;
+using VR_Koni.OnBoarding;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.GUI;
@@ -73,6 +74,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
+        private IPreferencesRepository preferencesRepository;
 
         [Inject]
         public void InjectDependencies(
@@ -88,6 +90,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
             this.navigationService = navigationService;
+            preferencesRepository = prefsRepo;
+            session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
                 sessionService,
@@ -332,14 +336,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private void EnterVR()
         {
             
-            User user = DataManager.Instance?.CurrentUser;
+            User user = session?.CurrentUser ?? DataManager.Instance?.CurrentUser;
             
             
             // onboarding: >=10 means user left onboarding unfinished, continue were paused
             //checks state of onboarding via user preferences
-            int onboardingCompleted = user?.Preferences?.IsOnboardingCompleted ?? 0;
-            bool showCheckbox = onboardingCompleted >= 2;
-            CheckboxContent checkBoxContent = new CheckboxContent(popupCheckboxLabelEnterVRLocalized, onboardingCompleted !=2);
+            int onboardingProgress = user?.Preferences?.IsOnboardingCompleted ?? OnboardingProgress.NotStarted;
+            bool showCheckbox = OnboardingProgress.ShouldShowMenuChoice(onboardingProgress);
+            CheckboxContent checkBoxContent = new CheckboxContent(
+                popupCheckboxLabelEnterVRLocalized,
+                OnboardingProgress.DefaultMenuChoice(onboardingProgress));
             DialogBuilder dialog = new DialogBuilder()
                                    .WithHeader(popupHeaderEnterVRLocalized)
                                    .WithDescription(popupDescriptionEnterVRLocalized)
@@ -353,25 +359,32 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 if (!confirmed) return;
                 if (showCheckbox && user != null)
                 {
-                    if (checkBoxContent.Value)
-                    {
-                        // Completed onboarding is replayed from the beginning.
-                        // Interrupted onboarding (>=10) keeps its stored resume point.
-                        if (onboardingCompleted == 2)
-                            user.Preferences.IsOnboardingCompleted = 0;
-                    }
-                    else
-                    {
-                        user.Preferences.IsOnboardingCompleted = 2;
-                    }
-
-                    DataManager.Instance.WriteCurrentUserPreferences();
+                    int newProgress = OnboardingProgress.FromMenuChoice(onboardingProgress, checkBoxContent.Value);
+                    SaveOnboardingProgress(user, newProgress);
                 }
                 UnsubscribeFromEvents();
                 navigationService.NavigateToOperation();
             });
             
             RootElement.Add(dialog.Build());  
+        }
+
+        private void SaveOnboardingProgress(User user, int progress)
+        {
+            user.Preferences.IsOnboardingCompleted = progress;
+
+            User dataManagerUser = DataManager.Instance?.CurrentUser;
+            if (dataManagerUser != null && dataManagerUser.Username == user.Username)
+                dataManagerUser.Preferences.IsOnboardingCompleted = progress;
+
+            try
+            {
+                preferencesRepository.SaveAsync(user.Username, user.Preferences).GetAwaiter().GetResult();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[MainMenuScreenManager] Failed to save onboarding preference: {e}");
+            }
         }
 
         private void Logout()
