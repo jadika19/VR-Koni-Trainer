@@ -137,7 +137,7 @@ namespace VR_Koni.Scopes
             ApplyPendingMainMenuTarget();
             mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
-            mainMenuScreenManager.SelectInitialViewDeferred();
+            mainMenuScreenManager.SelectInitialView();
         }
 
         private void ApplyPendingMainMenuTarget()

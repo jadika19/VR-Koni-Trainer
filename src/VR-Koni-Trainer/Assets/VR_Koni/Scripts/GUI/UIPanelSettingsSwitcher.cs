@@ -13,12 +13,12 @@ namespace VR_Koni.GUI
         private UIDocument uiDocument;
         private UIManager uiManager;
         private int switchVersion;
+        private Coroutine switchCoroutine;
 
         private void Awake()
         {
             uiDocument = GetComponent<UIDocument>();
             uiManager  = GetComponent<UIManager>();
-            PresenceManager.OnPresenceChanged += OnPresenceChanged;
         }
 
         // Apply initial state here, not in Awake — UIDocument creates its panel in OnEnable,
@@ -26,12 +26,19 @@ namespace VR_Koni.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
-            StartCoroutine(SwitchDeferred(PresenceManager.Instance.IsUserPresent));
+            PresenceManager.OnPresenceChanged += OnPresenceChanged;
+            StartPanelSwitch(PresenceManager.Instance.IsUserPresent);
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
             PresenceManager.OnPresenceChanged -= OnPresenceChanged;
+            switchVersion++;
+            if (switchCoroutine != null)
+            {
+                StopCoroutine(switchCoroutine);
+                switchCoroutine = null;
+            }
         }
 
         // Fired from PresenceManager.Update — panel is already alive, but panelSettings change
@@ -39,14 +46,23 @@ namespace VR_Koni.GUI
         // for the new rootVisualElement to be ready, then re-init UIManager.
         private void OnPresenceChanged(bool isPresent)
         {
-            StartCoroutine(SwitchDeferred(isPresent));
+            StartPanelSwitch(isPresent);
+        }
+
+        private void StartPanelSwitch(bool isPresent)
+        {
+            if (switchCoroutine != null)
+                StopCoroutine(switchCoroutine);
+
+            switchCoroutine = StartCoroutine(SwitchDeferred(isPresent));
         }
 
         private IEnumerator SwitchDeferred(bool isPresent)
         {
             int version = ++switchVersion;
             PanelSettings targetSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
-            if (uiDocument.panelSettings != targetSettings)
+            bool panelSettingsChanged = uiDocument.panelSettings != targetSettings;
+            if (panelSettingsChanged)
                 uiDocument.panelSettings = targetSettings;
 
             yield return null; // wait for UIDocument to rebuild its visual tree
@@ -55,7 +71,10 @@ namespace VR_Koni.GUI
                 yield break;
 
             ApplyStyles(uiDocument.rootVisualElement, isPresent);
-            uiManager?.Reinitialize();
+            if (panelSettingsChanged)
+                uiManager?.Reinitialize();
+
+            switchCoroutine = null;
         }
 
         private static void ApplyStyles(VisualElement root, bool isPresent)

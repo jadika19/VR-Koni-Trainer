@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -76,8 +75,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
         private IMainMenuView selectedView;
-        private MainMenuView? pendingInitialView;
-        private Coroutine selectInitialViewCoroutine;
         private int viewSwitchVersion;
 
         [Inject]
@@ -182,34 +179,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             MainMenuView target = NextViewToSelect ?? MainMenuView.Home;
             SwitchToView(null, viewsDictionary[target]);
             NextViewToSelect = null;
-        }
-
-        public void SelectInitialViewDeferred()
-        {
-            pendingInitialView = NextViewToSelect ?? MainMenuView.Home;
-            NextViewToSelect = null;
-
-            if (selectInitialViewCoroutine != null)
-                StopCoroutine(selectInitialViewCoroutine);
-
-            selectInitialViewCoroutine = StartCoroutine(SelectInitialViewAfterPanelSettles());
-        }
-
-        private IEnumerator SelectInitialViewAfterPanelSettles()
-        {
-            yield return null;
-            yield return null;
-
-            if (!isActiveAndEnabled || !pendingInitialView.HasValue || viewsDictionary == null)
-            {
-                selectInitialViewCoroutine = null;
-                yield break;
-            }
-
-            MainMenuView target = pendingInitialView.Value;
-            pendingInitialView = null;
-            SwitchToView(null, viewsDictionary[target]);
-            selectInitialViewCoroutine = null;
         }
 
         public override void SetupVisualElements(VisualElement rootElement)
@@ -330,17 +299,43 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             if (selectedView != null)
                 SwitchToView(null, selectedView);
-            else if (!pendingInitialView.HasValue && viewsDictionary != null)
+            else if (viewsDictionary != null)
                 SwitchToView(null, viewsDictionary[MainMenuView.Home]);
         }
 
-        private async void SwitchToView(ClickEvent _, IMainMenuView selectedView)
+        private void SwitchToView(ClickEvent _, IMainMenuView selectedView)
         {
-            if (selectedView?.RootElement == null) return;
+            int switchVersion = ApplySelectedView(selectedView);
+            if (switchVersion == 0) return;
+
+            UpdateViewHeaderAsync(selectedView, switchVersion);
+        }
+
+        private int ApplySelectedView(IMainMenuView selectedView)
+        {
+            if (selectedView?.RootElement == null || allViews == null) return 0;
 
             this.selectedView = selectedView;
             int switchVersion = ++viewSwitchVersion;
 
+            foreach (IMainMenuView view in allViews)
+                view.RootElement?.SetIsVisible(false);
+
+            selectedView.ResetViewSelections();
+            selectedView.RootElement.SetIsVisible(true);
+            UpdateSidebarButtonSelection(selectedView);
+            if (selectedView == statisticsView)
+                statisticsPresenter?.RefreshData();
+
+            //It is important that the statistics view is always reset to the overview. That is why this is done here.
+            if (selectedView is MainMenuStatisticsView statistics)
+                statistics.SwitchToOverviewSubView();
+
+            return switchVersion;
+        }
+
+        private async void UpdateViewHeaderAsync(IMainMenuView selectedView, int switchVersion)
+        {
             try
             {
                 await LocalizationSettings.InitializationOperation.Task;
@@ -352,19 +347,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                     return;
 
                 viewHeader.text = localizedViewName;
-
-                foreach (IMainMenuView view in allViews)
-                    view.RootElement.SetIsVisible(false);
-
-                selectedView.ResetViewSelections();
-                selectedView.RootElement.SetIsVisible(true);
-                UpdateSidebarButtonSelection(selectedView);
-                if (selectedView == statisticsView)
-                    statisticsPresenter?.RefreshData();
-            
-                //It is important that the statistics view is always reset to the overview. That is why this is done here.
-                if (selectedView is MainMenuStatisticsView statistics)
-                    statistics.SwitchToOverviewSubView();
             }
             catch (Exception e)
             {
