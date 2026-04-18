@@ -73,7 +73,7 @@ namespace VR_Koni.Services
             try
             {
                 isNavigating = true;
-                ApplicationManager.StartIEnumerator(RunNavigation(routine, operationName));
+                ApplicationManager.StartIEnumerator(routine);
             }
             catch (Exception e)
             {
@@ -82,90 +82,80 @@ namespace VR_Koni.Services
             }
         }
 
-        private IEnumerator RunNavigation(IEnumerator routine, string operationName)
-        {
-            while (true)
-            {
-                object current;
-                try
-                {
-                    if (!routine.MoveNext())
-                        break;
-
-                    current = routine.Current;
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError($"[ApplicationNavigationService] {operationName} failed: {e}");
-                    break;
-                }
-
-                yield return current;
-            }
-
-            isNavigating = false;
-        }
-
         private IEnumerator NavigateToConsultationRoom()
         {
-            var xr = XRGeneralSettings.Instance?.Manager;
-            if (xr != null && xr.isInitializationComplete)
+            try
             {
-                xr.StopSubsystems();
-                xr.DeinitializeLoader();
-            }
+                var xr = XRGeneralSettings.Instance?.Manager;
+                if (xr != null && xr.isInitializationComplete)
+                {
+                    xr.StopSubsystems();
+                    xr.DeinitializeLoader();
+                }
 
-            if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+                if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+                {
+                    using (LifetimeScope.EnqueueParent(rootScope))
+                        yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
+                }
+            }
+            finally
             {
-                using (LifetimeScope.EnqueueParent(rootScope))
-                    yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
+                isNavigating = false;
             }
         }
 
         private IEnumerator NavigateToOperationRoutine()
         {
-            var selectedPatient = patientSelectionService.SelectedPatient;
-            if (selectedPatient != null)
+            try
             {
-                DataManager.Instance.CancerText = selectedPatient.CervixCancerTexture;
-            }
-            else
-            {
-                Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
-            }
-
-            var xr = XRGeneralSettings.Instance?.Manager;
-            if (xr != null)
-            {
-                if (!xr.isInitializationComplete)
+                var selectedPatient = patientSelectionService.SelectedPatient;
+                if (selectedPatient != null)
                 {
-                    Debug.Log("[ApplicationNavigationService] Initializing XR loader.");
-                    yield return xr.InitializeLoader();
+                    DataManager.Instance.CancerText = selectedPatient.CervixCancerTexture;
                 }
                 else
                 {
-                    Debug.Log("[ApplicationNavigationService] XR loader already initialized; skipping InitializeLoader.");
+                    Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
                 }
 
-                if (xr.activeLoader != null)
+                var xr = XRGeneralSettings.Instance?.Manager;
+                if (xr != null)
                 {
-                    Debug.Log("[ApplicationNavigationService] Starting XR subsystems.");
-                    xr.StartSubsystems();
+                    if (!xr.isInitializationComplete)
+                    {
+                        Debug.Log("[ApplicationNavigationService] Initializing XR loader.");
+                        yield return xr.InitializeLoader();
+                    }
+                    else
+                    {
+                        Debug.Log("[ApplicationNavigationService] XR loader already initialized; skipping InitializeLoader.");
+                    }
+
+                    if (xr.activeLoader != null)
+                    {
+                        Debug.Log("[ApplicationNavigationService] Starting XR subsystems.");
+                        xr.StartSubsystems();
+                    }
+                    else
+                    {
+                        Debug.LogWarning("[ApplicationNavigationService] XR loader is not available; continuing without XR subsystems.");
+                    }
                 }
                 else
                 {
-                    Debug.LogWarning("[ApplicationNavigationService] XR loader is not available; continuing without XR subsystems.");
+                    Debug.LogWarning("[ApplicationNavigationService] XR manager is not available; continuing without XR subsystems.");
+                }
+
+                using (LifetimeScope.EnqueueParent(rootScope))
+                {
+                    yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
+                    yield return SceneHelper.LoadScene("VR_OperationRoom");
                 }
             }
-            else
+            finally
             {
-                Debug.LogWarning("[ApplicationNavigationService] XR manager is not available; continuing without XR subsystems.");
-            }
-
-            using (LifetimeScope.EnqueueParent(rootScope))
-            {
-                yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
-                yield return SceneHelper.LoadScene("VR_OperationRoom");
+                isNavigating = false;
             }
         }
     }

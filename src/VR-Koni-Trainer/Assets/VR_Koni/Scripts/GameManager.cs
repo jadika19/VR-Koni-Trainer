@@ -96,11 +96,11 @@ namespace VR_Koni
 
             if (loseCriteria.Count == 0)
             {
-                OnGameStateChanged?.Invoke(GameState.OperationDone);
+                UpdateGameState(GameState.OperationDone);
             }
             else
             {
-                OnGameStateChanged?.Invoke(GameState.OperationFailedWithCutout);
+                UpdateGameState(GameState.OperationFailedWithCutout);
             }
         }
 
@@ -109,7 +109,7 @@ namespace VR_Koni
             loseCriteria.Add(criteria);
             if (criteria < 0)
             {
-                OnGameStateChanged?.Invoke(GameState.OperationFailed);
+                UpdateGameState(GameState.OperationFailed);
             }
         }
 
