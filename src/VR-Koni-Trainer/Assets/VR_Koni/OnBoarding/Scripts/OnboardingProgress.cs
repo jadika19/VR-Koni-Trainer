@@ -32,13 +32,16 @@ namespace VR_Koni.OnBoarding
             pendingLaunchProgress = rawValue;
         }
 
-        public static int ConsumePendingLaunchProgress(int persistedRawValue)
+        public static int ConsumePendingLaunchProgress(int persistedRawValue, out bool consumedPending)
         {
+            consumedPending = false;
+
             if (!pendingLaunchProgress.HasValue)
                 return persistedRawValue;
 
             int rawValue = pendingLaunchProgress.Value;
             pendingLaunchProgress = null;
+            consumedPending = true;
             return rawValue;
         }
 

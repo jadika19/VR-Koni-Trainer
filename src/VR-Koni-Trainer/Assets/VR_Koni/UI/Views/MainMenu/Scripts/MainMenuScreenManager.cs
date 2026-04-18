@@ -74,7 +74,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
-        private IPreferencesRepository preferencesRepository;
 
         [Inject]
         public void InjectDependencies(
@@ -90,7 +89,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
             this.navigationService = navigationService;
-            preferencesRepository = prefsRepo;
             session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
@@ -361,8 +359,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 if (showCheckbox && user != null)
                 {
                     launchProgress = OnboardingProgress.FromMenuChoice(onboardingProgress, checkBoxContent.Value);
-                    if (OnboardingProgress.ShouldPersistMenuChoice(launchProgress))
-                        SaveOnboardingProgress(user, launchProgress);
                 }
 
                 OnboardingProgress.SetPendingLaunchProgress(launchProgress);
@@ -371,24 +367,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             });
             
             RootElement.Add(dialog.Build());  
-        }
-
-        private void SaveOnboardingProgress(User user, int progress)
-        {
-            user.Preferences.IsOnboardingCompleted = progress;
-
-            User dataManagerUser = DataManager.Instance?.CurrentUser;
-            if (dataManagerUser != null && dataManagerUser.Username == user.Username)
-                dataManagerUser.Preferences.IsOnboardingCompleted = progress;
-
-            try
-            {
-                preferencesRepository.SaveAsync(user.Username, user.Preferences).GetAwaiter().GetResult();
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"[MainMenuScreenManager] Failed to save onboarding preference: {e}");
-            }
         }
 
         private void Logout()
