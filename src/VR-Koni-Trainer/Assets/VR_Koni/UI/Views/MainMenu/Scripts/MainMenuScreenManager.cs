@@ -362,7 +362,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 }
 
                 OnboardingProgress.SetPendingLaunchProgress(launchProgress);
-                UnsubscribeFromEvents();
                 navigationService.NavigateToOperation();
             });
             
