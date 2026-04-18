@@ -1,5 +1,4 @@
 using UnityEngine;
-using VContainer;
 using VR_Koni.OnBoarding;
 
 public class OnboardingScreenMover : MonoBehaviour
@@ -7,14 +6,6 @@ public class OnboardingScreenMover : MonoBehaviour
     [SerializeField] private Transform targetPose;
 
     private Transform screenTransform;
-    private OnBoardingManager onBoardingManager;
-    private bool subscribed;
-
-    [Inject]
-    public void Construct(OnBoardingManager onBoardingManager)
-    {
-        this.onBoardingManager = onBoardingManager;
-    }
 
     private void Awake()
     {
@@ -23,27 +14,14 @@ public class OnboardingScreenMover : MonoBehaviour
 
     private void OnEnable()
     {
-        TrySubscribe();
-    }
-
-    private void Start()
-    {
-        TrySubscribe();
+        if (OnBoardingManager.Instance != null)
+            OnBoardingManager.Instance.OnBoardingStateChanged += HandleStateChanged;
     }
 
     private void OnDisable()
     {
-        if (onBoardingManager != null && subscribed)
-            onBoardingManager.OnBoardingStateChanged -= HandleStateChanged;
-        subscribed = false;
-    }
-
-    private void TrySubscribe()
-    {
-        if (subscribed || onBoardingManager == null) return;
-
-        onBoardingManager.OnBoardingStateChanged += HandleStateChanged;
-        subscribed = true;
+        if (OnBoardingManager.Instance != null)
+            OnBoardingManager.Instance.OnBoardingStateChanged -= HandleStateChanged;
     }
 
     private void HandleStateChanged(OnBoardingManager.OnBoardingState newState)

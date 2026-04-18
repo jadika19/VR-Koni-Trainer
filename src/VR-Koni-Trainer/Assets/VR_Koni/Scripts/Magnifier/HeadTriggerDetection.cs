@@ -1,6 +1,5 @@
 using VR_Koni.OnBoarding;
 using UnityEngine;
-using VContainer;
 
 namespace VR_Koni.Magnifier
 {
@@ -25,29 +24,20 @@ namespace VR_Koni.Magnifier
         private bool isLookingThrough;
         private bool isPhysicallyInTrigger;
         private Transform headTransform;
-        private GameManager gameManager;
-        private OnBoardingManager onBoardingManager;
         
         private Vector3 virtualHeadPosition;
         private Quaternion virtualHeadRotation;
 
-        [Inject]
-        public void Construct(GameManager gameManager, OnBoardingManager onBoardingManager)
-        {
-            this.gameManager = gameManager;
-            this.onBoardingManager = onBoardingManager;
-        }
-
         private void Start()
         {
             colposcopeCamera.enabled = false;
-            gameManager.OnGameStateChanged += HandleGameStateChanged;
+            GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
         }
 
         private void OnDestroy()
         {
-            if (gameManager != null)
-                gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            if (GameManager.Instance != null)
+                GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
         }
 
         private void Update()
@@ -123,7 +113,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Activate();
             colposcopeCamera.enabled = true;
             playerCamera.enabled = false;
-            onBoardingManager.TurnOffAllCallouts();
+            OnBoardingManager.Instance.TurnOffAllCallouts();
         }
 
         private void SwitchToMainView()
@@ -133,7 +123,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Deactivate();
             playerCamera.enabled = true;
             colposcopeCamera.enabled = false;
-            onBoardingManager.UpdateOnbordingState(onBoardingManager.CurrentState);
+            OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.Instance.CurrentState);
         }
         
         #if UNITY_EDITOR
