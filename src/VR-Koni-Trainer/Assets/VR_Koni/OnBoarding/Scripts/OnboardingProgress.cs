@@ -7,6 +7,8 @@ namespace VR_Koni.OnBoarding
         public const int Completed = 2;
         public const int ResumeOffset = 10;
 
+        private static int? pendingLaunchProgress;
+
         public static bool IsCompleted(int rawValue) => rawValue == Completed;
 
         public static bool ShouldShowMenuChoice(int rawValue)
@@ -20,6 +22,24 @@ namespace VR_Koni.OnBoarding
                 return Completed;
 
             return currentRawValue >= ResumeOffset ? currentRawValue : NotStarted;
+        }
+
+        public static bool ShouldPersistMenuChoice(int rawValue)
+            => rawValue == Completed || rawValue >= ResumeOffset;
+
+        public static void SetPendingLaunchProgress(int rawValue)
+        {
+            pendingLaunchProgress = rawValue;
+        }
+
+        public static int ConsumePendingLaunchProgress(int persistedRawValue)
+        {
+            if (!pendingLaunchProgress.HasValue)
+                return persistedRawValue;
+
+            int rawValue = pendingLaunchProgress.Value;
+            pendingLaunchProgress = null;
+            return rawValue;
         }
 
         public static int FromState(OnBoardingManager.OnBoardingState state)

@@ -357,11 +357,15 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             dialog.OnClose(confirmed =>
             {
                 if (!confirmed) return;
+                int launchProgress = onboardingProgress;
                 if (showCheckbox && user != null)
                 {
-                    int newProgress = OnboardingProgress.FromMenuChoice(onboardingProgress, checkBoxContent.Value);
-                    SaveOnboardingProgress(user, newProgress);
+                    launchProgress = OnboardingProgress.FromMenuChoice(onboardingProgress, checkBoxContent.Value);
+                    if (OnboardingProgress.ShouldPersistMenuChoice(launchProgress))
+                        SaveOnboardingProgress(user, launchProgress);
                 }
+
+                OnboardingProgress.SetPendingLaunchProgress(launchProgress);
                 UnsubscribeFromEvents();
                 navigationService.NavigateToOperation();
             });

@@ -253,8 +253,9 @@ namespace VR_Koni.OnBoarding
 
         void Start()
         {
-            onboardingProgress = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted
-                              ?? OnboardingProgress.NotStarted;
+            int persistedProgress = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted
+                                 ?? OnboardingProgress.NotStarted;
+            onboardingProgress = OnboardingProgress.ConsumePendingLaunchProgress(persistedProgress);
             isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
             screenObject = transform.Find("Screen")?.gameObject;
             gameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
