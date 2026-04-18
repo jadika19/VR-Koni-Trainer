@@ -10,8 +10,6 @@ using VR_Koni.UI.Base;
 
 public class ResultScreenManager : UIManager, IResultView
 {
-    private const string Trace = "[VRKONI_FLOW]";
-
     protected override bool RequiresExplicitInitialize => true;
 
     public VisualElement rootElement { get; private set; }
@@ -43,18 +41,15 @@ public class ResultScreenManager : UIManager, IResultView
     
     public override void SetupVisualElements(VisualElement rootElement)
     {
-        Debug.Log($"{Trace} ResultScreen.SetupVisualElements rootNull={rootElement == null}");
         this.rootElement = rootElement;
         looseView.SetupVisualElements(rootElement.Q("LooseView"));
         successView.SetupVisualElements(rootElement.Q("SuccessView"));
         repeatOperationButton = rootElement.Q<Button>("RepeatOperationButton");
         backToMainMenuButton = rootElement.Q<Button>("MainMenuButton");
-        Debug.Log($"{Trace} ResultScreen.SetupVisualElements repeat={repeatOperationButton != null} mainMenu={backToMainMenuButton != null}");
     }
 
     public override void SubscribeToEvents()
     {
-        Debug.Log($"{Trace} ResultScreen.SubscribeToEvents rootHash={RootElement?.GetHashCode() ?? 0} state={gameManager.CurrentState}");
         looseView.SubscribeToEvents();
         successView.SubscribeToEvents();
         repeatOperationButton.clicked += RepeatOperationButtonClicked;
@@ -67,7 +62,6 @@ public class ResultScreenManager : UIManager, IResultView
 
     public override void UnsubscribeFromEvents()
     {
-        Debug.Log($"{Trace} ResultScreen.UnsubscribeFromEvents rootHash={RootElement?.GetHashCode() ?? 0}");
         looseView.UnsubscribeFromEvents();
         successView.UnsubscribeFromEvents();
         repeatOperationButton.clicked -= RepeatOperationButtonClicked;
@@ -85,13 +79,13 @@ public class ResultScreenManager : UIManager, IResultView
 
     private void RepeatOperationButtonClicked()
     {
-        Debug.Log($"{Trace} ResultScreen.RepeatOperation clicked state={gameManager.CurrentState}");
+        Debug.Log("[ResultScreen] Repeat operation clicked.");
         gameManager.RestartOperation();
     }
 
     private void BackToMainMenuButtonClicked()
     {
-        Debug.Log($"{Trace} ResultScreen.BackToMainMenu clicked state={gameManager.CurrentState}");
+        Debug.Log("[ResultScreen] Back to main menu clicked.");
         navigationService.NavigateToMainMenu(MainMenuTarget.Statistics);
     }
 
@@ -107,20 +101,17 @@ public class ResultScreenManager : UIManager, IResultView
 
     private void OnGameStateChanged(GameManager.GameState newState)
     {
-        Debug.Log($"{Trace} ResultScreen.OnGameStateChanged state={newState}");
         lastState = newState;
         ApplyGameState(newState);
     }
 
     protected override void OnReinitialized()
     {
-        Debug.Log($"{Trace} ResultScreen.OnReinitialized lastState={lastState}");
         ApplyGameState(lastState);
     }
 
     private void ApplyGameState(GameManager.GameState newState)
     {
-        Debug.Log($"{Trace} ResultScreen.ApplyGameState state={newState} rootNull={RootElement == null}");
         switch (newState)
         {
             case GameManager.GameState.OperationDone:
