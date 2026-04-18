@@ -99,7 +99,7 @@ codex resume  019d9bdb-7e08-73c1-b986-9eca2d249b3c
 | Phase 3d — PatientSelectionPresenter | ✅ Implemented | 814-extract-services | IPatientSelectionView added; patient selection presenter bound from Admin lifecycle; service initialized once per active user |
 | Phase 3e — Operation room (GameManager, ResultPresenter) | ✅ Implemented | 814-extract-services | GameManager, result UI, FailureChecker, PatientScreen, HeightAdjustment, UserPreferenceLoader moved to injected services; NavigationService preserves XR transition; Unity runtime verification pending |
 | Phase 3f — OnBoardingManager | ✅ Implemented | 814-extract-services | OnBoardingManager injected with session/preferences/GameManager; DataManager/ApplicationManager/static OnBoardingManager usage removed; onboarding UI/mover/radial/magnifier callers injected |
-| Phase 3g — NavigationService callers | ⏳ Pending | | |
+| Phase 3g — NavigationService callers | ✅ Implemented | 814-extract-services | Radial menu Login/MainMenu actions now use injected INavigationService; Unity runtime verification pending |
 | Phase 3h — VR misc (SDFSling, HapticFeedback, …) | ⏳ Pending | | |
 | Phase 4 — Remove static singletons | ⏳ Pending | | Blocked on Phase 3 complete |
 | Phase 5 — Lifecycle stabilization | ⏳ Pending | | Deterministic scene/UI/XR/onboarding lifecycle; blocked on Phase 4 complete |
