@@ -26,6 +26,7 @@ public class ResultScreenManager : UIManager, IResultView
     private ResultPresenter resultPresenter;
     private GameManager gameManager;
     private INavigationService navigationService;
+    private GameManager.GameState lastState = GameManager.GameState.OperationOngoing;
 
     [Inject]
     public void Construct(
@@ -56,6 +57,7 @@ public class ResultScreenManager : UIManager, IResultView
 
         gameManager.OnGameStateChanged += OnGameStateChanged;
         resultPresenter.Bind(this);
+        ApplyGameState(gameManager.CurrentState);
     }
 
     public override void UnsubscribeFromEvents()
@@ -98,6 +100,17 @@ public class ResultScreenManager : UIManager, IResultView
     }
 
     private void OnGameStateChanged(GameManager.GameState newState)
+    {
+        lastState = newState;
+        ApplyGameState(newState);
+    }
+
+    protected override void OnReinitialized()
+    {
+        ApplyGameState(lastState);
+    }
+
+    private void ApplyGameState(GameManager.GameState newState)
     {
         switch (newState)
         {

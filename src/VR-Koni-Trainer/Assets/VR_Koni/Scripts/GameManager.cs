@@ -59,6 +59,8 @@ namespace VR_Koni
             OperationFailedWithCutout
         }
 
+        public GameState CurrentState { get; private set; } = GameState.OperationOngoing;
+
         private void Start()
         {
             // TODO: Change to Select Screen when further in development
@@ -67,6 +69,7 @@ namespace VR_Koni
 
         private void UpdateGameState(GameState newState)
         {
+            CurrentState = newState;
             OnGameStateChanged?.Invoke(newState);
         }
 

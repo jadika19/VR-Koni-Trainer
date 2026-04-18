@@ -74,6 +74,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
+        private IMainMenuView selectedView;
+        private int viewSwitchVersion;
 
         [Inject]
         public void InjectDependencies(
@@ -292,31 +294,39 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             }
         }
 
-        // After UIPanelSettingsSwitcher rebuilds the panel (presence change), restore the home view.
+        // After UIDocument rebuilds the panel, restore the last selected view.
         protected override void OnReinitialized()
         {
-            if (viewsDictionary != null)
+            if (selectedView != null)
+                SwitchToView(null, selectedView);
+            else if (viewsDictionary != null)
                 SwitchToView(null, viewsDictionary[MainMenuView.Home]);
         }
 
         private async void SwitchToView(ClickEvent _, IMainMenuView selectedView)
         {
+            int switchVersion = ++viewSwitchVersion;
+
             try
             {
-                foreach (IMainMenuView view in allViews)
-                {
-                    view.RootElement.SetIsVisible(false);
-                }
+                if (selectedView?.RootElement == null) return;
 
                 await LocalizationSettings.InitializationOperation.Task;
 
                 AsyncOperationHandle<string> handle = selectedView.ViewName.GetLocalizedStringAsync();
                 string localizedViewName = await handle.Task;
 
+                if (switchVersion != viewSwitchVersion || !isActiveAndEnabled)
+                    return;
+
                 viewHeader.text = localizedViewName;
+
+                foreach (IMainMenuView view in allViews)
+                    view.RootElement.SetIsVisible(false);
 
                 selectedView.ResetViewSelections();
                 selectedView.RootElement.SetIsVisible(true);
+                this.selectedView = selectedView;
                 UpdateSidebarButtonSelection(selectedView);
                 if (selectedView == statisticsView)
                     statisticsPresenter?.RefreshData();
