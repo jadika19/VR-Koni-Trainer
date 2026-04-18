@@ -30,7 +30,7 @@ namespace VR_Koni.UI.Base
             if (!isActiveAndEnabled)
                 return;
 
-            if (subscribed)
+            if (subscribed && IsVisualTreeCurrent())
                 Reinitialize();
             else
                 InitializeVisualTree();
@@ -54,9 +54,16 @@ namespace VR_Koni.UI.Base
 
         private bool InitializeVisualTree()
         {
-            if (subscribed) return true;
-
             uiDoc ??= GetComponent<UIDocument>();
+            if (subscribed && IsVisualTreeCurrent())
+                return true;
+
+            if (subscribed)
+            {
+                UnsubscribeFromEvents();
+                subscribed = false;
+            }
+
             RootElement = uiDoc.rootVisualElement;
             if (RootElement == null) return false;
 
@@ -64,6 +71,14 @@ namespace VR_Koni.UI.Base
             SubscribeToEvents();
             subscribed = true;
             return true;
+        }
+
+        private bool IsVisualTreeCurrent()
+        {
+            uiDoc ??= GetComponent<UIDocument>();
+            return RootElement != null
+                && RootElement.panel != null
+                && ReferenceEquals(RootElement, uiDoc.rootVisualElement);
         }
 
         /// <summary>
