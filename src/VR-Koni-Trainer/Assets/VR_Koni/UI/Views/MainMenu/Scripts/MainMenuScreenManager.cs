@@ -305,12 +305,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private async void SwitchToView(ClickEvent _, IMainMenuView selectedView)
         {
+            if (selectedView?.RootElement == null) return;
+
+            this.selectedView = selectedView;
             int switchVersion = ++viewSwitchVersion;
 
             try
             {
-                if (selectedView?.RootElement == null) return;
-
                 await LocalizationSettings.InitializationOperation.Task;
 
                 AsyncOperationHandle<string> handle = selectedView.ViewName.GetLocalizedStringAsync();
@@ -326,7 +327,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
                 selectedView.ResetViewSelections();
                 selectedView.RootElement.SetIsVisible(true);
-                this.selectedView = selectedView;
                 UpdateSidebarButtonSelection(selectedView);
                 if (selectedView == statisticsView)
                     statisticsPresenter?.RefreshData();

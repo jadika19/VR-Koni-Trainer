@@ -12,6 +12,7 @@ namespace VR_Koni.GUI
         [SerializeField] private PanelSettings worldSpacePanelSettings;
         private UIDocument uiDocument;
         private UIManager uiManager;
+        private int switchVersion;
 
         private void Awake()
         {
@@ -43,11 +44,16 @@ namespace VR_Koni.GUI
 
         private IEnumerator SwitchDeferred(bool isPresent)
         {
+            int version = ++switchVersion;
             PanelSettings targetSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
             if (uiDocument.panelSettings != targetSettings)
                 uiDocument.panelSettings = targetSettings;
 
             yield return null; // wait for UIDocument to rebuild its visual tree
+
+            if (version != switchVersion || !isActiveAndEnabled)
+                yield break;
+
             ApplyStyles(uiDocument.rootVisualElement, isPresent);
             uiManager?.Reinitialize();
         }
