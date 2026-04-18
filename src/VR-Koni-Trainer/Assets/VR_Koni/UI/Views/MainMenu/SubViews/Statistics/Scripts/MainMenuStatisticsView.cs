@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core.Repositories;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
 using VR_Koni.GUI;
@@ -34,6 +35,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private VisualElement statisticsEmptyState;
         private TabView statisticsTabView;
         private Tab overviewTab;
+        private VisualElement detailsRoot;
+        private IPatientRepository patientRepository;
+
+        public void SetPatientRepository(IPatientRepository patientRepository)
+        {
+            this.patientRepository = patientRepository;
+            if (detailsRoot != null)
+                surgeryDetailsSubView.SetupVisualElements(detailsRoot, patientRepository);
+        }
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -43,12 +53,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
             statisticsTabView = rootElement.Q<TabView>();
 
-            VisualElement detailsRoot =
-                statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
+            detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
             VisualElement overviewRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsOverviewSubView");
             VisualElement trendRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsTrendSubView");
 
-            surgeryDetailsSubView.SetupVisualElements(detailsRoot);
+            if (patientRepository != null)
+                surgeryDetailsSubView.SetupVisualElements(detailsRoot, patientRepository);
+            else
+                surgeryDetailsSubView.SetupVisualElements(detailsRoot);
             overviewSubView.SetupVisualElements(overviewRoot);
             trendSubView.SetupVisualElements(trendRoot);
 

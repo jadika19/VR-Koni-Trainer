@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Services;
 
 /// <summary>
 /// Swaps the InputActions of controllers, if MirrorMovementControls is set
@@ -11,13 +11,20 @@ public class SwapInputActions : MonoBehaviour
     [SerializeField] private ControllerInputActionManager rightController;
     [SerializeField] private ControllerInputActionManager leftController;
     private bool controlMirroring = false;
+    private ISessionService sessionService;
+
+    [Inject]
+    public void Construct(ISessionService sessionService)
+    {
+        this.sessionService = sessionService;
+    }
     
     private void Awake()
     {
-        if (DataManager.Instance?.CurrentUser == null)
+        if (sessionService?.CurrentUser == null)
             return;
         
-        controlMirroring = DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls;
+        controlMirroring = sessionService.CurrentUser.Preferences.MirrorMovementControls;
 
         if (!controlMirroring) return;
             

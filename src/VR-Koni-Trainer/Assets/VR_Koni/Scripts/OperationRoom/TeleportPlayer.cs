@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
+using VContainer;
 using VR_Koni;
 
 public class TeleportPlayer : MonoBehaviour
@@ -12,21 +13,30 @@ public class TeleportPlayer : MonoBehaviour
     [SerializeField] private GameObject startObj;
     [SerializeField] private XRStateSelectFilter sling;
     [SerializeField] private XRStateSelectFilter cutout;
+    private GameManager gameManager;
+
+    [Inject]
+    public void Construct(GameManager gameManager)
+    {
+        this.gameManager = gameManager;
+    }
+
     void Start()
     {
-        GameManager.Instance.OnGameStateChanged += GameStateChange;
+        if (gameManager != null)
+            gameManager.OnGameStateChanged += GameStateChange;
     }
 
     private void OnDestroy()
     {
-        if (GameManager.Instance)
-            GameManager.Instance.OnGameStateChanged -= GameStateChange;
+        if (gameManager != null)
+            gameManager.OnGameStateChanged -= GameStateChange;
     }
 
     private void OnDisable()
     {
-        if (GameManager.Instance)
-            GameManager.Instance.OnGameStateChanged -= GameStateChange;
+        if (gameManager != null)
+            gameManager.OnGameStateChanged -= GameStateChange;
     }
 
     private void GameStateChange(GameManager.GameState state)

@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using VR_Koni.OnBoarding;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.OpenXR.Features.Interactions;
+using VContainer;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.OperationRoom
@@ -27,6 +28,13 @@ namespace VR_Koni.OperationRoom
         private VisualElement stepperContainer;
 
         private int enumCount;
+        private OnBoardingManager onBoardingManager;
+
+        [Inject]
+        public void Construct(OnBoardingManager onBoardingManager)
+        {
+            this.onBoardingManager = onBoardingManager;
+        }
         
         private void Start()
         {
@@ -94,7 +102,8 @@ namespace VR_Koni.OperationRoom
             skipOnBoardingButton.clicked += EndOnboarding_OnClick;
             endOnBoardingButton.clicked += EndOnboarding_OnClick;
            
-           OnBoardingManager.Instance.OnBoardingStateChanged += OnBoardingStateChanged;
+            if (onBoardingManager != null)
+                onBoardingManager.OnBoardingStateChanged += OnBoardingStateChanged;
         }
 
         public override void UnsubscribeFromEvents()
@@ -104,19 +113,22 @@ namespace VR_Koni.OperationRoom
             skipOnBoardingButton.clicked -= EndOnboarding_OnClick;
             endOnBoardingButton.clicked -= EndOnboarding_OnClick;
 
-            OnBoardingManager.Instance.OnBoardingStateChanged -= OnBoardingStateChanged;
+            if (onBoardingManager != null)
+                onBoardingManager.OnBoardingStateChanged -= OnBoardingStateChanged;
         }
         
         private void OnNextLessonButtonClicked()
         {
-            OnBoardingManager.OnBoardingState currentState = OnBoardingManager.Instance.CurrentState;
+            if (onBoardingManager == null) return;
+            OnBoardingManager.OnBoardingState currentState = onBoardingManager.CurrentState;
             
             OnBoardingShowNextLesson(currentState); 
         }
         
         private void OnPreviousLessonButtonClicked()
         {
-            OnBoardingManager.OnBoardingState currentState = OnBoardingManager.Instance.CurrentState;
+            if (onBoardingManager == null) return;
+            OnBoardingManager.OnBoardingState currentState = onBoardingManager.CurrentState;
             
             OnBoardingShowPreviousLesson(currentState); 
         }
@@ -163,12 +175,12 @@ namespace VR_Koni.OperationRoom
         
         private void OnBoardingShowNextLesson(OnBoardingManager.OnBoardingState state)
         {
-            OnBoardingManager.Instance.UpdateOnbordingState(state + 1);
+            onBoardingManager?.UpdateOnbordingState(state + 1);
         }
         
         private void OnBoardingShowPreviousLesson(OnBoardingManager.OnBoardingState state)
         {
-            OnBoardingManager.Instance.UpdateOnbordingState(state - 1);
+            onBoardingManager?.UpdateOnbordingState(state - 1);
         }
 
         private void UpdateButtonVisibility(OnBoardingManager.OnBoardingState state)
@@ -194,7 +206,7 @@ namespace VR_Koni.OperationRoom
         }
         private void EndOnboarding_OnClick()
         {
-            OnBoardingManager.Instance.SkipOnBoarding();
+            onBoardingManager?.SkipOnBoarding();
         }
 
     }

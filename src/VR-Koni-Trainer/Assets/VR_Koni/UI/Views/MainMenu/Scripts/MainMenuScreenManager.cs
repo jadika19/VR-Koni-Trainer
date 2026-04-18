@@ -74,6 +74,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
+        private IPatientRepository patientRepository;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
 
@@ -86,11 +87,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             ISessionService sessionService,
             IPreferencesRepository prefsRepo,
             IAdminSettingsRepository adminSettingsRepo,
+            IPatientRepository patientRepository,
             INavigationService navigationService)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
             this.navigationService = navigationService;
+            this.patientRepository = patientRepository;
             session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
@@ -190,6 +193,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
+            statisticsView.SetPatientRepository(patientRepository);
             guideView.SetupVisualElements(rootElement.Q("MainMenuGuideView"));
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));

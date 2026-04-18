@@ -1,4 +1,4 @@
-codex resume  019d9bdb-7e08-73c1-b986-9eca2d249b3c
+codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
 <!--
   CONTINUATION PROMPT (paste at session start if context is lost):
 
@@ -100,7 +100,7 @@ codex resume  019d9bdb-7e08-73c1-b986-9eca2d249b3c
 | Phase 3e — Operation room (GameManager, ResultPresenter) | ✅ Implemented | 814-extract-services | GameManager, result UI, FailureChecker, PatientScreen, HeightAdjustment, UserPreferenceLoader moved to injected services; NavigationService preserves XR transition; Unity runtime verification pending |
 | Phase 3f — OnBoardingManager | ✅ Implemented | 814-extract-services | OnBoardingManager injected with session/preferences/GameManager; DataManager/ApplicationManager/static OnBoardingManager usage removed; onboarding UI/mover/radial/magnifier callers injected |
 | Phase 3g — NavigationService callers | ✅ Implemented | 814-extract-services | Radial menu Login/MainMenu actions now use injected INavigationService; Unity runtime verification pending |
-| Phase 3h — VR misc (SDFSling, HapticFeedback, …) | ⏳ Pending | | |
+| Phase 3h — VR misc (SDFSling, HapticFeedback, …) | ✅ Implemented | 814-extract-services | Remaining operation-room GameManager/OnBoardingManager static access removed; VR components use injected services; Unity runtime verification pending |
 | Phase 4 — Remove static singletons | ⏳ Pending | | Blocked on Phase 3 complete |
 | Phase 5 — Lifecycle stabilization | ⏳ Pending | | Deterministic scene/UI/XR/onboarding lifecycle; blocked on Phase 4 complete |
 | Phase 6 — Folder structure alignment | ⏳ Pending | | Mechanical file moves before asmdefs |
@@ -4620,6 +4620,8 @@ public class OperationRoomScope : LifetimeScope
 ```
 
 > **Note**: `RegisterComponentInHierarchy<T>()` expects exactly one instance of each type in the scene. If there are multiple `HandednessHandler` GameObjects in the operation room hierarchy, use `RegisterComponentInHierarchy<T>()` only if VContainer can resolve which one to use — or register them as a collection. Check the scene for duplicates before implementing. In practice most of these are single instances.
+
+**Implementation note**: scene/prefab scan showed multiple instances for some injectable component types (`HandednessHandler`, `RayMarchHelper`, and prefab-backed operation-room components). Prefer a build callback that calls `resolver.Inject(component)` for every loaded scene instance of these MonoBehaviours, while keeping `RegisterComponentInHierarchy<T>()` only for unique components that are resolved as dependencies (`GameManager`, `OnBoardingManager`, screen managers, presenters).
 
 ---
 

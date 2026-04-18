@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
-using VR_Koni.UserData;
 
 namespace VR_Koni.Services
 {
@@ -114,12 +113,7 @@ namespace VR_Koni.Services
         {
             try
             {
-                var selectedPatient = patientSelectionService.SelectedPatient;
-                if (selectedPatient != null)
-                {
-                    DataManager.Instance.CancerText = selectedPatient.CervixCancerTexture;
-                }
-                else
+                if (patientSelectionService.SelectedPatient == null)
                 {
                     Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
                 }

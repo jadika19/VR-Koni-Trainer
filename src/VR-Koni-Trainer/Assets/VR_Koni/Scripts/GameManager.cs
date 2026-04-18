@@ -12,7 +12,6 @@ namespace VR_Koni
 {
     public class GameManager : MonoBehaviour
     {
-        public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
         public event Action<Surgery> OnOperationCompleted;
         public event Action OnRestartOperation;
@@ -24,14 +23,6 @@ namespace VR_Koni
         private IPatientSelectionService patientService;
         private ISurgeryRepository surgeryRepo;
         private INavigationService navigationService;
-
-        public GameManager()
-        {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
-        }
 
         [Inject]
         public void Construct(

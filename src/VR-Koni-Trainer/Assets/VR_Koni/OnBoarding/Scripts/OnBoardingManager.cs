@@ -8,7 +8,6 @@ namespace VR_Koni.OnBoarding
 {
     public class OnBoardingManager : MonoBehaviour
     {
-        public static OnBoardingManager Instance;
         public event Action<OnBoardingState> OnBoardingStateChanged;
 
         private int onboardingProgress;
@@ -111,13 +110,6 @@ namespace VR_Koni.OnBoarding
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
             OnBoardingStateChanged += HandleOnBoardingStateChanged;
         }
 
@@ -125,8 +117,6 @@ namespace VR_Koni.OnBoarding
         {
             SaveOnBoardingStatusOnLeaving();
             OnBoardingStateChanged -= HandleOnBoardingStateChanged;
-            if (Instance == this)
-                Instance = null;
             if (gameManager != null)
             {
                 gameManager.OnRestartOperation -= SaveOnBoardingStatusOnLeaving;

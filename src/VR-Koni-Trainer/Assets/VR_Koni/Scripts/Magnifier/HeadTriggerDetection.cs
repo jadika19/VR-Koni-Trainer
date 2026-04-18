@@ -1,5 +1,6 @@
 using VR_Koni.OnBoarding;
 using UnityEngine;
+using VContainer;
 
 namespace VR_Koni.Magnifier
 {
@@ -27,17 +28,27 @@ namespace VR_Koni.Magnifier
         
         private Vector3 virtualHeadPosition;
         private Quaternion virtualHeadRotation;
+        private GameManager gameManager;
+        private OnBoardingManager onBoardingManager;
+
+        [Inject]
+        public void Construct(GameManager gameManager, OnBoardingManager onBoardingManager)
+        {
+            this.gameManager = gameManager;
+            this.onBoardingManager = onBoardingManager;
+        }
 
         private void Start()
         {
             colposcopeCamera.enabled = false;
-            GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
+            if (gameManager != null)
+                gameManager.OnGameStateChanged += HandleGameStateChanged;
         }
 
         private void OnDestroy()
         {
-            if (GameManager.Instance != null)
-                GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
+            if (gameManager != null)
+                gameManager.OnGameStateChanged -= HandleGameStateChanged;
         }
 
         private void Update()
@@ -113,7 +124,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Activate();
             colposcopeCamera.enabled = true;
             playerCamera.enabled = false;
-            OnBoardingManager.Instance.TurnOffAllCallouts();
+            onBoardingManager?.TurnOffAllCallouts();
         }
 
         private void SwitchToMainView()
@@ -123,7 +134,8 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Deactivate();
             playerCamera.enabled = true;
             colposcopeCamera.enabled = false;
-            OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.Instance.CurrentState);
+            if (onBoardingManager != null)
+                onBoardingManager.UpdateOnbordingState(onBoardingManager.CurrentState);
         }
         
         #if UNITY_EDITOR

@@ -1,17 +1,25 @@
 using UnityEngine;
 using UnityEngine.Splines;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.OperationRoom
 {
     [RequireComponent(typeof(SplineContainer))]
     public class HandednessHandlerSpline : MonoBehaviour
     {
+        private ISessionService sessionService;
+
+        [Inject]
+        public void Construct(ISessionService sessionService)
+        {
+            this.sessionService = sessionService;
+        }
+
         private void Awake()
         {
-            if (DataManager.Instance == null || DataManager.Instance.CurrentUser == null) return;
-            if (!DataManager.Instance.CurrentUser.Preferences.IsLeftHanded) return;
+            if (sessionService?.CurrentUser == null) return;
+            if (!sessionService.CurrentUser.Preferences.IsLeftHanded) return;
 
             MirrorSpline();
         }

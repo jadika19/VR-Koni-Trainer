@@ -1,11 +1,11 @@
 using UnityEngine;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.OperationRoom
 {
     /// <summary>
-    /// a handler to perform mirroring based on the handedness preference provided by the DataManager and Currentclient.
+    /// a handler to perform mirroring based on the current user's handedness preference.
     /// The initial transformation of a gameobject is mirrored. As a default the initial transformation should be on
     /// the righthand side
     /// </summary>
@@ -18,6 +18,13 @@ namespace VR_Koni.OperationRoom
         [SerializeField] private string mirrorGameObjectName = "Room";
         [SerializeField] private bool flip = false;
         private bool isLeftHanded = false;
+        private ISessionService sessionService;
+
+        [Inject]
+        public void Construct(ISessionService sessionService)
+        {
+            this.sessionService = sessionService;
+        }
         
         /// <summary>
         /// calculate the bounds of a given transformation
@@ -46,10 +53,10 @@ namespace VR_Koni.OperationRoom
             
             gameObjektTransform = room.transform;
             
-            if (DataManager.Instance.CurrentUser == null)
+            if (sessionService?.CurrentUser == null)
                 return;
         
-            isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
+            isLeftHanded = sessionService.CurrentUser.Preferences.IsLeftHanded;
 
             if (!isLeftHanded) return;
 

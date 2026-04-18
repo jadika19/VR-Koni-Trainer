@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace VR_Koni.OperationRoom
 {
@@ -7,6 +8,13 @@ namespace VR_Koni.OperationRoom
         [SerializeField] private AudioSource smokeExhaustAudioSource;
 
         private bool soundIsOn;
+        private GameManager gameManager;
+
+        [Inject]
+        public void Construct(GameManager gameManager)
+        {
+            this.gameManager = gameManager;
+        }
 
         void Start()
         {
@@ -25,22 +33,14 @@ namespace VR_Koni.OperationRoom
             smokeExhaustAudioSource.playOnAwake = false;
 
             // Event if the operation succeeds or fails
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
-            }
-            else
-            {
-                Debug.LogError("GameManager.Instance not found.");
-            }
+            if (gameManager != null)
+                gameManager.OnGameStateChanged += HandleGameStateChanged;
         }
         
         private void OnDestroy()
         {
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
-            }
+            if (gameManager != null)
+                gameManager.OnGameStateChanged -= HandleGameStateChanged;
         }
 
         private void HandleGameStateChanged(GameManager.GameState newState)

@@ -1,5 +1,6 @@
 using UnityEngine;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {
@@ -24,6 +25,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private string renderFlagsUniform = "_RenderFlags";
 
         private Texture lastTex;
+        private IPatientSelectionService patientService;
+
+        [Inject]
+        public void Construct(IPatientSelectionService patientService)
+        {
+            this.patientService = patientService;
+        }
 
         private void Start()
         {
@@ -55,12 +63,23 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         public void ApplyPatientTextureIfNeeded()
         {
-            Texture2D tex = DataManager.Instance.CancerText;
+            if (patientService == null) return;
+
+            Texture2D tex = patientService?.SelectedPatient?.CervixCancerTexture;
             if (tex != lastTex)
             {
                 rayMarchMaterial.SetTexture("_CancerTex", tex);
                 lastTex = tex;
             }
+        }
+
+        public void SetTexture(Texture2D texture)
+        {
+            lastTex = null;
+            if (rayMarchMaterial == null) return;
+
+            rayMarchMaterial.SetTexture("_CancerTex", texture);
+            lastTex = texture;
         }
 
         public void RenderBoth() => renderFlags = new Vector3(0f, 1f, 1f);

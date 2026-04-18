@@ -1,9 +1,13 @@
 using VContainer;
 using VContainer.Unity;
+using UnityEngine;
 using VR_Koni.Features.Operation;
+using VR_Koni.CancerScreenshot;
+using VR_Koni.Magnifier;
 using VR_Koni.OnBoarding;
 using VR_Koni.OperationRoom;
 using VR_Koni.OperationRoom.RadialMenu.Actions;
+using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Views.Patient.Scripts;
 using VR_Koni.UI.Views.HeightAdjustment.Scripts;
 
@@ -23,10 +27,36 @@ namespace VR_Koni.Scopes
             builder.RegisterComponentInHierarchy<FailureChecker>();
             builder.RegisterComponentInHierarchy<PatientScreenManager>();
             builder.RegisterComponentInHierarchy<UserPreferenceLoader>();
-            builder.RegisterComponentInHierarchy<SwitchToLoginRegister>();
-            builder.RegisterComponentInHierarchy<SwitchToMainMenu>();
+
+            builder.RegisterBuildCallback(resolver =>
+            {
+                InjectAllInScene<OnBoardingView>(resolver);
+                InjectAllInScene<OnboardingScreenMover>(resolver);
+                InjectAllInScene<SwitchToLoginRegister>(resolver);
+                InjectAllInScene<SwitchToMainMenu>(resolver);
+                InjectAllInScene<ToggleAffordanceCalls>(resolver);
+                InjectAllInScene<SDFSling>(resolver);
+                InjectAllInScene<SDFTextureGenerator>(resolver);
+                InjectAllInScene<HapticFeedback>(resolver);
+                InjectAllInScene<SmokeExhaustSound>(resolver);
+                InjectAllInScene<TeleportPlayer>(resolver);
+                InjectAllInScene<HeadTriggerDetection>(resolver);
+                InjectAllInScene<ObjectScreenshot>(resolver);
+                InjectAllInScene<HandednessHandler>(resolver);
+                InjectAllInScene<HandednessHandlerSpline>(resolver);
+                InjectAllInScene<SwapInputActions>(resolver);
+                InjectAllInScene<RadialMenuTrigger>(resolver);
+                InjectAllInScene<ZoomAdjustment>(resolver);
+                InjectAllInScene<RayMarchHelper>(resolver);
+            });
 
             builder.RegisterEntryPoint<OperationRoomEntryPoint>();
+        }
+
+        private static void InjectAllInScene<T>(IObjectResolver resolver) where T : Component
+        {
+            foreach (T component in Object.FindObjectsOfType<T>(true))
+                resolver.Inject(component);
         }
     }
 }

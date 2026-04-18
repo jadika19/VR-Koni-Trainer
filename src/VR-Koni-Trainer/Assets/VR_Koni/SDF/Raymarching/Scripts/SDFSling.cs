@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Unity.Mathematics;
 using UnityEngine;
+using VContainer;
 using VR_Koni.Audio;
 using VR_Koni.Domain;
 using Debug = UnityEngine.Debug;
@@ -64,12 +65,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private float recordingStartTime = 0f;
         private Stopwatch _contactStopwatch = new Stopwatch();
         private Stopwatch _slingOnStopwatch = new Stopwatch();
+        private GameManager gameManager;
 
         // Public accessor for the recorded data
         public List<SurgeryFrame> RecordedFrames => recordedFrames;
         
         // Bool for GameStateCheck
         private bool isOnGoing = false;
+
+        [Inject]
+        public void Construct(GameManager gameManager)
+        {
+            this.gameManager = gameManager;
+        }
         
         private void Awake()
         {
@@ -84,8 +92,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 enabled = false;
             }
-            
-            GameManager.Instance.OnGameStateChanged += CheckGamestate;
+            if (gameManager != null)
+                gameManager.OnGameStateChanged += CheckGamestate;
 
             if (_smokeParticleSystem == null)
                 return;
@@ -95,7 +103,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnDestroy()
         {
-            GameManager.Instance.OnGameStateChanged -= CheckGamestate;
+            if (gameManager != null)
+                gameManager.OnGameStateChanged -= CheckGamestate;
         }
         
         private void OnValidate()
@@ -199,7 +208,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
             recordingStartTime = Time.time;
             isRecording = true;
-            GameManager.Instance.SetActiveSling(this);
+            gameManager?.SetActiveSling(this);
             float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
             _currentDepth = initialDepth;
             _isInside = (initialDepth < 0.0f);

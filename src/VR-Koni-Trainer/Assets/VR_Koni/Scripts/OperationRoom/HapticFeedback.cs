@@ -5,6 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using VContainer;
 using VR_Koni.Audio;
 using VR_Koni.Localization;
 using VR_Koni.SDF.Raymarching.Scripts;
@@ -30,6 +31,13 @@ namespace VR_Koni.OperationRoom
         // Private Fields
         private IXRSelectInteractor interactor;
         private bool shouldPlayWarning = true;
+        private GameManager gameManager;
+
+        [Inject]
+        public void Construct(GameManager gameManager)
+        {
+            this.gameManager = gameManager;
+        }
 
         #region Haptic Feedback
         
@@ -63,8 +71,9 @@ namespace VR_Koni.OperationRoom
                 grabInteractable.selectEntered.AddListener(OnSelectEntered);
                 grabInteractable.selectExited.AddListener(OnSelectExited);
             }
-            
-            GameManager.Instance.OnGameStateChanged += OnGameStateChanged;
+
+            if (gameManager != null)
+                gameManager.OnGameStateChanged += OnGameStateChanged;
         }
 
         private void OnDisable()
@@ -76,9 +85,9 @@ namespace VR_Koni.OperationRoom
                 grabInteractable.selectEntered.RemoveListener(OnSelectEntered);
                 grabInteractable.selectExited.RemoveListener(OnSelectExited);
             }
-            
-            if (GameManager.Instance != null)
-                GameManager.Instance.OnGameStateChanged -= OnGameStateChanged;
+
+            if (gameManager != null)
+                gameManager.OnGameStateChanged -= OnGameStateChanged;
         }
 
         private void OnSelectEntered(SelectEnterEventArgs args)
