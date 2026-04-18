@@ -1,4 +1,4 @@
-codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
+codex resume  019d9bdb-7e08-73c1-b986-9eca2d249b3c
 <!--
   CONTINUATION PROMPT (paste at session start if context is lost):
 
@@ -29,7 +29,7 @@ codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
       UIManager gained Reinitialize() + virtual OnReinitialized() for panel rebuilds.
       MainMenuScreenManager.OnReinitialized() restores Home view after panel rebuild.
       All buttons null-guarded in UnsubscribeFromEvents().
-      Phase 6.2 (IPlatformService injection + USS variants) is NOT done — still future work.
+      Phase 8.2 (IPlatformService injection + USS variants) is NOT done — still future work.
   - UI/Base/FormNavigationManipulator.cs — new file implementing UIToolkit Manipulator:
       Tab → next field, Shift+Tab → previous field, Enter → next/submit on last.
       Catches KeyDownEvent + NavigationSubmitEvent via TrickleDown from form root.
@@ -63,8 +63,8 @@ codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
   - LoginResult type: defined in VR_Koni.Core.Services alongside ISessionService.
     Shape: LoginResult { bool IsSuccess; User User; string ErrorCode; }
     Factory methods: LoginResult.Ok(User), LoginResult.Fail(string errorCode).
-    Required before Phase 7 tests can compile.
-  - File renames deferred to Phase 5 (asmdef split phase)
+    Required before Phase 9 tests can compile.
+  - File renames deferred to Phase 6 (folder structure alignment)
   - Presenter template: use Assets/VR_Koni/Features/Export/ExportPresenter.cs as the
     reference implementation for all new Presenters (constructor injection, OnBind/OnUnbind,
     async handler pattern, SetSubmitEnabled guard).
@@ -90,7 +90,7 @@ codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
 | Phase 0 — Foundation cleanup | ✅ Done | main | Stale m_EditorClassIdentifier removed |
 | Phase 1 — Auth MVP | ✅ Done | 810-refactoring-datamanager-UT | LoginPresenter, RegisterPresenter, DsgvoPresenter, ConsultationRoomEntryPoint |
 | Phase 2 — MainMenu root MVP | ✅ Done | 810-refactoring-datamanager-UT | MainMenuPresenter, services registered in RootLifetimeScope |
-| ⚡ UIPanelSettingsSwitcher fix | ✅ Done | 814-extract-services | Quest bugs: OnEnable init, SwitchDeferred coroutine, Reinitialize(). Phase 6.2 USS variants still pending. |
+| ⚡ UIPanelSettingsSwitcher fix | ✅ Done | 814-extract-services | Quest bugs: OnEnable init, SwitchDeferred coroutine, Reinitialize(). Phase 8.2 USS variants still pending. |
 | ⚡ FormNavigationManipulator | ✅ Done | 814-extract-services | UI/Base/FormNavigationManipulator.cs — Tab/Enter form nav, wired in LoginView + RegisterView |
 | ⚡ UIManager explicit initialization | ✅ Done | 814-extract-services | UIManager.Initialize() added; dependency-sensitive screens opt in with RequiresExplicitInitialize; MainMenu initialized from ConsultationRoomEntryPoint |
 | Phase 3a — SettingsPresenter | ✅ Implemented | 814-extract-services | Core/UI/PresenterBase.cs + ISettingsView.cs created; SettingsPresenter in UI/MainMenu/Settings/; MainMenuSettingsView implements ISettingsView; lambda unsubscription bug fixed with named methods |
@@ -102,9 +102,11 @@ codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
 | Phase 3g — NavigationService callers | ⏳ Pending | | |
 | Phase 3h — VR misc (SDFSling, HapticFeedback, …) | ⏳ Pending | | |
 | Phase 4 — Remove static singletons | ⏳ Pending | | Blocked on Phase 3 complete |
-| Phase 5 — Assembly definitions | ⏳ Pending | | Blocked on Phase 4 complete |
-| Phase 6 — Multi-platform UI | ⏳ Pending | | IPlatformService, USS variants, VR/Tablet sizing |
-| Phase 7 — Unit tests | ⏳ Pending | | Requires LoginResult type (see key decisions) |
+| Phase 5 — Lifecycle stabilization | ⏳ Pending | | Deterministic scene/UI/XR/onboarding lifecycle; blocked on Phase 4 complete |
+| Phase 6 — Folder structure alignment | ⏳ Pending | | Mechanical file moves before asmdefs |
+| Phase 7 — Assembly definitions | ⏳ Pending | | Blocked on Phase 6 complete |
+| Phase 8 — Multi-platform UI | ⏳ Pending | | IPlatformService, USS variants, VR/Tablet sizing |
+| Phase 9 — Tests | ⏳ Pending | | Presenter unit tests + lifecycle Play Mode smoke tests |
 
 ---
 
@@ -575,7 +577,7 @@ with just a `Role` key (no context prefix): `Confirm`, `Cancel`, `Yes`, `No`.
 | `MainMenuScreenManagerEnterVRCheckboxLabel` | `"MainMenu"` | `EnterVr.OnboardingCheckbox` |
 | `MainMenuScreenManagerLogOutPopupHeader` | `"MainMenu"` | `Logout.Header` |
 | `MainMenuScreenManagerLogOutPopupDescription` | `"MainMenu"` | `Logout.Body` |
-| `LoginViewPopupHeaderText` | `"Auth"` | **verify before Phase 5** — popup purpose unclear from code |
+| `LoginViewPopupHeaderText` | `"Auth"` | **verify before Phase 6** — popup purpose unclear from code |
 | `LoginErrorInvalidCredentials` | `"Auth"` | `InvalidCredentials` |
 | `RegisterErrorUserAlreadyExists` | `"Auth"` | `UserExists` |
 | `RegisterErrorPasswordNotMatching` | `"Auth"` | `PasswordMismatch` |
@@ -590,7 +592,7 @@ with just a `Role` key (no context prefix): `Confirm`, `Cancel`, `Yes`, `No`.
 | `UploadProviderNextcloudValidationInvalidFormat` | `"Export"` | `Nextcloud.Error.InvalidFormat` |
 | `UploadProviderNextcloudUploadSuccess` | `"Export"` | `Nextcloud.Success` |
 
-Key renames are applied in Phase 5 together with file renames and asmdef splits.
+Key renames are applied in Phase 6 together with file renames, before asmdefs enforce the final boundaries.
 Until then, existing keys remain unchanged.
 
 ### Localization binding — UXML first
@@ -627,12 +629,12 @@ LocalizationHelper.Get("Auth", "InvalidCredentials")
 
 ---
 
-## File rename map (deferred to Phase 5 — asmdef split phase)
+## File rename map (deferred to Phase 6 — folder structure alignment)
 
-Until Phase 5 all phases use the **current (old) paths**. Renames happen once alongside
-asmdef creation so the project stays buildable at every phase boundary.
+Until Phase 6 all phases use the **current (old) paths**. Renames happen in the dedicated
+folder-alignment phase so the project stays buildable at every phase boundary.
 
-| Current path (used in Phases 1–4) | Target path (Phase 5) |
+| Current path (used in Phases 1–5) | Target path (Phase 6) |
 |------------------------------------|-----------------------|
 | `UI/Views/LoginRegister/SubViews/Login/Scripts/LoginView.cs` | `UI/Auth/LoginView.cs` |
 | `UI/Views/LoginRegister/SubViews/Register/Scripts/RegisterView.cs` | `UI/Auth/RegisterView.cs` |
@@ -980,7 +982,7 @@ This matches Unity runtime capabilities: **property binding exists, command bind
 - `Assets/VR_Koni/Core/UI/` — view interfaces and `PresenterBase<T>` (permanent home)
 - `Assets/VR_Koni/UI/Auth/` — presenters for the Auth feature (permanent home)
 
-**Existing files** keep their current paths until Phase 5 (asmdef split).
+**Existing files** keep their current paths until Phase 6 (folder structure alignment).
 
 **Important repo-state note:** some app asmdefs already exist under `Assets/VR_Koni/`, but Phase 1 should still compile cleanly in the current mixed state where many scene-facing scripts remain in `Assembly-CSharp`.
 Phase 1 must therefore avoid depending on a finalized asmdef split.
@@ -2497,7 +2499,7 @@ To stay aligned with the architecture section, stop calling the bindable object 
 
 **Focused rename decision for Export:** use a two-step path so the app stays runnable:
 - **Phase 3b**: refactor behavior/composition first; if needed, keep the existing `ExportViewModel` type name temporarily but use it architecturally as state only
-- **Phase 5**: do the mechanical rename to `ExportState` only after the asmdef/file-placement decision is settled
+- **Phase 6**: do the mechanical rename to `ExportState` during folder structure alignment, before asmdefs are adjusted
 
 #### What ExportFactory currently does (read before changing)
 
@@ -2642,7 +2644,7 @@ builder.Register<IFolderPicker, SimpleFileBrowserFolderPicker>(Lifetime.Scoped);
 builder.Register<ExportPresenter>(Lifetime.Scoped);
 ```
 
-If the implementation is not ready to rename the class from `ExportViewModel` to `ExportState` in this phase, keep the existing class temporarily but treat it architecturally as a state object and plan the rename for Phase 5 together with file/asmdef cleanup.
+If the implementation is not ready to rename the class from `ExportViewModel` to `ExportState` in this phase, keep the existing class temporarily but treat it architecturally as a state object and plan the rename for Phase 6 together with folder cleanup.
 
 Even if the old class name remains temporarily in 3b, this rule is mandatory:
 - `ExportViewModel` / `ExportState` is display state only
@@ -4809,9 +4811,307 @@ Delete in order. Verify 0 callers before each deletion.
 
 ---
 
-## Phase 5 — Assembly Definitions [~4h] (final step)
+## Phase 5 — Lifecycle Stabilization and Student-Safe Architecture [planning]
 
-Only do this AFTER Phase 4 is complete and the temporary compatibility paths are gone.
+### Goal
+
+Make the scene, XR, onboarding, and UI lifecycle deterministic enough that future students can change features without accidentally creating timing-dependent bugs.
+
+The main rule for this phase:
+
+> Do not solve lifecycle bugs by adding delays. Make ownership and readiness explicit.
+
+This phase is intentionally architectural. It should be planned and reviewed before implementation. The work can be split into smaller sub-phases later.
+
+### Lessons learned from the operation/main-menu/onboarding race
+
+The hardest bugs were not caused by one broken button or one broken view. They came from unclear ownership across lifecycle boundaries:
+
+- scene loading and unloading
+- XR loader start/stop
+- `UIDocument.rootVisualElement` rebuilds
+- `PanelSettings` switching between screen-space and world-space UI
+- async localization continuations
+- static compatibility paths such as `ApplicationManager` / `GameManager.Instance`
+- onboarding changing the normal operation flow
+- UI managers believing they were initialized while their visual tree was stale
+
+Logging and `yield return null` can hide these bugs by changing timing. If a bug disappears when logs are added, treat it as a lifecycle ownership problem, not as a solved problem.
+
+### 5.1 Define one UI lifecycle contract
+
+Every `UIManager` should follow the same documented lifecycle:
+
+1. Dependencies are injected.
+2. The owning scene/entry point activates the UI object.
+3. The current `UIDocument.rootVisualElement` is bound.
+4. Events are subscribed exactly once for that current visual tree.
+5. View state is restored after every rebuild.
+6. Events are unsubscribed when the visual tree is stale or the object is disabled.
+
+The base `UIManager` should own visual-tree validity checks. Individual screens should not guess whether their `RootElement` is still current.
+
+The base contract should explicitly handle:
+
+- first initialization
+- reactivation after scene return
+- `PanelSettings` changes
+- `UIDocument` visual-tree replacement
+- stale roots detached from a panel
+- replaying the current screen state after rebind
+
+Future students should not need to understand Unity UI Toolkit internals to safely add a new screen.
+
+### 5.2 Replace timing fixes with readiness events
+
+Avoid these patterns for lifecycle correctness:
+
+- `yield return null` as a readiness guarantee
+- two-frame waits
+- `Invoke("DelayedStartup", 2.0f)`
+- fixing races by adding `Debug.Log`
+- async methods that apply critical UI visibility only after an awaited operation
+
+Prefer explicit readiness signals:
+
+- `OnPanelReady`
+- `OnSceneReady`
+- `OnOperationReady`
+- `OnXrReady`
+- `OnCurrentStateReplayed`
+
+If a class subscribes after a state transition already happened, the current state must be replayed immediately. This is especially important for result screens, onboarding screens, and main-menu target selection.
+
+### 5.3 Make navigation a real state machine
+
+Navigation should have one owner. It should know:
+
+- current app mode
+- target scene
+- pending main-menu target
+- whether XR is starting or stopping
+- whether a transition is already running
+- whether the operation is being started fresh, repeated, debug-started, or started through onboarding
+
+The following paths should converge into the same navigation pipeline:
+
+- login -> main menu
+- main menu -> operation
+- operation failed -> repeat operation
+- operation failed -> main menu
+- operation done -> onboarding continuation
+- onboarding skipped -> operation restart
+- debug surgery -> result screen
+- result screen -> main menu
+- logout -> login
+
+There should not be a static fallback path and an injected path doing the same navigation. During the transition phases this was useful, but the final architecture should have one implementation.
+
+### 5.4 Separate operation flow from onboarding flow
+
+Onboarding currently influences operation start, operation result, repeat operation, and completion persistence. This makes it easy to miss one path.
+
+Introduce clear responsibilities:
+
+- `OperationFlowService`
+  - starts an operation
+  - restarts an operation
+  - receives operation result state
+  - owns the transition from ongoing -> success/failure/result
+
+- `OnboardingFlowService`
+  - decides whether onboarding should be shown
+  - resolves persisted progress into a resume state
+  - owns onboarding completion/skipping
+  - saves onboarding progress
+  - never loads scenes directly
+
+- `INavigationService`
+  - only changes scenes/app modes
+  - does not decide onboarding progress
+  - does not know operation result details
+
+The operation room should be able to ask: "what mode am I in?" without directly reading magic onboarding numbers.
+
+### 5.5 Remove static compatibility paths completely
+
+Static compatibility helped during incremental refactoring, but it makes ownership ambiguous.
+
+After Phase 4 is complete, the codebase should have no production callers of:
+
+- `ApplicationManager.SwitchTo...`
+- `GameManager.Instance`
+- `DataManager.Instance` for current-user or operation-flow decisions
+- static "pending" state for navigation, except where explicitly justified and documented
+
+If a static bridge still exists temporarily, it must delegate to the injected service and log a warning in development builds only.
+
+### 5.6 Make return-to-main-menu deterministic
+
+Every path returning from VR to the main menu should execute the same sequence:
+
+1. Stop XR subsystems if active.
+2. Load `ConsultationRoom`.
+3. Build the `ConsultationRoomScope`.
+4. Activate the correct UI document.
+5. Initialize UI managers.
+6. Bind the current visual tree.
+7. Apply the pending main-menu target.
+8. Restore the selected view synchronously.
+9. Refresh user-dependent data.
+
+No onboarding, debug, repeat-operation, or result-screen path should bypass this sequence.
+
+Critical UI visibility should be synchronous. Async localization may update labels later, but it must not be required before the selected view becomes visible.
+
+### 5.7 Add lifecycle Play Mode smoke tests
+
+Presenter unit tests are useful, but these lifecycle bugs need Play Mode coverage or a small test harness.
+
+Add smoke tests for:
+
+- existing user -> start operation -> fail -> back to statistics
+- existing user -> start operation -> fail -> repeat -> fail -> back to statistics
+- existing user -> start with onboarding -> operation -> back to statistics
+- new user -> onboarding -> operation -> back to statistics
+- completed onboarding user -> operation -> back to statistics
+- debug surgery -> result screen -> back to statistics
+- headset present/not-present panel switch while main menu is active
+- logout after returning from operation
+
+Each test should verify at least:
+
+- the expected scene is active
+- the expected main-menu view is visible
+- the navigation buttons are clickable
+- the selected sidebar state matches the visible view
+- no duplicate event subscriptions fire
+
+### 5.8 Student implementation checklist
+
+Before adding or changing any scene flow, answer these questions in the merge request:
+
+- Who owns initialization?
+- Who owns state restoration?
+- Can the `UIDocument` visual tree rebuild?
+- What happens if localization completes late?
+- What happens if the scene is loaded again?
+- What happens if XR is still stopping or starting?
+- What happens if onboarding is active?
+- What happens if the same action is triggered twice?
+- Is there exactly one navigation path?
+- Is there a smoke test for returning to the main menu?
+
+Before adding or changing any UI screen, answer:
+
+- Which class owns the view state?
+- Does the view replay its current state after `UIManager.Reinitialize()`?
+- Are event subscriptions removed from stale visual trees?
+- Is critical visibility applied synchronously?
+- Are async operations guarded against stale continuations?
+
+### 5.9 Recommended phase boundary
+
+Stop Phase 5 when:
+
+- return-to-main-menu behavior is identical for normal, repeated, onboarding, and debug operations
+- no lifecycle correctness depends on frame delays or logging
+- static navigation/game-manager compatibility paths are removed or isolated
+- at least the Play Mode smoke tests in 5.7 exist
+- the student checklist in 5.8 is used for new lifecycle-related changes
+
+Do not start broad visual redesign, folder moves, asmdef work, or platform-specific layout work inside this phase. Keep it focused on ownership, determinism, and testability.
+
+---
+
+## Phase 6 — Folder Structure Alignment [~2–3h]
+
+### Goal
+
+Move files into the folder structure described by the architecture plan before assembly definitions enforce those boundaries.
+
+This phase is intentionally mechanical:
+
+> Move files only. Do not change behavior.
+
+Do this after Phase 5 lifecycle stabilization, because lifecycle ownership should be clear before files are moved. Do this before asmdefs, because assembly boundaries are much easier to enforce after files already live in the intended folders.
+
+### 6.1 Confirm the target folder map
+
+Use this target structure as the baseline:
+
+```text
+Assets/VR_Koni/Domain/                 Plain domain models, no Unity scene logic
+Assets/VR_Koni/Core/                   Interfaces, contracts, shared presenter base, cross-feature abstractions
+Assets/VR_Koni/Infrastructure/         Database, repositories, external service implementations
+Assets/VR_Koni/UI/Base/                Generic UIManager / IUIView / UI lifecycle helpers
+Assets/VR_Koni/UI/Components/          Shared UI Toolkit controls and reusable visual components
+Assets/VR_Koni/UI/Auth/                Login/Register presenters and plain auth view contracts
+Assets/VR_Koni/UI/MainMenu/            Main-menu presenters, state, and plain feature view contracts
+Assets/VR_Koni/UI/Operation/           Operation/result/patient-screen presenters and contracts
+Assets/VR_Koni/Features/Export/        Export feature services, presenter, state, and export-specific views
+Assets/VR_Koni/Scripts/Scopes/         Scene LifetimeScopes and entry points; stay in Assembly-CSharp
+Assets/VR_Koni/UI/Views/               Scene-facing UIManagers and UXML-bound view classes; stay in Assembly-CSharp unless explicitly extracted
+Assets/VR_Koni/OnBoarding/             Onboarding runtime and views until a dedicated feature split is planned
+```
+
+If a file does not clearly fit this map, leave it where it is and document the reason. Do not invent new top-level folders during this phase.
+
+### 6.2 Move plain presenter and contract files first
+
+Move files in small groups and compile after each group.
+
+Recommended order:
+
+1. Auth presenter/contracts
+2. MainMenu root presenter/contracts
+3. Settings presenter/contracts
+4. Statistics presenter/contracts
+5. Patient selection presenter/contracts
+6. Operation result / patient-screen presenter/contracts
+7. Export state rename if still pending
+
+Keep scene-facing `MonoBehaviour` classes in `Assembly-CSharp` unless they have already been split behind interfaces.
+
+### 6.3 Preserve Unity metadata
+
+Use Unity Editor moves when possible, or make sure `.meta` files move with their assets.
+
+Rules:
+
+- never delete and recreate `.meta` files for moved scripts
+- keep GUIDs stable so scene references and prefab references survive
+- move UXML/USS assets only with their `.meta` files
+- compile after each move group
+- commit folder moves separately from behavior changes
+
+### 6.4 Namespace policy
+
+After moves, namespaces should reflect architectural ownership, not historical folder names.
+
+Examples:
+
+- `VR_Koni.UI.Auth`
+- `VR_Koni.UI.MainMenu.Settings`
+- `VR_Koni.UI.MainMenu.Statistics`
+- `VR_Koni.UI.Operation`
+- `VR_Koni.Features.Export`
+
+Do not rename namespaces in the same step as behavior changes. Namespace changes in this phase should be purely mechanical.
+
+### 6.5 Verification
+
+- Unity compiles after each move group ✓
+- No scene or prefab references are lost ✓
+- `git diff --name-status` clearly shows moves/renames instead of delete/add churn where possible ✓
+- No runtime behavior changes are included ✓
+- The Phase 7 asmdef plan can now be followed without contradicting file locations ✓
+
+---
+
+## Phase 7 — Assembly Definitions [~4h]
+
+Only do this AFTER Phase 6 folder structure alignment is complete and the temporary compatibility paths are gone.
 
 **Current-codebase reality:** this repo already contains app asmdefs:
 - `Assets/VR_Koni/Domain/VR_Koni.Domain.asmdef`
@@ -4821,13 +5121,13 @@ Only do this AFTER Phase 4 is complete and the temporary compatibility paths are
 - `Assets/VR_Koni/UI/Components/VR_Koni.UI.Components.asmdef`
 - `Assets/VR_Koni/Features/Export/VR_Koni.Export.asmdef`
 
-So Phase 5 is **not** "introduce asmdefs from scratch". It is:
+So Phase 7 is **not** "introduce asmdefs from scratch". It is:
 - align the refactored code with the asmdefs that already exist
 - create only the missing feature asmdefs if they still add value
 - move or reference files so compile boundaries match the architecture
 - keep scene MonoBehaviours / scopes in `Assembly-CSharp` unless there is a strong reason to split them further
 
-**Recommended target after Phase 5:**
+**Recommended target after Phase 7:**
 ```
 VR_Koni.Domain             (plain C# models, no Unity deps)
        ↑
@@ -4846,11 +5146,11 @@ VR_Koni.Export            (export feature; keep existing asmdef, rename only if 
 Assembly-CSharp           (scene MonoBehaviours, LifetimeScopes, UIManagers, scene scripts)
 ```
 
-**Important constraint:** because `ConsultationRoomScope`, `OperationRoomScope`, `MainMenuScreenManager`, `ResultScreenManager`, and many other MonoBehaviours remain scene-facing Unity scripts, `Assembly-CSharp` is still part of the final graph in this plan. Do not try to force every runtime file out of `Assembly-CSharp` in Phase 5.
+**Important constraint:** because `ConsultationRoomScope`, `OperationRoomScope`, `MainMenuScreenManager`, `ResultScreenManager`, and many other MonoBehaviours remain scene-facing Unity scripts, `Assembly-CSharp` is still part of the final graph in this plan. Do not try to force every runtime file out of `Assembly-CSharp` in Phase 7.
 
-### 5.1 First align file placement with the asmdef plan
+### 7.1 Verify file placement before editing asmdefs
 
-Before editing asmdefs, resolve the planned file-placement mismatch:
+Phase 6 should already have resolved the planned file-placement mismatch. Before editing asmdefs, verify:
 
 - keep `Core/UI/*` in `VR_Koni.Core`
 - keep `Infrastructure/*` in `VR_Koni.Infrastructure`
@@ -4858,7 +5158,7 @@ Before editing asmdefs, resolve the planned file-placement mismatch:
 - keep `UI/Views/*` MonoBehaviour screen managers in `Assembly-CSharp`
 - move plain presenter files out of `Features/*` into their intended long-term homes if you still want feature-specific UI asmdefs
 
-At minimum, the following planned files should not stay under ambiguous locations if you want clean asmdef boundaries:
+At minimum, the following planned files should no longer be under ambiguous locations if you want clean asmdef boundaries:
 - `LoginPresenter`
 - `RegisterPresenter`
 - `MainMenuPresenter`
@@ -4869,16 +5169,16 @@ At minimum, the following planned files should not stay under ambiguous location
 - `PatientScreenPresenter`
 - `ExportViewModel` → `ExportState` (rename required even if the file stays in `Features/Export/`)
 
-If you do **not** want to move files in Phase 5, then keep them in `Assembly-CSharp` and postpone further asmdef refinement. Half-splitting is worse than deferring.
+If Phase 6 did not move a group of files, keep that group in `Assembly-CSharp` and postpone its asmdef refinement. Half-splitting is worse than deferring.
 
-**Phase 5 export rename checklist:**
+**Phase 6/7 export rename checklist:**
 1. Rename `Assets/VR_Koni/Features/Export/ExportViewModel.cs` → `Assets/VR_Koni/Features/Export/ExportState.cs`
 2. Rename the type `ExportViewModel` → `ExportState`
 3. Rename constructor parameters / local variables / fields like `viewModel` to `state`
 4. Rename any helper method like `SetViewModel(...)` → `SetState(...)`
-5. Search project-wide for `ExportViewModel` and require 0 remaining hits before closing Phase 5
+5. Search project-wide for `ExportViewModel` and require 0 remaining hits before closing Phase 7
 
-### 5.2 Create only the missing feature asmdefs
+### 7.2 Create only the missing feature asmdefs
 
 Create asmdefs only for plain-C# feature code that is now sufficiently isolated.
 
@@ -4890,7 +5190,7 @@ Recommended new asmdefs:
 Optional:
 - keep `Assets/VR_Koni/Features/Export/VR_Koni.Export.asmdef` as-is instead of renaming it
 
-**Export-specific recommendation:** keep the existing `VR_Koni.Export` asmdef. Do **not** fold Export into `VR_Koni.UI.MainMenu` unless you explicitly decide Export is no longer a reusable feature boundary. The lower-risk Phase 5 cleanup is:
+**Export-specific recommendation:** keep the existing `VR_Koni.Export` asmdef. Do **not** fold Export into `VR_Koni.UI.MainMenu` unless you explicitly decide Export is no longer a reusable feature boundary. The lower-risk Phase 6/7 cleanup is:
 - rename `ExportViewModel.cs` → `ExportState.cs`
 - keep `ExportPresenter.cs` under `Features/Export/`
 - keep `ExportView.uxml` and `DatabaseUploadView.uxml` under `Features/Export/Views/`
@@ -4903,7 +5203,7 @@ Do **not** create asmdefs for:
 
 Those stay in `Assembly-CSharp` in this refactor plan.
 
-### 5.3 Reference rules
+### 7.3 Reference rules
 
 Target dependency rules:
 - `VR_Koni.Domain` references nobody
@@ -4922,7 +5222,7 @@ If Export stays in `VR_Koni.Export`, that assembly should expose `ExportPresente
 - keep that presenter in `Assembly-CSharp` for now, or
 - extract an interface into `Core/UI` and bind to that instead
 
-### 5.4 Unity Editor steps
+### 7.4 Unity Editor steps
 
 1. In Unity, inspect the existing asmdefs first instead of creating duplicates
 2. For each existing asmdef, verify its root folder still matches the files it is supposed to own
@@ -4931,19 +5231,19 @@ If Export stays in `VR_Koni.Export`, that assembly should expose `ExportPresente
 5. Let `Assembly-CSharp` consume the feature asmdefs; do not add reverse references
 6. Reimport and fix compile errors one dependency layer at a time: `Domain` -> `Core` -> `Infrastructure` -> shared UI -> feature UI -> `Assembly-CSharp`
 
-### 5.5 Verification
+### 7.5 Verification
 
 - Unity compiles with 0 assembly reference errors ✓
 - No asmdef introduces a cycle ✓
 - `Assembly-CSharp` references feature asmdefs, but no feature asmdef references `Assembly-CSharp` ✓
-- Search `ExportViewModel` project-wide → 0 results after the Phase 5 rename ✓
+- Search `ExportViewModel` project-wide → 0 results after the Phase 7 rename ✓
 - ConsultationRoom scene enters Play Mode successfully ✓
 - VR operation room enters Play Mode successfully ✓
 - Edit Mode tests still compile against `Core/UI` interfaces ✓
 
-### 5.6 Stop conditions
+### 7.6 Stop conditions
 
-Do **not** force Phase 5 to completion if either of these is still true:
+Do **not** force Phase 7 to completion if either of these is still true:
 - a presenter still depends on a concrete `MonoBehaviour` type in `Assembly-CSharp` with no extracted interface boundary
 - file locations still contradict the intended asmdef boundaries
 
@@ -5020,14 +5320,14 @@ If either issue remains, stop after documenting the remaining blockers and keep 
 
 | File | Phase | Purpose |
 |------|-------|---------|
-| `Assets/VR_Koni/Features/Auth/ILoginView.cs` | 1 | Interface for LoginView — required for Phase 7 tests |
+| `Assets/VR_Koni/Features/Auth/ILoginView.cs` | 1 | Interface for LoginView — required for Phase 9 tests |
 | `Assets/VR_Koni/Features/Auth/LoginPresenter.cs` | 1 |  |
 | `Assets/VR_Koni/Features/Auth/RegisterPresenter.cs` | 1 |  |
 | `Assets/VR_Koni/Features/MainMenu/MainMenuPresenter.cs` | 2 |  |
 | `Assets/VR_Koni/Scripts/Scopes/ConsultationRoomScope.cs` | 1+2 |  |
 | `Assets/VR_Koni/Scripts/Scopes/ConsultationRoomEntryPoint.cs` | 1 | ConsultationRoom scene composition and presenter binding |
 | `Assets/VR_Koni/Features/MainMenu/Settings/SettingsPresenter.cs` | 3a | Preferences load/save |
-| `Assets/VR_Koni/Features/MainMenu/Statistics/IStatisticsView.cs` | 3c | Interface for MainMenuStatisticsView — required for Phase 7 tests |
+| `Assets/VR_Koni/Features/MainMenu/Statistics/IStatisticsView.cs` | 3c | Interface for MainMenuStatisticsView — required for Phase 9 tests |
 | `Assets/VR_Koni/Features/MainMenu/Statistics/StatisticsPresenter.cs` | 3c | Reads surgeries from ISurgeryRepository, pushes into statistics views |
 | `Assets/VR_Koni/Features/MainMenu/PatientSelection/PatientSelectionPresenter.cs` | 3d | Wraps IPatientSelectionService, wires patient selection sub-view |
 | `Assets/VR_Koni/Features/Operation/ResultPresenter.cs` | 3e | Connects GameManager.OnOperationCompleted event to SuccessView |
@@ -5088,7 +5388,9 @@ OperationRoomScope (scoped to VR_MainScene + VR_OperationRoom)
 
 ---
 
-## Phase 6 — Multi-Platform UI: Meta Quest / PC+Valve Index / Tablet [~3h]
+---
+
+## Phase 8 — Multi-Platform UI: Meta Quest / PC+Valve Index / Tablet [~3h]
 
 Do this after Phase 4 (singletons removed) so the platform service can be cleanly registered.
 
@@ -5107,11 +5409,11 @@ Three distinct runtime contexts:
 The existing `PresenceManager` + `UIPanelSettingsSwitcher` already handles screen-space ↔ world-space PanelSettings switching. This phase adds:
 1. A project-wide `IPlatformService` that identifies the context once at startup
 2. USS style variant switching (font/spacing/button sizes) driven by presence events
-3. Optionally: separate UXML files where layout genuinely differs (see decision point in 6.5)
+3. Optionally: separate UXML files where layout genuinely differs (see decision point in 8.5)
 
 ---
 
-### 6.1 Create IPlatformService
+### 8.1 Create IPlatformService
 
 **New file**: `Assets/VR_Koni/Core/Services/IPlatformService.cs`
 
@@ -5183,7 +5485,7 @@ builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 
 ---
 
-### 6.2 Extend UIPanelSettingsSwitcher to also apply USS variants
+### 8.2 Extend UIPanelSettingsSwitcher to also apply USS variants
 
 **File**: `Assets/VR_Koni/Scripts/GUI/UIPanelSettingsSwitcher.cs`
 
@@ -5237,7 +5539,7 @@ builder.RegisterComponentInHierarchy<UIPanelSettingsSwitcher>();
 
 ---
 
-### 6.3 Create USS override files
+### 8.3 Create USS override files
 
 **Strategy**: The project's entire design token system uses CSS custom properties (`--font-size-*`, `--space-*`) throughout all USS files. **Overriding these variables at `:root` in an override sheet automatically cascades to every component** — buttons, toggles, dropdowns, labels all resize without touching their individual rules. This keeps the overrides compact.
 
@@ -5478,9 +5780,9 @@ PC requires no override — the base USS (`Type.uss`, `Button.uss` etc.) is alre
 
 ---
 
-### 6.4 Assign USS assets in Inspector
+### 8.4 Assign USS assets in Inspector
 
-`UIPanelSettingsSwitcher` gains two `[SerializeField]` slots (added in 6.2). Assign them on the active UI objects used by the current baseline:
+`UIPanelSettingsSwitcher` gains two `[SerializeField]` slots (added in 8.2). Assign them on the active UI objects used by the current baseline:
 
 | UI object / asset | `vrStyleOverride` | `tabletStyleOverride` |
 |--------|------------------|-----------------------|
@@ -5494,9 +5796,9 @@ Both override files live in `Assets/VR_Koni/UI/Styles/` so they are shared acros
 
 ---
 
-### 6.5 UXML variants — decision point
+### 8.5 UXML variants — decision point
 
-**If layout is cosmetic only** (same panel structure, just different sizes): the USS approach in 6.3 is sufficient. Stop here.
+**If layout is cosmetic only** (same panel structure, just different sizes): the USS approach in 8.3 is sufficient. Stop here.
 
 **If layout is structurally different** (e.g. Quest login has no registration link because accounts are managed on PC; or Quest main menu has no Statistics tab; or Quest shows a full-screen patient selection instead of a sidebar layout): create platform-specific UXML files.
 
@@ -5568,7 +5870,7 @@ The USS overlay in `UIPanelSettingsSwitcher` handles the visual adaptation **wit
 
 ---
 
-### 6.6 VrDeviceType extraction (housekeeping)
+### 8.6 VrDeviceType extraction (housekeeping)
 
 The `VrDeviceType` enum and controller detection logic are currently duplicated in three places:
 - `MainMenuTutorialsView.cs`
@@ -5586,7 +5888,7 @@ And move the `InputSystem.devices` iteration into `PlatformService`. Then all th
 
 ---
 
-### 6.7 Hide "Enter VR" button on Tablet
+### 8.7 Hide "Enter VR" button on Tablet
 
 **File**: `Assets/VR_Koni/UI/Views/MainMenu/Scripts/MainMenuScreenManager.cs`
 
@@ -5623,7 +5925,7 @@ SetVrButtonVisibility();  // ADD
 
 ---
 
-### 6.8 Verification
+### 8.8 Verification
 
 - Build for Android (Meta Quest): App starts → login screen shows in VR style immediately ✓
 - Build for Windows (PC+Valve Index): App starts → login screen shows 2D style → put on headset → VR style applies ✓
@@ -5634,11 +5936,11 @@ SetVrButtonVisibility();  // ADD
 
 ---
 
-## Phase 7 — Unit Tests [~3h]
+## Phase 9 — Tests: Presenter Unit Tests + Lifecycle Smoke Tests [~4–5h]
 
-Add tests now that all presenters are plain C# classes with no MonoBehavior dependency. Tests run in the Unity Editor via NUnit without entering Play Mode.
+Add presenter unit tests now that presenters are plain C# classes, and add lifecycle smoke tests for the scene/UI flows stabilized in Phase 5.
 
-### Setup
+### 9.0 Setup
 
 Unity Editor: right-click `Assets/VR_Koni/Tests/Editor/` → **Create → Assembly Definition** named `VR_Koni.Tests.Editor`.
 In its Inspector:
@@ -5646,7 +5948,7 @@ In its Inspector:
 - Add references: `VR_Koni.UI.Auth`, `VR_Koni.UI.MainMenu.Statistics`, `VR_Koni.UI.MainMenu.Settings`, `VR_Koni.Core`
 - Add NSubstitute (or NUnit mock) package via Package Manager if not already present
 
-### 7.1 LoginPresenter tests
+### 9.1 LoginPresenter tests
 
 **New file**: `Assets/VR_Koni/Tests/Editor/Auth/LoginPresenterTests.cs`
 
@@ -5703,7 +6005,7 @@ public class LoginPresenterTests
 
 > **Note**: `ILoginView` was extracted in Phase 1.2 and `LoginView` already implements it. `LoginPresenter.Bind()` accepts `ILoginView` — use `Substitute.For<ILoginView>()` directly. No further changes needed.
 
-### 7.2 StatisticsPresenter tests
+### 9.2 StatisticsPresenter tests
 
 **New file**: `Assets/VR_Koni/Tests/Editor/Statistics/StatisticsPresenterTests.cs`
 
@@ -5756,7 +6058,7 @@ public class StatisticsPresenterTests
 }
 ```
 
-### 7.3 SettingsPresenter tests
+### 9.3 SettingsPresenter tests
 
 **New file**: `Assets/VR_Koni/Tests/Editor/Settings/SettingsPresenterTests.cs`
 
@@ -5765,172 +6067,9 @@ Tests should cover:
 - `HandleVolumeChanged()` saves updated preferences via `IPreferencesRepository.SaveAsync()`
 - `Unbind()` detaches all event handlers (verify no calls after unbind)
 
-### 7.4 Verification
+### 9.4 Lifecycle Play Mode smoke tests
 
-- Run all tests: Unity Editor → **Window → General → Test Runner** → Edit Mode → Run All
-- All tests green ✓
-- No MonoBehavior, no PlayMode required ✓
-
----
-
-## Phase 8 — Lifecycle Stabilization and Student-Safe Architecture [planning]
-
-### Goal
-
-Make the scene, XR, onboarding, and UI lifecycle deterministic enough that future students can change features without accidentally creating timing-dependent bugs.
-
-The main rule for this phase:
-
-> Do not solve lifecycle bugs by adding delays. Make ownership and readiness explicit.
-
-This phase is intentionally architectural. It should be planned and reviewed before implementation. The work can be split into smaller sub-phases later.
-
-### Lessons learned from the operation/main-menu/onboarding race
-
-The hardest bugs were not caused by one broken button or one broken view. They came from unclear ownership across lifecycle boundaries:
-
-- scene loading and unloading
-- XR loader start/stop
-- `UIDocument.rootVisualElement` rebuilds
-- `PanelSettings` switching between screen-space and world-space UI
-- async localization continuations
-- static compatibility paths such as `ApplicationManager` / `GameManager.Instance`
-- onboarding changing the normal operation flow
-- UI managers believing they were initialized while their visual tree was stale
-
-Logging and `yield return null` can hide these bugs by changing timing. If a bug disappears when logs are added, treat it as a lifecycle ownership problem, not as a solved problem.
-
-### 8.1 Define one UI lifecycle contract
-
-Every `UIManager` should follow the same documented lifecycle:
-
-1. Dependencies are injected.
-2. The owning scene/entry point activates the UI object.
-3. The current `UIDocument.rootVisualElement` is bound.
-4. Events are subscribed exactly once for that current visual tree.
-5. View state is restored after every rebuild.
-6. Events are unsubscribed when the visual tree is stale or the object is disabled.
-
-The base `UIManager` should own visual-tree validity checks. Individual screens should not guess whether their `RootElement` is still current.
-
-The base contract should explicitly handle:
-
-- first initialization
-- reactivation after scene return
-- `PanelSettings` changes
-- `UIDocument` visual-tree replacement
-- stale roots detached from a panel
-- replaying the current screen state after rebind
-
-Future students should not need to understand Unity UI Toolkit internals to safely add a new screen.
-
-### 8.2 Replace timing fixes with readiness events
-
-Avoid these patterns for lifecycle correctness:
-
-- `yield return null` as a readiness guarantee
-- two-frame waits
-- `Invoke("DelayedStartup", 2.0f)`
-- fixing races by adding `Debug.Log`
-- async methods that apply critical UI visibility only after an awaited operation
-
-Prefer explicit readiness signals:
-
-- `OnPanelReady`
-- `OnSceneReady`
-- `OnOperationReady`
-- `OnXrReady`
-- `OnCurrentStateReplayed`
-
-If a class subscribes after a state transition already happened, the current state must be replayed immediately. This is especially important for result screens, onboarding screens, and main-menu target selection.
-
-### 8.3 Make navigation a real state machine
-
-Navigation should have one owner. It should know:
-
-- current app mode
-- target scene
-- pending main-menu target
-- whether XR is starting or stopping
-- whether a transition is already running
-- whether the operation is being started fresh, repeated, debug-started, or started through onboarding
-
-The following paths should converge into the same navigation pipeline:
-
-- login -> main menu
-- main menu -> operation
-- operation failed -> repeat operation
-- operation failed -> main menu
-- operation done -> onboarding continuation
-- onboarding skipped -> operation restart
-- debug surgery -> result screen
-- result screen -> main menu
-- logout -> login
-
-There should not be a static fallback path and an injected path doing the same navigation. During the transition phases this was useful, but the final architecture should have one implementation.
-
-### 8.4 Separate operation flow from onboarding flow
-
-Onboarding currently influences operation start, operation result, repeat operation, and completion persistence. This makes it easy to miss one path.
-
-Introduce clear responsibilities:
-
-- `OperationFlowService`
-  - starts an operation
-  - restarts an operation
-  - receives operation result state
-  - owns the transition from ongoing -> success/failure/result
-
-- `OnboardingFlowService`
-  - decides whether onboarding should be shown
-  - resolves persisted progress into a resume state
-  - owns onboarding completion/skipping
-  - saves onboarding progress
-  - never loads scenes directly
-
-- `INavigationService`
-  - only changes scenes/app modes
-  - does not decide onboarding progress
-  - does not know operation result details
-
-The operation room should be able to ask: "what mode am I in?" without directly reading magic onboarding numbers.
-
-### 8.5 Remove static compatibility paths completely
-
-Static compatibility helped during incremental refactoring, but it makes ownership ambiguous.
-
-After Phase 4 is complete, the codebase should have no production callers of:
-
-- `ApplicationManager.SwitchTo...`
-- `GameManager.Instance`
-- `DataManager.Instance` for current-user or operation-flow decisions
-- static "pending" state for navigation, except where explicitly justified and documented
-
-If a static bridge still exists temporarily, it must delegate to the injected service and log a warning in development builds only.
-
-### 8.6 Make return-to-main-menu deterministic
-
-Every path returning from VR to the main menu should execute the same sequence:
-
-1. Stop XR subsystems if active.
-2. Load `ConsultationRoom`.
-3. Build the `ConsultationRoomScope`.
-4. Activate the correct UI document.
-5. Initialize UI managers.
-6. Bind the current visual tree.
-7. Apply the pending main-menu target.
-8. Restore the selected view synchronously.
-9. Refresh user-dependent data.
-
-No onboarding, debug, repeat-operation, or result-screen path should bypass this sequence.
-
-Critical UI visibility should be synchronous. Async localization may update labels later, but it must not be required before the selected view becomes visible.
-
-### 8.7 Add lifecycle Play Mode smoke tests
-
-Presenter unit tests are useful, but these lifecycle bugs need Play Mode coverage or a small test harness.
-
-Add smoke tests for:
+Add Play Mode tests or a small automated smoke-test harness for the lifecycle paths identified in Phase 5:
 
 - existing user -> start operation -> fail -> back to statistics
 - existing user -> start operation -> fail -> repeat -> fail -> back to statistics
@@ -5941,45 +6080,13 @@ Add smoke tests for:
 - headset present/not-present panel switch while main menu is active
 - logout after returning from operation
 
-Each test should verify at least:
+Each smoke test should verify the active scene, visible main-menu view, clickable navigation buttons, selected sidebar state, and absence of duplicate event handling.
 
-- the expected scene is active
-- the expected main-menu view is visible
-- the navigation buttons are clickable
-- the selected sidebar state matches the visible view
-- no duplicate event subscriptions fire
+### 9.5 Verification
 
-### 8.8 Student implementation checklist
+- Run presenter tests: Unity Editor → **Window → General → Test Runner** → Edit Mode → Run All
+- Run lifecycle smoke tests: Unity Editor → **Window → General → Test Runner** → Play Mode → Run All
+- All tests green ✓
+- Presenter tests keep MonoBehaviour dependencies out of presenter code ✓
 
-Before adding or changing any scene flow, answer these questions in the merge request:
-
-- Who owns initialization?
-- Who owns state restoration?
-- Can the `UIDocument` visual tree rebuild?
-- What happens if localization completes late?
-- What happens if the scene is loaded again?
-- What happens if XR is still stopping or starting?
-- What happens if onboarding is active?
-- What happens if the same action is triggered twice?
-- Is there exactly one navigation path?
-- Is there a smoke test for returning to the main menu?
-
-Before adding or changing any UI screen, answer:
-
-- Which class owns the view state?
-- Does the view replay its current state after `UIManager.Reinitialize()`?
-- Are event subscriptions removed from stale visual trees?
-- Is critical visibility applied synchronously?
-- Are async operations guarded against stale continuations?
-
-### 8.9 Recommended phase boundary
-
-Stop Phase 8 when:
-
-- return-to-main-menu behavior is identical for normal, repeated, onboarding, and debug operations
-- no lifecycle correctness depends on frame delays or logging
-- static navigation/game-manager compatibility paths are removed or isolated
-- at least the Play Mode smoke tests in 8.7 exist
-- the student checklist in 8.8 is used for new lifecycle-related changes
-
-Do not start broad visual redesign or platform-specific layout work inside this phase. Keep it focused on ownership, determinism, and testability.
+---
