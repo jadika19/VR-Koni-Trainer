@@ -66,13 +66,10 @@ namespace VR_Koni.Scopes
             if (session.CurrentUser == null)
                 LocalizationUtility.ApplySystemLocale();
 
-            loginDoc.gameObject.SetActive(true);
-            mainMenuDoc.gameObject.SetActive(false);
-
-            BindPresenters();
-
-            // Returning from VR — user is already authenticated, go straight to main menu
-            if (session.CurrentUser != null)
+            bool showLogin = navigationService.ConsumePendingLogin() || session.CurrentUser == null;
+            if (showLogin)
+                ShowLogin();
+            else
                 ShowMainMenu();
         }
 
@@ -119,19 +116,45 @@ namespace VR_Koni.Scopes
 
         private void OnLoggedOut()
         {
-            DataManager.Instance.LogOutCurrentUser();
-            initializedPatientSelectionForUser = null;
-            LocalizationUtility.ApplySystemLocale();
-            loginDoc.gameObject.SetActive(true);
-            mainMenuDoc.gameObject.SetActive(false);
-            BindPresenters();
-            loginScreenManager.SwitchToLoginView();
+            ShowLogin();
         }
 
         // ── Navigation ───────────────────────────────────────────────────────────
 
+        private void ShowLogin()
+        {
+            DataManager.Instance.LogOutCurrentUser();
+            initializedPatientSelectionForUser = null;
+            ApplicationManager.IsLoggedIn = false;
+            LocalizationUtility.ApplySystemLocale();
+
+            loginDoc.gameObject.SetActive(true);
+            mainMenuDoc.gameObject.SetActive(false);
+
+            loginScreenManager.Initialize();
+            BindPresenters();
+            loginScreenManager.SwitchToLoginView();
+            ApplicationManager.StartIEnumerator(RefreshLoginAfterVisualTreeSettles());
+        }
+
+        private IEnumerator RefreshLoginAfterVisualTreeSettles()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                yield return null;
+
+                if (!loginDoc.gameObject.activeInHierarchy)
+                    yield break;
+
+                loginScreenManager.Reinitialize();
+                BindPresenters();
+                loginScreenManager.SwitchToLoginView();
+            }
+        }
+
         private void ShowMainMenu()
         {
+            ApplicationManager.IsLoggedIn = true;
             loginDoc.gameObject.SetActive(false);
             mainMenuDoc.gameObject.SetActive(true);
             EnsurePatientSelectionInitialized();

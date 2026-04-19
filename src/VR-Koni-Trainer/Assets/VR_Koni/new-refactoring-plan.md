@@ -2,41 +2,10 @@ codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
 <!--
   CONTINUATION PROMPT (paste at session start if context is lost):
 
-  We are refining new-refactoring-plan.md — a step-by-step guide for moving the
+  We are implementing the plan new-refactoring-plan.md — a step-by-step guide for moving the
   VR Koni Trainer Unity 6 project from god-objects/static singletons to VContainer + MVP.
   The architectural decisions below were agreed after discussion and must be reflected
-  throughout the plan. The plan currently covers Phases 0–5+ with full code snippets.
-
-  PHASE STATUS:
-  - Phase 0: ✅ DONE — foundation cleanup (stale m_EditorClassIdentifier); MR merged to main
-  - Phase 1: ✅ DONE — Auth MVP (Login, Register, Dsgvo); MR created (810-refactoring-datamanager-UT)
-  - Phase 2: ✅ DONE — MainMenu root MVP; MR created (810-refactoring-datamanager-UT)
-    Key fixes applied: IMainMenuScreen interface (paired with renamed tab sub-view interface IMainMenuTabView),
-    MainMenuPresenter extends PresenterBase<IMainMenuScreen>, push-not-pull (OnBind pushes
-    username / admin tab / onboarding state / initial tab), Start() removed, correct
-    folder UI/MainMenu/ and namespace VR_Koni.UI.MainMenu.
-    Services (ISessionService, INavigationService, IPatientSelectionService, etc.) registered in
-    RootLifetimeScope but not yet consumed by views — that is Phase 3's job.
-  - Phase 3: 🔄 IN PROGRESS — feature-by-feature migration; branch 814-extract-services
-    Start at Phase 3a (SettingsPresenter). Phase 3h is appended at end of document.
-  - Phase 4–7: ⏳ PENDING
-
-  OUT-OF-PLAN WORK ALREADY DONE (branch 814-extract-services):
-  - UIPanelSettingsSwitcher.cs — Quest/PC presence-switching bugs fixed:
-      Awake() no longer touches rootVisualElement; initial state moved to OnEnable().
-      Dynamic presence changes use StartCoroutine(SwitchDeferred) — yields 1 frame,
-      applies styles, calls uiManager.Reinitialize(). Null-guard added to ApplyStyles().
-      UIManager gained Reinitialize() + virtual OnReinitialized() for panel rebuilds.
-      MainMenuScreenManager.OnReinitialized() restores Home view after panel rebuild.
-      All buttons null-guarded in UnsubscribeFromEvents().
-      Phase 8.2 (IPlatformService injection + USS variants) is NOT done — still future work.
-  - UI/Base/FormNavigationManipulator.cs — new file implementing UIToolkit Manipulator:
-      Tab → next field, Shift+Tab → previous field, Enter → next/submit on last.
-      Catches KeyDownEvent + NavigationSubmitEvent via TrickleDown from form root.
-      Uses Contains() for inner TextField element matching.
-      LoginView and RegisterView already wired (replaces hand-rolled per-field handlers).
-
-  Next task: implement Phase 3a (SettingsPresenter).
+  throughout the plan. 
 
   Key decisions already agreed (see full section below):
   - Pattern: MVP with optional bindable State objects for data-heavy screens

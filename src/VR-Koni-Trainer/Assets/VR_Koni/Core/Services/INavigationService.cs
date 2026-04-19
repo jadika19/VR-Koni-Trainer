@@ -8,6 +8,9 @@ namespace VR_Koni.Core.Services
         /// <summary>Pending tab target for the next MainMenu load. Consumed once on read (null afterwards).</summary>
         MainMenuTarget? PendingMainMenuTarget { get; }
 
+        /// <summary>Pending login target for the next ConsultationRoom load. Consumed once on read.</summary>
+        bool ConsumePendingLogin();
+
         /// <summary>Loads the ConsultationRoom scene and shows the login screen.</summary>
         void NavigateToLogin();
 

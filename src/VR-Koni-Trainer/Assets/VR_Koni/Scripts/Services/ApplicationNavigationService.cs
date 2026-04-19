@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
+using VR_Koni.UserData;
 
 namespace VR_Koni.Services
 {
@@ -14,6 +15,7 @@ namespace VR_Koni.Services
         private readonly IPatientSelectionService patientSelectionService;
         private readonly ISessionService sessionService;
         private MainMenuTarget? pending;
+        private bool pendingLogin;
         private bool isNavigating;
 
         public MainMenuTarget? PendingMainMenuTarget
@@ -37,12 +39,22 @@ namespace VR_Koni.Services
             ApplicationManager.SetNavigationService(this);
         }
 
+        public bool ConsumePendingLogin()
+        {
+            bool value = pendingLogin;
+            pendingLogin = false;
+            return value;
+        }
+
         public void NavigateToLogin()
         {
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
 
             pending = null;
+            pendingLogin = true;
             sessionService.Logout();
+            DataManager.Instance?.LogOutCurrentUser();
+            ApplicationManager.IsLoggedIn = false;
             StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToLogin));
         }
 
@@ -51,6 +63,7 @@ namespace VR_Koni.Services
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
             pending = target ?? MainMenuTarget.Home;
+            pendingLogin = false;
             StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToMainMenu));
         }
 

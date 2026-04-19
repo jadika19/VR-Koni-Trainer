@@ -17,11 +17,20 @@ namespace VR_Koni.Infrastructure.Services
     {
         private readonly LifetimeScope rootScope;
         private MainMenuTarget? pending;
+        private bool pendingLogin;
 
         /// <inheritdoc/>
         public MainMenuTarget? PendingMainMenuTarget
         {
             get { MainMenuTarget? t = pending; pending = null; return t; }
+        }
+
+        /// <inheritdoc/>
+        public bool ConsumePendingLogin()
+        {
+            bool value = pendingLogin;
+            pendingLogin = false;
+            return value;
         }
 
         public NavigationService(LifetimeScope rootScope)
@@ -35,6 +44,7 @@ namespace VR_Koni.Infrastructure.Services
             try
             {
                 pending = null;
+                pendingLogin = true;
                 if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
                     await SceneManager.UnloadSceneAsync("VR_OperationRoom");
                 if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
@@ -51,7 +61,8 @@ namespace VR_Koni.Infrastructure.Services
         {
             try
             {
-                pending = target;
+                pending = target ?? MainMenuTarget.Home;
+                pendingLogin = false;
                 if (SceneManager.GetSceneByName("ConsultationRoom").isLoaded) return;
                 if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
                     await SceneManager.UnloadSceneAsync("VR_OperationRoom");
