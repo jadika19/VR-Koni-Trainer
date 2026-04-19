@@ -30,25 +30,54 @@ namespace VR_Koni.Magnifier
         private Quaternion virtualHeadRotation;
         private GameManager gameManager;
         private OnBoardingManager onBoardingManager;
+        private bool subscribedToGameState;
 
         [Inject]
         public void Construct(GameManager gameManager, OnBoardingManager onBoardingManager)
         {
             this.gameManager = gameManager;
             this.onBoardingManager = onBoardingManager;
+            SubscribeToGameState();
+            HandleGameStateChanged(gameManager.CurrentState);
         }
 
         private void Start()
         {
             colposcopeCamera.enabled = false;
-            if (gameManager != null)
-                gameManager.OnGameStateChanged += HandleGameStateChanged;
+            SubscribeToGameState();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeToGameState();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromGameState();
         }
 
         private void OnDestroy()
         {
-            if (gameManager != null)
-                gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            UnsubscribeFromGameState();
+        }
+
+        private void SubscribeToGameState()
+        {
+            if (gameManager == null || subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged += HandleGameStateChanged;
+            subscribedToGameState = true;
+        }
+
+        private void UnsubscribeFromGameState()
+        {
+            if (gameManager == null || !subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            subscribedToGameState = false;
         }
 
         private void Update()
@@ -102,7 +131,9 @@ namespace VR_Koni.Magnifier
 
         private void HandleGameStateChanged(GameManager.GameState state)
         {
-            if (state == GameManager.GameState.OperationFailed || state == GameManager.GameState.OperationDone)
+            if (state is GameManager.GameState.OperationFailed
+                or GameManager.GameState.OperationFailedWithCutout
+                or GameManager.GameState.OperationDone)
             {
                 if (isLookingThrough)
                 {

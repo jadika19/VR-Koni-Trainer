@@ -14,29 +14,53 @@ public class TeleportPlayer : MonoBehaviour
     [SerializeField] private XRStateSelectFilter sling;
     [SerializeField] private XRStateSelectFilter cutout;
     private GameManager gameManager;
+    private bool subscribedToGameState;
 
     [Inject]
     public void Construct(GameManager gameManager)
     {
         this.gameManager = gameManager;
+        SubscribeToGameState();
     }
 
     void Start()
     {
+        SubscribeToGameState();
         if (gameManager != null)
-            gameManager.OnGameStateChanged += GameStateChange;
+            GameStateChange(gameManager.CurrentState);
+    }
+
+    private void OnEnable()
+    {
+        SubscribeToGameState();
     }
 
     private void OnDestroy()
     {
-        if (gameManager != null)
-            gameManager.OnGameStateChanged -= GameStateChange;
+        UnsubscribeFromGameState();
     }
 
     private void OnDisable()
     {
-        if (gameManager != null)
-            gameManager.OnGameStateChanged -= GameStateChange;
+        UnsubscribeFromGameState();
+    }
+
+    private void SubscribeToGameState()
+    {
+        if (gameManager == null || subscribedToGameState)
+            return;
+
+        gameManager.OnGameStateChanged += GameStateChange;
+        subscribedToGameState = true;
+    }
+
+    private void UnsubscribeFromGameState()
+    {
+        if (gameManager == null || !subscribedToGameState)
+            return;
+
+        gameManager.OnGameStateChanged -= GameStateChange;
+        subscribedToGameState = false;
     }
 
     private void GameStateChange(GameManager.GameState state)

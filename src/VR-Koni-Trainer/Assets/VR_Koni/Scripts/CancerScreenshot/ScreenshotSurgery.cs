@@ -18,24 +18,52 @@ namespace VR_Koni.CancerScreenshot
         private int resolutionHeight = 1080;
         private GameManager gameManager;
         private ISessionService sessionService;
+        private bool subscribedToOperationCompleted;
 
         [Inject]
         public void Construct(GameManager gameManager, ISessionService sessionService)
         {
             this.gameManager = gameManager;
             this.sessionService = sessionService;
+            SubscribeToOperationCompleted();
         }
 
         private void Awake()
         {
-            if (gameManager != null)
-                gameManager.OnOperationCompleted += HandleOperationCompleted;
+            SubscribeToOperationCompleted();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeToOperationCompleted();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromOperationCompleted();
         }
 
         private void OnDestroy()
         {
-            if (gameManager != null)
-                gameManager.OnOperationCompleted -= HandleOperationCompleted;
+            UnsubscribeFromOperationCompleted();
+        }
+
+        private void SubscribeToOperationCompleted()
+        {
+            if (gameManager == null || subscribedToOperationCompleted)
+                return;
+
+            gameManager.OnOperationCompleted += HandleOperationCompleted;
+            subscribedToOperationCompleted = true;
+        }
+
+        private void UnsubscribeFromOperationCompleted()
+        {
+            if (gameManager == null || !subscribedToOperationCompleted)
+                return;
+
+            gameManager.OnOperationCompleted -= HandleOperationCompleted;
+            subscribedToOperationCompleted = false;
         }
 
         private void HandleOperationCompleted(Surgery surgery)

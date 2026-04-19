@@ -72,11 +72,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         // Bool for GameStateCheck
         private bool isOnGoing = false;
+        private bool subscribedToGameState;
 
         [Inject]
         public void Construct(GameManager gameManager)
         {
             this.gameManager = gameManager;
+            SubscribeToGameState();
+            CheckGamestate(gameManager.CurrentState);
         }
         
         private void Awake()
@@ -92,9 +95,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 enabled = false;
             }
-            if (gameManager != null)
-                gameManager.OnGameStateChanged += CheckGamestate;
-
             if (_smokeParticleSystem == null)
                 return;
             
@@ -103,8 +103,37 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnDestroy()
         {
-            if (gameManager != null)
-                gameManager.OnGameStateChanged -= CheckGamestate;
+            UnsubscribeFromGameState();
+        }
+
+        private void OnEnable()
+        {
+            if (Application.isPlaying)
+                SubscribeToGameState();
+        }
+
+        private void OnDisable()
+        {
+            if (Application.isPlaying)
+                UnsubscribeFromGameState();
+        }
+
+        private void SubscribeToGameState()
+        {
+            if (gameManager == null || subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged += CheckGamestate;
+            subscribedToGameState = true;
+        }
+
+        private void UnsubscribeFromGameState()
+        {
+            if (gameManager == null || !subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged -= CheckGamestate;
+            subscribedToGameState = false;
         }
         
         private void OnValidate()

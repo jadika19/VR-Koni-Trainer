@@ -9,11 +9,14 @@ namespace VR_Koni.OperationRoom
 
         private bool soundIsOn;
         private GameManager gameManager;
+        private bool subscribedToGameState;
 
         [Inject]
         public void Construct(GameManager gameManager)
         {
             this.gameManager = gameManager;
+            SubscribeToGameState();
+            HandleGameStateChanged(gameManager.CurrentState);
         }
 
         void Start()
@@ -32,20 +35,47 @@ namespace VR_Koni.OperationRoom
             smokeExhaustAudioSource.loop = true;
             smokeExhaustAudioSource.playOnAwake = false;
 
-            // Event if the operation succeeds or fails
-            if (gameManager != null)
-                gameManager.OnGameStateChanged += HandleGameStateChanged;
+            SubscribeToGameState();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeToGameState();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromGameState();
         }
         
         private void OnDestroy()
         {
-            if (gameManager != null)
-                gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            UnsubscribeFromGameState();
+        }
+
+        private void SubscribeToGameState()
+        {
+            if (gameManager == null || subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged += HandleGameStateChanged;
+            subscribedToGameState = true;
+        }
+
+        private void UnsubscribeFromGameState()
+        {
+            if (gameManager == null || !subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            subscribedToGameState = false;
         }
 
         private void HandleGameStateChanged(GameManager.GameState newState)
         {
-            if (newState == GameManager.GameState.OperationDone || newState == GameManager.GameState.OperationFailed)
+            if (newState is GameManager.GameState.OperationDone
+                or GameManager.GameState.OperationFailed
+                or GameManager.GameState.OperationFailedWithCutout)
             {
                 DisableSmokeExhaustSound();
             }

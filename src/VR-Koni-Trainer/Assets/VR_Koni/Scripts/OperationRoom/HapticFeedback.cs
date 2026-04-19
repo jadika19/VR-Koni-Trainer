@@ -32,11 +32,14 @@ namespace VR_Koni.OperationRoom
         private IXRSelectInteractor interactor;
         private bool shouldPlayWarning = true;
         private GameManager gameManager;
+        private bool subscribedToGameState;
 
         [Inject]
         public void Construct(GameManager gameManager)
         {
             this.gameManager = gameManager;
+            SubscribeToGameState();
+            OnGameStateChanged(gameManager.CurrentState);
         }
 
         #region Haptic Feedback
@@ -72,8 +75,7 @@ namespace VR_Koni.OperationRoom
                 grabInteractable.selectExited.AddListener(OnSelectExited);
             }
 
-            if (gameManager != null)
-                gameManager.OnGameStateChanged += OnGameStateChanged;
+            SubscribeToGameState();
         }
 
         private void OnDisable()
@@ -86,8 +88,25 @@ namespace VR_Koni.OperationRoom
                 grabInteractable.selectExited.RemoveListener(OnSelectExited);
             }
 
-            if (gameManager != null)
-                gameManager.OnGameStateChanged -= OnGameStateChanged;
+            UnsubscribeFromGameState();
+        }
+
+        private void SubscribeToGameState()
+        {
+            if (gameManager == null || subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged += OnGameStateChanged;
+            subscribedToGameState = true;
+        }
+
+        private void UnsubscribeFromGameState()
+        {
+            if (gameManager == null || !subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged -= OnGameStateChanged;
+            subscribedToGameState = false;
         }
 
         private void OnSelectEntered(SelectEnterEventArgs args)
@@ -124,7 +143,10 @@ namespace VR_Koni.OperationRoom
                 shouldPlayWarning = false;
                 StopAllSounds();
             }
-                
+            else if (newState == GameManager.GameState.OperationOngoing)
+            {
+                shouldPlayWarning = true;
+            }
         }
 
         private void StopAllSounds()
