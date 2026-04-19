@@ -51,7 +51,13 @@ namespace VR_Koni.Infrastructure.Services
         public void SelectPatient(int patientId)
         {
             IPatientData patient = patientRepo.GetById(patientId);
-            if (patient == null || patient == SelectedPatient) return;
+            if (patient == null) return;
+            if (SelectedPatient != null && patient.ID == SelectedPatient.ID)
+            {
+                OnPatientSelected?.Invoke(patient);
+                return;
+            }
+
             SelectedPatient = patient;
 
             AdminOperationSettings settings = adminRepo.GetForUser(currentUsername);

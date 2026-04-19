@@ -23,6 +23,7 @@ namespace VR_Koni.Features.PatientSelection
         {
             View.OnPatientSelected += HandlePatientSelected;
             View.OnCutDepthSaveRequested += HandleCutDepthSaveRequested;
+            service.OnPatientSelected += HandleServicePatientSelected;
             View.LoadPatients(service.AllPatients, service.SelectedPatient);
 
             if (service.SelectedPatient != null)
@@ -33,14 +34,18 @@ namespace VR_Koni.Features.PatientSelection
         {
             View.OnPatientSelected -= HandlePatientSelected;
             View.OnCutDepthSaveRequested -= HandleCutDepthSaveRequested;
+            service.OnPatientSelected -= HandleServicePatientSelected;
         }
 
         private void HandlePatientSelected(int patientId)
         {
             service.SelectPatient(patientId);
+        }
 
-            if (service.SelectedPatient != null)
-                ShowAndHighlight(service.SelectedPatient);
+        private void HandleServicePatientSelected(IPatientData patient)
+        {
+            if (patient != null)
+                ShowAndHighlight(patient);
         }
 
         private void HandleCutDepthSaveRequested(int patientId, int minDepth, int maxDepth)
