@@ -25,7 +25,6 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
 {
@@ -66,7 +65,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private TextElement viewHeader;
         
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
-        public static MainMenuView? NextViewToSelect;
+        private MainMenuView pendingInitialView = MainMenuView.Home;
         protected override bool RequiresExplicitInitialize => true;
 
         [Inject] private ISessionService session;
@@ -179,9 +178,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         public void SelectInitialView()
         {
-            MainMenuView target = NextViewToSelect ?? MainMenuView.Home;
-            SwitchToView(null, viewsDictionary[target]);
-            NextViewToSelect = null;
+            SwitchToView(null, viewsDictionary[pendingInitialView]);
+            pendingInitialView = MainMenuView.Home;
+        }
+
+        public void SetInitialView(MainMenuView target)
+        {
+            pendingInitialView = target;
         }
 
         public override void SetupVisualElements(VisualElement rootElement)
@@ -209,7 +212,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAboutViewButton = rootElement.Q<Button>("AboutButton");
             
             userNameLabel = rootElement.Q<Label>("UserButtonLabel");
-            userNameLabel.text = DataManager.Instance?.CurrentUser?.Username ?? "";
+            userNameLabel.text = session?.CurrentUser?.Username ?? "";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");
@@ -360,7 +363,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void EnterVR()
         {
-            User user = session?.CurrentUser ?? DataManager.Instance?.CurrentUser;
+            User user = session?.CurrentUser;
             
             
             // onboarding: >=10 means user left onboarding unfinished, continue were paused
@@ -416,7 +419,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         public void RefreshUserDisplay()
         {
             if (userNameLabel != null)
-                userNameLabel.text = DataManager.Instance?.CurrentUser?.Username ?? "";
+                userNameLabel.text = session?.CurrentUser?.Username ?? "";
             SetAdminButtonVisibility();
         }
 
@@ -441,7 +444,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
-            switchAdminViewButton.SetIsVisible(DataManager.Instance?.CurrentUser?.IsAdmin() ?? false);
+            switchAdminViewButton.SetIsVisible(session?.CurrentUser?.IsAdmin() ?? false);
         }
         
         private void SetStatisticsButtonVisibility()

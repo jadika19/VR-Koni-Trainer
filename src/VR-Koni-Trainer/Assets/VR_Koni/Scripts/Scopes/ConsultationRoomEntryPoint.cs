@@ -3,13 +3,11 @@ using System.Collections;
 using UnityEngine.UIElements;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
-using VR_Koni.Domain;
 using VR_Koni.Features.Authentication;
 using VR_Koni.Localization;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
-using VR_Koni.UserData;
 
 namespace VR_Koni.Scopes
 {
@@ -59,7 +57,6 @@ namespace VR_Koni.Scopes
 
         public void Start()
         {
-            session.OnLoggedIn  += OnLoggedIn;
             session.OnLoggedOut += OnLoggedOut;
 
             // Apply system locale if no user is logged in
@@ -103,16 +100,10 @@ namespace VR_Koni.Scopes
 
         public void Dispose()
         {
-            session.OnLoggedIn  -= OnLoggedIn;
             session.OnLoggedOut -= OnLoggedOut;
         }
 
         // ── Session event handlers ────────────────────────────────────────────────
-
-        private void OnLoggedIn(User user)
-        {
-            DataManager.Instance.AcceptLogin(user);
-        }
 
         private void OnLoggedOut()
         {
@@ -123,9 +114,7 @@ namespace VR_Koni.Scopes
 
         private void ShowLogin()
         {
-            DataManager.Instance.LogOutCurrentUser();
             initializedPatientSelectionForUser = null;
-            ApplicationManager.IsLoggedIn = false;
             LocalizationUtility.ApplySystemLocale();
 
             loginDoc.gameObject.SetActive(true);
@@ -154,7 +143,6 @@ namespace VR_Koni.Scopes
 
         private void ShowMainMenu()
         {
-            ApplicationManager.IsLoggedIn = true;
             loginDoc.gameObject.SetActive(false);
             mainMenuDoc.gameObject.SetActive(true);
             EnsurePatientSelectionInitialized();
@@ -184,7 +172,7 @@ namespace VR_Koni.Scopes
             MainMenuTarget? pendingTarget = navigationService.PendingMainMenuTarget;
             if (!pendingTarget.HasValue) return;
 
-            MainMenuScreenManager.NextViewToSelect = pendingTarget.Value switch
+            MainMenuScreenManager.MainMenuView target = pendingTarget.Value switch
             {
                 MainMenuTarget.Home => MainMenuScreenManager.MainMenuView.Home,
                 MainMenuTarget.Statistics => MainMenuScreenManager.MainMenuView.Statistics,
@@ -195,6 +183,7 @@ namespace VR_Koni.Scopes
                 MainMenuTarget.About => MainMenuScreenManager.MainMenuView.About,
                 _ => MainMenuScreenManager.MainMenuView.Home
             };
+            mainMenuScreenManager.SetInitialView(target);
         }
 
         private void EnsurePatientSelectionInitialized()

@@ -3,7 +3,6 @@ using UnityEngine.Localization;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
 using VR_Koni.GUI;
-using VR_Koni.UserData;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
 namespace VR_Koni.Features.PatientSelection
@@ -39,7 +38,6 @@ namespace VR_Koni.Features.PatientSelection
         private void HandlePatientSelected(int patientId)
         {
             service.SelectPatient(patientId);
-            DataManager.Instance.SetSelectedPatient(patientId, false); // legacy CancerText sync until 3e removes DataManager callers.
 
             if (service.SelectedPatient != null)
                 ShowAndHighlight(service.SelectedPatient);

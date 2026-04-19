@@ -10,6 +10,9 @@ using VR_Koni.OperationRoom.RadialMenu.Actions;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Views.Patient.Scripts;
 using VR_Koni.UI.Views.HeightAdjustment.Scripts;
+#if UNITY_EDITOR
+using VR_Koni.Debugging;
+#endif
 
 namespace VR_Koni.Scopes
 {
@@ -48,6 +51,9 @@ namespace VR_Koni.Scopes
                 InjectAllInScene<RadialMenuTrigger>(resolver);
                 InjectAllInScene<ZoomAdjustment>(resolver);
                 InjectAllInScene<RayMarchHelper>(resolver);
+#if UNITY_EDITOR
+                InjectAllInScene<DebugManager>(resolver);
+#endif
             });
 
             builder.RegisterEntryPoint<OperationRoomEntryPoint>();

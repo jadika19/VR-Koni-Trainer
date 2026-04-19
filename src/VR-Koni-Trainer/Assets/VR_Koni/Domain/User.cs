@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 namespace VR_Koni.Domain
 {
@@ -10,7 +9,6 @@ namespace VR_Koni.Domain
 
         public UserPrivileges  Privileges  { get; private set; }
         public string          Username    { get; private set; }
-        public List<Surgery>   Surgeries { get; set; } = new();
         public UserPreferences Preferences { get; set; }
         
         public User(string username, UserPrivileges privilege, UserPreferences preferences = null)
@@ -18,12 +16,6 @@ namespace VR_Koni.Domain
             Username    = username;
             Privileges  = privilege;
             Preferences = preferences ?? new UserPreferences();
-        }
-
-        public void AddSurgery(Surgery surgery)
-        {
-            surgery.Username = Username;
-            Surgeries.Add(surgery);
         }
 
         public bool IsAdmin() => Privileges == UserPrivileges.Admin;

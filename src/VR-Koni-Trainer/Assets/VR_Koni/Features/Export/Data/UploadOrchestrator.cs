@@ -20,12 +20,9 @@ namespace VR_Koni.Features.Export.Data
     /// Dependencies:
     /// - IExcelExportService for step 1 (no duplication of export logic)
     /// - UploadManager for steps 2–3 (existing class, not refactored)
-    /// - Func&lt;string&gt; dbPathProvider for DB file path
-    /// - Func&lt;string&gt; surgeryDataPathProvider for surgery data folder
-    /// - Func&lt;Task&gt; prepareForUpload for DataManager.PrepareForUpload()
-    /// 
-    /// When vContainer + repositories are introduced, replace the Funcs
-    /// with proper injected services.
+    /// - dbPath for the SQLite file path
+    /// - surgeryDataPath for the surgery data folder
+    /// - IDatabaseService for upload preparation
     /// </summary>
     public class UploadOrchestrator : IUploadOrchestrator
     {

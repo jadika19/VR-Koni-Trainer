@@ -15,7 +15,7 @@ namespace VR_Koni.Infrastructure.Resources
                                                                            .OfType<IPatientData>()
                                                                            .ToList();
 
-        // Matches DataManager.Instance getter: Resources.LoadAll<PatientSO>("UI/Patients")
+        // Matches the legacy patient resource location.
 
         /// <inheritdoc/>
         public IReadOnlyList<IPatientData> GetAll() => patients;

@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
 
 namespace VR_Koni.Debugging
 {
@@ -52,29 +52,35 @@ namespace VR_Koni.Debugging
         private Quaternion startrotation;
         private int steps;
         private Vector3 snareSnapStartPosition;
+        private DebugUserService debugUserService;
 
-        private void OnEnable()
+        [Inject]
+        public void Construct(DebugUserService debugUserService)
+        {
+            this.debugUserService = debugUserService;
+        }
+
+        private void Start()
         {
             if (SceneManager.GetSceneByName("VR_OperationRoom").isLoaded)
                 return;
 
-            if (DataManager.Instance.CurrentUser != null)
+            if (debugUserService == null)
             {
-                if (DataManager.Instance.CurrentUser.Username == DataManager.DEBUG_USER_NAME)
-                {
-                    if (SceneManager.GetSceneByName("VR_MainScene").isLoaded == false)
-                    {
-                        SceneManager.LoadScene("VR_MainScene", LoadSceneMode.Additive);
-                    }
-                }
-                else
-                {
-                    enabled = false;
-                }
+                Debug.LogWarning("[DebugManager] Debug user service is not available.");
+                enabled = false;
+                return;
             }
-            else
+
+            if (debugUserService.HasNonDebugUser)
             {
-                DataManager.Instance.LogInDebugUser();
+                enabled = false;
+                return;
+            }
+
+            debugUserService.EnsureDebugUserLoggedIn();
+            if (SceneManager.GetSceneByName("VR_MainScene").isLoaded == false)
+            {
                 SceneManager.LoadScene("VR_MainScene", LoadSceneMode.Additive);
             }
         }

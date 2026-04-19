@@ -18,8 +18,7 @@ namespace VR_Koni.Features.Export.Data
     /// <summary>
     /// Generates an Excel workbook containing surgery statistics, charts, and images.
     /// 
-    /// Refactored from ExportExcel with the following changes:
-    /// - Surgery data source injected via constructor (no DataManager.Instance)
+    /// Excel export service with repository-backed surgery data.
     /// - Reports progress via IProgress&lt;ExportProgress&gt;
     /// - Supports cancellation via CancellationToken
     /// - Returns ExportResult with exact file path (no filesystem search)
@@ -226,7 +225,7 @@ namespace VR_Koni.Features.Export.Data
         }
 
         // =====================================================================
-        //  Sheet generators (unchanged from ExportExcel)
+        //  Sheet generators
         // =====================================================================
 
         private void GenerateStatsSheet(List<SurgeryExportData> surgeryDataList, string worksheetName)
@@ -359,7 +358,7 @@ namespace VR_Koni.Features.Export.Data
         }
 
         // =====================================================================
-        //  Row / chart / image helpers (unchanged from ExportExcel)
+        //  Row / chart / image helpers
         // =====================================================================
 
         private void AddSurgeryRow(ExcelWorksheet statsSheet, SurgeryExportData surgeryData,

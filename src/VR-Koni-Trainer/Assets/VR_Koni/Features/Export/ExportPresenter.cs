@@ -19,8 +19,7 @@ namespace VR_Koni.Features.Export
     /// Owns the Dialog lifecycle (show/dismiss) and the CancellationTokenSource.
     /// Delegates actual work to IExcelExportService and IUploadOrchestrator.
     /// 
-    /// Without vContainer, create via ExportFactory.Create().
-    /// With vContainer, register as entry point in ExportLifetimeScope.
+    /// Dependencies are provided by the active VContainer scope.
     /// </summary>
     public class ExportPresenter : IDisposable
     {
