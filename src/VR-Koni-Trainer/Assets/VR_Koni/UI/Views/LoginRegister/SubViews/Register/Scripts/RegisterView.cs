@@ -65,12 +65,15 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
 
         public void ResetViewSelections()
         {
-            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
-            passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, true);
-            usernameTextField.Focus();
+            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, false);
+            passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, false);
         }
 
-        
+        public void FocusUsernameField()
+        {
+            usernameTextField?.schedule.Execute(() => usernameTextField.Focus());
+        }
+
         private void TogglePasswordVisibility()
         {
             passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);
@@ -117,8 +120,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         // Clear all placeholders when switching to other screen.
         public void ClearAll()
         {
-            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
-            passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, true);
+            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, false);
+            passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, false);
             dsgvoToggle.value = false;
             errorLabel.text = string.Empty;
             errorLabel.SetIsVisible(false);

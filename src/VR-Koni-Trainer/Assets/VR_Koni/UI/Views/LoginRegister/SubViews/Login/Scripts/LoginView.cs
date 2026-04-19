@@ -54,8 +54,13 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
 
         public void ResetViewSelections()
         {
-            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
+            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, false);
             errorLabel.SetIsVisible(false);
+        }
+
+        public void FocusUsernameField()
+        {
+            usernameTextField?.schedule.Execute(() => usernameTextField.Focus());
         }
 
         /// <summary>
@@ -86,7 +91,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         {
             usernameTextField.value = string.Empty;
             passwordTextField.value = string.Empty;
-            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, true);
+            passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, false);
             errorLabel.text = string.Empty;
             errorLabel.SetIsVisible(false);
         }

@@ -63,6 +63,7 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
             loginView.ClearAll();
             registerView.RootElement.SetIsVisible(false);
             loginView.RootElement.SetIsVisible(true);
+            loginView.FocusUsernameField();
         }
 
         public void SwitchToRegisterView()
@@ -70,12 +71,16 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
             registerView.ClearAll();
             registerView.RootElement.SetIsVisible(true);
             loginView.RootElement.SetIsVisible(false);
+            registerView.FocusUsernameField();
         }
 
         public void ShowPrivacyPolicy(bool show)
         {
             registerView.RootElement.SetIsVisible(!show);
             dsgvoView.RootElement.SetIsVisible(show);
+
+            if (!show)
+                registerView.FocusUsernameField();
         }
 
         private void QuitButtonClicked()
