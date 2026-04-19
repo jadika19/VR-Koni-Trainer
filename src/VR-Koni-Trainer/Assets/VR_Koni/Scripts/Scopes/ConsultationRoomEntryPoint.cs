@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine.UIElements;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
@@ -138,6 +139,18 @@ namespace VR_Koni.Scopes
             mainMenuScreenManager.Initialize();
             mainMenuScreenManager.RefreshUserDisplay();
             mainMenuScreenManager.SelectInitialView();
+            ApplicationManager.StartIEnumerator(RefreshMainMenuAfterVisualTreeSettles());
+        }
+
+        private IEnumerator RefreshMainMenuAfterVisualTreeSettles()
+        {
+            yield return null;
+
+            if (!mainMenuDoc.gameObject.activeInHierarchy)
+                yield break;
+
+            mainMenuScreenManager.Reinitialize();
+            mainMenuScreenManager.RefreshUserDisplay();
         }
 
         private void ApplyPendingMainMenuTarget()

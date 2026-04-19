@@ -71,8 +71,7 @@ namespace VR_Koni.GUI
                 yield break;
 
             ApplyStyles(uiDocument.rootVisualElement, isPresent);
-            if (panelSettingsChanged)
-                uiManager?.Reinitialize();
+            uiManager?.Reinitialize();
 
             switchCoroutine = null;
         }
