@@ -16,6 +16,7 @@ namespace VR_Koni.UI.Base
         private bool subscribed;
         private bool hasBoundVisualTree;
         private VisualElement pendingAttachRoot;
+        private VisualElement boundRoot;
 
         public bool IsVisualTreeReady => subscribed && IsVisualTreeCurrent();
 
@@ -52,6 +53,8 @@ namespace VR_Koni.UI.Base
         {
             ClearPendingAttach();
             DetachCurrentVisualTree();
+            RootElement = null;
+            boundRoot = null;
         }
 
         private bool BindCurrentVisualTree(bool forceRebind)
@@ -77,6 +80,8 @@ namespace VR_Koni.UI.Base
             }
 
             RootElement = root;
+            boundRoot = root;
+            boundRoot.RegisterCallback<DetachFromPanelEvent>(OnBoundRootDetachedFromPanel);
 
             SetupVisualElements(RootElement);
             SubscribeToEvents();
@@ -100,10 +105,13 @@ namespace VR_Koni.UI.Base
             ClearPendingAttach();
 
             uiDoc ??= GetComponent<UIDocument>();
-            if (!isActiveAndEnabled || !ReferenceEquals(attachedRoot, uiDoc.rootVisualElement))
+            if (!isActiveAndEnabled)
                 return;
 
-            BindCurrentVisualTree(forceRebind: true);
+            if (ReferenceEquals(attachedRoot, uiDoc.rootVisualElement))
+                BindCurrentVisualTree(forceRebind: true);
+            else
+                Reinitialize();
         }
 
         private void ClearPendingAttach()
@@ -120,9 +128,35 @@ namespace VR_Koni.UI.Base
             if (!subscribed)
                 return;
 
+            if (boundRoot != null)
+                boundRoot.UnregisterCallback<DetachFromPanelEvent>(OnBoundRootDetachedFromPanel);
+
             VisualTreeWillDetach?.Invoke();
             UnsubscribeFromEvents();
             subscribed = false;
+            boundRoot = null;
+        }
+
+        private void OnBoundRootDetachedFromPanel(DetachFromPanelEvent _)
+        {
+            VisualElement detachedRoot = RootElement;
+            DetachCurrentVisualTree();
+
+            if (!isActiveAndEnabled)
+                return;
+
+            uiDoc ??= GetComponent<UIDocument>();
+            VisualElement currentRoot = uiDoc.rootVisualElement;
+            if (currentRoot == null)
+            {
+                WaitForAttach(detachedRoot);
+                return;
+            }
+
+            if (ReferenceEquals(currentRoot, detachedRoot))
+                WaitForAttach(currentRoot);
+            else
+                Reinitialize();
         }
 
         private bool IsVisualTreeCurrent()
