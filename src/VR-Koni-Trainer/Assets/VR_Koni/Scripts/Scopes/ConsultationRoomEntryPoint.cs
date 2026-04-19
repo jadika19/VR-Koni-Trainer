@@ -144,13 +144,16 @@ namespace VR_Koni.Scopes
 
         private IEnumerator RefreshMainMenuAfterVisualTreeSettles()
         {
-            yield return null;
+            for (int i = 0; i < 5; i++)
+            {
+                yield return null;
 
-            if (!mainMenuDoc.gameObject.activeInHierarchy)
-                yield break;
+                if (!mainMenuDoc.gameObject.activeInHierarchy)
+                    yield break;
 
-            mainMenuScreenManager.Reinitialize();
-            mainMenuScreenManager.RefreshUserDisplay();
+                mainMenuScreenManager.Reinitialize();
+                mainMenuScreenManager.RefreshUserDisplay();
+            }
         }
 
         private void ApplyPendingMainMenuTarget()

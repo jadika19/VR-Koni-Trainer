@@ -50,7 +50,7 @@ namespace VR_Koni.Services
         {
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
-            pending = target;
+            pending = target ?? MainMenuTarget.Home;
             StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToMainMenu));
         }
 
