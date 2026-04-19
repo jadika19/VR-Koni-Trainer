@@ -26,6 +26,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         private Button togglePasswordVisibilityButton, togglePasswordRepeatVisibilityButton;
 
         private TextField usernameTextField, passwordTextField, passwordRepeatTextField;
+        private RegisterViewModel viewModel;
         public VisualElement RootElement { get; private set; }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -61,6 +62,11 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordRepeatVisibilityButton.clicked -= TogglePasswordRepeatVisibility;
             dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
             if (formNav != null) { RootElement.RemoveManipulator(formNav); formNav = null; }
+            if (viewModel != null)
+            {
+                viewModel.propertyChanged -= OnViewModelChanged;
+                viewModel = null;
+            }
         }
 
         public void ResetViewSelections()
@@ -103,6 +109,10 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         /// </summary>
         public void SetViewModel(RegisterViewModel vm)
         {
+            if (viewModel != null)
+                viewModel.propertyChanged -= OnViewModelChanged;
+
+            viewModel = vm;
             RootElement.dataSource = vm;
             errorLabel.SetBinding("text", new DataBinding
             {
@@ -114,8 +124,14 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
                 dataSourcePath = new PropertyPath(nameof(RegisterViewModel.IsNotLoading)),
                 bindingMode    = BindingMode.ToTarget
             });
-            vm.propertyChanged += (_, _) => errorLabel.SetIsVisible(vm.IsErrorVisible);
+            vm.propertyChanged += OnViewModelChanged;
             errorLabel.SetIsVisible(false);
+        }
+
+        private void OnViewModelChanged(object sender, BindablePropertyChangedEventArgs e)
+        {
+            if (viewModel != null)
+                errorLabel.SetIsVisible(viewModel.IsErrorVisible);
         }
         // Clear all placeholders when switching to other screen.
         public void ClearAll()

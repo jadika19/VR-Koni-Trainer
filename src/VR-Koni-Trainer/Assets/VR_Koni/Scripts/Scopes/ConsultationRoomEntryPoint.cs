@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine.UIElements;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
@@ -26,6 +25,7 @@ namespace VR_Koni.Scopes
         private readonly ISessionService session;
         private readonly INavigationService navigationService;
         private string initializedPatientSelectionForUser;
+        private bool selectInitialMainMenuView;
 
         public ConsultationRoomEntryPoint(
             UIDocument loginDoc,
@@ -58,6 +58,9 @@ namespace VR_Koni.Scopes
         public void Start()
         {
             session.OnLoggedOut += OnLoggedOut;
+            loginScreenManager.VisualTreeWillDetach += UnbindPresenters;
+            loginScreenManager.VisualTreeReady += OnLoginVisualTreeReady;
+            mainMenuScreenManager.VisualTreeReady += OnMainMenuVisualTreeReady;
 
             // Apply system locale if no user is logged in
             if (session.CurrentUser == null)
@@ -75,9 +78,7 @@ namespace VR_Koni.Scopes
         // Dispose first to avoid accumulating duplicate handlers on the LoginView events.
         private void BindPresenters()
         {
-            loginPresenter.Dispose();
-            registerPresenter.Dispose();
-            dsgvoPresenter.Dispose();
+            UnbindPresenters();
 
             loginScreenManager.LoginView.SetViewModel(loginViewModel);
             loginScreenManager.RegisterView.SetViewModel(registerViewModel);
@@ -101,6 +102,10 @@ namespace VR_Koni.Scopes
         public void Dispose()
         {
             session.OnLoggedOut -= OnLoggedOut;
+            loginScreenManager.VisualTreeWillDetach -= UnbindPresenters;
+            loginScreenManager.VisualTreeReady -= OnLoginVisualTreeReady;
+            mainMenuScreenManager.VisualTreeReady -= OnMainMenuVisualTreeReady;
+            UnbindPresenters();
         }
 
         // ── Session event handlers ────────────────────────────────────────────────
@@ -121,24 +126,6 @@ namespace VR_Koni.Scopes
             mainMenuDoc.gameObject.SetActive(false);
 
             loginScreenManager.Initialize();
-            BindPresenters();
-            loginScreenManager.SwitchToLoginView();
-            ApplicationManager.StartIEnumerator(RefreshLoginAfterVisualTreeSettles());
-        }
-
-        private IEnumerator RefreshLoginAfterVisualTreeSettles()
-        {
-            for (int i = 0; i < 5; i++)
-            {
-                yield return null;
-
-                if (!loginDoc.gameObject.activeInHierarchy)
-                    yield break;
-
-                loginScreenManager.Reinitialize();
-                BindPresenters();
-                loginScreenManager.SwitchToLoginView();
-            }
         }
 
         private void ShowMainMenu()
@@ -147,24 +134,38 @@ namespace VR_Koni.Scopes
             mainMenuDoc.gameObject.SetActive(true);
             EnsurePatientSelectionInitialized();
             ApplyPendingMainMenuTarget();
+            selectInitialMainMenuView = true;
             mainMenuScreenManager.Initialize();
-            mainMenuScreenManager.RefreshUserDisplay();
-            mainMenuScreenManager.SelectInitialView();
-            ApplicationManager.StartIEnumerator(RefreshMainMenuAfterVisualTreeSettles());
         }
 
-        private IEnumerator RefreshMainMenuAfterVisualTreeSettles()
+        private void OnLoginVisualTreeReady()
         {
-            for (int i = 0; i < 5; i++)
-            {
-                yield return null;
+            if (!loginDoc.gameObject.activeInHierarchy)
+                return;
 
-                if (!mainMenuDoc.gameObject.activeInHierarchy)
-                    yield break;
+            BindPresenters();
+            loginScreenManager.SwitchToLoginView();
+        }
 
-                mainMenuScreenManager.Reinitialize();
-                mainMenuScreenManager.RefreshUserDisplay();
-            }
+        private void OnMainMenuVisualTreeReady()
+        {
+            if (!mainMenuDoc.gameObject.activeInHierarchy)
+                return;
+
+            mainMenuScreenManager.RefreshUserDisplay();
+
+            if (!selectInitialMainMenuView)
+                return;
+
+            mainMenuScreenManager.SelectInitialView();
+            selectInitialMainMenuView = false;
+        }
+
+        private void UnbindPresenters()
+        {
+            loginPresenter.Dispose();
+            registerPresenter.Dispose();
+            dsgvoPresenter.Dispose();
         }
 
         private void ApplyPendingMainMenuTarget()

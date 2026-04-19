@@ -23,6 +23,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private TextField usernameTextField, passwordTextField;
         private FormNavigationManipulator formNav;
         private Label errorLabel;
+        private LoginViewModel viewModel;
         
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -50,6 +51,11 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         {
             togglePasswordVisibilityButton.clicked -= TogglePasswordVisibility;
             if (formNav != null) { RootElement.RemoveManipulator(formNav); formNav = null; }
+            if (viewModel != null)
+            {
+                viewModel.propertyChanged -= OnViewModelChanged;
+                viewModel = null;
+            }
         }
 
         public void ResetViewSelections()
@@ -69,6 +75,10 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         /// </summary>
         public void SetViewModel(LoginViewModel vm)
         {
+            if (viewModel != null)
+                viewModel.propertyChanged -= OnViewModelChanged;
+
+            viewModel = vm;
             RootElement.dataSource = vm;
             errorLabel.SetBinding("text", new DataBinding
             {
@@ -80,8 +90,14 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
                 dataSourcePath = new PropertyPath(nameof(LoginViewModel.IsNotLoading)),
                 bindingMode    = BindingMode.ToTarget
             });
-            vm.propertyChanged += (_, _) => errorLabel.SetIsVisible(vm.IsErrorVisible);
+            vm.propertyChanged += OnViewModelChanged;
             errorLabel.SetIsVisible(false);
+        }
+
+        private void OnViewModelChanged(object sender, BindablePropertyChangedEventArgs e)
+        {
+            if (viewModel != null)
+                errorLabel.SetIsVisible(viewModel.IsErrorVisible);
         }
 
         private void TogglePasswordVisibility() =>

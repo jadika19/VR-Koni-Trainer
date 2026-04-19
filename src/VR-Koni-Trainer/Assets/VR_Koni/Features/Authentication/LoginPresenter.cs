@@ -76,6 +76,9 @@ namespace VR_Koni.Features.Authentication
             view.OnSubmitRequested     -= OnLoginClicked;
             if (view.RegisterLink != null)
                 view.RegisterLink.UnregisterCallback(onRegisterLinkClicked);
+            view = null;
+            onLoginSuccess = null;
+            onRegisterLinkClicked = null;
         }
     }
 }

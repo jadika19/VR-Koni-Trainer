@@ -15,7 +15,24 @@ namespace VR_Koni.Services
         private readonly ISessionService sessionService;
         private MainMenuTarget? pending;
         private bool pendingLogin;
-        private bool isNavigating;
+        private AppMode currentMode = AppMode.Unknown;
+        private NavigationTransition activeTransition = NavigationTransition.None;
+
+        private enum AppMode
+        {
+            Unknown,
+            Login,
+            MainMenu,
+            Operation
+        }
+
+        private enum NavigationTransition
+        {
+            None,
+            ToLogin,
+            ToMainMenu,
+            ToOperation
+        }
 
         public MainMenuTarget? PendingMainMenuTarget
         {
@@ -51,7 +68,10 @@ namespace VR_Koni.Services
             pending = null;
             pendingLogin = true;
             sessionService.Logout();
-            StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToLogin));
+            StartNavigation(
+                NavigateToConsultationRoom(AppMode.Login),
+                NavigationTransition.ToLogin,
+                nameof(NavigateToLogin));
         }
 
         public void NavigateToMainMenu(MainMenuTarget? target = null)
@@ -60,42 +80,52 @@ namespace VR_Koni.Services
 
             pending = target ?? MainMenuTarget.Home;
             pendingLogin = false;
-            StartNavigation(NavigateToConsultationRoom(), nameof(NavigateToMainMenu));
+            StartNavigation(
+                NavigateToConsultationRoom(AppMode.MainMenu),
+                NavigationTransition.ToMainMenu,
+                nameof(NavigateToMainMenu));
         }
 
         public void NavigateToOperation()
         {
             if (IsNavigationRunning(nameof(NavigateToOperation))) return;
 
-            StartNavigation(NavigateToOperationRoutine(), nameof(NavigateToOperation));
+            StartNavigation(
+                NavigateToOperationRoutine(),
+                NavigationTransition.ToOperation,
+                nameof(NavigateToOperation));
         }
 
         private bool IsNavigationRunning(string operationName)
         {
-            if (isNavigating)
+            if (activeTransition != NavigationTransition.None)
             {
-                Debug.LogWarning($"[ApplicationNavigationService] Ignoring {operationName}; navigation is already running.");
+                Debug.LogWarning(
+                    $"[ApplicationNavigationService] Ignoring {operationName}; {activeTransition} is already running from {currentMode}.");
                 return true;
             }
 
             return false;
         }
 
-        private void StartNavigation(IEnumerator routine, string operationName)
+        private void StartNavigation(
+            IEnumerator routine,
+            NavigationTransition transition,
+            string operationName)
         {
             try
             {
-                isNavigating = true;
+                activeTransition = transition;
                 ApplicationManager.StartIEnumerator(routine);
             }
             catch (Exception e)
             {
-                isNavigating = false;
+                activeTransition = NavigationTransition.None;
                 Debug.LogError($"[ApplicationNavigationService] {operationName} failed to start: {e.Message}");
             }
         }
 
-        private IEnumerator NavigateToConsultationRoom()
+        private IEnumerator NavigateToConsultationRoom(AppMode targetMode)
         {
             try
             {
@@ -111,10 +141,12 @@ namespace VR_Koni.Services
                     using (LifetimeScope.EnqueueParent(rootScope))
                         yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
                 }
+
+                currentMode = targetMode;
             }
             finally
             {
-                isNavigating = false;
+                activeTransition = NavigationTransition.None;
             }
         }
 
@@ -160,10 +192,12 @@ namespace VR_Koni.Services
                     yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
                     yield return SceneHelper.LoadScene("VR_OperationRoom");
                 }
+
+                currentMode = AppMode.Operation;
             }
             finally
             {
-                isNavigating = false;
+                activeTransition = NavigationTransition.None;
             }
         }
     }

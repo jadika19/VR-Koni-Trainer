@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Base;
@@ -12,8 +11,7 @@ namespace VR_Koni.GUI
         [SerializeField] private PanelSettings worldSpacePanelSettings;
         private UIDocument uiDocument;
         private UIManager uiManager;
-        private int switchVersion;
-        private Coroutine switchCoroutine;
+        private bool? pendingPresenceStyle;
 
         private void Awake()
         {
@@ -27,23 +25,22 @@ namespace VR_Koni.GUI
         private void OnEnable()
         {
             PresenceManager.OnPresenceChanged += OnPresenceChanged;
+            if (uiManager != null)
+                uiManager.VisualTreeReady += OnVisualTreeReady;
+
             StartPanelSwitch(PresenceManager.Instance.IsUserPresent);
         }
 
         private void OnDisable()
         {
             PresenceManager.OnPresenceChanged -= OnPresenceChanged;
-            switchVersion++;
-            if (switchCoroutine != null)
-            {
-                StopCoroutine(switchCoroutine);
-                switchCoroutine = null;
-            }
+            if (uiManager != null)
+                uiManager.VisualTreeReady -= OnVisualTreeReady;
+            pendingPresenceStyle = null;
         }
 
-        // Fired from PresenceManager.Update — panel is already alive, but panelSettings change
-        // causes UIDocument to rebuild the visual tree. Use a coroutine so we wait one frame
-        // for the new rootVisualElement to be ready, then re-init UIManager.
+        // Fired from PresenceManager.Update. UIManager owns the visual-tree readiness check,
+        // so panel switching does not need frame-delay based rebinding.
         private void OnPresenceChanged(bool isPresent)
         {
             StartPanelSwitch(isPresent);
@@ -51,29 +48,31 @@ namespace VR_Koni.GUI
 
         private void StartPanelSwitch(bool isPresent)
         {
-            if (switchCoroutine != null)
-                StopCoroutine(switchCoroutine);
-
-            switchCoroutine = StartCoroutine(SwitchDeferred(isPresent));
-        }
-
-        private IEnumerator SwitchDeferred(bool isPresent)
-        {
-            int version = ++switchVersion;
             PanelSettings targetSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
-            bool panelSettingsChanged = uiDocument.panelSettings != targetSettings;
-            if (panelSettingsChanged)
+            pendingPresenceStyle = isPresent;
+
+            if (targetSettings != null && uiDocument.panelSettings != targetSettings)
                 uiDocument.panelSettings = targetSettings;
 
-            yield return null; // wait for UIDocument to rebuild its visual tree
-
-            if (version != switchVersion || !isActiveAndEnabled)
-                yield break;
-
-            ApplyStyles(uiDocument.rootVisualElement, isPresent);
             uiManager?.Reinitialize();
+            ApplyPendingStyles();
+        }
 
-            switchCoroutine = null;
+        private void OnVisualTreeReady()
+        {
+            ApplyPendingStyles();
+        }
+
+        private void ApplyPendingStyles()
+        {
+            if (!pendingPresenceStyle.HasValue)
+                return;
+
+            VisualElement root = uiDocument.rootVisualElement;
+            if (root?.panel == null)
+                return;
+
+            ApplyStyles(root, pendingPresenceStyle.Value);
         }
 
         private static void ApplyStyles(VisualElement root, bool isPresent)

@@ -20,6 +20,8 @@ namespace VR_Koni.Features.Authentication
         {
             if (view?.GoBackLabel != null)
                 view.GoBackLabel.UnregisterCallback(onGoBackClicked);
+            view = null;
+            onGoBackClicked = null;
         }
     }
 }

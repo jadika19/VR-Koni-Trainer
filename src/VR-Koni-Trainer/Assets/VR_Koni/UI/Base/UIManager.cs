@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -7,10 +8,16 @@ namespace VR_Koni.UI.Base
     public abstract class UIManager : MonoBehaviour, IUIView
     {
         public VisualElement RootElement { get; private set; }
+        public event Action VisualTreeWillDetach;
+        public event Action VisualTreeReady;
 
         private UIDocument uiDoc;
         private bool initialized;
         private bool subscribed;
+        private bool hasBoundVisualTree;
+        private VisualElement pendingAttachRoot;
+
+        public bool IsVisualTreeReady => subscribed && IsVisualTreeCurrent();
 
         /// <summary>
         /// Override when dependencies must be injected before SetupVisualElements() runs.
@@ -30,10 +37,7 @@ namespace VR_Koni.UI.Base
             if (!isActiveAndEnabled)
                 return;
 
-            if (subscribed && IsVisualTreeCurrent())
-                Reinitialize();
-            else
-                InitializeVisualTree();
+            BindCurrentVisualTree(forceRebind: false);
         }
 
         private void OnEnable()
@@ -41,36 +45,84 @@ namespace VR_Koni.UI.Base
             if (RequiresExplicitInitialize && !initialized)
                 return;
 
-            InitializeVisualTree();
+            BindCurrentVisualTree(forceRebind: false);
         }
 
         private void OnDisable()
         {
-            if (!subscribed) return;
-
-            UnsubscribeFromEvents();
-            subscribed = false;
+            ClearPendingAttach();
+            DetachCurrentVisualTree();
         }
 
-        private bool InitializeVisualTree()
+        private bool BindCurrentVisualTree(bool forceRebind)
         {
             uiDoc ??= GetComponent<UIDocument>();
-            if (subscribed && IsVisualTreeCurrent())
-                return true;
 
-            if (subscribed)
+            if (!forceRebind && subscribed && IsVisualTreeCurrent())
             {
-                UnsubscribeFromEvents();
-                subscribed = false;
+                NotifyVisualTreeReady(replayState: false);
+                return true;
             }
 
-            RootElement = uiDoc.rootVisualElement;
-            if (RootElement == null) return false;
+            DetachCurrentVisualTree();
+
+            VisualElement root = uiDoc.rootVisualElement;
+            if (root == null)
+                return false;
+
+            if (root.panel == null)
+            {
+                WaitForAttach(root);
+                return false;
+            }
+
+            RootElement = root;
 
             SetupVisualElements(RootElement);
             SubscribeToEvents();
             subscribed = true;
+            bool replayState = hasBoundVisualTree;
+            hasBoundVisualTree = true;
+            NotifyVisualTreeReady(replayState);
             return true;
+        }
+
+        private void WaitForAttach(VisualElement root)
+        {
+            ClearPendingAttach();
+            pendingAttachRoot = root;
+            pendingAttachRoot.RegisterCallback<AttachToPanelEvent>(OnRootAttachedToPanel);
+        }
+
+        private void OnRootAttachedToPanel(AttachToPanelEvent _)
+        {
+            VisualElement attachedRoot = pendingAttachRoot;
+            ClearPendingAttach();
+
+            uiDoc ??= GetComponent<UIDocument>();
+            if (!isActiveAndEnabled || !ReferenceEquals(attachedRoot, uiDoc.rootVisualElement))
+                return;
+
+            BindCurrentVisualTree(forceRebind: true);
+        }
+
+        private void ClearPendingAttach()
+        {
+            if (pendingAttachRoot == null)
+                return;
+
+            pendingAttachRoot.UnregisterCallback<AttachToPanelEvent>(OnRootAttachedToPanel);
+            pendingAttachRoot = null;
+        }
+
+        private void DetachCurrentVisualTree()
+        {
+            if (!subscribed)
+                return;
+
+            VisualTreeWillDetach?.Invoke();
+            UnsubscribeFromEvents();
+            subscribed = false;
         }
 
         private bool IsVisualTreeCurrent()
@@ -82,27 +134,29 @@ namespace VR_Koni.UI.Base
         }
 
         /// <summary>
-        /// Called by UIPanelSettingsSwitcher after a panelSettings change causes UIDocument
-        /// to rebuild its visual tree. Re-queries all elements and re-subscribes to events.
+        /// Re-queries all elements, re-subscribes to events, and replays view state for
+        /// the current UIDocument tree. If the tree is not attached to a panel yet, binding
+        /// resumes from AttachToPanelEvent instead of a frame delay.
         /// </summary>
         public void Reinitialize()
         {
             if (RequiresExplicitInitialize && !initialized) return;
             if (!isActiveAndEnabled) return;
 
-            if (subscribed)
-            {
-                UnsubscribeFromEvents();
-                subscribed = false;
-            }
+            BindCurrentVisualTree(forceRebind: true);
+        }
 
-            if (InitializeVisualTree())
+        private void NotifyVisualTreeReady(bool replayState)
+        {
+            if (replayState)
                 OnReinitialized();
+
+            VisualTreeReady?.Invoke();
         }
 
         /// <summary>
-        /// Called after Reinitialize() completes. Override to restore view state
-        /// (e.g. re-show the active sub-view) after a panel rebuild.
+        /// Called after each successful visual-tree bind. Override to restore view state
+        /// (e.g. re-show the active sub-view) after activation or panel rebuild.
         /// </summary>
         protected virtual void OnReinitialized() { }
 

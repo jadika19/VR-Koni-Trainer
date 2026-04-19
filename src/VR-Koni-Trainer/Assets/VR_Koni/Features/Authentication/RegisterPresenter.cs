@@ -131,6 +131,10 @@ namespace VR_Koni.Features.Authentication
                 view.ShowPrivacyPolicyLink.UnregisterCallback(onShowDsgvoClicked);
             if (view.LinkToLoginLabel != null)
                 view.LinkToLoginLabel.UnregisterCallback(onGoToLoginClicked);
+            view = null;
+            onRegisterSuccess = null;
+            onShowDsgvoClicked = null;
+            onGoToLoginClicked = null;
         }
 
         private static string ToSHA256(string s)
