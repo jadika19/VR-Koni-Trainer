@@ -154,7 +154,9 @@ namespace VR_Koni.Services
             if (ShouldKeepXrRunningInConsultationRoom())
                 return;
 
+            Debug.Log("[ApplicationNavigationService] Stopping and deinitializing XR for ConsultationRoom.");
             xr.StopSubsystems();
+            xr.DeinitializeLoader();
         }
 
         private static bool ShouldKeepXrRunningInConsultationRoom()
@@ -171,7 +173,7 @@ namespace VR_Koni.Services
                     Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
                 }
 
-                yield return EnsureXrLoaderInitialized();
+                yield return StartXrForOperation();
 
                 using (LifetimeScope.EnqueueParent(rootScope))
                 {
@@ -179,7 +181,6 @@ namespace VR_Koni.Services
                     yield return SceneHelper.LoadScene("VR_OperationRoom");
                 }
 
-                StartXrSubsystems();
                 currentMode = AppMode.Operation;
             }
             finally
@@ -188,7 +189,7 @@ namespace VR_Koni.Services
             }
         }
 
-        private static IEnumerator EnsureXrLoaderInitialized()
+        private static IEnumerator StartXrForOperation()
         {
             var xr = XRGeneralSettings.Instance?.Manager;
             if (xr == null)
@@ -206,21 +207,11 @@ namespace VR_Koni.Services
             {
                 Debug.Log("[ApplicationNavigationService] XR loader already initialized; skipping InitializeLoader.");
             }
-        }
-
-        private static void StartXrSubsystems()
-        {
-            var xr = XRGeneralSettings.Instance?.Manager;
-            if (xr == null)
-            {
-                Debug.LogWarning("[ApplicationNavigationService] XR manager is not available; continuing without XR subsystems.");
-                return;
-            }
 
             if (xr.activeLoader == null)
             {
                 Debug.LogWarning("[ApplicationNavigationService] XR loader is not available; continuing without XR subsystems.");
-                return;
+                yield break;
             }
 
             Debug.Log("[ApplicationNavigationService] Starting XR subsystems.");

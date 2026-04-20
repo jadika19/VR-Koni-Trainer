@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.XR.Management;
 using VR_Koni.GUI;
 using VR_Koni.UI.Components.Dialog;
 using static VR_Koni.UI.Base.LocalizationHelper;
@@ -26,7 +27,31 @@ namespace VR_Koni
             DontDestroyOnLoad(gameObject);
         }
 
+        private void OnApplicationQuit()
+        {
+            ShutdownXr();
+        }
+
+        private void OnDestroy()
+        {
+            if (instance != this)
+                return;
+
+            ShutdownXr();
+            instance = null;
+        }
+
         public static void StartIEnumerator(IEnumerator coroutine) => instance.StartCoroutine(coroutine);
+
+        private static void ShutdownXr()
+        {
+            var xr = XRGeneralSettings.Instance?.Manager;
+            if (xr == null || !xr.isInitializationComplete)
+                return;
+
+            xr.StopSubsystems();
+            xr.DeinitializeLoader();
+        }
 
         public static void AskToQuit(VisualElement rootElement)
         {
