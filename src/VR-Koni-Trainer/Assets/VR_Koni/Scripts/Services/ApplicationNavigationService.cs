@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
@@ -129,7 +131,7 @@ namespace VR_Koni.Services
         {
             try
             {
-                StopXrForConsultationRoomIfNeeded();
+                yield return PrepareXrForConsultationRoom();
 
                 if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
                 {
@@ -145,14 +147,17 @@ namespace VR_Koni.Services
             }
         }
 
-        private static void StopXrForConsultationRoomIfNeeded()
+        private static IEnumerator PrepareXrForConsultationRoom()
         {
             var xr = XRGeneralSettings.Instance?.Manager;
             if (xr == null || !xr.isInitializationComplete)
-                return;
+                yield break;
 
             if (ShouldKeepXrRunningInConsultationRoom())
-                return;
+                yield break;
+
+            ShowPcHeadsetFallbackFrame();
+            yield return new WaitForEndOfFrame();
 
             Debug.Log("[ApplicationNavigationService] Stopping and deinitializing XR for ConsultationRoom.");
             xr.StopSubsystems();
@@ -162,6 +167,66 @@ namespace VR_Koni.Services
         private static bool ShouldKeepXrRunningInConsultationRoom()
         {
             return Application.platform == RuntimePlatform.Android;
+        }
+
+        private static void ShowPcHeadsetFallbackFrame()
+        {
+            Camera camera = Camera.main ?? UnityEngine.Object.FindObjectOfType<Camera>();
+            if (camera == null)
+            {
+                Debug.LogWarning("[ApplicationNavigationService] Cannot show PC headset fallback: no camera found.");
+                return;
+            }
+
+            GameObject existing = GameObject.Find("PCHeadsetFallbackFrame");
+            if (existing != null)
+                UnityEngine.Object.Destroy(existing);
+
+            GameObject root = new("PCHeadsetFallbackFrame");
+            root.transform.position = camera.transform.position + camera.transform.forward * 2.0f;
+            root.transform.rotation = Quaternion.LookRotation(camera.transform.position - root.transform.position, camera.transform.up);
+            int uiLayer = LayerMask.NameToLayer("UI");
+            root.layer = uiLayer >= 0 ? uiLayer : 0;
+
+            Canvas canvas = root.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.worldCamera = camera;
+            canvas.sortingOrder = 1000;
+
+            CanvasScaler scaler = root.AddComponent<CanvasScaler>();
+            scaler.dynamicPixelsPerUnit = 10;
+
+            RectTransform canvasRect = root.GetComponent<RectTransform>();
+            canvasRect.sizeDelta = new Vector2(1600, 900);
+            canvasRect.localScale = Vector3.one * 0.0015f;
+
+            GameObject background = new("Background");
+            background.layer = root.layer;
+            background.transform.SetParent(root.transform, false);
+            RectTransform backgroundRect = background.AddComponent<RectTransform>();
+            backgroundRect.anchorMin = Vector2.zero;
+            backgroundRect.anchorMax = Vector2.one;
+            backgroundRect.offsetMin = Vector2.zero;
+            backgroundRect.offsetMax = Vector2.zero;
+
+            Image image = background.AddComponent<Image>();
+            image.color = new Color(0.02f, 0.03f, 0.04f, 1.0f);
+
+            GameObject textObject = new("Message");
+            textObject.layer = root.layer;
+            textObject.transform.SetParent(root.transform, false);
+            RectTransform textRect = textObject.AddComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(80, 80);
+            textRect.offsetMax = new Vector2(-80, -80);
+
+            TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
+            text.text = "Bitte nehmen Sie das Headset ab\n\nDie Anwendung wird auf dem PC-Bildschirm gezeigt";
+            text.color = Color.white;
+            text.fontSize = 64;
+            text.alignment = TextAlignmentOptions.Center;
+            text.enableWordWrapping = true;
         }
 
         private IEnumerator NavigateToOperationRoutine()
@@ -178,10 +243,10 @@ namespace VR_Koni.Services
                 using (LifetimeScope.EnqueueParent(rootScope))
                 {
                     yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
+                    StartXrSubsystems();
                     yield return SceneHelper.LoadScene("VR_OperationRoom");
                 }
 
-                StartXrSubsystems();
                 currentMode = AppMode.Operation;
             }
             finally

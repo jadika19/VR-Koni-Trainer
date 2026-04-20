@@ -393,9 +393,10 @@ On PC with a Valve Index, ConsultationRoom and OperationRoom are intentionally s
 
 - ConsultationRoom runs with XR subsystems stopped.
 - Login and MainMenu use screen-space 2D UI.
-- Starting an operation initializes the XR loader if needed, loads the fresh VR scenes, then starts XR subsystems so XR input binds to the current scene objects.
+- Starting an operation initializes the XR loader if needed, loads `VR_MainScene`, starts XR subsystems, then loads `VR_OperationRoom` so operation UI input binds in the live XR context.
 - Returning to MainMenu stops XR subsystems and deinitializes the XR loader before loading ConsultationRoom again.
-- The Valve headset may show a fallback image or last submitted frame while the user continues on the PC screen. That headset fallback must not drive Login/MainMenu panel mode.
+- Before XR is stopped on return to MainMenu, the app submits a PC fallback message to the headset so SteamVR/OpenXR freezes a deliberate "continue on PC" frame instead of the result screen.
+- The headset fallback must not drive Login/MainMenu panel mode.
 - This keeps desktop login/menu workflows usable without the headset and keeps the operation room fully VR.
 
 ```mermaid
@@ -410,9 +411,9 @@ flowchart TD
     QuestOp --> QuestMenu
 
     PC --> PcMenu["ConsultationRoom<br/>XR stopped<br/>screen-space Login/MainMenu"]
-    PcMenu --> LoadVr["Load fresh VR scenes"]
-    LoadVr --> StartXR["Start XR subsystems"]
-    StartXR --> PcOp["OperationRoom<br/>VR active"]
+    PcMenu --> LoadRig["Load VR_MainScene"]
+    LoadRig --> StartXR["Start XR subsystems"]
+    StartXR --> PcOp["Load VR_OperationRoom<br/>VR active"]
     PcOp --> StopXR["Stop XR subsystems<br/>Deinitialize loader"]
     StopXR --> PcMenu
 ```

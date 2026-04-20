@@ -3424,8 +3424,9 @@ In `RestartOperation()`:
 > PC main-menu UI. Entering the operation room then starts XR again for the VR scenes.
 > Therefore the Phase 3e/4 replacement for `ApplicationManager.SwitchToVROperation()` and
 > `SwitchToLoginRegister()` / `SwitchToMainMenu()` must preserve the XR loader transition:
-> - `NavigateToOperation()` (or a dedicated XR runtime service it calls) must initialize the XR loader if needed, load fresh `VR_MainScene` / `VR_OperationRoom`, then start subsystems so XR input binds to the current scene objects.
+> - `NavigateToOperation()` (or a dedicated XR runtime service it calls) must initialize the XR loader if needed, load fresh `VR_MainScene`, start XR subsystems, then load `VR_OperationRoom` so operation UI input binds in the live XR context.
 > - `NavigateToLogin()` / `NavigateToMainMenu()` must stop XR subsystems and deinitialize the loader before re-entering `ConsultationRoom` on PC/Valve; keeping the loader initialized left the Valve/OpenXR runtime in a bad state during testing.
+> - Before stopping XR on PC/Valve, submit a headset fallback frame ("continue on the PC screen") so the runtime freezes an intentional message instead of the result screen. The `WaitForEndOfFrame` used for this is an explicit render handoff, not a UI-readiness timing workaround.
 >
 > Do **not** replace the `ApplicationManager` calls with plain scene loads only. That would
 > break the PC/Valve flow, leave stale operation-room state around, or let ConsultationRoom
