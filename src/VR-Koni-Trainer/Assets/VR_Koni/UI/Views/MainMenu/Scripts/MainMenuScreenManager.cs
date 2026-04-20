@@ -415,10 +415,23 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 }
 
                 OnboardingProgress.SetPendingLaunchProgress(launchProgress);
-                navigationService.NavigateToOperation();
+                navigationService.NavigateToOperation(
+                    GetOperationNavigationContext(onboardingProgress, launchProgress));
             });
             
             RootElement.Add(dialog.Build());  
+        }
+
+        private static NavigationContext GetOperationNavigationContext(
+            int persistedProgress,
+            int launchProgress)
+        {
+            if (launchProgress == OnboardingProgress.Completed)
+                return NavigationContext.MainMenuStartOperation;
+
+            return persistedProgress >= OnboardingProgress.ResumeOffset
+                ? NavigationContext.MainMenuContinueOnboarding
+                : NavigationContext.MainMenuStartOperationWithOnboarding;
         }
 
         private void Logout()

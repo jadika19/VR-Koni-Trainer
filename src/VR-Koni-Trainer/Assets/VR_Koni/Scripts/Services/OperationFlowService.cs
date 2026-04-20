@@ -23,7 +23,7 @@ namespace VR_Koni.Services
             Debug.Log($"[OperationFlowService] Repeat operation requested. Context: {context}.");
             PrepareForOperationExit(context);
             gameManager.RestartOperation();
-            navigationService.NavigateToOperation();
+            navigationService.NavigateToOperation(ToNavigationContext(context));
         }
 
         public void LeaveToMainMenu(
@@ -32,14 +32,14 @@ namespace VR_Koni.Services
         {
             Debug.Log($"[OperationFlowService] Leave operation room to MainMenu/{target} requested. Context: {context}.");
             PrepareForOperationExit(context);
-            navigationService.NavigateToMainMenu(target);
+            navigationService.NavigateToMainMenu(target, ToNavigationContext(context));
         }
 
         public void LeaveToLogin(OperationFlowContext context = OperationFlowContext.Unknown)
         {
             Debug.Log($"[OperationFlowService] Leave operation room to Login requested. Context: {context}.");
             PrepareForOperationExit(context);
-            navigationService.NavigateToLogin();
+            navigationService.NavigateToLogin(ToNavigationContext(context));
         }
 
         private void PrepareForOperationExit(OperationFlowContext context)
@@ -54,6 +54,19 @@ namespace VR_Koni.Services
 
             foreach (OnBoardingManager onBoardingManager in Object.FindObjectsOfType<OnBoardingManager>(true))
                 onBoardingManager.PrepareForOperationExit();
+        }
+
+        private static NavigationContext ToNavigationContext(OperationFlowContext context)
+        {
+            return context switch
+            {
+                OperationFlowContext.ResultScreenRepeat => NavigationContext.RepeatOperation,
+                OperationFlowContext.ResultScreenBackToMainMenu => NavigationContext.ResultScreenBackToMainMenu,
+                OperationFlowContext.RadialMenuHome => NavigationContext.RadialMenuHome,
+                OperationFlowContext.RadialMenuLogout => NavigationContext.RadialMenuLogout,
+                OperationFlowContext.OnboardingSkip => NavigationContext.MainMenuStartOperation,
+                _ => NavigationContext.Unknown
+            };
         }
     }
 }

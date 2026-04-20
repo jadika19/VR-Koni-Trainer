@@ -19,6 +19,7 @@ namespace VR_Koni.Services
         private bool pendingLogin;
         private AppMode currentMode = AppMode.Unknown;
         private NavigationTransition activeTransition = NavigationTransition.None;
+        private NavigationContext activeContext = NavigationContext.Unknown;
 
         private enum AppMode
         {
@@ -63,7 +64,7 @@ namespace VR_Koni.Services
             return value;
         }
 
-        public void NavigateToLogin()
+        public void NavigateToLogin(NavigationContext context = NavigationContext.Unknown)
         {
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
 
@@ -71,30 +72,35 @@ namespace VR_Koni.Services
             pendingLogin = true;
             sessionService.Logout();
             StartNavigation(
-                NavigateToConsultationRoom(AppMode.Login),
+                NavigateToConsultationRoom(AppMode.Login, context),
                 NavigationTransition.ToLogin,
+                context,
                 nameof(NavigateToLogin));
         }
 
-        public void NavigateToMainMenu(MainMenuTarget target)
+        public void NavigateToMainMenu(
+            MainMenuTarget target,
+            NavigationContext context = NavigationContext.Unknown)
         {
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
             pending = target;
             pendingLogin = false;
             StartNavigation(
-                NavigateToConsultationRoom(AppMode.MainMenu),
+                NavigateToConsultationRoom(AppMode.MainMenu, context),
                 NavigationTransition.ToMainMenu,
+                context,
                 nameof(NavigateToMainMenu));
         }
 
-        public void NavigateToOperation()
+        public void NavigateToOperation(NavigationContext context = NavigationContext.Unknown)
         {
             if (IsNavigationRunning(nameof(NavigateToOperation))) return;
 
             StartNavigation(
-                NavigateToOperationRoutine(),
+                NavigateToOperationRoutine(context),
                 NavigationTransition.ToOperation,
+                context,
                 nameof(NavigateToOperation));
         }
 
@@ -103,7 +109,7 @@ namespace VR_Koni.Services
             if (activeTransition != NavigationTransition.None)
             {
                 Debug.LogWarning(
-                    $"[ApplicationNavigationService] Ignoring {operationName}; {activeTransition} is already running from {currentMode}.");
+                    $"[ApplicationNavigationService] Ignoring {operationName}; {activeTransition} ({activeContext}) is already running from {currentMode}.");
                 return true;
             }
 
@@ -113,24 +119,33 @@ namespace VR_Koni.Services
         private void StartNavigation(
             IEnumerator routine,
             NavigationTransition transition,
+            NavigationContext context,
             string operationName)
         {
             try
             {
                 activeTransition = transition;
+                activeContext = context;
+                Debug.Log(
+                    $"[ApplicationNavigationService] Starting {transition} from {currentMode}. Context: {context}.");
                 ApplicationManager.StartIEnumerator(routine);
             }
             catch (Exception e)
             {
                 activeTransition = NavigationTransition.None;
+                activeContext = NavigationContext.Unknown;
                 Debug.LogError($"[ApplicationNavigationService] {operationName} failed to start: {e.Message}");
             }
         }
 
-        private IEnumerator NavigateToConsultationRoom(AppMode targetMode)
+        private IEnumerator NavigateToConsultationRoom(
+            AppMode targetMode,
+            NavigationContext context)
         {
             try
             {
+                Debug.Log(
+                    $"[ApplicationNavigationService] Loading ConsultationRoom for {targetMode}. Context: {context}.");
                 yield return PrepareXrForConsultationRoom();
 
                 if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
@@ -140,10 +155,13 @@ namespace VR_Koni.Services
                 }
 
                 currentMode = targetMode;
+                Debug.Log(
+                    $"[ApplicationNavigationService] Navigation complete. Current mode: {currentMode}. Context: {context}.");
             }
             finally
             {
                 activeTransition = NavigationTransition.None;
+                activeContext = NavigationContext.Unknown;
             }
         }
 
@@ -229,10 +247,12 @@ namespace VR_Koni.Services
             text.enableWordWrapping = true;
         }
 
-        private IEnumerator NavigateToOperationRoutine()
+        private IEnumerator NavigateToOperationRoutine(NavigationContext context)
         {
             try
             {
+                Debug.Log(
+                    $"[ApplicationNavigationService] Loading operation scenes. Context: {context}.");
                 if (patientSelectionService.SelectedPatient == null)
                 {
                     Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
@@ -248,10 +268,13 @@ namespace VR_Koni.Services
                 }
 
                 currentMode = AppMode.Operation;
+                Debug.Log(
+                    $"[ApplicationNavigationService] Navigation complete. Current mode: {currentMode}. Context: {context}.");
             }
             finally
             {
                 activeTransition = NavigationTransition.None;
+                activeContext = NavigationContext.Unknown;
             }
         }
 

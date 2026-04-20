@@ -4962,11 +4962,14 @@ Current Phase 5.3 implementation checkpoint:
 - Added `OperationFlowContext` so logs and future Play Mode tests can distinguish result-screen repeat, result-screen back-to-main-menu, radial-menu home, radial-menu logout, and onboarding skip.
 - Debug surgery currently drives the operation to a normal result state and does not own a separate exit/repeat action. Its result-screen exits therefore already go through `IOperationFlowService`.
 - Important VContainer lesson: do not constructor-inject scene cleanup targets into `OperationFlowService` if those targets also depend on `IOperationFlowService`. That creates circular resolution and breaks unrelated operation-room injection. Until cleanup targets are extracted behind independent interfaces, the flow service should keep constructor dependencies stable (`GameManager`, `INavigationService`) and discover scene cleanup targets at exit time.
+- Added `NavigationContext` to `INavigationService`. Navigation logs now show whether an operation load came from normal Start VR, Start VR with onboarding, continue onboarding, repeat operation, result-screen back, radial-menu home, or radial-menu logout.
+- MainMenu now passes an explicit operation-start context based on the persisted and launch onboarding progress. `OperationFlowService` maps its operation-exit context into the navigation context when it calls `INavigationService`.
 
 Still missing before Phase 5.3 is complete:
 
 - Decide whether future debug-start behavior should be represented as an operation-start context in `INavigationService` / the future navigation state machine.
 - If more operation-exit resources are found, add them to the explicit `OperationFlowService` cleanup path instead of relying on `OnDestroy()` timing.
+- After the next Unity test pass, decide whether Phase 5.3 is sufficient or whether `INavigationService` should grow a real `NavigationRequest` object instead of separate method parameters.
 
 ### 5.4 Separate operation flow from onboarding flow
 
