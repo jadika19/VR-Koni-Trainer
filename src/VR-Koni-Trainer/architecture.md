@@ -399,6 +399,34 @@ On PC with a Valve Index, ConsultationRoom and OperationRoom are intentionally s
 - The headset fallback must not drive Login/MainMenu panel mode.
 - This keeps desktop login/menu workflows usable without the headset and keeps the operation room fully VR.
 
+#### Headset Fallback Frame
+
+On PC + Valve Index, returning from the operation room to the 2D main menu should not leave the headset frozen on the result screen. Before XR is stopped, navigation submits a deliberate fallback frame to the headset:
+
+```text
+Bitte nehmen Sie das Headset ab
+
+Die Anwendung wird auf dem PC-Bildschirm gezeigt
+```
+
+Lifecycle:
+
+1. Operation exit starts from result screen, radial menu, onboarding, or debug flow.
+2. Navigation creates or activates the headset fallback while XR is still running.
+3. Navigation waits for the end of the current render frame so the fallback can be submitted to the headset.
+4. Navigation stops XR subsystems and deinitializes the XR loader.
+5. Navigation loads or shows `ConsultationRoom` in screen-space PC mode.
+
+The `WaitForEndOfFrame()` in this path is allowed because it is a render handoff: "submit this fallback frame before stopping XR." It must not be copied as a general UI readiness pattern. UI readiness must still be represented by explicit lifecycle signals such as `VisualTreeReady`.
+
+Rules:
+
+- The fallback is PC/Valve only. Quest keeps world-space UI active.
+- The fallback must not activate, rebuild, or bind `ConsultationRoom`.
+- The fallback must not use `PresenceManager` to choose Login/MainMenu panel mode.
+- The fallback must be visually simple and independent from operation result state.
+- Long term, the generated fallback frame can be replaced by `VRHeadsetUIFallbackCanvas.prefab` or a dedicated `PCHeadsetFallback` scene.
+
 ```mermaid
 flowchart TD
     Start["App start"] --> Detect["Platform / XR context"]
