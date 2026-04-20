@@ -1,5 +1,7 @@
+using System;
 using VContainer;
 using VContainer.Unity;
+using UnityEngine;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 #if UNITY_EDITOR
@@ -17,6 +19,8 @@ namespace VR_Koni
 {
     public class RootLifetimeScope : LifetimeScope
     {
+        [SerializeField] private ApplicationManager applicationManager;
+
         // TODO: Replace with a dedicated persistent Bootstrap scene that is never unloaded,
         //       so RootLifetimeScope lives there once and ConsultationRoom / VR scenes
         //       load additively. Until then, this guard prevents a duplicate scope (and a
@@ -59,7 +63,7 @@ namespace VR_Koni
             });
 
             // ── Phase 2: Services (Singleton) ────────────────────────────────────
-            builder.RegisterComponentInHierarchy<ApplicationManager>();
+            builder.RegisterComponent(ResolveApplicationManager());
             builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
             builder.Register<INavigationService, ApplicationNavigationService>(Lifetime.Singleton);
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
@@ -68,6 +72,28 @@ namespace VR_Koni
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif
+        }
+
+        private ApplicationManager ResolveApplicationManager()
+        {
+            applicationManager ??= GetComponent<ApplicationManager>();
+            applicationManager ??= GetComponentInChildren<ApplicationManager>(true);
+            if (applicationManager != null)
+                return applicationManager;
+
+            ApplicationManager[] managers = UnityEngine.Object.FindObjectsByType<ApplicationManager>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None);
+
+            if (managers.Length == 1)
+            {
+                applicationManager = managers[0];
+                return applicationManager;
+            }
+
+            throw new InvalidOperationException(
+                $"RootLifetimeScope requires exactly one ApplicationManager. Found {managers.Length}. " +
+                "Assign the ApplicationManager field on RootLifetimeScope or keep ApplicationManager on the same GameObject or a child.");
         }
     }
 }

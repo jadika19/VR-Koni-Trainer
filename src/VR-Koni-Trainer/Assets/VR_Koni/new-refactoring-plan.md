@@ -5046,7 +5046,7 @@ Status: implemented, Unity runtime verification pending.
 - No production callers remain for `DataManager.Instance`.
 - Removed static onboarding pending launch state. Pending launch progress now lives on the root-scoped `OnboardingFlowService` instance.
 - Removed production static calls to `ApplicationManager.StartIEnumerator(...)` and `ApplicationManager.AskToQuit(...)`. `ApplicationNavigationService`, `LoginRegisterScreenManager`, and `MainMenuScreenManager` now receive the root `ApplicationManager` through VContainer and call instance methods.
-- `RootLifetimeScope` registers `ApplicationManager` as a root component dependency.
+- `RootLifetimeScope` registers `ApplicationManager` as a root component dependency by concrete instance, not with `RegisterComponentInHierarchy<ApplicationManager>()`. The root scope currently moves to `DontDestroyOnLoad`, and VContainer's hierarchy lookup can otherwise search the wrong scene hierarchy during startup.
 
 Temporary exception:
 
