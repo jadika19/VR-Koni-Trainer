@@ -76,6 +76,7 @@ codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
 | Phase 5 — Lifecycle stabilization | ⏳ Pending | | Deterministic scene/UI/XR/onboarding lifecycle; blocked on Phase 4 complete |
 | Phase 6 — Folder structure alignment | ⏳ Pending | | Mechanical file moves before asmdefs |
 | Phase 7 — Assembly definitions | ⏳ Pending | | Blocked on Phase 6 complete |
+| Phase 7.5 — Bootstrap scene | ⏳ Pending | | Move RootLifetimeScope out of reloadable ConsultationRoom before Phase 8 platform UI work |
 | Phase 8 — Multi-platform UI | ⏳ Pending | | IPlatformService, USS variants, VR/Tablet sizing |
 | Phase 9 — Tests | ⏳ Pending | | Presenter unit tests + lifecycle Play Mode smoke tests |
 
@@ -3417,17 +3418,18 @@ In `RestartOperation()`:
 - Add `INavigationService` to `[Inject] Construct()`
 
 > **XR lifecycle requirement carried forward from MR 438 / current runtime**: the current
-> Windows + Valve Index flow depends on ConsultationRoom running **without** active XR so
-> `PresenceManager` reports "not present" and `UIPanelSettingsSwitcher` keeps Login/MainMenu
-> in screen-space 2D. Entering the operation room then starts XR again before VR scenes load.
+> Windows + Valve Index flow depends on ConsultationRoom running **without** active XR and
+> Login/MainMenu staying in screen-space 2D. Do not use headset presence to decide the
+> ConsultationRoom panel mode on PC/Valve; the headset fallback image is separate from the
+> PC main-menu UI. Entering the operation room then starts XR again for the VR scenes.
 > Therefore the Phase 3e/4 replacement for `ApplicationManager.SwitchToVROperation()` and
 > `SwitchToLoginRegister()` / `SwitchToMainMenu()` must preserve the XR loader transition:
-> - `NavigateToOperation()` (or a dedicated XR runtime service it calls) must initialize the XR loader and start subsystems before loading `VR_MainScene` / `VR_OperationRoom`
-> - `NavigateToLogin()` / `NavigateToMainMenu()` must stop XR subsystems and deinitialize the loader before re-entering `ConsultationRoom`
+> - `NavigateToOperation()` (or a dedicated XR runtime service it calls) must initialize the XR loader if needed, load fresh `VR_MainScene` / `VR_OperationRoom`, then start subsystems
+> - `NavigateToLogin()` / `NavigateToMainMenu()` must stop XR subsystems before re-entering `ConsultationRoom`; deinitializing the loader is optional and should be based on target runtime stability
 >
 > Do **not** replace the `ApplicationManager` calls with plain scene loads only. That would
-> break the adaptive PC flow and leave ConsultationRoom stuck in world-space when returning
-> from VR on Windows + Valve Index.
+> break the PC/Valve flow, leave stale operation-room state around, or let ConsultationRoom
+> initialize with the wrong UI mode after returning from VR.
 
 In `Start()`:
 - Remove `_ = DataManager.Instance;` (no longer needed)
@@ -5605,6 +5607,189 @@ If either issue remains, stop after documenting the remaining blockers and keep 
 
 ---
 
+## Phase 7.5 — Bootstrap Scene and Root Lifetime Ownership [~1.5–2.5h]
+
+Do this after Phase 7 compile boundaries are stable and before Phase 8 platform UI work.
+
+### Goal
+
+Move the persistent root container out of the reloadable `ConsultationRoom` scene.
+
+The target lifecycle is:
+
+```text
+Bootstrap
+  RootLifetimeScope              loaded once, never unloaded
+
+ConsultationRoom
+  ConsultationRoomScope          recreated when menu/login scene loads
+
+VR_MainScene / VR_OperationRoom
+  OperationRoomScope             recreated when operation scene loads
+```
+
+This removes the need for normal runtime duplicate-root behavior. `RootLifetimeScope` should not be recreated just because the app returns from an operation to the main menu.
+
+### Why this phase exists
+
+During Phase 5 testing, the main-menu race was eventually traced to root-scope ownership, not to a broken button or a broken sub-view.
+
+Current transitional setup:
+
+- `RootLifetimeScope` lives inside `ConsultationRoom`.
+- `RootLifetimeScope` calls `DontDestroyOnLoad`.
+- Returning from the operation room reloads `ConsultationRoom`.
+- Unity instantiates the scene's `RootScope` again.
+- For one frame, the duplicate root object can exist before `Destroy(gameObject)` completes.
+- A reloaded `ConsultationRoomScope` can intermittently parent itself to the duplicate root that is about to be destroyed.
+
+Visible symptom:
+
+- `LoginRegisterUIDocument` and `MainMenuUIDocument` both stay active.
+- Main-menu navigation shell is visible.
+- Main-menu content is missing.
+- Buttons do not work because the scene entry point did not reliably own the active documents.
+
+Temporary compatibility fix:
+
+- The current `RootLifetimeScope` duplicate guard disables the duplicate root immediately before destroying it.
+- Keep that guard until this phase is complete.
+- After the bootstrap scene is in place, duplicate roots should not occur in normal app navigation.
+
+### 7.5.1 Create a Bootstrap scene
+
+Unity Editor work:
+
+1. Create a new scene, for example:
+
+   ```text
+   Assets/VR_Koni/Scenes/Bootstrap.unity
+   ```
+
+2. Add a root GameObject named `RootScope`.
+3. Move or add the `RootLifetimeScope` component to this `RootScope`.
+4. Keep the same root-scope registrations:
+
+   - repositories
+   - `ISessionService`
+   - `INavigationService`
+   - `IPatientSelectionService`
+   - `IDatabaseService`
+   - `DatabaseMigrator`
+   - editor-only debug services
+
+5. Keep `RootLifetimeScope` in `Assembly-CSharp` for now.
+
+Do this scene work in the Unity Editor so the `.unity` and `.meta` references stay valid.
+
+### 7.5.2 Remove RootLifetimeScope from ConsultationRoom
+
+Unity Editor work:
+
+1. Open `Assets/VR_Koni/Scenes/ConsultationRoom.unity`.
+2. Remove the `RootScope` GameObject that has `RootLifetimeScope`.
+3. Keep the `UI` GameObject with `ConsultationRoomScope`.
+4. Set `ConsultationRoomScope`'s parent reference to the persistent `RootLifetimeScope` type, not a scene-local root object.
+5. Verify that `ConsultationRoom` contains no `RootLifetimeScope` component.
+
+`ConsultationRoom` should contain only scene-local composition:
+
+```text
+ConsultationRoom
+  UI
+    ConsultationRoomScope
+    LoginRegisterUIDocument
+    MainMenuUIDocument
+  PresenceManager / scene support objects as needed
+```
+
+### 7.5.3 Ensure app startup loads ConsultationRoom
+
+Add a small bootstrap entry point only if the project does not already start in `ConsultationRoom` through build settings.
+
+Acceptable options:
+
+- Put `Bootstrap` first in Build Settings and load `ConsultationRoom` from a tiny startup MonoBehaviour.
+- Or keep `ConsultationRoom` first during development, but then this phase is not complete for production builds.
+
+Recommended explicit startup component:
+
+```csharp
+public sealed class BootstrapEntryPoint : MonoBehaviour
+{
+    private IEnumerator Start()
+    {
+        if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
+        {
+            using (LifetimeScope.EnqueueParent(GetComponent<RootLifetimeScope>()))
+                yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Additive);
+        }
+    }
+}
+```
+
+Adjust the exact implementation to the final navigation API. The important rule is that `RootLifetimeScope` exists before `ConsultationRoomScope` builds.
+
+Do not use `LoadSceneMode.Single` from the bootstrap scene unless you intentionally rely on `DontDestroyOnLoad` and accept unloading the bootstrap scene asset. The target architecture is cleaner if `Bootstrap` remains loaded and application scenes are loaded/unloaded additively.
+
+### 7.5.4 Update navigation assumptions
+
+After `Bootstrap` exists:
+
+- `ApplicationNavigationService` should load/unload application scenes additively, not the root scene.
+- `NavigateToMainMenu(...)` unloads operation scenes, then loads `ConsultationRoom` if needed.
+- `NavigateToOperation()` unloads `ConsultationRoom` if needed, then loads `VR_MainScene` and `VR_OperationRoom`.
+- No navigation path should destroy or reload `Bootstrap`.
+- No scene transition should create a fresh `SessionService`.
+
+If `ApplicationNavigationService` currently receives `LifetimeScope rootScope`, that reference should resolve to the persistent bootstrap root, not a `ConsultationRoom` scene object.
+
+### 7.5.5 Remove or downgrade the duplicate-root workaround
+
+After Unity tests prove the bootstrap root is unique:
+
+1. Search:
+
+   ```bash
+   rg -n "class RootLifetimeScope|DontDestroyOnLoad|instance != null|Destroy\\(gameObject\\)" Assets/VR_Koni --glob '*.cs'
+   ```
+
+2. Keep a simple defensive duplicate check if desired, but it should no longer be part of the normal lifecycle.
+3. Add a comment that duplicates indicate a scene/build-settings configuration error.
+
+Do not remove the guard before `ConsultationRoom` no longer contains `RootLifetimeScope`.
+
+### 7.5.6 Verification
+
+In the Unity Editor:
+
+- Build Settings has `Bootstrap` before application scenes.
+- `Bootstrap` contains exactly one `RootLifetimeScope`.
+- `ConsultationRoom` contains zero `RootLifetimeScope` components.
+- Starting Play Mode creates exactly one active `RootScope`.
+- Login works.
+- Existing-user auto-main-menu works.
+- Start VR -> fail/finish operation -> back to main menu works.
+- After returning from operation, hierarchy shows:
+  - one active `RootScope`
+  - one active `ConsultationRoomScope`
+  - exactly one of `LoginRegisterUIDocument` or `MainMenuUIDocument` active
+  - no stale `ResultScreen`, `TV`, `OperationRoom`, or `VR_OperationRoom` objects
+- Repeat operation twice, then back to main menu: main-menu content visible and buttons clickable.
+- Radial menu home/logout paths still work.
+
+### 7.5.7 Stop conditions
+
+Do not close this phase if any of these are true:
+
+- `RootLifetimeScope` still exists in `ConsultationRoom`.
+- Returning from VR creates a second root scope, even briefly.
+- A scene scope can parent itself to a root that is about to be destroyed.
+- `SessionService.CurrentUser` is lost during operation -> main-menu navigation.
+- The app only works when the Unity Editor scene is manually opened in a special order.
+
+---
+
 ## Critical Files Reference
 
 ### Files to delete (all phases)
@@ -5667,7 +5852,8 @@ If either issue remains, stop after documenting the remaining blockers and keep 
 | `Assets/VR_Koni/UI/Views/MainMenu/Scripts/MainMenuScreenManager.cs` | 3h | Add [Inject] InjectPatientRepository(); call statisticsView.SetPatientRepository() |
 | `Assets/VR_Koni/Scripts/Scopes/ConsultationRoomScope.cs` | 3a–3d | Add new presenter registrations per phase |
 | `Assets/VR_Koni/Scripts/Scopes/OperationRoomScope.cs` | 3h | Add all Phase 3h RegisterComponentInHierarchy registrations |
-| `Assets/VR_Koni/Scripts/RootLifetimeScope.cs` | 4 | Register DatabaseMigrator; replace DataManager.DBPath with Application.persistentDataPath; remove RegisterBuildCallback facade block |
+| `Assets/VR_Koni/Scripts/RootLifetimeScope.cs` | 4, 7.5 | Phase 4: register DatabaseMigrator; replace DataManager.DBPath with Application.persistentDataPath; remove RegisterBuildCallback facade block. Phase 7.5: move component ownership to Bootstrap scene; duplicate guard becomes defensive only |
+| `Assets/VR_Koni/Scenes/ConsultationRoom.unity` | 7.5 | Remove scene-local RootLifetimeScope/RootScope; keep ConsultationRoomScope and UI documents only |
 | `Assets/VR_Koni/Core/IPatientData.cs` | 3e (pre-req) | Add `Texture2D CervixCancerTexture { get; }` — required by RayMarchHelper (3h.7) and statistics details (3h.8) |
 
 ### Files to create (all phases)
@@ -5687,6 +5873,8 @@ If either issue remains, stop after documenting the remaining blockers and keep 
 | `Assets/VR_Koni/Features/Operation/ResultPresenter.cs` | 3e | Connects GameManager.OnOperationCompleted event to SuccessView |
 | `Assets/VR_Koni/Scripts/Scopes/OperationRoomScope.cs` | 3e–3g | DI scope for VR operation scenes; extended in 3f and 3g |
 | `Assets/VR_Koni/Features/Operation/PatientScreenPresenter.cs` | 3e | Drives PatientScreenManager from IPatientSelectionService |
+| `Assets/VR_Koni/Scenes/Bootstrap.unity` | 7.5 | Persistent bootstrap scene containing the only RootLifetimeScope |
+| `Assets/VR_Koni/Scripts/Scopes/BootstrapEntryPoint.cs` | 7.5 | Optional startup loader that loads ConsultationRoom after the root scope exists |
 
 ### Circular dependency analysis
 
@@ -5746,7 +5934,7 @@ OperationRoomScope (scoped to VR_MainScene + VR_OperationRoom)
 
 ## Phase 8 — Multi-Platform UI: Meta Quest / PC+Valve Index / Tablet [~3h]
 
-Do this after Phase 4 (singletons removed) so the platform service can be cleanly registered.
+Do this after Phase 7.5 (bootstrap scene) so platform UI work builds on stable root-scope and scene lifecycle ownership.
 
 ### Context
 
@@ -5755,14 +5943,20 @@ Three distinct runtime contexts:
 | Context | OS | XR active | UI mode | Screens used |
 |---------|-----|-----------|---------|--------------|
 | Meta Quest | Android | ✓ (always) | World-space VR | Login, MainMenu (no stats?), Operation, Result |
-| PC + Valve Index | Windows | ✓ (when headset on) | Screen-space → World-space on presence | Login, MainMenu, Operation, Result |
+| PC + Valve Index | Windows | ✓ (operation only) | Screen-space ConsultationRoom, VR OperationRoom | Login, MainMenu, Operation, Result |
 | Tablet | Android | ✗ | Screen-space 2D | Login, MainMenu (statistics focus) |
 
 `Application.platform == RuntimePlatform.Android` alone cannot distinguish Quest from Tablet — **XR subsystem availability is the differentiator**.
 
-The existing `PresenceManager` + `UIPanelSettingsSwitcher` already handles screen-space ↔ world-space PanelSettings switching. This phase adds:
+The Phase 5 learning changes the platform rule: `PresenceManager` must not decide whether the PC/Valve Login/MainMenu uses screen-space or world-space panels. On PC/Valve, the headset can show a fallback image while the real ConsultationRoom UI remains on the PC screen. Panel mode is a platform/app-mode decision:
+
+- Quest: ConsultationRoom uses world-space UI.
+- PC + Valve Index: ConsultationRoom uses screen-space UI; OperationRoom uses VR.
+- Tablet: ConsultationRoom uses screen-space UI.
+
+This phase adds:
 1. A project-wide `IPlatformService` that identifies the context once at startup
-2. USS style variant switching (font/spacing/button sizes) driven by presence events
+2. USS style variant switching (font/spacing/button sizes) driven by platform/app mode
 3. Optionally: separate UXML files where layout genuinely differs (see decision point in 8.5)
 
 ---
@@ -5777,7 +5971,7 @@ namespace VR_Koni.Core.Services
     public enum PlatformContext
     {
         QuestVr,     // Android + XR subsystem active — always VR
-        PcWithVr,    // Windows/Mac + XR subsystem active — starts 2D, switches to VR on presence
+        PcWithVr,    // Windows/Mac with XR available — ConsultationRoom 2D, operation VR
         Tablet        // Android/iOS/Windows without XR — always 2D
     }
 
@@ -5801,9 +5995,9 @@ namespace VR_Koni.Infrastructure.Services
 {
     public class PlatformService : IPlatformService
     {
-        // Lazy: VContainer constructs this at [DefaultExecutionOrder(-5000)], before XR providers
-        // may have finished starting. Defer detection until first access, which happens in a later
-        // Awake/Start of a consumer (e.g. ConsultationRoomEntryPoint or MainMenuScreenManager).
+        // Lazy: VContainer may construct this before XR providers have reported availability.
+        // Defer detection until first access, and prefer capability/configuration checks over
+        // "currently running" checks because PC ConsultationRoom intentionally runs with XR stopped.
         private PlatformContext? _platform;
 
         public PlatformContext Platform => _platform ??= DetectPlatform();
@@ -5811,7 +6005,7 @@ namespace VR_Koni.Infrastructure.Services
 
         private static PlatformContext DetectPlatform()
         {
-            bool hasXr = HasActiveXrSubsystem();
+            bool hasXr = HasAvailableXrSubsystem();
             bool isAndroid = Application.platform == RuntimePlatform.Android;
 
             return (hasXr, isAndroid) switch
@@ -5822,11 +6016,11 @@ namespace VR_Koni.Infrastructure.Services
             };
         }
 
-        private static bool HasActiveXrSubsystem()
+        private static bool HasAvailableXrSubsystem()
         {
             var displays = new List<XRDisplaySubsystem>();
             SubsystemManager.GetSubsystems(displays);
-            return displays.Count > 0 && displays[0].running;
+            return displays.Count > 0;
         }
     }
 }
@@ -5839,11 +6033,17 @@ builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 
 ---
 
-### 8.2 Extend UIPanelSettingsSwitcher to also apply USS variants
+### 8.2 Extend UIPanelSettingsSwitcher to apply platform panel mode and USS variants
 
 **File**: `Assets/VR_Koni/Scripts/GUI/UIPanelSettingsSwitcher.cs`
 
-The component already swaps PanelSettings on presence change. Extend it to also add/remove a USS override sheet:
+The component should select panel settings from `IPlatformService`, not from headset presence:
+
+- `QuestVr` -> `worldSpacePanelSettings`
+- `PcWithVr` -> `screenSpacePanelSettings`
+- `Tablet` -> `screenSpacePanelSettings`
+
+Extend it to also add/remove a USS override sheet:
 
 ```csharp
 [SerializeField] private StyleSheet vrStyleOverride;      // VR-specific sizes/fonts
@@ -5856,7 +6056,7 @@ public void Construct(IPlatformService platformService)
 }
 ```
 
-In `OnPresenceChanged(bool isPresent)` — after setting PanelSettings:
+After setting PanelSettings:
 ```csharp
 VisualElement root = uiDocument.rootVisualElement;
 
@@ -5864,27 +6064,27 @@ VisualElement root = uiDocument.rootVisualElement;
 if (vrStyleOverride != null)     root.styleSheets.Remove(vrStyleOverride);
 if (tabletStyleOverride != null) root.styleSheets.Remove(tabletStyleOverride);
 
-if (isPresent && vrStyleOverride != null)
+if (platformService.Platform == PlatformContext.QuestVr && vrStyleOverride != null)
 {
     root.styleSheets.Add(vrStyleOverride);
 }
-else if (!isPresent
-         && platformService.Platform == PlatformContext.Tablet
-         && tabletStyleOverride != null)
+else if (platformService.Platform == PlatformContext.Tablet && tabletStyleOverride != null)
 {
     root.styleSheets.Add(tabletStyleOverride);
 }
 ```
 
-For **Quest** (`PlatformContext.QuestVr`): `PresenceManager.IsUserPresent` starts false, becomes true once headset is worn. On Quest, to skip the momentary 2D flash at app start, apply the VR style immediately in `Start()` (**not** `Awake()` — `UIDocument.rootVisualElement` is set during `UIDocument.Awake()` and may be null if `UIPanelSettingsSwitcher.Awake()` runs first):
+For **Quest** (`PlatformContext.QuestVr`), apply world-space panel settings and VR style immediately in `Start()` or after `UIManager.VisualTreeReady` (**not** `Awake()` — `UIDocument.rootVisualElement` is set during `UIDocument.Awake()` and may be null if `UIPanelSettingsSwitcher.Awake()` runs first):
 ```csharp
 private void Start()
 {
-    // On Quest, apply VR style immediately without waiting for presence event
+    // On Quest, apply VR style immediately without waiting for headset presence.
     if (platformService?.Platform == PlatformContext.QuestVr && vrStyleOverride != null)
         uiDocument.rootVisualElement.styleSheets.Add(vrStyleOverride);
 }
 ```
+
+For **PC + Valve Index**, do not subscribe to `PresenceManager.OnPresenceChanged` to switch Login/MainMenu to world-space panels. The headset fallback image is separate from the PC screen-space ConsultationRoom UI.
 
 Also register `UIPanelSettingsSwitcher` for injection in `ConsultationRoomScope`:
 ```csharp
@@ -6193,7 +6393,7 @@ private void ActivateUiVariant(bool isLoggedIn)
 
     // Structural UXML variant is determined when ConsultationRoom becomes active.
     // QuestVr -> always VR variant.
-    // Windows PC / PC + Valve Index -> keep 2D structure and let USS/panel switching adapt visuals.
+    // Windows PC / PC + Valve Index -> keep 2D ConsultationRoom structure.
     bool useVrVariant = platformService.Platform == PlatformContext.QuestVr;
 
     GameObject target = (isLoggedIn, useVrVariant) switch
@@ -6216,11 +6416,11 @@ On **PC + Valve Index** the session flow is:
 2. User clicks "Enter VR" (while sitting at PC, headset not on yet) → `NavigateToOperation()` loads VR scenes
 3. User puts on headset and does surgery
 4. Surgery done → `NavigateToMainMenu()` → ConsultationRoom scene **fully reloads**
-5. ConsultationRoom becomes active again → `ConsultationRoomEntryPoint` activates the 2D variant; `UIPanelSettingsSwitcher.Awake()` / reactivation logic checks current `IsUserPresent` and applies correct PanelSettings + USS immediately ✓
+5. ConsultationRoom becomes active again → `ConsultationRoomEntryPoint` activates the 2D variant; `UIPanelSettingsSwitcher` applies screen-space PanelSettings for PC/Valve regardless of headset presence ✓
 
 The scene reload on every operation→menu transition is the natural refresh point. A mid-session structural variant reload in `ConsultationRoomEntryPoint` would destroy the live main menu the moment the user puts on the headset while browsing (e.g. Statistics tab open → headset on → menu rebuilt → back to Home). That is wrong.
 
-The USS overlay in `UIPanelSettingsSwitcher` handles the visual adaptation **without rebuilding the UI** when presence changes mid-session on PC.
+The headset fallback image for PC/Valve is separate from the ConsultationRoom UI. Do not use headset presence to rebuild or switch the PC main menu.
 
 ---
 

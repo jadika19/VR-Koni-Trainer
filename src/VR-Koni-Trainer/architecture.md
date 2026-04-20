@@ -1,6 +1,6 @@
 # VR Koni Trainer Architecture
 
-This document describes the intended architecture after refactoring Phase 7. It is written for future students and contributors who need to understand where code belongs, who owns lifecycle, and how scene/UI flow should work.
+This document describes the intended architecture after refactoring Phase 7.5, with notes for Phase 8 platform UI work. It is written for future students and contributors who need to understand where code belongs, who owns lifecycle, and how scene/UI flow should work.
 
 ## Goals
 
@@ -51,10 +51,12 @@ VContainer owns dependency wiring.
 
 ```mermaid
 flowchart TD
-    Root["RootLifetimeScope<br/>DontDestroyOnLoad"]
+    Bootstrap["Bootstrap scene<br/>loaded once"]
+    Root["RootLifetimeScope<br/>global container"]
     Consultation["ConsultationRoomScope<br/>Login + MainMenu scene"]
     Operation["OperationRoomScope<br/>VR scenes"]
 
+    Bootstrap --> Root
     Root --> Repos["Repositories<br/>IUserRepository, ISurgeryRepository, ..."]
     Root --> Services["Core services<br/>ISessionService, INavigationService,<br/>IPatientSelectionService, IDatabaseService"]
     Root --> Migrator["DatabaseMigrator"]
@@ -70,7 +72,11 @@ flowchart TD
     Operation --> VRComponents["Injected VR components"]
 ```
 
-`RootLifetimeScope` persists across scene reloads. Scene scopes are recreated when their scene is loaded. Do not store scene-specific UI state in root services unless it is intentionally global session state.
+The intended architecture is a dedicated `Bootstrap` scene that is loaded once and contains the only `RootLifetimeScope`. `ConsultationRoom` and operation scenes are application scenes loaded additively by navigation. Scene scopes are recreated when their scene is loaded. Do not store scene-specific UI state in root services unless it is intentionally global session state.
+
+Current transitional state: `RootLifetimeScope` still lives in `ConsultationRoom` and calls `DontDestroyOnLoad`. Because `ConsultationRoom` is reloaded after operation-room exits, a duplicate root scope can briefly appear. The current duplicate guard disables the duplicate object immediately before destroying it. This is a compatibility workaround, not the target architecture. After the bootstrap scene exists, `RootLifetimeScope` must be removed from `ConsultationRoom` and the duplicate guard can become unnecessary.
+
+The reason this matters: if a reloaded `ConsultationRoomScope` parents itself to a duplicate root scope that is about to be destroyed, the scene entry point may not reliably own the Login/MainMenu documents. The visible symptom is both `LoginRegisterUIDocument` and `MainMenuUIDocument` staying active, with a main-menu shell but no working content.
 
 ## Core Roles
 
@@ -229,6 +235,7 @@ Scene scopes and entry points are the composition layer. They live in `Assembly-
 
 Full scope/entry point list:
 
+- `Bootstrap` scene: contains the only root composition object and starts application navigation.
 - `RootLifetimeScope`: persistent root scope, repositories, global services, database migration.
 - `ConsultationRoomScope`: Login/MainMenu scene registrations.
 - `ConsultationRoomEntryPoint`: activates Login/MainMenu and declares desired UI state.
@@ -349,7 +356,7 @@ sequenceDiagram
     participant Menu as MainMenuScreenManager
 
     Caller->>Nav: NavigateToMainMenu(target)
-    Nav->>XR: StopSubsystems / DeinitializeLoader
+    Nav->>XR: StopSubsystems if PC/Valve flow
     Nav->>Scene: Load ConsultationRoom
     Scene->>Entry: Build ConsultationRoomScope
     Entry->>Menu: SetDesiredView(target)
@@ -384,10 +391,12 @@ On Quest, the app is expected to run in VR from the start.
 
 On PC with a Valve Index, ConsultationRoom and OperationRoom are intentionally separated.
 
-- ConsultationRoom runs with XR stopped/deinitialized.
+- ConsultationRoom runs with XR subsystems stopped.
 - Login and MainMenu use screen-space 2D UI.
-- Starting an operation initializes/starts XR before loading the VR scenes.
-- Returning to MainMenu stops/deinitializes XR before loading ConsultationRoom again.
+- Starting an operation initializes the XR loader if needed, loads the fresh VR scenes, then starts XR subsystems.
+- Returning to MainMenu stops XR subsystems before loading ConsultationRoom again.
+- The XR loader may stay initialized between operations if that proves more stable/faster on the target PC runtime.
+- The Valve headset may show a fallback image or last submitted frame while the user continues on the PC screen. That headset fallback must not drive Login/MainMenu panel mode.
 - This keeps desktop login/menu workflows usable without the headset and keeps the operation room fully VR.
 
 ```mermaid
@@ -402,20 +411,39 @@ flowchart TD
     QuestOp --> QuestMenu
 
     PC --> PcMenu["ConsultationRoom<br/>XR stopped<br/>screen-space Login/MainMenu"]
-    PcMenu --> StartXR["Start XR subsystems"]
+    PcMenu --> LoadVr["Load fresh VR scenes"]
+    LoadVr --> StartXR["Start XR subsystems"]
     StartXR --> PcOp["OperationRoom<br/>VR active"]
-    PcOp --> StopXR["Stop / deinitialize XR"]
+    PcOp --> StopXR["Stop XR subsystems"]
     StopXR --> PcMenu
 ```
 
 Ownership rules:
 
 - `INavigationService` owns XR start/stop around scene transitions.
-- `UIPanelSettingsSwitcher` / platform UI helpers own screen-space vs world-space panel settings.
+- `UIPanelSettingsSwitcher` / platform UI helpers own screen-space vs world-space panel settings. For PC/Valve this must be a platform decision, not a live headset-presence decision.
 - `ConsultationRoomEntryPoint` should activate the correct UI document and declare desired UI state; it should not contain platform-specific XR startup logic.
 - MainMenu state restoration must work in both modes. Platform differences must not change the MainMenu view-selection contract.
 
 ## Scene Responsibilities
+
+### Bootstrap
+
+Owns the persistent application root.
+
+Key classes and objects:
+
+- `RootLifetimeScope`: the only root lifetime scope in the running application.
+- Optional startup component: loads `ConsultationRoom` as the first application scene if it is not already loaded.
+
+Rules:
+
+- `Bootstrap` is loaded once at application start.
+- `Bootstrap` is never unloaded during normal app navigation.
+- No other scene contains `RootLifetimeScope`.
+- Application scenes are loaded/unloaded additively so the bootstrap scene remains present.
+- `ConsultationRoomScope` and `OperationRoomScope` parent to this persistent root.
+- The application must not rely on duplicate-root guards for normal operation after this refactor.
 
 ### ConsultationRoom
 
