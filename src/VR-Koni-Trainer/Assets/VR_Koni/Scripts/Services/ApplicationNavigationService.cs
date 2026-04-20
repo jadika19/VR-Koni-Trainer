@@ -129,13 +129,14 @@ namespace VR_Koni.Services
         {
             try
             {
+                StopXrForConsultationRoomIfNeeded();
+
                 if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
                 {
                     using (LifetimeScope.EnqueueParent(rootScope))
                         yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
                 }
 
-                StopXrForConsultationRoomIfNeeded();
                 currentMode = targetMode;
             }
             finally
