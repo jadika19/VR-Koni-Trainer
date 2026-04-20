@@ -1,7 +1,6 @@
 using UnityEngine;
 using System;
 using VContainer;
-using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 
 namespace VR_Koni.OnBoarding
@@ -12,9 +11,9 @@ namespace VR_Koni.OnBoarding
 
         private int onboardingProgress;
         private ISessionService sessionService;
-        private IPreferencesRepository prefsRepo;
         private GameManager gameManager;
         private IOperationFlowService operationFlowService;
+        private IOnboardingFlowService onboardingFlowService;
         private GameObject screenObject;
         
         private OnBoardingState _currentState;
@@ -102,14 +101,14 @@ namespace VR_Koni.OnBoarding
         [Inject]
         public void Construct(
             ISessionService sessionService,
-            IPreferencesRepository prefsRepo,
             GameManager gameManager,
-            IOperationFlowService operationFlowService)
+            IOperationFlowService operationFlowService,
+            IOnboardingFlowService onboardingFlowService)
         {
             this.sessionService = sessionService;
-            this.prefsRepo = prefsRepo;
             this.gameManager = gameManager;
             this.operationFlowService = operationFlowService;
+            this.onboardingFlowService = onboardingFlowService;
         }
 
         private void Awake()
@@ -141,7 +140,7 @@ namespace VR_Koni.OnBoarding
                     SetScreenActive(false);
                     break;
                 case GameManager.GameState.OperationOngoing:
-                    SetScreenActive(!OnboardingProgress.IsCompleted(onboardingProgress));
+                    SetScreenActive(!onboardingFlowService.IsCompleted(onboardingProgress));
                     break;
             }
         }
@@ -225,9 +224,9 @@ namespace VR_Koni.OnBoarding
             {
                 _currentState = newState;
 
-                if (!OnboardingProgress.IsCompletionState(_currentState))
+                if (!onboardingFlowService.IsCompletionState(_currentState))
                 {
-                    SaveOnboardingProgress(OnboardingProgress.FromState(newState));
+                    SaveOnboardingProgress(onboardingFlowService.FromState(newState));
                 }
 
                 OnBoardingStateChanged?.Invoke(newState);
@@ -247,12 +246,11 @@ namespace VR_Koni.OnBoarding
 
         void Start()
         {
-            int persistedProgress = sessionService.CurrentUser?.Preferences?.IsOnboardingCompleted
-                                 ?? OnboardingProgress.NotStarted;
-            onboardingProgress = OnboardingProgress.ConsumePendingLaunchProgress(
+            int persistedProgress = onboardingFlowService.GetCurrentProgress();
+            onboardingProgress = onboardingFlowService.ConsumePendingLaunchProgress(
                 persistedProgress,
                 out bool consumedPendingProgress);
-            if (consumedPendingProgress && OnboardingProgress.ShouldPersistMenuChoice(onboardingProgress))
+            if (consumedPendingProgress && onboardingFlowService.ShouldPersistMenuChoice(onboardingProgress))
                 SaveOnboardingProgress(onboardingProgress);
             isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
             screenObject = transform.Find("Screen")?.gameObject;
@@ -317,7 +315,7 @@ namespace VR_Koni.OnBoarding
                 isOutlineFunctional = false;
             }
 
-            SetScreenActive(!OnboardingProgress.IsCompleted(onboardingProgress));
+            SetScreenActive(!onboardingFlowService.IsCompleted(onboardingProgress));
             StartTutorialFromProgress();
         }
 
@@ -325,7 +323,7 @@ namespace VR_Koni.OnBoarding
         {
             if (isDebugModeActive) UpdateOnbordingState(OnBoardingState.Lesson_Start);
 
-            if (OnboardingProgress.TryGetResumeState(onboardingProgress, out OnBoardingState newState))
+            if (onboardingFlowService.TryGetResumeState(onboardingProgress, out OnBoardingState newState))
             {
                 isTutorialActive = true;
                 
@@ -396,10 +394,7 @@ namespace VR_Koni.OnBoarding
         {
             if (isTutorialActive)
             {
-                if (_currentState == OnBoardingState.Lesson_Cutout || _currentState == OnBoardingState.Lesson_Lletz)
-                {
-                    SaveOnboardingProgress(OnboardingProgress.Completed);
-                }
+                onboardingFlowService.SaveCompletedIfCompletionState(_currentState);
             }
         }
 
@@ -413,7 +408,7 @@ namespace VR_Koni.OnBoarding
         
         public void SkipOnBoarding()
         {
-            SaveOnboardingProgress(OnboardingProgress.Completed);
+            SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
             isTutorialActive = false;
             SetScreenActive(false);
 
@@ -432,27 +427,7 @@ namespace VR_Koni.OnBoarding
         private void SaveOnboardingProgress(int progress)
         {
             onboardingProgress = progress;
-
-            var user = sessionService.CurrentUser;
-            if (user != null)
-                user.Preferences.IsOnboardingCompleted = progress;
-
-            SaveCurrentUserPreferences();
-        }
-
-        private async void SaveCurrentUserPreferences()
-        {
-            var user = sessionService.CurrentUser;
-            if (user == null) return;
-
-            try
-            {
-                await prefsRepo.SaveAsync(user.Username, user.Preferences);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"[OnBoardingManager] Failed to save prefs: {ex}");
-            }
+            onboardingFlowService.SaveProgress(progress);
         }
     }
 }

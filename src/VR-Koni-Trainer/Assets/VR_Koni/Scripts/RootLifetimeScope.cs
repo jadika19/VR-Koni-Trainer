@@ -10,6 +10,7 @@ using VR_Koni.Infrastructure.Database;
 using VR_Koni.Infrastructure.Database.Repositories;
 using VR_Koni.Infrastructure.Resources;
 using VR_Koni.Infrastructure.Services;
+using VR_Koni.OnBoarding;
 using VR_Koni.Services;
 
 namespace VR_Koni
@@ -62,6 +63,7 @@ namespace VR_Koni
             builder.Register<INavigationService, ApplicationNavigationService>(Lifetime.Singleton);
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
             builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
+            builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif

@@ -73,6 +73,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
+        private IOnboardingFlowService onboardingFlowService;
         private IPatientRepository patientRepository;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
@@ -87,11 +88,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IPreferencesRepository prefsRepo,
             IAdminSettingsRepository adminSettingsRepo,
             IPatientRepository patientRepository,
-            INavigationService navigationService)
+            INavigationService navigationService,
+            IOnboardingFlowService onboardingFlowService)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
             this.navigationService = navigationService;
+            this.onboardingFlowService = onboardingFlowService;
             this.patientRepository = patientRepository;
             session = sessionService;
             adminView = new MainMenuAdminView(
@@ -388,15 +391,11 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private void EnterVR()
         {
             User user = session?.CurrentUser;
-            
-            
-            // onboarding: >=10 means user left onboarding unfinished, continue were paused
-            //checks state of onboarding via user preferences
-            int onboardingProgress = user?.Preferences?.IsOnboardingCompleted ?? OnboardingProgress.NotStarted;
-            bool showCheckbox = OnboardingProgress.ShouldShowMenuChoice(onboardingProgress);
+            int onboardingProgress = onboardingFlowService.GetCurrentProgress();
+            bool showCheckbox = onboardingFlowService.ShouldShowMenuChoice(onboardingProgress);
             CheckboxContent checkBoxContent = new CheckboxContent(
                 popupCheckboxLabelEnterVRLocalized,
-                OnboardingProgress.DefaultMenuChoice(onboardingProgress));
+                onboardingFlowService.DefaultMenuChoice(onboardingProgress));
             DialogBuilder dialog = new DialogBuilder()
                                    .WithHeader(popupHeaderEnterVRLocalized)
                                    .WithDescription(popupDescriptionEnterVRLocalized)
@@ -411,10 +410,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 int launchProgress = onboardingProgress;
                 if (showCheckbox && user != null)
                 {
-                    launchProgress = OnboardingProgress.FromMenuChoice(onboardingProgress, checkBoxContent.Value);
+                    launchProgress = onboardingFlowService.GetLaunchProgressFromMenuChoice(onboardingProgress, checkBoxContent.Value);
                 }
 
-                OnboardingProgress.SetPendingLaunchProgress(launchProgress);
+                onboardingFlowService.SetPendingLaunchProgress(launchProgress);
                 navigationService.NavigateToOperation(
                     GetOperationNavigationContext(onboardingProgress, launchProgress));
             });
@@ -422,14 +421,14 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             RootElement.Add(dialog.Build());  
         }
 
-        private static NavigationContext GetOperationNavigationContext(
+        private NavigationContext GetOperationNavigationContext(
             int persistedProgress,
             int launchProgress)
         {
-            if (launchProgress == OnboardingProgress.Completed)
+            if (onboardingFlowService.IsCompleted(launchProgress))
                 return NavigationContext.MainMenuStartOperation;
 
-            return persistedProgress >= OnboardingProgress.ResumeOffset
+            return onboardingFlowService.IsResumeProgress(persistedProgress)
                 ? NavigationContext.MainMenuContinueOnboarding
                 : NavigationContext.MainMenuStartOperationWithOnboarding;
         }
