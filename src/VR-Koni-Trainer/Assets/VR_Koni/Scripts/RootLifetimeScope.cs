@@ -25,7 +25,13 @@ namespace VR_Koni
 
         protected override void Awake()
         {
-            if (instance != null) { Destroy(gameObject); return; }
+            if (instance != null)
+            {
+                gameObject.SetActive(false);
+                Destroy(gameObject);
+                return;
+            }
+
             instance = this;
             DontDestroyOnLoad(gameObject);
             base.Awake();
