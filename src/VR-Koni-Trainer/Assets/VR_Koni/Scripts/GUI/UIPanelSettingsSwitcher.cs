@@ -11,7 +11,7 @@ namespace VR_Koni.GUI
         [SerializeField] private PanelSettings worldSpacePanelSettings;
         private UIDocument uiDocument;
         private UIManager uiManager;
-        private bool? pendingPresenceStyle;
+        private bool? pendingWorldSpaceStyle;
 
         private void Awake()
         {
@@ -24,32 +24,28 @@ namespace VR_Koni.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
-            PresenceManager.OnPresenceChanged += OnPresenceChanged;
             if (uiManager != null)
                 uiManager.VisualTreeReady += OnVisualTreeReady;
 
-            StartPanelSwitch(PresenceManager.Instance.IsUserPresent);
+            StartPanelSwitch(GetDesiredPanelMode());
         }
 
         private void OnDisable()
         {
-            PresenceManager.OnPresenceChanged -= OnPresenceChanged;
             if (uiManager != null)
                 uiManager.VisualTreeReady -= OnVisualTreeReady;
-            pendingPresenceStyle = null;
+            pendingWorldSpaceStyle = null;
         }
 
-        // Fired from PresenceManager.Update. UIManager owns the visual-tree readiness check,
-        // so panel switching does not need frame-delay based rebinding.
-        private void OnPresenceChanged(bool isPresent)
+        private static bool GetDesiredPanelMode()
         {
-            StartPanelSwitch(isPresent);
+            return Application.platform == RuntimePlatform.Android;
         }
 
-        private void StartPanelSwitch(bool isPresent)
+        private void StartPanelSwitch(bool useWorldSpace)
         {
-            PanelSettings targetSettings = isPresent ? worldSpacePanelSettings : screenSpacePanelSettings;
-            pendingPresenceStyle = isPresent;
+            PanelSettings targetSettings = useWorldSpace ? worldSpacePanelSettings : screenSpacePanelSettings;
+            pendingWorldSpaceStyle = useWorldSpace;
 
             if (targetSettings != null && uiDocument.panelSettings != targetSettings)
                 uiDocument.panelSettings = targetSettings;
@@ -65,21 +61,21 @@ namespace VR_Koni.GUI
 
         private void ApplyPendingStyles()
         {
-            if (!pendingPresenceStyle.HasValue)
+            if (!pendingWorldSpaceStyle.HasValue)
                 return;
 
             VisualElement root = uiDocument.rootVisualElement;
             if (root?.panel == null)
                 return;
 
-            ApplyStyles(root, pendingPresenceStyle.Value);
+            ApplyStyles(root, pendingWorldSpaceStyle.Value);
         }
 
-        private static void ApplyStyles(VisualElement root, bool isPresent)
+        private static void ApplyStyles(VisualElement root, bool useWorldSpace)
         {
             if (root == null) return;
 
-            if (isPresent)
+            if (useWorldSpace)
             {
                 root.style.width  = 1920;
                 root.style.height = 1080;
