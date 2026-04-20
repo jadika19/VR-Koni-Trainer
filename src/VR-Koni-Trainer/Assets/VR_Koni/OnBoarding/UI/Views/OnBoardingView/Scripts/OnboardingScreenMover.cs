@@ -32,9 +32,9 @@ public class OnboardingScreenMover : MonoBehaviour
             onBoardingManager.OnBoardingStateChanged -= HandleStateChanged;
     }
 
-    private void HandleStateChanged(OnBoardingManager.OnBoardingState newState)
+    private void HandleStateChanged(OnboardingState newState)
     {
-        if (newState == OnBoardingManager.OnBoardingState.Lesson_Cutout && targetPose != null)
+        if (newState == OnboardingState.Lesson_Cutout && targetPose != null)
         {
             screenTransform.SetPositionAndRotation(targetPose.position, targetPose.rotation);
         }

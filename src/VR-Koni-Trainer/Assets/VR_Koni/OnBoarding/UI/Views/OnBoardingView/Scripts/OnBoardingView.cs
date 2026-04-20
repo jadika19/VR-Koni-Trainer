@@ -26,7 +26,7 @@ namespace VR_Koni.OperationRoom
         private Label defaultText;
         private Label indexText;
         
-        private readonly Dictionary<OnBoardingManager.OnBoardingState, VisualElement> lessonViews = new();
+        private readonly Dictionary<OnboardingState, VisualElement> lessonViews = new();
         private VisualElement stepperContainer;
 
         private int enumCount;
@@ -42,7 +42,7 @@ namespace VR_Koni.OperationRoom
         {
             this.rootElement = rootElement;
             lessonViews.Clear();
-            enumCount = Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)).Length;
+            enumCount = Enum.GetValues(typeof(OnboardingState)).Length;
 
             nextLessonButton = rootElement.Q<Button>("NextLesson");
             previousLessonButton = rootElement.Q<Button>("PreviousLesson");
@@ -71,7 +71,7 @@ namespace VR_Koni.OperationRoom
                 }
             }
             
-            foreach (OnBoardingManager.OnBoardingState state in Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)))
+            foreach (OnboardingState state in Enum.GetValues(typeof(OnboardingState)))
             {
                 VisualElement view = rootElement.Q(state.ToString());
                 if (view != null)
@@ -150,7 +150,7 @@ namespace VR_Koni.OperationRoom
         private void OnNextLessonButtonClicked()
         {
             if (onBoardingManager == null) return;
-            OnBoardingManager.OnBoardingState currentState = onBoardingManager.CurrentState;
+            OnboardingState currentState = onBoardingManager.CurrentState;
             
             OnBoardingShowNextLesson(currentState); 
         }
@@ -158,12 +158,12 @@ namespace VR_Koni.OperationRoom
         private void OnPreviousLessonButtonClicked()
         {
             if (onBoardingManager == null) return;
-            OnBoardingManager.OnBoardingState currentState = onBoardingManager.CurrentState;
+            OnboardingState currentState = onBoardingManager.CurrentState;
             
             OnBoardingShowPreviousLesson(currentState); 
         }
         
-        private void OnBoardingStateChanged(OnBoardingManager.OnBoardingState newState)
+        private void OnBoardingStateChanged(OnboardingState newState)
         {
             ResetViewSelections();
             UpdateVisibleViews(newState);
@@ -171,7 +171,7 @@ namespace VR_Koni.OperationRoom
             UpdateButtonVisibility(newState);
         }
         
-        private void UpdateVisibleViews(OnBoardingManager.OnBoardingState activeState)
+        private void UpdateVisibleViews(OnboardingState activeState)
         {
             foreach (var kvp in lessonViews)
             {
@@ -187,7 +187,7 @@ namespace VR_Koni.OperationRoom
             }
         }
         
-        private void ShowStepperForState(OnBoardingManager.OnBoardingState state)
+        private void ShowStepperForState(OnboardingState state)
         {
             if (stepperContainer == null)
                 return;
@@ -206,33 +206,33 @@ namespace VR_Koni.OperationRoom
             }
         }
         
-        private void OnBoardingShowNextLesson(OnBoardingManager.OnBoardingState state)
+        private void OnBoardingShowNextLesson(OnboardingState state)
         {
-            onBoardingManager?.UpdateOnbordingState(state + 1);
+            onBoardingManager?.UpdateOnbordingState((OnboardingState)((int)state + 1));
         }
         
-        private void OnBoardingShowPreviousLesson(OnBoardingManager.OnBoardingState state)
+        private void OnBoardingShowPreviousLesson(OnboardingState state)
         {
-            onBoardingManager?.UpdateOnbordingState(state - 1);
+            onBoardingManager?.UpdateOnbordingState((OnboardingState)((int)state - 1));
         }
 
-        private void UpdateButtonVisibility(OnBoardingManager.OnBoardingState state)
+        private void UpdateButtonVisibility(OnboardingState state)
         {
             nextLessonButton?.SetIsVisible(true);
             previousLessonButton?.SetIsVisible(true);
             endOnBoardingButton?.SetIsVisible(false);
             
-            if ((int)state >= enumCount - 1 || state == OnBoardingManager.OnBoardingState.Lesson_Sling_Cut)
+            if ((int)state >= enumCount - 1 || state == OnboardingState.Lesson_Sling_Cut)
             {
                 nextLessonButton?.SetIsVisible(false);
             }
             
-            if (state == OnBoardingManager.OnBoardingState.Lesson_Start || state == OnBoardingManager.OnBoardingState.Lesson_Cutout) // After OperationDone there should be no back button
+            if (state == OnboardingState.Lesson_Start || state == OnboardingState.Lesson_Cutout) // After OperationDone there should be no back button
             {
                 previousLessonButton?.SetIsVisible(false);
             }
 
-            if (state == OnBoardingManager.OnBoardingState.Lesson_Lletz)
+            if (state == OnboardingState.Lesson_Lletz)
             {
                 endOnBoardingButton?.SetIsVisible(true);
             }

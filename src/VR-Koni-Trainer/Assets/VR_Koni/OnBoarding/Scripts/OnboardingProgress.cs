@@ -45,16 +45,16 @@ namespace VR_Koni.OnBoarding
             return rawValue;
         }
 
-        public static int FromState(OnBoardingManager.OnBoardingState state)
+        public static int FromState(OnboardingState state)
             => ResumeOffset + (int)state;
 
-        public static bool IsCompletionState(OnBoardingManager.OnBoardingState state)
-            => state is OnBoardingManager.OnBoardingState.Lesson_Cutout
-                     or OnBoardingManager.OnBoardingState.Lesson_Lletz;
+        public static bool IsCompletionState(OnboardingState state)
+            => state is OnboardingState.Lesson_Cutout
+                     or OnboardingState.Lesson_Lletz;
 
-        public static bool TryGetResumeState(int rawValue, out OnBoardingManager.OnBoardingState state)
+        public static bool TryGetResumeState(int rawValue, out OnboardingState state)
         {
-            state = OnBoardingManager.OnBoardingState.Lesson_Start;
+            state = OnboardingState.Lesson_Start;
 
             if (rawValue == Completed)
                 return false;
@@ -66,11 +66,11 @@ namespace VR_Koni.OnBoarding
                 _ => 0
             };
 
-            int maxStateIndex = System.Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)).Length - 1;
+            int maxStateIndex = System.Enum.GetValues(typeof(OnboardingState)).Length - 1;
             if (stateIndex < 0 || stateIndex > maxStateIndex)
                 stateIndex = 0;
 
-            state = (OnBoardingManager.OnBoardingState)stateIndex;
+            state = (OnboardingState)stateIndex;
             return true;
         }
     }

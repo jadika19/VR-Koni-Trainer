@@ -5004,10 +5004,10 @@ Current Phase 5.4 implementation checkpoint:
 - `MainMenuScreenManager` no longer reads onboarding progress rules directly from `OnboardingProgress`; it asks `IOnboardingFlowService` whether to show the checkbox, what the default choice is, and what launch progress should be used.
 - `OnBoardingManager` no longer owns preference persistence directly. It still owns scene-facing callouts, outlines, screen visibility, and tutorial state events, but persisted progress reads/writes now go through `IOnboardingFlowService`.
 - Direct `OnboardingProgress` calls are now contained in `OnboardingFlowService` and `OnboardingProgress` itself for the covered paths.
+- Moved onboarding lesson state out of `OnBoardingManager.OnBoardingState` into the plain `OnboardingState` enum. `IOnboardingFlowService`, `OnboardingProgress`, `OnBoardingView`, and `OnboardingScreenMover` now depend on the model enum instead of a scene-facing MonoBehaviour type.
 
 Still missing before 5.4 is complete:
 
-- Move the onboarding state enum out of `OnBoardingManager` into a plain model so `IOnboardingFlowService` does not need to reference a scene-facing MonoBehaviour type.
 - Decide whether `OnboardingProgress` should remain as a static pure rules helper or become an internal implementation detail of `OnboardingFlowService`.
 - Consider moving operation-result-to-onboarding transitions out of `OnBoardingManager.HandleGameStateChanged(...)` once a fuller operation state/request model exists.
 

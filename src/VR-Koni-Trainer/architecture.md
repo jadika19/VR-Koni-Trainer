@@ -554,13 +554,13 @@ Key classes:
 - `OperationRoomEntryPoint`: initializes operation UI managers.
 - `GameManager`: operation game state and surgery completion events.
 - `ResultScreenManager`: result UI lifecycle.
+- `OnboardingState`: plain enum for onboarding lesson state. It is not owned by a scene component.
 - `OnboardingFlowService`: onboarding progress/resume/completion rules and persistence.
 - `OnBoardingManager`: scene-facing onboarding behavior: callouts, outlines, screen visibility, and tutorial state events.
 
 `OnBoardingManager` must not decide raw database progress values directly. It asks
-`IOnboardingFlowService` for progress decisions and persistence. The current code still keeps the
-`OnBoardingState` enum on `OnBoardingManager`; a future cleanup should move that enum into a plain
-model so onboarding services no longer reference a scene-facing MonoBehaviour type.
+`IOnboardingFlowService` for progress decisions and persistence. Shared onboarding code must use
+the plain `OnboardingState` enum instead of referencing `OnBoardingManager` as a type container.
 
 ## Folder And Assembly Target
 

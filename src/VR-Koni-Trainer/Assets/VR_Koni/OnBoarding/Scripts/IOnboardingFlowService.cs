@@ -12,10 +12,10 @@ namespace VR_Koni.OnBoarding
         bool ShouldPersistMenuChoice(int rawValue);
         bool IsCompleted(int rawValue);
         bool IsResumeProgress(int rawValue);
-        int FromState(OnBoardingManager.OnBoardingState state);
-        bool IsCompletionState(OnBoardingManager.OnBoardingState state);
-        bool TryGetResumeState(int rawValue, out OnBoardingManager.OnBoardingState state);
+        int FromState(OnboardingState state);
+        bool IsCompletionState(OnboardingState state);
+        bool TryGetResumeState(int rawValue, out OnboardingState state);
         void SaveProgress(int progress);
-        void SaveCompletedIfCompletionState(OnBoardingManager.OnBoardingState state);
+        void SaveCompletedIfCompletionState(OnboardingState state);
     }
 }
