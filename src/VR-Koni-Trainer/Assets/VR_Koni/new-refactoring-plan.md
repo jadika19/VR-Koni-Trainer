@@ -5078,6 +5078,14 @@ Generic target-restore rule:
 - `MainMenuScreenManager` should not rely on `selectedView` object references alone after a rebuild; it should restore from `desiredView`.
 - If a target is invalid or hidden for the current user (for example `Admin` for a non-admin), the fallback should be explicit and logged or documented.
 
+Current Phase 5.6 implementation checkpoint:
+
+Status: implemented, Unity runtime verification pending.
+
+- `ConsultationRoomEntryPoint.ShowMainMenu()` now declares the pending main-menu target before activating/initializing the `MainMenuUIDocument`, so the first visual-tree bind can restore the intended view.
+- `MainMenuScreenManager` restores from stable `desiredView` and falls back explicitly to `Home` when the target is unknown or hidden for the current user, such as `Admin` for a non-admin.
+- Critical view visibility remains synchronous; localized headers may still update asynchronously after the content view is already visible.
+
 ### 5.7 Add lifecycle Play Mode smoke tests
 
 Presenter unit tests are useful, but these lifecycle bugs need Play Mode coverage or a small test harness.
@@ -5819,8 +5827,9 @@ After Unity tests prove the bootstrap root is unique:
    rg -n "class RootLifetimeScope|DontDestroyOnLoad|instance != null|Destroy\\(gameObject\\)" Assets/VR_Koni --glob '*.cs'
    ```
 
-2. Keep a simple defensive duplicate check if desired, but it should no longer be part of the normal lifecycle.
-3. Add a comment that duplicates indicate a scene/build-settings configuration error.
+2. Remove the temporary `ApplicationManager.instance` singleton guard if the `ApplicationManager` component now lives only under the persistent `Bootstrap` root. `ApplicationManager` should no longer need to protect itself from scene reloads once no reloadable application scene owns it.
+3. Keep a simple defensive duplicate check in `RootLifetimeScope` if desired, but it should no longer be part of the normal lifecycle.
+4. Add a comment that duplicates indicate a scene/build-settings configuration error.
 
 Do not remove the guard before `ConsultationRoom` no longer contains `RootLifetimeScope`.
 

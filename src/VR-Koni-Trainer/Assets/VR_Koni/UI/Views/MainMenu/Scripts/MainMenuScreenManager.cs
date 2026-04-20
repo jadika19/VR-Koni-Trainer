@@ -322,10 +322,31 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private void RestoreDesiredView()
         {
             if (viewsDictionary == null) return;
-            if (!viewsDictionary.TryGetValue(desiredView, out IMainMenuView view))
-                view = viewsDictionary[MainMenuView.Home];
+
+            MainMenuView target = ResolveRestorableView(desiredView);
+            if (!viewsDictionary.TryGetValue(target, out IMainMenuView view))
+                return;
 
             SwitchToView(null, view);
+        }
+
+        private MainMenuView ResolveRestorableView(MainMenuView target)
+        {
+            if (!viewsDictionary.ContainsKey(target))
+            {
+                Debug.LogWarning($"[MainMenuScreenManager] Unknown target view {target}; falling back to Home.");
+                desiredView = MainMenuView.Home;
+                return MainMenuView.Home;
+            }
+
+            if (target == MainMenuView.Admin && !(session?.CurrentUser?.IsAdmin() ?? false))
+            {
+                Debug.LogWarning("[MainMenuScreenManager] Non-admin user requested Admin view; falling back to Home.");
+                desiredView = MainMenuView.Home;
+                return MainMenuView.Home;
+            }
+
+            return target;
         }
 
         private void SwitchToView(ClickEvent _, IMainMenuView selectedView)

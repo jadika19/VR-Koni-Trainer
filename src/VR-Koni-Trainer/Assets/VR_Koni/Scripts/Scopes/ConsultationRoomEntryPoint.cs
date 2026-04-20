@@ -137,9 +137,9 @@ namespace VR_Koni.Scopes
         private void ShowMainMenu()
         {
             desiredScreenMode = ScreenMode.MainMenu;
-            ApplyDesiredScreenMode();
             EnsurePatientSelectionInitialized();
             ApplyPendingMainMenuTarget();
+            ApplyDesiredScreenMode();
             mainMenuScreenManager.Initialize();
         }
 

@@ -60,6 +60,7 @@ flowchart TD
     Root --> Repos["Repositories<br/>IUserRepository, ISurgeryRepository, ..."]
     Root --> Services["Core services<br/>ISessionService, INavigationService,<br/>IPatientSelectionService, IDatabaseService"]
     Root --> Migrator["DatabaseMigrator"]
+    Root --> AppHost["ApplicationManager / app host<br/>non-scene application glue"]
 
     Consultation --> Auth["Auth presenters/state"]
     Consultation --> MainMenu["MainMenu presenters"]
@@ -75,6 +76,8 @@ flowchart TD
 The intended architecture is a dedicated `Bootstrap` scene that is loaded once and contains the only `RootLifetimeScope`. `ConsultationRoom` and operation scenes are application scenes loaded additively by navigation. Scene scopes are recreated when their scene is loaded. Do not store scene-specific UI state in root services unless it is intentionally global session state.
 
 Current transitional state: `RootLifetimeScope` still lives in `ConsultationRoom` and calls `DontDestroyOnLoad`. Because `ConsultationRoom` is reloaded after operation-room exits, a duplicate root scope can briefly appear. The current duplicate guard disables the duplicate object immediately before destroying it. This is a compatibility workaround, not the target architecture. After the bootstrap scene exists, `RootLifetimeScope` must be removed from `ConsultationRoom` and the duplicate guard can become unnecessary.
+
+`ApplicationManager` is also transitional application glue. It may still host Unity-specific helpers such as coroutine startup, quit dialog handling, or XR shutdown while those responsibilities are being moved behind services. It must be owned by the persistent root, injected where needed, and not used as a global navigation singleton. Its private `instance` guard is only a temporary duplicate-protection mechanism while the root is still scene-owned. After the bootstrap scene owns the persistent app root, this guard should be removed or downgraded to a defensive configuration check.
 
 The reason this matters: if a reloaded `ConsultationRoomScope` parents itself to a duplicate root scope that is about to be destroyed, the scene entry point may not reliably own the Login/MainMenu documents. The visible symptom is both `LoginRegisterUIDocument` and `MainMenuUIDocument` staying active, with a main-menu shell but no working content.
 
@@ -238,6 +241,7 @@ Full scope/entry point list:
 
 - `Bootstrap` scene: contains the only root composition object and starts application navigation.
 - `RootLifetimeScope`: persistent root scope, repositories, global services, database migration.
+- `ApplicationManager` or its successor app-host component: root-owned Unity glue only, not a static navigation singleton.
 - `ConsultationRoomScope`: Login/MainMenu scene registrations.
 - `ConsultationRoomEntryPoint`: activates Login/MainMenu and declares desired UI state.
 - `OperationRoomScope`: VR operation scene registrations.
@@ -522,6 +526,7 @@ Owns the persistent application root.
 Key classes and objects:
 
 - `RootLifetimeScope`: the only root lifetime scope in the running application.
+- `ApplicationManager` or successor app-host component: root-owned Unity integration for any remaining coroutine, quit, or XR shutdown glue.
 - Optional startup component: loads `ConsultationRoom` as the first application scene if it is not already loaded.
 
 Rules:
@@ -532,6 +537,7 @@ Rules:
 - Application scenes are loaded/unloaded additively so the bootstrap scene remains present.
 - `ConsultationRoomScope` and `OperationRoomScope` parent to this persistent root.
 - The application must not rely on duplicate-root guards for normal operation after this refactor.
+- `ApplicationManager` must not use a static `instance` field for normal lifecycle ownership once it is part of the bootstrap root.
 
 ### ConsultationRoom
 
