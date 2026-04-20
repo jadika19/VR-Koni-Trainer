@@ -393,7 +393,7 @@ On PC with a Valve Index, ConsultationRoom and OperationRoom are intentionally s
 
 - ConsultationRoom runs with XR subsystems stopped.
 - Login and MainMenu use screen-space 2D UI.
-- Starting an operation initializes the XR loader if needed, loads the fresh VR scenes, then starts XR subsystems.
+- Starting an operation initializes the XR loader if needed, loads the fresh VR scenes, then starts XR subsystems so XR input binds to the current scene objects.
 - Returning to MainMenu stops XR subsystems and deinitializes the XR loader before loading ConsultationRoom again.
 - The Valve headset may show a fallback image or last submitted frame while the user continues on the PC screen. That headset fallback must not drive Login/MainMenu panel mode.
 - This keeps desktop login/menu workflows usable without the headset and keeps the operation room fully VR.
