@@ -5005,11 +5005,12 @@ Current Phase 5.4 implementation checkpoint:
 - `OnBoardingManager` no longer owns preference persistence directly. It still owns scene-facing callouts, outlines, screen visibility, and tutorial state events, but persisted progress reads/writes now go through `IOnboardingFlowService`.
 - Direct `OnboardingProgress` calls are now contained in `OnboardingFlowService` and `OnboardingProgress` itself for the covered paths.
 - Moved onboarding lesson state out of `OnBoardingManager.OnBoardingState` into the plain `OnboardingState` enum. `IOnboardingFlowService`, `OnboardingProgress`, `OnBoardingView`, and `OnboardingScreenMover` now depend on the model enum instead of a scene-facing MonoBehaviour type.
+- Made `OnboardingProgress` internal so callers outside the onboarding flow must use `IOnboardingFlowService`.
+- Added `OnboardingOperationStateController` as a scoped operation-room entry point. It subscribes to `GameManager.OnGameStateChanged` and maps operation result state to onboarding scene behavior. `OnBoardingManager` no longer injects or subscribes to `GameManager`.
 
-Still missing before 5.4 is complete:
+Remaining follow-up after 5.4:
 
-- Decide whether `OnboardingProgress` should remain as a static pure rules helper or become an internal implementation detail of `OnboardingFlowService`.
-- Consider moving operation-result-to-onboarding transitions out of `OnBoardingManager.HandleGameStateChanged(...)` once a fuller operation state/request model exists.
+- `OnboardingOperationStateController` still maps directly from `GameManager.GameState`. A future operation-state model could replace this dependency, but the ownership boundary is now explicit.
 
 ### 5.5 Remove static compatibility paths completely
 

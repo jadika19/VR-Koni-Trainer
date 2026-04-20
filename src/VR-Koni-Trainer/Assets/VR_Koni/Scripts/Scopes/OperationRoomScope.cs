@@ -25,6 +25,7 @@ namespace VR_Koni.Scopes
             builder.Register<ResultPresenter>(Lifetime.Scoped);
             builder.Register<PatientScreenPresenter>(Lifetime.Scoped);
             builder.Register<IOperationFlowService, OperationFlowService>(Lifetime.Scoped);
+            builder.RegisterEntryPoint<OnboardingOperationStateController>();
 
             builder.RegisterComponentInHierarchy<GameManager>();
             builder.RegisterComponentInHierarchy<OnBoardingManager>();

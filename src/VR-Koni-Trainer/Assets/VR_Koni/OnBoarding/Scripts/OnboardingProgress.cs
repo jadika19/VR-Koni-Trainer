@@ -1,6 +1,6 @@
 namespace VR_Koni.OnBoarding
 {
-    public static class OnboardingProgress
+    internal static class OnboardingProgress
     {
         public const int NotStarted = 0;
         public const int LegacyStarted = 1;

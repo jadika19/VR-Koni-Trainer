@@ -556,11 +556,14 @@ Key classes:
 - `ResultScreenManager`: result UI lifecycle.
 - `OnboardingState`: plain enum for onboarding lesson state. It is not owned by a scene component.
 - `OnboardingFlowService`: onboarding progress/resume/completion rules and persistence.
+- `OnboardingOperationStateController`: scoped operation-room controller that maps `GameManager.GameState` to onboarding scene behavior.
 - `OnBoardingManager`: scene-facing onboarding behavior: callouts, outlines, screen visibility, and tutorial state events.
 
 `OnBoardingManager` must not decide raw database progress values directly. It asks
 `IOnboardingFlowService` for progress decisions and persistence. Shared onboarding code must use
 the plain `OnboardingState` enum instead of referencing `OnBoardingManager` as a type container.
+`OnBoardingManager` also must not subscribe directly to `GameManager`; operation result mapping
+belongs to `OnboardingOperationStateController`.
 
 ## Folder And Assembly Target
 

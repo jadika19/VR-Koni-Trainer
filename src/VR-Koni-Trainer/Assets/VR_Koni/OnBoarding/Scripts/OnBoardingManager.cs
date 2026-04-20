@@ -11,7 +11,6 @@ namespace VR_Koni.OnBoarding
 
         private int onboardingProgress;
         private ISessionService sessionService;
-        private GameManager gameManager;
         private IOperationFlowService operationFlowService;
         private IOnboardingFlowService onboardingFlowService;
         private GameObject screenObject;
@@ -84,12 +83,10 @@ namespace VR_Koni.OnBoarding
         [Inject]
         public void Construct(
             ISessionService sessionService,
-            GameManager gameManager,
             IOperationFlowService operationFlowService,
             IOnboardingFlowService onboardingFlowService)
         {
             this.sessionService = sessionService;
-            this.gameManager = gameManager;
             this.operationFlowService = operationFlowService;
             this.onboardingFlowService = onboardingFlowService;
         }
@@ -103,29 +100,22 @@ namespace VR_Koni.OnBoarding
         {
             SaveOnBoardingStatusOnLeaving();
             OnBoardingStateChanged -= HandleOnBoardingStateChanged;
-            if (gameManager != null)
-            {
-                gameManager.OnRestartOperation -= SaveOnBoardingStatusOnLeaving;
-                gameManager.OnGameStateChanged -= HandleGameStateChanged;
-            }
         }
 
-        private void HandleGameStateChanged(GameManager.GameState newState)
+        public void ContinueAfterOperationSuccess()
         {
-            switch (newState)
-            {
-                case GameManager.GameState.OperationDone:
-                    SetScreenActive(false);
-                    UpdateOnbordingState(OnboardingState.Lesson_Cutout);
-                    break;
-                case GameManager.GameState.OperationFailed:
-                case GameManager.GameState.OperationFailedWithCutout:
-                    SetScreenActive(false);
-                    break;
-                case GameManager.GameState.OperationOngoing:
-                    SetScreenActive(!onboardingFlowService.IsCompleted(onboardingProgress));
-                    break;
-            }
+            SetScreenActive(false);
+            UpdateOnbordingState(OnboardingState.Lesson_Cutout);
+        }
+
+        public void HideForOperationResult()
+        {
+            SetScreenActive(false);
+        }
+
+        public void ShowForOperationOngoing()
+        {
+            SetScreenActive(!onboardingFlowService.IsCompleted(onboardingProgress));
         }
 
         private void HandleOnBoardingStateChanged(OnboardingState newState)
@@ -237,8 +227,6 @@ namespace VR_Koni.OnBoarding
                 SaveOnboardingProgress(onboardingProgress);
             isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
             screenObject = transform.Find("Screen")?.gameObject;
-            gameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
-            gameManager.OnGameStateChanged += HandleGameStateChanged;
 
             if (isLeftHanded)
             {

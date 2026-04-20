@@ -14,7 +14,7 @@ namespace VR_Koni.Domain
         public bool IsLeftHanded { get; set; } = false;
         public bool MirrorMovementControls { get; set; } = false;
         /// <summary>
-        /// Persisted onboarding state. See OnboardingProgress for the integer values;
+        /// Persisted onboarding state. Interpret through IOnboardingFlowService;
         /// kept as int for compatibility with existing hospital installations.
         /// </summary>
         public int IsOnboardingCompleted { get; set; }
