@@ -345,17 +345,22 @@ For MainMenu specifically, the desired tab is durable state. Returning to `Home`
 ## Navigation Lifecycle
 
 `INavigationService` owns scene transitions and XR start/stop behavior.
+Operation-room exits first go through `IOperationFlowService`, which performs
+operation-specific cleanup and then calls `INavigationService`.
 
 ```mermaid
 sequenceDiagram
     participant Caller as Result/Radial/Onboarding
+    participant Flow as IOperationFlowService
     participant Nav as INavigationService
     participant XR as XR Runtime
     participant Scene as SceneManager
     participant Entry as ConsultationRoomEntryPoint
     participant Menu as MainMenuScreenManager
 
-    Caller->>Nav: NavigateToMainMenu(target)
+    Caller->>Flow: LeaveToMainMenu(target, OperationFlowContext)
+    Flow->>Flow: cleanup operation room
+    Flow->>Nav: NavigateToMainMenu(target, NavigationContext)
     Nav->>XR: StopSubsystems if PC/Valve flow
     Nav->>Scene: Load ConsultationRoom
     Scene->>Entry: Build ConsultationRoomScope
@@ -365,14 +370,68 @@ sequenceDiagram
     Menu->>Menu: restore desired view
 ```
 
-Every operation-room exit should converge on the same navigation pipeline:
+Every operation-room exit must converge on the same operation-flow pipeline:
 
 - result screen back,
 - radial menu home,
 - onboarding exit,
 - debug exit.
 
-Future Phase 5/6 work may introduce an operation-exit service, for example `IOperationFlowService.LeaveOperationRoom(MainMenuTarget target)`, to centralize operation-specific cleanup before navigation.
+Current implementation:
+
+- `ResultScreenManager` calls `IOperationFlowService` for repeat and back-to-main-menu.
+- Radial menu home/logout actions call `IOperationFlowService`.
+- `OnBoardingManager.SkipOnBoarding()` calls `IOperationFlowService.RepeatOperation(...)`.
+- `GameManager.RestartOperation()` resets gameplay state and emits restart events, but it no longer performs scene navigation.
+
+`OperationFlowService` currently performs this cleanup before repeat, main-menu exit, or logout:
+
+- save onboarding progress if needed,
+- turn off onboarding callouts,
+- deactivate onboarding outlines,
+- hide onboarding screen,
+- hide and disable radial-menu trigger input for the exiting scene,
+- stop smoke-exhaust audio.
+
+`OperationFlowService` must not constructor-inject scene cleanup targets that also depend on
+`IOperationFlowService`. That creates a VContainer circular dependency and can break unrelated
+operation-room injection. Until cleanup targets are extracted behind independent interfaces, keep
+`OperationFlowService` constructor dependencies stable (`GameManager`, `INavigationService`) and
+discover scene cleanup targets at exit time.
+
+### Navigation Contexts
+
+`INavigationService` receives a `NavigationContext` for transition diagnostics. The context is not
+business logic; it makes the state machine observable and helps future Play Mode tests verify that
+the intended path was used.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Unknown
+    Unknown --> Login: NavigateToLogin
+    Login --> MainMenu: authenticated
+    MainMenu --> Operation: NavigateToOperation(MainMenuStartOperation)
+    MainMenu --> Operation: NavigateToOperation(MainMenuStartOperationWithOnboarding)
+    MainMenu --> Operation: NavigateToOperation(MainMenuContinueOnboarding)
+    Operation --> Operation: RepeatOperation
+    Operation --> MainMenu: ResultScreenBackToMainMenu
+    Operation --> MainMenu: RadialMenuHome
+    Operation --> Login: RadialMenuLogout
+```
+
+Current contexts:
+
+- `MainMenuStartOperation`: user starts VR without onboarding.
+- `MainMenuStartOperationWithOnboarding`: user starts VR and onboarding should begin from the start.
+- `MainMenuContinueOnboarding`: user starts VR and resumes unfinished onboarding.
+- `RepeatOperation`: result screen repeat operation.
+- `ResultScreenBackToMainMenu`: result screen back to statistics/main menu.
+- `RadialMenuHome`: radial menu home action.
+- `RadialMenuLogout`: radial menu logout action.
+
+`OperationFlowContext` is the operation-room-facing context. `OperationFlowService` maps it to
+`NavigationContext` when it calls `INavigationService`. This keeps operation cleanup language close
+to operation code, while navigation logs still describe the app-level transition.
 
 ## Platform UI Modes
 
