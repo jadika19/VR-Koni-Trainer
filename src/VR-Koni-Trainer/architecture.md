@@ -81,6 +81,55 @@ Current transitional state: `RootLifetimeScope` still lives in `ConsultationRoom
 
 The reason this matters: if a reloaded `ConsultationRoomScope` parents itself to a duplicate root scope that is about to be destroyed, the scene entry point may not reliably own the Login/MainMenu documents. The visible symptom is both `LoginRegisterUIDocument` and `MainMenuUIDocument` staying active, with a main-menu shell but no working content.
 
+Target bootstrap lifecycle:
+
+```mermaid
+sequenceDiagram
+    participant Unity as Unity Startup
+    participant Bootstrap as Bootstrap Scene
+    participant Root as RootLifetimeScope
+    participant Nav as INavigationService
+    participant Consultation as ConsultationRoom
+    participant Scope as ConsultationRoomScope
+    participant Entry as ConsultationRoomEntryPoint
+
+    Unity->>Bootstrap: load first scene
+    Bootstrap->>Root: build persistent root container
+    Root->>Root: migrate database and register root services
+    Bootstrap->>Nav: load initial ConsultationRoom
+    Nav->>Consultation: load application scene additively
+    Consultation->>Scope: build scene scope from root
+    Scope->>Entry: inject scene entry point
+    Entry->>Entry: activate Login or MainMenu document
+```
+
+Target scope lifetime:
+
+```mermaid
+stateDiagram-v2
+    [*] --> BootstrapLoaded
+    BootstrapLoaded --> ConsultationLoaded: app start
+    ConsultationLoaded --> OperationLoaded: start operation
+    OperationLoaded --> ConsultationLoaded: return to menu/login
+    ConsultationLoaded --> OperationLoaded: repeat or start next operation
+    ConsultationLoaded --> [*]: quit app
+
+    note right of BootstrapLoaded
+        RootLifetimeScope lives here only.
+        It is not recreated by scene navigation.
+    end note
+
+    note right of ConsultationLoaded
+        ConsultationRoomScope is recreated
+        whenever ConsultationRoom reloads.
+    end note
+
+    note right of OperationLoaded
+        OperationRoomScope is recreated
+        for each operation attempt.
+    end note
+```
+
 ## Core Roles
 
 ### Domain Models
@@ -347,11 +396,67 @@ Important rules:
 
 For MainMenu specifically, the desired tab is durable state. Returning to `Home` must be as reliable as returning to `Statistics`.
 
+Visual-tree rebuild lifecycle:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Inactive
+    Inactive --> Binding: UIDocument active and Initialize called
+    Binding --> Ready: rootVisualElement queried, elements cached, events subscribed
+    Ready --> Rebinding: PanelSettings or source asset rebuilds visual tree
+    Rebinding --> Ready: old handlers detached, new tree bound, desired state replayed
+    Ready --> Inactive: UIDocument disabled or scene unloaded
+    Rebinding --> Inactive: scene unload during rebuild
+
+    note right of Ready
+        Store selected tab as data,
+        not as a VisualElement reference.
+    end note
+```
+
+MainMenu restore sequence:
+
+```mermaid
+sequenceDiagram
+    participant Nav as INavigationService
+    participant Entry as ConsultationRoomEntryPoint
+    participant Doc as MainMenuUIDocument
+    participant Menu as MainMenuScreenManager
+    participant Presenter as Presenter
+
+    Nav->>Nav: store pending MainMenuTarget
+    Nav->>Entry: ConsultationRoom loaded
+    Entry->>Menu: SetDesiredView(target)
+    Entry->>Doc: SetActive(true)
+    Entry->>Menu: Initialize()
+    Menu->>Menu: bind current visual tree
+    Menu->>Menu: restore desired view synchronously
+    Menu->>Presenter: refresh user-dependent data
+```
+
 ## Navigation Lifecycle
 
 `INavigationService` owns scene transitions and XR start/stop behavior.
 Operation-room exits first go through `IOperationFlowService`, which performs
 operation-specific cleanup and then calls `INavigationService`.
+
+Application navigation lifecycle:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Login
+    Login --> MainMenu: login succeeds
+    Login --> Register: open registration
+    Register --> Login: registration succeeds or cancel
+    MainMenu --> OperationStarting: start VR
+    OperationStarting --> OperationRunning: scenes and XR ready
+    OperationRunning --> ResultScreen: success or failure
+    ResultScreen --> OperationStarting: repeat operation
+    ResultScreen --> MainMenuRestoring: back to main menu
+    OperationRunning --> MainMenuRestoring: radial menu home
+    OperationRunning --> Login: radial menu logout
+    MainMenuRestoring --> MainMenu: ConsultationRoom loaded and target restored
+```
 
 ```mermaid
 sequenceDiagram
@@ -421,6 +526,53 @@ Result persistence rules:
 - Persist exactly once per operation attempt. Use explicit finalization state rather than relying
   on result-screen visibility or scene unload order.
 
+Operation attempt persistence lifecycle:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Running
+    Running --> FailedMinimalPersisted: terminal failure before SDF data
+    Running --> SuccessPersisted: success with SDF data
+    Running --> FailedWithCutoutPersisted: failure with SDF data
+    FailedMinimalPersisted --> FailedWithCutoutPersisted: SDF data arrives later, replace row
+    FailedMinimalPersisted --> ResultVisible
+    FailedWithCutoutPersisted --> ResultVisible
+    SuccessPersisted --> ResultVisible
+    ResultVisible --> [*]: repeat, main menu, or logout
+
+    note right of Running
+        GameManager owns finalization.
+        SDFSling provides measurement data.
+    end note
+
+    note right of FailedMinimalPersisted
+        Row exists so failed attempts
+        appear in statistics.
+    end note
+```
+
+Operation persistence collaborators:
+
+```mermaid
+sequenceDiagram
+    participant Failure as FailureChecker
+    participant SDF as SDFSling
+    participant Game as GameManager
+    participant Repo as ISurgeryRepository
+    participant Stats as StatisticsPresenter
+
+    Failure->>Game: AddLoseCriteria(criteria)
+    Game->>Repo: insert minimal failed Surgery when terminal
+    SDF-->>Game: PostSurgery(frames, volume, transform)
+    alt already finalized failed attempt with SDF data
+        Game->>Repo: delete minimal row
+        Game->>Repo: insert richer failed Surgery
+    else success with SDF data
+        Game->>Repo: insert successful Surgery
+    end
+    Stats->>Repo: load surgeries for current user
+```
+
 Open decision: failed operations with generated cutout data currently persist the row and depth data,
 but cutout/statistics image assets may not be available after returning to the main menu. This should
 be decided explicitly. If failed-with-cutout results should show cutouts in statistics, introduce a
@@ -465,6 +617,24 @@ to operation code, while navigation logs still describe the app-level transition
 ## Platform UI Modes
 
 The app supports two important runtime modes.
+
+Platform lifecycle comparison:
+
+```mermaid
+stateDiagram-v2
+    [*] --> DetectPlatform
+    DetectPlatform --> QuestWorldSpace: Android or forced world-space mode
+    DetectPlatform --> PcScreenSpace: PC Valve flow
+
+    QuestWorldSpace --> QuestOperation: start operation
+    QuestOperation --> QuestWorldSpace: return to menu, keep XR/world-space
+
+    PcScreenSpace --> PcStartingXR: start operation
+    PcStartingXR --> PcOperation: XR started and operation scenes loaded
+    PcOperation --> PcFallbackFrame: return to menu
+    PcFallbackFrame --> PcStoppingXR: submit continue-on-PC frame
+    PcStoppingXR --> PcScreenSpace: XR stopped, ConsultationRoom screen-space
+```
 
 ### Quest / Standalone VR
 
