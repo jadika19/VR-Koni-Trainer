@@ -13,6 +13,7 @@ namespace VR_Koni.Services
     public class ApplicationNavigationService : INavigationService
     {
         private readonly LifetimeScope rootScope;
+        private readonly ApplicationManager applicationManager;
         private readonly IPatientSelectionService patientSelectionService;
         private readonly ISessionService sessionService;
         private MainMenuTarget? pending;
@@ -49,10 +50,12 @@ namespace VR_Koni.Services
 
         public ApplicationNavigationService(
             LifetimeScope rootScope,
+            ApplicationManager applicationManager,
             IPatientSelectionService patientSelectionService,
             ISessionService sessionService)
         {
             this.rootScope = rootScope;
+            this.applicationManager = applicationManager;
             this.patientSelectionService = patientSelectionService;
             this.sessionService = sessionService;
         }
@@ -128,7 +131,7 @@ namespace VR_Koni.Services
                 activeContext = context;
                 Debug.Log(
                     $"[ApplicationNavigationService] Starting {transition} from {currentMode}. Context: {context}.");
-                ApplicationManager.StartIEnumerator(routine);
+                applicationManager.StartIEnumerator(routine);
             }
             catch (Exception e)
             {

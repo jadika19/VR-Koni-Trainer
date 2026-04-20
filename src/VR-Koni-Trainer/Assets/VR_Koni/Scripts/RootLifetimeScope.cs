@@ -59,6 +59,7 @@ namespace VR_Koni
             });
 
             // ── Phase 2: Services (Singleton) ────────────────────────────────────
+            builder.RegisterComponentInHierarchy<ApplicationManager>();
             builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
             builder.Register<INavigationService, ApplicationNavigationService>(Lifetime.Singleton);
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);

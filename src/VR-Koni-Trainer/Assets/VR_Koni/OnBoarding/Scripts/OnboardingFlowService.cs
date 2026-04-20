@@ -9,6 +9,7 @@ namespace VR_Koni.OnBoarding
     {
         private readonly ISessionService sessionService;
         private readonly IPreferencesRepository preferencesRepository;
+        private int? pendingLaunchProgress;
 
         public OnboardingFlowService(
             ISessionService sessionService,
@@ -33,12 +34,20 @@ namespace VR_Koni.OnBoarding
 
         public void SetPendingLaunchProgress(int rawValue)
         {
-            OnboardingProgress.SetPendingLaunchProgress(rawValue);
+            pendingLaunchProgress = rawValue;
         }
 
         public int ConsumePendingLaunchProgress(int persistedRawValue, out bool consumedPending)
         {
-            return OnboardingProgress.ConsumePendingLaunchProgress(persistedRawValue, out consumedPending);
+            consumedPending = false;
+
+            if (!pendingLaunchProgress.HasValue)
+                return persistedRawValue;
+
+            int rawValue = pendingLaunchProgress.Value;
+            pendingLaunchProgress = null;
+            consumedPending = true;
+            return rawValue;
         }
 
         public bool ShouldShowMenuChoice(int rawValue)

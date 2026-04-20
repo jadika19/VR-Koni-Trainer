@@ -4999,6 +4999,8 @@ The operation room should be able to ask: "what mode am I in?" without directly 
 
 Current Phase 5.4 implementation checkpoint:
 
+Status: completed and runtime-tested.
+
 - Added `IOnboardingFlowService` / `OnboardingFlowService`.
 - Registered `OnboardingFlowService` in `RootLifetimeScope` as a singleton so ConsultationRoom and OperationRoom share the same onboarding launch-progress state.
 - `MainMenuScreenManager` no longer reads onboarding progress rules directly from `OnboardingProgress`; it asks `IOnboardingFlowService` whether to show the checkbox, what the default choice is, and what launch progress should be used.
@@ -5007,6 +5009,16 @@ Current Phase 5.4 implementation checkpoint:
 - Moved onboarding lesson state out of `OnBoardingManager.OnBoardingState` into the plain `OnboardingState` enum. `IOnboardingFlowService`, `OnboardingProgress`, `OnBoardingView`, and `OnboardingScreenMover` now depend on the model enum instead of a scene-facing MonoBehaviour type.
 - Made `OnboardingProgress` internal so callers outside the onboarding flow must use `IOnboardingFlowService`.
 - Added `OnboardingOperationStateController` as a scoped operation-room entry point. It subscribes to `GameManager.OnGameStateChanged` and maps operation result state to onboarding scene behavior. `OnBoardingManager` no longer injects or subscribes to `GameManager`.
+
+Runtime-tested paths:
+
+- new user onboarding,
+- existing completed user without onboarding,
+- existing completed user with onboarding checked,
+- continue unfinished onboarding,
+- successful operation during onboarding and continuation to cutout/LLETZ,
+- failed operation hiding onboarding and showing result screen,
+- skip/end onboarding restarting the operation.
 
 Remaining follow-up after 5.4:
 
@@ -5024,6 +5036,21 @@ After Phase 4 is complete, the codebase should have no production callers of:
 - static "pending" state for navigation, except where explicitly justified and documented
 
 If a static bridge still exists temporarily, it must delegate to the injected service and log a warning in development builds only.
+
+Current Phase 5.5 implementation checkpoint:
+
+Status: implemented, Unity runtime verification pending.
+
+- No production callers remain for `ApplicationManager.SwitchTo...`.
+- No production callers remain for `GameManager.Instance`.
+- No production callers remain for `DataManager.Instance`.
+- Removed static onboarding pending launch state. Pending launch progress now lives on the root-scoped `OnboardingFlowService` instance.
+- Removed production static calls to `ApplicationManager.StartIEnumerator(...)` and `ApplicationManager.AskToQuit(...)`. `ApplicationNavigationService`, `LoginRegisterScreenManager`, and `MainMenuScreenManager` now receive the root `ApplicationManager` through VContainer and call instance methods.
+- `RootLifetimeScope` registers `ApplicationManager` as a root component dependency.
+
+Temporary exception:
+
+- `ApplicationManager` still has a private static `instance` field for duplicate prevention and `DontDestroyOnLoad` ownership. This should disappear with the Phase 7.5 bootstrap scene, where the persistent application root is represented by scene structure instead of duplicate-root guards.
 
 ### 5.6 Make return-to-main-menu deterministic
 

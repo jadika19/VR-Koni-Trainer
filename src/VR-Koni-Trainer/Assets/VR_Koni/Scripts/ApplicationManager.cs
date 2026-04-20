@@ -41,7 +41,7 @@ namespace VR_Koni
             instance = null;
         }
 
-        public static void StartIEnumerator(IEnumerator coroutine) => instance.StartCoroutine(coroutine);
+        public void StartIEnumerator(IEnumerator coroutine) => StartCoroutine(coroutine);
 
         private static void ShutdownXr()
         {
@@ -53,7 +53,7 @@ namespace VR_Koni
             xr.DeinitializeLoader();
         }
 
-        public static void AskToQuit(VisualElement rootElement)
+        public void AskToQuit(VisualElement rootElement)
         {
             Dialog dialog = new DialogBuilder()
                             .WithHeader(L("MainMenuScreenLogOutPopupHeaderText", ProjectConstants.UiToolKitLocalizationTableName))

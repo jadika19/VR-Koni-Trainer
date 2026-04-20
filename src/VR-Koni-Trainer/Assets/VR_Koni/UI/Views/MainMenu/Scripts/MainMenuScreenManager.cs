@@ -74,6 +74,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private StatisticsPresenter statisticsPresenter;
         private INavigationService navigationService;
         private IOnboardingFlowService onboardingFlowService;
+        private ApplicationManager applicationManager;
         private IPatientRepository patientRepository;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
@@ -89,12 +90,14 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IAdminSettingsRepository adminSettingsRepo,
             IPatientRepository patientRepository,
             INavigationService navigationService,
-            IOnboardingFlowService onboardingFlowService)
+            IOnboardingFlowService onboardingFlowService,
+            ApplicationManager applicationManager)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
             this.navigationService = navigationService;
             this.onboardingFlowService = onboardingFlowService;
+            this.applicationManager = applicationManager;
             this.patientRepository = patientRepository;
             session = sessionService;
             adminView = new MainMenuAdminView(
@@ -461,7 +464,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private void QuitButtonClicked()
         {
-            ApplicationManager.AskToQuit(RootElement);
+            applicationManager.AskToQuit(RootElement);
         }
 
         /// <summary>
