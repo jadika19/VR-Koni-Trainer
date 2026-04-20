@@ -9,17 +9,20 @@ namespace VR_Koni.Scopes
     {
         private readonly ResultScreenManager resultScreenManager;
         private readonly PatientScreenManager patientScreenManager;
+        private readonly OnBoardingView onBoardingView;
         private readonly HeightAdjustment heightAdjustment;
         private readonly UserPreferenceLoader userPreferenceLoader;
 
         public OperationRoomEntryPoint(
             ResultScreenManager resultScreenManager,
             PatientScreenManager patientScreenManager,
+            OnBoardingView onBoardingView,
             HeightAdjustment heightAdjustment,
             UserPreferenceLoader userPreferenceLoader)
         {
             this.resultScreenManager = resultScreenManager;
             this.patientScreenManager = patientScreenManager;
+            this.onBoardingView = onBoardingView;
             this.heightAdjustment = heightAdjustment;
             this.userPreferenceLoader = userPreferenceLoader;
         }
@@ -29,6 +32,7 @@ namespace VR_Koni.Scopes
             userPreferenceLoader.Apply();
             resultScreenManager.Initialize();
             patientScreenManager.Initialize();
+            onBoardingView.Initialize();
             heightAdjustment.Initialize();
         }
     }

@@ -4887,12 +4887,14 @@ Already changed in the first Phase 5.2 pass:
 - `UIPanelSettingsSwitcher` no longer owns its own frame wait for presence style application; it waits for the UI manager readiness signal.
 - `MainMenuScreenManager` stores a durable desired target view and replays it after every visual-tree rebind.
 - `INavigationService.NavigateToMainMenu(...)` requires an explicit `MainMenuTarget`, so callers cannot accidentally rely on an implicit default.
+- `OnBoardingManager` no longer uses `Invoke("DelayedStartup", 2.0f)` to start/resume onboarding. It initializes its outline dependencies first, applies screen visibility from the saved progress, and then starts from the saved progress immediately.
+- `OnBoardingView` is now explicitly initialized by `OperationRoomEntryPoint` after VContainer injection, subscribes through the shared `UIManager` lifecycle, and replays the current onboarding manager state after bind/rebind. This follows the same rule as MainMenu: late subscribers must restore from durable state instead of relying on the original event timing.
 
 Not done yet:
 
 - Audit all remaining lifecycle-related uses of `yield return null`, `Invoke(...)`, `StartCoroutine(...)`, and debug-log-dependent timing.
 - Decide case by case which coroutines are valid gameplay/scene-loading work and which are hidden readiness waits.
-- Check whether result screen, onboarding screen, operation exit, and debug surgery flows need the same explicit ready/replay pattern as main menu.
+- Check whether result screen, operation exit, and debug surgery flows need the same explicit ready/replay pattern as main menu and onboarding.
 - Ensure result-screen exit, radial-menu home/logout, onboarding completion/skip, and debug-operation exit converge into one operation-exit pipeline.
 - Add or document smoke tests for the known fragile paths.
 

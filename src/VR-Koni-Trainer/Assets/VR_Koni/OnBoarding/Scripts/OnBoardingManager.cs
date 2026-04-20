@@ -25,6 +25,7 @@ namespace VR_Koni.OnBoarding
         
         private bool isTutorialActive = false;
         private bool isDebugModeActive = false;
+        public bool IsTutorialActive => isTutorialActive;
         
         public enum OnBoardingState
         {
@@ -305,10 +306,6 @@ namespace VR_Koni.OnBoarding
                 calloutAffordanceTriggerUI,
             };
 
-            SetScreenActive(!OnboardingProgress.IsCompleted(onboardingProgress));
-            
-            Invoke("DelayedStartup", 2.0f);
-            
             outlineManagers = GetComponents<OutlineManager>();
             
             if (outlineManagers.Length < 2 || outlineManagers.Length >= 3)
@@ -316,9 +313,12 @@ namespace VR_Koni.OnBoarding
                 Debug.LogError("Es wurden nicht genau zwei OutlineManager-Instanzen gefunden!");
                 isOutlineFunctional = false;
             }
+
+            SetScreenActive(!OnboardingProgress.IsCompleted(onboardingProgress));
+            StartTutorialFromProgress();
         }
 
-        private void DelayedStartup()
+        private void StartTutorialFromProgress()
         {
             if (isDebugModeActive) UpdateOnbordingState(OnBoardingState.Lesson_Start);
 

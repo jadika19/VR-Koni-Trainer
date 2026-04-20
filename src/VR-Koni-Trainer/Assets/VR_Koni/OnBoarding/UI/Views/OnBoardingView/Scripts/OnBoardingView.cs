@@ -13,6 +13,8 @@ namespace VR_Koni.OperationRoom
 {
     public class OnBoardingView : UIManager
     {
+        protected override bool RequiresExplicitInitialize => true;
+
         public VisualElement rootElement { get; private set; }
         public VisualTreeAsset stepperElementAsset;
         
@@ -36,28 +38,17 @@ namespace VR_Koni.OperationRoom
             this.onBoardingManager = onBoardingManager;
         }
         
-        private void Start()
-        {
-            enumCount = Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)).Length;
-            stepperContainer = rootElement.Q<VisualElement>("StepperContainer");
-
-            for (int i = 0; i < enumCount; i++)
-            {
-                VisualElement stepperElementClone = stepperElementAsset.CloneTree();
-                stepperElementClone.name = $"StepperElement_{i}";
-                stepperContainer.Add(stepperElementClone);
-            }
-        }
-
         public override void SetupVisualElements(VisualElement rootElement)
         {
             this.rootElement = rootElement;
             lessonViews.Clear();
+            enumCount = Enum.GetValues(typeof(OnBoardingManager.OnBoardingState)).Length;
 
             nextLessonButton = rootElement.Q<Button>("NextLesson");
             previousLessonButton = rootElement.Q<Button>("PreviousLesson");
             defaultText = rootElement.Q<Label>("Default");
             indexText = rootElement.Q<Label>("Index");
+            stepperContainer = rootElement.Q<VisualElement>("StepperContainer");
             
             skipOnBoardingButton = rootElement.Q<Button>("SkipOnBoardingButton");
             endOnBoardingButton = rootElement.Q<Button>("EndOnBoardingButton");
@@ -68,14 +59,14 @@ namespace VR_Koni.OperationRoom
             if (defaultText == null || indexText == null)
                 Debug.LogError("OnBoardingView: Label 'defaultText' or 'indexText' not found in Lesson_Grab UXML!");
             
-            indexText.SetIsVisible(false);
+            indexText?.SetIsVisible(false);
             
             foreach (InputDevice device in InputSystem.devices)
             {
                 if (device is ValveIndexControllerProfile.ValveIndexController)
                 {
-                    defaultText.SetIsVisible(false);
-                    indexText.SetIsVisible(true);
+                    defaultText?.SetIsVisible(false);
+                    indexText?.SetIsVisible(true);
                     break; 
                 }
             }
@@ -93,28 +84,67 @@ namespace VR_Koni.OperationRoom
                     Debug.LogWarning($"OnBoardingView: SubView für {state} im UXML nicht gefunden.");
                 }
             }
+
+            BuildStepper();
         }
 
         public override void SubscribeToEvents()
         {
-            nextLessonButton.clicked += OnNextLessonButtonClicked;
-            previousLessonButton.clicked += OnPreviousLessonButtonClicked;
-            skipOnBoardingButton.clicked += EndOnboarding_OnClick;
-            endOnBoardingButton.clicked += EndOnboarding_OnClick;
+            if (nextLessonButton != null)
+                nextLessonButton.clicked += OnNextLessonButtonClicked;
+            if (previousLessonButton != null)
+                previousLessonButton.clicked += OnPreviousLessonButtonClicked;
+            if (skipOnBoardingButton != null)
+                skipOnBoardingButton.clicked += EndOnboarding_OnClick;
+            if (endOnBoardingButton != null)
+                endOnBoardingButton.clicked += EndOnboarding_OnClick;
            
             if (onBoardingManager != null)
                 onBoardingManager.OnBoardingStateChanged += OnBoardingStateChanged;
+
+            ReplayCurrentState();
         }
 
         public override void UnsubscribeFromEvents()
         {
-            nextLessonButton.clicked -= OnNextLessonButtonClicked;
-            previousLessonButton.clicked -= OnPreviousLessonButtonClicked;
-            skipOnBoardingButton.clicked -= EndOnboarding_OnClick;
-            endOnBoardingButton.clicked -= EndOnboarding_OnClick;
+            if (nextLessonButton != null)
+                nextLessonButton.clicked -= OnNextLessonButtonClicked;
+            if (previousLessonButton != null)
+                previousLessonButton.clicked -= OnPreviousLessonButtonClicked;
+            if (skipOnBoardingButton != null)
+                skipOnBoardingButton.clicked -= EndOnboarding_OnClick;
+            if (endOnBoardingButton != null)
+                endOnBoardingButton.clicked -= EndOnboarding_OnClick;
 
             if (onBoardingManager != null)
                 onBoardingManager.OnBoardingStateChanged -= OnBoardingStateChanged;
+        }
+
+        protected override void OnReinitialized()
+        {
+            ReplayCurrentState();
+        }
+
+        private void BuildStepper()
+        {
+            if (stepperContainer == null || stepperElementAsset == null)
+                return;
+
+            stepperContainer.Clear();
+            for (int i = 0; i < enumCount; i++)
+            {
+                VisualElement stepperElementClone = stepperElementAsset.CloneTree();
+                stepperElementClone.name = $"StepperElement_{i}";
+                stepperContainer.Add(stepperElementClone);
+            }
+        }
+
+        private void ReplayCurrentState()
+        {
+            if (onBoardingManager == null || !onBoardingManager.IsTutorialActive)
+                return;
+
+            OnBoardingStateChanged(onBoardingManager.CurrentState);
         }
         
         private void OnNextLessonButtonClicked()
@@ -159,6 +189,9 @@ namespace VR_Koni.OperationRoom
         
         private void ShowStepperForState(OnBoardingManager.OnBoardingState state)
         {
+            if (stepperContainer == null)
+                return;
+
             var stepperElements = stepperContainer.Children().ToList();
             int currentIndex = (int)state;
 
@@ -185,23 +218,23 @@ namespace VR_Koni.OperationRoom
 
         private void UpdateButtonVisibility(OnBoardingManager.OnBoardingState state)
         {
-            nextLessonButton.SetIsVisible(true);
-            previousLessonButton.SetIsVisible(true);
-            endOnBoardingButton.SetIsVisible(false);
+            nextLessonButton?.SetIsVisible(true);
+            previousLessonButton?.SetIsVisible(true);
+            endOnBoardingButton?.SetIsVisible(false);
             
             if ((int)state >= enumCount - 1 || state == OnBoardingManager.OnBoardingState.Lesson_Sling_Cut)
             {
-                nextLessonButton.SetIsVisible(false);
+                nextLessonButton?.SetIsVisible(false);
             }
             
             if (state == OnBoardingManager.OnBoardingState.Lesson_Start || state == OnBoardingManager.OnBoardingState.Lesson_Cutout) // After OperationDone there should be no back button
             {
-                previousLessonButton.SetIsVisible(false);
+                previousLessonButton?.SetIsVisible(false);
             }
 
             if (state == OnBoardingManager.OnBoardingState.Lesson_Lletz)
             {
-                endOnBoardingButton.SetIsVisible(true);
+                endOnBoardingButton?.SetIsVisible(true);
             }
         }
         private void EndOnboarding_OnClick()

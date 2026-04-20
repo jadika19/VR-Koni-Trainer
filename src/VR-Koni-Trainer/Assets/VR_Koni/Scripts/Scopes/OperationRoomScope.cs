@@ -25,6 +25,7 @@ namespace VR_Koni.Scopes
 
             builder.RegisterComponentInHierarchy<GameManager>();
             builder.RegisterComponentInHierarchy<OnBoardingManager>();
+            builder.RegisterComponentInHierarchy<OnBoardingView>();
             builder.RegisterComponentInHierarchy<ResultScreenManager>();
             builder.RegisterComponentInHierarchy<HeightAdjustment>();
             builder.RegisterComponentInHierarchy<FailureChecker>();
@@ -33,7 +34,6 @@ namespace VR_Koni.Scopes
 
             builder.RegisterBuildCallback(resolver =>
             {
-                InjectAllInScene<OnBoardingView>(resolver);
                 InjectAllInScene<OnboardingScreenMover>(resolver);
                 InjectAllInScene<SwitchToLoginRegister>(resolver);
                 InjectAllInScene<SwitchToMainMenu>(resolver);
