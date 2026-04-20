@@ -5087,6 +5087,13 @@ Status: implemented, Unity runtime verification pending.
 - Critical view visibility remains synchronous; localized headers may still update asynchronously after the content view is already visible.
 - `GameManager` now owns operation-result persistence for all terminal operation paths. Successful operations refuse to persist without SDF frame data; immediate failures persist a minimal failed surgery row; if SDF data arrives afterward for that failed operation, the minimal row is replaced by the richer cutout-backed row.
 
+Follow-up decision:
+
+- Runtime test result: failed operations are now saved once, successful operations still work, and failed operations with SDF/depth data show depth data in statistics. However, failed operations with an existing cutout do not currently show the cutout/images in statistics; the cutout is only visible directly after the operation in VR.
+- Decide later whether this is desired. It may be acceptable that failed statistics focus on failure/depth data and do not persist cutout screenshots, but this should be an explicit product/training decision.
+- Likely technical cause: `ObjectScreenshot` still listens to `GameManager.OnOperationCompleted`, and the statistics detail view uses `surgery.GetImagePath()` to load persisted screenshot/cutout images. The new failed-with-cutout lifecycle can persist the surgery row and SDF frame data, but cutout screenshots/assets may not be captured or may be captured before/after the row replacement in a folder that no longer matches the final surgery id.
+- If failed-with-cutout statistics should show cutouts, split the event semantics: keep a result-persistence event for all saved surgeries, add a dedicated `OnCutoutAssetsReady` / `OnSurgeryCutoutReady(Surgery surgery)` event for rows that have generated SDF/cutout data, and let `ObjectScreenshot` subscribe to that event. Trigger it only after the final persisted surgery id is known, including the replacement path from minimal failed row to richer cutout-backed failed row.
+
 ### 5.7 Add lifecycle Play Mode smoke tests
 
 Presenter unit tests are useful, but these lifecycle bugs need Play Mode coverage or a small test harness.

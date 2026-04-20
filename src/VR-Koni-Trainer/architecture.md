@@ -421,6 +421,13 @@ Result persistence rules:
 - Persist exactly once per operation attempt. Use explicit finalization state rather than relying
   on result-screen visibility or scene unload order.
 
+Open decision: failed operations with generated cutout data currently persist the row and depth data,
+but cutout/statistics image assets may not be available after returning to the main menu. This should
+be decided explicitly. If failed-with-cutout results should show cutouts in statistics, introduce a
+separate cutout-assets-ready event after the final persisted surgery id is known, and let
+`ObjectScreenshot` capture into that final `surgery.GetImagePath()` folder. Do not overload a generic
+operation-completed event with both persistence and screenshot responsibilities.
+
 ### Navigation Contexts
 
 `INavigationService` receives a `NavigationContext` for transition diagnostics. The context is not
