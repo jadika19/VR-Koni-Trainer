@@ -402,6 +402,14 @@ namespace VR_Koni.OnBoarding
                 }
             }
         }
+
+        public void PrepareForOperationExit()
+        {
+            SaveOnBoardingStatusOnLeaving();
+            TurnOffAllCallouts();
+            DeactivateAllOutlines();
+            SetScreenActive(false);
+        }
         
         public void SkipOnBoarding()
         {
@@ -409,7 +417,7 @@ namespace VR_Koni.OnBoarding
             isTutorialActive = false;
             SetScreenActive(false);
 
-            operationFlowService.RepeatOperation();
+            operationFlowService.RepeatOperation(OperationFlowContext.OnboardingSkip);
         }
 
         private void SetScreenActive(bool active)

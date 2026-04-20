@@ -80,13 +80,15 @@ public class ResultScreenManager : UIManager, IResultView
     private void RepeatOperationButtonClicked()
     {
         Debug.Log("[ResultScreen] Repeat operation clicked.");
-        operationFlowService.RepeatOperation();
+        operationFlowService.RepeatOperation(OperationFlowContext.ResultScreenRepeat);
     }
 
     private void BackToMainMenuButtonClicked()
     {
         Debug.Log("[ResultScreen] Back to main menu clicked.");
-        operationFlowService.LeaveToMainMenu(MainMenuTarget.Statistics);
+        operationFlowService.LeaveToMainMenu(
+            MainMenuTarget.Statistics,
+            OperationFlowContext.ResultScreenBackToMainMenu);
     }
 
     public void ShowSuccess(int lletz, float maxDepth, float contactTime)

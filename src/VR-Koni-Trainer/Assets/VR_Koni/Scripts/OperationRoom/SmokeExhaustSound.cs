@@ -112,5 +112,10 @@ namespace VR_Koni.OperationRoom
                 soundIsOn = false;
             }
         }
+
+        public void PrepareForOperationExit()
+        {
+            DisableSmokeExhaustSound();
+        }
     }
 }

@@ -6,8 +6,18 @@ namespace VR_Koni.Core.Services
     /// </summary>
     public interface IOperationFlowService
     {
-        void RepeatOperation();
-        void LeaveToMainMenu(MainMenuTarget target);
-        void LeaveToLogin();
+        void RepeatOperation(OperationFlowContext context = OperationFlowContext.Unknown);
+        void LeaveToMainMenu(MainMenuTarget target, OperationFlowContext context = OperationFlowContext.Unknown);
+        void LeaveToLogin(OperationFlowContext context = OperationFlowContext.Unknown);
+    }
+
+    public enum OperationFlowContext
+    {
+        Unknown,
+        ResultScreenRepeat,
+        ResultScreenBackToMainMenu,
+        RadialMenuHome,
+        RadialMenuLogout,
+        OnboardingSkip
     }
 }

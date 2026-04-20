@@ -4958,12 +4958,14 @@ Current Phase 5.3 implementation checkpoint:
 - Radial menu home/logout actions now call `IOperationFlowService` instead of direct navigation.
 - Onboarding skip now calls `IOperationFlowService.RepeatOperation()`.
 - `GameManager.RestartOperation()` no longer performs scene navigation. It resets gameplay state and emits restart state; `OperationFlowService` owns the repeat-operation navigation decision.
+- `OperationFlowService` now runs explicit operation-exit cleanup before repeat, main-menu exit, and logout. The first cleanup set covers onboarding progress/callouts/outlines/screen visibility, radial-menu visibility/input subscription, and smoke-exhaust audio.
+- Added `OperationFlowContext` so logs and future Play Mode tests can distinguish result-screen repeat, result-screen back-to-main-menu, radial-menu home, radial-menu logout, and onboarding skip.
+- Debug surgery currently drives the operation to a normal result state and does not own a separate exit/repeat action. Its result-screen exits therefore already go through `IOperationFlowService`.
 
 Still missing before Phase 5.3 is complete:
 
-- Move operation-exit cleanup into `OperationFlowService` instead of relying only on `OnDestroy()`/restart events.
-- Decide whether debug surgery should call the same operation-flow service for any explicit exit/repeat behavior.
-- Add a small transition context enum so logs and future tests can distinguish normal start, repeat, onboarding restart, debug start, main-menu exit, and logout.
+- Decide whether future debug-start behavior should be represented as an operation-start context in `INavigationService` / the future navigation state machine.
+- If more operation-exit resources are found, add them to the explicit `OperationFlowService` cleanup path instead of relying on `OnDestroy()` timing.
 
 ### 5.4 Separate operation flow from onboarding flow
 
