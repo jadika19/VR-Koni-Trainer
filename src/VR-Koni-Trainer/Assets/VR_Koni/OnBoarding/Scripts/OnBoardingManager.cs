@@ -385,10 +385,10 @@ namespace VR_Koni.OnBoarding
         
         public void DeactivateAllOutlines()
         {
-            if (isOutlineFunctional)
+            if (isOutlineFunctional && outlineManagers != null && outlineManagers.Length >= 2)
             {
-                outlineManagers[0].DisableOutline();
-                outlineManagers[1].DisableOutline();
+                outlineManagers[0]?.DisableOutline();
+                outlineManagers[1]?.DisableOutline();
             }
         }
 

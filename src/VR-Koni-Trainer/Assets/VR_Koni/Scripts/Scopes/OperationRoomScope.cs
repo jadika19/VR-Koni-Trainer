@@ -34,8 +34,6 @@ namespace VR_Koni.Scopes
             builder.RegisterComponentInHierarchy<FailureChecker>();
             builder.RegisterComponentInHierarchy<PatientScreenManager>();
             builder.RegisterComponentInHierarchy<UserPreferenceLoader>();
-            builder.RegisterComponentInHierarchy<RadialMenuTrigger>();
-            builder.RegisterComponentInHierarchy<SmokeExhaustSound>();
 
             builder.RegisterBuildCallback(resolver =>
             {
@@ -46,12 +44,14 @@ namespace VR_Koni.Scopes
                 InjectAllInScene<SDFSling>(resolver);
                 InjectAllInScene<SDFTextureGenerator>(resolver);
                 InjectAllInScene<HapticFeedback>(resolver);
+                InjectAllInScene<SmokeExhaustSound>(resolver);
                 InjectAllInScene<TeleportPlayer>(resolver);
                 InjectAllInScene<HeadTriggerDetection>(resolver);
                 InjectAllInScene<ObjectScreenshot>(resolver);
                 InjectAllInScene<HandednessHandler>(resolver);
                 InjectAllInScene<HandednessHandlerSpline>(resolver);
                 InjectAllInScene<SwapInputActions>(resolver);
+                InjectAllInScene<RadialMenuTrigger>(resolver);
                 InjectAllInScene<ZoomAdjustment>(resolver);
                 InjectAllInScene<RayMarchHelper>(resolver);
 #if UNITY_EDITOR

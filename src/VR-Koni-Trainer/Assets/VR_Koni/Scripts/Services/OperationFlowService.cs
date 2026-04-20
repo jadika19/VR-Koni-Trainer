@@ -9,22 +9,13 @@ namespace VR_Koni.Services
     {
         private readonly GameManager gameManager;
         private readonly INavigationService navigationService;
-        private readonly OnBoardingManager onBoardingManager;
-        private readonly RadialMenuTrigger radialMenuTrigger;
-        private readonly SmokeExhaustSound smokeExhaustSound;
 
         public OperationFlowService(
             GameManager gameManager,
-            INavigationService navigationService,
-            OnBoardingManager onBoardingManager,
-            RadialMenuTrigger radialMenuTrigger,
-            SmokeExhaustSound smokeExhaustSound)
+            INavigationService navigationService)
         {
             this.gameManager = gameManager;
             this.navigationService = navigationService;
-            this.onBoardingManager = onBoardingManager;
-            this.radialMenuTrigger = radialMenuTrigger;
-            this.smokeExhaustSound = smokeExhaustSound;
         }
 
         public void RepeatOperation(OperationFlowContext context = OperationFlowContext.Unknown)
@@ -54,9 +45,15 @@ namespace VR_Koni.Services
         private void PrepareForOperationExit(OperationFlowContext context)
         {
             Debug.Log($"[OperationFlowService] Preparing operation room for exit. Context: {context}.");
-            radialMenuTrigger.PrepareForOperationExit();
-            smokeExhaustSound.PrepareForOperationExit();
-            onBoardingManager.PrepareForOperationExit();
+
+            foreach (RadialMenuTrigger radialMenuTrigger in Object.FindObjectsOfType<RadialMenuTrigger>(true))
+                radialMenuTrigger.PrepareForOperationExit();
+
+            foreach (SmokeExhaustSound smokeExhaustSound in Object.FindObjectsOfType<SmokeExhaustSound>(true))
+                smokeExhaustSound.PrepareForOperationExit();
+
+            foreach (OnBoardingManager onBoardingManager in Object.FindObjectsOfType<OnBoardingManager>(true))
+                onBoardingManager.PrepareForOperationExit();
         }
     }
 }

@@ -4961,6 +4961,7 @@ Current Phase 5.3 implementation checkpoint:
 - `OperationFlowService` now runs explicit operation-exit cleanup before repeat, main-menu exit, and logout. The first cleanup set covers onboarding progress/callouts/outlines/screen visibility, radial-menu visibility/input subscription, and smoke-exhaust audio.
 - Added `OperationFlowContext` so logs and future Play Mode tests can distinguish result-screen repeat, result-screen back-to-main-menu, radial-menu home, radial-menu logout, and onboarding skip.
 - Debug surgery currently drives the operation to a normal result state and does not own a separate exit/repeat action. Its result-screen exits therefore already go through `IOperationFlowService`.
+- Important VContainer lesson: do not constructor-inject scene cleanup targets into `OperationFlowService` if those targets also depend on `IOperationFlowService`. That creates circular resolution and breaks unrelated operation-room injection. Until cleanup targets are extracted behind independent interfaces, the flow service should keep constructor dependencies stable (`GameManager`, `INavigationService`) and discover scene cleanup targets at exit time.
 
 Still missing before Phase 5.3 is complete:
 
