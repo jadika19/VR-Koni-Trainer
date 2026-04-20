@@ -4951,6 +4951,20 @@ Recommended next extraction:
 - Result screen "Back to main menu", radial menu "Home", onboarding exits, and debug exits should call this shared path.
 - That path should own any pre-navigation cleanup that is specific to leaving the operation room, such as disabling radial input/menu interaction, saving onboarding progress, and then calling `INavigationService`.
 
+Current Phase 5.3 implementation checkpoint:
+
+- Added `IOperationFlowService` as the first shared operation-room flow gateway.
+- Result-screen repeat/back buttons now call `IOperationFlowService` instead of directly calling `GameManager`/`INavigationService`.
+- Radial menu home/logout actions now call `IOperationFlowService` instead of direct navigation.
+- Onboarding skip now calls `IOperationFlowService.RepeatOperation()`.
+- `GameManager.RestartOperation()` no longer performs scene navigation. It resets gameplay state and emits restart state; `OperationFlowService` owns the repeat-operation navigation decision.
+
+Still missing before Phase 5.3 is complete:
+
+- Move operation-exit cleanup into `OperationFlowService` instead of relying only on `OnDestroy()`/restart events.
+- Decide whether debug surgery should call the same operation-flow service for any explicit exit/repeat behavior.
+- Add a small transition context enum so logs and future tests can distinguish normal start, repeat, onboarding restart, debug start, main-menu exit, and logout.
+
 ### 5.4 Separate operation flow from onboarding flow
 
 Onboarding currently influences operation start, operation result, repeat operation, and completion persistence. This makes it easy to miss one path.

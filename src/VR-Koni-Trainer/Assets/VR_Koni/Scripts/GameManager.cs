@@ -22,19 +22,16 @@ namespace VR_Koni
         private ISessionService sessionService;
         private IPatientSelectionService patientService;
         private ISurgeryRepository surgeryRepo;
-        private INavigationService navigationService;
 
         [Inject]
         public void Construct(
             ISessionService sessionService,
             IPatientSelectionService patientService,
-            ISurgeryRepository surgeryRepo,
-            INavigationService navigationService)
+            ISurgeryRepository surgeryRepo)
         {
             this.sessionService = sessionService;
             this.patientService = patientService;
             this.surgeryRepo = surgeryRepo;
-            this.navigationService = navigationService;
         }
 
         public void SetActiveSling(SDFSling sling)
@@ -125,7 +122,6 @@ namespace VR_Koni
             //loseCriteria.Clear();
             OnRestartOperation?.Invoke();
             UpdateGameState(GameState.OperationOngoing);
-            navigationService.NavigateToOperation();
         }
     }
 }

@@ -25,18 +25,18 @@ public class ResultScreenManager : UIManager, IResultView
 
     private ResultPresenter resultPresenter;
     private GameManager gameManager;
-    private INavigationService navigationService;
+    private IOperationFlowService operationFlowService;
     private GameManager.GameState lastState = GameManager.GameState.OperationOngoing;
 
     [Inject]
     public void Construct(
         ResultPresenter resultPresenter,
         GameManager gameManager,
-        INavigationService navigationService)
+        IOperationFlowService operationFlowService)
     {
         this.resultPresenter = resultPresenter;
         this.gameManager = gameManager;
-        this.navigationService = navigationService;
+        this.operationFlowService = operationFlowService;
     }
     
     public override void SetupVisualElements(VisualElement rootElement)
@@ -80,13 +80,13 @@ public class ResultScreenManager : UIManager, IResultView
     private void RepeatOperationButtonClicked()
     {
         Debug.Log("[ResultScreen] Repeat operation clicked.");
-        gameManager.RestartOperation();
+        operationFlowService.RepeatOperation();
     }
 
     private void BackToMainMenuButtonClicked()
     {
         Debug.Log("[ResultScreen] Back to main menu clicked.");
-        navigationService.NavigateToMainMenu(MainMenuTarget.Statistics);
+        operationFlowService.LeaveToMainMenu(MainMenuTarget.Statistics);
     }
 
     public void ShowSuccess(int lletz, float maxDepth, float contactTime)

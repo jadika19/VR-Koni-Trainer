@@ -1,12 +1,14 @@
 using VContainer;
 using VContainer.Unity;
 using UnityEngine;
+using VR_Koni.Core.Services;
 using VR_Koni.Features.Operation;
 using VR_Koni.CancerScreenshot;
 using VR_Koni.Magnifier;
 using VR_Koni.OnBoarding;
 using VR_Koni.OperationRoom;
 using VR_Koni.OperationRoom.RadialMenu.Actions;
+using VR_Koni.Services;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Views.Patient.Scripts;
 using VR_Koni.UI.Views.HeightAdjustment.Scripts;
@@ -22,6 +24,7 @@ namespace VR_Koni.Scopes
         {
             builder.Register<ResultPresenter>(Lifetime.Scoped);
             builder.Register<PatientScreenPresenter>(Lifetime.Scoped);
+            builder.Register<IOperationFlowService, OperationFlowService>(Lifetime.Scoped);
 
             builder.RegisterComponentInHierarchy<GameManager>();
             builder.RegisterComponentInHierarchy<OnBoardingManager>();

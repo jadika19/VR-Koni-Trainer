@@ -14,6 +14,7 @@ namespace VR_Koni.OnBoarding
         private ISessionService sessionService;
         private IPreferencesRepository prefsRepo;
         private GameManager gameManager;
+        private IOperationFlowService operationFlowService;
         private GameObject screenObject;
         
         private OnBoardingState _currentState;
@@ -102,11 +103,13 @@ namespace VR_Koni.OnBoarding
         public void Construct(
             ISessionService sessionService,
             IPreferencesRepository prefsRepo,
-            GameManager gameManager)
+            GameManager gameManager,
+            IOperationFlowService operationFlowService)
         {
             this.sessionService = sessionService;
             this.prefsRepo = prefsRepo;
             this.gameManager = gameManager;
+            this.operationFlowService = operationFlowService;
         }
 
         private void Awake()
@@ -406,7 +409,7 @@ namespace VR_Koni.OnBoarding
             isTutorialActive = false;
             SetScreenActive(false);
 
-            gameManager.RestartOperation();
+            operationFlowService.RepeatOperation();
         }
 
         private void SetScreenActive(bool active)

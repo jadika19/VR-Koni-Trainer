@@ -5,17 +5,17 @@ namespace VR_Koni.OperationRoom.RadialMenu.Actions
 {
     public class SwitchToMainMenu : RadialMenuAction
     {
-        private INavigationService navigationService;
+        private IOperationFlowService operationFlowService;
 
         [Inject]
-        public void Construct(INavigationService navigationService)
+        public void Construct(IOperationFlowService operationFlowService)
         {
-            this.navigationService = navigationService;
+            this.operationFlowService = operationFlowService;
         }
 
         public override void Execute()
         {
-            navigationService.NavigateToMainMenu(MainMenuTarget.Home);
+            operationFlowService.LeaveToMainMenu(MainMenuTarget.Home);
         }
     }
 }
