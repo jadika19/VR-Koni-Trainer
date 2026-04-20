@@ -5085,6 +5085,7 @@ Status: implemented, Unity runtime verification pending.
 - `ConsultationRoomEntryPoint.ShowMainMenu()` now declares the pending main-menu target before activating/initializing the `MainMenuUIDocument`, so the first visual-tree bind can restore the intended view.
 - `MainMenuScreenManager` restores from stable `desiredView` and falls back explicitly to `Home` when the target is unknown or hidden for the current user, such as `Admin` for a non-admin.
 - Critical view visibility remains synchronous; localized headers may still update asynchronously after the content view is already visible.
+- `GameManager` now owns operation-result persistence for all terminal operation paths. Successful operations refuse to persist without SDF frame data; immediate failures persist a minimal failed surgery row; if SDF data arrives afterward for that failed operation, the minimal row is replaced by the richer cutout-backed row.
 
 ### 5.7 Add lifecycle Play Mode smoke tests
 
@@ -5107,6 +5108,7 @@ Each test should verify at least:
 
 - the expected scene is active
 - the expected main-menu view is visible
+- terminal operation attempts create exactly one statistics/database row, including failed attempts
 - the navigation buttons are clickable
 - the selected sidebar state matches the visible view
 - no duplicate event subscriptions fire

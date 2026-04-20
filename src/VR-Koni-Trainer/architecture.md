@@ -404,6 +404,23 @@ operation-room injection. Until cleanup targets are extracted behind independent
 `OperationFlowService` constructor dependencies stable (`GameManager`, `INavigationService`) and
 discover scene cleanup targets at exit time.
 
+### Operation Result Persistence
+
+`GameManager` owns operation finalization and surgery persistence. Runtime measurement components
+such as `SDFSling` and `SDFTextureGenerator` provide recorded frames, cutout volume, and transform
+data, but they do not decide whether an operation attempt exists in the database.
+
+Result persistence rules:
+
+- Successful operations require SDF frame data. A success without SDF data is an invalid result.
+- Failed operations must still create a surgery row so the attempt appears in statistics.
+- For immediate failures, SDF data is optional. Persist a minimal failed row with failure reason,
+  user, timestamp, selected patient, partial frames if available, and zero volume.
+- If SDF data arrives after an immediate failure, replace the minimal failed row with the richer
+  cutout-backed failed row.
+- Persist exactly once per operation attempt. Use explicit finalization state rather than relying
+  on result-screen visibility or scene unload order.
+
 ### Navigation Contexts
 
 `INavigationService` receives a `NavigationContext` for transition diagnostics. The context is not
