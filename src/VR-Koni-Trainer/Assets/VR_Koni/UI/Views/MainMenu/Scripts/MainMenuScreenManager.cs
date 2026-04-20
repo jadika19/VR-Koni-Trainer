@@ -65,7 +65,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private TextElement viewHeader;
         
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
-        private MainMenuView pendingInitialView = MainMenuView.Home;
+        private MainMenuView desiredView = MainMenuView.Home;
         protected override bool RequiresExplicitInitialize => true;
 
         [Inject] private ISessionService session;
@@ -178,13 +178,19 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         public void SelectInitialView()
         {
-            SwitchToView(null, viewsDictionary[pendingInitialView]);
-            pendingInitialView = MainMenuView.Home;
+            RestoreDesiredView();
+        }
+
+        public void SetDesiredView(MainMenuView target)
+        {
+            desiredView = target;
+            if (IsVisualTreeReady)
+                RestoreDesiredView();
         }
 
         public void SetInitialView(MainMenuView target)
         {
-            pendingInitialView = target;
+            SetDesiredView(target);
         }
 
         public override void SetupVisualElements(VisualElement rootElement)
@@ -304,10 +310,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         // After UIDocument rebuilds the panel, restore the last selected view.
         protected override void OnReinitialized()
         {
-            if (selectedView != null)
-                SwitchToView(null, selectedView);
-            else if (viewsDictionary != null)
-                SwitchToView(null, viewsDictionary[MainMenuView.Home]);
+            RestoreDesiredView();
+        }
+
+        private void RestoreDesiredView()
+        {
+            if (viewsDictionary == null) return;
+            if (!viewsDictionary.TryGetValue(desiredView, out IMainMenuView view))
+                view = viewsDictionary[MainMenuView.Home];
+
+            SwitchToView(null, view);
         }
 
         private void SwitchToView(ClickEvent _, IMainMenuView selectedView)
@@ -323,6 +335,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             if (selectedView?.RootElement == null || allViews == null) return 0;
 
             this.selectedView = selectedView;
+            desiredView = ViewFor(selectedView);
             int switchVersion = ++viewSwitchVersion;
 
             foreach (IMainMenuView view in allViews)
@@ -339,6 +352,17 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 statistics.SwitchToOverviewSubView();
 
             return switchVersion;
+        }
+
+        private MainMenuView ViewFor(IMainMenuView view)
+        {
+            foreach ((MainMenuView key, IMainMenuView value) in viewsDictionary)
+            {
+                if (ReferenceEquals(value, view))
+                    return key;
+            }
+
+            return MainMenuView.Home;
         }
 
         private async void UpdateViewHeaderAsync(IMainMenuView selectedView, int switchVersion)

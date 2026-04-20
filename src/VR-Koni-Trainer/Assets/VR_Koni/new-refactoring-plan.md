@@ -1,4 +1,6 @@
 codex resume 019d9bdb-7e08-73c1-b986-9eca2d249b3c
+
+
 <!--
   CONTINUATION PROMPT (paste at session start if context is lost):
 
@@ -4809,6 +4811,14 @@ The hardest bugs were not caused by one broken button or one broken view. They c
 
 Logging and `yield return null` can hide these bugs by changing timing. If a bug disappears when logs are added, treat it as a lifecycle ownership problem, not as a solved problem.
 
+Additional concrete lesson from the first Phase 5 implementation pass:
+
+- A return path that works only for `MainMenuTarget.Statistics` is not fixed. Statistics refreshes extra presenter state and can accidentally hide a broken restore contract. `Home`, `Statistics`, `Settings`, `Admin`, `About`, and every future main-menu target must go through the same target-restore mechanism.
+- Main-menu target selection must be durable state owned by `MainMenuScreenManager`, not a one-shot value consumed by `ConsultationRoomEntryPoint`. A `UIDocument` / `PanelSettings` rebuild can happen after first selection. The selected target must therefore be replayed after every successful visual-tree bind.
+- `NavigateToMainMenu()` should not have an implicit default target during this phase. Every caller should state its intended target explicitly so operation exits are reviewable.
+- The result-screen button and radial-menu home action are both "leave operation room" flows. If one path works and the other fails, do not patch only the failing caller. Create one shared operation-exit path and make both callers use it.
+- `PanelSettings` changes can detach/rebuild the visual tree after a manager has already bound event handlers. `UIManager` must listen for root detach/attach or otherwise prove that the bound root is still the current `UIDocument.rootVisualElement`.
+
 ### 5.1 Define one UI lifecycle contract
 
 Every `UIManager` should follow the same documented lifecycle:
@@ -4833,6 +4843,13 @@ The base contract should explicitly handle:
 
 Future students should not need to understand Unity UI Toolkit internals to safely add a new screen.
 
+Implementation rule added during Phase 5:
+
+- `UIManager` should expose a single "current visual tree is ready" signal after it has queried the current root and subscribed events.
+- `UIManager` should expose a "current visual tree will detach / is stale" signal before unsubscribing events.
+- Screen managers should store their desired view/state independently from the visual tree. `OnReinitialized()` should replay that desired state, not infer state from stale `VisualElement` references.
+- MainMenu specifically should store `desiredView` and restore it on every successful bind/rebind. It must not reset the target to `Home` immediately after one selection.
+
 ### 5.2 Replace timing fixes with readiness events
 
 Avoid these patterns for lifecycle correctness:
@@ -4852,6 +4869,45 @@ Prefer explicit readiness signals:
 - `OnCurrentStateReplayed`
 
 If a class subscribes after a state transition already happened, the current state must be replayed immediately. This is especially important for result screens, onboarding screens, and main-menu target selection.
+
+For main-menu target selection, "current state" means the desired target tab, not the last `IMainMenuView` object reference. The object reference belongs to the old visual tree after a rebuild; the enum target remains valid.
+
+#### 5.2 Current implementation checkpoint
+
+Status: started, not complete.
+
+Already changed in the first Phase 5.2 pass:
+
+- `UIManager` now exposes `VisualTreeReady` and `VisualTreeWillDetach`.
+- `UIManager` tracks the currently bound visual tree and reacts to attach/detach instead of assuming the first queried root stays valid.
+- `ConsultationRoomEntryPoint` no longer uses frame-settle coroutines to refresh login and main-menu UI.
+- `UIPanelSettingsSwitcher` no longer owns its own frame wait for presence style application; it waits for the UI manager readiness signal.
+- `MainMenuScreenManager` stores a durable desired target view and replays it after every visual-tree rebind.
+- `INavigationService.NavigateToMainMenu(...)` requires an explicit `MainMenuTarget`, so callers cannot accidentally rely on an implicit default.
+
+Not done yet:
+
+- Audit all remaining lifecycle-related uses of `yield return null`, `Invoke(...)`, `StartCoroutine(...)`, and debug-log-dependent timing.
+- Decide case by case which coroutines are valid gameplay/scene-loading work and which are hidden readiness waits.
+- Check whether result screen, onboarding screen, operation exit, and debug surgery flows need the same explicit ready/replay pattern as main menu.
+- Ensure result-screen exit, radial-menu home/logout, onboarding completion/skip, and debug-operation exit converge into one operation-exit pipeline.
+- Add or document smoke tests for the known fragile paths.
+
+Suggested next sequence after the Unity test:
+
+1. Test operation result button -> main menu `Statistics`.
+2. Test radial menu home -> main menu `Home`, then click `Statistics`, `Settings`, and logout/end.
+3. If either path fails, add lifecycle diagnostics around `UIManager` bind/detach/ready, navigation transition start/end, and main-menu desired-view replay.
+4. If both paths pass, continue the readiness audit with:
+
+   ```bash
+   rg -n "yield return null|Invoke\\(|StartCoroutine\\(|Debug\\.Log" Assets/VR_Koni --glob '*.cs'
+   ```
+
+5. Only replace timing code that controls lifecycle correctness. Scene-loading coroutines, gameplay animation coroutines, and genuinely asynchronous data loading can stay if their completion is explicitly represented.
+6. The next likely extraction is a shared operation-exit service/path before splitting onboarding further.
+
+Do not mark 5.2 done until the readiness audit is complete and the smoke paths above are stable.
 
 ### 5.3 Make navigation a real state machine
 
@@ -4877,6 +4933,18 @@ The following paths should converge into the same navigation pipeline:
 - logout -> login
 
 There should not be a static fallback path and an injected path doing the same navigation. During the transition phases this was useful, but the final architecture should have one implementation.
+
+Short-term implementation rule:
+
+- `INavigationService.NavigateToMainMenu(...)` should require an explicit `MainMenuTarget`.
+- The navigation service may hold a pending target between scene unload/load, but the target must be transferred into `MainMenuScreenManager` as durable desired UI state. It must not be consumed and forgotten before the UI tree is stable.
+- A transition already in progress should reject duplicate navigation requests with a clear diagnostic. Later, this can become a queue or cancellation policy, but silent duplicate transitions are not acceptable.
+
+Recommended next extraction:
+
+- Add a single operation-exit method/service, for example `IOperationExitService` or `IOperationFlowService.LeaveOperationRoom(MainMenuTarget target)`.
+- Result screen "Back to main menu", radial menu "Home", onboarding exits, and debug exits should call this shared path.
+- That path should own any pre-navigation cleanup that is specific to leaving the operation room, such as disabling radial input/menu interaction, saving onboarding progress, and then calling `INavigationService`.
 
 ### 5.4 Separate operation flow from onboarding flow
 
@@ -4935,6 +5003,14 @@ No onboarding, debug, repeat-operation, or result-screen path should bypass this
 
 Critical UI visibility should be synchronous. Async localization may update labels later, but it must not be required before the selected view becomes visible.
 
+Generic target-restore rule:
+
+- Returning to `Home` must be as reliable as returning to `Statistics`.
+- Returning to a tab with no presenter refresh must still show a visible content view and clickable navigation buttons.
+- `ConsultationRoomEntryPoint` should activate documents and declare intended state. `MainMenuScreenManager` should apply/replay that state when its visual tree is ready.
+- `MainMenuScreenManager` should not rely on `selectedView` object references alone after a rebuild; it should restore from `desiredView`.
+- If a target is invalid or hidden for the current user (for example `Admin` for a non-admin), the fallback should be explicit and logged or documented.
+
 ### 5.7 Add lifecycle Play Mode smoke tests
 
 Presenter unit tests are useful, but these lifecycle bugs need Play Mode coverage or a small test harness.
@@ -4943,6 +5019,8 @@ Add smoke tests for:
 
 - existing user -> start operation -> fail -> back to statistics
 - existing user -> start operation -> fail -> repeat -> fail -> back to statistics
+- existing user -> start operation -> radial menu home -> back to home
+- existing user -> start operation -> radial menu home -> then click statistics/settings/logout
 - existing user -> start with onboarding -> operation -> back to statistics
 - new user -> onboarding -> operation -> back to statistics
 - completed onboarding user -> operation -> back to statistics
@@ -4958,6 +5036,10 @@ Each test should verify at least:
 - the selected sidebar state matches the visible view
 - no duplicate event subscriptions fire
 
+Regression signal:
+
+- If `Statistics` works but `Home` does not, the lifecycle restore is still not generic enough. Do not close Phase 5 on that result.
+
 ### 5.8 Student implementation checklist
 
 Before adding or changing any scene flow, answer these questions in the merge request:
@@ -4971,6 +5053,8 @@ Before adding or changing any scene flow, answer these questions in the merge re
 - What happens if onboarding is active?
 - What happens if the same action is triggered twice?
 - Is there exactly one navigation path?
+- Is the main-menu target explicit?
+- If returning to MainMenu, does the target survive `UIDocument` rebuilds?
 - Is there a smoke test for returning to the main menu?
 
 Before adding or changing any UI screen, answer:
@@ -4980,12 +5064,17 @@ Before adding or changing any UI screen, answer:
 - Are event subscriptions removed from stale visual trees?
 - Is critical visibility applied synchronously?
 - Are async operations guarded against stale continuations?
+- Is view state stored as stable domain/UI state instead of stale `VisualElement` references?
 
 ### 5.9 Recommended phase boundary
 
 Stop Phase 5 when:
 
 - return-to-main-menu behavior is identical for normal, repeated, onboarding, and debug operations
+- radial menu home returns to `Home`, shows Home content, and leaves all main-menu navigation buttons clickable
+- result-screen back returns to `Statistics`, shows Statistics content, and leaves all main-menu navigation buttons clickable
+- every `NavigateToMainMenu` caller passes an explicit `MainMenuTarget`
+- main-menu target restore is durable across `UIDocument`/`PanelSettings` rebuilds
 - no lifecycle correctness depends on frame delays or logging
 - static navigation/game-manager compatibility paths are removed or isolated
 - at least the Play Mode smoke tests in 5.7 exist
@@ -5028,9 +5117,15 @@ Assets/VR_Koni/OnBoarding/             Onboarding runtime and views until a dedi
 
 If a file does not clearly fit this map, leave it where it is and document the reason. Do not invent new top-level folders during this phase.
 
-### 6.2 Move plain presenter and contract files first
+### 6.2 Phase 6A — Move plain C# ownership first
 
-Move files in small groups and compile after each group.
+Move presenter/state/contract files in small groups and compile after each group. Do this before moving UXML/USS assets.
+
+Why split this from UI asset moves:
+
+- C# ownership moves fail loudly at compile time when namespaces/usings are wrong.
+- UXML/USS moves can fail more quietly through broken style paths, template references, or scene `UIDocument` assignments.
+- If both are moved together, regressions are harder to diagnose.
 
 Recommended order:
 
@@ -5044,6 +5139,285 @@ Recommended order:
 
 Keep scene-facing `MonoBehaviour` classes in `Assembly-CSharp` unless they have already been split behind interfaces.
 
+Do not start Phase 7 asmdef changes until Phase 6A compiles cleanly.
+
+### 6.2.1 Namespace policy for Phase 6
+
+Default rule:
+
+> For moved plain C# files, the namespace should match the new architectural folder.
+
+This is the normal C# convention and should be followed for Phase 6 moves. It makes files easier to find, reduces student confusion, and prepares the codebase for asmdefs.
+
+Two practical exceptions:
+
+- Do not include mechanical folders such as `Scripts`, `UXML`, `USS`, or `SubViews` in new namespaces unless the type is intentionally scene-facing and already lives there. Example: use `VR_Koni.UI.Auth`, not `VR_Koni.UI.Auth.Scripts`.
+- Do not rename every existing `UI/Views/...` namespace in Phase 6. Those files are scene-facing, UXML-bound, and often have long historical paths. Renaming all of them would create a huge compile-churn change with little architectural value. Keep them as-is until a later dedicated namespace cleanup, unless a file is moved out of `UI/Views` into a plain-C# feature folder.
+
+Good reasons to let namespace differ from the literal folder path:
+
+- Unity implementation detail folders (`Scripts`, `UXML`, `Styles`) should not leak into API namespaces.
+- Scene-facing view namespaces may stay historical while the project is being migrated incrementally.
+- Assembly boundary matters more than perfect path mirroring during Phase 6/7. If a namespace rename would force broad unrelated using changes, defer it.
+
+For the files listed below, use the new namespace in the table.
+
+### 6.2.2 Concrete move plan
+
+Use Unity Editor moves so `.meta` GUIDs stay stable. Move one group, update namespaces/usings, compile, then continue.
+
+#### Group A — Auth presenters/state
+
+These files are plain presenter/state code, but they still reference concrete `UI/Views/LoginRegister/...` view classes. Move them now for folder clarity, but do **not** create `VR_Koni.UI.Auth.asmdef` until Phase 7 confirms either:
+
+- auth presenters no longer depend on concrete scene-facing views, or
+- the needed auth view interfaces have been extracted into `Core/UI`.
+
+| Current file | New file | New namespace |
+|---|---|---|
+| `Assets/VR_Koni/Features/Authentication/LoginPresenter.cs` | `Assets/VR_Koni/UI/Auth/LoginPresenter.cs` | `VR_Koni.UI.Auth` |
+| `Assets/VR_Koni/Features/Authentication/RegisterPresenter.cs` | `Assets/VR_Koni/UI/Auth/RegisterPresenter.cs` | `VR_Koni.UI.Auth` |
+| `Assets/VR_Koni/Features/Authentication/DsgvoPresenter.cs` | `Assets/VR_Koni/UI/Auth/DsgvoPresenter.cs` | `VR_Koni.UI.Auth` |
+| `Assets/VR_Koni/Features/Authentication/LoginViewModel.cs` | `Assets/VR_Koni/UI/Auth/LoginState.cs` | `VR_Koni.UI.Auth` |
+| `Assets/VR_Koni/Features/Authentication/RegisterViewModel.cs` | `Assets/VR_Koni/UI/Auth/RegisterState.cs` | `VR_Koni.UI.Auth` |
+
+After moving:
+
+- Rename type `LoginViewModel` -> `LoginState`.
+- Rename type `RegisterViewModel` -> `RegisterState`.
+- Rename fields/parameters named `viewModel` to `state` where they refer to auth screen state.
+- Rename helper methods like `SetViewModel(...)` -> `SetState(...)` for auth views.
+- Update usings in `ConsultationRoomScope`, `ConsultationRoomEntryPoint`, `LoginView`, `RegisterView`, and tests from `VR_Koni.Features.Authentication` to `VR_Koni.UI.Auth`.
+- Search `LoginViewModel` and `RegisterViewModel` project-wide and require 0 remaining hits.
+- Compile before Group B.
+
+#### Group B — Main menu settings/statistics presenters
+
+These already live under the intended `UI/MainMenu` area. Do not move them unless the folder structure is already correct in Unity.
+
+| Current file | Action | Namespace |
+|---|---|---|
+| `Assets/VR_Koni/UI/MainMenu/Settings/SettingsPresenter.cs` | Keep | `VR_Koni.UI.MainMenu.Settings` |
+| `Assets/VR_Koni/UI/MainMenu/Statistics/StatisticsPresenter.cs` | Keep | `VR_Koni.UI.MainMenu.Statistics` |
+
+If these presenters later need a shared `VR_Koni.UI.MainMenu.asmdef`, keep the namespace as-is and create the asmdef at `Assets/VR_Koni/UI/MainMenu/`.
+
+#### Group C — Patient selection presenter
+
+Patient selection is part of the MainMenu/Admin workflow, not a standalone scene-facing view.
+
+| Current file | New file | New namespace |
+|---|---|---|
+| `Assets/VR_Koni/Features/PatientSelection/PatientSelectionPresenter.cs` | `Assets/VR_Koni/UI/MainMenu/PatientSelection/PatientSelectionPresenter.cs` | `VR_Koni.UI.MainMenu.PatientSelection` |
+
+After moving:
+
+- Update usings in `ConsultationRoomScope`, `MainMenuScreenManager`, and `MainMenuAdminView`.
+- Keep `PatientSelectionSubView`, `PatientCard`, and UXML-bound admin view classes under `UI/Views/...` for now. They are scene/UXML-facing.
+- Compile before Group D.
+
+#### Group D — Operation presenters
+
+These are plain presenters for operation/result UI state. Move them to the intended operation UI folder.
+
+| Current file | New file | New namespace |
+|---|---|---|
+| `Assets/VR_Koni/Features/Operation/ResultPresenter.cs` | `Assets/VR_Koni/UI/Operation/ResultPresenter.cs` | `VR_Koni.UI.Operation` |
+| `Assets/VR_Koni/Features/Operation/PatientScreenPresenter.cs` | `Assets/VR_Koni/UI/Operation/PatientScreenPresenter.cs` | `VR_Koni.UI.Operation` |
+
+After moving:
+
+- Update usings in `OperationRoomScope`, `ResultScreenManager`, and `PatientScreenManager`.
+- Keep `ResultScreenManager`, `PatientScreenManager`, `SuccessView`, and `LooseView` under `UI/Views/...` because they are scene-facing / UXML-bound.
+- Compile before Group E.
+
+#### Group E — Core UI contracts
+
+These already live in the intended `Core/UI` folder and are correctly shared across features.
+
+| Current file | Action | Namespace |
+|---|---|---|
+| `Assets/VR_Koni/Core/UI/PresenterBase.cs` | Keep | `VR_Koni.Core.UI` |
+| `Assets/VR_Koni/Core/UI/ISettingsView.cs` | Keep | `VR_Koni.Core.UI` |
+| `Assets/VR_Koni/Core/UI/IStatisticsView.cs` | Keep | `VR_Koni.Core.UI` |
+| `Assets/VR_Koni/Core/UI/IPatientSelectionView.cs` | Keep | `VR_Koni.Core.UI` |
+| `Assets/VR_Koni/Core/UI/IResultView.cs` | Keep | `VR_Koni.Core.UI` |
+
+Do not move these into feature folders. Their purpose is to prevent presenter/view cycles and support future asmdefs.
+
+#### Group F — Export state rename only
+
+Export already has an asmdef and should remain under `Features/Export`. Do not fold it into MainMenu.
+
+| Current file | New file | New namespace |
+|---|---|---|
+| `Assets/VR_Koni/Features/Export/ExportViewModel.cs` | `Assets/VR_Koni/Features/Export/ExportState.cs` | `VR_Koni.Features.Export` |
+
+After renaming:
+
+- Rename type `ExportViewModel` -> `ExportState`.
+- Rename fields/parameters named `viewModel` to `state` where they refer to export state.
+- Update tests: `ExportViewModelTests` should become `ExportStateTests` if practical.
+- Search `ExportViewModel` project-wide and require 0 remaining hits.
+- Compile after this rename.
+
+### 6.2.3 Phase 6B — Move UI assets after C# compiles
+
+Move UXML/USS assets only after Phase 6A compiles. Use Unity Editor moves only, so `.meta` GUIDs stay stable and `UIDocument` / template references have the best chance to survive.
+
+This is still part of Phase 6, but it is a separate checkpoint from the C# moves.
+
+#### Recommended UI asset target shape
+
+```text
+Assets/VR_Koni/UI/Auth/
+  LoginPresenter.cs
+  LoginState.cs
+  RegisterPresenter.cs
+  RegisterState.cs
+  Views/
+    LoginRegisterScreen.uxml
+    LoginView.uxml
+    RegisterView.uxml
+    DsgvoView.uxml
+  Styles/
+
+Assets/VR_Koni/UI/MainMenu/
+  Settings/
+  Statistics/
+  PatientSelection/
+  Views/
+    MainMenuScreen.uxml
+    Home/
+    Settings/
+    Statistics/
+    Admin/
+    About/
+    Guide/
+    Tutorials/
+  Styles/
+
+Assets/VR_Koni/UI/Operation/
+  ResultPresenter.cs
+  PatientScreenPresenter.cs
+  Views/
+    ResultScreen.uxml
+    PatientScreen.uxml
+    HeightAdjustment.uxml
+  Styles/
+```
+
+This target shape is guidance, not a hard requirement. If a UI asset has many nested template/style references and moving it becomes noisy, leave it in `UI/Views` and document the reason.
+
+#### Group H — Auth UI assets
+
+Move only if Unity preserves all references cleanly.
+
+| Current asset group | New folder |
+|---|---|
+| `Assets/VR_Koni/UI/Views/LoginRegister/**/*.uxml` | `Assets/VR_Koni/UI/Auth/Views/` |
+| `Assets/VR_Koni/UI/Views/LoginRegister/**/*.uss` | `Assets/VR_Koni/UI/Auth/Styles/` |
+
+After moving:
+
+- Open Login/Register scene UI in Unity and verify the `UIDocument` source asset is still assigned.
+- Verify UXML `<Style src="...">` references.
+- Verify any template includes still resolve.
+- Test Login -> Register -> DSGVO -> Login.
+
+#### Group I — MainMenu UI assets
+
+MainMenu has many nested subviews. Move in smaller groups, not all at once.
+
+Suggested order:
+
+1. MainMenu root UXML/USS.
+2. Home/Guide/Tutorial/About simple subviews.
+3. Settings.
+4. Admin + PatientSelection.
+5. Statistics last, because it has the most nested subviews/charts/details.
+
+| Current asset group | New folder |
+|---|---|
+| `Assets/VR_Koni/UI/Views/MainMenu/UXML/**` | `Assets/VR_Koni/UI/MainMenu/Views/` |
+| `Assets/VR_Koni/UI/Views/MainMenu/Styles/**` | `Assets/VR_Koni/UI/MainMenu/Styles/` |
+| `Assets/VR_Koni/UI/Views/MainMenu/SubViews/**/UXML/**` | `Assets/VR_Koni/UI/MainMenu/Views/<Subview>/` |
+| `Assets/VR_Koni/UI/Views/MainMenu/SubViews/**/Styles/**` | `Assets/VR_Koni/UI/MainMenu/Styles/<Subview>/` |
+
+After each subgroup:
+
+- Open MainMenu in Unity.
+- Verify the root `UIDocument` source asset.
+- Verify all `<ui:Template>` references still resolve.
+- Verify all `<Style src="...">` references still resolve.
+- Test opening every tab once.
+
+#### Group J — Operation UI assets
+
+Move operation UI assets only after the MainMenu asset move is stable.
+
+| Current asset group | New folder |
+|---|---|
+| `Assets/VR_Koni/UI/Views/ResultScreen/**/*.uxml` | `Assets/VR_Koni/UI/Operation/Views/ResultScreen/` |
+| `Assets/VR_Koni/UI/Views/ResultScreen/**/*.uss` | `Assets/VR_Koni/UI/Operation/Styles/ResultScreen/` |
+| `Assets/VR_Koni/UI/Views/Patient/**/*.uxml` | `Assets/VR_Koni/UI/Operation/Views/Patient/` |
+| `Assets/VR_Koni/UI/Views/Patient/**/*.uss` | `Assets/VR_Koni/UI/Operation/Styles/Patient/` |
+| `Assets/VR_Koni/UI/Views/HeightAdjustment/**/*.uxml` | `Assets/VR_Koni/UI/Operation/Views/HeightAdjustment/` |
+| `Assets/VR_Koni/UI/Views/HeightAdjustment/**/*.uss` | `Assets/VR_Koni/UI/Operation/Styles/HeightAdjustment/` |
+
+After moving:
+
+- Open the VR scenes in Unity.
+- Verify `UIDocument` source assets.
+- Test operation start, patient screen, height adjustment, result screen, repeat operation, and back to main menu.
+
+#### UI asset move verification
+
+For every UXML/USS move:
+
+- Move in Unity Editor, not Finder.
+- Check affected `UIDocument` source asset fields.
+- Search moved UXML files for stale relative paths in `<Style src="...">`.
+- Search USS files for stale `url(...)` paths if any.
+- Open the affected UXML in UI Builder if practical.
+- Run the affected UI flow in Play Mode.
+- Keep the UI asset move in a separate commit/checkpoint from C# namespace moves.
+
+### 6.2.4 Do not move in Phase 6
+
+Leave these where they are for now:
+
+| Path / group | Reason |
+|---|---|
+| `Assets/VR_Koni/UI/Views/**/*.cs` | Scene-facing / UXML-bound C# view classes. Moving or renaming all namespaces is broad churn and not needed before asmdefs. UI assets may move in Phase 6B. |
+| `Assets/VR_Koni/Scripts/Scopes/**` | Scene LifetimeScopes and entry points stay in `Assembly-CSharp`. |
+| `Assets/VR_Koni/Scripts/Services/ApplicationNavigationService.cs` | Scene/XR-aware runtime navigation depends on Unity scene/coroutine behavior; keep in `Assembly-CSharp` for now. |
+| `Assets/VR_Koni/Scripts/GameManager.cs` | Scene MonoBehaviour; keep in `Assembly-CSharp`. |
+| `Assets/VR_Koni/OnBoarding/**` | Onboarding needs a dedicated flow refactor before folder moves. |
+| `Assets/VR_Koni/SDF/**`, `Assets/VR_Koni/Scripts/OperationRoom/**`, `Assets/VR_Koni/Scripts/Magnifier/**`, `Assets/VR_Koni/Scripts/CancerScreenshot/**` | Runtime scene/operation components, not part of the presenter/contract move. |
+| `Assets/VR_Koni/Scripts/UserData/**` | Legacy support utilities / file browser helpers; move only in a later cleanup once ownership is decided. |
+
+### 6.2.5 Suggested editor workflow
+
+For each C# move group:
+
+1. In Unity Project window, create the target folder if missing.
+2. Drag the `.cs` file(s) to the target folder.
+3. Let Unity move the `.meta` file.
+4. In the IDE, update namespace declarations exactly as listed above.
+5. Use IDE rename/update usings, then compile.
+6. Run a targeted search for the old namespace.
+7. Commit or checkpoint before the next group.
+
+For each UI asset move group:
+
+1. In Unity Project window, create the target `Views/` or `Styles/` folder.
+2. Drag UXML/USS/image assets to the target folder.
+3. Let Unity move `.meta` files.
+4. Inspect `UIDocument` and UXML template/style references.
+5. Run the affected UI flow.
+6. Commit or checkpoint separately from C# moves.
+
 ### 6.3 Preserve Unity metadata
 
 Use Unity Editor moves when possible, or make sure `.meta` files move with their assets.
@@ -5054,6 +5428,7 @@ Rules:
 - keep GUIDs stable so scene references and prefab references survive
 - move UXML/USS assets only with their `.meta` files
 - compile after each move group
+- play-test after each UI asset move group
 - commit folder moves separately from behavior changes
 
 ### 6.4 Namespace policy
@@ -5068,11 +5443,19 @@ Examples:
 - `VR_Koni.UI.Operation`
 - `VR_Koni.Features.Export`
 
+Naming rule for bindable display data:
+
+- Use `*State`, not `*ViewModel`, for observable UI state objects.
+- Phase 6 should rename the existing `LoginViewModel`, `RegisterViewModel`, and `ExportViewModel` types to `LoginState`, `RegisterState`, and `ExportState`.
+- Future presenters may own `*State` objects, but they should not introduce a separate MVVM-style behavior layer.
+
 Do not rename namespaces in the same step as behavior changes. Namespace changes in this phase should be purely mechanical.
 
 ### 6.5 Verification
 
 - Unity compiles after each move group ✓
+- Affected UI screens still load after each UI asset move group ✓
+- UXML template/style references still resolve ✓
 - No scene or prefab references are lost ✓
 - `git diff --name-status` clearly shows moves/renames instead of delete/add churn where possible ✓
 - No runtime behavior changes are included ✓

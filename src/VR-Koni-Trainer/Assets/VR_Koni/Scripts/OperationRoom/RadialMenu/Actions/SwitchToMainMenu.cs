@@ -15,7 +15,7 @@ namespace VR_Koni.OperationRoom.RadialMenu.Actions
 
         public override void Execute()
         {
-            navigationService.NavigateToMainMenu();
+            navigationService.NavigateToMainMenu(MainMenuTarget.Home);
         }
     }
 }

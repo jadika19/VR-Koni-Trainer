@@ -25,7 +25,6 @@ namespace VR_Koni.Scopes
         private readonly ISessionService session;
         private readonly INavigationService navigationService;
         private string initializedPatientSelectionForUser;
-        private bool selectInitialMainMenuView;
 
         public ConsultationRoomEntryPoint(
             UIDocument loginDoc,
@@ -134,7 +133,6 @@ namespace VR_Koni.Scopes
             mainMenuDoc.gameObject.SetActive(true);
             EnsurePatientSelectionInitialized();
             ApplyPendingMainMenuTarget();
-            selectInitialMainMenuView = true;
             mainMenuScreenManager.Initialize();
         }
 
@@ -153,12 +151,7 @@ namespace VR_Koni.Scopes
                 return;
 
             mainMenuScreenManager.RefreshUserDisplay();
-
-            if (!selectInitialMainMenuView)
-                return;
-
             mainMenuScreenManager.SelectInitialView();
-            selectInitialMainMenuView = false;
         }
 
         private void UnbindPresenters()
@@ -184,7 +177,7 @@ namespace VR_Koni.Scopes
                 MainMenuTarget.About => MainMenuScreenManager.MainMenuView.About,
                 _ => MainMenuScreenManager.MainMenuView.Home
             };
-            mainMenuScreenManager.SetInitialView(target);
+            mainMenuScreenManager.SetDesiredView(target);
         }
 
         private void EnsurePatientSelectionInitialized()

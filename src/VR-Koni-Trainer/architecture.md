@@ -1,0 +1,471 @@
+# VR Koni Trainer Architecture
+
+This document describes the intended architecture after refactoring Phase 7. It is written for future students and contributors who need to understand where code belongs, who owns lifecycle, and how scene/UI flow should work.
+
+## Goals
+
+- Keep Unity scene lifecycle deterministic.
+- Keep UI Toolkit visual-tree rebuilds safe.
+- Keep business behavior out of views and MonoBehaviours where possible.
+- Keep database access behind repositories.
+- Use dependency injection through VContainer instead of static singletons.
+- Make file/folder structure match assembly boundaries.
+
+## High-Level Layers
+
+```mermaid
+flowchart TD
+    Domain["VR_Koni.Domain<br/>Plain models"]
+    Core["VR_Koni.Core<br/>Interfaces and contracts"]
+    Infrastructure["VR_Koni.Infrastructure<br/>SQLite, repositories, services"]
+    UIBase["VR_Koni.UI.Base<br/>UI lifecycle helpers"]
+    UIComponents["VR_Koni.UI.Components<br/>Reusable UI Toolkit controls"]
+    UIAuth["VR_Koni.UI.Auth<br/>Auth presenters and state"]
+    UIMain["VR_Koni.UI.MainMenu<br/>Main menu presenters and state"]
+    UIOperation["VR_Koni.UI.Operation<br/>Operation presenters and state"]
+    Export["VR_Koni.Export / Features.Export<br/>Export/upload feature"]
+    Assembly["Assembly-CSharp<br/>Scenes, scopes, MonoBehaviours, UIManagers"]
+
+    Domain --> Core
+    Core --> Infrastructure
+    Core --> UIBase
+    UIBase --> UIComponents
+    Core --> UIAuth
+    Core --> UIMain
+    Core --> UIOperation
+    Core --> Export
+    Infrastructure --> Assembly
+    UIAuth --> Assembly
+    UIMain --> Assembly
+    UIOperation --> Assembly
+    Export --> Assembly
+    UIBase --> Assembly
+    UIComponents --> Assembly
+```
+
+Direction matters: feature assemblies must not depend on `Assembly-CSharp`. Scene-facing MonoBehaviours may consume feature presenters and services, but feature presenters should depend on interfaces and plain view contracts where possible.
+
+## Runtime Composition
+
+VContainer owns dependency wiring.
+
+```mermaid
+flowchart TD
+    Root["RootLifetimeScope<br/>DontDestroyOnLoad"]
+    Consultation["ConsultationRoomScope<br/>Login + MainMenu scene"]
+    Operation["OperationRoomScope<br/>VR scenes"]
+
+    Root --> Repos["Repositories<br/>IUserRepository, ISurgeryRepository, ..."]
+    Root --> Services["Core services<br/>ISessionService, INavigationService,<br/>IPatientSelectionService, IDatabaseService"]
+    Root --> Migrator["DatabaseMigrator"]
+
+    Consultation --> Auth["Auth presenters/state"]
+    Consultation --> MainMenu["MainMenu presenters"]
+    Consultation --> Export["Export presenter/services"]
+    Consultation --> Entry["ConsultationRoomEntryPoint"]
+
+    Operation --> Game["GameManager"]
+    Operation --> Result["ResultPresenter"]
+    Operation --> Patient["PatientScreenPresenter"]
+    Operation --> VRComponents["Injected VR components"]
+```
+
+`RootLifetimeScope` persists across scene reloads. Scene scopes are recreated when their scene is loaded. Do not store scene-specific UI state in root services unless it is intentionally global session state.
+
+## Core Roles
+
+### Domain Models
+
+Domain models are plain data and domain concepts.
+
+Full architectural list:
+
+- `User`
+- `UserPreferences`
+- `Surgery`
+- `SurgeryFrame`
+- `AdminOperationSettings`
+- `PatientSettings`
+- `LoginResult`
+- `LoseCriteria`
+
+They should not know about Unity scenes, UI Toolkit, SQLite, VContainer, or navigation.
+
+### Repositories
+
+Repositories are the single source of truth for persisted data.
+
+Full repository list:
+
+- `IUserRepository` -> `SqliteUserRepository`
+- `ISurgeryRepository` -> `SqliteSurgeryRepository`
+- `IPreferencesRepository` -> `SqlitePreferencesRepository`
+- `IPatientSettingsRepository` -> `SqlitePatientSettingsRepository`
+- `IAdminSettingsRepository` -> `SqliteAdminSettingsRepository`
+- `IPatientRepository` -> `ResourcePatientRepository`
+
+Repository interfaces live in `Core`. SQLite implementations live in `Infrastructure`. UI and presenters should depend on repository interfaces, not SQLite classes.
+
+### Services
+
+Services own application-level behavior that is not specific to one view.
+
+Full service list:
+
+- `ISessionService` -> `SessionService`: login/logout and current user.
+- `INavigationService` -> `ApplicationNavigationService`: scene/app-mode navigation and XR start/stop.
+- `IPatientSelectionService` -> `PatientSelectionService`: active patient selection and patient cut settings.
+- `IDatabaseService` -> `DatabaseService`: database maintenance tasks.
+
+Infrastructure helpers:
+
+- `DatabaseConnection`
+- `DatabaseMigrator`
+- `AppPaths`
+
+Services should expose explicit methods and events. Avoid static global state.
+
+### Views
+
+Views are plain C# wrappers around UI Toolkit elements, or scene-facing `UIManager` MonoBehaviours.
+
+A view may:
+
+- query `VisualElement`s,
+- expose user input values,
+- raise C# events for user intent,
+- show/hide UI elements,
+- bind to a `*State` object.
+
+A view should not:
+
+- call repositories,
+- call navigation directly,
+- make business decisions,
+- own database or session logic.
+
+### Presenters
+
+Presenters own screen behavior.
+
+A presenter may:
+
+- subscribe to view events,
+- call services/repositories,
+- validate user intent,
+- update a `*State` object,
+- call view methods to display results.
+
+A presenter should not:
+
+- be a MonoBehaviour,
+- query scene objects,
+- directly load scenes,
+- own Unity lifecycle.
+
+A presenter is active behavior. It answers "what should happen when the user does this?"
+
+Full presenter list after Phase 7:
+
+- Auth:
+  - `LoginPresenter`
+  - `RegisterPresenter`
+  - `DsgvoPresenter`
+- MainMenu:
+  - `SettingsPresenter`
+  - `StatisticsPresenter`
+  - `PatientSelectionPresenter`
+- Operation:
+  - `ResultPresenter`
+  - `PatientScreenPresenter`
+- Export:
+  - `ExportPresenter`
+
+### State Objects
+
+State objects are optional bindable data containers for UI display state. Use `*State`, not `*ViewModel`.
+
+Full state list after Phase 7:
+
+- `LoginState`
+- `RegisterState`
+- `ExportState`
+
+State objects may:
+
+- hold bindable values such as `ErrorMessage`, `IsLoading`, `ProgressPercent`, `SelectedItemId`, or `CanSubmit`,
+- implement `INotifyBindablePropertyChanged`,
+- expose small consistency-preserving setter methods such as `SetLoading()`, `SetError()`, `SetProgress()`, or `Reset()`.
+
+State objects should not:
+
+- call repositories or services,
+- navigate,
+- contain business workflows,
+- query `VisualElement`s,
+- know about concrete views.
+
+A state object is passive data plus notification. It answers "what data should the UI show right now?"
+
+Presenter vs State:
+
+| Responsibility | Presenter | State |
+|---|---|---|
+| Handles button clicks / user events | Yes | No |
+| Calls services or repositories | Yes | No |
+| Decides workflow and validation | Yes | No |
+| Stores bindable display values | Usually no | Yes |
+| Raises property-change notifications | Usually no | Yes |
+| Survives visual-tree rebuild so UI can rebind | Through ownership | Yes |
+| Knows UI Toolkit elements | No | No |
+
+The View decides which `VisualElement` property binds to which state property. For example, a label element may bind its `text` property to `LoginState.ErrorMessage`, but the state object does not hold a `Label`.
+
+The app uses MVP with optional bindable State, not full MVVM.
+
+### Scene Scopes And Entry Points
+
+Scene scopes and entry points are the composition layer. They live in `Assembly-CSharp`.
+
+Full scope/entry point list:
+
+- `RootLifetimeScope`: persistent root scope, repositories, global services, database migration.
+- `ConsultationRoomScope`: Login/MainMenu scene registrations.
+- `ConsultationRoomEntryPoint`: activates Login/MainMenu and declares desired UI state.
+- `OperationRoomScope`: VR operation scene registrations.
+- `OperationRoomEntryPoint`: initializes operation-room UI managers.
+
+### Scene-Facing UIManagers
+
+These are MonoBehaviours that own `UIDocument` lifecycle and must be treated as scene-facing.
+
+Full lifecycle-sensitive list:
+
+- `LoginRegisterScreenManager`
+- `MainMenuScreenManager`
+- `ResultScreenManager`
+- `PatientScreenManager`
+- `HeightAdjustment`
+- `OnBoardingView`
+
+### Lifecycle-Sensitive Runtime MonoBehaviours
+
+These components are not presenters or repositories. They live in scenes, are injected by scene scopes, and often subscribe to operation state.
+
+Full operation-room injection list:
+
+- `GameManager`
+- `OnBoardingManager`
+- `FailureChecker`
+- `UserPreferenceLoader`
+- `OnboardingScreenMover`
+- `SwitchToLoginRegister`
+- `SwitchToMainMenu`
+- `ToggleAffordanceCalls`
+- `SDFSling`
+- `SDFTextureGenerator`
+- `HapticFeedback`
+- `SmokeExhaustSound`
+- `TeleportPlayer`
+- `HeadTriggerDetection`
+- `ObjectScreenshot`
+- `HandednessHandler`
+- `HandednessHandlerSpline`
+- `SwapInputActions`
+- `RadialMenuTrigger`
+- `ZoomAdjustment`
+- `RayMarchHelper`
+
+Editor-only:
+
+- `DebugManager`
+- `DebugUserService`
+
+## Screen Boundary Pattern
+
+```mermaid
+flowchart LR
+    User["User action"] --> View["View<br/>UI Toolkit elements"]
+    View -->|C# event| Presenter["Presenter<br/>behavior"]
+    Presenter -->|calls| Service["Service / Repository"]
+    Service --> Presenter
+    Presenter -->|updates| State["State<br/>optional"]
+    State -->|one-way binding| View
+    Presenter -->|Show... methods| View
+```
+
+Button clicks and user commands should go through C# events. Use UI Toolkit binding mainly for one-way display state such as errors, loading state, and progress.
+
+## UI Lifecycle
+
+`UIManager` owns the UI Toolkit visual-tree lifecycle for scene-facing screens.
+
+Required lifecycle:
+
+1. Dependencies are injected.
+2. The scene entry point activates the `UIDocument` GameObject.
+3. `UIManager` binds the current `UIDocument.rootVisualElement`.
+4. Events are subscribed exactly once for that visual tree.
+5. Desired state is replayed after every bind/rebind.
+6. Events are unsubscribed when the visual tree is stale or disabled.
+
+```mermaid
+sequenceDiagram
+    participant Entry as Scene EntryPoint
+    participant Doc as UIDocument
+    participant UI as UIManager
+    participant Screen as ScreenManager/View
+
+    Entry->>Doc: SetActive(true)
+    Entry->>UI: Initialize()
+    UI->>Doc: read current rootVisualElement
+    UI->>Screen: SetupVisualElements(root)
+    UI->>Screen: SubscribeToEvents()
+    UI-->>Entry: VisualTreeReady
+    Entry->>Screen: declare desired screen state
+    Screen->>Screen: replay desired state
+```
+
+Important rules:
+
+- Do not fix lifecycle races with `yield return null` or logging.
+- `PanelSettings` changes may detach/rebuild the visual tree.
+- Screen state must be stable data, not stale `VisualElement` references.
+- `OnReinitialized()` should replay desired state.
+
+For MainMenu specifically, the desired tab is durable state. Returning to `Home` must be as reliable as returning to `Statistics`.
+
+## Navigation Lifecycle
+
+`INavigationService` owns scene transitions and XR start/stop behavior.
+
+```mermaid
+sequenceDiagram
+    participant Caller as Result/Radial/Onboarding
+    participant Nav as INavigationService
+    participant XR as XR Runtime
+    participant Scene as SceneManager
+    participant Entry as ConsultationRoomEntryPoint
+    participant Menu as MainMenuScreenManager
+
+    Caller->>Nav: NavigateToMainMenu(target)
+    Nav->>XR: StopSubsystems / DeinitializeLoader
+    Nav->>Scene: Load ConsultationRoom
+    Scene->>Entry: Build ConsultationRoomScope
+    Entry->>Menu: SetDesiredView(target)
+    Entry->>Menu: Initialize()
+    Menu->>Menu: bind visual tree
+    Menu->>Menu: restore desired view
+```
+
+Every operation-room exit should converge on the same navigation pipeline:
+
+- result screen back,
+- radial menu home,
+- onboarding exit,
+- debug exit.
+
+Future Phase 5/6 work may introduce an operation-exit service, for example `IOperationFlowService.LeaveOperationRoom(MainMenuTarget target)`, to centralize operation-specific cleanup before navigation.
+
+## Platform UI Modes
+
+The app supports two important runtime modes.
+
+### Quest / Standalone VR
+
+On Quest, the app is expected to run in VR from the start.
+
+- Login and MainMenu use world-space UI.
+- Operation scenes also run in VR.
+- Returning from operation to MainMenu should keep the app in the VR/world-space UI experience.
+- The app may still respond to headset presence for layout, sizing, or positioning, but it should not use the PC-style "desktop ConsultationRoom" mode.
+
+### PC + Valve Index
+
+On PC with a Valve Index, ConsultationRoom and OperationRoom are intentionally separated.
+
+- ConsultationRoom runs with XR stopped/deinitialized.
+- Login and MainMenu use screen-space 2D UI.
+- Starting an operation initializes/starts XR before loading the VR scenes.
+- Returning to MainMenu stops/deinitializes XR before loading ConsultationRoom again.
+- This keeps desktop login/menu workflows usable without the headset and keeps the operation room fully VR.
+
+```mermaid
+flowchart TD
+    Start["App start"] --> Detect["Platform / XR context"]
+
+    Detect --> Quest["Quest / standalone VR"]
+    Detect --> PC["PC + Valve Index"]
+
+    Quest --> QuestMenu["ConsultationRoom<br/>world-space Login/MainMenu"]
+    QuestMenu --> QuestOp["OperationRoom<br/>VR active"]
+    QuestOp --> QuestMenu
+
+    PC --> PcMenu["ConsultationRoom<br/>XR stopped<br/>screen-space Login/MainMenu"]
+    PcMenu --> StartXR["Start XR subsystems"]
+    StartXR --> PcOp["OperationRoom<br/>VR active"]
+    PcOp --> StopXR["Stop / deinitialize XR"]
+    StopXR --> PcMenu
+```
+
+Ownership rules:
+
+- `INavigationService` owns XR start/stop around scene transitions.
+- `UIPanelSettingsSwitcher` / platform UI helpers own screen-space vs world-space panel settings.
+- `ConsultationRoomEntryPoint` should activate the correct UI document and declare desired UI state; it should not contain platform-specific XR startup logic.
+- MainMenu state restoration must work in both modes. Platform differences must not change the MainMenu view-selection contract.
+
+## Scene Responsibilities
+
+### ConsultationRoom
+
+Owns login/register and main menu UI.
+
+Key classes:
+
+- `ConsultationRoomScope`: registers scene presenters and scene UI managers.
+- `ConsultationRoomEntryPoint`: activates Login or MainMenu and declares initial UI state.
+- `LoginRegisterScreenManager`: owns Login/Register `UIDocument` lifecycle.
+- `MainMenuScreenManager`: owns MainMenu `UIDocument` lifecycle and desired tab restore.
+
+### Operation Room
+
+Owns VR operation runtime.
+
+Key classes:
+
+- `OperationRoomScope`: registers operation presenters and scene MonoBehaviours.
+- `OperationRoomEntryPoint`: initializes operation UI managers.
+- `GameManager`: operation game state and surgery completion events.
+- `ResultScreenManager`: result UI lifecycle.
+- `OnBoardingManager`: onboarding state until onboarding flow is extracted.
+
+## Folder And Assembly Target
+
+Expected structure after Phase 7:
+
+```text
+Assets/VR_Koni/Domain/                 Plain domain models
+Assets/VR_Koni/Core/                   Interfaces and shared contracts
+Assets/VR_Koni/Infrastructure/         Database/repository/service implementations
+Assets/VR_Koni/UI/Base/                UI lifecycle helpers
+Assets/VR_Koni/UI/Components/          Reusable UI controls
+Assets/VR_Koni/UI/Auth/                Auth presenters and state
+Assets/VR_Koni/UI/MainMenu/            MainMenu presenters and state
+Assets/VR_Koni/UI/Operation/           Operation presenters and state
+Assets/VR_Koni/Features/Export/        Export feature
+Assets/VR_Koni/Scripts/Scopes/         Scene scopes and entry points
+Assets/VR_Koni/UI/Views/               Scene-facing UIManagers and UXML-bound views
+```
+
+Scene-facing MonoBehaviours stay in `Assembly-CSharp` unless there is a strong reason to split them later.
+
+## Rules Of Thumb
+
+- Prefer constructor/injected dependencies over static access.
+- Repositories persist and load data; presenters do not know SQLite details.
+- Presenters own behavior; views own UI element references.
+- State objects store display state; they do not perform workflows.
+- Navigation calls should be explicit about the target mode or tab.
+- A screen must be able to replay its visible state after `UIDocument` rebuilds.
+- If a bug disappears when logging is added, assume lifecycle timing is still wrong.

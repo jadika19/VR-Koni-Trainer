@@ -74,11 +74,11 @@ namespace VR_Koni.Services
                 nameof(NavigateToLogin));
         }
 
-        public void NavigateToMainMenu(MainMenuTarget? target = null)
+        public void NavigateToMainMenu(MainMenuTarget target)
         {
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
-            pending = target ?? MainMenuTarget.Home;
+            pending = target;
             pendingLogin = false;
             StartNavigation(
                 NavigateToConsultationRoom(AppMode.MainMenu),

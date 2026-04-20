@@ -14,8 +14,8 @@ namespace VR_Koni.Core.Services
         /// <summary>Loads the ConsultationRoom scene and shows the login screen.</summary>
         void NavigateToLogin();
 
-        /// <summary>Loads the ConsultationRoom scene and optionally opens a specific tab directly.</summary>
-        void NavigateToMainMenu(MainMenuTarget? target = null);
+        /// <summary>Loads the ConsultationRoom scene and opens the specified tab directly.</summary>
+        void NavigateToMainMenu(MainMenuTarget target);
 
         /// <summary>Loads the operation scenes (MainScene + OperationRoom additive).</summary>
         void NavigateToOperation();
