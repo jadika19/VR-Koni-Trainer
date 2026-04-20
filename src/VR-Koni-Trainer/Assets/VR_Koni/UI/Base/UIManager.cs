@@ -19,6 +19,7 @@ namespace VR_Koni.UI.Base
         private VisualElement boundRoot;
 
         public bool IsVisualTreeReady => subscribed && IsVisualTreeCurrent();
+        private bool CanBindVisualTree => isActiveAndEnabled && (!RequiresExplicitInitialize || initialized);
 
         /// <summary>
         /// Override when dependencies must be injected before SetupVisualElements() runs.
@@ -47,6 +48,15 @@ namespace VR_Koni.UI.Base
                 return;
 
             BindCurrentVisualTree(forceRebind: false);
+        }
+
+        private void LateUpdate()
+        {
+            if (!CanBindVisualTree)
+                return;
+
+            if (!subscribed || !IsVisualTreeCurrent())
+                BindCurrentVisualTree(forceRebind: false);
         }
 
         private void OnDisable()
@@ -174,8 +184,7 @@ namespace VR_Koni.UI.Base
         /// </summary>
         public void Reinitialize()
         {
-            if (RequiresExplicitInitialize && !initialized) return;
-            if (!isActiveAndEnabled) return;
+            if (!CanBindVisualTree) return;
 
             BindCurrentVisualTree(forceRebind: true);
         }

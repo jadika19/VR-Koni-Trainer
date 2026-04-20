@@ -112,6 +112,13 @@ public class ResultScreenManager : UIManager, IResultView
 
     private void ApplyGameState(GameManager.GameState newState)
     {
+        if (RootElement == null || successView.RootElement == null || looseView.RootElement == null)
+            return;
+
+        RootElement.SetIsVisible(false);
+        successView.RootElement.SetIsVisible(false);
+        looseView.RootElement.SetIsVisible(false);
+
         switch (newState)
         {
             case GameManager.GameState.OperationDone:
@@ -126,9 +133,6 @@ public class ResultScreenManager : UIManager, IResultView
                 looseAudio.Play();
                 break;
             case GameManager.GameState.OperationOngoing:
-                RootElement.SetIsVisible(false);
-                successView.RootElement.SetIsVisible(false);
-                looseView.RootElement.SetIsVisible(false);
                 break;
         }
     }

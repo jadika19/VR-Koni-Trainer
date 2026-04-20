@@ -129,12 +129,7 @@ namespace VR_Koni.Services
         {
             try
             {
-                var xr = XRGeneralSettings.Instance?.Manager;
-                if (xr != null && xr.isInitializationComplete)
-                {
-                    xr.StopSubsystems();
-                    xr.DeinitializeLoader();
-                }
+                StopXrForConsultationRoomIfNeeded();
 
                 if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
                 {
@@ -148,6 +143,23 @@ namespace VR_Koni.Services
             {
                 activeTransition = NavigationTransition.None;
             }
+        }
+
+        private static void StopXrForConsultationRoomIfNeeded()
+        {
+            var xr = XRGeneralSettings.Instance?.Manager;
+            if (xr == null || !xr.isInitializationComplete)
+                return;
+
+            if (ShouldKeepXrRunningInConsultationRoom())
+                return;
+
+            xr.StopSubsystems();
+        }
+
+        private static bool ShouldKeepXrRunningInConsultationRoom()
+        {
+            return Application.platform == RuntimePlatform.Android;
         }
 
         private IEnumerator NavigateToOperationRoutine()
