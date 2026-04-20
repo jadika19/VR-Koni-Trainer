@@ -25,6 +25,13 @@ namespace VR_Koni.Scopes
         private readonly ISessionService session;
         private readonly INavigationService navigationService;
         private string initializedPatientSelectionForUser;
+        private ScreenMode desiredScreenMode = ScreenMode.Login;
+
+        private enum ScreenMode
+        {
+            Login,
+            MainMenu
+        }
 
         public ConsultationRoomEntryPoint(
             UIDocument loginDoc,
@@ -118,19 +125,19 @@ namespace VR_Koni.Scopes
 
         private void ShowLogin()
         {
+            desiredScreenMode = ScreenMode.Login;
             initializedPatientSelectionForUser = null;
             LocalizationUtility.ApplySystemLocale();
 
-            loginDoc.gameObject.SetActive(true);
-            mainMenuDoc.gameObject.SetActive(false);
+            ApplyDesiredScreenMode();
 
             loginScreenManager.Initialize();
         }
 
         private void ShowMainMenu()
         {
-            loginDoc.gameObject.SetActive(false);
-            mainMenuDoc.gameObject.SetActive(true);
+            desiredScreenMode = ScreenMode.MainMenu;
+            ApplyDesiredScreenMode();
             EnsurePatientSelectionInitialized();
             ApplyPendingMainMenuTarget();
             mainMenuScreenManager.Initialize();
@@ -138,7 +145,9 @@ namespace VR_Koni.Scopes
 
         private void OnLoginVisualTreeReady()
         {
-            if (!loginDoc.gameObject.activeInHierarchy)
+            ApplyDesiredScreenMode();
+
+            if (desiredScreenMode != ScreenMode.Login || !loginDoc.gameObject.activeInHierarchy)
                 return;
 
             BindPresenters();
@@ -147,9 +156,12 @@ namespace VR_Koni.Scopes
 
         private void OnMainMenuVisualTreeReady()
         {
-            if (!mainMenuDoc.gameObject.activeInHierarchy)
+            ApplyDesiredScreenMode();
+
+            if (desiredScreenMode != ScreenMode.MainMenu || !mainMenuDoc.gameObject.activeInHierarchy)
                 return;
 
+            EnsurePatientSelectionInitialized();
             mainMenuScreenManager.RefreshUserDisplay();
             mainMenuScreenManager.SelectInitialView();
         }
@@ -178,6 +190,18 @@ namespace VR_Koni.Scopes
                 _ => MainMenuScreenManager.MainMenuView.Home
             };
             mainMenuScreenManager.SetDesiredView(target);
+        }
+
+        private void ApplyDesiredScreenMode()
+        {
+            bool showLogin = desiredScreenMode == ScreenMode.Login;
+            bool showMainMenu = desiredScreenMode == ScreenMode.MainMenu;
+
+            if (loginDoc.gameObject.activeSelf != showLogin)
+                loginDoc.gameObject.SetActive(showLogin);
+
+            if (mainMenuDoc.gameObject.activeSelf != showMainMenu)
+                mainMenuDoc.gameObject.SetActive(showMainMenu);
         }
 
         private void EnsurePatientSelectionInitialized()
