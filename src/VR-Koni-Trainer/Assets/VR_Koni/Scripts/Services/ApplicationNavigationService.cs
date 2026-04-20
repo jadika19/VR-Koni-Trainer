@@ -187,7 +187,7 @@ namespace VR_Koni.Services
 
         private static bool ShouldKeepXrRunningInConsultationRoom()
         {
-            return Application.platform == RuntimePlatform.Android;
+            return VR_Koni.RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
         }
 
         private static void ShowPcHeadsetFallbackFrame()

@@ -24,6 +24,8 @@ namespace VR_Koni.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
+            VR_Koni.RuntimeDisplayMode.WorldSpaceConsultationRoomChanged += StartPanelSwitch;
+
             if (uiManager != null)
                 uiManager.VisualTreeReady += OnVisualTreeReady;
 
@@ -32,6 +34,8 @@ namespace VR_Koni.GUI
 
         private void OnDisable()
         {
+            VR_Koni.RuntimeDisplayMode.WorldSpaceConsultationRoomChanged -= StartPanelSwitch;
+
             if (uiManager != null)
                 uiManager.VisualTreeReady -= OnVisualTreeReady;
             pendingWorldSpaceStyle = null;
@@ -39,7 +43,7 @@ namespace VR_Koni.GUI
 
         private static bool GetDesiredPanelMode()
         {
-            return Application.platform == RuntimePlatform.Android;
+            return VR_Koni.RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
         }
 
         private void StartPanelSwitch(bool useWorldSpace)

@@ -5086,6 +5086,7 @@ Status: implemented, Unity runtime verification pending.
 - `MainMenuScreenManager` restores from stable `desiredView` and falls back explicitly to `Home` when the target is unknown or hidden for the current user, such as `Admin` for a non-admin.
 - Critical view visibility remains synchronous; localized headers may still update asynchronously after the content view is already visible.
 - `GameManager` now owns operation-result persistence for all terminal operation paths. Successful operations refuse to persist without SDF frame data; immediate failures persist a minimal failed surgery row; if SDF data arrives afterward for that failed operation, the minimal row is replaced by the richer cutout-backed row.
+- Added a development diagnostic `DebugRuntimeDisplayMode` component. When its checkbox is enabled in the Editor or a development build, PC/Valve uses Quest-like ConsultationRoom behavior: world-space panel settings, XR startup for headset-first login, and XR kept running when returning to Login/MainMenu. This is for pre-Quest lifecycle testing only.
 
 Follow-up decision:
 

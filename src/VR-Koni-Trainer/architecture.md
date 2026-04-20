@@ -538,6 +538,7 @@ Ownership rules:
 
 - `INavigationService` owns XR start/stop around scene transitions.
 - `UIPanelSettingsSwitcher` / platform UI helpers own screen-space vs world-space panel settings. For PC/Valve this must be a platform decision, not a live headset-presence decision.
+- `RuntimeDisplayMode` is the shared source for deciding whether ConsultationRoom uses screen-space or world-space behavior. On Android/Quest this is world-space. In Editor/development builds, `DebugRuntimeDisplayMode` can force world-space behavior and start XR to simulate the Quest lifecycle on PC/Valve.
 - `ConsultationRoomEntryPoint` should activate the correct UI document and declare desired UI state; it should not contain platform-specific XR startup logic.
 - MainMenu state restoration must work in both modes. Platform differences must not change the MainMenu view-selection contract.
 
