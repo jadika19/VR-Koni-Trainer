@@ -1,87 +1,161 @@
-# VR Koni Trainer Architecture
+# VR Koni Trainer - AI Implementation Context
 
-This document describes the intended architecture after refactoring Phase 7.5, with notes for Phase 8 platform UI work. It is written for future students and contributors who need to understand where code belongs, who owns lifecycle, and how scene/UI flow should work.
+Use this document as context when asking an AI assistant to implement issues in this
+project. It summarizes the architecture decisions and lessons learned during the
+service/lifecycle refactoring session. The main purpose is to prevent future changes
+from reintroducing race conditions, static ownership, or scene/UI lifecycle bugs.
 
-## Goals
+## Core Principle
 
-- Keep Unity scene lifecycle deterministic.
-- Keep UI Toolkit visual-tree rebuilds safe.
-- Keep business behavior out of views and MonoBehaviours where possible.
-- Keep database access behind repositories.
-- Use dependency injection through VContainer instead of static singletons.
-- Make file/folder structure match assembly boundaries.
+The project is a Unity VR training application with two very different runtime modes:
 
-## High-Level Layers
+- PC + Valve Index: Login/MainMenu are 2D screen-space UI on the PC. Operation scenes
+  run in VR. Returning from VR stops XR and reloads ConsultationRoom.
+- Quest / standalone VR: Login/MainMenu and operation run in world-space VR UI.
+  Returning from operation keeps the user in VR.
+
+Most bugs in this refactoring came from mixing these lifecycles, storing UI state in
+scene objects that were later destroyed, or letting multiple navigation paths perform
+slightly different cleanup.
+
+Future code should make lifecycle ownership explicit.
+
+## Layer Rules
 
 ```mermaid
 flowchart TD
-    Domain["VR_Koni.Domain<br/>Plain models"]
-    Core["VR_Koni.Core<br/>Interfaces and contracts"]
-    Infrastructure["VR_Koni.Infrastructure<br/>SQLite, repositories, services"]
-    UIBase["VR_Koni.UI.Base<br/>UI lifecycle helpers"]
-    UIComponents["VR_Koni.UI.Components<br/>Reusable UI Toolkit controls"]
-    UIAuth["VR_Koni.UI.Auth<br/>Auth presenters and state"]
-    UIMain["VR_Koni.UI.MainMenu<br/>Main menu presenters and state"]
-    UIOperation["VR_Koni.UI.Operation<br/>Operation presenters and state"]
-    Export["VR_Koni.Export / Features.Export<br/>Export/upload feature"]
-    Assembly["Assembly-CSharp<br/>Scenes, scopes, MonoBehaviours, UIManagers"]
+    Domain["Domain<br/>plain models"]
+    Core["Core<br/>interfaces and contracts"]
+    Infrastructure["Infrastructure<br/>SQLite, repositories, services"]
+    Features["Feature presenters/state<br/>Auth, MainMenu, Operation, Export"]
+    Scene["Assembly-CSharp<br/>scenes, scopes, MonoBehaviours, UIManagers"]
 
     Domain --> Core
     Core --> Infrastructure
-    Core --> UIBase
-    UIBase --> UIComponents
-    Core --> UIAuth
-    Core --> UIMain
-    Core --> UIOperation
-    Core --> Export
-    Infrastructure --> Assembly
-    UIAuth --> Assembly
-    UIMain --> Assembly
-    UIOperation --> Assembly
-    Export --> Assembly
-    UIBase --> Assembly
-    UIComponents --> Assembly
+    Core --> Features
+    Infrastructure --> Scene
+    Features --> Scene
 ```
 
-Direction matters: feature assemblies must not depend on `Assembly-CSharp`. Scene-facing MonoBehaviours may consume feature presenters and services, but feature presenters should depend on interfaces and plain view contracts where possible.
+Rules:
+
+- Domain models are plain data. They must not know Unity, UI Toolkit, SQLite,
+  VContainer, scenes, or navigation.
+- Repository interfaces live in Core. SQLite implementations live in Infrastructure.
+- Presenters are plain C# behavior objects. They should not be MonoBehaviours.
+- Scene-facing MonoBehaviours live in Assembly-CSharp and may consume presenters and
+  services.
+- Feature assemblies must not depend on Assembly-CSharp.
+- Prefer injected services over static singletons.
+
+## Important Roles
+
+Domain models:
+
+- `User`
+- `UserPreferences`
+- `Surgery`
+- `SurgeryFrame`
+- `AdminOperationSettings`
+- `PatientSettings`
+- `LoginResult`
+- `LoseCriteria`
+
+Repositories:
+
+- `IUserRepository` -> `SqliteUserRepository`
+- `ISurgeryRepository` -> `SqliteSurgeryRepository`
+- `IPreferencesRepository` -> `SqlitePreferencesRepository`
+- `IPatientSettingsRepository` -> `SqlitePatientSettingsRepository`
+- `IAdminSettingsRepository` -> `SqliteAdminSettingsRepository`
+- `IPatientRepository` -> `ResourcePatientRepository`
+
+Services:
+
+- `ISessionService`: login/logout/current user.
+- `INavigationService`: scene navigation and XR start/stop.
+- `IOperationFlowService`: operation-room exit/repeat/logout cleanup, then navigation.
+- `IPatientSelectionService`: active patient and selected cut settings.
+- `IDatabaseService`: database maintenance tasks.
+- `IOnboardingFlowService`: onboarding progress, resume, completion, persistence.
+
+Presenters:
+
+- `LoginPresenter`
+- `RegisterPresenter`
+- `DsgvoPresenter`
+- `SettingsPresenter`
+- `StatisticsPresenter`
+- `PatientSelectionPresenter`
+- `ResultPresenter`
+- `PatientScreenPresenter`
+- `ExportPresenter`
+
+State objects:
+
+- Use `*State`, not `*ViewModel`.
+- State objects are passive bindable data containers.
+- State objects may hold values such as `ErrorMessage`, `IsLoading`,
+  `ProgressPercent`, `SelectedItemId`, or `CanSubmit`.
+- State objects must not navigate, call repositories, query `VisualElement`s, or own
+  business workflows.
+
+Presenter vs State:
+
+| Responsibility | Presenter | State |
+|---|---|---|
+| Handles user events | Yes | No |
+| Calls services/repositories | Yes | No |
+| Decides workflow/validation | Yes | No |
+| Stores bindable display values | Usually no | Yes |
+| Raises property-change notifications | Usually no | Yes |
+| Knows UI Toolkit elements | No | No |
+
+The app uses MVP with optional bindable State, not full MVVM.
 
 ## Runtime Composition
 
-VContainer owns dependency wiring.
+Target architecture:
 
 ```mermaid
 flowchart TD
     Bootstrap["Bootstrap scene<br/>loaded once"]
-    Root["RootLifetimeScope<br/>global container"]
-    Consultation["ConsultationRoomScope<br/>Login + MainMenu scene"]
-    Operation["OperationRoomScope<br/>VR scenes"]
+    Root["RootLifetimeScope<br/>persistent root"]
+    Consultation["ConsultationRoomScope<br/>Login + MainMenu"]
+    Operation["OperationRoomScope<br/>VR operation scenes"]
 
     Bootstrap --> Root
-    Root --> Repos["Repositories<br/>IUserRepository, ISurgeryRepository, ..."]
-    Root --> Services["Core services<br/>ISessionService, INavigationService,<br/>IPatientSelectionService, IDatabaseService"]
+    Root --> Repos["repositories"]
+    Root --> Services["root services"]
     Root --> Migrator["DatabaseMigrator"]
-    Root --> AppHost["ApplicationManager / app host<br/>non-scene application glue"]
+    Root --> AppHost["ApplicationManager/app host"]
 
     Consultation --> Auth["Auth presenters/state"]
     Consultation --> MainMenu["MainMenu presenters"]
-    Consultation --> Export["Export presenter/services"]
     Consultation --> Entry["ConsultationRoomEntryPoint"]
 
     Operation --> Game["GameManager"]
     Operation --> Result["ResultPresenter"]
     Operation --> Patient["PatientScreenPresenter"]
-    Operation --> VRComponents["Injected VR components"]
+    Operation --> VR["scene VR components"]
 ```
 
-The intended architecture is a dedicated `Bootstrap` scene that is loaded once and contains the only `RootLifetimeScope`. `ConsultationRoom` and operation scenes are application scenes loaded additively by navigation. Scene scopes are recreated when their scene is loaded. Do not store scene-specific UI state in root services unless it is intentionally global session state.
+Current transition note:
 
-Current transitional state: `RootLifetimeScope` still lives in `ConsultationRoom` and calls `DontDestroyOnLoad`. Because `ConsultationRoom` is reloaded after operation-room exits, a duplicate root scope can briefly appear. The current duplicate guard disables the duplicate object immediately before destroying it. This is a compatibility workaround, not the target architecture. After the bootstrap scene exists, `RootLifetimeScope` must be removed from `ConsultationRoom` and the duplicate guard can become unnecessary.
+- `RootLifetimeScope` may still be scene-owned and protected by a duplicate guard.
+- This is a temporary compatibility workaround.
+- The target is a dedicated Bootstrap scene containing the only persistent root.
+- After Bootstrap exists, remove or downgrade `ApplicationManager.instance` and any
+  duplicate-root guard used for normal operation.
 
-`ApplicationManager` is also transitional application glue. It may still host Unity-specific helpers such as coroutine startup, quit dialog handling, or XR shutdown while those responsibilities are being moved behind services. It must be owned by the persistent root, injected where needed, and not used as a global navigation singleton. Its private `instance` guard is only a temporary duplicate-protection mechanism while the root is still scene-owned. After the bootstrap scene owns the persistent app root, this guard should be removed or downgraded to a defensive configuration check.
+Why this matters:
 
-The reason this matters: if a reloaded `ConsultationRoomScope` parents itself to a duplicate root scope that is about to be destroyed, the scene entry point may not reliably own the Login/MainMenu documents. The visible symptom is both `LoginRegisterUIDocument` and `MainMenuUIDocument` staying active, with a main-menu shell but no working content.
+- The worst race condition we saw was a reloaded `ConsultationRoomScope` attaching to
+  a duplicate root that was about to be destroyed.
+- Symptom: Login and MainMenu documents both active, visible navigation shell, no
+  content view, buttons not working, no console error.
 
-Target bootstrap lifecycle:
+## Bootstrap Lifecycle
 
 ```mermaid
 sequenceDiagram
@@ -97,13 +171,11 @@ sequenceDiagram
     Bootstrap->>Root: build persistent root container
     Root->>Root: migrate database and register root services
     Bootstrap->>Nav: load initial ConsultationRoom
-    Nav->>Consultation: load application scene additively
+    Nav->>Consultation: load application scene
     Consultation->>Scope: build scene scope from root
     Scope->>Entry: inject scene entry point
     Entry->>Entry: activate Login or MainMenu document
 ```
-
-Target scope lifetime:
 
 ```mermaid
 stateDiagram-v2
@@ -111,17 +183,17 @@ stateDiagram-v2
     BootstrapLoaded --> ConsultationLoaded: app start
     ConsultationLoaded --> OperationLoaded: start operation
     OperationLoaded --> ConsultationLoaded: return to menu/login
-    ConsultationLoaded --> OperationLoaded: repeat or start next operation
-    ConsultationLoaded --> [*]: quit app
+    ConsultationLoaded --> OperationLoaded: start next operation
+    ConsultationLoaded --> [*]: quit
 
     note right of BootstrapLoaded
         RootLifetimeScope lives here only.
-        It is not recreated by scene navigation.
+        It is not recreated by navigation.
     end note
 
     note right of ConsultationLoaded
         ConsultationRoomScope is recreated
-        whenever ConsultationRoom reloads.
+        when ConsultationRoom reloads.
     end note
 
     note right of OperationLoaded
@@ -130,281 +202,26 @@ stateDiagram-v2
     end note
 ```
 
-## Core Roles
+## UI Toolkit Lifecycle Rules
 
-### Domain Models
-
-Domain models are plain data and domain concepts.
-
-Full architectural list:
-
-- `User`
-- `UserPreferences`
-- `Surgery`
-- `SurgeryFrame`
-- `AdminOperationSettings`
-- `PatientSettings`
-- `LoginResult`
-- `LoseCriteria`
-
-They should not know about Unity scenes, UI Toolkit, SQLite, VContainer, or navigation.
-
-### Repositories
-
-Repositories are the single source of truth for persisted data.
-
-Full repository list:
-
-- `IUserRepository` -> `SqliteUserRepository`
-- `ISurgeryRepository` -> `SqliteSurgeryRepository`
-- `IPreferencesRepository` -> `SqlitePreferencesRepository`
-- `IPatientSettingsRepository` -> `SqlitePatientSettingsRepository`
-- `IAdminSettingsRepository` -> `SqliteAdminSettingsRepository`
-- `IPatientRepository` -> `ResourcePatientRepository`
-
-Repository interfaces live in `Core`. SQLite implementations live in `Infrastructure`. UI and presenters should depend on repository interfaces, not SQLite classes.
-
-### Services
-
-Services own application-level behavior that is not specific to one view.
-
-Full service list:
-
-- `ISessionService` -> `SessionService`: login/logout and current user.
-- `INavigationService` -> `ApplicationNavigationService`: scene/app-mode navigation and XR start/stop.
-- `IPatientSelectionService` -> `PatientSelectionService`: active patient selection and patient cut settings.
-- `IDatabaseService` -> `DatabaseService`: database maintenance tasks.
-- `IOnboardingFlowService` -> `OnboardingFlowService`: onboarding progress decisions, pending launch progress, resume/completion rules, and preference persistence.
-
-Infrastructure helpers:
-
-- `DatabaseConnection`
-- `DatabaseMigrator`
-- `AppPaths`
-
-Services should expose explicit methods and events. Avoid static global state.
-
-### Views
-
-Views are plain C# wrappers around UI Toolkit elements, or scene-facing `UIManager` MonoBehaviours.
-
-A view may:
-
-- query `VisualElement`s,
-- expose user input values,
-- raise C# events for user intent,
-- show/hide UI elements,
-- bind to a `*State` object.
-
-A view should not:
-
-- call repositories,
-- call navigation directly,
-- make business decisions,
-- own database or session logic.
-
-### Presenters
-
-Presenters own screen behavior.
-
-A presenter may:
-
-- subscribe to view events,
-- call services/repositories,
-- validate user intent,
-- update a `*State` object,
-- call view methods to display results.
-
-A presenter should not:
-
-- be a MonoBehaviour,
-- query scene objects,
-- directly load scenes,
-- own Unity lifecycle.
-
-A presenter is active behavior. It answers "what should happen when the user does this?"
-
-Full presenter list after Phase 7:
-
-- Auth:
-  - `LoginPresenter`
-  - `RegisterPresenter`
-  - `DsgvoPresenter`
-- MainMenu:
-  - `SettingsPresenter`
-  - `StatisticsPresenter`
-  - `PatientSelectionPresenter`
-- Operation:
-  - `ResultPresenter`
-  - `PatientScreenPresenter`
-- Export:
-  - `ExportPresenter`
-
-### State Objects
-
-State objects are optional bindable data containers for UI display state. Use `*State`, not `*ViewModel`.
-
-Full state list after Phase 7:
-
-- `LoginState`
-- `RegisterState`
-- `ExportState`
-
-State objects may:
-
-- hold bindable values such as `ErrorMessage`, `IsLoading`, `ProgressPercent`, `SelectedItemId`, or `CanSubmit`,
-- implement `INotifyBindablePropertyChanged`,
-- expose small consistency-preserving setter methods such as `SetLoading()`, `SetError()`, `SetProgress()`, or `Reset()`.
-
-State objects should not:
-
-- call repositories or services,
-- navigate,
-- contain business workflows,
-- query `VisualElement`s,
-- know about concrete views.
-
-A state object is passive data plus notification. It answers "what data should the UI show right now?"
-
-Presenter vs State:
-
-| Responsibility | Presenter | State |
-|---|---|---|
-| Handles button clicks / user events | Yes | No |
-| Calls services or repositories | Yes | No |
-| Decides workflow and validation | Yes | No |
-| Stores bindable display values | Usually no | Yes |
-| Raises property-change notifications | Usually no | Yes |
-| Survives visual-tree rebuild so UI can rebind | Through ownership | Yes |
-| Knows UI Toolkit elements | No | No |
-
-The View decides which `VisualElement` property binds to which state property. For example, a label element may bind its `text` property to `LoginState.ErrorMessage`, but the state object does not hold a `Label`.
-
-The app uses MVP with optional bindable State, not full MVVM.
-
-### Scene Scopes And Entry Points
-
-Scene scopes and entry points are the composition layer. They live in `Assembly-CSharp`.
-
-Full scope/entry point list:
-
-- `Bootstrap` scene: contains the only root composition object and starts application navigation.
-- `RootLifetimeScope`: persistent root scope, repositories, global services, database migration.
-- `ApplicationManager` or its successor app-host component: root-owned Unity glue only, not a static navigation singleton.
-- `ConsultationRoomScope`: Login/MainMenu scene registrations.
-- `ConsultationRoomEntryPoint`: activates Login/MainMenu and declares desired UI state.
-- `OperationRoomScope`: VR operation scene registrations.
-- `OperationRoomEntryPoint`: initializes operation-room UI managers.
-
-### Scene-Facing UIManagers
-
-These are MonoBehaviours that own `UIDocument` lifecycle and must be treated as scene-facing.
-
-Full lifecycle-sensitive list:
-
-- `LoginRegisterScreenManager`
-- `MainMenuScreenManager`
-- `ResultScreenManager`
-- `PatientScreenManager`
-- `HeightAdjustment`
-- `OnBoardingView`
-
-### Lifecycle-Sensitive Runtime MonoBehaviours
-
-These components are not presenters or repositories. They live in scenes, are injected by scene scopes, and often subscribe to operation state.
-
-Full operation-room injection list:
-
-- `GameManager`
-- `OnBoardingManager`
-- `FailureChecker`
-- `UserPreferenceLoader`
-- `OnboardingScreenMover`
-- `SwitchToLoginRegister`
-- `SwitchToMainMenu`
-- `ToggleAffordanceCalls`
-- `SDFSling`
-- `SDFTextureGenerator`
-- `HapticFeedback`
-- `SmokeExhaustSound`
-- `TeleportPlayer`
-- `HeadTriggerDetection`
-- `ObjectScreenshot`
-- `HandednessHandler`
-- `HandednessHandlerSpline`
-- `SwapInputActions`
-- `RadialMenuTrigger`
-- `ZoomAdjustment`
-- `RayMarchHelper`
-
-Editor-only:
-
-- `DebugManager`
-- `DebugUserService`
-
-## Screen Boundary Pattern
-
-```mermaid
-flowchart LR
-    User["User action"] --> View["View<br/>UI Toolkit elements"]
-    View -->|C# event| Presenter["Presenter<br/>behavior"]
-    Presenter -->|calls| Service["Service / Repository"]
-    Service --> Presenter
-    Presenter -->|updates| State["State<br/>optional"]
-    State -->|one-way binding| View
-    Presenter -->|Show... methods| View
-```
-
-Button clicks and user commands should go through C# events. Use UI Toolkit binding mainly for one-way display state such as errors, loading state, and progress.
-
-## UI Lifecycle
-
-`UIManager` owns the UI Toolkit visual-tree lifecycle for scene-facing screens.
+`UIManager` owns the `UIDocument` visual-tree lifecycle for scene-facing screens.
 
 Required lifecycle:
 
 1. Dependencies are injected.
 2. The scene entry point activates the `UIDocument` GameObject.
-3. `UIManager` binds the current `UIDocument.rootVisualElement`.
-4. Events are subscribed exactly once for that visual tree.
+3. `UIManager` reads the current `UIDocument.rootVisualElement`.
+4. Elements are queried and events are subscribed exactly once for that tree.
 5. Desired state is replayed after every bind/rebind.
-6. Events are unsubscribed when the visual tree is stale or disabled.
-
-```mermaid
-sequenceDiagram
-    participant Entry as Scene EntryPoint
-    participant Doc as UIDocument
-    participant UI as UIManager
-    participant Screen as ScreenManager/View
-
-    Entry->>Doc: SetActive(true)
-    Entry->>UI: Initialize()
-    UI->>Doc: read current rootVisualElement
-    UI->>Screen: SetupVisualElements(root)
-    UI->>Screen: SubscribeToEvents()
-    UI-->>Entry: VisualTreeReady
-    Entry->>Screen: declare desired screen state
-    Screen->>Screen: replay desired state
-```
-
-Important rules:
-
-- Do not fix lifecycle races with `yield return null` or logging.
-- `PanelSettings` changes may detach/rebuild the visual tree.
-- Screen state must be stable data, not stale `VisualElement` references.
-- `OnReinitialized()` should replay desired state.
-
-For MainMenu specifically, the desired tab is durable state. Returning to `Home` must be as reliable as returning to `Statistics`.
-
-Visual-tree rebuild lifecycle:
+6. Events are unsubscribed when the tree is stale or disabled.
 
 ```mermaid
 stateDiagram-v2
     [*] --> Inactive
     Inactive --> Binding: UIDocument active and Initialize called
-    Binding --> Ready: rootVisualElement queried, elements cached, events subscribed
-    Ready --> Rebinding: PanelSettings or source asset rebuilds visual tree
-    Rebinding --> Ready: old handlers detached, new tree bound, desired state replayed
+    Binding --> Ready: root queried, elements cached, events subscribed
+    Ready --> Rebinding: PanelSettings/source asset rebuilds visual tree
+    Rebinding --> Ready: old handlers detached, new tree bound, state replayed
     Ready --> Inactive: UIDocument disabled or scene unloaded
     Rebinding --> Inactive: scene unload during rebuild
 
@@ -414,7 +231,19 @@ stateDiagram-v2
     end note
 ```
 
-MainMenu restore sequence:
+Important rules:
+
+- Do not fix UI races with `yield return null`, arbitrary delays, or logging.
+- Delays can hide races during testing and make them return later.
+- `PanelSettings` changes may detach/rebuild the visual tree.
+- Screen state must be stable data, not stale `VisualElement` references.
+- `OnReinitialized()` or equivalent lifecycle hooks must replay desired state.
+- Returning to `Home` must be as reliable as returning to `Statistics`.
+
+## MainMenu Restore
+
+The MainMenu target must be stored as durable state before the `UIDocument` is
+activated or rebound.
 
 ```mermaid
 sequenceDiagram
@@ -434,13 +263,13 @@ sequenceDiagram
     Menu->>Presenter: refresh user-dependent data
 ```
 
+Do not store the selected view only as a `VisualElement` or view object reference.
+After a rebuild, that reference may point to an old tree.
+
 ## Navigation Lifecycle
 
 `INavigationService` owns scene transitions and XR start/stop behavior.
-Operation-room exits first go through `IOperationFlowService`, which performs
-operation-specific cleanup and then calls `INavigationService`.
-
-Application navigation lifecycle:
+`IOperationFlowService` owns operation-room cleanup before navigation.
 
 ```mermaid
 stateDiagram-v2
@@ -458,6 +287,15 @@ stateDiagram-v2
     MainMenuRestoring --> MainMenu: ConsultationRoom loaded and target restored
 ```
 
+All operation-room exits must converge on the same pipeline:
+
+- result-screen back
+- result-screen repeat
+- radial-menu home
+- radial-menu logout
+- onboarding exit/repeat
+- debug operation exit
+
 ```mermaid
 sequenceDiagram
     participant Caller as Result/Radial/Onboarding
@@ -468,65 +306,69 @@ sequenceDiagram
     participant Entry as ConsultationRoomEntryPoint
     participant Menu as MainMenuScreenManager
 
-    Caller->>Flow: LeaveToMainMenu(target, OperationFlowContext)
-    Flow->>Flow: cleanup operation room
-    Flow->>Nav: NavigateToMainMenu(target, NavigationContext)
-    Nav->>XR: StopSubsystems if PC/Valve flow
-    Nav->>Scene: Load ConsultationRoom
-    Scene->>Entry: Build ConsultationRoomScope
-    Entry->>Menu: SetDesiredView(target)
-    Entry->>Menu: Initialize()
-    Menu->>Menu: bind visual tree
-    Menu->>Menu: restore desired view
+    Caller->>Flow: exit/repeat/logout request
+    Flow->>Flow: cleanup operation-room state
+    Flow->>Nav: navigate with explicit target/context
+    Nav->>XR: stop or keep XR depending on platform
+    Nav->>Scene: load ConsultationRoom or operation scenes
+    Scene->>Entry: build scene scope
+    Entry->>Menu: declare desired MainMenu target
+    Menu->>Menu: bind visual tree and restore view
 ```
 
-Every operation-room exit must converge on the same operation-flow pipeline:
+`OperationFlowService` should clean up operation-room state:
 
-- result screen back,
-- radial menu home,
-- onboarding exit,
-- debug exit.
+- save onboarding progress if needed
+- turn off onboarding callouts
+- deactivate onboarding outlines
+- hide onboarding screen
+- disable radial-menu input for the exiting scene
+- stop smoke-exhaust audio
 
-Current implementation:
+Avoid constructor-injecting cleanup targets into `OperationFlowService` if those
+targets also depend on `IOperationFlowService`; that created a VContainer circular
+dependency. Until cleanup targets have independent interfaces, discover scene cleanup
+targets at exit time or keep constructor dependencies stable.
 
-- `ResultScreenManager` calls `IOperationFlowService` for repeat and back-to-main-menu.
-- Radial menu home/logout actions call `IOperationFlowService`.
-- `OnBoardingManager.SkipOnBoarding()` calls `IOperationFlowService.RepeatOperation(...)`.
-- `GameManager.RestartOperation()` resets gameplay state and emits restart events, but it no longer performs scene navigation.
+## Navigation Contexts
 
-`OperationFlowService` currently performs this cleanup before repeat, main-menu exit, or logout:
+Navigation should include a context for diagnostics and tests. The context is not
+business logic; it explains why a transition happened.
 
-- save onboarding progress if needed,
-- turn off onboarding callouts,
-- deactivate onboarding outlines,
-- hide onboarding screen,
-- hide and disable radial-menu trigger input for the exiting scene,
-- stop smoke-exhaust audio.
+Current contexts:
 
-`OperationFlowService` must not constructor-inject scene cleanup targets that also depend on
-`IOperationFlowService`. That creates a VContainer circular dependency and can break unrelated
-operation-room injection. Until cleanup targets are extracted behind independent interfaces, keep
-`OperationFlowService` constructor dependencies stable (`GameManager`, `INavigationService`) and
-discover scene cleanup targets at exit time.
+- `MainMenuStartOperation`
+- `MainMenuStartOperationWithOnboarding`
+- `MainMenuContinueOnboarding`
+- `RepeatOperation`
+- `ResultScreenBackToMainMenu`
+- `RadialMenuHome`
+- `RadialMenuLogout`
 
-### Operation Result Persistence
+`OperationFlowContext` is operation-room-facing. `OperationFlowService` maps it to
+`NavigationContext` when calling `INavigationService`.
 
-`GameManager` owns operation finalization and surgery persistence. Runtime measurement components
-such as `SDFSling` and `SDFTextureGenerator` provide recorded frames, cutout volume, and transform
-data, but they do not decide whether an operation attempt exists in the database.
+## Operation Result Persistence
 
-Result persistence rules:
+`GameManager` owns operation finalization and surgery persistence.
 
-- Successful operations require SDF frame data. A success without SDF data is an invalid result.
-- Failed operations must still create a surgery row so the attempt appears in statistics.
-- For immediate failures, SDF data is optional. Persist a minimal failed row with failure reason,
-  user, timestamp, selected patient, partial frames if available, and zero volume.
-- If SDF data arrives after an immediate failure, replace the minimal failed row with the richer
-  cutout-backed failed row.
-- Persist exactly once per operation attempt. Use explicit finalization state rather than relying
-  on result-screen visibility or scene unload order.
+Important ownership rule:
 
-Operation attempt persistence lifecycle:
+- `SDFSling` and `SDFTextureGenerator` provide measurement data.
+- They must not decide whether an operation attempt exists in the database.
+- Failed operations still need a database row so they appear in statistics.
+
+Persistence rules:
+
+- Successful operations require SDF frame data.
+- A success without SDF frame data is invalid and should not be silently persisted.
+- Failed operations persist even without SDF data.
+- Immediate failures create a minimal failed surgery row.
+- If SDF data arrives later for an already failed operation, replace the minimal row
+  with the richer cutout-backed row.
+- Persist exactly once per operation attempt.
+- Do not rely on result-screen visibility, scene unload order, or screenshot timing to
+  decide persistence.
 
 ```mermaid
 stateDiagram-v2
@@ -544,14 +386,7 @@ stateDiagram-v2
         GameManager owns finalization.
         SDFSling provides measurement data.
     end note
-
-    note right of FailedMinimalPersisted
-        Row exists so failed attempts
-        appear in statistics.
-    end note
 ```
-
-Operation persistence collaborators:
 
 ```mermaid
 sequenceDiagram
@@ -573,58 +408,23 @@ sequenceDiagram
     Stats->>Repo: load surgeries for current user
 ```
 
-Open decision: failed operations with generated cutout data currently persist the row and depth data,
-but cutout/statistics image assets may not be available after returning to the main menu. This should
-be decided explicitly. If failed-with-cutout results should show cutouts in statistics, introduce a
-separate cutout-assets-ready event after the final persisted surgery id is known, and let
-`ObjectScreenshot` capture into that final `surgery.GetImagePath()` folder. Do not overload a generic
-operation-completed event with both persistence and screenshot responsibilities.
+Open product/technical decision:
 
-### Navigation Contexts
+- Failed operations with generated cutout data currently persist the row and depth
+  data, but cutout/statistics images may not be available later in statistics.
+- If failed-with-cutout statistics should show cutout images, add a dedicated
+  `OnCutoutAssetsReady` / `OnSurgeryCutoutReady(Surgery surgery)` event after the
+  final persisted `Surgery.Id` is known.
+- Do not overload a generic operation-completed event with both persistence and
+  screenshot responsibilities.
 
-`INavigationService` receives a `NavigationContext` for transition diagnostics. The context is not
-business logic; it makes the state machine observable and helps future Play Mode tests verify that
-the intended path was used.
-
-```mermaid
-stateDiagram-v2
-    [*] --> Unknown
-    Unknown --> Login: NavigateToLogin
-    Login --> MainMenu: authenticated
-    MainMenu --> Operation: NavigateToOperation(MainMenuStartOperation)
-    MainMenu --> Operation: NavigateToOperation(MainMenuStartOperationWithOnboarding)
-    MainMenu --> Operation: NavigateToOperation(MainMenuContinueOnboarding)
-    Operation --> Operation: RepeatOperation
-    Operation --> MainMenu: ResultScreenBackToMainMenu
-    Operation --> MainMenu: RadialMenuHome
-    Operation --> Login: RadialMenuLogout
-```
-
-Current contexts:
-
-- `MainMenuStartOperation`: user starts VR without onboarding.
-- `MainMenuStartOperationWithOnboarding`: user starts VR and onboarding should begin from the start.
-- `MainMenuContinueOnboarding`: user starts VR and resumes unfinished onboarding.
-- `RepeatOperation`: result screen repeat operation.
-- `ResultScreenBackToMainMenu`: result screen back to statistics/main menu.
-- `RadialMenuHome`: radial menu home action.
-- `RadialMenuLogout`: radial menu logout action.
-
-`OperationFlowContext` is the operation-room-facing context. `OperationFlowService` maps it to
-`NavigationContext` when it calls `INavigationService`. This keeps operation cleanup language close
-to operation code, while navigation logs still describe the app-level transition.
-
-## Platform UI Modes
-
-The app supports two important runtime modes.
-
-Platform lifecycle comparison:
+## Platform Modes
 
 ```mermaid
 stateDiagram-v2
     [*] --> DetectPlatform
-    DetectPlatform --> QuestWorldSpace: Android or forced world-space mode
-    DetectPlatform --> PcScreenSpace: PC Valve flow
+    DetectPlatform --> QuestWorldSpace: Android/Quest or forced world-space
+    DetectPlatform --> PcScreenSpace: PC + Valve flow
 
     QuestWorldSpace --> QuestOperation: start operation
     QuestOperation --> QuestWorldSpace: return to menu, keep XR/world-space
@@ -636,162 +436,118 @@ stateDiagram-v2
     PcStoppingXR --> PcScreenSpace: XR stopped, ConsultationRoom screen-space
 ```
 
-### Quest / Standalone VR
-
-On Quest, the app is expected to run in VR from the start.
+Quest / standalone VR:
 
 - Login and MainMenu use world-space UI.
 - Operation scenes also run in VR.
-- Returning from operation to MainMenu should keep the app in the VR/world-space UI experience.
-- The app may still respond to headset presence for layout, sizing, or positioning, but it should not use the PC-style "desktop ConsultationRoom" mode.
+- Returning from operation to MainMenu keeps XR/world-space behavior.
 
-### PC + Valve Index
+PC + Valve Index:
 
-On PC with a Valve Index, ConsultationRoom and OperationRoom are intentionally separated.
+- ConsultationRoom uses screen-space 2D UI.
+- XR is stopped while Login/MainMenu are active.
+- Starting an operation starts XR, loads `VR_MainScene`, then loads
+  `VR_OperationRoom`.
+- Returning to MainMenu submits a deliberate headset fallback frame, then stops XR and
+  loads ConsultationRoom in screen-space mode.
 
-- ConsultationRoom runs with XR subsystems stopped.
-- Login and MainMenu use screen-space 2D UI.
-- Starting an operation initializes the XR loader if needed, loads `VR_MainScene`, starts XR subsystems, then loads `VR_OperationRoom` so operation UI input binds in the live XR context.
-- Returning to MainMenu stops XR subsystems and deinitializes the XR loader before loading ConsultationRoom again.
-- Before XR is stopped on return to MainMenu, the app submits a PC fallback message to the headset so SteamVR/OpenXR freezes a deliberate "continue on PC" frame instead of the result screen.
-- The headset fallback must not drive Login/MainMenu panel mode.
-- This keeps desktop login/menu workflows usable without the headset and keeps the operation room fully VR.
-
-#### Headset Fallback Frame
-
-On PC + Valve Index, returning from the operation room to the 2D main menu should not leave the headset frozen on the result screen. Before XR is stopped, navigation submits a deliberate fallback frame to the headset:
-
-```text
-Bitte nehmen Sie das Headset ab
-
-Die Anwendung wird auf dem PC-Bildschirm gezeigt
-```
-
-Lifecycle:
-
-1. Operation exit starts from result screen, radial menu, onboarding, or debug flow.
-2. Navigation creates or activates the headset fallback while XR is still running.
-3. Navigation waits for the end of the current render frame so the fallback can be submitted to the headset.
-4. Navigation stops XR subsystems and deinitializes the XR loader.
-5. Navigation loads or shows `ConsultationRoom` in screen-space PC mode.
-
-The `WaitForEndOfFrame()` in this path is allowed because it is a render handoff: "submit this fallback frame before stopping XR." It must not be copied as a general UI readiness pattern. UI readiness must still be represented by explicit lifecycle signals such as `VisualTreeReady`.
+The fallback frame is allowed to use `WaitForEndOfFrame()` because it is a render
+handoff: submit "continue on PC" to the headset before stopping XR. Do not copy this
+pattern to UI readiness. UI readiness must use explicit lifecycle signals.
 
 Rules:
-
-- The fallback is PC/Valve only. Quest keeps world-space UI active.
-- The fallback must not activate, rebuild, or bind `ConsultationRoom`.
-- The fallback must not use `PresenceManager` to choose Login/MainMenu panel mode.
-- The fallback must be visually simple and independent from operation result state.
-- Long term, the generated fallback frame can be replaced by `VRHeadsetUIFallbackCanvas.prefab` or a dedicated `PCHeadsetFallback` scene.
-
-```mermaid
-flowchart TD
-    Start["App start"] --> Detect["Platform / XR context"]
-
-    Detect --> Quest["Quest / standalone VR"]
-    Detect --> PC["PC + Valve Index"]
-
-    Quest --> QuestMenu["ConsultationRoom<br/>world-space Login/MainMenu"]
-    QuestMenu --> QuestOp["OperationRoom<br/>VR active"]
-    QuestOp --> QuestMenu
-
-    PC --> PcMenu["ConsultationRoom<br/>XR stopped<br/>screen-space Login/MainMenu"]
-    PcMenu --> LoadRig["Load VR_MainScene"]
-    LoadRig --> StartXR["Start XR subsystems"]
-    StartXR --> PcOp["Load VR_OperationRoom<br/>VR active"]
-    PcOp --> StopXR["Stop XR subsystems<br/>Deinitialize loader"]
-    StopXR --> PcMenu
-```
-
-Ownership rules:
 
 - `INavigationService` owns XR start/stop around scene transitions.
-- `UIPanelSettingsSwitcher` / platform UI helpers own screen-space vs world-space panel settings. For PC/Valve this must be a platform decision, not a live headset-presence decision.
-- `RuntimeDisplayMode` is the shared source for deciding whether ConsultationRoom uses screen-space or world-space behavior. On Android/Quest this is world-space. In Editor/development builds, `DebugRuntimeDisplayMode` can force world-space behavior and start XR to simulate the Quest lifecycle on PC/Valve.
-- `ConsultationRoomEntryPoint` should activate the correct UI document and declare desired UI state; it should not contain platform-specific XR startup logic.
-- MainMenu state restoration must work in both modes. Platform differences must not change the MainMenu view-selection contract.
+- Platform UI helpers own screen-space vs world-space panel settings.
+- `RuntimeDisplayMode` is the current shared decision source for whether
+  ConsultationRoom uses world-space behavior.
+- `DebugRuntimeDisplayMode` can force Quest-like world-space behavior on PC/Valve in
+  Editor/development builds.
+- Do not let `PresenceManager` or live headset presence rebuild Login/MainMenu.
+- Headset fallback must not activate, rebuild, or bind ConsultationRoom.
+- MainMenu state restoration must work in both platform modes.
 
-## Scene Responsibilities
+## Onboarding Lessons
 
-### Bootstrap
-
-Owns the persistent application root.
-
-Key classes and objects:
-
-- `RootLifetimeScope`: the only root lifetime scope in the running application.
-- `ApplicationManager` or successor app-host component: root-owned Unity integration for any remaining coroutine, quit, or XR shutdown glue.
-- Optional startup component: loads `ConsultationRoom` as the first application scene if it is not already loaded.
+Onboarding became more reliable once progress and scene effects were separated.
 
 Rules:
 
-- `Bootstrap` is loaded once at application start.
-- `Bootstrap` is never unloaded during normal app navigation.
-- No other scene contains `RootLifetimeScope`.
-- Application scenes are loaded/unloaded additively so the bootstrap scene remains present.
-- `ConsultationRoomScope` and `OperationRoomScope` parent to this persistent root.
-- The application must not rely on duplicate-root guards for normal operation after this refactor.
-- `ApplicationManager` must not use a static `instance` field for normal lifecycle ownership once it is part of the bootstrap root.
+- `OnboardingState` is a plain enum/model, not a nested type inside a scene component.
+- `OnboardingFlowService` owns progress/resume/completion decisions and persistence.
+- `OnboardingOperationStateController` maps `GameManager.GameState` to onboarding
+  operation behavior.
+- `OnBoardingManager` owns scene-facing behavior only: callouts, outlines, screen
+  visibility, and tutorial state events.
+- `OnBoardingManager` should not directly decide database progress values.
+- `OnBoardingManager` should not subscribe directly to `GameManager` for result-state
+  mapping; keep that in `OnboardingOperationStateController`.
 
-### ConsultationRoom
+## Localization And File Moves
 
-Owns login/register and main menu UI.
+Future folder/namespace/localization refactors should be mechanical and testable.
 
-Key classes:
+Rules:
 
-- `ConsultationRoomScope`: registers scene presenters and scene UI managers.
-- `ConsultationRoomEntryPoint`: activates Login or MainMenu and declares initial UI state.
-- `LoginRegisterScreenManager`: owns Login/Register `UIDocument` lifecycle.
-- `MainMenuScreenManager`: owns MainMenu `UIDocument` lifecycle and desired tab restore.
+- Move C# files and UI assets in separate checkpoints.
+- Move UXML/USS assets through the Unity Editor so `.meta` references survive.
+- Namespace should usually match architectural ownership, not historical folders.
+- Use `*State`, not `*ViewModel`.
+- Split old generic `UIToolkitStringTableCollection` keys into feature tables:
+  `Common`, `Auth`, `MainMenu`, `Statistics`, `Operation`, `OnBoarding`,
+  `Patients`, `Export`.
+- UXML localization references must be updated too:
+  `<localize:LocalizedString table="..." entry="..."/>`.
+- Replace GUID/id-based UXML localization references with readable table/key names.
+- Use semantic keys such as `Navigation.Home.Label` or `Graphs.Depth.XAxisLabel`.
 
-### Operation Room
+## Known Failure Modes From This Session
 
-Owns VR operation runtime.
+If an AI is changing lifecycle code, explicitly guard against these regressions:
 
-Key classes:
+- MainMenu shell visible but no content view and buttons not working.
+- Login and MainMenu UIDocuments both active.
+- Result-screen buttons not working after a failed operation.
+- Radial-menu home/logout using a different path than result-screen buttons.
+- Repeat operation working once, then second return to MainMenu breaking.
+- Onboarding screen visible on PC but not in headset.
+- Quest-like world-space behavior accidentally applied to PC screen-space flow.
+- PC headset freezing on the result screen after returning to the 2D menu.
+- Failed operations shown in result screen but missing from statistics/database.
+- VContainer circular dependency caused by cleanup services injecting scene targets
+  that also depend on the cleanup service.
+- UI race hidden by logging or `yield return null`.
 
-- `OperationRoomScope`: registers operation presenters and scene MonoBehaviours.
-- `OperationRoomEntryPoint`: initializes operation UI managers.
-- `GameManager`: operation game state and surgery completion events.
-- `ResultScreenManager`: result UI lifecycle.
-- `OnboardingState`: plain enum for onboarding lesson state. It is not owned by a scene component.
-- `OnboardingFlowService`: onboarding progress/resume/completion rules and persistence.
-- `OnboardingOperationStateController`: scoped operation-room controller that maps `GameManager.GameState` to onboarding scene behavior.
-- `OnBoardingManager`: scene-facing onboarding behavior: callouts, outlines, screen visibility, and tutorial state events.
+## Rules For Future AI-Assisted Changes
 
-`OnBoardingManager` must not decide raw database progress values directly. It asks
-`IOnboardingFlowService` for progress decisions and persistence. Shared onboarding code must use
-the plain `OnboardingState` enum instead of referencing `OnBoardingManager` as a type container.
-`OnBoardingManager` also must not subscribe directly to `GameManager`; operation result mapping
-belongs to `OnboardingOperationStateController`.
+When asking an AI to implement a change, include these constraints:
 
-## Folder And Assembly Target
+- Read the relevant scene lifecycle and scope registration code first.
+- Do not add static singleton access for new behavior.
+- Do not add arbitrary frame delays as a fix for UI readiness.
+- Do not make a navigation shortcut that bypasses `IOperationFlowService` or
+  `INavigationService`.
+- Do not let views call repositories or load scenes.
+- Do not let presenters query scene objects.
+- Do not store durable UI state only in `VisualElement` references.
+- Do not change PC/Valve and Quest lifecycle behavior without considering both modes.
+- Keep database migrations backward-compatible; this application is used in a hospital
+  context.
+- After changing operation flow, test result-screen back, repeat operation,
+  radial-menu home, radial-menu logout, onboarding start/continue, and failed
+  operation persistence.
 
-Expected structure after Phase 7:
+## Minimal Test Checklist
 
-```text
-Assets/VR_Koni/Domain/                 Plain domain models
-Assets/VR_Koni/Core/                   Interfaces and shared contracts
-Assets/VR_Koni/Infrastructure/         Database/repository/service implementations
-Assets/VR_Koni/UI/Base/                UI lifecycle helpers
-Assets/VR_Koni/UI/Components/          Reusable UI controls
-Assets/VR_Koni/UI/Auth/                Auth presenters and state
-Assets/VR_Koni/UI/MainMenu/            MainMenu presenters and state
-Assets/VR_Koni/UI/Operation/           Operation presenters and state
-Assets/VR_Koni/Features/Export/        Export feature
-Assets/VR_Koni/Scripts/Scopes/         Scene scopes and entry points
-Assets/VR_Koni/UI/Views/               Scene-facing UIManagers and UXML-bound views
-```
+Manual checks after lifecycle changes:
 
-Scene-facing MonoBehaviours stay in `Assembly-CSharp` unless there is a strong reason to split them later.
-
-## Rules Of Thumb
-
-- Prefer constructor/injected dependencies over static access.
-- Repositories persist and load data; presenters do not know SQLite details.
-- Presenters own behavior; views own UI element references.
-- State objects store display state; they do not perform workflows.
-- Navigation calls should be explicit about the target mode or tab.
-- A screen must be able to replay its visible state after `UIDocument` rebuilds.
-- If a bug disappears when logging is added, assume lifecycle timing is still wrong.
+- Existing user: start operation, fail, back to MainMenu/Statistics.
+- Existing user: start operation, fail, repeat, fail, back to MainMenu.
+- Existing user: start operation with onboarding, complete/fail, back to MainMenu.
+- New user: onboarding starts correctly and appears in the headset.
+- Radial-menu home returns to a working MainMenu view.
+- Radial-menu logout returns to Login, not a half-initialized MainMenu.
+- Failed operation creates exactly one database/statistics row.
+- Successful operation still requires SDF frame data.
+- PC/Valve: headset shows the fallback frame before XR stops.
+- Quest or `DebugRuntimeDisplayMode`: ConsultationRoom remains world-space.
