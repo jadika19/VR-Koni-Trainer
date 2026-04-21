@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Serialization;
 using VR_Koni.Core;
 
 namespace VR_Koni.ScriptableObjects
@@ -32,13 +34,13 @@ namespace VR_Koni.ScriptableObjects
         public int CancerDiagnosis;
 
 
-        [Tooltip("Medical history of the patient.")]
-        [TextArea(2, 10)]
-        public string MedicalHistory;
+        [Tooltip("Key in the Patients localization table.")]
+        [FormerlySerializedAs("MedicalHistory")]
+        [SerializeField] private string medicalHistoryKey;
 
-        [Tooltip("Current Medication of the patient.")]
-        [TextArea(2, 8)]
-        public string CurrentMedication;
+        [Tooltip("Key in the Patients localization table.")]
+        [FormerlySerializedAs("CurrentMedication")]
+        [SerializeField] private string currentMedicationKey;
         
 
         [Header("Textures")]
@@ -87,9 +89,10 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.Age                => Age;
         bool              IPatientData.ChildWish          => ChildWish;
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
-        string            IPatientData.MedicalHistory     => MedicalHistory;
-        string            IPatientData.CurrentMedication  => CurrentMedication;
+        string            IPatientData.MedicalHistory     => string.IsNullOrEmpty(medicalHistoryKey)    ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", medicalHistoryKey);
+        string            IPatientData.CurrentMedication  => string.IsNullOrEmpty(currentMedicationKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", currentMedicationKey);
         Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
+        Texture2D         IPatientData.CervixCancerTexture => CervixCancerTexture;
         PatientDifficulty IPatientData.Difficulty         => Difficulty;
         Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;
         float             IPatientData.MaxDepthMm         => MaxDepthMm;

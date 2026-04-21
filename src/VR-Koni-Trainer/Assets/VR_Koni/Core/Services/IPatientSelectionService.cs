@@ -21,4 +21,10 @@ public interface IPatientSelectionService
 
     /// <summary>Selects the patient with the given ID and fires PatientSelected when the selection changes.</summary>
     void SelectPatient(int patientId);
+
+    /// <summary>Returns the stored cut depth overrides for a patient. Values of 0 mean "no override".</summary>
+    (int Min, int Max) GetCutSettings(int patientId);
+
+    /// <summary>Persists admin-edited cut depth values for a patient.</summary>
+    void SaveCutSettings(int patientId, int minDepth, int maxDepth);
 }

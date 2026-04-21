@@ -24,6 +24,7 @@ namespace VR_Koni.Core
         string            MedicalHistory     { get; }
         string            CurrentMedication  { get; }
         Texture2D         CervixUIScreenshot { get; }
+        Texture2D         CervixCancerTexture { get; }
         PatientDifficulty Difficulty         { get; }
         Vector2Int        IdealCuttingDepth  { get; }
         float             MaxDepthMm         { get; }

@@ -5,6 +5,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Dep
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Deviation.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Velocity.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts;
+using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
 using VR_Koni.UI.Base;
 
@@ -49,6 +50,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts
             detailsDeviationButton = rootElement.Q<Button>("DetailsDeviationButton");
             
             SwitchToView(null, detailsSubView);
+        }
+
+        public void SetupVisualElements(VisualElement rootElement, IPatientRepository patientRepository)
+        {
+            SetupVisualElements(rootElement);
+            detailsSubView.SetPatientRepository(patientRepository);
         }
 
         public void SubscribeToEvents()

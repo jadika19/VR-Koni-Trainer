@@ -8,16 +8,33 @@ namespace VR_Koni.Core.Services
         /// <summary>Pending tab target for the next MainMenu load. Consumed once on read (null afterwards).</summary>
         MainMenuTarget? PendingMainMenuTarget { get; }
 
-        /// <summary>Loads the ConsultationRoom scene and shows the login screen.</summary>
-        void NavigateToLogin();
+        /// <summary>Pending login target for the next ConsultationRoom load. Consumed once on read.</summary>
+        bool ConsumePendingLogin();
 
-        /// <summary>Loads the ConsultationRoom scene and optionally opens a specific tab directly.</summary>
-        void NavigateToMainMenu(MainMenuTarget? target = null);
+        /// <summary>Loads the ConsultationRoom scene and shows the login screen.</summary>
+        void NavigateToLogin(NavigationContext context = NavigationContext.Unknown);
+
+        /// <summary>Loads the ConsultationRoom scene and opens the specified tab directly.</summary>
+        void NavigateToMainMenu(
+            MainMenuTarget target,
+            NavigationContext context = NavigationContext.Unknown);
 
         /// <summary>Loads the operation scenes (MainScene + OperationRoom additive).</summary>
-        void NavigateToOperation();
+        void NavigateToOperation(NavigationContext context = NavigationContext.Unknown);
 
     }
 
     public enum MainMenuTarget { Home, Statistics, Guide, Settings, Tutorials, Admin, About }
+
+    public enum NavigationContext
+    {
+        Unknown,
+        MainMenuStartOperation,
+        MainMenuStartOperationWithOnboarding,
+        MainMenuContinueOnboarding,
+        RepeatOperation,
+        ResultScreenBackToMainMenu,
+        RadialMenuHome,
+        RadialMenuLogout
+    }
 }

@@ -46,8 +46,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-de
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a594e5e470fffa941baf5b8adfb52087
+    m_Address: Patients_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: aa5ff845afa834142a1494fd14f90f8d
     m_Address: Common_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b40168fe57c85954a95d2743361f8be8
+    m_Address: Auth_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de

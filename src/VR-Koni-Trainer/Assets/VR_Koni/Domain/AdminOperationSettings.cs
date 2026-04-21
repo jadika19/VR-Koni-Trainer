@@ -23,6 +23,8 @@ namespace VR_Koni.Domain
 
         private int id = SINGLETON_ID;
 
+        public int  SelectedPatientId                  { get; set; }
+
         public bool ToolTooDeep                        { get; set; } = true;
         public bool ToolHandleContactWithDonut         { get; set; } = true;
         public bool ToolTurnedOnInside                 { get; set; } = true;

@@ -1,8 +1,4 @@
-using System.Linq;
 using UnityEngine.UIElements;
-using VR_Koni;
-using VR_Koni.OperationRoom;
-using VR_Koni.Domain;
 using VR_Koni.UI.Base;
 
 public class LooseView : IUIView
@@ -19,21 +15,16 @@ public class LooseView : IUIView
 
     public void SubscribeToEvents()
     {
-        GameManager.Instance.OnGameStateChanged += SetMistakes;
     }
 
     public void UnsubscribeFromEvents()
     {
-        GameManager.Instance.OnGameStateChanged -= SetMistakes;
     }
 
     public void ResetViewSelections() {}
 
-    private void SetMistakes(GameManager.GameState newState)
+    public void ShowMistake(string description)
     {
-        if (newState is GameManager.GameState.OperationFailed)
-        {
-            descriptionOfMistakeLabel.text = FailureChecker.GetLoseCriteriaAsString(GameManager.Instance.loseCriteria[0]);
-        }
+        descriptionOfMistakeLabel.text = description;
     }
 }

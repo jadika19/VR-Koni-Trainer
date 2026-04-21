@@ -1,5 +1,6 @@
 using VR_Koni.OnBoarding;
 using UnityEngine;
+using VContainer;
 
 namespace VR_Koni.Magnifier
 {
@@ -27,16 +28,56 @@ namespace VR_Koni.Magnifier
         
         private Vector3 virtualHeadPosition;
         private Quaternion virtualHeadRotation;
+        private GameManager gameManager;
+        private OnBoardingManager onBoardingManager;
+        private bool subscribedToGameState;
+
+        [Inject]
+        public void Construct(GameManager gameManager, OnBoardingManager onBoardingManager)
+        {
+            this.gameManager = gameManager;
+            this.onBoardingManager = onBoardingManager;
+            SubscribeToGameState();
+            HandleGameStateChanged(gameManager.CurrentState);
+        }
 
         private void Start()
         {
             colposcopeCamera.enabled = false;
-            GameManager.Instance.OnGameStateChanged += HandleGameStateChanged;
+            SubscribeToGameState();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeToGameState();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromGameState();
         }
 
         private void OnDestroy()
         {
-            GameManager.Instance.OnGameStateChanged -= HandleGameStateChanged;
+            UnsubscribeFromGameState();
+        }
+
+        private void SubscribeToGameState()
+        {
+            if (gameManager == null || subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged += HandleGameStateChanged;
+            subscribedToGameState = true;
+        }
+
+        private void UnsubscribeFromGameState()
+        {
+            if (gameManager == null || !subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged -= HandleGameStateChanged;
+            subscribedToGameState = false;
         }
 
         private void Update()
@@ -90,7 +131,9 @@ namespace VR_Koni.Magnifier
 
         private void HandleGameStateChanged(GameManager.GameState state)
         {
-            if (state == GameManager.GameState.OperationFailed || state == GameManager.GameState.OperationDone)
+            if (state is GameManager.GameState.OperationFailed
+                or GameManager.GameState.OperationFailedWithCutout
+                or GameManager.GameState.OperationDone)
             {
                 if (isLookingThrough)
                 {
@@ -112,7 +155,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Activate();
             colposcopeCamera.enabled = true;
             playerCamera.enabled = false;
-            OnBoardingManager.Instance.TurnOffAllCallouts();
+            onBoardingManager?.TurnOffAllCallouts();
         }
 
         private void SwitchToMainView()
@@ -122,7 +165,8 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.GetComponent<ZoomAdjustment>()?.Deactivate();
             playerCamera.enabled = true;
             colposcopeCamera.enabled = false;
-            OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.Instance.CurrentState);
+            if (onBoardingManager != null)
+                onBoardingManager.UpdateOnbordingState(onBoardingManager.CurrentState);
         }
         
         #if UNITY_EDITOR

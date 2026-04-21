@@ -1,30 +1,39 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Domain;
-using VR_Koni.OnBoarding;
 using VR_Koni.SDF.Raymarching.Scripts;
-using VR_Koni.UserData;
 using Surgery = VR_Koni.Domain.Surgery;
 
 namespace VR_Koni
 {
     public class GameManager : MonoBehaviour
     {
-        public static GameManager Instance;
         public event Action<GameState> OnGameStateChanged;
-        public static event Action OnRestartOperation;
+        public event Action<Surgery> OnOperationCompleted;
+        public event Action OnRestartOperation;
         public readonly List<LoseCriteria> loseCriteria = new();
         public Material rayMarchingMaterial;
 
         private SDFSling activeSling = null;
+        private ISessionService sessionService;
+        private IPatientSelectionService patientService;
+        private ISurgeryRepository surgeryRepo;
+        private bool operationFinalized;
+        private Surgery finalizedSurgery;
 
-        public GameManager()
+        [Inject]
+        public void Construct(
+            ISessionService sessionService,
+            IPatientSelectionService patientService,
+            ISurgeryRepository surgeryRepo)
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
+            this.sessionService = sessionService;
+            this.patientService = patientService;
+            this.surgeryRepo = surgeryRepo;
         }
 
         public void SetActiveSling(SDFSling sling)
@@ -40,53 +49,65 @@ namespace VR_Koni
             OperationFailedWithCutout
         }
 
+        public GameState CurrentState { get; private set; } = GameState.OperationOngoing;
+
         private void Start()
         {
             // TODO: Change to Select Screen when further in development
             UpdateGameState(GameState.OperationOngoing);
-            _ = DataManager.Instance; // Creates singleton
         }
 
         private void UpdateGameState(GameState newState)
         {
+            CurrentState = newState;
             OnGameStateChanged?.Invoke(newState);
         }
 
         public void PostSurgery(List<SurgeryFrame> recording, float volume, Transform koniTransform)
         {
-            // TODO Phase 1: replace DataManager calls with injected IUserRepository / IPatientSelectionService
-            Surgery surgery = new Surgery(
-                recording,
-                volume,
-                (float)activeSling.GetSlingOnTime(),
-                (float)activeSling.GetContactTime(),
-                loseCriteria,
-                DataManager.Instance.CurrentUser.Username,
-                DataManager.Instance.SelectedPatient?.ID ?? -1,
-                8,  // TODO Phase 1: idealDepthMin from PatientSettings
-                10,  // TODO Phase 1: idealDepthMax from PatientSettings
-                koniTransform.position,
-                koniTransform.rotation
-            );
-            if (!loseCriteria.Contains(LoseCriteria.TOOL_TURNED_ON_INSIDE)) //TODO: find a better way to handle this
-                DataManager.Instance.WriteSurgery(surgery);
+            if (operationFinalized)
+            {
+                if (CurrentState == GameState.OperationFailed && HasSdfData(recording))
+                {
+                    ReplaceImmediateFailureWithCutout(recording, volume, koniTransform);
+                    return;
+                }
+
+                Debug.LogWarning("[GameManager] Ignoring PostSurgery because the operation was already finalized.");
+                return;
+            }
+
+            if (loseCriteria.Count == 0 && !HasSdfData(recording))
+            {
+                Debug.LogError("[GameManager] Refusing to persist successful operation without mandatory SDF data.");
+                return;
+            }
+
+            Surgery surgery = PersistCurrentOperation(recording, volume, koniTransform);
+            OnOperationCompleted?.Invoke(surgery);
+
             if (loseCriteria.Count == 0)
             {
-                OnBoardingManager.Instance.UpdateOnbordingState(OnBoardingManager.OnBoardingState.Lesson_Cutout);
-                OnGameStateChanged?.Invoke(GameState.OperationDone);
+                UpdateGameState(GameState.OperationDone);
             }
             else
             {
-                OnGameStateChanged?.Invoke(GameState.OperationFailedWithCutout);
+                UpdateGameState(GameState.OperationFailedWithCutout);
             }
         }
 
         public void AddLoseCriteria(LoseCriteria criteria)
         {
-            loseCriteria.Add(criteria);
-            if (criteria < 0)
+            if (CurrentState != GameState.OperationOngoing || operationFinalized)
+                return;
+
+            if (!loseCriteria.Contains(criteria))
+                loseCriteria.Add(criteria);
+
+            if ((int)criteria < 0)
             {
-                OnGameStateChanged?.Invoke(GameState.OperationFailed);
+                PersistImmediateFailure();
+                UpdateGameState(GameState.OperationFailed);
             }
         }
 
@@ -103,6 +124,9 @@ namespace VR_Koni
 
         public void RestartOperation()
         {
+            Debug.Log("[GameManager] RestartOperation called.");
+            operationFinalized = false;
+            finalizedSurgery = null;
             rayMarchingMaterial.SetVector("_SDFVolumeMin", Vector4.zero);
             rayMarchingMaterial.SetVector("_SDFVolumeMax", Vector4.zero);
             rayMarchingMaterial.SetTexture("_SDFTexture", null);
@@ -110,7 +134,78 @@ namespace VR_Koni
             //loseCriteria.Clear();
             OnRestartOperation?.Invoke();
             UpdateGameState(GameState.OperationOngoing);
-            ApplicationManager.SwitchToVROperation();
+        }
+
+        private void PersistImmediateFailure()
+        {
+            if (operationFinalized)
+                return;
+
+            Transform koniTransform = activeSling != null
+                ? activeSling.KoniTransform
+                : null;
+            List<SurgeryFrame> frames = activeSling?.RecordedFrames != null
+                ? new List<SurgeryFrame>(activeSling.RecordedFrames)
+                : new List<SurgeryFrame>();
+
+            PersistCurrentOperation(frames, 0f, koniTransform);
+        }
+
+        private void ReplaceImmediateFailureWithCutout(
+            List<SurgeryFrame> recording,
+            float volume,
+            Transform koniTransform)
+        {
+            if (finalizedSurgery != null && finalizedSurgery.Id >= 0)
+                surgeryRepo.Delete(finalizedSurgery.Id);
+
+            operationFinalized = false;
+            finalizedSurgery = null;
+
+            Surgery surgery = PersistCurrentOperation(recording, volume, koniTransform);
+            OnOperationCompleted?.Invoke(surgery);
+            UpdateGameState(GameState.OperationFailedWithCutout);
+        }
+
+        private Surgery PersistCurrentOperation(
+            List<SurgeryFrame> recording,
+            float volume,
+            Transform koniTransform)
+        {
+            string username = sessionService.CurrentUser?.Username;
+            if (string.IsNullOrEmpty(username))
+                throw new InvalidOperationException("[GameManager] Cannot persist surgery without a logged-in user.");
+
+            Vector3 koniPosition = koniTransform != null ? koniTransform.position : Vector3.zero;
+            Quaternion koniRotation = koniTransform != null ? koniTransform.rotation : Quaternion.identity;
+            float slingOnTime = activeSling != null ? (float)activeSling.GetSlingOnTime() : 0f;
+            float contactTime = activeSling != null ? (float)activeSling.GetContactTime() : 0f;
+
+            Surgery surgery = new Surgery(
+                recording ?? new List<SurgeryFrame>(),
+                volume,
+                slingOnTime,
+                contactTime,
+                loseCriteria,
+                username,
+                patientService.SelectedPatient?.ID ?? -1,
+                8,  // TODO Phase 1: idealDepthMin from PatientSettings
+                10,  // TODO Phase 1: idealDepthMax from PatientSettings
+                koniPosition,
+                koniRotation
+            );
+
+            surgeryRepo.Insert(surgery);
+            operationFinalized = true;
+            finalizedSurgery = surgery;
+            Debug.Log(
+                $"[GameManager] Persisted surgery id={surgery.Id}, failures={loseCriteria.Count}, frames={surgery.SurgeryFrame.Count}, volume={volume}.");
+            return surgery;
+        }
+
+        private static bool HasSdfData(List<SurgeryFrame> recording)
+        {
+            return recording != null && recording.Count > 0;
         }
     }
 }

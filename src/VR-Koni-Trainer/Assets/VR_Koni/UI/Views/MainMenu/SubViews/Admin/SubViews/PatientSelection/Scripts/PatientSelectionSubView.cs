@@ -1,207 +1,126 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEngine.Localization;
-using VR_Koni.ScriptableObjects;
-using VR_Koni.Domain;
-using System.Data;
-using System.Collections.Generic;
-using System.Linq;
-using VR_Koni.UserData;
+using VR_Koni.Core;
+using VR_Koni.Core.UI;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
-    public class PatientSelectionSubView
+    public class PatientSelectionSubView : IPatientSelectionView
     {
         private VisualElement root;
-        private ScrollView patientList;
-        private ScrollView patientDescriptionScroll;
+        private int selectedPatientId;
 
-        private Label patientNameLabel;
-        private Label patientAgeLabel;
-        private Label patientChildWishLabel;
-        private Label patientDiagnosisLabel;
+        public event Action<int> OnPatientSelected;
+        public event Action<int, int, int> OnCutDepthSaveRequested;
 
-        private Image patientImage;
-        private Label minDepthLabel;
-        private Label maxDepthLabel;
-        private Label difficultyLabel;
+        public ScrollView    PatientList              { get; private set; }
+        public ScrollView    PatientDescriptionScroll { get; private set; }
+        public Label         PatientNameLabel         { get; private set; }
+        public Label         PatientAgeLabel          { get; private set; }
+        public Label         PatientChildWishLabel    { get; private set; }
+        public Label         PatientDiagnosisLabel    { get; private set; }
+        public Image         PatientImage             { get; private set; }
+        public IntegerField  MinDepthField            { get; private set; }
+        public IntegerField  MaxDepthField            { get; private set; }
+        public Button        SaveCutDepthButton       { get; private set; }
+        public Label         DifficultyLabel          { get; private set; }
 
-        private LocalizedString ageLocalized;
-        private LocalizedString childWishLocalized;
-        private LocalizedString yesLocalized;
-        private LocalizedString noLocalized;
-        private LocalizedString difficultyEasy;
-        private LocalizedString difficultyMedium;
-        private LocalizedString difficultyDifficult;
-        private LocalizedString medicalHistoryLocalized;
-        private LocalizedString medicationLocalized;
-        private LocalizedString minCutLocalized;
-        private LocalizedString maxCutLocalized;
-        private LocalizedString diagnosisLocalized;
-        
         public void SetupVisualElements(VisualElement rootElement)
         {
             root = rootElement;
 
-            InitializeLocalization();
+            PatientList              = root.Q<ScrollView>("PatientList");
+            PatientDescriptionScroll = root.Q<ScrollView>("PatientDescriptionScroll");
+            PatientNameLabel         = root.Q<Label>("PatientName");
+            PatientAgeLabel          = root.Q<Label>("PatientAge");
+            PatientChildWishLabel    = root.Q<Label>("PatientChildWish");
+            PatientDiagnosisLabel    = root.Q<Label>("PatientDiagnosis");
+            PatientImage             = root.Q<Image>("PatientImage");
+            MinDepthField            = root.Q<IntegerField>("MinDepthField");
+            MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
+            SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
+            DifficultyLabel          = root.Q<Label>("Difficulty");
 
-            patientList = root.Q<ScrollView>("PatientList");
-            patientDescriptionScroll = root.Q<ScrollView>("PatientDescriptionScroll");
+            if (PatientList != null)
+                PatientList.style.flexDirection = FlexDirection.Column;
 
-            patientNameLabel = root.Q<Label>("PatientName");
-            patientAgeLabel = root.Q<Label>("PatientAge");
-            patientChildWishLabel = root.Q<Label>("PatientChildWish");
-            patientDiagnosisLabel = root.Q<Label>("PatientDiagnosis");
-
-            patientImage = root.Q<Image>("PatientImage");
-            minDepthLabel = root.Q<Label>("MinDepth");
-            maxDepthLabel = root.Q<Label>("MaxDepth");
-            difficultyLabel = root.Q<Label>("Difficulty");
-
-            LoadPatients();
+            if (SaveCutDepthButton != null)
+                SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
         }
 
-        private void InitializeLocalization() {
-            string table = "UIToolkitStringTableCollection";
-
-            ageLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabAgeLabel"
-            };
-            childWishLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabChildWishLabel"
-            };
-            yesLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabYesValue"
-            };
-            noLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabNoValue"
-            };
-            difficultyEasy = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabDifficultyEasy"
-            };
-            difficultyMedium = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabDifficultyMedium"
-            };
-            difficultyDifficult = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabDifficultyHigh"
-            };
-            medicalHistoryLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle"
-            };
-            medicationLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMedicationTitle"
-            };
-            minCutLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMinCutLabel"
-            };
-            maxCutLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMaxCutLabel"
-            };
-            diagnosisLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabDiagnosisLabel"
-            };
-        }
-        
-        private void LoadPatients()
+        public void LoadPatients(IReadOnlyList<IPatientData> patients, IPatientData currentSelection)
         {
-            patientList.Clear();
-            patientList.style.flexDirection = FlexDirection.Column;
+            PatientList.Clear();
 
-            List<PatientSO> patients = DataManager.Instance.Patients;
-
-            if (patients.Count == 0)
-            {
-                Debug.LogError("No Patients found in Resources/UI/Patients!");
-                return;
-            }
-
-            PatientCard selectedCard = patientList.Q<PatientCard>();
-
-            foreach (PatientSO patient in patients)
+            foreach (IPatientData patient in patients ?? Array.Empty<IPatientData>())
             {
                 PatientCard card = new();
                 card.Bind(patient);
-
-                card.RegisterCallback<ClickEvent>(evt =>
-                {
-                    evt.StopPropagation();
-                    SelectPatient(patient, card);
-                });
-
-                patientList.Add(card);
-
-                if (patient.ID == DataManager.Instance.SelectedPatient.ID)
-                {
-                    selectedCard = card;
-                }
+                card.RegisterCallback<ClickEvent>(_ => OnPatientSelected?.Invoke(patient.ID));
+                PatientList.Add(card);
             }
 
-            
-            if (patients.Count > 0)
-                SelectPatient(DataManager.Instance.SelectedPatient, selectedCard);
-            
+            if (currentSelection != null)
+                SetSelectedPatientId(currentSelection.ID);
         }
-        
-        private void SelectPatient(PatientSO patient, PatientCard card)
+
+        public void ShowDetails(
+            IPatientData patient,
+            string formattedAge,
+            string formattedChildWish,
+            string formattedDiagnosis,
+            string medHistoryTitle,
+            string medicationTitle,
+            int minDepth,
+            int maxDepth)
         {
-            foreach (VisualElement child in patientList.Children())
+            PatientNameLabel.text      = patient.Name;
+            PatientAgeLabel.text       = formattedAge;
+            PatientChildWishLabel.text = formattedChildWish;
+            PatientDiagnosisLabel.text = formattedDiagnosis;
+
+            PatientDescriptionScroll.Clear();
+            AddDescriptionBlock(medHistoryTitle, patient.MedicalHistory);
+            AddDescriptionBlock(medicationTitle, patient.CurrentMedication);
+
+            Texture2D tex = patient.CervixUIScreenshot
+                         ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
+            if (tex != null) PatientImage.image = tex;
+
+            MinDepthField.value = minDepth;
+            MaxDepthField.value = maxDepth;
+
+            DifficultyLabel.ClearClassList();
+            DifficultyLabel.AddToClassList("difficulty-label");
+            DifficultyLabel.AddToClassList(patient.Difficulty switch
             {
-                child.RemoveFromClassList("selected");
+                PatientDifficulty.Easy      => "difficulty-easy",
+                PatientDifficulty.Medium    => "difficulty-medium",
+                PatientDifficulty.Difficult => "difficulty-high",
+                _                           => "difficulty-easy"
+            });
+        }
+
+        public void SetSelectedPatientId(int patientId)
+        {
+            selectedPatientId = patientId;
+
+            foreach (PatientCard card in PatientList.Query<PatientCard>().ToList())
+            {
+                card.EnableInClassList("selected", card.PatientId == patientId);
             }
-
-            card.AddToClassList("selected");
-            UpdateDetails(patient);
-            DataManager.Instance.SetSelectedPatient(patient.ID, true);
         }
 
-        private void UpdateDetails(PatientSO patient) {
+        public void ResetViewSelections() { }
 
-            
-            patientNameLabel.text = patient.Name;
-            patientAgeLabel.text = $"{ageLocalized.GetLocalizedString()}: {patient.Age}";
-            patientChildWishLabel.text = $"{childWishLocalized.GetLocalizedString()}: " +
-                                     $"{(patient.ChildWish ? yesLocalized.GetLocalizedString() : noLocalized.GetLocalizedString())}";
-            patientDiagnosisLabel.text = $"{diagnosisLocalized.GetLocalizedString()}: CIN {patient.CancerDiagnosis}";
-
-            patientDescriptionScroll.Clear();
-            AddDescriptionBlock(medicalHistoryLocalized.GetLocalizedString(), patient.MedicalHistory);
-            AddDescriptionBlock(medicationLocalized.GetLocalizedString(), patient.CurrentMedication);
-
-            Texture2D tex = patient.CervixUIScreenshot ? patient.CervixUIScreenshot : Resources.Load<Texture2D>("UI/Patients/testCancer");
-            if (tex != null)
-                patientImage.image = tex;
-
-            minDepthLabel.text = $"{minCutLocalized.GetLocalizedString()}: {patient.IdealCuttingDepth.x} mm";
-            maxDepthLabel.text = $"{maxCutLocalized.GetLocalizedString()}: {patient.IdealCuttingDepth.y} mm";
-
-            difficultyLabel.ClearClassList();
-            difficultyLabel.AddToClassList("difficulty-label");
+        private void OnSaveCutDepthClicked()
+        {
+            if (selectedPatientId <= 0) return;
+            OnCutDepthSaveRequested?.Invoke(selectedPatientId, MinDepthField.value, MaxDepthField.value);
         }
-        
+
         private void AddDescriptionBlock(string title, string content)
         {
             VisualElement block = new VisualElement();
@@ -216,7 +135,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             block.Add(titleLabel);
             block.Add(contentLabel);
 
-            patientDescriptionScroll.Add(block);
+            PatientDescriptionScroll.Add(block);
         }
     }
 }

@@ -61,15 +61,18 @@ namespace VR_Koni.Domain
             Id            = -1;
             Timestamp     = DateTime.Now;
             FindingID     = findingId;
-            this.loseCriteria = loseCriteria;
+            this.loseCriteria = loseCriteria != null
+                ? new List<LoseCriteria>(loseCriteria)
+                : new List<LoseCriteria>();
 
-            SurgeryFrame = surgeryFrame
+            List<SurgeryFrame> sourceFrames = surgeryFrame ?? new List<SurgeryFrame>();
+            SurgeryFrame = sourceFrames
                 .Select((x, i) =>
                 {
                     SurgeryFrame f = x;
                     f.Depth                   = x.Depth * -THOUSAND;
-                    f.MainDirectionCoordinate = CalculateMainDirection(i, surgeryFrame);
-                    f.Velocity                = CalculateVelocity(i, surgeryFrame);
+                    f.MainDirectionCoordinate = CalculateMainDirection(i, sourceFrames);
+                    f.Velocity                = CalculateVelocity(i, sourceFrames);
                     return f;
                 })
                 .ToList();
@@ -120,8 +123,8 @@ namespace VR_Koni.Domain
             ContactTimeInSeconds = contactTimeInSeconds;
             SlingOnTimeInSeconds = slingOnTimeInSeconds;
             VolumeInMm           = volumeInMm;
-            SurgeryFrame         = surgeryFrame;
-            this.loseCriteria    = loseCriteria;
+            SurgeryFrame         = surgeryFrame ?? new List<SurgeryFrame>();
+            this.loseCriteria    = loseCriteria ?? new List<LoseCriteria>();
             KoniPosition         = koniPosition;
             KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
@@ -164,7 +167,8 @@ namespace VR_Koni.Domain
         }
 
         public List<Tuple<float, float>> GetMainDirectionData() =>
-            SurgeryFrame.Select(x => Tuple.Create(x.MainDirectionCoordinate, x.Depth)).ToList();
+            SurgeryFrame?.Select(x => Tuple.Create(x.MainDirectionCoordinate, x.Depth)).ToList()
+            ?? new List<Tuple<float, float>>();
 
         public string GetImagePath() =>
             Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");

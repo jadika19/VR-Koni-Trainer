@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using VR_Koni.UI.Base;
 
 namespace VR_Koni.GUI
 {
@@ -9,40 +10,89 @@ namespace VR_Koni.GUI
         [SerializeField] private PanelSettings screenSpacePanelSettings;
         [SerializeField] private PanelSettings worldSpacePanelSettings;
         private UIDocument uiDocument;
+        private UIManager uiManager;
+        private bool? pendingWorldSpaceStyle;
 
         private void Awake()
         {
             uiDocument = GetComponent<UIDocument>();
-            PresenceManager.OnPresenceChanged += OnPresenceChanged;
-            OnPresenceChanged(PresenceManager.Instance.IsUserPresent);
+            uiManager  = GetComponent<UIManager>();
         }
 
-        private void OnDestroy()
+        // Apply initial state here, not in Awake — UIDocument creates its panel in OnEnable,
+        // so rootVisualElement is valid only after all OnEnable calls have run.
+        // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
+        private void OnEnable()
         {
-            PresenceManager.OnPresenceChanged -= OnPresenceChanged;
+            VR_Koni.RuntimeDisplayMode.WorldSpaceConsultationRoomChanged += StartPanelSwitch;
+
+            if (uiManager != null)
+                uiManager.VisualTreeReady += OnVisualTreeReady;
+
+            StartPanelSwitch(GetDesiredPanelMode());
         }
-        
-        private void OnPresenceChanged(bool isPresent)
+
+        private void OnDisable()
         {
-            if (isPresent)
+            VR_Koni.RuntimeDisplayMode.WorldSpaceConsultationRoomChanged -= StartPanelSwitch;
+
+            if (uiManager != null)
+                uiManager.VisualTreeReady -= OnVisualTreeReady;
+            pendingWorldSpaceStyle = null;
+        }
+
+        private static bool GetDesiredPanelMode()
+        {
+            return VR_Koni.RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
+        }
+
+        private void StartPanelSwitch(bool useWorldSpace)
+        {
+            PanelSettings targetSettings = useWorldSpace ? worldSpacePanelSettings : screenSpacePanelSettings;
+            pendingWorldSpaceStyle = useWorldSpace;
+
+            if (targetSettings != null && uiDocument.panelSettings != targetSettings)
+                uiDocument.panelSettings = targetSettings;
+
+            uiManager?.Reinitialize();
+            ApplyPendingStyles();
+        }
+
+        private void OnVisualTreeReady()
+        {
+            ApplyPendingStyles();
+        }
+
+        private void ApplyPendingStyles()
+        {
+            if (!pendingWorldSpaceStyle.HasValue)
+                return;
+
+            VisualElement root = uiDocument.rootVisualElement;
+            if (root?.panel == null)
+                return;
+
+            ApplyStyles(root, pendingWorldSpaceStyle.Value);
+        }
+
+        private static void ApplyStyles(VisualElement root, bool useWorldSpace)
+        {
+            if (root == null) return;
+
+            if (useWorldSpace)
             {
-                uiDocument.panelSettings = worldSpacePanelSettings;
-                VisualElement root = uiDocument.rootVisualElement;
-                root.style.width = 1920;
+                root.style.width  = 1920;
                 root.style.height = 1080;
             }
             else
             {
-                uiDocument.panelSettings = screenSpacePanelSettings;
-                VisualElement root = uiDocument.rootVisualElement;
-                root.style.top = 0;
+                root.style.top    = 0;
                 root.style.bottom = 0;
-                root.style.left = 0;
-                root.style.right = 0;
-                root.style.width = StyleKeyword.Auto;
+                root.style.left   = 0;
+                root.style.right  = 0;
+                root.style.width  = StyleKeyword.Auto;
                 root.style.height = StyleKeyword.Auto;
             }
         }
-        
     }
 }

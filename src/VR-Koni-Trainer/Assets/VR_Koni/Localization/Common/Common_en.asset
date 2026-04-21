@@ -26,6 +26,14 @@ MonoBehaviour:
     m_Localized: Cancel
     m_Metadata:
       m_Items: []
+  - m_Id: 7344735196577792
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8073795602251776
+    m_Localized: Save
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
