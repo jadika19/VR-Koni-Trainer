@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using VR_Koni.Core.Services;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 
 namespace VR_Koni.Features.Export.Data
@@ -19,44 +20,30 @@ namespace VR_Koni.Features.Export.Data
     /// Dependencies:
     /// - IExcelExportService for step 1 (no duplication of export logic)
     /// - UploadManager for steps 2–3 (existing class, not refactored)
-    /// - Func&lt;string&gt; dbPathProvider for DB file path
-    /// - Func&lt;string&gt; surgeryDataPathProvider for surgery data folder
-    /// - Func&lt;Task&gt; prepareForUpload for DataManager.PrepareForUpload()
-    /// 
-    /// When vContainer + repositories are introduced, replace the Funcs
-    /// with proper injected services.
+    /// - dbPath for the SQLite file path
+    /// - surgeryDataPath for the surgery data folder
+    /// - IDatabaseService for upload preparation
     /// </summary>
     public class UploadOrchestrator : IUploadOrchestrator
     {
         private readonly IExcelExportService excelExportService;
         private readonly UploadManager uploadManager;
-        private readonly Func<string> dbPathProvider;
-        private readonly Func<string> surgeryDataPathProvider;
-        private readonly Func<Task> prepareForUpload;
+        private readonly string dbPath;
+        private readonly string surgeryDataPath;
+        private readonly IDatabaseService databaseService;
 
-        /// <summary>
-        /// Creates a new UploadOrchestrator.
-        /// 
-        /// Wire without vContainer as:
-        ///   new UploadOrchestrator(
-        ///       excelExportService,
-        ///       new UploadManager(),
-        ///       () => DataManager.dbPath,
-        ///       () => DataManager.surgeryDataPath,
-        ///       () => DataManager.Instance.PrepareForUpload())
-        /// </summary>
         public UploadOrchestrator(
             IExcelExportService excelExportService,
             UploadManager uploadManager,
-            Func<string> dbPathProvider,
-            Func<string> surgeryDataPathProvider,
-            Func<Task> prepareForUpload)
+            string dbPath,
+            string surgeryDataPath,
+            IDatabaseService databaseService)
         {
             this.excelExportService = excelExportService;
             this.uploadManager = uploadManager;
-            this.dbPathProvider = dbPathProvider;
-            this.surgeryDataPathProvider = surgeryDataPathProvider;
-            this.prepareForUpload = prepareForUpload;
+            this.dbPath = dbPath;
+            this.surgeryDataPath = surgeryDataPath;
+            this.databaseService = databaseService;
         }
 
         public async Task<ExportResult> UploadAsync(
@@ -103,10 +90,10 @@ namespace VR_Koni.Features.Export.Data
 
                 uploadManager.ClearFiles();
                 uploadManager.AddFile(tempExcelPath);
-                uploadManager.AddFile(dbPathProvider());
-                uploadManager.AddFolder(surgeryDataPathProvider());
+                uploadManager.AddFile(dbPath);
+                uploadManager.AddFolder(surgeryDataPath);
 
-                await prepareForUpload();
+                await databaseService.PrepareForUploadAsync();
 
                 progress?.Report(new ExportProgress(
                     ExportPhase.Preparing, 25f, "PhasePreparing"));

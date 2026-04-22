@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
+using VContainer;
 using VR_Koni.Domain;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
@@ -38,6 +39,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         // Data to be set from external script
         private List<SurgeryFrame> _recordedFrames = new List<SurgeryFrame>();
         private ISDFShape _sdfShape;
+        private GameManager gameManager;
+
+        [Inject]
+        public void Construct(GameManager gameManager)
+        {
+            this.gameManager = gameManager;
+        }
         
         // Properties with change detection
         public int longestDimensionResolution 
@@ -418,7 +426,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rayMarchingMaterial.SetVector("_SDFCapturePos", koniTransform.transform.position);
                 rayMarchingMaterial.SetVector("_SDFCaptureRotQuat", QuaternionToVector4(koniTransform.transform.rotation));
                 
-                if (write) GameManager.Instance?.PostSurgery(_recordedFrames, completeVoxelVolume, koniTransform);
+                if (write) gameManager?.PostSurgery(_recordedFrames, completeVoxelVolume, koniTransform);
             }
             else
             {

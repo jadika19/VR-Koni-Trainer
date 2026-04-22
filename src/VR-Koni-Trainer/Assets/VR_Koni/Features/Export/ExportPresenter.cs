@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
+using VR_Koni.Core.Services;
 using VR_Koni.Features.Export.Data;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
 using VR_Koni.UI.Components.Dialog;
@@ -18,8 +19,7 @@ namespace VR_Koni.Features.Export
     /// Owns the Dialog lifecycle (show/dismiss) and the CancellationTokenSource.
     /// Delegates actual work to IExcelExportService and IUploadOrchestrator.
     /// 
-    /// Without vContainer, create via ExportFactory.Create().
-    /// With vContainer, register as entry point in ExportLifetimeScope.
+    /// Dependencies are provided by the active VContainer scope.
     /// </summary>
     public class ExportPresenter : IDisposable
     {
@@ -27,6 +27,7 @@ namespace VR_Koni.Features.Export
         private readonly IUploadOrchestrator uploadOrchestrator;
         private readonly ExportViewModel viewModel;
         private readonly IFolderPicker folderPicker;
+        private readonly ISessionService sessionService;
         private IUploadProvider currentProvider;
 
         private VisualElement dialogLayer;
@@ -37,18 +38,18 @@ namespace VR_Koni.Features.Export
         private Button exportButton;
         private Button uploadButton;
 
-        /// <summary>
-        /// Creates a new ExportPresenter.
-        /// </summary>
         public ExportPresenter(
             IExcelExportService exportService,
             IUploadOrchestrator uploadOrchestrator,
-            ExportViewModel viewModel,  IFolderPicker folderPicker)
+            ExportViewModel viewModel,
+            IFolderPicker folderPicker,
+            ISessionService sessionService)
         {
             this.exportService = exportService;
             this.uploadOrchestrator = uploadOrchestrator;
             this.viewModel = viewModel;
             this.folderPicker = folderPicker;
+            this.sessionService = sessionService;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -193,7 +194,7 @@ namespace VR_Koni.Features.Export
 
         public string GetSavedNextcloudUrl()
         {
-            return ""; // ToDo: replace DataManager.Instance.CurrentUser?.Preferences?.NextcloudUrl ?? "";
+            return sessionService.CurrentUser?.Preferences?.NextcloudUrl ?? "";
         }
         private void OnUploadClicked()
         {

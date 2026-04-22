@@ -16,6 +16,7 @@ namespace VR_Koni.Infrastructure.Services
     public class SessionService : ISessionService
     {
         private readonly IUserRepository userRepo;
+        private readonly IPreferencesRepository prefsRepo;
 
         /// <inheritdoc/>
         public event Action<User> OnLoggedIn;
@@ -29,9 +30,10 @@ namespace VR_Koni.Infrastructure.Services
         /// <inheritdoc/>
         public bool IsLoggedIn => CurrentUser != null;
 
-        public SessionService(IUserRepository userRepo)
+        public SessionService(IUserRepository userRepo, IPreferencesRepository prefsRepo)
         {
-            this.userRepo = userRepo;
+            this.userRepo  = userRepo;
+            this.prefsRepo = prefsRepo;
         }
 
         /// <inheritdoc/>
@@ -54,6 +56,7 @@ namespace VR_Koni.Infrastructure.Services
 
                 User user = userRepo.GetByUsername(username)
                          ?? new User(username, privilege);
+                user.Preferences = prefsRepo.GetForUser(username);
                 CurrentUser = user;
                 OnLoggedIn?.Invoke(user);
                 return Task.FromResult(LoginResult.Ok(user));

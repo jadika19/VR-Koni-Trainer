@@ -24,7 +24,8 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             "tool_turned_on_inside, tool_turned_off_inside, tool_dropped_inside, " +
             "tool_contact_with_cylinder_while_active, tool_dropped_while_active, " +
             "wire_hit_wrong_object, surgery_took_too_long, " +
-            "tool_contact_with_speculum_while_active";
+            "tool_contact_with_speculum_while_active, " +
+            "selected_patient_so";
 
         private const string UPDATE_SQL = @"
             UPDATE admin_operation_settings SET
@@ -37,7 +38,8 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 tool_dropped_while_active               = @tool_dropped_while_active,
                 wire_hit_wrong_object                   = @wire_hit_wrong_object,
                 surgery_took_too_long                   = @surgery_took_too_long,
-                tool_contact_with_speculum_while_active = @tool_contact_with_speculum_while_active
+                tool_contact_with_speculum_while_active = @tool_contact_with_speculum_while_active,
+                selected_patient_so                     = @selected_patient_so
             WHERE id = @id;";
 
         /// <inheritdoc/>
@@ -75,6 +77,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             AddParam(cmd, "@wire_hit_wrong_object",                   settings.WireHitWrongObject);
             AddParam(cmd, "@surgery_took_too_long",                   settings.SurgeryTookTooLong);
             AddParam(cmd, "@tool_contact_with_speculum_while_active", settings.ToolContactWithSpeculumWhileActive);
+            AddParam(cmd, "@selected_patient_so",                     settings.SelectedPatientId);
             cmd.ExecuteNonQuery();
         }
 
@@ -94,6 +97,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 WireHitWrongObject                 = ToBool(r.GetValue(8)),
                 SurgeryTookTooLong                 = ToBool(r.GetValue(9)),
                 ToolContactWithSpeculumWhileActive = ToBool(r.GetValue(10)),
+                SelectedPatientId                  = (int)(long)r.GetValue(11),
             };
         }
 

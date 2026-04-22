@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Auth Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Auth
+  m_TableCollectionNameGuidString: 46307b9c7288483489e86120a6267bbb
+  m_Entries:
+  - m_Id: 30389600256
+    m_Key: Username
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87897702400
+    m_Key: Password
+    m_Metadata:
+      m_Items: []
+  - m_Id: 345910312960
+    m_Key: PasswordRepeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 525246169088
+    m_Key: Login
+    m_Metadata:
+      m_Items: []
+  - m_Id: 570725007360
+    m_Key: Register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 629734670336
+    m_Key: NotRegisteredYet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 678304710656
+    m_Key: AlreadyRegistered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 803819257856
+    m_Key: PrivacyPolicyCheckbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 931074441216
+    m_Key: PasswordImmutableHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 982358196224
+    m_Key: FieldsRequired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015237345280
+    m_Key: LoginFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1071428435968
+    m_Key: PasswordMismatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1115716091904
+    m_Key: AcceptTermsRequired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1166328758272
+    m_Key: UsernameTaken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358766354399232
+    m_Key: PrivacyPolicyText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371765555265536
+    m_Key: PrivacyPolicy
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8535853177566920704
+  references:
+    version: 2
+    RefIds:
+    - rid: 8535853177566920704
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1773243889682

@@ -4,19 +4,25 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.Audio;
+using VR_Koni.Core.UI;
 using VR_Koni.GUI;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using Object = UnityEngine.Object;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
 {
-    public class MainMenuSettingsView : IMainMenuView
+    public class MainMenuSettingsView : IMainMenuView, ISettingsView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuSettingsViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuSettingsViewName" };
         public VisualElement RootElement { get; private set; }
+
+        // ISettingsView events — fired to Presenter
+        public event Action<float>  OnVolumeChanged;
+        public event Action<string> OnLanguageCodeChanged;
+        public event Action<bool>   OnHandednessChanged;
+        public event Action<bool>   OnMirrorMovementToggled;
+
         private Slider volumeSlider;
         private AudioSourceFade volumeTestPlayer;
         private DropdownField languageSelector;
@@ -33,34 +39,26 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             languageSelector = rootElement.Q<DropdownField>("LanguageDropdownSelector");
             languageSelector.choices = LocalizationSettings.AvailableLocales.Locales.Select(x => x.LocaleName).ToList();
             languageSelector.value = LocalizationSettings.SelectedLocale.LocaleName;
-            
-            leftHandedButton = rootElement.Q<Button>("LeftHandedButton");
-            rightHandedButton = rootElement.Q<Button>("RightHandedButton");
-            
-            mirrorMovementControlsToggle = rootElement.Q<Toggle>("MirrorMovementControlsToggle");
-            mirrorMovementControlsToggle.value =
-                DataManager.Instance.CurrentUser?.Preferences.MirrorMovementControls ?? false;
 
-            
-            // initialize the handedness
-            UpdateHandednessUI(DataManager.Instance.CurrentUser?.Preferences.IsLeftHanded ?? false);
+            leftHandedButton  = rootElement.Q<Button>("LeftHandedButton");
+            rightHandedButton = rootElement.Q<Button>("RightHandedButton");
+
+            mirrorMovementControlsToggle = rootElement.Q<Toggle>("MirrorMovementControlsToggle");
+            // Initial state is pushed by SettingsPresenter.OnBind() — not read here
         }
 
         public void SubscribeToEvents()
         {
             volumeSlider.RegisterValueChangedCallback(VolumeSliderChanged);
-            volumeSlider.RegisterCallback<MouseDownEvent>(VolumeSliderMouseDown);  //TODO: Currently this is no longer working, reason unknown, it used to work like a day ago
-
-            // This is a workaround for a unity bug, see https://discussions.unity.com/t/slider-cant-manage-the-mouseupevent/870583
-            // TODO: Check if this is still needed after unity version upgrade
+            volumeSlider.RegisterCallback<MouseDownEvent>(VolumeSliderMouseDown);
+            // Workaround for Unity bug: https://discussions.unity.com/t/slider-cant-manage-the-mouseupevent/870583
             volumeSlider.Q("unity-drag-container").RegisterCallback<MouseUpEvent>(VolumeSliderMouseUp);
 
             languageSelector.RegisterValueChangedCallback(LanguageSelectorChanged);
 
-            leftHandedButton.RegisterCallback<ClickEvent>(_ => HandednessButtonClicked(true));
-            rightHandedButton.RegisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
-            mirrorMovementControlsToggle.RegisterValueChangedCallback(MirrorMovementControlsToggleClicked);
-            
+            leftHandedButton.RegisterCallback<ClickEvent>(OnLeftHandedClicked);
+            rightHandedButton.RegisterCallback<ClickEvent>(OnRightHandedClicked);
+            mirrorMovementControlsToggle.RegisterValueChangedCallback(MirrorMovementControlsToggleChanged);
         }
 
         public void UnsubscribeFromEvents()
@@ -70,11 +68,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             volumeSlider.Q("unity-drag-container").UnregisterCallback<MouseUpEvent>(VolumeSliderMouseUp);
 
             languageSelector.UnregisterValueChangedCallback(LanguageSelectorChanged);
-            
-            leftHandedButton.UnregisterCallback<ClickEvent>(_ => HandednessButtonClicked(true));
-            rightHandedButton.UnregisterCallback<ClickEvent>(_ => HandednessButtonClicked(false));
-            mirrorMovementControlsToggle.UnregisterValueChangedCallback(MirrorMovementControlsToggleClicked);
-            
+
+            leftHandedButton.UnregisterCallback<ClickEvent>(OnLeftHandedClicked);
+            rightHandedButton.UnregisterCallback<ClickEvent>(OnRightHandedClicked);
+            mirrorMovementControlsToggle.UnregisterValueChangedCallback(MirrorMovementControlsToggleChanged);
         }
 
         public void ResetViewSelections()
@@ -83,57 +80,56 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             languageSelector.index = LocalizationSettings.AvailableLocales.Locales.IndexOf(LocalizationSettings.SelectedLocale);
         }
 
+        // ── ISettingsView push methods (called by Presenter) ─────────────
+
+        public void SetVolume(float volume)
+        {
+            AudioListener.volume = volume;
+            volumeSlider.SetValueWithoutNotify(volume);
+        }
+
+        public void SetHandedness(bool isLeftHanded) => UpdateHandednessUI(isLeftHanded);
+
+        public void SetMirrorMovement(bool value) => mirrorMovementControlsToggle.SetValueWithoutNotify(value);
+
+        // ── UI callbacks ─────────────────────────────────────────────────
+
         private void VolumeSliderChanged(ChangeEvent<float> evt)
         {
-            if (Math.Abs(AudioListener.volume - evt.newValue) <= 0.01f) // Only update if change is visible to the user
+            if (Math.Abs(AudioListener.volume - evt.newValue) <= 0.01f)
             {
                 evt.StopPropagation();
                 return;
             }
             AudioListener.volume = volumeSlider.value;
-
-            if (DataManager.Instance.CurrentUser == null)
-            {
-                Debug.LogWarning("Failed to update DB. User is null");
-                return;
-            }
-            DataManager.Instance.CurrentUser.Preferences.PreferredVolume = AudioListener.volume;
-            DataManager.Instance.WriteCurrentUserPreferences();
+            OnVolumeChanged?.Invoke(AudioListener.volume);
         }
 
         private void VolumeSliderMouseDown(MouseDownEvent _) => volumeTestPlayer.Play();
-
         private void VolumeSliderMouseUp(MouseUpEvent _) => volumeTestPlayer.Stop();
 
         private void LanguageSelectorChanged(ChangeEvent<string> _)
         {
             Locale culture = LocalizationSettings.AvailableLocales.Locales[languageSelector.index];
-            //CultureInfo.CurrentCulture = culture.Identifier.CultureInfo; //this line is dangerous sine changing current culture can break other parts of the application
             LocalizationSettings.SelectedLocale = culture;
-
-            if (DataManager.Instance.CurrentUser == null)
-            {
-                Debug.LogWarning("Failed to update DB. No User preference update for " + DataManager.Instance.CurrentUser);
-                return;
-            }
-            DataManager.Instance.CurrentUser.Preferences.PreferredLanguage = culture.Identifier.Code;
-            DataManager.Instance.WriteCurrentUserPreferences();
+            OnLanguageCodeChanged?.Invoke(culture.Identifier.Code);
         }
-        
-        private void HandednessButtonClicked(bool isLeftHanded)
+
+        private void OnLeftHandedClicked(ClickEvent _)
         {
-            UpdateHandednessUI(isLeftHanded);
+            UpdateHandednessUI(true);
+            OnHandednessChanged?.Invoke(true);
+        }
 
-            if (DataManager.Instance.CurrentUser == null)
-            {
-                Debug.LogWarning("Failed update User Preferences. No current User");
-                return;
-            }
+        private void OnRightHandedClicked(ClickEvent _)
+        {
+            UpdateHandednessUI(false);
+            OnHandednessChanged?.Invoke(false);
+        }
 
-            // update the handedness in the user preferences
-            DataManager.Instance.CurrentUser.Preferences.IsLeftHanded = isLeftHanded;
-            
-            DataManager.Instance.WriteCurrentUserPreferences();
+        private void MirrorMovementControlsToggleChanged(ChangeEvent<bool> evt)
+        {
+            OnMirrorMovementToggled?.Invoke(evt.newValue);
         }
 
         private void UpdateHandednessUI(bool isLeftHanded)
@@ -146,20 +142,5 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
             else
                 rightHandedButton.AddToClassList("selected");
         }
-
-        private void MirrorMovementControlsToggleClicked(ChangeEvent<bool> evt)
-        {
-            if (DataManager.Instance.CurrentUser == null)
-            {
-                Debug.LogWarning("Failed update User Preferences. No current User");
-                return;
-            }
-
-            DataManager.Instance.CurrentUser.Preferences.MirrorMovementControls = evt.newValue;
-            
-
-            DataManager.Instance.WriteCurrentUserPreferences();
-        }
-        
     }
 }

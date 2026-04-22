@@ -2,8 +2,9 @@ using UnityEngine.UIElements;
 using UnityEngine.Localization;
 using VR_Koni.Domain;
 using UnityEngine;
+using VR_Koni.Infrastructure;
+using VR_Koni.Infrastructure.Database;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
 {
@@ -44,9 +45,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
 
             SetValues(
                 Application.version,
-                $"{DataManager.TARGET_DB_VERSION}",
-                DataManager.DBPath,
-                DataManager.SurgeryDataPath
+                $"{DatabaseMigrator.TargetDbVersion}",
+                AppPaths.DBPath,
+                AppPaths.SurgeryDataPath
             );
         }
 

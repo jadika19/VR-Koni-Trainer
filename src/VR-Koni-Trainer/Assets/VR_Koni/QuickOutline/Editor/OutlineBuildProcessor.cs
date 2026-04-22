@@ -20,6 +20,12 @@ namespace VR_Koni.QuickOutline.Editor
             // Find all Outline components in the build scenes
             var meshesNeedingReadWrite = new HashSet<Mesh>();
 
+            // Create a temporary empty scene so we can safely close build scenes
+            // without hitting the "cannot unload last scene" error.
+            var tempScene = UnityEditor.SceneManagement.EditorSceneManager.NewScene(
+                UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
+                UnityEditor.SceneManagement.NewSceneMode.Additive);
+
             // Scan all scenes in build settings
             foreach (var scene in EditorBuildSettings. scenes)
             {
@@ -31,7 +37,7 @@ namespace VR_Koni.QuickOutline.Editor
                 // We need to check prefabs and scene objects
                 // For scene objects, we'll scan the scene
                 var openScene = UnityEditor.SceneManagement.EditorSceneManager. OpenScene(
-                                                                                          scene.path, 
+                                                                                          scene.path,
                                                                                           UnityEditor.SceneManagement.OpenSceneMode. Additive
                                                                                          );
 

@@ -1,10 +1,9 @@
-using System;
 using UnityEngine;
 using System.Collections;
 using System.IO;
-using System.Linq;
+using VContainer;
+using VR_Koni.Core.Services;
 using VR_Koni.Domain;
-using VR_Koni.UserData;
 
 namespace VR_Koni.CancerScreenshot
 {
@@ -17,31 +16,67 @@ namespace VR_Koni.CancerScreenshot
 
         private int resolutionWidth = 1920;
         private int resolutionHeight = 1080;
+        private GameManager gameManager;
+        private ISessionService sessionService;
+        private bool subscribedToOperationCompleted;
+
+        [Inject]
+        public void Construct(GameManager gameManager, ISessionService sessionService)
+        {
+            this.gameManager = gameManager;
+            this.sessionService = sessionService;
+            SubscribeToOperationCompleted();
+        }
 
         private void Awake()
         {
-            GameManager.Instance.OnGameStateChanged += CancerScreenshot;
+            SubscribeToOperationCompleted();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeToOperationCompleted();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeFromOperationCompleted();
         }
 
         private void OnDestroy()
         {
-            GameManager.Instance.OnGameStateChanged -= CancerScreenshot;
+            UnsubscribeFromOperationCompleted();
         }
 
-        public void CancerScreenshot(GameManager.GameState state)
+        private void SubscribeToOperationCompleted()
         {
-            if (state == GameManager.GameState.OperationDone)
-            {
-                if (DataManager.Instance.CurrentUser != null)
-                    StartCoroutine(CaptureMultipleAngles());
-            }
+            if (gameManager == null || subscribedToOperationCompleted)
+                return;
+
+            gameManager.OnOperationCompleted += HandleOperationCompleted;
+            subscribedToOperationCompleted = true;
         }
 
-        private IEnumerator CaptureMultipleAngles()
+        private void UnsubscribeFromOperationCompleted()
+        {
+            if (gameManager == null || !subscribedToOperationCompleted)
+                return;
+
+            gameManager.OnOperationCompleted -= HandleOperationCompleted;
+            subscribedToOperationCompleted = false;
+        }
+
+        private void HandleOperationCompleted(Surgery surgery)
+        {
+            if (sessionService?.CurrentUser != null)
+                StartCoroutine(CaptureMultipleAngles(surgery));
+        }
+
+        private IEnumerator CaptureMultipleAngles(Surgery surgery)
         {
             //yield return new WaitForSeconds(1.0f);
             //string folder = Path.Combine(Application.persistentDataPath, "Screenshots");
-            string folder = DataManager.Instance.CurrentUser.Surgeries.Last().GetImagePath();
+            string folder = surgery.GetImagePath();
             if (!Directory.Exists(folder))
                 Directory.CreateDirectory(folder);
 

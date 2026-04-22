@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Services;
 
 public class RadialMenuTrigger : MonoBehaviour
 {
@@ -12,28 +12,75 @@ public class RadialMenuTrigger : MonoBehaviour
     [SerializeField] private GameObject target;
 
     private bool isLeftHanded = false;
+    private ISessionService sessionService;
+    private bool subscribedToMenuAction;
+
+    [Inject]
+    public void Construct(ISessionService sessionService)
+    {
+        this.sessionService = sessionService;
+        UnsubscribeFromMenuAction();
+        HandleHandedness();
+        SubscribeToMenuAction();
+    }
     
     private void HandleHandedness()
     {
-        isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
-
+        isLeftHanded = sessionService?.CurrentUser?.Preferences?.IsLeftHanded ?? false;
         triggerMenu = isLeftHanded ? triggerMenuLeft : triggerMenuRight;
     }
     
     private void Awake()
     {
         HandleHandedness();
-        triggerMenu.action.performed += _ => menuButtonPressed();
+        SubscribeToMenuAction();
     }
     
     private void OnDestroy()
     {
-        triggerMenu.action.performed -= _ => menuButtonPressed();
+        UnsubscribeFromMenuAction();
     }
     
     private void OnDisable()
     {
-        triggerMenu.action.performed -= _ => menuButtonPressed();
+        UnsubscribeFromMenuAction();
+    }
+
+    private void OnEnable()
+    {
+        SubscribeToMenuAction();
+    }
+
+    private void SubscribeToMenuAction()
+    {
+        if (triggerMenu == null || subscribedToMenuAction)
+            return;
+
+        triggerMenu.action.performed += OnMenuActionPerformed;
+        subscribedToMenuAction = true;
+    }
+
+    private void UnsubscribeFromMenuAction()
+    {
+        if (triggerMenu == null || !subscribedToMenuAction)
+            return;
+
+        triggerMenu.action.performed -= OnMenuActionPerformed;
+        subscribedToMenuAction = false;
+    }
+
+    public void PrepareForOperationExit()
+    {
+        if (target != null)
+            target.SetActive(false);
+
+        UnsubscribeFromMenuAction();
+        enabled = false;
+    }
+
+    private void OnMenuActionPerformed(InputAction.CallbackContext _)
+    {
+        menuButtonPressed();
     }
     
     public void menuButtonPressed()

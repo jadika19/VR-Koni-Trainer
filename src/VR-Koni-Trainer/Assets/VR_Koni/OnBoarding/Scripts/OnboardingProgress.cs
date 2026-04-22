@@ -1,0 +1,57 @@
+namespace VR_Koni.OnBoarding
+{
+    internal static class OnboardingProgress
+    {
+        public const int NotStarted = 0;
+        public const int LegacyStarted = 1;
+        public const int Completed = 2;
+        public const int ResumeOffset = 10;
+
+        public static bool IsCompleted(int rawValue) => rawValue == Completed;
+
+        public static bool ShouldShowMenuChoice(int rawValue)
+            => rawValue == Completed || rawValue >= ResumeOffset;
+
+        public static bool DefaultMenuChoice(int rawValue) => rawValue != Completed;
+
+        public static int FromMenuChoice(int currentRawValue, bool wantsOnboarding)
+        {
+            if (!wantsOnboarding)
+                return Completed;
+
+            return currentRawValue >= ResumeOffset ? currentRawValue : NotStarted;
+        }
+
+        public static bool ShouldPersistMenuChoice(int rawValue)
+            => rawValue == Completed || rawValue >= ResumeOffset;
+
+        public static int FromState(OnboardingState state)
+            => ResumeOffset + (int)state;
+
+        public static bool IsCompletionState(OnboardingState state)
+            => state is OnboardingState.Lesson_Cutout
+                     or OnboardingState.Lesson_Lletz;
+
+        public static bool TryGetResumeState(int rawValue, out OnboardingState state)
+        {
+            state = OnboardingState.Lesson_Start;
+
+            if (rawValue == Completed)
+                return false;
+
+            int stateIndex = rawValue switch
+            {
+                NotStarted or LegacyStarted or ResumeOffset => 0,
+                >= ResumeOffset => rawValue - ResumeOffset,
+                _ => 0
+            };
+
+            int maxStateIndex = System.Enum.GetValues(typeof(OnboardingState)).Length - 1;
+            if (stateIndex < 0 || stateIndex > maxStateIndex)
+                stateIndex = 0;
+
+            state = (OnboardingState)stateIndex;
+            return true;
+        }
+    }
+}

@@ -12,18 +12,18 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Vel
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.SubViews.TrendOutcome.Scripts;
 using VR_Koni.Domain;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 {
     public class MainMenuStatisticsTrendSubView : IMainMenuView
     {
+        private const int MaxDisplayedTrendSurgeries = 5;
+
         public LocalizedString ViewName => new LocalizedString();
         public VisualElement RootElement { get; private set; }
         
         private IUIView[] allSubViews;
         private DropdownField surgeryTrendSelector;
-        public List<Surgery> AllSurgeries => allSurgeries;
 
         
         private readonly string[] surgeryDropdownKeys = {
@@ -41,7 +41,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         private Button trendDepthButton;
         private Button trendVelocityButton;
         private Button trendDeviationButton;
-        private List<Surgery> allSurgeries;
+        private List<Surgery> allSurgeries = new List<Surgery>();
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -66,14 +66,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             
             SetupLocalizedDropdownChoicesFromTable();
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+        }
 
-            
-            User user = DataManager.Instance?.CurrentUser;
-            if (user != null && user.Surgeries != null && user.Surgeries.Count > 0)
-            {
-                allSurgeries = user.Surgeries;
-                LoadTrendCharts(allSurgeries);
-            }
+        public void LoadSurgeries(List<Surgery> surgeries)
+        {
+            allSurgeries = surgeries ?? new List<Surgery>();
+            outcomeSubView.LoadSurgeries(allSurgeries);
+            ApplyCurrentFilterAndLoadCharts();
         }
 
         private void OnSelectedLocaleChanged(Locale locale)
@@ -154,6 +153,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             trendVelocityButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
             trendDeviationButton.UnregisterCallback<ClickEvent, IUIView>(SwitchToView);
             surgeryTrendSelector.UnregisterValueChangedCallback(SurgeryTrendSelectorChanged);
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
             
             foreach (IUIView view in allSubViews)
             {
@@ -164,28 +164,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         //Surgery dropdown filter logic        
         private void SurgeryTrendSelectorChanged(ChangeEvent<string> evt)
         {
-            if (allSurgeries == null || allSurgeries.Count == 0)
-                return;
-    
-            string selected = evt.newValue;
-    
-            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
-    
-            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
-            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
-
-            List<Surgery> filtered = allSurgeries;
-
-            if (selected == failedKey)
-            {
-                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-            }
-            else if (selected == succeededKey)
-            {
-                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-            }
-
-            LoadTrendCharts(filtered);
+            ApplyCurrentFilterAndLoadCharts();
         }
 
 
@@ -195,6 +174,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             {
                 view.ResetViewSelections();
             }
+
+            ApplyCurrentFilterAndLoadCharts();
         }
         
         private void SwitchToView(ClickEvent _, IUIView selectedView)
@@ -234,9 +215,41 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
         public void LoadTrendCharts(List<Surgery> surgeries)
         {
-            depthSubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
-            deviationSubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
-            velocitySubView.DisplaySelectedSurgeries(surgeries.Take(5).ToArray());
+            Surgery[] latestSurgeries = surgeries
+                                        .OrderByDescending(s => s.Timestamp)
+                                        .Take(MaxDisplayedTrendSurgeries)
+                                        .ToArray();
+
+            depthSubView.DisplaySelectedSurgeries(latestSurgeries);
+            deviationSubView.DisplaySelectedSurgeries(latestSurgeries);
+            velocitySubView.DisplaySelectedSurgeries(latestSurgeries);
+        }
+
+        private void ApplyCurrentFilterAndLoadCharts()
+        {
+            if (allSurgeries == null || allSurgeries.Count == 0)
+            {
+                LoadTrendCharts(new List<Surgery>());
+                return;
+            }
+
+            List<Surgery> filtered = allSurgeries;
+            string selected = surgeryTrendSelector?.value ?? "";
+            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
+
+            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
+            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
+
+            if (selected == failedKey)
+            {
+                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            }
+            else if (selected == succeededKey)
+            {
+                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            }
+
+            LoadTrendCharts(filtered);
         }
 
     }
