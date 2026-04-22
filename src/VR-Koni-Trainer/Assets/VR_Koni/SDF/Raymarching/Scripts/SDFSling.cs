@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Unity.Mathematics;
 using UnityEngine;
+using VContainer;
 using VR_Koni.Audio;
 using VR_Koni.Domain;
 using Debug = UnityEngine.Debug;
@@ -45,6 +46,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public bool IsInside => _isInside;
         public bool IsRecording => _isRecording;
         public float CurrentDepth => _currentDepth;
+        public Transform KoniTransform => koniTransform;
         public Action<bool> OnRecordingStateChanged;
         public Action<bool> OnInsideStateChanged;
 
@@ -64,12 +66,22 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private float recordingStartTime = 0f;
         private Stopwatch _contactStopwatch = new Stopwatch();
         private Stopwatch _slingOnStopwatch = new Stopwatch();
+        private GameManager gameManager;
 
         // Public accessor for the recorded data
         public List<SurgeryFrame> RecordedFrames => recordedFrames;
         
         // Bool for GameStateCheck
         private bool isOnGoing = false;
+        private bool subscribedToGameState;
+
+        [Inject]
+        public void Construct(GameManager gameManager)
+        {
+            this.gameManager = gameManager;
+            SubscribeToGameState();
+            CheckGamestate(gameManager.CurrentState);
+        }
         
         private void Awake()
         {
@@ -84,9 +96,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 enabled = false;
             }
-            
-            GameManager.Instance.OnGameStateChanged += CheckGamestate;
-
             if (_smokeParticleSystem == null)
                 return;
             
@@ -95,7 +104,37 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnDestroy()
         {
-            GameManager.Instance.OnGameStateChanged -= CheckGamestate;
+            UnsubscribeFromGameState();
+        }
+
+        private void OnEnable()
+        {
+            if (Application.isPlaying)
+                SubscribeToGameState();
+        }
+
+        private void OnDisable()
+        {
+            if (Application.isPlaying)
+                UnsubscribeFromGameState();
+        }
+
+        private void SubscribeToGameState()
+        {
+            if (gameManager == null || subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged += CheckGamestate;
+            subscribedToGameState = true;
+        }
+
+        private void UnsubscribeFromGameState()
+        {
+            if (gameManager == null || !subscribedToGameState)
+                return;
+
+            gameManager.OnGameStateChanged -= CheckGamestate;
+            subscribedToGameState = false;
         }
         
         private void OnValidate()
@@ -199,7 +238,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
             recordingStartTime = Time.time;
             isRecording = true;
-            GameManager.Instance.SetActiveSling(this);
+            gameManager?.SetActiveSling(this);
             float initialDepth = SampleDepth(targetTransform.position, targetTransform.rotation);
             _currentDepth = initialDepth;
             _isInside = (initialDepth < 0.0f);

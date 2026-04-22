@@ -28,7 +28,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.ExternLicense.Script
             
             
             licenseData = GetLicenseData();
-            
+
+            licenseButtons.Clear();
+            externalLicenseScrollView.Clear();
+
             foreach (var license in licenseData)
             {
                 Button btn = new Button();

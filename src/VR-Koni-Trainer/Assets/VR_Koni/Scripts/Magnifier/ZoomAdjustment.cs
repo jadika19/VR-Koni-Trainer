@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
-using VR_Koni.Domain;
-using VR_Koni.UserData;
+using VContainer;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.Magnifier
 {
@@ -40,6 +42,15 @@ namespace VR_Koni.Magnifier
         private float originalZoomFactor;
 
         private bool isActive = false;
+        private ISessionService sessionService;
+        private IPreferencesRepository preferencesRepository;
+
+        [Inject]
+        public void Construct(ISessionService sessionService, IPreferencesRepository preferencesRepository)
+        {
+            this.sessionService = sessionService;
+            this.preferencesRepository = preferencesRepository;
+        }
 
         private void Awake()
         {
@@ -50,14 +61,14 @@ namespace VR_Koni.Magnifier
                 return;
             }
             
-            if (DataManager.Instance.CurrentUser == null)
+            if (sessionService?.CurrentUser == null)
             {
                 zoomUpInput = leftZoomUpInput;
                 zoomDownInput = leftZoomDownInput;
                 return;
             }
             
-            isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
+            isLeftHanded = sessionService.CurrentUser.Preferences.IsLeftHanded;
 
             if (!isLeftHanded)
             {
@@ -76,11 +87,23 @@ namespace VR_Koni.Magnifier
             originalScale = transform.localScale;
             originalZoomFactor = XRDevice.fovZoomFactor;
 
-            currentZoomLevel = (ZoomLevel)DataManager.Instance.CurrentUser.Preferences.MagnifierZoom;
+            currentZoomLevel = (ZoomLevel)(sessionService?.CurrentUser?.Preferences?.MagnifierZoom ?? 0);
 
-            zoomUpInput.action.performed += _ => IncreaseZoomLevel();
-            zoomDownInput.action.performed += _ => DecreaseZoomLevel();
+            zoomUpInput.action.performed += OnZoomUpPerformed;
+            zoomDownInput.action.performed += OnZoomDownPerformed;
         }
+
+        private void OnDestroy()
+        {
+            if (zoomUpInput != null)
+                zoomUpInput.action.performed -= OnZoomUpPerformed;
+            if (zoomDownInput != null)
+                zoomDownInput.action.performed -= OnZoomDownPerformed;
+        }
+
+        private void OnZoomUpPerformed(InputAction.CallbackContext _) => IncreaseZoomLevel();
+
+        private void OnZoomDownPerformed(InputAction.CallbackContext _) => DecreaseZoomLevel();
 
         public void Activate()
         {
@@ -102,8 +125,7 @@ namespace VR_Koni.Magnifier
             {
                 PlaySound(audioClipUp);
                 currentZoomLevel += 1;
-                DataManager.Instance.CurrentUser.Preferences.MagnifierZoom = (int)currentZoomLevel;
-                DataManager.Instance.WriteCurrentUserPreferences();
+                SaveZoomPreference();
                 if (isActive == true)
                 {
                     ApplyZoomLevel(currentZoomLevel);
@@ -117,8 +139,7 @@ namespace VR_Koni.Magnifier
             {
                 PlaySound(audioClipDown);
                 currentZoomLevel -= 1;
-                DataManager.Instance.CurrentUser.Preferences.MagnifierZoom = (int)currentZoomLevel;
-                DataManager.Instance.WriteCurrentUserPreferences();
+                SaveZoomPreference();
                 if (isActive == true)
                 {
                     ApplyZoomLevel(currentZoomLevel);
@@ -131,6 +152,22 @@ namespace VR_Koni.Magnifier
             if (audioSource != null && clip != null)
             {
                 audioSource.PlayOneShot(clip);
+            }
+        }
+
+        private async void SaveZoomPreference()
+        {
+            var user = sessionService?.CurrentUser;
+            if (user == null || preferencesRepository == null) return;
+
+            user.Preferences.MagnifierZoom = (int)currentZoomLevel;
+            try
+            {
+                await preferencesRepository.SaveAsync(user.Username, user.Preferences);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[ZoomAdjustment] Failed to save preferences: {ex}");
             }
         }
 

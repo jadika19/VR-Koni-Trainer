@@ -1,11 +1,10 @@
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core.Repositories;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 using CutoutViewer = VR_Koni.SDF.Raymarching.Scripts.CutoutViewer;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
 using Surgery = VR_Koni.Domain.Surgery;
@@ -32,8 +31,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private CutoutViewer cutoutViewer;
 
         private Surgery surgery;
+        private IPatientRepository patientRepository;
 
         public VisualElement RootElement { get; private set; }
+
+        public void SetPatientRepository(IPatientRepository patientRepository)
+        {
+            this.patientRepository = patientRepository;
+        }
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -116,10 +121,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 return;
             }
             
-            // helper.tex = DataManager.Instance.Patients.First(p => p.ID == surgery.FindingID).CervixCancerTexture;
-            // Debug.Log(DataManager.Instance.Patients.First(p => p.ID == surgery.FindingID));
-
-            DataManager.Instance.SetKoniTexture(surgery.FindingID);
+            Texture2D cervixTexture = patientRepository?.GetById(surgery.FindingID)?.CervixCancerTexture;
+            helper.SetTexture(cervixTexture);
                      
             generator.SetSDFDataRebased(
                 surgery.SurgeryFrame,

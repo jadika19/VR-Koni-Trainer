@@ -1,12 +1,17 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
 using VR_Koni;
 using VR_Koni.Audio;
+using VR_Koni.Core.Services;
+using VR_Koni.Core.UI;
+using VR_Koni.Features.Operation;
 using VR_Koni.UI.Base;
-using VR_Koni.UI.Views.MainMenu.Scripts;
 
-public class ResultScreenManager : UIManager
+public class ResultScreenManager : UIManager, IResultView
 {
+    protected override bool RequiresExplicitInitialize => true;
+
     public VisualElement rootElement { get; private set; }
     private Button repeatOperationButton;
     private Button backToMainMenuButton;
@@ -17,6 +22,22 @@ public class ResultScreenManager : UIManager
     [Header("Audio")]
     [SerializeField] private AudioSource successAudio;
     [SerializeField] private AudioSource looseAudio;
+
+    private ResultPresenter resultPresenter;
+    private GameManager gameManager;
+    private IOperationFlowService operationFlowService;
+    private GameManager.GameState lastState = GameManager.GameState.OperationOngoing;
+
+    [Inject]
+    public void Construct(
+        ResultPresenter resultPresenter,
+        GameManager gameManager,
+        IOperationFlowService operationFlowService)
+    {
+        this.resultPresenter = resultPresenter;
+        this.gameManager = gameManager;
+        this.operationFlowService = operationFlowService;
+    }
     
     public override void SetupVisualElements(VisualElement rootElement)
     {
@@ -34,7 +55,9 @@ public class ResultScreenManager : UIManager
         repeatOperationButton.clicked += RepeatOperationButtonClicked;
         backToMainMenuButton.clicked += BackToMainMenuButtonClicked;
 
-        GameManager.Instance.OnGameStateChanged += OnGameStateChanged;
+        gameManager.OnGameStateChanged += OnGameStateChanged;
+        resultPresenter.Bind(this);
+        ApplyGameState(gameManager.CurrentState);
     }
 
     public override void UnsubscribeFromEvents()
@@ -44,7 +67,8 @@ public class ResultScreenManager : UIManager
         repeatOperationButton.clicked -= RepeatOperationButtonClicked;
         backToMainMenuButton.clicked -= BackToMainMenuButtonClicked;
 
-        GameManager.Instance.OnGameStateChanged -= OnGameStateChanged;
+        resultPresenter.Unbind();
+        gameManager.OnGameStateChanged -= OnGameStateChanged;
     }
 
     public override void ResetViewSelections()
@@ -55,16 +79,48 @@ public class ResultScreenManager : UIManager
 
     private void RepeatOperationButtonClicked()
     {
-        GameManager.Instance.RestartOperation();
+        Debug.Log("[ResultScreen] Repeat operation clicked.");
+        operationFlowService.RepeatOperation(OperationFlowContext.ResultScreenRepeat);
     }
 
     private void BackToMainMenuButtonClicked()
     {
-        ApplicationManager.SwitchToMainMenu(MainMenuScreenManager.MainMenuView.Statistics);
+        Debug.Log("[ResultScreen] Back to main menu clicked.");
+        operationFlowService.LeaveToMainMenu(
+            MainMenuTarget.Statistics,
+            OperationFlowContext.ResultScreenBackToMainMenu);
+    }
+
+    public void ShowSuccess(int lletz, float maxDepth, float contactTime)
+    {
+        successView.ShowResults(lletz, maxDepth, contactTime);
+    }
+
+    public void ShowFailure(string description)
+    {
+        looseView.ShowMistake(description);
     }
 
     private void OnGameStateChanged(GameManager.GameState newState)
     {
+        lastState = newState;
+        ApplyGameState(newState);
+    }
+
+    protected override void OnReinitialized()
+    {
+        ApplyGameState(lastState);
+    }
+
+    private void ApplyGameState(GameManager.GameState newState)
+    {
+        if (RootElement == null || successView.RootElement == null || looseView.RootElement == null)
+            return;
+
+        RootElement.SetIsVisible(false);
+        successView.RootElement.SetIsVisible(false);
+        looseView.RootElement.SetIsVisible(false);
+
         switch (newState)
         {
             case GameManager.GameState.OperationDone:
@@ -73,14 +129,12 @@ public class ResultScreenManager : UIManager
                 successAudio.Play();
                 break;
             case GameManager.GameState.OperationFailed:
+            case GameManager.GameState.OperationFailedWithCutout:
                 RootElement.SetIsVisible(true);
                 looseView.RootElement.SetIsVisible(true);
                 looseAudio.Play();
                 break;
             case GameManager.GameState.OperationOngoing:
-                RootElement.SetIsVisible(false);
-                successView.RootElement.SetIsVisible(false);
-                looseView.RootElement.SetIsVisible(false);
                 break;
         }
     }

@@ -1,10 +1,11 @@
 using System;
-using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.UI.Base;
-using VR_Koni.UserData;
 
 namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
 {
@@ -14,8 +15,6 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
         [SerializeField] private float maxHeight = 0.389f;
         [SerializeField] private float speed = 0.01f;
 
-        private UserPreferences userPreferences;
-
         private VisualElement upButton;
         private VisualElement downButton;
 
@@ -23,6 +22,15 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
         private string currentDirection;
         private Tuple<GameObject, Vector3>[] gameObjectsToMove;
         private float currentOffset;
+        private ISessionService sessionService;
+        private IPreferencesRepository prefsRepo;
+
+        [Inject]
+        public void Construct(ISessionService sessionService, IPreferencesRepository prefsRepo)
+        {
+            this.sessionService = sessionService;
+            this.prefsRepo = prefsRepo;
+        }
 
         private void Awake()
         {
@@ -98,7 +106,9 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
 
         private void StartMovement(string direction)
         {
-            UserPreferences prefs = DataManager.Instance.CurrentUser.Preferences;
+            UserPreferences prefs = sessionService.CurrentUser?.Preferences;
+            if (prefs == null) return;
+
             currentOffset = prefs.PatientHeight;
             isButtonHeld = true;
             currentDirection = direction;
@@ -108,17 +118,17 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
         {
             isButtonHeld = false;
 
-            UserPreferences prefs = DataManager.Instance.CurrentUser.Preferences;
+            UserPreferences prefs = sessionService.CurrentUser?.Preferences;
+            if (prefs == null) return;
+
             prefs.PatientHeight = currentOffset;
 
-            DataManager.Instance.WriteCurrentUserPreferences();
+            _ = prefsRepo.SaveAsync(sessionService.CurrentUser.Username, prefs);
         }
 
         private void Update()
         {
             if (!isButtonHeld) return;
-
-            Vector3 dirVec = currentDirection == "up" ? Vector3.up : Vector3.down;
 
             foreach (Tuple<GameObject, Vector3> obj in gameObjectsToMove)
             {

@@ -17,12 +17,8 @@ MonoBehaviour:
   Age: 33
   ChildWish: 1
   CancerDiagnosis: 1
-  MedicalHistory: "G1P1, eine spontane vaginale Geburt. Postpartal vor 18 Monaten.
-    Nichtraucherin. Keine bekannten Allergien.\n\nZytologisch PAP IVa. HPV-Test positiv
-    f\xFCr HPV 18. Kolposkopisch suspekter Befund mit unregelm\xE4\xDFiger Transformationszone.
-    Biopsie best\xE4tigte eine CIN III.\n\nIndikation zur Konisation bei hochgradiger
-    Dysplasie unter fertilit\xE4tserhaltendem Aspekt."
-  CurrentMedication: Keine Dauermedikation
+  MedicalHistory: Miriam_MedicalHistory
+  CurrentMedication: Miriam_Medication
   CervixUIScreenshot: {fileID: 2800000, guid: 91b8a755988016c44b8a070cbc42dae2, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
   Difficulty: 1

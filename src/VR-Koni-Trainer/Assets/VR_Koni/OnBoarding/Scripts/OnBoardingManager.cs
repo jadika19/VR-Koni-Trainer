@@ -1,20 +1,22 @@
 using UnityEngine;
 using System;
-using VR_Koni.UserData;
-using User = VR_Koni.Domain.User;
+using VContainer;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.OnBoarding
 {
     public class OnBoardingManager : MonoBehaviour
     {
-        public static OnBoardingManager Instance;
-        public event Action<OnBoardingState> OnBoardingStateChanged;
+        public event Action<OnboardingState> OnBoardingStateChanged;
 
-        private User user;
-        private int? onboardingCompleted;
+        private int onboardingProgress;
+        private ISessionService sessionService;
+        private IOperationFlowService operationFlowService;
+        private IOnboardingFlowService onboardingFlowService;
+        private GameObject screenObject;
         
-        private OnBoardingState _currentState;
-        public OnBoardingState CurrentState => _currentState;
+        private OnboardingState _currentState;
+        public OnboardingState CurrentState => _currentState;
         private bool isLeftHanded;
         private OutlineManager[] outlineManagers;
         private bool isOutlineFunctional = true;
@@ -22,24 +24,8 @@ namespace VR_Koni.OnBoarding
         
         private bool isTutorialActive = false;
         private bool isDebugModeActive = false;
+        public bool IsTutorialActive => isTutorialActive;
         
-        public enum OnBoardingState
-        {
-            Lesson_Start,
-            Lesson_Reset,
-            Lesson_Menu,
-            Lesson_Movement,
-            Lesson_Chair,
-            Lesson_Colposcope,
-            Lesson_Colposcope_Zoom,
-            Lesson_Sling_Grab,
-            Lesson_Sling_Reach_Around,
-            Lesson_Overview,
-            Lesson_Sling_Cut,
-            Lesson_Cutout,
-            Lesson_Lletz,
-        }
-
         //Callouts Offhand
         private Callout calloutAffordanceMove;
         private Callout calloutAffordanceOffhandJoystick;
@@ -94,54 +80,67 @@ namespace VR_Koni.OnBoarding
         
         private Callout[] _allCallouts;
 
+        [Inject]
+        public void Construct(
+            ISessionService sessionService,
+            IOperationFlowService operationFlowService,
+            IOnboardingFlowService onboardingFlowService)
+        {
+            this.sessionService = sessionService;
+            this.operationFlowService = operationFlowService;
+            this.onboardingFlowService = onboardingFlowService;
+        }
+
         private void Awake()
         {
-           if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-            
-            user = DataManager.Instance?.CurrentUser;
-            onboardingCompleted = user?.Preferences?.IsOnboardingCompleted;
-            
             OnBoardingStateChanged += HandleOnBoardingStateChanged;
-            ApplicationManager.OnSwitchToLoginOrMainMenu += SaveOnBoardingStatusOnLeaving;
-            GameManager.OnRestartOperation += SaveOnBoardingStatusOnLeaving;
         }
 
         private void OnDestroy()
         {
+            SaveOnBoardingStatusOnLeaving();
             OnBoardingStateChanged -= HandleOnBoardingStateChanged;
-            ApplicationManager.OnSwitchToLoginOrMainMenu -= SaveOnBoardingStatusOnLeaving;
-            GameManager.OnRestartOperation -= SaveOnBoardingStatusOnLeaving;
         }
 
-        private void HandleOnBoardingStateChanged(OnBoardingState newState)
+        public void ContinueAfterOperationSuccess()
+        {
+            SetScreenActive(false);
+            UpdateOnbordingState(OnboardingState.Lesson_Cutout);
+        }
+
+        public void HideForOperationResult()
+        {
+            SetScreenActive(false);
+        }
+
+        public void ShowForOperationOngoing()
+        {
+            SetScreenActive(!onboardingFlowService.IsCompleted(onboardingProgress));
+        }
+
+        private void HandleOnBoardingStateChanged(OnboardingState newState)
         {
             TurnOffAllCallouts();
             DeactivateAllOutlines();
             
             switch (newState)
             {
-                case OnBoardingState.Lesson_Start:
+                case OnboardingState.Lesson_Start:
                     calloutAffordanceTriggerUI.TurnOnStuff();
                     break;
 
-                case OnBoardingState.Lesson_Reset:
+                case OnboardingState.Lesson_Reset:
                     calloutAffordanceTriggerUI.TurnOnStuff();
                     calloutAffordanceMainhandResetPosition.TurnOnStuff();
                     calloutAffordanceOffhandResetPosition.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Menu:
+                case OnboardingState.Lesson_Menu:
                     calloutAffordanceTriggerUI.TurnOnStuff();
                     calloutAffordanceMenu.TurnOnStuff();
                     break;
 
-                case OnBoardingState.Lesson_Movement:
+                case OnboardingState.Lesson_Movement:
                     calloutAffordanceMainhandJoystick.TurnOnStuff();
                     calloutAffordanceAdjustViewDirection.TurnOnStuff();
                     calloutAffordanceTeleport.TurnOnStuff();
@@ -149,59 +148,58 @@ namespace VR_Koni.OnBoarding
                     calloutAffordanceMove.TurnOnStuff();
                     break;
 
-                case OnBoardingState.Lesson_Chair:
+                case OnboardingState.Lesson_Chair:
                     if (isOutlineFunctional) outlineManagers[0].EnableOutline();
                     calloutAffordanceTriggerUI.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Colposcope:
+                case OnboardingState.Lesson_Colposcope:
                     break;
                 
-                case OnBoardingState.Lesson_Colposcope_Zoom:
+                case OnboardingState.Lesson_Colposcope_Zoom:
                     calloutAffordanceZoomIn.TurnOnStuff();
                     calloutAffordanceZoomOut.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Sling_Grab:
+                case OnboardingState.Lesson_Sling_Grab:
                     if (isOutlineFunctional) outlineManagers[1].EnableOutline();
                     calloutAffordanceGrab.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Sling_Reach_Around:
+                case OnboardingState.Lesson_Sling_Reach_Around:
                     calloutAffordanceGrab.TurnOnStuff();
                     calloutAffordanceTrigger.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Overview:
+                case OnboardingState.Lesson_Overview:
                     TurnOnAllCallouts();
                     break;
                 
-                case OnBoardingState.Lesson_Sling_Cut:
+                case OnboardingState.Lesson_Sling_Cut:
                     calloutAffordanceTrigger.TurnOnStuff();
                     calloutAffordanceZoomIn.TurnOnStuff();
                     calloutAffordanceZoomOut.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Cutout:
+                case OnboardingState.Lesson_Cutout:
                     calloutAffordanceGrab.TurnOnStuff();
                     break;
                 
-                case OnBoardingState.Lesson_Lletz:
+                case OnboardingState.Lesson_Lletz:
                     calloutAffordanceTriggerUI.TurnOnStuff();
                     break;
             }
         }
         
-        public void UpdateOnbordingState(OnBoardingState newState)
+        public void UpdateOnbordingState(OnboardingState newState)
         {
             if (isTutorialActive)
             {
                 _currentState = newState;
 
-                if (_currentState != OnBoardingState.Lesson_Cutout || _currentState != OnBoardingState.Lesson_Lletz)
+                if (!onboardingFlowService.IsCompletionState(_currentState))
                 {
-                    user.Preferences.IsOnboardingCompleted = (int)newState + 10;
-                    DataManager.Instance.WriteCurrentUserPreferences();
+                    SaveOnboardingProgress(onboardingFlowService.FromState(newState));
                 }
 
                 OnBoardingStateChanged?.Invoke(newState);
@@ -213,15 +211,22 @@ namespace VR_Koni.OnBoarding
         {
             TurnOffAllCallouts();
             
-            if (isTutorialActive && _currentState == OnBoardingState.Lesson_Sling_Grab)
+            if (isTutorialActive && _currentState == OnboardingState.Lesson_Sling_Grab)
             {
-                UpdateOnbordingState(OnBoardingState.Lesson_Sling_Reach_Around);
+                UpdateOnbordingState(OnboardingState.Lesson_Sling_Reach_Around);
             }
         }
 
         void Start()
         {
-            isLeftHanded = DataManager.Instance.CurrentUser.Preferences.IsLeftHanded;
+            int persistedProgress = onboardingFlowService.GetCurrentProgress();
+            onboardingProgress = onboardingFlowService.ConsumePendingLaunchProgress(
+                persistedProgress,
+                out bool consumedPendingProgress);
+            if (consumedPendingProgress && onboardingFlowService.ShouldPersistMenuChoice(onboardingProgress))
+                SaveOnboardingProgress(onboardingProgress);
+            isLeftHanded = sessionService.CurrentUser?.Preferences?.IsLeftHanded ?? false;
+            screenObject = transform.Find("Screen")?.gameObject;
 
             if (isLeftHanded)
             {
@@ -273,10 +278,6 @@ namespace VR_Koni.OnBoarding
                 calloutAffordanceTriggerUI,
             };
 
-            if (onboardingCompleted != 2) transform.Find("Screen").gameObject.SetActive(true);
-            
-            Invoke("DelayedStartup", 2.0f);
-            
             outlineManagers = GetComponents<OutlineManager>();
             
             if (outlineManagers.Length < 2 || outlineManagers.Length >= 3)
@@ -284,26 +285,20 @@ namespace VR_Koni.OnBoarding
                 Debug.LogError("Es wurden nicht genau zwei OutlineManager-Instanzen gefunden!");
                 isOutlineFunctional = false;
             }
+
+            SetScreenActive(!onboardingFlowService.IsCompleted(onboardingProgress));
+            StartTutorialFromProgress();
         }
 
-        private void DelayedStartup()
+        private void StartTutorialFromProgress()
         {
-            if (isDebugModeActive) UpdateOnbordingState(OnBoardingState.Lesson_Start);
+            if (isDebugModeActive) UpdateOnbordingState(OnboardingState.Lesson_Start);
 
-            if (onboardingCompleted == 2) return;
-
-            OnBoardingState? newState = onboardingCompleted switch
-            {
-                0 or 1 or 10 => OnBoardingState.Lesson_Start,
-                >= 11        => OnBoardingState.Lesson_Start + (onboardingCompleted - 10),
-                _            => null
-            };
-
-            if (newState.HasValue)
+            if (onboardingFlowService.TryGetResumeState(onboardingProgress, out OnboardingState newState))
             {
                 isTutorialActive = true;
                 
-                UpdateOnbordingState(newState.Value);
+                UpdateOnbordingState(newState);
             }
         }
 
@@ -359,10 +354,10 @@ namespace VR_Koni.OnBoarding
         
         public void DeactivateAllOutlines()
         {
-            if (isOutlineFunctional)
+            if (isOutlineFunctional && outlineManagers != null && outlineManagers.Length >= 2)
             {
-                outlineManagers[0].DisableOutline();
-                outlineManagers[1].DisableOutline();
+                outlineManagers[0]?.DisableOutline();
+                outlineManagers[1]?.DisableOutline();
             }
         }
 
@@ -370,23 +365,40 @@ namespace VR_Koni.OnBoarding
         {
             if (isTutorialActive)
             {
-                if (_currentState == OnBoardingState.Lesson_Cutout || _currentState == OnBoardingState.Lesson_Lletz)
-                {
-                    user.Preferences.IsOnboardingCompleted = 2;
-                    DataManager.Instance.WriteCurrentUserPreferences();
-                }
+                onboardingFlowService.SaveCompletedIfCompletionState(_currentState);
             }
+        }
+
+        public void PrepareForOperationExit()
+        {
+            SaveOnBoardingStatusOnLeaving();
+            TurnOffAllCallouts();
+            DeactivateAllOutlines();
+            SetScreenActive(false);
         }
         
         public void SkipOnBoarding()
         {
-            if (isTutorialActive)
-            {
-                user.Preferences.IsOnboardingCompleted = 2;
-                DataManager.Instance.WriteCurrentUserPreferences();
-                
-                GameManager.Instance.RestartOperation();
-            }
+            SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
+            isTutorialActive = false;
+            SetScreenActive(false);
+
+            operationFlowService.RepeatOperation(OperationFlowContext.OnboardingSkip);
+        }
+
+        private void SetScreenActive(bool active)
+        {
+            if (screenObject == null)
+                screenObject = transform.Find("Screen")?.gameObject;
+
+            if (screenObject != null)
+                screenObject.SetActive(active);
+        }
+
+        private void SaveOnboardingProgress(int progress)
+        {
+            onboardingProgress = progress;
+            onboardingFlowService.SaveProgress(progress);
         }
     }
 }

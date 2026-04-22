@@ -33,6 +33,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnAttach(AttachToPanelEvent evt)
         {
+            if (!Application.isPlaying) return;
             AddVisualElements();
         }
         

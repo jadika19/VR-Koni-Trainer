@@ -98,6 +98,50 @@
 }
 
 /* =========================================================
+   CUT DEPTH ROWS
+   ========================================================= */
+
+.depth-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 34px;
+    margin-bottom: var(--space-2xs);
+}
+
+.depth-label {
+    flex-grow: 1;
+    font-size: var(--font-size-xs);
+}
+
+.depth-field {
+    width: 60px;
+    height: 30px;
+    min-height: 30px;
+    margin-left: var(--space-xs);
+}
+
+.depth-field .unity-base-field__input,
+.depth-field .unity-text-input {
+    height: 30px;
+    min-height: 30px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    -unity-text-align: middle-center;
+}
+
+.depth-unit {
+    font-size: var(--font-size-xs);
+    margin-left: var(--space-2xs);
+    color: var(--color-text-secondary);
+}
+
+.save-cut-button {
+    margin-top: var(--space-s);
+}
+
+/* =========================================================
    DIFFICULTY LABEL
    ========================================================= */
 

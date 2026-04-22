@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Patients_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 107bdf5ba0a8f6d4bac1603a9f61a473, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 197478088704
+    m_Localized: "Bekannte Autoimmunthyreopathie mit Substitutionstherapie. Keine
+      weiteren relevanten internistischen oder gyn\xE4kologischen Vorerkrankungen.
+      Keine Voroperationen. Nichtraucherin. Keine bekannten Allergien.\n\nIm Rahmen
+      der gyn\xE4kologischen Vorsorge zeigte sich zytologisch ein PAP IVa-Befund.
+      Der HPV-Test ist positiv f\xFCr HPV 16. In der kolposkopischen Untersuchung
+      fand sich eine auff\xE4llige Transformationszone mit Mosaikbildung. Die histologische
+      Sicherung mittels gezielter Zervixbiopsie best\xE4tigte eine hochgradige zervikale
+      intraepitheliale Neoplasie (CIN III).\n\nIndikation zur Konisation bei hochgradiger
+      Dysplasie. Aufgrund des bestehenden Kinderwunsches ist ein m\xF6glichst gewebeschonendes
+      Vorgehen vorgesehen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 468799225856
+    m_Localized: "Euthyrox\xAE 12,5 \xB5g 1-0-0\nNovothyral\xAE 75 \xB5g 1-0-0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 826262978560
+    m_Localized: Keine Dauermedikation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022204084224
+    m_Localized: Ramipril 5 mg 1-0-0
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

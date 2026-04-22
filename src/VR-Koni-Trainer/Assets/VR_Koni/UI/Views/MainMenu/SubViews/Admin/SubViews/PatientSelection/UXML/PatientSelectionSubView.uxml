@@ -51,8 +51,38 @@
                             </Bindings>
                         </ui:Label>
 
-                        <ui:Label name="MinDepth"/>
-                            <ui:Label name="MaxDepth"/>
+                        <ui:VisualElement class="depth-row">
+                            <ui:Label name="MinDepth" class="depth-label">
+                                <Bindings>
+                                    <localize:LocalizedString
+                                        table="UIToolkitStringTableCollection"
+                                        entry="MainMenuAdminSubViewPatientSelectionTabMinCutLabel"
+                                        property="text"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:IntegerField name="MinDepthField" class="depth-field"/>
+                            <ui:Label text="mm" class="depth-unit"/>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="depth-row">
+                            <ui:Label name="MaxDepth" class="depth-label">
+                                <Bindings>
+                                    <localize:LocalizedString
+                                        table="UIToolkitStringTableCollection"
+                                        entry="MainMenuAdminSubViewPatientSelectionTabMaxCutLabel"
+                                        property="text"/>
+                                </Bindings>
+                            </ui:Label>
+                            <ui:IntegerField name="MaxDepthField" class="depth-field"/>
+                            <ui:Label text="mm" class="depth-unit"/>
+                        </ui:VisualElement>
+                        <ui:Button name="SaveCutDepthButton" class="button save-cut-button">
+                            <Bindings>
+                                <localize:LocalizedString
+                                    table="Common"
+                                    entry="Save"
+                                    property="text"/>
+                            </Bindings>
+                        </ui:Button>
                     </ui:VisualElement>
 
                     <ui:VisualElement class="difficulty-block">

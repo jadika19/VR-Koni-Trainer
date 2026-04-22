@@ -19,7 +19,7 @@ namespace VR_Koni.Infrastructure.Database
         ///   3 → user_preferences.nextcloud_url column
         ///   4 → patient_settings table
         /// </summary>
-        private const int TARGET_DB_VERSION = 4;
+        public const int TargetDbVersion = 4;
 
         private readonly DatabaseConnection db;
 
@@ -43,14 +43,14 @@ namespace VR_Koni.Infrastructure.Database
                 // Fresh install: load schema from embedded SQL resource and stamp the version.
                 string crebas = UnityEngine.Resources.Load<TextAsset>("crebas.sql").text;
                 ExecuteNonQueryScript(con, crebas);
-                SetUserVersion(con, TARGET_DB_VERSION);
+                SetUserVersion(con, TargetDbVersion);
             }
         }
 
         private void RunMigrations(IDbConnection con)
         {
             int userVersion = GetUserVersion(con);
-            while (userVersion < TARGET_DB_VERSION)
+            while (userVersion < TargetDbVersion)
             {
                 int nextVersion = userVersion + 1;
                 MigrateDB(con, nextVersion);

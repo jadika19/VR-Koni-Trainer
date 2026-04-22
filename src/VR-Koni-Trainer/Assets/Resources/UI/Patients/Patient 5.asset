@@ -17,12 +17,8 @@ MonoBehaviour:
   Age: 24
   ChildWish: 1
   CancerDiagnosis: 1
-  MedicalHistory: "G0P0. Keine relevanten internistischen Vorerkrankungen. Nichtraucherin.
-    Keine bekannten Allergien. Keine Voroperationen.\n\nZytologisch PAP III D2. HPV-Test
-    positiv f\xFCr HPV 16. Kolposkopisch auff\xE4llige Transformationszone mit punktf\xF6rmigen
-    Gef\xE4\xDFen. Biopsie ergab eine CIN II.\n\nIndikation zur Konisation bei persistierender
-    Dysplasie unter besonderer Ber\xFCcksichtigung des bestehenden Kinderwunsches."
-  CurrentMedication: Keine Dauermedikation
+  MedicalHistory: Miriam_MedicalHistory
+  CurrentMedication: Miriam_Medication
   CervixUIScreenshot: {fileID: 2800000, guid: c9981700346dd3f48b458740434fadf1, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
   Difficulty: 1
