@@ -34,13 +34,13 @@ namespace VR_Koni.Infrastructure.Database
         /// </summary>
         public void MigrateIfNeeded()
         {
+            bool exists = File.Exists(db.DbPath); 
             using IDbConnection con = db.OpenConnection();
 
-            if (File.Exists(db.DbPath))
+            if (exists)
                 RunMigrations(con);
             else
             {
-                // Fresh install: load schema from embedded SQL resource and stamp the version.
                 string crebas = UnityEngine.Resources.Load<TextAsset>("crebas.sql").text;
                 ExecuteNonQueryScript(con, crebas);
                 SetUserVersion(con, TargetDbVersion);

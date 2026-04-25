@@ -95,6 +95,14 @@ CREATE TABLE IF NOT EXISTS admin_operation_settings (
     selected_patient_so                      INTEGER NOT NULL DEFAULT 1
 );
 
+-- ==========================================
+-- Patient Settings
+-- ==========================================
+CREATE TABLE IF NOT EXISTS patient_settings (
+    patient_id            INTEGER PRIMARY KEY,
+    ideal_cut_depth_min   INTEGER NOT NULL DEFAULT 0,
+    ideal_cut_depth_max   INTEGER NOT NULL DEFAULT 0
+);
 
 -- add admin accounts
 INSERT OR IGNORE INTO user (username, password, privilege)
