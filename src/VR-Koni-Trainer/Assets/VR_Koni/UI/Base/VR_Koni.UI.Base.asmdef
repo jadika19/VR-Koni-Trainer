@@ -2,6 +2,7 @@
   "name": "VR_Koni.UI.Base",
   "autoReferenced": true,
   "references": [
-    "Unity.Localization"
+    "Unity.Localization",
+    "Unity.ResourceManager"
   ]
 }
