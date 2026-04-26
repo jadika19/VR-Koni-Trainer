@@ -1,7 +1,7 @@
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace VR_Koni.UserData
+namespace VR_Koni.Infrastructure.Serialization
 {
     /// <summary>
     /// This class offers static methods to serialize a gameobject (tested only for the cancer cutout gameobject) to a JSON String and also deserialize back from JSON to Gameobject.

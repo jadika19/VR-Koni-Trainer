@@ -2,7 +2,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace VR_Koni.UserData
+namespace VR_Koni.Infrastructure.Security
 {
     /// <summary>
     /// Class <c>Hashing</c> provides a function to generate SHA256 values.

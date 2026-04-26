@@ -1,40 +1,35 @@
 using System;
 
-namespace VR_Koni.UserData
+namespace VR_Koni.Infrastructure.Security
 {
     /// <summary>
     /// Class <c>Password</c> models a password, used to authenticate the user.
     /// </summary>
     [Serializable]
-    public class SecureString
+    public class Password
     {
-        private string hashedString;
-        public string Hashed => hashedString;
+        public string HashedPassword { get; private set; }
 
+        // set => hashedPassword = value; // probably not a good idea, right?
         /// <summary>
         /// Constructor of the class Password.
         /// </summary>
-        /// <param name="text">Password string which can eiter be hashed or not.</param>
+        /// <param name="passwordString">Password string which can eiter be hashed or not.</param>
         /// <param name="isHashed">Flag which states, if the provided passwordString is hashed or not. Defaults to false.</param>
-        public SecureString(string text, bool isHashed = false)
+        public Password(string passwordString, bool isHashed = false)
         {
-            hashedString = isHashed ? text : Hashing.ToSHA256(text);
+            HashedPassword = isHashed ? passwordString : Hashing.ToSHA256(passwordString);
         }
 
         /// <summary>
         /// Check the stored hashed Password against a provided clear text password.
         /// </summary>
-        /// <param name="text">Clear text password which needs to be checked</param>
+        /// <param name="password">Clear text password which needs to be checked</param>
         /// <returns>A bool representing if the provided passwords hash is equal to the hashed password, stored by this class.</returns>
-        public bool CheckString(string text)
+        public bool CheckPassword(string password)
         {
             // this implementation assumes, that SHA256 is collision safe
-            return string.Equals(Hashing.ToSHA256(text), hashedString);
-        }
-
-        public override string ToString()
-        {
-            return hashedString;
+            return string.Equals(Hashing.ToSHA256(password), HashedPassword);
         }
     }
 }

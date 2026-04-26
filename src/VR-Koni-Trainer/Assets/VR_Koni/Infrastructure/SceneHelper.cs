@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace VR_Koni
+namespace VR_Koni.Infrastructure
 {
     public static class SceneHelper
     {

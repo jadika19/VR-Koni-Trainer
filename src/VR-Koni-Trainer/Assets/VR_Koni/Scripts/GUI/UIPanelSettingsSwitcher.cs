@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.GUI
@@ -24,7 +25,7 @@ namespace VR_Koni.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
-            VR_Koni.RuntimeDisplayMode.WorldSpaceConsultationRoomChanged += StartPanelSwitch;
+            RuntimeDisplayMode.WorldSpaceConsultationRoomChanged += StartPanelSwitch;
 
             if (uiManager != null)
                 uiManager.VisualTreeReady += OnVisualTreeReady;
@@ -34,7 +35,7 @@ namespace VR_Koni.GUI
 
         private void OnDisable()
         {
-            VR_Koni.RuntimeDisplayMode.WorldSpaceConsultationRoomChanged -= StartPanelSwitch;
+            RuntimeDisplayMode.WorldSpaceConsultationRoomChanged -= StartPanelSwitch;
 
             if (uiManager != null)
                 uiManager.VisualTreeReady -= OnVisualTreeReady;
@@ -43,7 +44,7 @@ namespace VR_Koni.GUI
 
         private static bool GetDesiredPanelMode()
         {
-            return VR_Koni.RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
+            return RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
         }
 
         private void StartPanelSwitch(bool useWorldSpace)

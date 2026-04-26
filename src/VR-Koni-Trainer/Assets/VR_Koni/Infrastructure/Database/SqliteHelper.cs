@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using Mono.Data.Sqlite;
 
-namespace VR_Koni.Shared.Data
+namespace VR_Koni.Infrastructure.Database
 {
     /// <summary>
     /// Shared SQLite utilities used by all repository implementations.

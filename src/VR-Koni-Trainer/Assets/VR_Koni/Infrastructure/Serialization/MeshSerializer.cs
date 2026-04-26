@@ -43,7 +43,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace B83.MeshTools
+namespace VR_Koni.Infrastructure.Serialization
 {
     [Serializable]
     public class MeshData

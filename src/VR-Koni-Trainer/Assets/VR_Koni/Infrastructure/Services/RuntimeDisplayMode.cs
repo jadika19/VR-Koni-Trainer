@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace VR_Koni
+namespace VR_Koni.Infrastructure.Services
 {
     public static class RuntimeDisplayMode
     {

@@ -3,7 +3,7 @@ using JetBrains.Annotations;
 using SimpleFileBrowser;
 using UnityEngine;
 
-namespace VR_Koni.UserData.Export
+namespace VR_Koni.Features.Export
 {
     /// <summary>
     /// A pure C# class that works with <see cref="FileBrowser"/>

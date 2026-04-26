@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
-using B83.MeshTools;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace VR_Koni.UserData
+namespace VR_Koni.Infrastructure.Serialization
 {
     /// <summary>
     /// This class represents a gameobject but in a way that it can be serialized. Parameterless constructors are needed for all the classes in this file.
@@ -209,7 +208,7 @@ namespace VR_Koni.UserData
         }
 
         [JsonIgnore]
-        public Material UnityMaterial => Resources.Load<Material>(materialName);
+        public Material UnityMaterial => UnityEngine.Resources.Load<Material>(materialName);
     }
     
     
