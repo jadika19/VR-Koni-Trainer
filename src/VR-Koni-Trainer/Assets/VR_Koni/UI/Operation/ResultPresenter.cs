@@ -2,7 +2,7 @@ using VR_Koni.Core.UI;
 using VR_Koni.Domain;
 using VR_Koni.OperationRoom;
 
-namespace VR_Koni.Features.Operation
+namespace VR_Koni.UI.Operation
 {
     public class ResultPresenter : PresenterBase<IResultView>
     {

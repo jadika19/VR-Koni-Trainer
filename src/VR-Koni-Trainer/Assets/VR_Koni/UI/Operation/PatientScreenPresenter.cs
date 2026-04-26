@@ -1,6 +1,6 @@
 using VR_Koni.UI.Views.Patient.Scripts;
 
-namespace VR_Koni.Features.Operation
+namespace VR_Koni.UI.Operation
 {
     public class PatientScreenPresenter
     {
