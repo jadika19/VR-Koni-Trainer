@@ -8,16 +8,15 @@ using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
-using VR_Koni.GUI;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts;
 
-namespace VR_Koni.Features.Authentication
+namespace VR_Koni.UI.Auth
 {
     public class RegisterPresenter : IDisposable
     {
         private readonly ISessionService session;
         private readonly IUserRepository userRepo;
-        private readonly RegisterViewModel viewModel;
+        private readonly RegisterState state;
 
         private RegisterView view;
         private Action onRegisterSuccess;
@@ -49,11 +48,11 @@ namespace VR_Koni.Features.Authentication
             TableEntryReference = "UsernameTaken"
         };
 
-        public RegisterPresenter(ISessionService session, IUserRepository userRepo, RegisterViewModel viewModel)
+        public RegisterPresenter(ISessionService session, IUserRepository userRepo, RegisterState state)
         {
             this.session   = session;
             this.userRepo  = userRepo;
-            this.viewModel = viewModel;
+            this.state = state;
         }
 
         public void Bind(RegisterView view, Action onGoToLogin, Action onShowDsgvo, Action onRegisterSuccess)
@@ -75,50 +74,50 @@ namespace VR_Koni.Features.Authentication
         {
             try
             {
-                viewModel.ClearError();
+                state.ClearError();
                 view.SetDsgvoToggleError(false);
 
                 if (!view.DsgvoAccepted)
                 {
                     view.SetDsgvoToggleError(true);
-                    viewModel.SetError(dsgvoNotAcceptedMsg.GetLocalizedString());
+                    state.SetError(dsgvoNotAcceptedMsg.GetLocalizedString());
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(view.Username) || string.IsNullOrEmpty(view.Password))
                 {
-                    viewModel.SetError(fieldsRequiredMsg.GetLocalizedString());
+                    state.SetError(fieldsRequiredMsg.GetLocalizedString());
                     return;
                 }
 
                 if (!view.Password.Equals(view.PasswordRepeat, StringComparison.Ordinal))
                 {
-                    viewModel.SetError(passwordMismatchMsg.GetLocalizedString());
+                    state.SetError(passwordMismatchMsg.GetLocalizedString());
                     return;
                 }
 
                 if (userRepo.UsernameExists(view.Username))
                 {
-                    viewModel.SetError(usernameTakenMsg.GetLocalizedString());
+                    state.SetError(usernameTakenMsg.GetLocalizedString());
                     return;
                 }
 
-                viewModel.SetLoading(true);
+                state.SetLoading(true);
 
                 string hashedPassword = ToSHA256(view.Password);
                 userRepo.Insert(new User(view.Username, User.UserPrivileges.Participant), hashedPassword);
 
                 LoginResult result = await session.LoginAsync(view.Username, view.Password);
-                viewModel.SetLoading(false);
+                state.SetLoading(false);
 
                 if (result.Success)
                     onRegisterSuccess?.Invoke();
                 else
-                    viewModel.SetError("Server error");
+                    state.SetError("Server error");
             }
             catch (Exception e)
             {
-                viewModel.SetLoading(false);
+                state.SetLoading(false);
                 Debug.LogException( e );
             }
         }

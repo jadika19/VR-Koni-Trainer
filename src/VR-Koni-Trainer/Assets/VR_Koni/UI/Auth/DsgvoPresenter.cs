@@ -2,7 +2,7 @@ using System;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Dsgvo.Scripts;
 
-namespace VR_Koni.Features.Authentication
+namespace VR_Koni.UI.Auth
 {
     public class DsgvoPresenter : IDisposable
     {

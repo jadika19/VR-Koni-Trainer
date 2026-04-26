@@ -4,11 +4,11 @@ using VContainer;
 using VContainer.Unity;
 using VR_Koni.Core;
 using VR_Koni.Infrastructure;
-using VR_Koni.Features.Authentication;
 using VR_Koni.Features.Export;
 using VR_Koni.Features.Export.Data;
 using VR_Koni.Features.PatientSelection;
 using VR_Koni.Infrastructure.Services;
+using VR_Koni.UI.Auth;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
@@ -31,8 +31,8 @@ namespace VR_Koni.Scopes
             builder.RegisterComponent(mainMenuScreenManager);
 
             // ViewModels (no deps)
-            builder.Register<LoginViewModel>(Lifetime.Scoped);
-            builder.Register<RegisterViewModel>(Lifetime.Scoped);
+            builder.Register<LoginState>(Lifetime.Scoped);
+            builder.Register<RegisterState>(Lifetime.Scoped);
 
             // Presenters (inject service + viewmodel)
             builder.Register<LoginPresenter>(Lifetime.Scoped);

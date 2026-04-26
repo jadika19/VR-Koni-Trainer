@@ -1,7 +1,7 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
 using VR_Koni.Domain;
-using VR_Koni.Features.Authentication;
+using VR_Koni.UI.Auth;
 
 namespace VR_Koni.Tests.Authentication
 {
@@ -9,7 +9,7 @@ namespace VR_Koni.Tests.Authentication
     public class LoginPresenterTests
     {
         private MockSessionService mockSession;
-        private LoginViewModel viewModel;
+        private LoginState state;
         private LoginPresenter presenter;
 
         private static string Hash(string s)
@@ -26,8 +26,8 @@ namespace VR_Koni.Tests.Authentication
         public void SetUp()
         {
             mockSession = new MockSessionService();
-            viewModel   = new LoginViewModel();
-            presenter   = new LoginPresenter(mockSession, viewModel);
+            state   = new LoginState();
+            presenter   = new LoginPresenter(mockSession, state);
         }
 
         [Test]

@@ -3,10 +3,10 @@ using System.Runtime.CompilerServices;
 using Unity.Properties;
 using UnityEngine.UIElements;
 
-namespace VR_Koni.Features.Authentication
+namespace VR_Koni.UI.Auth
 {
     [GeneratePropertyBag]
-    public partial class LoginViewModel : INotifyBindablePropertyChanged
+    public partial class RegisterState : INotifyBindablePropertyChanged
     {
         public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
 

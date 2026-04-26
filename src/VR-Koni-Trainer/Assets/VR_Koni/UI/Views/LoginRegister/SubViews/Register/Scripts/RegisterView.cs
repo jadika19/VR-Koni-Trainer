@@ -1,7 +1,7 @@
 using System;
 using Unity.Properties;
 using UnityEngine.UIElements;
-using VR_Koni.Features.Authentication;
+using VR_Koni.UI.Auth;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
@@ -26,7 +26,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         private Button togglePasswordVisibilityButton, togglePasswordRepeatVisibilityButton;
 
         private TextField usernameTextField, passwordTextField, passwordRepeatTextField;
-        private RegisterViewModel viewModel;
+        private RegisterState state;
         public VisualElement RootElement { get; private set; }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -62,10 +62,10 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordRepeatVisibilityButton.clicked -= TogglePasswordRepeatVisibility;
             dsgvoToggle.UnregisterValueChangedCallback(UpdateBorderColor);
             if (formNav != null) { RootElement.RemoveManipulator(formNav); formNav = null; }
-            if (viewModel != null)
+            if (state != null)
             {
-                viewModel.propertyChanged -= OnViewModelChanged;
-                viewModel = null;
+                state.propertyChanged -= OnViewModelChanged;
+                state = null;
             }
         }
 
@@ -107,21 +107,21 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         /// Injects the ViewModel, sets it as dataSource, and wires data bindings for error label and register button.
         /// Called by ConsultationRoomEntryPoint before Presenter.Bind().
         /// </summary>
-        public void SetViewModel(RegisterViewModel vm)
+        public void SetViewModel(RegisterState vm)
         {
-            if (viewModel != null)
-                viewModel.propertyChanged -= OnViewModelChanged;
+            if (state != null)
+                state.propertyChanged -= OnViewModelChanged;
 
-            viewModel = vm;
+            state = vm;
             RootElement.dataSource = vm;
             errorLabel.SetBinding("text", new DataBinding
             {
-                dataSourcePath = new PropertyPath(nameof(RegisterViewModel.ErrorMessage)),
+                dataSourcePath = new PropertyPath(nameof(RegisterState.ErrorMessage)),
                 bindingMode    = BindingMode.ToTarget
             });
             RegisterButton.SetBinding("enabledSelf", new DataBinding
             {
-                dataSourcePath = new PropertyPath(nameof(RegisterViewModel.IsNotLoading)),
+                dataSourcePath = new PropertyPath(nameof(RegisterState.IsNotLoading)),
                 bindingMode    = BindingMode.ToTarget
             });
             vm.propertyChanged += OnViewModelChanged;
@@ -130,8 +130,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
 
         private void OnViewModelChanged(object sender, BindablePropertyChangedEventArgs e)
         {
-            if (viewModel != null)
-                errorLabel.SetIsVisible(viewModel.IsErrorVisible);
+            if (state != null)
+                errorLabel.SetIsVisible(state.IsErrorVisible);
         }
         // Clear all placeholders when switching to other screen.
         public void ClearAll()

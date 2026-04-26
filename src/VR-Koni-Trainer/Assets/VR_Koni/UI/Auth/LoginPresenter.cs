@@ -6,15 +6,14 @@ using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
-using VR_Koni.GUI;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts;
 
-namespace VR_Koni.Features.Authentication
+namespace VR_Koni.UI.Auth
 {
     public class LoginPresenter : IDisposable
     {
         private readonly ISessionService session;
-        private readonly LoginViewModel viewModel;
+        private readonly LoginState state;
 
         private LoginView view;
         private Action onLoginSuccess;
@@ -26,10 +25,10 @@ namespace VR_Koni.Features.Authentication
             TableEntryReference = "LoginFailed"
         };
 
-        public LoginPresenter(ISessionService session, LoginViewModel viewModel)
+        public LoginPresenter(ISessionService session, LoginState state)
         {
             this.session   = session;
-            this.viewModel = viewModel;
+            this.state = state;
         }
 
         public void Bind(LoginView view, Action onGoToRegister, Action onLoginSuccess)
@@ -50,22 +49,22 @@ namespace VR_Koni.Features.Authentication
         {
             try
             {
-                viewModel.ClearError();
-                viewModel.SetLoading(true);
+                state.ClearError();
+                state.SetLoading(true);
                 LoginResult result = await SubmitAsync(view.Username, view.Password);
-                viewModel.SetLoading(false);
+                state.SetLoading(false);
                 if (result.Success)
                     onLoginSuccess?.Invoke();
                 else
                 {
-                    viewModel.SetError(result.Error == "InvalidCredentials"
+                    state.SetError(result.Error == "InvalidCredentials"
                                            ? loginFailedMsg.GetLocalizedString()
                                            : "Server error");
                 }
             }
             catch (Exception e)
             {
-                viewModel.SetLoading(false);
+                state.SetLoading(false);
                 Debug.LogException( e );
             }
         }
