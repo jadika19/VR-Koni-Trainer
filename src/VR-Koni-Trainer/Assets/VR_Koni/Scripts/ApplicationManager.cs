@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.XR.Management;
+using VR_Koni.Core;
 using VR_Koni.GUI;
 using VR_Koni.UI.Components.Dialog;
 using static VR_Koni.UI.Base.LocalizationHelper;

@@ -1,6 +1,7 @@
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
+using VR_Koni.Core;
+using VR_Koni.Core.UI;
 using VR_Koni.GUI;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Guide.Scripts

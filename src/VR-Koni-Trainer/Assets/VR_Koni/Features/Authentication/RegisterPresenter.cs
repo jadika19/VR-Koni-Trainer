@@ -4,6 +4,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;

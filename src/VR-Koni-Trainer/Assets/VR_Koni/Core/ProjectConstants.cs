@@ -1,6 +1,6 @@
 using UnityEngine.Localization.Tables;
 
-namespace VR_Koni.GUI
+namespace VR_Koni.Core
 {
     /// <summary>
     /// This class is meant to hold all the project constants that will most likely not change

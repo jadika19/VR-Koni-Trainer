@@ -1,7 +1,7 @@
 using UnityEngine.Localization;
 using VR_Koni.UI.Base;
 
-namespace VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts
+namespace VR_Koni.Core.UI
 {
     public interface IMainMenuView : IUIView
     {
