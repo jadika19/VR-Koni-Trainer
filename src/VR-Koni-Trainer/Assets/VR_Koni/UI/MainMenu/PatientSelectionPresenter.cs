@@ -2,10 +2,9 @@ using System;
 using UnityEngine.Localization;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
-using VR_Koni.GUI;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
-namespace VR_Koni.Features.PatientSelection
+namespace VR_Koni.UI.MainMenu
 {
     public class PatientSelectionPresenter : PresenterBase<IPatientSelectionView>, IDisposable
     {
