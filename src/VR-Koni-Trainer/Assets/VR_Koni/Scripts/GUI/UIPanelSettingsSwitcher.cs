@@ -4,6 +4,7 @@ using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.Scripts.GUI
+
 {
     [RequireComponent(typeof(UIDocument))]
     public class UIPanelSettingsSwitcher : MonoBehaviour
