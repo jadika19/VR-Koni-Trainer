@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Samples.SpatialKeyboard;
 
-namespace VR_Koni.GUI
+namespace VR_Koni.Input
 {
     [RequireComponent(typeof(XRKeyboardDisplayUIToolkit))]
     public class KeyboardPresenceManager : MonoBehaviour
