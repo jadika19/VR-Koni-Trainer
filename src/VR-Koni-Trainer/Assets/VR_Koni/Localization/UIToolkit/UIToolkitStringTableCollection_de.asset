@@ -949,11 +949,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140404339074871296
-    m_Localized: Cutout anzeigen
+    m_Localized: 3D Ansicht des OP Präparats
     m_Metadata:
       m_Items: []
   - m_Id: 140404442892283904
-    m_Localized: Cutout wechseln
+    m_Localized: OP Präparat wechseln
     m_Metadata:
       m_Items: []
   - m_Id: 141804189497942016
