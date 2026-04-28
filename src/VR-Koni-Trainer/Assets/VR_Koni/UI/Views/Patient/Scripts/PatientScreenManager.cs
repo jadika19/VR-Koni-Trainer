@@ -3,8 +3,8 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VContainer;
 using VR_Koni.Core;
-using VR_Koni.Features.Operation;
 using VR_Koni.UI.Base;
+using VR_Koni.UI.Operation;
 
 namespace VR_Koni.UI.Views.Patient.Scripts
 {

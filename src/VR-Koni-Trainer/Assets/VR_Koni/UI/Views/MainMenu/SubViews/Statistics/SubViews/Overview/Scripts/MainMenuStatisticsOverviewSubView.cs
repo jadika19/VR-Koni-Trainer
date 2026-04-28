@@ -8,9 +8,10 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
+using VR_Koni.Core.UI;
 using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
-using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.Domain;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts

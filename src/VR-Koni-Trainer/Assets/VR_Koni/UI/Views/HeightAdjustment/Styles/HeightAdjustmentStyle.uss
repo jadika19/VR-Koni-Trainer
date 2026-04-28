@@ -11,7 +11,7 @@
 }
 
 .customButtonUp {
-    background-image: url("project://database/Assets/VR_Koni/GUI/Image%20Assets/up-arrow.png?fileID=2800000&guid=248a95819ef93ff4e938ea8d7428e6e5&type=3#up-arrow");
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/up-arrow.png?fileID=2800000&guid=248a95819ef93ff4e938ea8d7428e6e5&type=3#up-arrow");
     -unity-background-image-tint-color: var(--color-blue-rgb);
     width: 50%;
     height: 20%;
@@ -22,7 +22,7 @@
 }
 
 .customButtonDown {
-    background-image: url("project://database/Assets/VR_Koni/GUI/Image%20Assets/down-arrow.png?fileID=2800000&guid=271d807811cc889409fa0830b655464f&type=3#down-arrow");
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/down-arrow.png?fileID=2800000&guid=271d807811cc889409fa0830b655464f&type=3#down-arrow");
     -unity-background-image-tint-color: var(--color-blue-rgb);
     width: 50%;
     height: 20%;
@@ -31,7 +31,7 @@
 .customSeat {
     height: 30%;
     width: 50%;
-    background-image: url("project://database/Assets/VR_Koni/GUI/Image%20Assets/stuhlimage.png?fileID=2800000&guid=195bdf58ffbca854991321e2240b4baf&type=3#stuhlimage");
+    background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/stuhlimage.png?fileID=2800000&guid=195bdf58ffbca854991321e2240b4baf&type=3#stuhlimage");
 }
 
 .gap {

@@ -2,8 +2,8 @@ using System;
 using UnityEngine.UIElements;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
-using VR_Koni.Features.Authentication;
 using VR_Koni.Localization;
+using VR_Koni.UI.Auth;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
@@ -17,8 +17,8 @@ namespace VR_Koni.Scopes
         private readonly LoginPresenter loginPresenter;
         private readonly RegisterPresenter registerPresenter;
         private readonly DsgvoPresenter dsgvoPresenter;
-        private readonly LoginViewModel loginViewModel;
-        private readonly RegisterViewModel registerViewModel;
+        private readonly LoginState loginState;
+        private readonly RegisterState registerState;
         private readonly LoginRegisterScreenManager loginScreenManager;
         private readonly IPatientSelectionService patientSelectionService;
         private readonly MainMenuScreenManager mainMenuScreenManager;
@@ -39,8 +39,8 @@ namespace VR_Koni.Scopes
             LoginPresenter loginPresenter,
             RegisterPresenter registerPresenter,
             DsgvoPresenter dsgvoPresenter,
-            LoginViewModel loginViewModel,
-            RegisterViewModel registerViewModel,
+            LoginState loginState,
+            RegisterState registerState,
             LoginRegisterScreenManager loginScreenManager,
             IPatientSelectionService patientSelectionService,
             MainMenuScreenManager mainMenuScreenManager,
@@ -52,8 +52,8 @@ namespace VR_Koni.Scopes
             this.loginPresenter             = loginPresenter;
             this.registerPresenter          = registerPresenter;
             this.dsgvoPresenter             = dsgvoPresenter;
-            this.loginViewModel             = loginViewModel;
-            this.registerViewModel          = registerViewModel;
+            this.loginState             = loginState;
+            this.registerState          = registerState;
             this.loginScreenManager         = loginScreenManager;
             this.patientSelectionService    = patientSelectionService;
             this.mainMenuScreenManager      = mainMenuScreenManager;
@@ -86,8 +86,8 @@ namespace VR_Koni.Scopes
         {
             UnbindPresenters();
 
-            loginScreenManager.LoginView.SetViewModel(loginViewModel);
-            loginScreenManager.RegisterView.SetViewModel(registerViewModel);
+            loginScreenManager.LoginView.SetViewModel(loginState);
+            loginScreenManager.RegisterView.SetViewModel(registerState);
 
             loginPresenter.Bind(
                 loginScreenManager.LoginView,

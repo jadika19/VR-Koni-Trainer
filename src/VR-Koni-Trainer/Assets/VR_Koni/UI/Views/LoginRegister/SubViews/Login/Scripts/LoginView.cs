@@ -1,7 +1,7 @@
 using System;
 using Unity.Properties;
 using UnityEngine.UIElements;
-using VR_Koni.Features.Authentication;
+using VR_Koni.UI.Auth;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
@@ -23,7 +23,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private TextField usernameTextField, passwordTextField;
         private FormNavigationManipulator formNav;
         private Label errorLabel;
-        private LoginViewModel viewModel;
+        private LoginState state;
         
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -51,10 +51,10 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         {
             togglePasswordVisibilityButton.clicked -= TogglePasswordVisibility;
             if (formNav != null) { RootElement.RemoveManipulator(formNav); formNav = null; }
-            if (viewModel != null)
+            if (state != null)
             {
-                viewModel.propertyChanged -= OnViewModelChanged;
-                viewModel = null;
+                state.propertyChanged -= OnViewModelChanged;
+                state = null;
             }
         }
 
@@ -73,21 +73,21 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         /// Injects the ViewModel, sets it as dataSource, and wires data bindings for error label and login button.
         /// Called by ConsultationRoomEntryPoint before Presenter.Bind().
         /// </summary>
-        public void SetViewModel(LoginViewModel vm)
+        public void SetViewModel(LoginState vm)
         {
-            if (viewModel != null)
-                viewModel.propertyChanged -= OnViewModelChanged;
+            if (state != null)
+                state.propertyChanged -= OnViewModelChanged;
 
-            viewModel = vm;
+            state = vm;
             RootElement.dataSource = vm;
             errorLabel.SetBinding("text", new DataBinding
             {
-                dataSourcePath = new PropertyPath(nameof(LoginViewModel.ErrorMessage)),
+                dataSourcePath = new PropertyPath(nameof(LoginState.ErrorMessage)),
                 bindingMode    = BindingMode.ToTarget
             });
             LoginButton.SetBinding("enabledSelf", new DataBinding
             {
-                dataSourcePath = new PropertyPath(nameof(LoginViewModel.IsNotLoading)),
+                dataSourcePath = new PropertyPath(nameof(LoginState.IsNotLoading)),
                 bindingMode    = BindingMode.ToTarget
             });
             vm.propertyChanged += OnViewModelChanged;
@@ -96,8 +96,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
 
         private void OnViewModelChanged(object sender, BindablePropertyChangedEventArgs e)
         {
-            if (viewModel != null)
-                errorLabel.SetIsVisible(viewModel.IsErrorVisible);
+            if (state != null)
+                errorLabel.SetIsVisible(state.IsErrorVisible);
         }
 
         private void TogglePasswordVisibility() =>

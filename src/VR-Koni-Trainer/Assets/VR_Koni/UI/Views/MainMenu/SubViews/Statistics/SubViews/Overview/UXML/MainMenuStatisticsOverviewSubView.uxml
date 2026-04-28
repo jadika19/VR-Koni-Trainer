@@ -2,7 +2,7 @@
          xmlns:UI="UnityEngine.UIElements" editor-extension-mode="False"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="UnityEngine.UIElements file:/C:/Users/ben/Documents/unity/vr-koni-trainer/src/VR-Koni-Trainer/UIElementsSchema/UnityEngine.UIElements.xsd">
-    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/Styles/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle" />
+    <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss" />
     <ui:VisualElement name="SurgerySelectorRow" class="surgeryRow">
         <ui:VisualElement name="SurgerySelectorLabelContainer " class="surgeryLabelContainer">
             <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label" />
