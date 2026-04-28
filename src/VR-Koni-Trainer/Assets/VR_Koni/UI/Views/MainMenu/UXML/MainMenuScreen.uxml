@@ -1,11 +1,11 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="MainMenuHomeView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Home/UXML/MainMenuHomeView.uxml?fileID=9197481963319205126&amp;guid=757a4053423487a40ad998eac2deb382&amp;type=3#MainMenuHomeView" />
-    <ui:Template name="MainMenuStatisticsView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/UXML/MainMenuStatisticsView.uxml?fileID=9197481963319205126&amp;guid=2168900269183ae408942cef45d5586e&amp;type=3#MainMenuStatisticsView" />
-    <ui:Template name="MainMenuGuideView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Guide/UXML/MainMenuGuideView.uxml?fileID=9197481963319205126&amp;guid=2abfbb876b9b4e669d714141a0693c1b&amp;type=3#MainMenuGuideView" />
-    <ui:Template name="MainMenuSettingsView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Settings/UXML/MainMenuSettingsView.uxml?fileID=9197481963319205126&amp;guid=c776703378ebc7a4e85cd32288d8f086&amp;type=3#MainMenuSettingsView" />
-    <ui:Template name="MainMenuTutorialsView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Tutorial/UXML/MainMenuTutorialsView.uxml?fileID=9197481963319205126&amp;guid=53951ee7a6a54d61a65895e5bf303035&amp;type=3#MainMenuTutorialsView" />
-    <ui:Template name="MainMenuAdminView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Admin/UXML/MainMenuAdminView.uxml?fileID=9197481963319205126&amp;guid=717d950f1135cc842b336e3433a42061&amp;type=3#MainMenuAdminView" />
-    <ui:Template name="MainMenuAboutView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/About/UXML/AboutSubView.uxml?fileID=9197481963319205126&amp;guid=12cdae806e114d8f9127f13b9e1efab0&amp;type=3#AboutSubView" />
+    <ui:Template name="MainMenuHomeView" src="../SubViews/Home/UXML/MainMenuHomeView.uxml" />
+    <ui:Template name="MainMenuStatisticsView" src="../SubViews/Statistics/UXML/MainMenuStatisticsView.uxml" />
+    <ui:Template name="MainMenuGuideView" src="../SubViews/Guide/UXML/MainMenuGuideView.uxml" />
+    <ui:Template name="MainMenuSettingsView" src="../SubViews/Settings/UXML/MainMenuSettingsView.uxml" />
+    <ui:Template name="MainMenuTutorialsView" src="../SubViews/Tutorial/UXML/MainMenuTutorialsView.uxml" />
+    <ui:Template name="MainMenuAdminView" src="../SubViews/Admin/UXML/MainMenuAdminView.uxml" />
+    <ui:Template name="MainMenuAboutView" src="../SubViews/About/UXML/AboutSubView.uxml" />
     <Style src="../Styles/MainMenuStyle.uss" />
     <ui:VisualElement name="Screen" class="screen grid-container">
         <ui:VisualElement name="UI" class="ui grid">

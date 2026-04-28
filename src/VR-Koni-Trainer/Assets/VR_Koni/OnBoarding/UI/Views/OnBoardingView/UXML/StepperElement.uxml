@@ -1,4 +1,4 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/OnBoarding/UI/Views/OnBoardingView/Styles/DefaultLayout.uss?fileID=7433441132597879392&amp;guid=1b291e65e93511947b865e1e14ab0bc3&amp;type=3#DefaultLayout"/>
+    <Style src="../Styles/DefaultLayout.uss"/>
     <ui:VisualElement name="StepperElement" class="step" style="flex-grow: 1;"/>
 </ui:UXML>

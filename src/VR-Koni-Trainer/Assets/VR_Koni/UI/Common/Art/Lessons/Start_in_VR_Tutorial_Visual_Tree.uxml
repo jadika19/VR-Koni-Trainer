@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
              editor-extension-mode="False">
-    <ui:Template name="Lesson1" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson1.uxml?fileID=9197481963319205126&amp;guid=b8017b1ab4adc78409c6e00ada246b6f&amp;type=3#Lesson1" />
-    <ui:Template name="Lesson2" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson2.uxml?fileID=9197481963319205126&amp;guid=50413de7c8a829a4ead6f6d60b0897aa&amp;type=3#Lesson2" />
-    <ui:Template name="Lesson3" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson3.uxml?fileID=9197481963319205126&amp;guid=acf4ab6a6225ecb479d6c3855603117a&amp;type=3#Lesson3" />
-    <ui:Template name="Lesson4" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson4.uxml?fileID=9197481963319205126&amp;guid=5f661b7cfa3c2ff45b2e925d6fb863a5&amp;type=3#Lesson4" />
-    <ui:Template name="Lesson5" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson5.uxml?fileID=9197481963319205126&amp;guid=9ccb82567dadbee4c9dd9bc69b2e5daf&amp;type=3#Lesson5" />
-    <ui:Template name="Lesson6" src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson6.uxml?fileID=9197481963319205126&amp;guid=86c6a6addf79b734d97a8dc97df5d2f9&amp;type=3#Lesson6" />
-    <Style src="project://database/Assets/VR_Koni/GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss?fileID=-4733365628477956816&amp;guid=7cdbf32bd2d688649ad82f63b2d1ddfd&amp;type=3#KoniTutorialsRuntimeTheme" />
+    <ui:Template name="Lesson1" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson1.uxml" />
+    <ui:Template name="Lesson2" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson2.uxml" />
+    <ui:Template name="Lesson3" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson3.uxml" />
+    <ui:Template name="Lesson4" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson4.uxml" />
+    <ui:Template name="Lesson5" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson5.uxml" />
+    <ui:Template name="Lesson6" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson6.uxml" />
+    <Style src="../../../../GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss" />
     <ui:VisualElement name="Screen" class="screen">
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
