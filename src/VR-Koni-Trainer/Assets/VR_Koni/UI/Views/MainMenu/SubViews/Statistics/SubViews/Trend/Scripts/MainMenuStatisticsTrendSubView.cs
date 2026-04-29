@@ -5,7 +5,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
+using VR_Koni.Core.UI;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Depth.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Deviation.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Velocity.Scripts;

@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
+using VR_Koni.Core.UI;
 using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Common.Scripts.Components.Gallery;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniLicense.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.ExternLicense.Scripts;
-using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts

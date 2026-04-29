@@ -4,9 +4,10 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
-using VR_Koni.UI.Views.MainMenu.SubViews.Common.Scripts;
 using VR_Koni.GUI;
 using UnityEngine.XR.OpenXR.Features.Interactions;
+using VR_Koni.Core;
+using VR_Koni.Core.UI;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts
 {

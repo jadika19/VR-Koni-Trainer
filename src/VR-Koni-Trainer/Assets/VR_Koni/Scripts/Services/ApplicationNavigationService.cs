@@ -7,6 +7,8 @@ using UnityEngine.UI;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
+using VR_Koni.Infrastructure;
+using VR_Koni.Infrastructure.Services;
 
 namespace VR_Koni.Services
 {
@@ -187,7 +189,7 @@ namespace VR_Koni.Services
 
         private static bool ShouldKeepXrRunningInConsultationRoom()
         {
-            return VR_Koni.RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
+            return RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
         }
 
         private static void ShowPcHeadsetFallbackFrame()

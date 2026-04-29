@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../../../../../UIElementsSchema/UIElements.xsd"
+>
+    <!-- data-source is set by AdminPresenter:
+     panel.dataSource = _patientSettingsViewModel;           -->
+    <ui:VisualElement name="PatientSettingsPanel" class="settings-panel">
+
+        <ui:Label text="Cutting Depth (mm)" class="settings-section-title"/>
+
+        <ui:VisualElement class="settings-row">
+            <ui:Label text="Min (IdealCuttingDepth.x)"/>
+            <ui:IntegerField name="MinDepthField"
+                             data-source-path="IdealCutDepthMin"
+                             binding-mode="TwoWay"/>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="settings-row">
+            <ui:Label text="Max (IdealCuttingDepth.y)"/>
+            <ui:IntegerField name="MaxDepthField"
+                             data-source-path="IdealCutDepthMax"
+                             binding-mode="TwoWay"/>
+        </ui:VisualElement>
+
+        <ui:Button name="SaveSettingsButton" text="Save"/>
+
+    </ui:VisualElement>
+</ui:UXML>
