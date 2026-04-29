@@ -5,8 +5,8 @@ using VR_Koni;
 using VR_Koni.Audio;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
-using VR_Koni.Features.Operation;
 using VR_Koni.UI.Base;
+using VR_Koni.UI.Operation;
 
 public class ResultScreenManager : UIManager, IResultView
 {

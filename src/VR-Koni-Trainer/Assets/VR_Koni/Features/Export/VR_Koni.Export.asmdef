@@ -8,7 +8,8 @@
     "Unity.Properties",
     "Unity.Localization",
     "VR_Koni.UI.Components",
-    "VR_Koni.UI.Base"
+    "VR_Koni.UI.Base",
+    "SimpleFileBrowser.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

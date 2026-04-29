@@ -4,14 +4,16 @@
   "references": [
     "VR_Koni.Domain",
     "VR_Koni.Core",
-    "VContainer"
+    "VContainer",
+    "VR_Koni.Export"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": true,
   "precompiledReferences": [
-    "Mono.Data.Sqlite.dll"
+    "Mono.Data.Sqlite.dll",
+    "Newtonsoft.Json.dll"
   ],
   "autoReferenced": true,
   "defineConstraints": [],

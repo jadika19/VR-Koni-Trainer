@@ -1,0 +1,77 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+             editor-extension-mode="False">
+    <ui:Template name="Lesson1" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson1.uxml" />
+    <ui:Template name="Lesson2" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson2.uxml" />
+    <ui:Template name="Lesson3" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson3.uxml" />
+    <ui:Template name="Lesson4" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson4.uxml" />
+    <ui:Template name="Lesson5" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson5.uxml" />
+    <ui:Template name="Lesson6" src="../../../../GUI/UI_Toolkit/Tutorials/StartInVRTutorial/Lessons/Lesson6.uxml" />
+    <Style src="../../../../GUI/UI_Toolkit/Tutorials/Stylesheets/KoniTutorialsRuntimeTheme.tss" />
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="UI" class="ui">
+            <ui:VisualElement name="VisualElement" class="main-bottom-panel-container">
+                <ui:VisualElement name="MainPanel" class="main-panel">
+                    <ui:Instance template="Lesson1" name="Lesson1" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson2" name="Lesson2" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson3" name="Lesson3" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson4" name="Lesson4" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson5" name="Lesson5" class="lesson__interface" style="display:none" />
+                    <ui:Instance template="Lesson6" name="Lesson6" class="lesson__interface" style="display:none" />
+                </ui:VisualElement>
+                <ui:VisualElement name="BottomPanel" class="bottom-panel" >
+                    <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" 
+                               name="PrevLessonButton" class="button-bottombar lesson__bottom-panel__prev">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="PrevLessonButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button text="Vorherige Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" 
+                               name="PrevTaskButton" class="button-bottombar lesson__bottom-panel__prev">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="PrevTaskButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" 
+                               name="NextLessonButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="NextLessonButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button text="Nächste Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" 
+                               name="NextTaskButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="NextTaskButton"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" 
+                               name="EndTutorialButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="EndTutorialButton"/>
+                        </Bindings>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="Sidepanel" class="side-panel">
+                <ui:VisualElement  name="SidePanelContent"/>
+                <ui:Label tabindex="-1" text="Status:" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Tutorials" entry="StatusLabel"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:VisualElement class="lesson__task_flex">
+                    <ui:Label tabindex="-1" text="abgeschlossen" parse-escape-sequences="true" display-tooltip-when-elided="true">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Tutorials" entry="StatusCompleted"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true"
+                           name="LessonsOverviewButton" class="button button-bottom-panel">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Tutorials" entry="LessonsOverviewButton"/>
+                    </Bindings>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

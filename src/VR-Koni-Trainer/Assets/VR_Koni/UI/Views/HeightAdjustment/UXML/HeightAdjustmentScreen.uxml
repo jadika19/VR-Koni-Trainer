@@ -1,5 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/UI/Views/HeightAdjustment/Styles/HeightAdjustmentStyle.uss?fileID=7433441132597879392&amp;guid=64f4d9554a91a0a44bbb4c23cecc19e6&amp;type=3#HeightAdjustmentStyle" />
+    <Style src="../Styles/HeightAdjustmentStyle.uss" />
     <ui:VisualElement class="container">
         <ui:VisualElement name="HeightUp" class="customButtonUp customHover" />
         <ui:Label name="gap" class="gap" />
