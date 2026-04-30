@@ -51,5 +51,4 @@
     color: #4EA3FF;
     text-decoration-line: underline;
     margin-bottom: 10px;
-    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }

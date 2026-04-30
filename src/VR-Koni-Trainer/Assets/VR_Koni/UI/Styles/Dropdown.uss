@@ -1,8 +1,3 @@
-.unity-base-field,
-.unity-base-dropdown__item {
-    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
-}
-
 .unity-base-popup-field__arrow {
     -unity-background-image-tint-color: var(--color-button-bg-active);
 }
