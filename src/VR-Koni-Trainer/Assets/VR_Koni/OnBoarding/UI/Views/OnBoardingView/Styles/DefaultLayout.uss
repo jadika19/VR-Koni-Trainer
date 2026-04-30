@@ -82,5 +82,4 @@
 .end-onboarding-button:hover {
     color: rgba(255, 0, 0, 0.8);
     border-color: rgba(255, 0, 0, 0.8);
-    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }

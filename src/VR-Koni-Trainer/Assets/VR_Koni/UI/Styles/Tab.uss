@@ -20,7 +20,6 @@
     -unity-font-definition: var(--font-family-bold);
     -unity-text-align: middle-center;
     align-self: center;
-    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
 }
 
 .unity-tab__header:hover {
