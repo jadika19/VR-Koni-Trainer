@@ -7,7 +7,6 @@
 .unity-toggle__text {
     padding-left: 12px;
     font-size: var(--font-size-s);
-    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
     padding-top: 7px;
 }
 .unity-toggle__checkmark {
@@ -24,6 +23,5 @@
 .unity-toggle__input {
     background-color: var(--color-darker-grey-rgb);
     border-radius: var(--radius-s);
-    cursor: url('/Assets/VR_Koni/UI/Common/Art/cursor_link.png') 5 0;
     padding: 16px;
 }
