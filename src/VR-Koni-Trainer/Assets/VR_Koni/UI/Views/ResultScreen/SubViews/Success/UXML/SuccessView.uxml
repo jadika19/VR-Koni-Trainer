@@ -3,24 +3,24 @@
     <ui:VisualElement name="SuccessView" class="success-view">
         <ui:Label text="Operation Result" class="title success-title">
             <Bindings>
-                <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="ResultOfSurgery" />
+                <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="ResultOfSurgery" />
             </Bindings>
         </ui:Label>
         <ui:VisualElement name="Statistics" class="statistics">
             <ui:VisualElement name="StatisticName" class="statistic-name">
                 <ui:Label text="LLETZ-Score: ">
                     <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="LLETZScore" />
+                        <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="LLETZScore" />
                     </Bindings>
                 </ui:Label>
                 <ui:Label text="Maximum Depth: ">
                     <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="MaximumDepth" />
+                        <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="MaximumDepth" />
                     </Bindings>
                 </ui:Label>
                 <ui:Label text="Contact Time: ">
                     <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="ContactTime" />
+                        <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="ContactTime" />
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>

@@ -10,12 +10,12 @@
         <ui:VisualElement name="Buttons" class="buttons">
             <ui:Button name="RepeatOperationButton" text="Repeat Operation" class="button button-blue">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="repeat-operation-button" />
+                    <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="repeat-operation-button" />
                 </Bindings>
             </ui:Button>
             <ui:Button name="MainMenuButton" text="Back to Main Menu" class="button">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="back-main-menu-button" />
+                    <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="back-main-menu-button" />
                 </Bindings>
             </ui:Button>
         </ui:VisualElement>
