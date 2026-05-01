@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
-  m_Name: ResultScreen Shared Data
+  m_Name: Operation Shared Data
   m_EditorClassIdentifier: 
-  m_TableCollectionName: CanvasOverKoni
+  m_TableCollectionName: Operation
   m_TableCollectionNameGuidString: 43d250f4c34d0604fad0b1c6e2fe2165
   m_Entries:
   - m_Id: 175156484440580096
