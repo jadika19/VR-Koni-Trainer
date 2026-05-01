@@ -67,62 +67,62 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             displayNameLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudDisplayName"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudDisplayName"
             };
             
             validationEmptyUrlLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudValidationEmptyUrl"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudValidationEmptyUrl"
             };
             
             validationInvalidFormatLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudValidationInvalidFormat"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudValidationInvalidFormat"
             };
             
             validationInvalidSchemeLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudValidationInvalidScheme"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudValidationInvalidScheme"
             };
             
             validationValidUrlLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudValidationValidUrl"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudValidationValidUrl"
             };
             
             uploadSuccessLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudUploadSuccess"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudUploadSuccess"
             };
             
             uploadFailedLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudUploadFailed"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudUploadFailed"
             };
             
             uploadErrorLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudUploadError"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudUploadError"
             };
             
             errorProviderNotReadyLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudErrorProviderNotReady"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudErrorProviderNotReady"
             };
             
             errorFileNotFoundLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "UploadProviderNextcloudErrorFileNotFound"
+                TableReference = "Export",
+                TableEntryReference = "NextcloudErrorFileNotFound"
             };
         }
         

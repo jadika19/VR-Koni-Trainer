@@ -10,8 +10,8 @@ namespace VR_Koni.UI.MainMenu
     {
         private readonly IPatientSelectionService service;
 
-        private readonly LocalizedString medHistoryLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle", ProjectConstants.UiToolKitLocalizationTableName);
-        private readonly LocalizedString medicationLabel = L("MainMenuAdminSubViewPatientSelectionTabMedicationTitle",     ProjectConstants.UiToolKitLocalizationTableName);
+        private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
 
         public PatientSelectionPresenter(IPatientSelectionService service)
         {

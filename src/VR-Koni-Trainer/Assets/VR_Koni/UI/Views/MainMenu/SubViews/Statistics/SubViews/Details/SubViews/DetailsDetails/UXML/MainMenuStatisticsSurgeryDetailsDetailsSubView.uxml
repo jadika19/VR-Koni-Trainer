@@ -6,7 +6,7 @@
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
                 <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsLLETZLabelText"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.LLETZScore.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
@@ -14,7 +14,7 @@
                 <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsMaxDepthLabelText"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.MaxDepth.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
@@ -22,7 +22,7 @@
                 <ui:Label text="x" name="DetailsDetailContactValueLabel"/>
                 <ui:Label text="Contact" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsContactLabelText"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.Contact.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
@@ -30,7 +30,7 @@
                 <ui:Label text="x" name="DetailsDetailsVolumeValueLabel"/>
                 <ui:Label text="Volume" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsVolumeLabelText"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.Volume.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
@@ -38,7 +38,7 @@
         <ui:VisualElement name="DetailsDetailsFailureReasonContainer">
             <ui:Label text="Failure Reason:" name="DetailsDetailsFailureReasonDescriptionLabel" class="statistics-subview-surgery-details-failure-reason">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewSurgeryDetailsDetailsFailureReasonLabelText"/>
+                    <localize:LocalizedString property="text" table="Statistics" entry="Details.FailureReason.Label"/>
                 </Bindings>
             </ui:Label>
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>

@@ -23,8 +23,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts
         
         public LocalizedString ViewName => new LocalizedString
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuAboutViewName"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "About.View.Title"
         };
 
         public VisualElement RootElement { get; private set; }

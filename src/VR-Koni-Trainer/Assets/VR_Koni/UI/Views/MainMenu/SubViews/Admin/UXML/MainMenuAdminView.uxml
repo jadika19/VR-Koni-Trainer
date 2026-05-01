@@ -1,34 +1,34 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="True">
-    
+
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
-    
+
     <ui:Template name="exportSubView" src="../../../../../../Features/Export/Views/ExportView.uxml" />
     <ui:Template name="databaseUploadSubView" src="../../../../../../Features/Export/Views/DatabaseUploadView.uxml" />
     <ui:Template name="patientSelectionSubView" src="../SubViews/PatientSelection/UXML/PatientSelectionSubView.uxml" />
-    
+
     <ui:VisualElement name="Content" class="">
         <ui:TabView>
             <ui:Tab label="Export">
                 <Bindings>
-                    <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="MainMenuAdminExportTab"/>
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.Export"/>
                 </Bindings>
                 <ui:Instance template="exportSubView" name="MainMenuAdminSubViewExportSubView" />
             </ui:Tab>
             <ui:Tab label="failureCriteria">
                 <Bindings>
-                    <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="MainMenuAdminFailureCriteriaTab"/>
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.FailureCriteria"/>
                 </Bindings>
                 <VR_Koni.UI.Components.ToggleFailureCriteria.ToggleFailureCriteria name="MainMenuAdminSubViewFailureCriteriaSubView"/>
             </ui:Tab>
             <ui:Tab label="databaseUpload">
                 <Bindings>
-                    <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="MainMenuAdminUploading"/>
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Upload.Status"/>
                 </Bindings>
                 <ui:Instance template="databaseUploadSubView" name="MainMenuAdminSubViewDatabaseUploadSubView" />
             </ui:Tab>
             <ui:Tab label="patientSelection">
                 <Bindings>
-                    <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="MainMenuAdminSubViewPatientSelectionTab" />
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.PatientSelection" />
                 </Bindings>
                 <ui:Instance template="patientSelectionSubView" name="MainMenuAdminSubViewPatientSelectionSubView" />
             </ui:Tab>

@@ -22,5 +22,10 @@ namespace VR_Koni.Core
         public static readonly TableReference StringTableCommon = "Common";
         public static readonly TableReference StringTableExport = "Export";
         public static readonly TableReference StringTableAuth = "Auth";
+        public static readonly TableReference StringTableOperation = "Operation";
+        public static readonly TableReference StringTableMainMenu = "MainMenu";
+        public static readonly TableReference StringTableStatistics = "Statistics";
+        public static readonly TableReference StringTableOnBoarding = "OnBoarding";
+        public static readonly TableReference StringTablePatients = "Patients";
     }
 }

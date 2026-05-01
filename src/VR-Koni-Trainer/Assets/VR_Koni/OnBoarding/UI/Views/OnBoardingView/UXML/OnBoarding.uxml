@@ -38,12 +38,12 @@
         <ui:VisualElement name="FooterElement" class="footer" style="flex-grow: 1;">
             <ui:Button text="Back" name="PreviousLesson" class="button title main-content-big-button button-blue">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="UIToolkitStringTableCollection" entry="OnBoardingBack"/>
+                    <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
                 </Bindings>
             </ui:Button>
             <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="UIToolkitStringTableCollection" entry="OnBoardingContinue"/>
+                    <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
                 </Bindings>
             </ui:Button>
             <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button">

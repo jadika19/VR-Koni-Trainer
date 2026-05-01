@@ -57,45 +57,43 @@ namespace VR_Koni.OperationRoom
         {
             {
                 LoseCriteria.SURGERY_TOOK_TOO_LONG,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureSurgeryTookTooLong")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.TookTooLong.Description")
             },
             {
                 LoseCriteria.TOOL_TOO_DEEP,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTooDeep")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.TooDeep.Description")
             },
             {
                 LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName,
-                                    "FailureToolHandleContactWithDonut")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.HandleDonut.Description")
             },
             {
                 LoseCriteria.TOOL_TURNED_ON_INSIDE,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolTurnedOnInside")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.TurnedOnInside.Description")
             },
             {
                 LoseCriteria.TOOL_TURNED_OFF_INSIDE,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolStillInside")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.StillInside.Description")
             },
             {
                 LoseCriteria.TOOL_DROPPED_INSIDE,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedInside")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.DroppedInside.Description")
             },
             {
                 LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName,
-                                    "FailureToolContactWithCylinderWhileActive")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.CylinderContact.Description")
             },
             {
                 LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolDroppedWhileActive")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.DroppedWhileActive.Description")
             },
             {
                 LoseCriteria.WIRE_HIT_WRONG_OBJECT,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureWireHitWrongObject")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.WireWrongObject.Description")
             },
             {
                 LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE,
-                new LocalizedString(ProjectConstants.UiToolKitLocalizationTableName, "FailureToolContactWithSpeculumWhileActive")
+                new LocalizedString(ProjectConstants.StringTableOperation, "Failure.SpeculumContact.Description")
             }
         };
 
