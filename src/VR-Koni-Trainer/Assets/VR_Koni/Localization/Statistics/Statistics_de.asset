@@ -17,7 +17,170 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 6c687f49b5aae2e44afbb4979f3c7d3c, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 29164819177472
+    m_Localized: Statistiken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31317600231424
+    m_Localized: LLETZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32296584339456
+    m_Localized: "Der LLETZ-Score bewertet die Qualit\xE4t des Eingriffs basierend
+      auf definierten Kriterien wie\nTiefe, Richtung und Kontrolle. \nEin niedriger
+      Score steht f\xFCr einen optimal und gleichm\xE4\xDFig durchgef\xFChrten Eingriff."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32519217995776
+    m_Localized: "Die Haupt\xADrichtung beschreibt \ndie dominierende Bewegungsrichtung
+      \ndes Instruments w\xE4hrend \ndes Eingriffs. Eine stabile, \ngleichm\xE4\xDFige
+      Haupt\xADrichtung \nweist auf eine kontrollierte \nund pr\xE4zise F\xFChrung
+      hin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32790929203200
+    m_Localized: LLETZ Score 0-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32828451446784
+    m_Localized: LLETZ Score 4-8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32864132390912
+    m_Localized: LLETZ Score >8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32755067904000
+    m_Localized: Fehlgeschlagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32680317018112
+    m_Localized: Erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32090266525696
+    m_Localized: "Eine optimale Tiefenkurve steigt gleichm\xE4\xDFig auf die \nZiel\xADtiefe
+      an und bleibt dort m\xF6glichst konstant, bevor \nsie kontrolliert abf\xE4llt.
+      Starke Schwankungen oder \nabrupte Abf\xE4lle deuten auf ungleichm\xE4\xDFige
+      F\xFChrung hin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32050244476928
+    m_Localized: LLETZ Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31994011443200
+    m_Localized: Operation Erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31972284948480
+    m_Localized: Geschwindigkeit (mm/s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31923928817664
+    m_Localized: Zeit (s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31880857509888
+    m_Localized: Tiefe (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31828265132032
+    m_Localized: Hauptrichtung (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31767468695552
+    m_Localized: Tiefe (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31710103199744
+    m_Localized: Zeit (s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31648946053120
+    m_Localized: 'Fehlerursache:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31542645612544
+    m_Localized: Kontakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31601424588800
+    m_Localized: Volumen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31442263334912
+    m_Localized: Maximale Tiefe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31213585686528
+    m_Localized: Erfolgreiche Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31113064996864
+    m_Localized: Fehlgeschlagene Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31024695205888
+    m_Localized: Alle Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30629453357056
+    m_Localized: "Dies ist ein Simulationstool und nicht als Betriebstool konzipiert.
+      Die Software wird als Open-Source-Prototyp bereitgestellt und dient ausschlie\xDFlich
+      Test- und Evaluierungszwecken. Sie ist nicht f\xFCr den produktiven Einsatz
+      geeignet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30576269582336
+    m_Localized: Erfolgreich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30429137592320
+    m_Localized: Maximale Tiefe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355963764736
+    m_Localized: Zeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30241920638976
+    m_Localized: Datum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30172978864128
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30085473099776
+    m_Localized: Hauptrichtung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30016057368576
+    m_Localized: Geschwindigkeit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29952870178816
+    m_Localized: Tiefe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29829251457024
+    m_Localized: Ergebnisse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29769260326912
+    m_Localized: Trend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29684204036096
+    m_Localized: "\xDCberblick"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29498018881536
+    m_Localized: "Bis jetzt wurden keine Operationen durchgef\xFChrt."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

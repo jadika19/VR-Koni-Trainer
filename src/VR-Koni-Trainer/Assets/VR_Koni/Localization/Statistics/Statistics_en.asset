@@ -17,7 +17,167 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 6c687f49b5aae2e44afbb4979f3c7d3c, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 29164819177472
+    m_Localized: Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29498018881536
+    m_Localized: No operations have been performed yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29684204036096
+    m_Localized: Overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29769260326912
+    m_Localized: Trend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29829251457024
+    m_Localized: Outcome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29952870178816
+    m_Localized: Depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30016057368576
+    m_Localized: Velocity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30085473099776
+    m_Localized: Main Direction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30172978864128
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30241920638976
+    m_Localized: Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355963764736
+    m_Localized: Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30429137592320
+    m_Localized: Max Depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30576269582336
+    m_Localized: Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30629453357056
+    m_Localized: This is a simulation tool and not designed as an operational tool.
+      The software is provided as an open-source prototype and is intended solely
+      for testing and evaluation purposes. It is not suitable for production use.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31024695205888
+    m_Localized: All Surgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31113064996864
+    m_Localized: Failed Surgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31213585686528
+    m_Localized: Succeeded Surgeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31317600231424
+    m_Localized: LLETZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31442263334912
+    m_Localized: Max Depth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31542645612544
+    m_Localized: Contact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31601424588800
+    m_Localized: Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31648946053120
+    m_Localized: 'Failure Reason:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31710103199744
+    m_Localized: time (s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31767468695552
+    m_Localized: depth (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31828265132032
+    m_Localized: main direction (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31923928817664
+    m_Localized: time (s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31972284948480
+    m_Localized: velocity (mm/s)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31994011443200
+    m_Localized: Surgery Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32050244476928
+    m_Localized: LLETZ Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32090266525696
+    m_Localized: "An optimal depth graph shows a smooth increase to \nthe target
+      depth, remains stable, and then decreases \nin a controlled manner. Large fluctuations
+      or abrupt drops \nindicate inconsistent instrument control."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32296584339456
+    m_Localized: "The LLETZ score evaluates the quality of the procedure based on
+      criteria\nsuch as depth, direction, and control. \nA lower score indicates
+      a more optimal and consistent performance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32519217995776
+    m_Localized: "The main direction represents \nthe dominant movement \ndirection
+      of the instrument \nduring the procedure. \nA stable and consistent main \ndirection
+      indicates controlled \nand precise handling."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32680317018112
+    m_Localized: Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32755067904000
+    m_Localized: Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32790929203200
+    m_Localized: LLETZ Score 0-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32828451446784
+    m_Localized: LLETZ Score 4-8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32864132390912
+    m_Localized: LLETZ Score >8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31880857509888
+    m_Localized: depth (mm)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
