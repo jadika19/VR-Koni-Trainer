@@ -77,9 +77,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165
-    m_Localized: "You've almost made it! \nNow take another look at your controllers
-      to see all the functions. If you feel unsure later, you can always view them
-      again in the radial menu."
+    m_Localized: Now take another look at your controllers to see all the functions.
+      If you feel unsure later, you can always view them again in the radial menu.
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612166
@@ -87,7 +86,11 @@ MonoBehaviour:
 
       Important: The loop must be activated
       before it touches the tissue. Complete the entire incision in a single, continuous
-      motion and deactivate the loop only once the cut is finished.'
+      motion and deactivate the loop only once the cut is finished.
+
+      Note:
+      The controller will vibrate when you are close enough and in the right position
+      to make the cut. '
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612167
