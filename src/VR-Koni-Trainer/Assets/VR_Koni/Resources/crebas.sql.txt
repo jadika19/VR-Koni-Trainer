@@ -16,8 +16,7 @@ PRAGMA FOREIGN_KEYS = ON;
 CREATE TABLE IF NOT EXISTS user (
     username            VARCHAR(256)    PRIMARY KEY,
     password            VARCHAR(256)    NOT NULL,
-    privilege           INTEGER         DEFAULT 0, -- 0: user / 1: admin
-    tutorial_progress   Integer         DEFAULT 0 
+    privilege           INTEGER         DEFAULT 0 -- 0: user / 1: admin
 );
 
 -- ==========================================
