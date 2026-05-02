@@ -6,9 +6,8 @@
     <ui:VisualElement name="Screen" class="screen" style="justify-content: center;">
         <ui:VisualElement name="UI" class="ui" style="justify-content: center;">
             <ui:VisualElement name="MainPanel" class="panel-background login__panel-background" style="justify-content: flex-start; align-items: flex-start;">
-                <ui:VisualElement name="HeaderContainerRight" style="background-image: none;">
-                    <ui:Button name="QuitButton" class="quit-button"/>
-                </ui:VisualElement>
+                <ui:VisualElement name="HeaderContainerRight" style="background-image: none;"/>
+                <ui:Button name="QuitButton" text="" class="quit-button"/>
                 <ui:VisualElement name="MainPanelHeader" class="grid-container">
                     <ui:VisualElement name="HeaderContainerUp" class="grid">
                         <ui:VisualElement class="col col-6">
