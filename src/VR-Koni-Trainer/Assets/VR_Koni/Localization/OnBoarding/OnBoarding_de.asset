@@ -93,7 +93,7 @@ MonoBehaviour:
     m_Localized: "Starten Sie nun den Eingriff.\nWichtig: Die Schlinge muss aktiviert
       sein, bevor sie das Gewebe ber\xFChrt. F\xFChren Sie den Schnitt in einer einzigen,
       flie\xDFenden Bewegung vollendet durch und deaktivieren Sie die Schlinge erst
-      nach Abschluss des Schnitts.\nHinweis: Der Kontroller viebriert, sobald Sie
+      nach Abschluss des Schnitts.\nHinweis: Der Controller vibriert, sobald Sie
       nah genug in der richtigen Position sind, um den Schnitt auszuf\xFChren. "
     m_Metadata:
       m_Items: []
