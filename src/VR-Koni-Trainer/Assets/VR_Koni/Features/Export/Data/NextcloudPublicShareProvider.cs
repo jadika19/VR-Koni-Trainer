@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.Features.Export.Data;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
@@ -67,61 +68,61 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             displayNameLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudDisplayName"
             };
             
             validationEmptyUrlLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudValidationEmptyUrl"
             };
             
             validationInvalidFormatLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudValidationInvalidFormat"
             };
             
             validationInvalidSchemeLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudValidationInvalidScheme"
             };
             
             validationValidUrlLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudValidationValidUrl"
             };
             
             uploadSuccessLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudUploadSuccess"
             };
             
             uploadFailedLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudUploadFailed"
             };
             
             uploadErrorLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudUploadError"
             };
             
             errorProviderNotReadyLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudErrorProviderNotReady"
             };
             
             errorFileNotFoundLocalized = new LocalizedString
             {
-                TableReference = "Export",
+                TableReference = ProjectConstants.StringTableExport,
                 TableEntryReference = "NextcloudErrorFileNotFound"
             };
         }
