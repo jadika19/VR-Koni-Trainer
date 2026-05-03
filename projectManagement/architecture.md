@@ -483,6 +483,17 @@ Rules:
 - `OnBoardingManager` should not subscribe directly to `GameManager` for result-state
   mapping; keep that in `OnboardingOperationStateController`.
 
+## Coding Conventions
+
+For a uniform scheme.
+
+Rules:
+Generally, you should first try to minimize the warnings issued by Rider.
+- Every C# file must declare a namespace
+- Remove all unused `using` directives
+- Remove all unused variables, fields, and parameters
+- Do not explicitly declare `public` on interface members as they are public by default
+
 ## Localization And File Moves
 
 Future folder/namespace/localization refactors should be mechanical and testable.
@@ -536,6 +547,7 @@ When asking an AI to implement a change, include these constraints:
 - After changing operation flow, test result-screen back, repeat operation,
   radial-menu home, radial-menu logout, onboarding start/continue, and failed
   operation persistence.
+
 
 ## Minimal Test Checklist
 
