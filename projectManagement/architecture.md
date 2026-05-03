@@ -493,6 +493,7 @@ Generally, you should first try to minimize the warnings issued by Rider.
 - Remove all unused `using` directives
 - Remove all unused variables, fields, and parameters
 - Do not explicitly declare `public` on interface members as they are public by default
+- Configure .asmdef to use GUIDs instead of Names
 
 ## Localization And File Moves
 
