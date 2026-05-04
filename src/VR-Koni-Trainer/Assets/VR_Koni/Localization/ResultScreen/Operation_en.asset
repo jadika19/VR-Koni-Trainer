@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
-  m_Name: ResultScreen_en
+  m_Name: Operation_en
   m_EditorClassIdentifier: 
   m_LocaleId:
     m_Code: en
@@ -159,6 +159,54 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 222481568569683968
     m_Localized: Error during operation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577375615639552
+    m_Localized: Show OP speciment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577468993429504
+    m_Localized: Switch OP speciment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577507862044672
+    m_Localized: The surgery took too long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577539310936064
+    m_Localized: The cut was too deep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577614179262464
+    m_Localized: The loop handle was in contact with the cervix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577658500472832
+    m_Localized: The loop was turned on inside the cervix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577725680640000
+    m_Localized: The loop was turned off inside the cervix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577765492973568
+    m_Localized: The loop was dropped inside the cervix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577805418553344
+    m_Localized: The cutting wire was in contact with the vagina while turned on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577854710013952
+    m_Localized: The loop was dropped while turned on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577899345797120
+    m_Localized: The cutting wire touched a wrong object
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577937346191360
+    m_Localized: The cutting wire was in contact with the speculum while turned on
     m_Metadata:
       m_Items: []
   references:

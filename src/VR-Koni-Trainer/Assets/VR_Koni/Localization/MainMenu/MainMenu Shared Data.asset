@@ -1,0 +1,485 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: MainMenu Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: MainMenu
+  m_TableCollectionNameGuidString: 858a80434da23834a916927b6a067f52
+  m_Entries:
+  - m_Id: 8462073661530112
+    m_Key: Navigation.Home.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462174807171072
+    m_Key: Navigation.Statistics.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462387550658560
+    m_Key: Navigation.Guide.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8462599170072576
+    m_Key: Navigation.Settings.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73995241889021952
+    m_Key: Navigation.Tutorials.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48624477877952512
+    m_Key: Navigation.About.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8463111940513792
+    m_Key: Navigation.Logout.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8463161835954176
+    m_Key: Navigation.Quit.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066222368923648
+    m_Key: Navigation.Back.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066249652871168
+    m_Key: Navigation.Continue.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10908288072327168
+    m_Key: Home.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10909138048032768
+    m_Key: Settings.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10909064756764672
+    m_Key: Guide.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48624707625148416
+    m_Key: About.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11016678815604736
+    m_Key: Admin.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10909254377054208
+    m_Key: Tutorials.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7425135911018496
+    m_Key: Home.Description.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4737662279680
+    m_Key: Settings.VolumeSlider.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5638871408640
+    m_Key: Settings.VolumeSlider.Explanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114944
+    m_Key: Settings.Language.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114945
+    m_Key: Settings.Handedness.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114946
+    m_Key: Settings.Handedness.Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6149532114947
+    m_Key: Settings.Handedness.Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53642406183034880
+    m_Key: Settings.MirrorMovement.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327427162591232
+    m_Key: Logout.Popup.Header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327511019311104
+    m_Key: Logout.Popup.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327629797806080
+    m_Key: Logout.Popup.CancelButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14327671371747328
+    m_Key: Logout.Popup.ConfirmButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682611743084544
+    m_Key: Quit.Popup.Header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682820258713600
+    m_Key: Quit.Popup.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14682985988247552
+    m_Key: Quit.Popup.CancelButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14683097279909888
+    m_Key: Quit.Popup.ConfirmButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325656507797504
+    m_Key: EnterVR.Popup.Header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325895444713472
+    m_Key: EnterVR.Popup.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14325960347373568
+    m_Key: EnterVR.Popup.CancelButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14326314396962816
+    m_Key: EnterVR.Popup.ConfirmButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066178668470272
+    m_Key: EnterVR.Checkbox.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066180618821632
+    m_Key: ContinueOnboarding.Checkbox.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140066173677248512
+    m_Key: EnterVR.InfoTip.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610558850211840
+    m_Key: Admin.Tab.Export
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610562490867712
+    m_Key: Admin.Tab.FailureCriteria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 129894204589322240
+    m_Key: Admin.Tab.PatientSelection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126610568543248384
+    m_Key: Admin.Upload.Status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330747450097664
+    m_Key: Admin.PatientSelection.Patients.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075911123083264
+    m_Key: Admin.PatientSelection.BirthDate.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330896154951680
+    m_Key: Admin.PatientSelection.Age.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330898835111936
+    m_Key: Admin.PatientSelection.ChildWish.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330900743520256
+    m_Key: Admin.PatientSelection.Diagnosis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140075909571190784
+    m_Key: Admin.PatientSelection.CutParameters.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136343246752841728
+    m_Key: Admin.PatientSelection.MinCut.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076576918511616
+    m_Key: Admin.PatientSelection.MaxCut.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076416150839296
+    m_Key: Admin.PatientSelection.MedicalHistory.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076417673371648
+    m_Key: Admin.PatientSelection.Medication.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076241646821376
+    m_Key: Admin.PatientSelection.Difficulty.Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330908377153536
+    m_Key: Admin.PatientSelection.Difficulty.Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076243035136000
+    m_Key: Admin.PatientSelection.Difficulty.Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 136330902442213376
+    m_Key: Admin.PatientSelection.Yes.Value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 140076228942274560
+    m_Key: Admin.PatientSelection.No.Value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138978855860768768
+    m_Key: Tutorial.Generic.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138978999628926976
+    m_Key: Tutorial.Generic.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138979100409663488
+    m_Key: Tutorial.Generic.Link
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981470296281088
+    m_Key: Tutorial.MetaQuest.MainTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141808528161497088
+    m_Key: Tutorial.MetaQuest.HeadsetTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981514953035776
+    m_Key: Tutorial.MetaQuest.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141808847746490368
+    m_Key: Tutorial.MetaQuest.Intro.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809350500933632
+    m_Key: Tutorial.MetaQuest.Hardware.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809198176395264
+    m_Key: Tutorial.MetaQuest.LinkSetup.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809286340665344
+    m_Key: Tutorial.MetaQuest.LinkSetup.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809459720609792
+    m_Key: Tutorial.MetaQuest.LinkHardware.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809568722182144
+    m_Key: Tutorial.MetaQuest.LinkHardware.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809659273011200
+    m_Key: Tutorial.MetaQuest.Further.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809755133829120
+    m_Key: Tutorial.MetaQuest.Further.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809802458161152
+    m_Key: Tutorial.MetaQuest.LinkLab.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141809933878288384
+    m_Key: Tutorial.MetaQuest.LinkLab.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141810074500718592
+    m_Key: Tutorial.MetaQuest.LinkLab2.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141810177399578624
+    m_Key: Tutorial.MetaQuest.LinkLab2.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981680107950080
+    m_Key: Tutorial.Oculus.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141826197531123712
+    m_Key: Tutorial.Oculus.HeadsetTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981728992563200
+    m_Key: Tutorial.Oculus.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141826541354999808
+    m_Key: Tutorial.Oculus.Intro.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827430862020608
+    m_Key: Tutorial.Oculus.Hardware.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141826792077910016
+    m_Key: Tutorial.Oculus.LinkSetup.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827191979630592
+    m_Key: Tutorial.Oculus.LinkSetup.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827696831225856
+    m_Key: Tutorial.Oculus.LinkHardware.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827804826165248
+    m_Key: Tutorial.Oculus.LinkHardware.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141827933318668288
+    m_Key: Tutorial.Oculus.Further.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828060146032640
+    m_Key: Tutorial.Oculus.Further.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828220443942912
+    m_Key: Tutorial.Oculus.LinkLab.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828589072932864
+    m_Key: Tutorial.Oculus.LinkLab.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828675643367424
+    m_Key: Tutorial.Oculus.LinkLab2.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141828823257702400
+    m_Key: Tutorial.Oculus.LinkLab2.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981269644972032
+    m_Key: Tutorial.ValveIndex.MainTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804189497942016
+    m_Key: Tutorial.ValveIndex.HeadsetTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981329879371776
+    m_Key: Tutorial.ValveIndex.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804470856048640
+    m_Key: Tutorial.ValveIndex.Intro.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804835445923840
+    m_Key: Tutorial.ValveIndex.Hardware.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804588988620800
+    m_Key: Tutorial.ValveIndex.LinkSetup.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141804745855590400
+    m_Key: Tutorial.ValveIndex.LinkSetup.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805175419428864
+    m_Key: Tutorial.ValveIndex.LinkHardware.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805406982758400
+    m_Key: Tutorial.ValveIndex.LinkHardware.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805493276368896
+    m_Key: Tutorial.ValveIndex.Further.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805580677275648
+    m_Key: Tutorial.ValveIndex.Further.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805659328864256
+    m_Key: Tutorial.ValveIndex.LinkLab.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141805818808885248
+    m_Key: Tutorial.ValveIndex.LinkLab.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141861654717521920
+    m_Key: Tutorial.ValveIndex.Fit.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141860728409677824
+    m_Key: Tutorial.ValveIndex.FitGuide.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141860740153729024
+    m_Key: Tutorial.ValveIndex.FitGuide.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141836431221841920
+    m_Key: Tutorial.ValveIndex.HalfLife.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141836675586187264
+    m_Key: Tutorial.ValveIndex.HalfLife.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141841552487997440
+    m_Key: Tutorial.ValveIndex.Community.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 141841961793347584
+    m_Key: Tutorial.ValveIndex.Community.Url
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981851839533056
+    m_Key: Tutorial.Vive.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981896232046592
+    m_Key: Tutorial.Vive.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 138981940591005696
+    m_Key: Tutorial.Vive.Link.Url
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1314441994318643283
+  references:
+    version: 2
+    RefIds:
+    - rid: 1314441994318643283
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1777632041164

@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    
+
     <ui:VisualElement name="ContentContainer" >
         <VR_Koni.UI.Common.Scripts.Components.Charts.LineChart name="DeviationSubViewChart">
             <Bindings>
-                <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection"
-                                          entry="MainMenuStatisticsGraphsSubViewDeviationGraphXAxisLabel"/>
-                <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection"
-                                          entry="MainMenuStatisticsGraphsSubViewDeviationGraphYAxisLabel"/>
+                <localize:LocalizedString property="XAxisLabel" table="Statistics"
+                                          entry="Graph.Deviation.XAxis.Label"/>
+                <localize:LocalizedString property="YAxisLabel" table="Statistics"
+                                          entry="Graph.Deviation.YAxis.Label"/>
             </Bindings>
         </VR_Koni.UI.Common.Scripts.Components.Charts.LineChart>
     </ui:VisualElement>

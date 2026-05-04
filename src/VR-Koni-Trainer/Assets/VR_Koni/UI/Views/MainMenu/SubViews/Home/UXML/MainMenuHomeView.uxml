@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    
+
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
 
     <ui:VisualElement name="Content" class="">
         <ui:Label text="Koni-Trainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title" />
         <ui:Label name="HomeViewDescriptionText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuHomeViewDescriptionText"/>
+                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.Description.Text"/>
                 </Bindings>
         </ui:Label>
     </ui:VisualElement>

@@ -7,7 +7,7 @@
             text="Enter the URL of your Nextcloud public share folder."
             class="helper-text">
             <Bindings>
-                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="UploadProviderNextcloudHelperText" />
+                <localize:LocalizedString property="text" table="Export" entry="NextcloudHelperText" />
             </Bindings>
         </ui:Label>
         
@@ -16,7 +16,7 @@
             label="Share URL *"
             class="nextcloud-url-field">
             <Bindings>
-                <localize:LocalizedString property="label" table="UIToolkitStringTableCollection" entry="UploadProviderNextcloudUrlFieldLabel" />
+                <localize:LocalizedString property="label" table="Export" entry="NextcloudUrlFieldLabel" />
             </Bindings>
         </ui:TextField>
         

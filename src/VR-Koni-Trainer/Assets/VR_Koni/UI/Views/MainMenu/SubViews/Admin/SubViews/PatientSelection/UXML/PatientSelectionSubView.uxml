@@ -11,8 +11,8 @@
                 <ui:Label name="patientsTitle" class="sub-title">
                     <Bindings>
                         <localize:LocalizedString
-                            table="UIToolkitStringTableCollection"
-                            entry="MainMenuAdminSubViewPatientSelectionTabPatientsTitle"
+                            table="MainMenu"
+                            entry="Admin.PatientSelection.Patients.Title"
                             property="text"/>
                     </Bindings>
                 </ui:Label>
@@ -45,8 +45,8 @@
                         <ui:Label class="parameter-title">
                             <Bindings>
                                 <localize:LocalizedString
-                                    table="UIToolkitStringTableCollection"
-                                    entry="MainMenuAdminSubViewPatientSelectionTabCutParametersTitle"
+                                    table="MainMenu"
+                                    entry="Admin.PatientSelection.CutParameters.Title"
                                     property="text"/>
                             </Bindings>
                         </ui:Label>
@@ -55,8 +55,8 @@
                             <ui:Label name="MinDepth" class="depth-label">
                                 <Bindings>
                                     <localize:LocalizedString
-                                        table="UIToolkitStringTableCollection"
-                                        entry="MainMenuAdminSubViewPatientSelectionTabMinCutLabel"
+                                        table="MainMenu"
+                                        entry="Admin.PatientSelection.MinCut.Label"
                                         property="text"/>
                                 </Bindings>
                             </ui:Label>
@@ -67,8 +67,8 @@
                             <ui:Label name="MaxDepth" class="depth-label">
                                 <Bindings>
                                     <localize:LocalizedString
-                                        table="UIToolkitStringTableCollection"
-                                        entry="MainMenuAdminSubViewPatientSelectionTabMaxCutLabel"
+                                        table="MainMenu"
+                                        entry="Admin.PatientSelection.MaxCut.Label"
                                         property="text"/>
                                 </Bindings>
                             </ui:Label>

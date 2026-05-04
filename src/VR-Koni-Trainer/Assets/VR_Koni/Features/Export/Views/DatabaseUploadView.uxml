@@ -8,14 +8,14 @@
 
             <ui:Label text="Upload Data" class="title upload-title">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadTitleText" />
+                    <localize:LocalizedString property="text" table="Export" entry="UploadTitle" />
                 </Bindings>
             </ui:Label>
             
             <ui:VisualElement class="row provider-row">
                 <ui:Label text="Provider Auswählen" class="upload-subtitle provider-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadSubTitleText" />
+                        <localize:LocalizedString property="text" table="Export" entry="UploadSubtitle" />
                     </Bindings>
                 </ui:Label>
 
@@ -30,12 +30,12 @@
         <ui:VisualElement name="UploadLabelButtonContainer" class="upload-label-button-container" >
         <ui:Label name="StatusLabel" text="" class="status-label">
             <Bindings>
-                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadText" />
+                <localize:LocalizedString property="text" table="Export" entry="UploadText" />
             </Bindings>
         </ui:Label>
         <ui:Button name="UploadButton" text="Upload" class="button button-blue title row-button">
             <Bindings>
-                <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewUploadButtonLabelText" />
+                <localize:LocalizedString property="text" table="Export" entry="UploadButtonLabel" />
             </Bindings>
         </ui:Button>
         </ui:VisualElement>

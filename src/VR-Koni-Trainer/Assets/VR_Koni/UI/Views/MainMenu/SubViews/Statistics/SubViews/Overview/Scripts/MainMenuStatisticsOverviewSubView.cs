@@ -20,8 +20,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
     {
         public LocalizedString ViewName => new LocalizedString
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries"
+            TableReference = ProjectConstants.StringTableStatistics,
+            TableEntryReference = "Overview.Filter.All"
         };
 
         public VisualElement RootElement { get; private set; }
@@ -38,9 +38,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         private readonly string[] surgeryDropdownKeys = new[]
         {
-            "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries",
-            "MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries",
-            "MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries"
+            "Overview.Filter.All",
+            "Overview.Filter.Failed",
+            "Overview.Filter.Succeeded"
         };
 
         public event Action<Surgery> OnDetailsRequested;
@@ -116,12 +116,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             string selected = surgerySelector?.value ?? "";
 
-            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
+            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
 
-            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")
+            string failedKey = table.GetEntry("Overview.Filter.Failed")
                                     ?.GetLocalizedString() ?? "Failed";
             string succeededKey =
-                table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ??
+                table.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString() ??
                 "Succeeded";
 
             List<Surgery> filtered = allSurgeries;
@@ -148,7 +148,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private void SetupLocalizedDropdownChoicesFromTable()
         {
             AsyncOperationHandle<StringTable> tableOp =
-                LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
+                LocalizationSettings.StringDatabase.GetTableAsync(ProjectConstants.StringTableStatistics);
 
             if (tableOp.IsDone)
             {
@@ -161,7 +161,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                     if (op.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
                         ApplyLocalizedChoices(op.Result);
                     else
-                        Debug.LogError("Error from loading the StringTable 'UIToolkitStringTableCollection'.");
+                        Debug.LogError("Error loading the StringTable 'Statistics'.");
                 };
             }
         }

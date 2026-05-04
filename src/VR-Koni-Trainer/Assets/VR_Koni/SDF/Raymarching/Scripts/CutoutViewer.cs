@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {
@@ -301,13 +302,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             openViewerButtonLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "CutoutViewer"
+                TableReference = ProjectConstants.StringTableOperation,
+                TableEntryReference = "Viewer.Cutout.Label"
             };
             switchObjectButtonLocalized = new LocalizedString
             {
-                TableReference = "UIToolkitStringTableCollection",
-                TableEntryReference = "SwitchCutoutViewer"
+                TableReference = ProjectConstants.StringTableOperation,
+                TableEntryReference = "Viewer.SwitchCutout.Label"
             };
         }
     }

@@ -113,44 +113,44 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private readonly LocalizedString popupHeaderEnterVRLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRPopupHeader"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "EnterVR.Popup.Header"
         };
 
         private readonly LocalizedString popupDescriptionEnterVRLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRPopupDescription"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "EnterVR.Popup.Description"
         };
 
         private readonly LocalizedString popupLeftButtonTextEnterVRLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpLeftButtonText"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "EnterVR.Popup.CancelButton"
         };
 
         private readonly LocalizedString popupRightButtonTextEnterVRLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRPopUpRightButtonText"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "EnterVR.Popup.ConfirmButton"
         };
 
         private readonly LocalizedString popupCheckboxLabelEnterVRLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRCheckboxLabel"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "EnterVR.Checkbox.Label"
         };
 
         private readonly LocalizedString popupInfoTipEnterVRLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerEnterVRInfoTip"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "EnterVR.InfoTip.Text"
         };
-        
+
         private readonly LocalizedString popupCheckboxLabelContinueOnboardingLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerContinueOnboardingCheckboxLabel"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "ContinueOnboarding.Checkbox.Label"
         };
 
 #endregion
@@ -159,26 +159,26 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private readonly LocalizedString popupHeaderLogOutLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerLogOutPopupHeader"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "Logout.Popup.Header"
         };
 
         private readonly LocalizedString popupDescriptionLogOutLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerLogOutPopupDescription"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "Logout.Popup.Description"
         };
 
         private readonly LocalizedString popupLeftButtonTextLogOutLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerLogOutPopUpLeftButtonText"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "Logout.Popup.CancelButton"
         };
 
         private readonly LocalizedString popupRightButtonTextLogOutLocalized = new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuScreenManagerLogOutPopUpRightButtonText"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "Logout.Popup.ConfirmButton"
         };
 
 #endregion

@@ -14,7 +14,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
 {
     public class MainMenuSettingsView : IMainMenuView, ISettingsView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference = ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuSettingsViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Settings.View.Title" };
         public VisualElement RootElement { get; private set; }
 
         // ISettingsView events — fired to Presenter

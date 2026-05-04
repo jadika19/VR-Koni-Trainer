@@ -4,7 +4,7 @@
           editor-extension-mode="False">
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
-    
+
     <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="../SubViews/Details/UXML/MainMenuStatisticsSurgeryDetailsSubView.uxml" />
     <ui:Template name="MainMenuStatisticsOverviewSubView" src="../SubViews/Overview/UXML/MainMenuStatisticsOverviewSubView.uxml" />
     <ui:Template name="MainMenuStatisticsTrendSubView" src="../SubViews/Trend/UXML/MainMenuStatisticsTrendSubView.uxml" />
@@ -16,16 +16,16 @@
                 <ui:Tab label="Overview">
                     <Bindings>
                         <localize:LocalizedString property="label"
-                                                  table="UIToolkitStringTableCollection"
-                                                  entry="MainMenuStatisticsViewOverviewButtonLabelText"/>
+                                                  table="Statistics"
+                                                  entry="Statistics.Overview.Label"/>
                     </Bindings>
                     <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView" style="display:none" />
                 </ui:Tab>
                 <ui:Tab label="Trend">
                     <Bindings>
                         <localize:LocalizedString property="label"
-                                                  table="UIToolkitStringTableCollection"
-                                                  entry="MainMenuStatisticsViewTrendButtonLabelText"/>
+                                                  table="Statistics"
+                                                  entry="Statistics.Trend.Label"/>
                     </Bindings>
                     <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView" style="display:none" />
                 </ui:Tab>
@@ -35,8 +35,8 @@
             <ui:Label text="No operations have been performed yet." >
                 <Bindings>
                     <localize:LocalizedString property="text"
-                     table="UIToolkitStringTableCollection"
-                     entry="MainMenuStatisticsViewNoStatisticsLabelText"/>
+                     table="Statistics"
+                     entry="Statistics.Empty.Label"/>
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>

@@ -57,10 +57,10 @@ namespace VR_Koni
         public void AskToQuit(VisualElement rootElement)
         {
             Dialog dialog = new DialogBuilder()
-                            .WithHeader(L("MainMenuScreenLogOutPopupHeaderText", ProjectConstants.UiToolKitLocalizationTableName))
-                            .WithDescription(L("MainMenuScreenLogOutPopupDescriptionText", ProjectConstants.UiToolKitLocalizationTableName))
-                            .WithPrimaryButton(L("MainMenuScreenLogOutPopupRightButtonText", ProjectConstants.UiToolKitLocalizationTableName))
-                            .WithSecondaryButton(L("MainMenuScreenLogOutPopupLeftButtonText", ProjectConstants.UiToolKitLocalizationTableName))
+                            .WithHeader(L("Quit.Popup.Header", ProjectConstants.StringTableMainMenu))
+                            .WithDescription(L("Quit.Popup.Description", ProjectConstants.StringTableMainMenu))
+                            .WithPrimaryButton(L("Quit.Popup.ConfirmButton", ProjectConstants.StringTableMainMenu))
+                            .WithSecondaryButton(L("Quit.Popup.CancelButton", ProjectConstants.StringTableMainMenu))
                             .OnClose(confirmed =>
                             {
                                 if (confirmed)

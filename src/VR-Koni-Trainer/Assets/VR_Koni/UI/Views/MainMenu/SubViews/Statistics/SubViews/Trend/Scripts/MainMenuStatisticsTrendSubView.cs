@@ -5,6 +5,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.Core.UI;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Depth.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Deviation.Scripts;
@@ -27,9 +28,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
         
         private readonly string[] surgeryDropdownKeys = {
-            "MainMenuStatisticsViewOverviewSubViewShowAllSurgeries",
-            "MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries",
-            "MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries"
+            "Overview.Filter.All",
+            "Overview.Filter.Failed",
+            "Overview.Filter.Succeeded"
         };
         private readonly MainMenuStatisticsTrendOutcomeSubView outcomeSubView = new();
         private readonly MainMenuStatisticsDepthSubView depthSubView = new();
@@ -83,7 +84,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         //Loads the localization table and applies dropdown choices.
         private void SetupLocalizedDropdownChoicesFromTable()
         {
-            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync("UIToolkitStringTableCollection");
+            var tableOp = LocalizationSettings.StringDatabase.GetTableAsync(ProjectConstants.StringTableStatistics);
 
             if (tableOp.IsDone)
             {
@@ -96,7 +97,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
                     if (op.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
                         ApplyLocalizedChoices(op.Result);
                     else
-                        Debug.LogError("Error from loading the StringTable 'UIToolkitStringTableCollection'.");
+                        Debug.LogError("Error loading the StringTable 'Statistics'.");
                 };
             }
         }
@@ -235,10 +236,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
             List<Surgery> filtered = allSurgeries;
             string selected = surgeryTrendSelector?.value ?? "";
-            StringTable table = LocalizationSettings.StringDatabase.GetTable("UIToolkitStringTableCollection");
+            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
 
-            string failedKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowFailedSurgeries")?.GetLocalizedString() ?? "Failed";
-            string succeededKey = table.GetEntry("MainMenuStatisticsViewOverviewSubViewShowSucceededSurgeries")?.GetLocalizedString() ?? "Succeeded";
+            string failedKey = table.GetEntry("Overview.Filter.Failed")?.GetLocalizedString() ?? "Failed";
+            string succeededKey = table.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString() ?? "Succeeded";
 
             if (selected == failedKey)
             {
