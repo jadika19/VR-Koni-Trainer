@@ -1,35 +1,35 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" xmlns:localize="UnityEngine.Localization">
-    
+
     <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss"/>
-    
+
     <ui:Template name="MainMenuStatisticsSurgeryDetailsDetailsSubView" src="../SubViews/DetailsDetails/UXML/MainMenuStatisticsSurgeryDetailsDetailsSubView.uxml" />
     <ui:Template name="MainMenuStatisticsDepthSubView" src="../../Common/SubViews/Depth/UXML/MainMenuStatisticsDepthSubView.uxml" />
     <ui:Template name="MainMenuStatisticsVelocitySubView" src="../../Common/SubViews/Velocity/UXML/MainMenuStatisticsVelocitySubView.uxml" />
     <ui:Template name="MainMenuStatisticsDeviationSubView" src="../../Common/SubViews/Deviation/UXML/MainMenuStatisticsDeviationSubView.uxml" />
-    
+
     <ui:VisualElement name="Content" class="details-container">
         <ui:VisualElement class="statistics-subview-toggle-button-group-container">
             <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
                 <ui:Button text="Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDetailsButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDetailsButtonLabel"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Trend.Details.Label"/>
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDepthButton" class="button statistics-subview-toggle-button title">
-                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailDepthInfo" class="DepthInfo" table="UIToolkitStringTableCollection" tableentry="DepthGraphExplanation" hierarchydepth="4"/>
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailDepthInfo" class="DepthInfo" table="Statistics" tableentry="Graph.Depth.Explanation" hierarchydepth="4"/>
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsSubViewDepthButtonLabel"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Trend.Depth.Label"/>
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsVelocityButton" class="button statistics-subview-toggle-button title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewVelocityButtonLabelText"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Trend.Velocity.Label"/>
                     </Bindings>
                 </ui:Button>
                 <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDeviationButton" class="button statistics-subview-toggle-button title">
-                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailDeviationInfo" class="DeviationInfo" table="UIToolkitStringTableCollection" tableentry="MainDirectionExplanation" hierarchydepth="4"/>
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailDeviationInfo" class="DeviationInfo" table="Statistics" tableentry="Graph.Deviation.Explanation" hierarchydepth="4"/>
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsViewDeviationButtonLabelText"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Trend.Deviation.Label"/>
                     </Bindings>
                 </ui:Button>
             </ui:ToggleButtonGroup>

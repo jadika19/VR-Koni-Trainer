@@ -7,7 +7,7 @@
             <ui:VisualElement class="export-info">
                 <ui:Label text="Alle Statistiken exportieren" class="sub-title">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportTitleText"/>
+                        <localize:LocalizedString property="text" table="Export" entry="ExportTitle"/>
                     </Bindings>
                 </ui:Label>
                 <ui:VisualElement class="grid-container">
@@ -15,14 +15,14 @@
                         <ui:VisualElement class="col col-6">
                             <ui:Label text="Alle Statistiken auf den Desktop exportieren">
                                 <Bindings>
-                                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportDescriptionText"/>
+                                    <localize:LocalizedString property="text" table="Export" entry="ExportDescription"/>
                                 </Bindings>
                             </ui:Label>
                         </ui:VisualElement>
                         <ui:VisualElement class="col col-6">
                             <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue row-button">
                                 <Bindings>
-                                    <localize:LocalizedString property="text" table="UIToolkitStringTableCollection" entry="MainMenuAdminViewExportButtonLabelText"/>
+                                    <localize:LocalizedString property="text" table="Export" entry="ExportButtonLabel"/>
                                 </Bindings>
                             </ui:Button>
                         </ui:VisualElement>

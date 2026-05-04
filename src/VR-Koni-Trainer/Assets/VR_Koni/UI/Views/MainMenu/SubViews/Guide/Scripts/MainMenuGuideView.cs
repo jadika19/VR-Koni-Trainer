@@ -8,7 +8,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Guide.Scripts
 {
     public class MainMenuGuideView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuGuideViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Guide.View.Title" };
         
         public VisualElement RootElement { get; private set; }
 

@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: 2337606e9d64fcc4fbda742c53202d73
   m_SerializeEntries:
+  - m_GUID: 00fcc3804c5e0964d8151eef45a56207
+    m_Address: Statistics_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3b85b6b4a9c8c1743a3d61a20d8a35c3
     m_Address: Patients_en
     m_ReadOnly: 1
@@ -28,7 +34,7 @@ MonoBehaviour:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4a476ceacb8d56747af59dd655d9a4eb
-    m_Address: CanvasOverKoni_en
+    m_Address: Operation_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
@@ -36,6 +42,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ef9cbf3fe3591240aaf4f085fc78aa1
     m_Address: Common_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b15fc1d57aa0514f892f18e09750b83
+    m_Address: MainMenu_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

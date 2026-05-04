@@ -124,6 +124,83 @@ MonoBehaviour:
     m_Localized: Ready to upload
     m_Metadata:
       m_Items: []
+  - m_Id: 26139286314147840
+    m_Localized: Export all Statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26139631236931584
+    m_Localized: Upload Data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26139800728756224
+    m_Localized: Enter the URL of your Nextcloud public share folder. The file will
+      be uploaded to this share.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26140385729306624
+    m_Localized: Export all the statistics to the desktop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26140628109746176
+    m_Localized: Export
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26141248027877376
+    m_Localized: Select Provider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26141583991627776
+    m_Localized: Database can be uploaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26141840305545216
+    m_Localized: Upload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26142240505061376
+    m_Localized: Share URL *
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26142675248865280
+    m_Localized: Nextcloud Public Share
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26142997929254912
+    m_Localized: URL is required
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26143361684463616
+    m_Localized: Invalid URL format
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26143673652600832
+    m_Localized: URL must begin with HTTP or HTTPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26143870709391360
+    m_Localized: URL is valid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26144063899033600
+    m_Localized: File uploaded successfully
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26144281801515008
+    m_Localized: Upload failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26144487494377472
+    m_Localized: Upload error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26144654402510848
+    m_Localized: Provider is not ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26144901480570880
+    m_Localized: Zip file does not exist
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

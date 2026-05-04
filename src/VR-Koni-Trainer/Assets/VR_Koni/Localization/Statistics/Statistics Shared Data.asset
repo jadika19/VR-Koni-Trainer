@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Statistics Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Statistics
+  m_TableCollectionNameGuidString: 6c687f49b5aae2e44afbb4979f3c7d3c
+  m_Entries:
+  - m_Id: 29164819177472
+    m_Key: Statistics.View.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29498018881536
+    m_Key: Statistics.Empty.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29684204036096
+    m_Key: Statistics.Overview.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29769260326912
+    m_Key: Statistics.Trend.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29829251457024
+    m_Key: Trend.Outcome.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29952870178816
+    m_Key: Trend.Depth.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30016057368576
+    m_Key: Trend.Velocity.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30085473099776
+    m_Key: Trend.Deviation.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30172978864128
+    m_Key: Trend.Details.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30241920638976
+    m_Key: Overview.Date.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355963764736
+    m_Key: Overview.Time.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30429137592320
+    m_Key: Overview.MaxDepth.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30576269582336
+    m_Key: Overview.Success.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30629453357056
+    m_Key: Overview.Disclaimer.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31024695205888
+    m_Key: Overview.Filter.All
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31113064996864
+    m_Key: Overview.Filter.Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31213585686528
+    m_Key: Overview.Filter.Succeeded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31317600231424
+    m_Key: Details.LLETZScore.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31442263334912
+    m_Key: Details.MaxDepth.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31542645612544
+    m_Key: Details.Contact.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31601424588800
+    m_Key: Details.Volume.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31648946053120
+    m_Key: Details.FailureReason.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31710103199744
+    m_Key: Graph.Depth.XAxis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31767468695552
+    m_Key: Graph.Depth.YAxis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31828265132032
+    m_Key: Graph.Deviation.XAxis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31880857509888
+    m_Key: Graph.Deviation.YAxis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31923928817664
+    m_Key: Graph.Velocity.XAxis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31972284948480
+    m_Key: Graph.Velocity.YAxis.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31994011443200
+    m_Key: Graph.Outcome.PieChart.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32050244476928
+    m_Key: Graph.LLETZScore.PieChart.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32090266525696
+    m_Key: Graph.Depth.Explanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32296584339456
+    m_Key: Graph.LLETZScore.Explanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32519217995776
+    m_Key: Graph.Deviation.Explanation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32680317018112
+    m_Key: Trend.Outcome.Legend.Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32755067904000
+    m_Key: Trend.Outcome.Legend.Failure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32790929203200
+    m_Key: Trend.Outcome.Legend.LLETZGreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32828451446784
+    m_Key: Trend.Outcome.Legend.LLETZYellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32864132390912
+    m_Key: Trend.Outcome.Legend.LLETZRed
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1314441994318643284
+  references:
+    version: 2
+    RefIds:
+    - rid: 1314441994318643284
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1777632131726

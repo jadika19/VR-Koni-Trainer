@@ -35,7 +35,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
     /// </summary>
     public class MainMenuAdminView : IMainMenuView
     {
-        public LocalizedString ViewName => L("MainMenuSettingsViewName", ProjectConstants.UiToolKitLocalizationTableName);
+        public LocalizedString ViewName => L("Admin.View.Title", ProjectConstants.StringTableMainMenu);
         public VisualElement RootElement { get; private set; }
 
         // ─── Injected dependencies ──────────────────────────────────────

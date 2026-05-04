@@ -25,8 +25,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts
     {
         public LocalizedString ViewName => new()
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuTutorialViewName"
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "Tutorials.View.Title"
         };
 
         public VisualElement RootElement { get; private set; }
@@ -127,7 +127,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts
 
         private void SetupLocalization()
         {
-            string table = ProjectConstants.UiToolKitLocalizationTableName;
+            TableReference table = ProjectConstants.StringTableMainMenu;
 
             VrDeviceType effectiveType =
                 currentDeviceType == VrDeviceType.Unknown
@@ -136,47 +136,47 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts
 
             string prefix = effectiveType switch
             {
-                VrDeviceType.ValveIndex   => "MainMenuTutorialValveIndex",
-                VrDeviceType.MetaQuest    => "MainMenuTutorialMetaQuest",
-                VrDeviceType.MetaQuestPro => "MainMenuTutorialMetaQuest",
-                VrDeviceType.Oculus       => "MainMenuTutorialOculus",
-                VrDeviceType.Vive         => "MainMenuTutorialVive",
-                _                         => "MainMenuTutorialGeneric"
+                VrDeviceType.ValveIndex   => "Tutorial.ValveIndex.",
+                VrDeviceType.MetaQuest    => "Tutorial.MetaQuest.",
+                VrDeviceType.MetaQuestPro => "Tutorial.MetaQuest.",
+                VrDeviceType.Oculus       => "Tutorial.Oculus.",
+                VrDeviceType.Vive         => "Tutorial.Vive.",
+                _                         => "Tutorial.Generic."
             };
 
             mainTitleLocalized   = TryCreateLocalizedString(table, $"{prefix}MainTitle");
             descriptionLocalized = TryCreateLocalizedString(table, $"{prefix}Description");
 
-            titleLocalized        = TryCreateLocalizedString(table, $"{prefix}Title");
-            introLocalized        = TryCreateLocalizedString(table, $"{prefix}IntroText");
-            hardwareTextLocalized = TryCreateLocalizedString(table, $"{prefix}HardwareText");
-            fitTitleLocalized     = TryCreateLocalizedString(table, $"{prefix}FitTitle");
-            furtherTitleLocalized = TryCreateLocalizedString(table, $"{prefix}FurtherTitle");
-            furtherTextLocalized  = TryCreateLocalizedString(table, $"{prefix}FurtherText");
+            titleLocalized        = TryCreateLocalizedString(table, $"{prefix}HeadsetTitle");
+            introLocalized        = TryCreateLocalizedString(table, $"{prefix}Intro.Text");
+            hardwareTextLocalized = TryCreateLocalizedString(table, $"{prefix}Hardware.Text");
+            fitTitleLocalized     = TryCreateLocalizedString(table, $"{prefix}Fit.Title");
+            furtherTitleLocalized = TryCreateLocalizedString(table, $"{prefix}Further.Title");
+            furtherTextLocalized  = TryCreateLocalizedString(table, $"{prefix}Further.Text");
 
-            setupLinkTextLocalized    = TryCreateLocalizedString(table, $"{prefix}LinkSetupText");
-            setupLinkUrlLocalized     = TryCreateLocalizedString(table, $"{prefix}LinkSetupUrl");
+            setupLinkTextLocalized    = TryCreateLocalizedString(table, $"{prefix}LinkSetup.Text");
+            setupLinkUrlLocalized     = TryCreateLocalizedString(table, $"{prefix}LinkSetup.Url");
 
-            hardwareLinkTextLocalized = TryCreateLocalizedString(table, $"{prefix}LinkHardwareText");
-            hardwareLinkUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}LinkHardwareUrl");
+            hardwareLinkTextLocalized = TryCreateLocalizedString(table, $"{prefix}LinkHardware.Text");
+            hardwareLinkUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}LinkHardware.Url");
 
-            labLinkTextLocalized  = TryCreateLocalizedString(table, $"{prefix}LinkLabText");
-            labLinkUrlLocalized   = TryCreateLocalizedString(table, $"{prefix}LinkLabUrl");
+            labLinkTextLocalized  = TryCreateLocalizedString(table, $"{prefix}LinkLab.Text");
+            labLinkUrlLocalized   = TryCreateLocalizedString(table, $"{prefix}LinkLab.Url");
 
-            labLink2TextLocalized = TryCreateLocalizedString(table, $"{prefix}LinkLab2Text");
-            labLink2UrlLocalized  = TryCreateLocalizedString(table, $"{prefix}LinkLab2Url");
+            labLink2TextLocalized = TryCreateLocalizedString(table, $"{prefix}LinkLab2.Text");
+            labLink2UrlLocalized  = TryCreateLocalizedString(table, $"{prefix}LinkLab2.Url");
 
-            halfLifeTextLocalized = TryCreateLocalizedString(table, $"{prefix}HalfLifeText");
-            halfLifeUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}HalfLifeURL");
+            halfLifeTextLocalized = TryCreateLocalizedString(table, $"{prefix}HalfLife.Text");
+            halfLifeUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}HalfLife.Url");
 
-            communityTextLocalized = TryCreateLocalizedString(table, $"{prefix}CommunityText");
-            communityUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}CommunityURL");
+            communityTextLocalized = TryCreateLocalizedString(table, $"{prefix}Community.Text");
+            communityUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}Community.Url");
 
-            fitGuideTextLocalized = TryCreateLocalizedString(table, $"{prefix}FitGuideText");
-            fitGuideUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}FitGuideUrl");
+            fitGuideTextLocalized = TryCreateLocalizedString(table, $"{prefix}FitGuide.Text");
+            fitGuideUrlLocalized  = TryCreateLocalizedString(table, $"{prefix}FitGuide.Url");
         }
 
-        private LocalizedString TryCreateLocalizedString(string table, string key)
+        private LocalizedString TryCreateLocalizedString(TableReference table, string key)
         {
             StringTable stringTable = LocalizationSettings.StringDatabase.GetTable(table);
             return stringTable?.GetEntry(key) != null ? new LocalizedString(table, key) : null;

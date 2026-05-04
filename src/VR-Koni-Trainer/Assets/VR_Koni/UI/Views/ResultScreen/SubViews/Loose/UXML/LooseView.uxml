@@ -3,13 +3,13 @@
     <ui:VisualElement name="LooseView" class="loose-view">
         <ui:Label text="Failure during surgery" class="title failure-title color-danger">
             <Bindings>
-                <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="FailureDuringSurgery" />
+                <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="FailureDuringSurgery" />
             </Bindings>
         </ui:Label>
         <ui:VisualElement name="FailureReason" class="failure-reason">
             <ui:Label name="DescriptionOfMistakeLabel" text="Description of Mistake">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="CanvasOverKoni" entry="FailureDescription" />
+                    <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="FailureDescription" />
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>

@@ -21,8 +21,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-de
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1dcb812b1a21a324081b4575ef1ae2e2
+    m_Address: MainMenu_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 23d4cdcffd46efb4194f1792e42e04c6
     m_Address: UIAboutStringTable_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31a4e8e3953463a4e983c9c470bfa237
+    m_Address: Statistics_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
@@ -34,7 +46,7 @@ MonoBehaviour:
     - Locale-de
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 59a95532a872e5e49b4a5346480d3011
-    m_Address: CanvasOverKoni_de
+    m_Address: Operation_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de

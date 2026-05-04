@@ -18,8 +18,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
     {
         public LocalizedString ViewName => new LocalizedString
         {
-            TableReference = ProjectConstants.UiToolKitLocalizationTableName,
-            TableEntryReference = "MainMenuStatisticsViewName"
+            TableReference = ProjectConstants.StringTableStatistics,
+            TableEntryReference = "Statistics.View.Title"
         };
 
         public VisualElement RootElement { get; private set; }

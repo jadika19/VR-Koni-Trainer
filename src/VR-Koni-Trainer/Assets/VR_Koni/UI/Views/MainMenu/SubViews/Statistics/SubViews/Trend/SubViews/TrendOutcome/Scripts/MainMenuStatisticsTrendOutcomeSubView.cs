@@ -6,6 +6,7 @@ using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.Domain;
+using VR_Koni.Core;
 using VR_Koni.UI.Base;
 using PieChart = VR_Koni.UI.Common.Scripts.Components.Charts.PieChart;
 
@@ -14,15 +15,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.SubViews.
 {
     public class MainMenuStatisticsTrendOutcomeSubView : IUIView
     {
-        private const string LocalizationTableName = "UIToolkitStringTableCollection";
-
         private static class LegendLocalizationKeys
         {
-            public const string Success = "MainMenuStatisticsTrendOutcomeLegendSuccess";
-            public const string Failure = "MainMenuStatisticsTrendOutcomeLegendFailure";
-            public const string LletzGreen = "MainMenuStatisticsTrendOutcomeLegendLletzGreen";
-            public const string LletzYellow = "MainMenuStatisticsTrendOutcomeLegendLletzYellow";
-            public const string LletzRed = "MainMenuStatisticsTrendOutcomeLegendLletzRed";
+            public const string Success = "Trend.Outcome.Legend.Success";
+            public const string Failure = "Trend.Outcome.Legend.Failure";
+            public const string LletzGreen = "Trend.Outcome.Legend.LLETZGreen";
+            public const string LletzYellow = "Trend.Outcome.Legend.LLETZYellow";
+            public const string LletzRed = "Trend.Outcome.Legend.LLETZRed";
         }
 
         private PieChart winLossPieChart;
@@ -61,7 +60,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.SubViews.
         private string BuildLegendLabel(string localizationKey, int count)
         {
             string localizedLabel =
-                LocalizationSettings.StringDatabase.GetLocalizedString(LocalizationTableName, localizationKey);
+                LocalizationSettings.StringDatabase.GetLocalizedString(ProjectConstants.StringTableStatistics, localizationKey);
             if (string.IsNullOrEmpty(localizedLabel))
             {
                 localizedLabel = localizationKey;

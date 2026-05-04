@@ -8,7 +8,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts
 {
     public class MainMenuHomeView : IMainMenuView
     {
-        public LocalizedString ViewName => new LocalizedString { TableReference =  ProjectConstants.UiToolKitLocalizationTableName, TableEntryReference = "MainMenuHomeViewName" };
+        public LocalizedString ViewName => new LocalizedString { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Home.View.Title" };
         public VisualElement RootElement { get; private set; }
 
         public void SetupVisualElements(VisualElement rootElement) => RootElement = rootElement;
