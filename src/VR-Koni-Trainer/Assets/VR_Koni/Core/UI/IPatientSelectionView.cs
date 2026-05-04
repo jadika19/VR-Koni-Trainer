@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using VR_Koni.Core;
 
 namespace VR_Koni.Core.UI
 {

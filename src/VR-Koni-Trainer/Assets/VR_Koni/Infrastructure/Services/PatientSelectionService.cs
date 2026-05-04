@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using PatientSettingsRecord = VR_Koni.Core.Repositories.PatientSettings;
 
