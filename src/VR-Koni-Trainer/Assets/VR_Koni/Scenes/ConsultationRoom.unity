@@ -184,17 +184,17 @@ PrefabInstance:
     - target: {fileID: 1348008374514349822, guid: 99511f90235c7714c89361cdc3c36cf0,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.00000340598
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1348008374514349822, guid: 99511f90235c7714c89361cdc3c36cf0,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.4285717
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1348008374514349822, guid: 99511f90235c7714c89361cdc3c36cf0,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -34.68572
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1348008374514349822, guid: 99511f90235c7714c89361cdc3c36cf0,
         type: 3}
@@ -424,18 +424,33 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
         type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
+        type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.00000340598
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.4285717
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -34.68572
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5829672096074770702, guid: d6715efaec0bfd24b887636c2aa9e80b,
         type: 3}
