@@ -11,8 +11,8 @@ namespace VR_Koni.Domain
         public int MagnifierZoom { get; set; }
         public double PreferredVolume { get; set; } = 1.0;
         public string PreferredLanguage { get; set; } = "en";
-        public bool IsLeftHanded { get; set; } = false;
-        public bool MirrorMovementControls { get; set; } = false;
+        public bool IsLeftHanded { get; set; }
+        public bool MirrorMovementControls { get; set; }
         /// <summary>
         /// Persisted onboarding state. Interpret through IOnboardingFlowService;
         /// kept as int for compatibility with existing hospital installations.

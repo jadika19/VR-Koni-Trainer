@@ -33,9 +33,6 @@ namespace VR_Koni.Domain
         private const int    THOUSAND          = 1000;
         private const float  VELOCITY_SMOOTHING = 0.4f;
         private const float  DIRECTION_EPSILON = 1e-5f;
-        private const string FLOAT_FORMAT      = "F7";
-        private const string MAX_DEPTH_FORMAT  = "F1";
-        private const string TIMESTAMP_FORMAT  = "dd.MM.yyyy HH:mm:ss";
 
         private readonly Queue<float> velocityWindow = new();
         private float lastVelocity;
@@ -132,9 +129,6 @@ namespace VR_Koni.Domain
         }
         // --- public helpers ---
 
-        /// <summary>True when the surgery had no failure criteria.</summary>
-        public bool IsSuccess => loseCriteria.Count == 0;
-
         /// <summary>
         /// Returns raw failure criterion enum names joined by "; ".
         /// Localization is handled by presenters via FailureChecker.GetLoseCriteriaAsString().
@@ -142,14 +136,12 @@ namespace VR_Koni.Domain
         /// </summary>
         public string GetFailureReasons()
         {
-            if (loseCriteria.Count == 0) return "";
-            return string.Join("; ", loseCriteria.Select(c => c.ToString()));
+            return loseCriteria.Count == 0 ? "" : string.Join("; ", loseCriteria.Select(c => c.ToString()));
         }
 
         public static List<LoseCriteria> ParseLoseCriteria(string input)
         {
-            if (string.IsNullOrWhiteSpace(input)) return new List<LoseCriteria>();
-            return input.Split(',').Select(s => (LoseCriteria)int.Parse(s)).ToList();
+            return string.IsNullOrWhiteSpace(input) ? new List<LoseCriteria>() : input.Split(',').Select(s => (LoseCriteria)int.Parse(s)).ToList();
         }
 
         public List<Tuple<float, float>> GetDepthData()
@@ -182,23 +174,19 @@ namespace VR_Koni.Domain
 
         public static List<SurgeryFrame> ParseSurgeryFrame(string input)
         {
-            List<SurgeryFrame> list = new List<SurgeryFrame>();
-            foreach (string entry in input.Split(';'))
-            {
-                string t = entry.Trim().Trim('<', '>');
-                if (string.IsNullOrEmpty(t)) continue;
-                List<string> p = SplitTopLevel(t);
-                list.Add(new SurgeryFrame()
-                {
-                    Timestamp               = float.Parse(p[0], CultureInfo.InvariantCulture),
-                    Position                = ParseVector3(p[1]),
-                    Rotation                = ParseQuaternion(p[2]),
-                    Depth                   = float.Parse(p[3], CultureInfo.InvariantCulture),
-                    MainDirectionCoordinate = float.Parse(p[4], CultureInfo.InvariantCulture),
-                    Velocity                = float.Parse(p[5], CultureInfo.InvariantCulture)
-                });
-            }
-            return list;
+            return (from entry in input.Split(';')
+                    select entry.Trim().Trim('<', '>') into t
+                    where !string.IsNullOrEmpty(t)
+                    select SplitTopLevel(t) into p
+                    select new SurgeryFrame
+                    {
+                        Timestamp = float.Parse(p[0], CultureInfo.InvariantCulture),
+                        Position = ParseVector3(p[1]),
+                        Rotation = ParseQuaternion(p[2]),
+                        Depth = float.Parse(p[3], CultureInfo.InvariantCulture),
+                        MainDirectionCoordinate = float.Parse(p[4], CultureInfo.InvariantCulture),
+                        Velocity = float.Parse(p[5], CultureInfo.InvariantCulture)
+                    }).ToList();
         }
 
         public static Vector3 ParseVector3(string s)
@@ -222,19 +210,25 @@ namespace VR_Koni.Domain
 
         private static List<string> SplitTopLevel(string s)
         {
-            List<string> result = new List<string>();
+            List<string> result = new();
             int depth = 0, start = 0;
             for (int i = 0; i < s.Length; i++)
             {
-                if      (s[i] == '(') depth++;
-                else if (s[i] == ')') depth--;
-                else if (s[i] == ',' && depth == 0)
+                switch (s[i])
                 {
-                    result.Add(s.Substring(start, i - start));
-                    start = i + 1;
+                    case '(':
+                        depth++;
+                        break;
+                    case ')':
+                        depth--;
+                        break;
+                    case ',' when depth == 0:
+                        result.Add(s.Substring(start, i - start));
+                        start = i + 1;
+                        break;
                 }
             }
-            result.Add(s.Substring(start));
+            result.Add(s[start..]);
             return result;
         }
 
