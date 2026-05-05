@@ -43,6 +43,26 @@ MonoBehaviour:
     m_Localized: Ramipril 5 mg 1-0-0
     m_Metadata:
       m_Items: []
+  - m_Id: 728216928256
+    m_Localized: "G2P2, zwei spontane vaginale Geburten. Keine relevanten internistischen
+      Vorerkrankungen. Keine Voroperationen. Nichtraucherin. Keine bekannten Allergien.\n\nZytologisch
+      PAP IVb. HPV-Test positiv f\xFCr HPV 18. In der Kolposkopie suspekter Befund
+      mit atypischen Gef\xE4\xDFstrukturen. Die gezielte Zervixbiopsie ergab eine
+      hochgradige zervikale intraepitheliale Neoplasie (CIN III).\n\nIndikation zur
+      Konisation bei hochgradiger Dysplasie mit dem Ziel des sicheren Ausschlusses
+      eines invasiven Karzinoms."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 781895630848
+    m_Localized: "Arterielle Hypertonie, medikament\xF6s gut eingestellt. Raucherin
+      (ca. 15 Packungsjahre). G3P3, drei vaginale Geburten. Keine bekannten Allergien.
+      Keine gyn\xE4kologischen Voroperationen.\n\nZytologisch PAP III D2 bei persistierendem
+      Hochrisiko-HPV (nicht 16/18). Kolposkopisch eingeschr\xE4nkte Beurteilbarkeit
+      der Transformationszone (TZ Typ 3). Die histologische Abkl\xE4rung mittels
+      Biopsie zeigte eine CIN II.\n\nIndikation zur Konisation bei persistierender
+      Dysplasie und unzureichender kolposkopischer Beurteilbarkeit."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

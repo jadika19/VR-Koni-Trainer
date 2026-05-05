@@ -16,7 +16,7 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: 107bdf5ba0a8f6d4bac1603a9f61a473
   m_Entries:
   - m_Id: 197478088704
-    m_Key: Emilia_Medicaltion
+    m_Key: Emilia_MedicalHistory
     m_Metadata:
       m_Items: []
   - m_Id: 468799225856
@@ -24,9 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 728216928256
-    m_Key: 'Laura_Medication
-
-'
+    m_Key: Laura_MedicalHistory
     m_Metadata:
       m_Items: []
   - m_Id: 781895630848
