@@ -492,6 +492,7 @@ Generally, you should first try to minimize the warnings issued by Rider.
 - Every C# file must declare a namespace
 - Remove all unused `using` directives
 - Remove all unused variables, fields, and parameters
+- Remove duplicate classes
 - Do not explicitly declare `public` on interface members as they are public by default
 - Configure .asmdef to use GUIDs instead of Names
 
