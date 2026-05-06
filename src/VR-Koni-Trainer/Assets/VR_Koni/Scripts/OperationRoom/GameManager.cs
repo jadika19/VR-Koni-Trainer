@@ -181,6 +181,11 @@ namespace VR_Koni
             float slingOnTime = activeSling != null ? (float)activeSling.GetSlingOnTime() : 0f;
             float contactTime = activeSling != null ? (float)activeSling.GetContactTime() : 0f;
 
+            int patientId = patientService.SelectedPatient?.ID ?? -1;
+            (int dbMin, int dbMax) = patientService.GetCutSettings(patientId);
+            int idealDepthMin = dbMin != 0 ? dbMin : patientService.SelectedPatient?.IdealCuttingDepth.x ?? 8;
+            int idealDepthMax = dbMax != 0 ? dbMax : patientService.SelectedPatient?.IdealCuttingDepth.y ?? 10;
+
             Surgery surgery = new Surgery(
                 recording ?? new List<SurgeryFrame>(),
                 volume,
@@ -188,9 +193,9 @@ namespace VR_Koni
                 contactTime,
                 loseCriteria,
                 username,
-                patientService.SelectedPatient?.ID ?? -1,
-                8,  // TODO Phase 1: idealDepthMin from PatientSettings
-                10,  // TODO Phase 1: idealDepthMax from PatientSettings
+                patientId,
+                idealDepthMin,
+                idealDepthMax,
                 koniPosition,
                 koniRotation
             );
