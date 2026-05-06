@@ -22,7 +22,17 @@ namespace VR_Koni.Features.Export
             FileBrowser.SetFilters(false, new FileBrowser.Filter("SQLite Files", ".sqlite"));
 
             TaskCompletionSource<string> tcs = new();
-            FileBrowser.ShowLoadDialog(onSuccess: paths => { tcs.TrySetResult(paths.Length > 0 ? paths[0] : null); }, //return only the first file since we don't support multi load here
+            FileBrowser.ShowLoadDialog(onSuccess: (paths) =>
+                                       {
+                                           if (paths.Length > 0)
+                                           {
+                                               tcs.TrySetResult(paths[0]); //return only the first file since we don't support multi load here
+                                           }
+                                           else
+                                           {
+                                               tcs.TrySetResult(null);
+                                           }
+                                       },                                       
                                        onCancel: () => tcs.TrySetResult(null),
                                        pickMode: FileBrowser.PickMode.Files,
                                        allowMultiSelection: false, //correlates to the comment above
@@ -42,7 +52,13 @@ namespace VR_Koni.Features.Export
         public static async Task<string> OpenSaveFolderDialogAsync() {
             TaskCompletionSource<string> tcs = new();
             FileBrowser.ShowSaveDialog(
-                onSuccess: paths => { tcs.TrySetResult(!string.IsNullOrEmpty(paths?[0]) ? paths[0] : null); },
+            onSuccess: (paths) => {
+                    if (!string.IsNullOrEmpty(paths?[0])) {
+                        tcs.TrySetResult(paths?[0]);
+                    } else {
+                        tcs.TrySetResult(null);
+                    }
+                },                
                 onCancel: () => tcs.TrySetResult(""),
                 pickMode: FileBrowser.PickMode.Folders,
                 allowMultiSelection: false,
