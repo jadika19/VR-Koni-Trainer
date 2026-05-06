@@ -4,7 +4,7 @@ namespace VR_Koni.Core.UI
 {
     public interface IStatisticsLineChartSubView
     {
-        public void DisplaySelectedSurgery(Surgery surgery);
-        public void DisplaySelectedSurgeries(Surgery[] surgeries);
+        void DisplaySelectedSurgery(Surgery surgery);
+        void DisplaySelectedSurgeries(Surgery[] surgeries);
     }
 }

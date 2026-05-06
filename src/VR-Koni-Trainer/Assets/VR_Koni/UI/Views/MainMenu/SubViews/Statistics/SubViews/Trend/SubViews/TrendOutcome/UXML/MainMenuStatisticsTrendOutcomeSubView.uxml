@@ -1,18 +1,18 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-         
+
     <ui:VisualElement name="PieChartContainer">
         <ui:VisualElement class="trend-outcome__chart-wrapper trend-outcome__chart-wrapper--winloss">
             <VR_Koni.UI.Common.Scripts.Components.Charts.PieChart name="WinLossPieChart">
                 <Bindings>
-                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleWinLoss" />
+                    <localize:LocalizedString property="Title" table="Statistics" entry="Graph.Outcome.PieChart.Title" />
                 </Bindings>
             </VR_Koni.UI.Common.Scripts.Components.Charts.PieChart>
         </ui:VisualElement>
-            
+
         <ui:VisualElement class="trend-outcome__chart-wrapper trend-outcome__chart-wrapper--lletz">
             <VR_Koni.UI.Common.Scripts.Components.Charts.PieChart name="LLETZScorePieChart">
                 <Bindings>
-                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection" entry="MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ" />
+                    <localize:LocalizedString property="Title" table="Statistics" entry="Graph.LLETZScore.PieChart.Title" />
                 </Bindings>
             </VR_Koni.UI.Common.Scripts.Components.Charts.PieChart>
         </ui:VisualElement>

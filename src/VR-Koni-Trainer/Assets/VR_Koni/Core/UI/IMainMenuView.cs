@@ -5,6 +5,6 @@ namespace VR_Koni.Core.UI
 {
     public interface IMainMenuView : IUIView
     {
-        public LocalizedString ViewName { get; }
+        LocalizedString ViewName { get; }
     }
 }

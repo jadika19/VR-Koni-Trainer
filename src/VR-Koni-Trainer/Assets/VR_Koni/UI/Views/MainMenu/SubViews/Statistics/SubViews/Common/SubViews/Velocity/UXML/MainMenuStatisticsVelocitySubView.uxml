@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-        
+
     <ui:VisualElement name="ContentContainer">
         <VR_Koni.UI.Common.Scripts.Components.Charts.LineChart name="VelocitySubViewChart">
             <Bindings>
-                <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection"
-                                        entry="MainMenuStatisticsGraphsSubViewVelocityGraphXAxisLabel"/>
-                <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection"
-                                       entry="MainMenuStatisticsGraphsSubViewVelocityGraphYAxisLabel"/>
+                <localize:LocalizedString property="XAxisLabel" table="Statistics"
+                                        entry="Graph.Velocity.XAxis.Label"/>
+                <localize:LocalizedString property="YAxisLabel" table="Statistics"
+                                       entry="Graph.Velocity.YAxis.Label"/>
             </Bindings>
          </VR_Koni.UI.Common.Scripts.Components.Charts.LineChart>
     </ui:VisualElement>

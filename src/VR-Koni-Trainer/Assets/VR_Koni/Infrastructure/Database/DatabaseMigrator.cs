@@ -18,8 +18,9 @@ namespace VR_Koni.Infrastructure.Database
         ///   2 → surgery.koni_transform column
         ///   3 → user_preferences.nextcloud_url column
         ///   4 → patient_settings table
+        ///   5 → remove tutorial_progress from user table
         /// </summary>
-        public const int TargetDbVersion = 4;
+        public const int TargetDbVersion = 5;
 
         private readonly DatabaseConnection db;
 
@@ -166,6 +167,37 @@ namespace VR_Koni.Infrastructure.Database
                                 ideal_cut_depth_min   INTEGER NOT NULL DEFAULT 0,
                                 ideal_cut_depth_max   INTEGER NOT NULL DEFAULT 0
                             );";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                case 5:
+                    // V4 → V5: remove tutorial_progress from user table.
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = "PRAGMA foreign_keys = OFF;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            CREATE TABLE user_new (
+                                username            VARCHAR(256)    PRIMARY KEY,
+                                password            VARCHAR(256)    NOT NULL,
+                                privilege           INTEGER         DEFAULT 0
+                            );";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = @"
+                            INSERT INTO user_new (username, password, privilege)
+                                SELECT username, password, privilege FROM user;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = "DROP TABLE user;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = "ALTER TABLE user_new RENAME TO user;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = "PRAGMA foreign_keys = ON;";
                         cmd.ExecuteNonQuery();
                     }
                     break;

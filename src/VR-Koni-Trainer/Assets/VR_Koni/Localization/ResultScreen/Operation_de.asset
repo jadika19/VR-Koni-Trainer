@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
-  m_Name: ResultScreen_de
+  m_Name: Operation_de
   m_EditorClassIdentifier: 
   m_LocaleId:
     m_Code: de
@@ -180,6 +180,55 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 222482375822209024
     m_Localized: 'LLETZ-Score:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577468993429504
+    m_Localized: "OP Pr\xE4parat wechseln"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577375615639552
+    m_Localized: "3D Ansicht des OP Pr\xE4parats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577507862044672
+    m_Localized: Die Operation hat zu lange gedauert.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577539310936064
+    m_Localized: Der Schnitt war zu tief.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577614179262464
+    m_Localized: Der Handgriff der Schlinge hatte Kontakt mit dem Muttermund.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577658500472832
+    m_Localized: Die Schlinge wurde innerhalb des Muttermundes eingeschaltet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577725680640000
+    m_Localized: Die Schlinge wurde innerhalb des Muttermundes ausgeschaltet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577854710013952
+    m_Localized: "Die Schlinge wurde fallengelassen, w\xE4hrend sie eingeschaltet
+      war."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577765492973568
+    m_Localized: Die Schlinge wurde innerhalb des Muttermundes fallengelassen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577805418553344
+    m_Localized: Der aktive Schlingendraht hatte Kontakt mit der Vagina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577899345797120
+    m_Localized: "Der Schlingendraht hat ein falsches Objekt ber\xFChrt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577937346191360
+    m_Localized: Der aktive Schlingendraht hatte Kontakt mit dem Spekulum.
     m_Metadata:
       m_Items: []
   references:

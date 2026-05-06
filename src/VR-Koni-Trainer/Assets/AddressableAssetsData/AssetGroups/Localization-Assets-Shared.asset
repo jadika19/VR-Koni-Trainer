@@ -30,8 +30,18 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c687f49b5aae2e44afbb4979f3c7d3c
+    m_Address: Assets/VR_Koni/Localization/Statistics/Statistics Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 80cc38b1956b3464e9072af58520221b
     m_Address: Assets/VR_Koni/Localization/Common/Common Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 858a80434da23834a916927b6a067f52
+    m_Address: Assets/VR_Koni/Localization/MainMenu/MainMenu Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

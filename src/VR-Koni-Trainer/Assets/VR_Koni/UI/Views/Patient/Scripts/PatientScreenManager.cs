@@ -60,52 +60,52 @@ namespace VR_Koni.UI.Views.Patient.Scripts
 
         private void InitializeLocalization()
         {
-            string table = "UIToolkitStringTableCollection";
+            var table = ProjectConstants.StringTableMainMenu;
 
             ageLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabAgeLabel"
+                TableEntryReference = "Admin.PatientSelection.Age.Label"
             };
             childWishLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabChildWishLabel"
+                TableEntryReference = "Admin.PatientSelection.ChildWish.Label"
             };
             yesLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabYesValue"
+                TableEntryReference = "Admin.PatientSelection.Yes.Value"
             };
             noLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabNoValue"
+                TableEntryReference = "Admin.PatientSelection.No.Value"
             };
             medicalHistoryLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMedicalHistoryTitle"
+                TableEntryReference = "Admin.PatientSelection.MedicalHistory.Title"
             };
             medicationLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMedicationTitle"
+                TableEntryReference = "Admin.PatientSelection.Medication.Title"
             };
             minCutLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMinCutLabel"
+                TableEntryReference = "Admin.PatientSelection.MinCut.Label"
             };
             maxCutLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabMaxCutLabel"
+                TableEntryReference = "Admin.PatientSelection.MaxCut.Label"
             };
             diagnosisLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "MainMenuAdminSubViewPatientSelectionTabDiagnosisLabel"
+                TableEntryReference = "Admin.PatientSelection.Diagnosis.Label"
             };
         }
 

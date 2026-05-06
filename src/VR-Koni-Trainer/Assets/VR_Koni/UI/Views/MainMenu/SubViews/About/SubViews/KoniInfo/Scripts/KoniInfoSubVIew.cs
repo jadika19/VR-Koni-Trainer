@@ -1,5 +1,6 @@
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
+using VR_Koni.Core;
 using VR_Koni.Domain;
 using UnityEngine;
 using VR_Koni.Infrastructure;
@@ -10,7 +11,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
 {
     public class KoniInfoSubView: IUIView
     {
-        private const string TABLE = "UIAboutStringTable";
         public VisualElement RootElement { get; set; }
         private Label appVersionLabel;
         private Label dbVersionLabel;
@@ -18,16 +18,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
         private Label localImagePathLabel;
 
         private readonly LocalizedString _appVersion =
-            new LocalizedString(TABLE, "AppVersion");
+            new LocalizedString(ProjectConstants.StringTableAbout, "AppVersion");
 
         private readonly LocalizedString _dbVersion =
-            new LocalizedString(TABLE, "AppDatabaseVersion");
+            new LocalizedString(ProjectConstants.StringTableAbout, "AppDatabaseVersion");
 
         private readonly LocalizedString _localDbPath =
-            new LocalizedString(TABLE, "LocalDatabasePath");
+            new LocalizedString(ProjectConstants.StringTableAbout, "LocalDatabasePath");
 
         private readonly LocalizedString _localImagePath =
-            new LocalizedString(TABLE, "LocalImagePath");
+            new LocalizedString(ProjectConstants.StringTableAbout, "LocalImagePath");
 
         public void SetupVisualElements(VisualElement rootElement)
         {
