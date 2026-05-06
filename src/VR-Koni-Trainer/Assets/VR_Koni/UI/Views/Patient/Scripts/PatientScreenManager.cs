@@ -121,7 +121,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
 
         public override void ResetViewSelections() {}
 
-        public void ShowPatient(IPatientData patient)
+        public void ShowPatient(IPatientData patient, int minCutDepth, int maxCutDepth)
         {
             if (patient == null)
                 return;
@@ -135,8 +135,8 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             //TODO localize String "Cut parameters"
             parameterTitle.text = "Cut parameters";
 
-            minDepth.text = $"{minCutLocalized.GetLocalizedString()}: {patient.IdealCuttingDepth.x} mm";
-            maxDepth.text = $"{maxCutLocalized.GetLocalizedString()}: {patient.IdealCuttingDepth.y} mm";
+            minDepth.text = $"{minCutLocalized.GetLocalizedString()}: {minCutDepth} mm";
+            maxDepth.text = $"{maxCutLocalized.GetLocalizedString()}: {maxCutDepth} mm";
 
             patientDescriptionTitle.text = $"{medicalHistoryLocalized.GetLocalizedString()}";
             patientDescriptionText.text = $"{patient.MedicalHistory}";

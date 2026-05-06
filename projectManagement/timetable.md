@@ -1,3 +1,87 @@
+# 📆 Schedule SoSe 26 (2026-04-29 - 2026-07-22)
+
+## Milestones
+
+| Milestone                                     | Period                  |
+| --------------------------------------------- | ----------------------- |
+| Consolidation                                 | 2026-04-29 - 2026-05-13 |
+| Tablet & Quest Support                        | 2026-05-13 - 2026-06-03 |
+| Self-Learning Mode & Multiple Loops           | 2026-06-03 - 2026-06-24 |
+| Feedback Integration, Documentation & Cleanup | 2026-06-24 - 2026-07-15 |
+| Final Session / Project Completion            | 2026-07-22              |
+
+---
+## 2026-05-13 - Milestone: Consolidation ends / Tablet & Quest Support starts
+
+- 10:15 Arrival (5m)
+- 10:20 Stand-up Meeting (15m)
+- 10:35 Milestone Review: Consolidation (30m)
+    - Which issues were completed?
+    - Which issues were closed through merge requests?
+    - What changed on main?
+    - Which implementation results can be reviewed?
+- 11:05 Consolidation follow-up (25m)
+    - Clarify open uncertainties
+    - Finalize prioritized issues
+    - Decide which issues move into the next milestone
+- 11:30 Break (15m)
+- 11:45 Retro: Consolidation Milestone (45m)  
+	- What worked well?  
+	- What did not work well?  
+	- What should we improve for the next milestone?  
+	- How well did the GitLab process work?  
+	- Were issues, MRs and estimates clear enough?
+- 12:30 Device- / UX-Test on main branch (50m)
+    - Windows / PC
+    - Quest if available
+    - Tablet / Android if available
+    - Valve + PC if available
+- 12:30 Free work and discussions [2D/VR] (50m)
+    - Pair programming
+    - Review
+    - Testing
+    - Bug fixing
+- 13:20 Outro (10m)
+
+---
+
+## 2026-05-06 - Consolidation
+
+- 10:15 Arrival (5m)
+- 10:20 Stand-up Meeting (15m)
+    - What was done?
+    - What is currently in progress?
+    - What is blocking us?
+    - What is realistic until next Wednesday?
+- 10:35 Demo: Database access in Rider and Admin Tab [Chris] (5m)  
+	- Show how to access the database in Rider  
+	- Show the Admin Tab
+- 10:40 Merge Requests klären / Review (15m)
+    - Which MRs are open?
+    - Which need review?
+    - Which can be merged?
+    - Which need testing? 
+- 10:55 GitLab Process Sync (5m)
+    - Clarify that issues are closed through merge requests
+- 11:00 Burn-Down and Issue Planning (15m)  
+	- Review the current burn-down chart  
+	- Check which issues are still open in the current milestone  
+	- Clarify who can work on which issues  
+	- Clarify when the remaining issues can realistically be worked on
+- 11:15 Demo: UX list and AI instructions in CLI tools [Marwin] (5m)
+    - Show the current UX list / ideas
+    - Show how AI instructions can be used in the CLI with Codex, Claude or Gemini
+- 11:20 Break (15m)
+- 11:35 Free work and discussions [2D/VR] (105m)
+	- Paper-Prototypes
+    - Pair programming
+    - Review
+    - Testing
+    - Bug fixing
+- 13:20 Outro (10m)
+
+
+
 # 📆 Schedule WiSe 25/26 (2025-10-08 - 2026-01-28)
 
 ## 2026-01-28 - Final session / Project Completion

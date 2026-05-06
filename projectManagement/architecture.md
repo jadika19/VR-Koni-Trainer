@@ -410,6 +410,7 @@ sequenceDiagram
 
 Open product/technical decision:
 
+- Operations without a cutout are currently not included in the statistics.
 - Failed operations with generated cutout data currently persist the row and depth
   data, but cutout/statistics images may not be available later in statistics.
 - If failed-with-cutout statistics should show cutout images, add a dedicated
