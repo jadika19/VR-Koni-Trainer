@@ -364,8 +364,8 @@ Persistence rules:
 - A success without SDF frame data is invalid and should not be silently persisted.
 - Failed operations persist even without SDF data.
 - Immediate failures create a minimal failed surgery row.
-- If SDF data arrives later for an already failed operation, replace the minimal row
-  with the richer cutout-backed row.
+- If SDF data arrives later for an already failed operation, update the minimal row
+  in place with the richer cutout-backed values so the existing id is preserved.
 - Persist exactly once per operation attempt.
 - Do not rely on result-screen visibility, scene unload order, or screenshot timing to
   decide persistence.
@@ -400,8 +400,7 @@ sequenceDiagram
     Game->>Repo: insert minimal failed Surgery when terminal
     SDF-->>Game: PostSurgery(frames, volume, transform)
     alt already finalized failed attempt with SDF data
-        Game->>Repo: delete minimal row
-        Game->>Repo: insert richer failed Surgery
+        Game->>Repo: update minimal row with cutout data
     else success with SDF data
         Game->>Repo: insert successful Surgery
     end
