@@ -1,5 +1,5 @@
 .fullscreen-icon{
-    background-image: url("../../Art/icon_fullscreen.png");
+    background-image: url("../Common/Art/icon_fullscreen.png");
     display: none;
 }
 
@@ -15,7 +15,7 @@
 }
 
 .fullscreen-close-button{
-    background-image: url("../../Art/icon_close.png");
+    background-image: url("../Common/Art/icon_close.png");
     width: 56px;
     height: 56px;
 }
