@@ -84,8 +84,11 @@ namespace VR_Koni.Features.Export.Data
             {
                 using ZipArchive archive = ZipFile.Open(zipPath, ZipArchiveMode.Create);
                 // Calculate total items for progress
-                int totalItems = filesToUpload.Count + foldersToUpload.Sum(GetFileCount);
-
+                int totalItems = filesToUpload.Count;
+                foreach (string folder in foldersToUpload)
+                {
+                    totalItems += GetFileCount(folder);
+                }
                 int processedItems = 0;
 
                 // Add individual files
@@ -202,7 +205,7 @@ namespace VR_Koni.Features.Export.Data
             // Get relative path
             if (targetPath.StartsWith(basePath))
             {
-                return targetPath[basePath.Length..]
+                return targetPath.Substring(basePath.Length)
                                  .TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
             }
 
