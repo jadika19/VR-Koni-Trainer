@@ -14,11 +14,6 @@ namespace VR_Koni.Features.Export.Data
         bool IsReady { get; }
 
         /// <summary>
-        /// e.g. Next cloud URL, other providers might need other fields
-        /// </summary>
-        string Key { get;  }
-
-        /// <summary>
         /// Event fired when the ready state changes
         /// </summary>
         event System.Action<bool> OnReadyStateChanged;
@@ -48,9 +43,9 @@ namespace VR_Koni.Features.Export.Data
     /// </summary>
     public class UploadResult
     {
-        public bool Success { get; set; }
-        public string Message { get; set; }
-        public string UploadUrl { get; set; }
+        public bool Success { get; private set; }
+        public string Message { get; private set; }
+        public string UploadUrl { get; private set; }
         
         public static UploadResult Successful(string message = "Upload completed successfully", string uploadUrl = null)
         {

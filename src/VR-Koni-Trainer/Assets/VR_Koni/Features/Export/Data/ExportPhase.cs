@@ -7,7 +7,6 @@ namespace VR_Koni.Features.Export.Data
     public enum ExportPhase
     {
         Idle,
-        Confirming,
         Exporting,
         Preparing,
         Zipping,
