@@ -171,16 +171,20 @@ namespace VR_Koni.Features.Export.Data
 
         private static List<SurgeryExportData> PreResolveSurgeryData(List<Surgery> surgeries)
         {
-            List<SurgeryExportData> result = new(surgeries.Count);
-            result.AddRange(surgeries.Select(surgery => new SurgeryExportData
+            List<SurgeryExportData> result = new List<SurgeryExportData>(surgeries.Count);
+
+            foreach (Surgery surgery in surgeries)
             {
-                Surgery = surgery,
-                ImagePath = surgery.GetImagePath(),
-                DepthData = surgery.GetDepthData(),
-                VelocityData = surgery.GetVelocityData(),
-                MainDirectionData = surgery.GetMainDirectionData(),
-                FailureReasons = surgery.GetFailureReasons()
-            }));
+                result.Add(new SurgeryExportData
+                {
+                    Surgery = surgery,
+                    ImagePath = surgery.GetImagePath(),
+                    DepthData = surgery.GetDepthData(),
+                    VelocityData = surgery.GetVelocityData(),
+                    MainDirectionData = surgery.GetMainDirectionData(),
+                    FailureReasons = surgery.GetFailureReasons()
+                });
+            }
 
             return result;
         }
@@ -367,8 +371,13 @@ namespace VR_Koni.Features.Export.Data
             const int FIRST_GRAPH_ROW = 23;
             const int ROWS_PER_SURGERY = 40;
 
-            int surgeryIndex = surgeryDataList.Where(data => data.Surgery.Username == surgery.Username).TakeWhile(data => data.Surgery.Id != surgery.Id).Count();
-
+            int surgeryIndex = 0;
+            foreach (SurgeryExportData data in surgeryDataList)
+            {
+                if (data.Surgery.Username != surgery.Username) continue;
+                if (data.Surgery.Id == surgery.Id) break;
+                surgeryIndex++;
+            }
             int targetRow = FIRST_GRAPH_ROW + ROWS_PER_SURGERY * surgeryIndex;
             string graphLink = $"#{graphName}!A{targetRow}";
 
