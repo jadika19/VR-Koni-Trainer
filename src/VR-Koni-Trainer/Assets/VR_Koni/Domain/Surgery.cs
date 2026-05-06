@@ -33,9 +33,6 @@ namespace VR_Koni.Domain
         private const int    THOUSAND          = 1000;
         private const float  VELOCITY_SMOOTHING = 0.4f;
         private const float  DIRECTION_EPSILON = 1e-5f;
-        private const string FLOAT_FORMAT      = "F7";
-        private const string MAX_DEPTH_FORMAT  = "F1";
-        private const string TIMESTAMP_FORMAT  = "dd.MM.yyyy HH:mm:ss";
 
         private readonly Queue<float> velocityWindow = new();
         private float lastVelocity;
@@ -131,9 +128,6 @@ namespace VR_Koni.Domain
             FindingID            = findingId;
         }
         // --- public helpers ---
-
-        /// <summary>True when the surgery had no failure criteria.</summary>
-        public bool IsSuccess => loseCriteria.Count == 0;
 
         /// <summary>
         /// Returns raw failure criterion enum names joined by "; ".

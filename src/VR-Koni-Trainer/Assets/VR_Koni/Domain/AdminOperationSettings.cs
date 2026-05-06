@@ -21,8 +21,6 @@ namespace VR_Koni.Domain
             LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE
         };
 
-        private int id = SINGLETON_ID;
-
         public int  SelectedPatientId                  { get; set; }
 
         public bool ToolTooDeep                        { get; set; } = true;
@@ -65,6 +63,8 @@ namespace VR_Koni.Domain
                 case LoseCriteria.TOOL_DROPPED_WHILE_ACTIVE:               ToolDroppedWhileActive = enabled;             break;
                 case LoseCriteria.WIRE_HIT_WRONG_OBJECT:                   WireHitWrongObject = enabled;                 break;
                 case LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE: ToolContactWithSpeculumWhileActive = enabled; break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(criteria), criteria, null);
             }
         }
 
