@@ -4,7 +4,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using VR_Koni.Core.Services;
-using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 
 namespace VR_Koni.Features.Export.Data
 {
@@ -32,7 +31,7 @@ namespace VR_Koni.Features.Export.Data
         private readonly string surgeryDataPath;
         private readonly IDatabaseService databaseService;
 
-        public UploadOrchestrator(
+        protected UploadOrchestrator(
             IExcelExportService excelExportService,
             UploadManager uploadManager,
             string dbPath,
@@ -65,7 +64,7 @@ namespace VR_Koni.Features.Export.Data
                 string tempDir = Application.persistentDataPath;
 
                 // Map the export service's 0–100% to our 0–20% range
-                Progress<ExportProgress> exportProgress = new Progress<ExportProgress>(p =>
+                Progress<ExportProgress> exportProgress = new(p =>
                 {
                     float mapped = p.Percent * 0.2f;
                     progress?.Report(new ExportProgress(
@@ -105,7 +104,7 @@ namespace VR_Koni.Features.Export.Data
                 progress?.Report(new ExportProgress(
                     ExportPhase.Zipping, 25f, "PhaseZipping"));
 
-                Progress<float> zipProgress = new Progress<float>(value =>
+                Progress<float> zipProgress = new(value =>
                 {
                     ct.ThrowIfCancellationRequested();
                     float mapped = 25f + value * 25f;
@@ -122,7 +121,7 @@ namespace VR_Koni.Features.Export.Data
                 progress?.Report(new ExportProgress(
                     ExportPhase.Uploading, 50f, "PhaseUploading"));
 
-                Progress<float> uploadProgress = new Progress<float>(value =>
+                Progress<float> uploadProgress = new(value =>
                 {
                     ct.ThrowIfCancellationRequested();
                     float mapped = 50f + value * 50f;
@@ -137,15 +136,12 @@ namespace VR_Koni.Features.Export.Data
                 progress?.Report(new ExportProgress(
                     ExportPhase.Uploading, 100f, "PhaseUploading"));
 
-                if (uploadResult.Success)
-                {
-                    if (!string.IsNullOrEmpty(uploadResult.UploadUrl))
-                        Debug.Log($"Upload URL: {uploadResult.UploadUrl}");
+                if (!uploadResult.Success) return ExportResult.Fail(uploadResult.Message);
+                if (!string.IsNullOrEmpty(uploadResult.UploadUrl))
+                    Debug.Log($"Upload URL: {uploadResult.UploadUrl}");
 
-                    return ExportResult.Ok(zipPath);
-                }
+                return ExportResult.Ok(zipPath);
 
-                return ExportResult.Fail(uploadResult.Message);
             }
             catch (OperationCanceledException)
             {
