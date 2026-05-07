@@ -32,7 +32,7 @@ namespace VR_Koni.Features.Export
                                            {
                                                tcs.TrySetResult(null);
                                            }
-                                       },
+                                       },                                       
                                        onCancel: () => tcs.TrySetResult(null),
                                        pickMode: FileBrowser.PickMode.Files,
                                        allowMultiSelection: false, //correlates to the comment above
@@ -52,13 +52,13 @@ namespace VR_Koni.Features.Export
         public static async Task<string> OpenSaveFolderDialogAsync() {
             TaskCompletionSource<string> tcs = new();
             FileBrowser.ShowSaveDialog(
-                onSuccess: (paths) => {
+            onSuccess: (paths) => {
                     if (!string.IsNullOrEmpty(paths?[0])) {
                         tcs.TrySetResult(paths?[0]);
                     } else {
                         tcs.TrySetResult(null);
                     }
-                },
+                },                
                 onCancel: () => tcs.TrySetResult(""),
                 pickMode: FileBrowser.PickMode.Folders,
                 allowMultiSelection: false,

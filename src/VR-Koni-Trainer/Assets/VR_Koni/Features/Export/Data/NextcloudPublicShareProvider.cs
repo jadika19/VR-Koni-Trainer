@@ -8,9 +8,8 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
-using VR_Koni.Features.Export.Data;
 
-namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
+namespace VR_Koni.Features.Export.Data
 {
     /// <summary>
     /// Upload provider for Nextcloud public shares
@@ -45,15 +44,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             get => isReady;
             private set
             {
-                if (isReady != value)
-                {
-                    isReady = value;
-                    OnReadyStateChanged?.Invoke(isReady);
-                }
+                if (isReady == value) return;
+                isReady = value;
+                OnReadyStateChanged?.Invoke(isReady);
             }
         }
-
-        public string Key => urlField.value;
 
         public event Action<bool> OnReadyStateChanged;
         
@@ -132,7 +127,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             // Load UXML template
             VisualTreeAsset visualTree = Resources.Load<VisualTreeAsset>(uxmlPath);
             
-            if (visualTree == null)
+            if (!visualTree)
             {
                 Debug.LogError($"Failed to load UXML at path: {uxmlPath}. Make sure the file exists in Resources/{uxmlPath}.uxml");
                 return;
@@ -153,28 +148,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
             
             if (validationLabel == null)
-            {
                 Debug.LogWarning("Failed to find Label 'validation-message' in UXML");
-            }
-            
+
             if (helperLabel == null)
-            {
                 Debug.LogWarning("Failed to find Label 'helper-text' in UXML");
-            }
-            
+
             // Hide validation message initially
             if (validationLabel != null)
-            {
                 validationLabel.style.display = DisplayStyle.None;
-            }
-            
+
             // Register validation
             urlField.RegisterValueChangedCallback(OnUrlChanged);
             // Pre-populate with persisted URL
             if (!string.IsNullOrEmpty(initialUrl))
-            {
                 urlField.value = initialUrl;
-            }
             ValidateUrl(urlField.value);
         }
         
@@ -217,26 +204,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         
         private void ShowValidationMessage(string message, bool isError)
         {
-            if (validationLabel != null)
-            {
-                validationLabel.text = message;
-                validationLabel.style.color = isError ? Color.red : Color.green;
-                validationLabel.style.display = DisplayStyle.Flex;
-            }
+            if (validationLabel == null) return;
+            validationLabel.text = message;
+            validationLabel.style.color = isError ? Color.red : Color.green;
+            validationLabel.style.display = DisplayStyle.Flex;
         }
         
         public async Task<UploadResult> UploadAsync(string zipFilePath, IProgress<float> progress)
         {
             if (!IsReady)
-            {
                 return UploadResult.Failed(GetLocalizedString(errorProviderNotReadyLocalized));
-            }
-            
+
             if (!File.Exists(zipFilePath))
-            {
                 return UploadResult.Failed(GetLocalizedString(errorFileNotFoundLocalized));
-            }
-            
+
             string shareUrl = urlField.value.Trim();
             
             try
@@ -245,56 +226,48 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 // URL format: https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
                 string shareToken = ExtractShareToken(shareUrl);
                 if (string.IsNullOrEmpty(shareToken))
-                {
                     return UploadResult.Failed("Could not extract share token from URL");
-                }
-                
-                using (HttpClient httpClient = new HttpClient())
+
+                using HttpClient httpClient = new();
+                httpClient.Timeout = TimeSpan.FromMinutes(10); // Long timeout for large files
+                    
+                // Set up Basic Authentication (username: share token, password: empty)
+                string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{shareToken}:"));
+                httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", authValue);
+                    
+                // Add required header
+                httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+                    
+                // Construct WebDAV URL
+                // Format: https://cloud.h-da.de/public.php/dav/files/rtfxeoQ35zLRc9y/filename.zip
+                string baseUrl = GetBaseUrl(shareUrl);
+                string fileName = Path.GetFileName(zipFilePath);
+                string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{fileName}";
+                    
+                Debug.Log($"Uploading to: {uploadUrl}");
+                    
+                // Read file
+                byte[] fileData = await File.ReadAllBytesAsync(zipFilePath);
+                    
+                // Create content with progress tracking
+                using ProgressableStreamContent content = new(fileData, progress);
+                content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
+                        
+                // Upload using PUT request
+                HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content);
+                        
+                progress?.Report(1.0f);
+                        
+                if (response.IsSuccessStatusCode || response.StatusCode == System.Net.HttpStatusCode.Created)
                 {
-                    httpClient.Timeout = TimeSpan.FromMinutes(10); // Long timeout for large files
-                    
-                    // Set up Basic Authentication (username: share token, password: empty)
-                    string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{shareToken}:"));
-                    httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", authValue);
-                    
-                    // Add required header
-                    httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
-                    
-                    // Construct WebDAV URL
-                    // Format: https://cloud.h-da.de/public.php/dav/files/rtfxeoQ35zLRc9y/filename.zip
-                    string baseUrl = GetBaseUrl(shareUrl);
-                    string fileName = Path.GetFileName(zipFilePath);
-                    string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{fileName}";
-                    
-                    Debug.Log($"Uploading to: {uploadUrl}");
-                    
-                    // Read file
-                    byte[] fileData = await File.ReadAllBytesAsync(zipFilePath);
-                    
-                    // Create content with progress tracking
-                    using (ProgressableStreamContent content = new ProgressableStreamContent(fileData, progress))
-                    {
-                        content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
-                        
-                        // Upload using PUT request
-                        HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content);
-                        
-                        progress?.Report(1.0f);
-                        
-                        if (response.IsSuccessStatusCode || response.StatusCode == System.Net.HttpStatusCode.Created)
-                        {
-                            string successMessage = GetLocalizedString(uploadSuccessLocalized);
-                            return UploadResult.Successful(successMessage, shareUrl);
-                        }
-                        else
-                        {
-                            string errorMessage = await response.Content.ReadAsStringAsync();
-                            string failedMessage = GetLocalizedString(uploadFailedLocalized);
-                            Debug.LogError($"Upload failed with status {response.StatusCode}: {errorMessage}");
-                            return UploadResult.Failed($"{failedMessage} ({response.StatusCode}): {errorMessage}");
-                        }
-                    }
+                    string successMessage = GetLocalizedString(uploadSuccessLocalized);
+                    return UploadResult.Successful(successMessage, shareUrl);
                 }
+
+                string errorMessage = await response.Content.ReadAsStringAsync();
+                string failedMessage = GetLocalizedString(uploadFailedLocalized);
+                Debug.LogError($"Upload failed with status {response.StatusCode}: {errorMessage}");
+                return UploadResult.Failed($"{failedMessage} ({response.StatusCode}): {errorMessage}");
             }
             catch (Exception ex)
             {
@@ -304,7 +277,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
         }
         
-        private string ExtractShareToken(string shareUrl)
+        private static string ExtractShareToken(string shareUrl)
         {
             // Extract token from URLs like:
             // https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
@@ -312,7 +285,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             
             try
             {
-                Uri uri = new Uri(shareUrl);
+                Uri uri = new(shareUrl);
                 string path = uri.AbsolutePath;
                 
                 // Remove trailing slash
@@ -321,18 +294,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 // Get the last segment after /s/
                 int sIndex = path.LastIndexOf("/s/", StringComparison.Ordinal);
                 if (sIndex >= 0)
-                {
-                    return path.Substring(sIndex + 3);
-                }
-                
+                    return path[(sIndex + 3)..];
+
                 // Fallback: just get the last segment
                 int lastSlash = path.LastIndexOf('/');
-                if (lastSlash >= 0)
-                {
-                    return path.Substring(lastSlash + 1);
-                }
-                
-                return null;
+                return lastSlash >= 0 ? path[(lastSlash + 1)..] : null;
             }
             catch (Exception ex)
             {
@@ -341,31 +307,26 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
         }
         
-        private string GetBaseUrl(string shareUrl)
+        private static string GetBaseUrl(string shareUrl)
         {
             // Extract base URL from share URL
             // From: https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
             // To: https://cloud.h-da.de
             
-            Uri uri = new Uri(shareUrl);
+            Uri uri = new(shareUrl);
             string baseUrl = $"{uri.Scheme}://{uri.Host}";
             if (!uri.IsDefaultPort)
-            {
                 baseUrl += $":{uri.Port}";
-            }
-            
+
             return baseUrl;
         }
         
         public void Cleanup()
         {
-            if (urlField != null)
-            {
-                urlField.UnregisterValueChangedCallback(OnUrlChanged);
-            }
+            urlField?.UnregisterValueChangedCallback(OnUrlChanged);
         }
         
-        private string GetLocalizedString(LocalizedString localizedString)
+        private static string GetLocalizedString(LocalizedString localizedString)
         {
             return localizedString.GetLocalizedString() ?? "Missing Translation";
         }
@@ -388,20 +349,18 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         
         protected override async Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext context)
         {
-            using (MemoryStream memoryStream = new MemoryStream(content))
-            {
-                byte[] buffer = new byte[BUFFER_SIZE];
-                long totalBytes = content.Length;
-                long bytesUploaded = 0;
-                int bytesRead;
+            using MemoryStream memoryStream = new(content);
+            byte[] buffer = new byte[BUFFER_SIZE];
+            long totalBytes = content.Length;
+            long bytesUploaded = 0;
+            int bytesRead;
                 
-                while ((bytesRead = await memoryStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
-                {
-                    await stream.WriteAsync(buffer, 0, bytesRead);
-                    bytesUploaded += bytesRead;
+            while ((bytesRead = await memoryStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
+            {
+                await stream.WriteAsync(buffer, 0, bytesRead);
+                bytesUploaded += bytesRead;
                     
-                    progress?.Report((float)bytesUploaded / totalBytes);
-                }
+                progress?.Report((float)bytesUploaded / totalBytes);
             }
         }
         
