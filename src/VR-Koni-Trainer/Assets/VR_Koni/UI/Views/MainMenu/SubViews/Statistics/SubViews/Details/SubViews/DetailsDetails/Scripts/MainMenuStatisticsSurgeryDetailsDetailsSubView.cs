@@ -1,6 +1,8 @@
+using System;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
@@ -8,6 +10,7 @@ using VR_Koni.UI.Base;
 using CutoutViewer = VR_Koni.SDF.Raymarching.Scripts.CutoutViewer;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
 using Surgery = VR_Koni.Domain.Surgery;
+using static VR_Koni.UI.Base.LocalizationHelper;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts
 {
@@ -25,6 +28,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label detailsDetailsFailureReasonDescriptionLabel;
         private Label detailsDetailsFailureReasonValueLabel;
         private ImageGallery imageGallery;
+
+        // Information about the Patient
+        private Label patientName;
+        private Label patientAge;
+        private Label patientDiagnosis;
+        private Label patientChildWish;
+        private ScrollView patientDescriptionScroll;
+        private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
 
         private VisualElement imageGalleryParent;
         private VisualElement galleryGridContainer;
@@ -52,6 +64,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             detailsDetailsFailureReasonDescriptionLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonDescriptionLabel");
             detailsDetailsFailureReasonValueLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonValueLabel");
             imageGallery = rootElement.Q<ImageGallery>("ImageGallery");
+            
+            // Information about Patient:
+            patientName = rootElement.Q<Label>("PatientName");
+            patientAge = rootElement.Q<Label>("PatientAge");
+            patientChildWish = rootElement.Q<Label>("PatientChildWish");
+            patientDiagnosis = rootElement.Q<Label>("PatientDiagnosis");
+            patientDescriptionScroll = rootElement.Q<ScrollView>("PatientDescriptionScroll");
             
             imageGalleryParent = imageGallery.parent;
             galleryGridContainer = imageGalleryParent.Q<VisualElement>("GalleryGridContainer");
@@ -133,5 +152,37 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 surgery.KoniScale
             );
         }
+        public void ShowDetails(int surgeryFindingId)
+        {
+            IPatientData patientsData = this.patientRepository.GetById(surgeryFindingId);
+            patientName.text      = patientsData.Name;
+            patientAge.text       = patientsData.Age.ToString();
+            patientChildWish.text = patientsData.ChildWish ? "✓" : "x";
+            patientDiagnosis.text = $"CIN {patientsData.CancerDiagnosis}";
+
+            patientDescriptionScroll.Clear();
+            AddDescriptionBlock(medHistoryLabel.GetLocalizedString(), patientsData.MedicalHistory);
+            AddDescriptionBlock(medicationLabel.GetLocalizedString(), patientsData.CurrentMedication);
+        }
+
+
+        private void AddDescriptionBlock(string title, string content)
+        {
+            VisualElement block = new VisualElement();
+            block.AddToClassList("description-block");
+
+            Label titleLabel = new Label(title);
+            titleLabel.AddToClassList("description-title");
+
+            Label contentLabel = new Label(content);
+            contentLabel.AddToClassList("description-text");
+
+            block.Add(titleLabel);
+            block.Add(contentLabel);
+
+            patientDescriptionScroll.Add(block);
+        }
     }
 }
+
+
