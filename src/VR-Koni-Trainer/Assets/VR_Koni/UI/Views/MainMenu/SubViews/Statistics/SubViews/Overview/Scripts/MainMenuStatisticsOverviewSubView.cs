@@ -10,7 +10,6 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
-using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.Domain;
 using VR_Koni.Core.Repositories;
@@ -19,98 +18,62 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 {
     public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
+        // ─── IMainMenuView ────────────────────────────────────────────────────────
         public LocalizedString ViewName => new LocalizedString
         {
-            TableReference = ProjectConstants.StringTableStatistics,
+            TableReference      = ProjectConstants.StringTableStatistics,
             TableEntryReference = "Overview.Filter.All"
         };
 
         public VisualElement RootElement { get; private set; }
-        private ScrollView scrollView;
-        private DropdownField patientSelector;
-        private DropdownField surgerySelector;
-        private List<Surgery> allSurgeries = new();
-        private Button sortButton;
-        private Image sortIcon;
-        private bool sortDescending = true;
-        private Sprite sortDownSprite;
-        private Sprite sortUpSprite;
-        private Label dateLabel;
+
+        // ─── UI references ────────────────────────────────────────────────────────
+        private MultiColumnListView listView;
+        private DropdownField       patientSelector;
+        private DropdownField       surgerySelector;
+
+        // ─── State ────────────────────────────────────────────────────────────────
+        private List<Surgery>      allSurgeries  = new();
+        private List<Surgery>      displayedList = new(); // bound to listView.itemsSource
         private IPatientRepository patientRepository;
 
-        public void SetPatientRepository(IPatientRepository patientRepository)
-        {
-            this.patientRepository = patientRepository;
-            if (RootElement != null)
-                SetupPatientDropdownChoicesFromPatientRepository();
-        }
-
-        private readonly string[] surgeryDropdownKeys = new[]
+        // ─── Localization ─────────────────────────────────────────────────────────
+        private readonly string[] surgeryDropdownKeys =
         {
             "Overview.Filter.All",
             "Overview.Filter.Failed",
             "Overview.Filter.Succeeded"
         };
 
+        // ─── Events ───────────────────────────────────────────────────────────────
         public event Action<Surgery> OnDetailsRequested;
+        
+        public void SetPatientRepository(IPatientRepository repo)
+        {
+            patientRepository = repo;
+            if (RootElement != null)
+                SetupPatientDropdownChoices();
+        }
 
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
 
-            scrollView = rootElement.Q<ScrollView>("OverviewListView");
+            listView        = rootElement.Q<MultiColumnListView>("OverviewListView");
             patientSelector = rootElement.Q<DropdownField>("PatientDropdownSelector");
             surgerySelector = rootElement.Q<DropdownField>("SurgeryDropdownSelector");
 
-            dateLabel = rootElement.Q<Label>("DateLabel");
-            sortIcon = new Image();
-            sortIcon.AddToClassList("clickable-entry");
-            sortIcon.AddToClassList("sort-icon");
-            sortIcon.name = "SortIcon";
-
-            if (surgerySelector == null)
+            if (listView == null || surgerySelector == null)
             {
+                Debug.LogError("[StatisticsOverview] Required UI elements not found. Check UXML.");
                 return;
             }
 
-            dateLabel.Add(sortIcon);
+            SetupListViewCells();
+            SetupLocalizedDropdownChoices();
+            SetupLocalizedColumnTitles();
 
-            SetupLocalizedDropdownChoicesFromTable();
-
-            dateLabel.RegisterCallback<ClickEvent>(_ => OnSortButtonClicked());
-            sortDownSprite = Resources.Load<Sprite>("UI/Icons/sort_down");
-            sortUpSprite = Resources.Load<Sprite>("UI/Icons/sort_up");
-            UpdateSortIcon();
-
-
-            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
-        }
-
-        private void OnSelectedLocaleChanged(Locale locale)
-        {
-            SetupLocalizedDropdownChoicesFromTable();
-        }
-
-        private void UpdateSortIcon()
-        {
-            Sprite currentSprite = sortDescending ? sortDownSprite : sortUpSprite;
-
-            if (currentSprite != null && currentSprite.texture != null)
-            {
-                sortIcon.sprite = currentSprite;
-                sortIcon.style.width = 24;
-                sortIcon.style.height = 24;
-
-                sortIcon.MarkDirtyRepaint();
-            }
-        }
-
-
-        private void OnSortButtonClicked()
-        {
-            sortDescending = !sortDescending;
-            UpdateSortIcon();
-            ApplyFilterAndSort();
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
 
         public void LoadSurgeries(List<Surgery> surgeries)
@@ -119,226 +82,305 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             ApplyFilterAndSort();
         }
 
-        private void ApplyFilterAndSort()
-        {
-            if (allSurgeries == null)
-                return;
-
-            string selectedKindOfSurgery = surgerySelector?.value ?? "";
-            string selectedPatient = patientSelector?.value ?? "";
-            int patientID = selectedPatient == "All" ? -1 : 
-                patientRepository.GetAll().FirstOrDefault(p => p.Name == selectedPatient)?.ID ?? -1;
-
-            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-
-            string failedKey = table.GetEntry("Overview.Filter.Failed")
-                                    ?.GetLocalizedString() ?? "Failed";
-            string succeededKey =
-                table.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString() ??
-                "Succeeded";
-
-            List<Surgery> filtered = new List<Surgery>();
-            if (patientID == -1) 
-                filtered = allSurgeries;
-            else
-            {
-                foreach (Surgery surgery in allSurgeries)
-                {
-                    if (surgery.FindingID == patientID)
-                        filtered.Add(surgery);
-                }
-            }
-            
-            if (selectedKindOfSurgery == failedKey)
-                filtered = filtered.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-
-            else if (selectedKindOfSurgery == succeededKey)
-                filtered = filtered.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-
-            filtered = SortSurgeriesByTimestamp(filtered);
-
-            FillSurgeries(filtered);
-        }
-
-        private List<Surgery> SortSurgeriesByTimestamp(List<Surgery> surgeries)
-        {
-            return sortDescending
-                ? surgeries.OrderByDescending(s => s.Timestamp).ToList()
-                : surgeries.OrderBy(s => s.Timestamp).ToList();
-        }
-
-        //Loads the localization table and applies dropdown choices.
-        private void SetupLocalizedDropdownChoicesFromTable()
-        {
-            AsyncOperationHandle<StringTable> tableOp =
-                LocalizationSettings.StringDatabase.GetTableAsync(ProjectConstants.StringTableStatistics);
-
-            if (tableOp.IsDone)
-            {
-                ApplyLocalizedChoices(tableOp.Result);
-            }
-            else
-            {
-                tableOp.Completed += op =>
-                {
-                    if (op.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded)
-                        ApplyLocalizedChoices(op.Result);
-                    else
-                        Debug.LogError("Error loading the StringTable 'Statistics'.");
-                };
-            }
-        }
-
-        //Fills the dropdown with localized text entries.
-        private void ApplyLocalizedChoices(StringTable stringTable)
-        {
-            if (surgerySelector == null || stringTable == null)
-                return;
-
-            List<string> localizedChoices = new List<string>();
-
-            foreach (string key in surgeryDropdownKeys)
-            {
-                StringTableEntry entry = stringTable.GetEntry(key);
-                if (entry != null)
-                {
-                    localizedChoices.Add(entry.GetLocalizedString());
-                }
-                else
-                {
-                    Debug.LogWarning($"Localization key '{key}' not found.");
-                    localizedChoices.Add($"[{key}]");
-                }
-            }
-
-            surgerySelector.choices = localizedChoices;
-
-            if (localizedChoices.Count > 0)
-            {
-                surgerySelector.value = localizedChoices[0];
-                surgerySelector.index = 0;
-            }
-        }
-
-        private void SetupPatientDropdownChoicesFromPatientRepository()
-        {
-            if (patientRepository == null || patientSelector == null)
-                return;
-            
-            List<string> patientChoices = new List<string>();
-            patientChoices.Add("All");
-            
-            foreach (IPatientData patient in patientRepository.GetAll())
-            {
-                patientChoices.Add(patient.Name);
-            }
-            
-            patientSelector.choices = patientChoices;
-            if (patientChoices.Count > 0)
-            {
-                patientSelector.value = patientChoices[0];
-                patientSelector.index = 0;
-            }
-            
-        }
-
         public void SubscribeToEvents()
         {
-            surgerySelector.RegisterValueChangedCallback(SurgerySelectorChanged);
-            patientSelector.RegisterValueChangedCallback(PatientSelectorChanged);
+            surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
+            patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
+            listView.columnSortingChanged += OnColumnSortingChanged;
+            listView.selectionChanged     += OnSelectionChanged;
         }
 
         public void UnsubscribeFromEvents()
         {
-            surgerySelector.UnregisterValueChangedCallback(SurgerySelectorChanged);
-            patientSelector.UnregisterValueChangedCallback(PatientSelectorChanged);
-            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+            surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
+            patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
+            listView.columnSortingChanged -= OnColumnSortingChanged;
+            listView.selectionChanged     -= OnSelectionChanged;
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         }
 
         public void ResetViewSelections() => ApplyFilterAndSort();
 
-        //Surgery dropdown filter logic
-        private void SurgerySelectorChanged(ChangeEvent<string> evt)
+        // ─────────────────────────────────────────────────────────────────────────
+        // MultiColumnListView cell setup
+        // ─────────────────────────────────────────────────────────────────────────
+
+        private void SetupListViewCells()
         {
-            ApplyFilterAndSort();
+            listView.itemsSource = displayedList;
+
+            SetupColumn("date",
+                makeCell: () => MakeLabel("DateField", "table-entry"),
+                bindCell: (el, i) => ((Label)el).text = displayedList[i].Timestamp.ToString("dd.MM.yyyy"));
+
+            SetupColumn("time",
+                makeCell: () => MakeLabel("TimeField", "table-entry"),
+                bindCell: (el, i) => ((Label)el).text = displayedList[i].Timestamp.ToString("HH:mm:ss"));
+
+            SetupColumn("patient",
+                makeCell: () => MakeLabel("PatientField", "table-entry"),
+                bindCell: (el, i) =>
+                {
+                    IPatientData patient = patientRepository?.GetById(displayedList[i].FindingID);
+                    ((Label)el).text = patient?.Name ?? "-";
+                });
+
+            SetupColumn("lletz",
+                makeCell: () => MakeLabel("LLETZField", "table-entry"),
+                bindCell: (el, i) => ((Label)el).text = displayedList[i].LLETZ.ToString());
+
+            SetupColumn("depth",
+                makeCell: () => MakeLabel("MaxDepthField", "table-entry"),
+                bindCell: (el, i) =>
+                    ((Label)el).text = displayedList[i].MaxDepthInMm.ToString("F1", CultureInfo.CurrentCulture));
+
+            SetupColumn("referenceRange",
+                makeCell: () => MakeLabel("ReferenceRangeField", "table-entry"),
+                bindCell: (el, i) =>
+                {
+                    IPatientData patient = patientRepository?.GetById(displayedList[i].FindingID);
+                    ((Label)el).text = "(" + patient?.IdealCuttingDepth.x.ToString() + " - " + patient?.IdealCuttingDepth.y.ToString() + ")" ;
+                });
+
+            SetupColumn("success",
+                makeCell: () => MakeLabel("SuccessField", "table-entry"),
+                bindCell: (el, i) =>
+                {
+                    Label label = (Label)el;
+                    bool  failed = !string.IsNullOrEmpty(displayedList[i].GetFailureReasons());
+                    label.text        = failed ? "x" : "✓";
+                    label.style.color = failed ? ChartColors.Orange : ChartColors.Lime;
+                });
         }
 
-        private void PatientSelectorChanged(ChangeEvent<string> evt)
+        /// <summary>Wires makeCell + bindCell for one named column.</summary>
+        private void SetupColumn(string columnName,
+                                  Func<VisualElement>         makeCell,
+                                  Action<VisualElement, int>  bindCell)
         {
-            ApplyFilterAndSort();
-        }
-
-        private void FillSurgeries(List<Surgery> surgeries)
-        {
-            // Clear existing entries in the ScrollView
-            foreach (VisualElement child in scrollView.contentContainer.Children().ToList())
+            Column col = listView.columns[columnName];
+            if (col == null)
             {
-                scrollView.contentContainer.Remove(child);
+                Debug.LogWarning($"[StatisticsOverview] Column '{columnName}' not found.");
+                return;
             }
-
-            foreach (Surgery surgery in surgeries)
-            {
-                VisualElement entry = new();
-                entry.AddToClassList("all-statistics-entry");
-
-                // Make the whole entry clickable
-                entry.RegisterCallback<ClickEvent>(_ => SwitchToDetailsView(surgery));
-                entry.AddToClassList("clickable-entry"); // Style für hover etc. (optional)
-
-                // Date column
-                Label dateField = new(surgery.Timestamp.ToString("dd.MM.yyyy"));
-                dateField.style.width = new StyleLength(150);
-                dateField.name = "DateField";
-                dateField.AddToClassList("table-entry");
-
-                // Time column
-                Label timeField = new(surgery.Timestamp.ToString("HH:mm:ss"));
-                timeField.style.width = new StyleLength(75);
-                timeField.name = "TimeField";
-                timeField.AddToClassList("table-entry");
-
-                // LLETZ column
-                Label lletzField = new(surgery.LLETZ.ToString());
-                lletzField.style.width = new StyleLength(75);
-                lletzField.name = "LLETZField";
-                lletzField.AddToClassList("table-entry");
-
-                // Max Depth column
-                Label maxDepthField = new(surgery.MaxDepthInMm.ToString("F1", CultureInfo.CurrentCulture));
-                maxDepthField.style.width = new StyleLength(150);
-                maxDepthField.name = "MaxDepthField";
-                maxDepthField.AddToClassList("table-entry");
-
-                // Success column
-                Label successField = new((surgery.GetFailureReasons() != "") ? "x" : "✓");
-                successField.style.width = new StyleLength(75);
-                successField.name = "SuccessField";
-                successField.style.color = successField.text == "x" ? ChartColors.Orange : ChartColors.Lime;
-                successField.AddToClassList("table-entry");
-
-                // Assemble the row
-                entry.Add(dateField);
-                entry.Add(timeField);
-                entry.Add(lletzField);
-                entry.Add(maxDepthField);
-                entry.Add(successField);
-
-                // Add to the scroll view
-                scrollView.Add(entry);
-            }
+            col.makeCell = makeCell;
+            col.bindCell = bindCell;
         }
 
-
-        /// <summary>
-        /// Invokes the OnDetailsRequested event with the provided surgery details.
-        /// This method is typically called when the "Details" button is clicked,
-        /// allowing MainMenuStatisticsView to handle the request
-        /// for switching to the detailed view of the specified surgery.
-        /// </summary>
-        /// <param name="surgery">The surgery data to be passed to the event subscribers.</param>
-        private void SwitchToDetailsView(Surgery surgery)
+        private static Label MakeLabel(string name, string ussClass)
         {
+            Label label = new();
+            label.name  = name;
+            label.AddToClassList(ussClass);
+            return label;
+        }
+
+        // ─────────────────────────────────────────────────────────────────────────
+        // Localized column titles
+        // (replaces the old TableHeaderContainer Labels with their Bindings)
+        // ─────────────────────────────────────────────────────────────────────────
+
+        private void SetupLocalizedColumnTitles()
+        {
+            AsyncOperationHandle<StringTable> statsHandle =
+                LocalizationSettings.StringDatabase.GetTableAsync(ProjectConstants.StringTableStatistics);
+
+            if (statsHandle.IsDone)
+                ApplyStatsTitles(statsHandle.Result);
+            else
+                statsHandle.Completed += op =>
+                {
+                    if (op.Status == AsyncOperationStatus.Succeeded)
+                        ApplyStatsTitles(op.Result);
+                    else
+                        Debug.LogError("[StatisticsOverview] Failed to load Statistics table for column titles.");
+                };
+        }
+        
+        private void ApplyStatsTitles(StringTable table)
+        {
+            SetColumnTitle("date",           table, "Overview.Date.Label");
+            SetColumnTitle("time",           table, "Overview.Time.Label");
+            SetColumnTitle("depth",          table, "Overview.MaxDepth.Label");
+            SetColumnTitle("success",        table, "Overview.Success.Label");
+            SetColumnTitle("referenceRange", table, "Overview.ReferenceRange.Label");
+            SetColumnTitle("patient",        table, "Overview.Patient.Label");
+        }
+
+        
+        private void SetColumnTitle(string columnName, StringTable table, string entryKey)
+        {
+            string title = table?.GetEntry(entryKey)?.GetLocalizedString();
+            if (title != null && listView?.columns[columnName] != null)
+                listView.columns[columnName].title = title;
+            else
+                Debug.LogWarning($"[StatisticsOverview] Column title not resolved: column='{columnName}' entry='{entryKey}'");
+        }
+
+        // ─────────────────────────────────────────────────────────────────────────
+        // Filtering & sorting
+        // ─────────────────────────────────────────────────────────────────────────
+
+        private void ApplyFilterAndSort()
+        {
+            if (allSurgeries == null) return;
+
+            // ── Patient filter ──────────────────────────────────────────────────
+            string selectedPatient = patientSelector?.value ?? "All";
+            int patientID = selectedPatient == "All" ? -1
+                : patientRepository?.GetAll()
+                      .FirstOrDefault(p => p.Name == selectedPatient)?.ID ?? -1;
+
+            IEnumerable<Surgery> filtered = patientID == -1
+                ? allSurgeries
+                : allSurgeries.Where(s => s.FindingID == patientID);
+
+            // ── Surgery-type filter (localized) ─────────────────────────────────
+            StringTable table = LocalizationSettings.StringDatabase
+                                    .GetTable(ProjectConstants.StringTableStatistics);
+
+            string failedLabel    = table?.GetEntry("Overview.Filter.Failed")   ?.GetLocalizedString() ?? "Failed";
+            string succeededLabel = table?.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString() ?? "Succeeded";
+
+            string selected = surgerySelector?.value ?? "";
+            if (selected == failedLabel)
+                filtered = filtered.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons()));
+            else if (selected == succeededLabel)
+                filtered = filtered.Where(s =>  string.IsNullOrEmpty(s.GetFailureReasons()));
+
+            // ── Column sort ──────────────────────────────────────────────────────
+            filtered = ApplyColumnSort(filtered);
+
+            // ── Push to ListView ─────────────────────────────────────────────────
+            displayedList.Clear();
+            displayedList.AddRange(filtered);
+            listView.itemsSource = displayedList;
+            listView.Rebuild();
+        }
+
+        private IEnumerable<Surgery> ApplyColumnSort(IEnumerable<Surgery> source)
+        {
+            SortColumnDescriptions sortDescs = listView.sortColumnDescriptions;
+
+            if (sortDescs == null || sortDescs.Count == 0)
+                return source.OrderByDescending(s => s.Timestamp); // default: newest first
+
+            SortColumnDescription primary   = sortDescs[0];
+            bool                  ascending = primary.direction == SortDirection.Ascending;
+
+            return primary.columnName switch
+            {
+                "date"    => ascending
+                    ? source.OrderBy(s => s.Timestamp)
+                    : source.OrderByDescending(s => s.Timestamp),
+
+                "patient" => ascending
+                    ? source.OrderBy(s =>    patientRepository?.GetById(s.FindingID)?.Name ?? "")
+                    : source.OrderByDescending(s => patientRepository?.GetById(s.FindingID)?.Name ?? ""),
+
+                "lletz"   => ascending
+                    ? source.OrderBy(s => s.LLETZ)
+                    : source.OrderByDescending(s => s.LLETZ),
+
+                "depth"   => ascending
+                    ? source.OrderBy(s => s.MaxDepthInMm)
+                    : source.OrderByDescending(s => s.MaxDepthInMm),
+
+                "success" => ascending
+                    ? source.OrderBy(s => s.GetFailureReasons())
+                    : source.OrderByDescending(s => s.GetFailureReasons()),
+
+                _         => source.OrderByDescending(s => s.Timestamp)
+            };
+        }
+
+        // ─────────────────────────────────────────────────────────────────────────
+        // Event handlers
+        // ─────────────────────────────────────────────────────────────────────────
+
+        private void OnSurgeryFilterChanged(ChangeEvent<string> _) => ApplyFilterAndSort();
+        private void OnPatientFilterChanged(ChangeEvent<string> _) => ApplyFilterAndSort();
+        private void OnColumnSortingChanged()                       => ApplyFilterAndSort();
+
+        private void OnLocaleChanged(Locale _)
+        {
+            SetupLocalizedDropdownChoices();
+            SetupLocalizedColumnTitles();
+        }
+
+        private void OnSelectionChanged(IEnumerable<object> selected)
+        {
+            Surgery surgery = selected.OfType<Surgery>().FirstOrDefault();
+            if (surgery == null) return;
+
+            // Fire first, then clear – so the subscriber receives the event
+            // before the selection state is reset.
             OnDetailsRequested?.Invoke(surgery);
+
+            // Defer ClearSelection by one frame so the ListView does not
+            // immediately re-trigger a selection-changed with an empty list.
+            listView.schedule.Execute(() => listView.ClearSelection());
+        }
+
+        // ─────────────────────────────────────────────────────────────────────────
+        // Dropdown setup
+        // ─────────────────────────────────────────────────────────────────────────
+
+        private void SetupLocalizedDropdownChoices()
+        {
+            AsyncOperationHandle<StringTable> handle =
+                LocalizationSettings.StringDatabase.GetTableAsync(ProjectConstants.StringTableStatistics);
+
+            if (handle.IsDone)
+            {
+                ApplyLocalizedChoices(handle.Result);
+            }
+            else
+            {
+                handle.Completed += op =>
+                {
+                    if (op.Status == AsyncOperationStatus.Succeeded)
+                        ApplyLocalizedChoices(op.Result);
+                    else
+                        Debug.LogError("[StatisticsOverview] Failed to load StringTable 'Statistics'.");
+                };
+            }
+        }
+
+        private void ApplyLocalizedChoices(StringTable table)
+        {
+            if (surgerySelector == null || table == null) return;
+
+            List<string> choices = new();
+            foreach (string key in surgeryDropdownKeys)
+            {
+                StringTableEntry entry = table.GetEntry(key);
+                choices.Add(entry != null ? entry.GetLocalizedString() : $"[{key}]");
+            }
+
+            surgerySelector.choices = choices;
+            if (choices.Count > 0)
+            {
+                surgerySelector.value = choices[0];
+                surgerySelector.index = 0;
+            }
+        }
+
+        private void SetupPatientDropdownChoices()
+        {
+            if (patientRepository == null || patientSelector == null) return;
+
+            List<string> choices = new() { "All" };
+            foreach (IPatientData p in patientRepository.GetAll())
+                choices.Add(p.Name);
+
+            patientSelector.choices = choices;
+            if (choices.Count > 0)
+            {
+                patientSelector.value = choices[0];
+                patientSelector.index = 0;
+            }
         }
     }
 }
