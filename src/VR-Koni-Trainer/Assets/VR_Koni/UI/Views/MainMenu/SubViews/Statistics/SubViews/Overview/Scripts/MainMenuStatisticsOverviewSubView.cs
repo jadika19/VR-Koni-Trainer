@@ -203,9 +203,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetColumnTitle("date",           table, "Overview.Date.Label");
             SetColumnTitle("time",           table, "Overview.Time.Label");
             SetColumnTitle("depth",          table, "Overview.MaxDepth.Label");
-            SetColumnTitle("success",        table, "Overview.Success.Label");
             SetColumnTitle("referenceRange", table, "Overview.ReferenceRange.Label");
-            SetColumnTitle("patient",        table, "Overview.Patient.Label");
+            SetColumnTitle("patient",        table, "Overview.Name.Label");
+            SetColumnTitle("success",        table, "Overview.Success.Label");
         }
 
         
