@@ -325,7 +325,7 @@ namespace VR_Koni.Features.Export.Data
                 graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.PatternType = ExcelFillStyle.Solid;
                 graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.BackgroundColor.SetColor(Color.CornflowerBlue);
 
-                if (maxTimeValue < surgeryData.DepthData.Max(t => t.Item1))
+                if (surgeryData.DepthData.Any() && maxTimeValue < surgeryData.DepthData.Max(t => t.Item1))
                 {
                     maxTimeValue = surgeryData.DepthData.Max(t => t.Item1);
                     depthOverviewChart.XAxis.MaxValue = maxTimeValue;
@@ -336,7 +336,7 @@ namespace VR_Koni.Features.Export.Data
                     mainDirectionOverviewChart.XAxis.MajorUnit = Math.Round(maxTimeValue / 10.0, 2);
                 }
 
-                if (maxMainDirectionValue < surgeryData.MainDirectionData.Max(t => t.Item1))
+                if (surgeryData.MainDirectionData.Any() && maxMainDirectionValue < surgeryData.MainDirectionData.Max(t => t.Item1))
                 {
                     maxMainDirectionValue = surgeryData.MainDirectionData.Max(t => t.Item1);
                     deviationOverviewChart.XAxis.MaxValue = maxMainDirectionValue;
@@ -426,18 +426,43 @@ namespace VR_Koni.Features.Export.Data
             List<Tuple<float, float>> velocityData = surgeryData.VelocityData;
             List<Tuple<float, float>> deviationData = surgeryData.MainDirectionData;
 
-            depthChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
+            if (depthData.Any())
+            {
+                float maxDepthTime = depthData.Max(t => t.Item1);
+                depthChart.XAxis.MaxValue = maxDepthTime;
+                depthChart.XAxis.MajorUnit = Math.Round(maxDepthTime / 10.0, 2);
+                velocityChart.XAxis.MaxValue = maxDepthTime;
+                velocityChart.XAxis.MajorUnit = Math.Round(maxDepthTime / 10.0, 2);
+                mainDirectionChart.XAxis.MaxValue = maxDepthTime;
+                mainDirectionChart.XAxis.MajorUnit = Math.Round(maxDepthTime / 10.0, 2);
+            }
+            else
+            {
+                depthChart.XAxis.MaxValue = 1;
+                depthChart.XAxis.MajorUnit = 1;
+                velocityChart.XAxis.MaxValue = 1;
+                velocityChart.XAxis.MajorUnit = 1;
+                mainDirectionChart.XAxis.MaxValue = 1;
+                mainDirectionChart.XAxis.MajorUnit = 1;
+            }
+
             depthChart.XAxis.MinValue = 0;
-            depthChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
-            deviationChart.XAxis.MaxValue = deviationData.Max(t => t.Item1);
-            deviationChart.XAxis.MinValue = 0;
-            deviationChart.XAxis.MajorUnit = Math.Round(deviationData.Max(t => t.Item1) / 10.0, 2);
-            velocityChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
             velocityChart.XAxis.MinValue = 0;
-            velocityChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
-            mainDirectionChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
             mainDirectionChart.XAxis.MinValue = 0;
-            mainDirectionChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
+
+            if (deviationData.Any())
+            {
+                float maxDeviation = deviationData.Max(t => t.Item1);
+                deviationChart.XAxis.MaxValue = maxDeviation;
+                deviationChart.XAxis.MajorUnit = Math.Round(maxDeviation / 10.0, 2);
+            }
+            else
+            {
+                deviationChart.XAxis.MaxValue = 1;
+                deviationChart.XAxis.MajorUnit = 1;
+            }
+
+            deviationChart.XAxis.MinValue = 0;
 
             for (int i = 0; i < depthData.Count; i++)
             {
