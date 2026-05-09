@@ -1,3 +1,9 @@
 {
-  "name": "VR_Koni.UI.MainMenu"
+  "name": "VR_Koni.UI.MainMenu",
+  "references": [
+    "VR_Koni.Core",
+    "VR_Koni.Domain",
+    "VR_Koni.UI.Base",
+    "Unity.Localization"
+  ]
 }
