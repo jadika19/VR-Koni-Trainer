@@ -56,7 +56,7 @@ namespace VR_Koni.Features.Export.Data
             public string FailureReasons { get; set; }
         }
 
-        public ExcelExportService(ISurgeryRepository surgeryRepository)
+        protected ExcelExportService(ISurgeryRepository surgeryRepository)
         {
             this.surgeryRepository = surgeryRepository;
         }
@@ -81,7 +81,7 @@ namespace VR_Koni.Features.Export.Data
 
                 ct.ThrowIfCancellationRequested();
 
-                List<Surgery> surgeries = new List<Surgery>(surgeryRepository.GetAllExcludingAdmin());
+                List<Surgery> surgeries = new(surgeryRepository.GetAllExcludingAdmin());
                 List<SurgeryExportData> exportData = PreResolveSurgeryData(surgeries);
 
                 progress?.Report(new ExportProgress(
@@ -125,7 +125,7 @@ namespace VR_Koni.Features.Export.Data
                             GenerateGraphWorksheet(entry.Value, $"{entry.Key}_Graphs");
 
                             userIndex++;
-                            float userPercent = 20f + (userIndex / (float)userCount) * 60f;
+                            float userPercent = 20f + userIndex / (float)userCount * 60f;
                             progress?.Report(new ExportProgress(
                                 ExportPhase.Exporting, userPercent, "PhaseExporting"));
                         }
@@ -196,7 +196,7 @@ namespace VR_Koni.Features.Export.Data
         private static Dictionary<string, List<SurgeryExportData>> CreateUserMapping(
             List<SurgeryExportData> surgeryDataList)
         {
-            Dictionary<string, List<SurgeryExportData>> userMapping = new Dictionary<string, List<SurgeryExportData>>();
+            Dictionary<string, List<SurgeryExportData>> userMapping = new();
 
             foreach (SurgeryExportData surgeryData in surgeryDataList)
             {
@@ -325,7 +325,7 @@ namespace VR_Koni.Features.Export.Data
                 graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.PatternType = ExcelFillStyle.Solid;
                 graphSheet.Cells[graphRow, 1, graphRow, 41].Style.Fill.BackgroundColor.SetColor(Color.CornflowerBlue);
 
-                if (maxTimeValue < surgeryData.DepthData.Max(t => t.Item1))
+                if (surgeryData.DepthData.Any() && maxTimeValue < surgeryData.DepthData.Max(t => t.Item1))
                 {
                     maxTimeValue = surgeryData.DepthData.Max(t => t.Item1);
                     depthOverviewChart.XAxis.MaxValue = maxTimeValue;
@@ -336,7 +336,7 @@ namespace VR_Koni.Features.Export.Data
                     mainDirectionOverviewChart.XAxis.MajorUnit = Math.Round(maxTimeValue / 10.0, 2);
                 }
 
-                if (maxMainDirectionValue < surgeryData.MainDirectionData.Max(t => t.Item1))
+                if (surgeryData.MainDirectionData.Any() && maxMainDirectionValue < surgeryData.MainDirectionData.Max(t => t.Item1))
                 {
                     maxMainDirectionValue = surgeryData.MainDirectionData.Max(t => t.Item1);
                     deviationOverviewChart.XAxis.MaxValue = maxMainDirectionValue;
@@ -347,8 +347,8 @@ namespace VR_Koni.Features.Export.Data
                     saveOverviewSurgery = true;
 
                 ProcessSurgeryData(graphSheet, surgeryData, ref dataRow, ref graphRow,
-                    ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart,
-                    velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
+                                   ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart,
+                                   velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
 
                 remainingNumberOfSurgeries--;
             }
@@ -361,8 +361,8 @@ namespace VR_Koni.Features.Export.Data
         //  Row / chart / image helpers
         // =====================================================================
 
-        private void AddSurgeryRow(ExcelWorksheet statsSheet, SurgeryExportData surgeryData,
-            int row, List<SurgeryExportData> surgeryDataList)
+        private static void AddSurgeryRow(ExcelWorksheet statsSheet, SurgeryExportData surgeryData,
+                                          int row, List<SurgeryExportData> surgeryDataList)
         {
             Surgery surgery = surgeryData.Surgery;
             string sheetName = $"'{surgery.Username}_Data'";
@@ -378,7 +378,6 @@ namespace VR_Koni.Features.Export.Data
                 if (data.Surgery.Id == surgery.Id) break;
                 surgeryIndex++;
             }
-
             int targetRow = FIRST_GRAPH_ROW + ROWS_PER_SURGERY * surgeryIndex;
             string graphLink = $"#{graphName}!A{targetRow}";
 
@@ -395,23 +394,23 @@ namespace VR_Koni.Features.Export.Data
             statsSheet.Cells[$"I{row}"].Value = surgeryData.FailureReasons;
         }
 
-        private void ProcessSurgeryData(ExcelWorksheet graphSheet, SurgeryExportData surgeryData,
-            ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries,
-            ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart,
-            ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart,
-            bool saveOverviewSurgery)
+        private static void ProcessSurgeryData(ExcelWorksheet graphSheet, SurgeryExportData surgeryData,
+                                               ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries,
+                                               ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart,
+                                               ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart,
+                                               bool saveOverviewSurgery)
         {
             AddChartToWorksheet(graphSheet, surgeryData, ref dataRow, ref graphRow,
-                ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart,
-                velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
+                                ref overviewNumberOfSurgeries, depthOverviewChart, deviationOverviewChart,
+                                velocityOverviewChart, mainDirectionOverviewChart, saveOverviewSurgery);
             AddImageToChart(graphSheet, surgeryData, ref graphRow);
         }
 
-        private void AddChartToWorksheet(ExcelWorksheet graphSheet, SurgeryExportData surgeryData,
-            ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries,
-            ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart,
-            ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart,
-            bool saveOverviewSurgery)
+        private static void AddChartToWorksheet(ExcelWorksheet graphSheet, SurgeryExportData surgeryData,
+                                                ref int dataRow, ref int graphRow, ref int overviewNumberOfSurgeries,
+                                                ExcelChart depthOverviewChart, ExcelChart deviationOverviewChart,
+                                                ExcelChart velocityOverviewChart, ExcelChart mainDirectionOverviewChart,
+                                                bool saveOverviewSurgery)
         {
             Surgery s = surgeryData.Surgery;
 
@@ -427,18 +426,43 @@ namespace VR_Koni.Features.Export.Data
             List<Tuple<float, float>> velocityData = surgeryData.VelocityData;
             List<Tuple<float, float>> deviationData = surgeryData.MainDirectionData;
 
-            depthChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
+            if (depthData.Any())
+            {
+                float maxDepthTime = depthData.Max(t => t.Item1);
+                depthChart.XAxis.MaxValue = maxDepthTime;
+                depthChart.XAxis.MajorUnit = Math.Round(maxDepthTime / 10.0, 2);
+                velocityChart.XAxis.MaxValue = maxDepthTime;
+                velocityChart.XAxis.MajorUnit = Math.Round(maxDepthTime / 10.0, 2);
+                mainDirectionChart.XAxis.MaxValue = maxDepthTime;
+                mainDirectionChart.XAxis.MajorUnit = Math.Round(maxDepthTime / 10.0, 2);
+            }
+            else
+            {
+                depthChart.XAxis.MaxValue = 1;
+                depthChart.XAxis.MajorUnit = 1;
+                velocityChart.XAxis.MaxValue = 1;
+                velocityChart.XAxis.MajorUnit = 1;
+                mainDirectionChart.XAxis.MaxValue = 1;
+                mainDirectionChart.XAxis.MajorUnit = 1;
+            }
+
             depthChart.XAxis.MinValue = 0;
-            depthChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
-            deviationChart.XAxis.MaxValue = deviationData.Max(t => t.Item1);
-            deviationChart.XAxis.MinValue = 0;
-            deviationChart.XAxis.MajorUnit = Math.Round(deviationData.Max(t => t.Item1) / 10.0, 2);
-            velocityChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
             velocityChart.XAxis.MinValue = 0;
-            velocityChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
-            mainDirectionChart.XAxis.MaxValue = depthData.Max(t => t.Item1);
             mainDirectionChart.XAxis.MinValue = 0;
-            mainDirectionChart.XAxis.MajorUnit = Math.Round(depthData.Max(t => t.Item1) / 10.0, 2);
+
+            if (deviationData.Any())
+            {
+                float maxDeviation = deviationData.Max(t => t.Item1);
+                deviationChart.XAxis.MaxValue = maxDeviation;
+                deviationChart.XAxis.MajorUnit = Math.Round(maxDeviation / 10.0, 2);
+            }
+            else
+            {
+                deviationChart.XAxis.MaxValue = 1;
+                deviationChart.XAxis.MajorUnit = 1;
+            }
+
+            deviationChart.XAxis.MinValue = 0;
 
             for (int i = 0; i < depthData.Count; i++)
             {
@@ -497,11 +521,9 @@ namespace VR_Koni.Features.Export.Data
                 sheet.Cells[startRow, firstColumn, endRow, firstColumn]);
             series.Header = header;
 
-            if (series is ExcelScatterChartSerie scatterSeries)
-            {
-                scatterSeries.Marker.Size = 2;
-                scatterSeries.Marker.Style = eMarkerStyle.None;
-            }
+            if (series is not ExcelScatterChartSerie scatterSeries) return;
+            scatterSeries.Marker.Size = 2;
+            scatterSeries.Marker.Style = eMarkerStyle.None;
         }
 
         private static void AddImageToChart(ExcelWorksheet graphSheet, SurgeryExportData surgeryData,
@@ -509,7 +531,7 @@ namespace VR_Koni.Features.Export.Data
         {
             const int IMAGE_WIDTH = 600;
             const double ASPECT_RATIO = 9.0 / 16.0;
-            int imageHeight = (int)(IMAGE_WIDTH * ASPECT_RATIO);
+            const int IMAGE_HEIGHT = (int)(IMAGE_WIDTH * ASPECT_RATIO);
 
             string[] imagePaths = Array.Empty<string>();
             if (!string.IsNullOrEmpty(surgeryData.ImagePath) && Directory.Exists(surgeryData.ImagePath))
@@ -526,7 +548,7 @@ namespace VR_Koni.Features.Export.Data
                 ExcelPicture picture = graphSheet.Drawings.AddPicture(pictureName, new FileInfo(imagePaths[i]));
                 int column = i * CHART_COLUMN_SIZE;
                 picture.SetPosition(graphRow, 0, column + 1, 0);
-                picture.SetSize(IMAGE_WIDTH, imageHeight);
+                picture.SetSize(IMAGE_WIDTH, IMAGE_HEIGHT);
             }
 
             graphRow += IMAGE_ROW_SIZE;
