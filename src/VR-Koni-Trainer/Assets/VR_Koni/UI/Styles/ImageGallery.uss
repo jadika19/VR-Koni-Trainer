@@ -21,7 +21,7 @@
 }
 
 .fullscreen-gallery {
-    background-color: rgba(0, 0, 0, 0.86);
+    background-color: var(--overlay-strong);
 }
 
 .fullscreen-navigation-button {
@@ -29,19 +29,21 @@
     top: 45%;
     width: 120px;
     height: 160px;
-    background-color: rgba(0, 0, 0, 0.36);
-    background-size: 54px 54px;
+    background-color: var(--color-button-bg);
+    background-size: 32px 56px;
     background-repeat: no-repeat;
     background-position: center;
+    -unity-background-image-tint-color: var(--color-button-text);
     border-width: 0;
 }
 
 .fullscreen-navigation-button:hover {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: var(--color-button-bg-hover);
 }
 
 .fullscreen-navigation-button:disabled {
     opacity: 0.25;
+    background-color: var(--color-button-disbaled-bg);
 }
 
 .fullscreen-navigation-button-left {
