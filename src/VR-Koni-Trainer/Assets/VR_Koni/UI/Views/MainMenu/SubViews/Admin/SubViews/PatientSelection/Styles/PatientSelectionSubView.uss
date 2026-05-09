@@ -1,36 +1,83 @@
-/* =========================================================
-   LEFT SIDE: PATIENT LIST
-   ========================================================= */
-
-.patient-list-container {
-    width: 350px;
+/* Root */
+.patient-selection-root {
     flex-direction: column;
-    min-width: 0;
-}
-
-.patient-list {
-    background-color: var(--color-bg);
-    border-radius: var(--radius-m);
     flex-grow: 1;
     min-height: 0;
-    width: 100%;
 }
 
-/* =========================================================
-   RIGHT SIDE: PATIENT DETAILS (LEFT + RIGHT)
-   ========================================================= */
-
-.patient-details {
-    flex-grow: 1;
+/* HEADER */
+.patient-header-row {
     flex-direction: row;
-    min-width: 0;
+    align-items: flex-start;
+    margin-bottom: var(--space-m);
+}
+
+.patient-selector-col {
+    flex-direction: column;
+}
+
+/* VR: DropdownField gross genug fuer Ray Interactor */
+.patient-dropdown {
+    min-width: 300px;
+    min-height: 48px;
+    margin-bottom: var(--space-s);
+}
+
+.patient-dropdown .unity-base-popup-field__input {
+    min-height: 48px;
+    padding-left: var(--space-s);
+    padding-right: var(--space-s);
+}
+
+/* Button + aktiver Patient in einer Zeile */
+.button-active-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* VR: Button klar getrennt unter Dropdown */
+.set-active-button {
+    min-height: 48px;
+    min-width: 200px;
+    margin-right: var(--space-m);
+}
+
+/* Aktiver Patient inline neben Button */
+.active-patient-chip {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-m);
+    padding-top: var(--space-xs);
+    padding-bottom: var(--space-xs);
+    padding-left: var(--space-s);
+    padding-right: var(--space-s);
+    border-left-width: 3px;
+    border-left-color: var(--color-success);
+}
+
+.active-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--color-success);
+    flex-shrink: 0;
+    margin-right: var(--space-xs);
+}
+
+.active-chip-label {
+    -unity-font-style: bold;
+    font-size: var(--font-size-s);
+}
+
+/* CONTENT ROW */
+.patient-content-row {
+    flex-direction: row;
+    flex-grow: 1;
     min-height: 0;
 }
 
-/* =========================================================
-   DETAILS LEFT
-   ========================================================= */
-
+/* LEFT */
 .details-left {
     flex-grow: 1;
     flex-direction: column;
@@ -38,15 +85,44 @@
     min-width: 0;
 }
 
-/* =========================================================
-   DESCRIPTION AREA
-   ========================================================= */
+.patient-name-label {
+    margin-bottom: var(--space-s);
+}
+
+.attributes-container {
+    flex-direction: column;
+    margin-bottom: var(--space-m);
+}
+
+.attribute-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 32px;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-border);
+}
+
+.attribute-key {
+    width: 130px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-s);
+}
+
+.attribute-value {
+    flex-grow: 1;
+    font-size: var(--font-size-s);
+    -unity-font-style: bold;
+}
+
+.child-wish-label.positive { color: var(--color-success); }
+.child-wish-label.negative { color: var(--color-danger); }
 
 .description-container {
     flex-direction: row;
-    margin-top: var(--space-m);
+    flex-grow: 1;
     min-height: 0;
     min-width: 0;
+    margin-top: var(--space-s);
 }
 
 .details-scroll {
@@ -55,41 +131,31 @@
     min-width: 0;
 }
 
-.description-text {
-    white-space: normal;
-}
+.description-text { white-space: normal; }
 
-/* =========================================================
-   DETAILS RIGHT
-   ========================================================= */
-
+/* RIGHT: oben ausgerichtet, kein oberer Abstand */
 .details-right {
-    margin-top: var(--space-m);
-    width: 280px;
+    width: 300px;
     flex-direction: column;
     min-width: 0;
+    align-self: flex-start;
 }
 
 .patient-image {
     width: 100%;
-    height: 300px;
+    height: 220px;
     border-radius: var(--radius-m);
-    margin-bottom: var(--space-s);
+    margin-bottom: var(--space-xs);
 }
 
+/* Parameter-Block direkt unter dem Bild */
 .parameter-block {
     background-color: var(--color-surface);
-    padding: var(--space-s);
+    padding-top: var(--space-s);
+    padding-left: var(--space-s);
+    padding-right: var(--space-s);
+    padding-bottom: var(--space-m);
     border-radius: var(--radius-m);
-    margin-top: var(--space-m);
-    margin-bottom: var(--space-s);
-}
-
-.difficulty-block {
-    background-color: var(--color-surface);
-    padding: var(--space-s);
-    border-radius: var(--radius-m);
-    margin-top: var(--space-l);
 }
 
 .parameter-title {
@@ -97,37 +163,28 @@
     margin-bottom: var(--space-xs);
 }
 
-/* =========================================================
-   CUT DEPTH ROWS
-   ========================================================= */
-
 .depth-row {
     flex-direction: row;
     align-items: center;
-    min-height: 34px;
+    min-height: 40px;
     margin-bottom: var(--space-2xs);
 }
 
-.depth-label {
-    flex-grow: 1;
-    font-size: var(--font-size-xs);
-}
+.depth-label { flex-grow: 1; font-size: var(--font-size-xs); }
 
 .depth-field {
     width: 60px;
-    height: 30px;
-    min-height: 30px;
+    height: 36px;
+    min-height: 36px;
     margin-left: var(--space-xs);
 }
 
 .depth-field .unity-base-field__input,
 .depth-field .unity-text-input {
-    height: 30px;
-    min-height: 30px;
+    height: 36px;
+    min-height: 36px;
     padding-top: 0;
     padding-bottom: 0;
-    margin-top: 0;
-    margin-bottom: 0;
     -unity-text-align: middle-center;
 }
 
@@ -139,24 +196,14 @@
 
 .save-cut-button {
     margin-top: var(--space-s);
+    min-height: 44px;
 }
 
-/* =========================================================
-   DIFFICULTY LABEL
-   ========================================================= */
-
-.difficulty-label {
-    -unity-font-style: bold;
-}
-
-.difficulty-easy {
+/* Speicher-Bestaetigung */
+.save-confirm-label {
     color: var(--color-success);
-}
-
-.difficulty-medium {
-    color: var(--color-warning);
-}
-
-.difficulty-high {
-    color: var(--color-danger);
+    -unity-font-style: bold;
+    font-size: var(--font-size-xs);
+    margin-top: var(--space-xs);
+    -unity-text-align: middle-center;
 }

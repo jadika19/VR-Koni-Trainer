@@ -5,10 +5,11 @@ namespace VR_Koni.Core.UI
 {
     public interface IPatientSelectionView
     {
-        event Action<int> OnPatientSelected;
+        event Action<int> OnPatientPreviewed;
+        event Action<int> OnSetActivePatientRequested;
         event Action<int, int, int> OnCutDepthSaveRequested;
 
-        void LoadPatients(IReadOnlyList<IPatientData> patients, IPatientData currentSelection);
+        void LoadPatients(IReadOnlyList<IPatientData> patients, IPatientData activePatient);
         void ShowDetails(
             IPatientData patient,
             string formattedAge,
@@ -18,6 +19,6 @@ namespace VR_Koni.Core.UI
             string medicationTitle,
             int minDepth,
             int maxDepth);
-        void SetSelectedPatientId(int patientId);
+        void SetActivePatient(IPatientData patient);
     }
 }
