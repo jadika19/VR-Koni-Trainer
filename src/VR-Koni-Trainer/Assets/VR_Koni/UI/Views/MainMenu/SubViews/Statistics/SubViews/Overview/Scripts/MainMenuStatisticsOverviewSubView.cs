@@ -13,6 +13,7 @@ using VR_Koni.Core.UI;
 using VR_Koni.GUI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.Domain;
+using VR_Koni.Core.Repositories;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {
@@ -26,6 +27,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         public VisualElement RootElement { get; private set; }
         private ScrollView scrollView;
+        private DropdownField patientSelector;
         private DropdownField surgerySelector;
         private List<Surgery> allSurgeries = new();
         private Button sortButton;
@@ -34,7 +36,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private Sprite sortDownSprite;
         private Sprite sortUpSprite;
         private Label dateLabel;
+        private IPatientRepository patientRepository;
 
+        public void SetPatientRepository(IPatientRepository patientRepository)
+        {
+            this.patientRepository = patientRepository;
+            if (RootElement != null)
+                SetupPatientDropdownChoicesFromPatientRepository();
+        }
 
         private readonly string[] surgeryDropdownKeys = new[]
         {
@@ -50,6 +59,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             RootElement = rootElement;
 
             scrollView = rootElement.Q<ScrollView>("OverviewListView");
+            patientSelector = rootElement.Q<DropdownField>("PatientDropdownSelector");
             surgerySelector = rootElement.Q<DropdownField>("SurgeryDropdownSelector");
 
             dateLabel = rootElement.Q<Label>("DateLabel");
@@ -114,7 +124,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             if (allSurgeries == null)
                 return;
 
-            string selected = surgerySelector?.value ?? "";
+            string selectedKindOfSurgery = surgerySelector?.value ?? "";
+            string selectedPatient = patientSelector?.value ?? "";
+            int patientID = selectedPatient == "All" ? -1 : 
+                patientRepository.GetAll().FirstOrDefault(p => p.Name == selectedPatient)?.ID ?? -1;
 
             StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
 
@@ -124,13 +137,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 table.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString() ??
                 "Succeeded";
 
-            List<Surgery> filtered = allSurgeries;
+            List<Surgery> filtered = new List<Surgery>();
+            if (patientID == -1) 
+                filtered = allSurgeries;
+            else
+            {
+                foreach (Surgery surgery in allSurgeries)
+                {
+                    if (surgery.FindingID == patientID)
+                        filtered.Add(surgery);
+                }
+            }
+            
+            if (selectedKindOfSurgery == failedKey)
+                filtered = filtered.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
 
-            if (selected == failedKey)
-                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-
-            else if (selected == succeededKey)
-                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
+            else if (selectedKindOfSurgery == succeededKey)
+                filtered = filtered.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
 
             filtered = SortSurgeriesByTimestamp(filtered);
 
@@ -197,14 +220,38 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
         }
 
+        private void SetupPatientDropdownChoicesFromPatientRepository()
+        {
+            if (patientRepository == null || patientSelector == null)
+                return;
+            
+            List<string> patientChoices = new List<string>();
+            patientChoices.Add("All");
+            
+            foreach (IPatientData patient in patientRepository.GetAll())
+            {
+                patientChoices.Add(patient.Name);
+            }
+            
+            patientSelector.choices = patientChoices;
+            if (patientChoices.Count > 0)
+            {
+                patientSelector.value = patientChoices[0];
+                patientSelector.index = 0;
+            }
+            
+        }
+
         public void SubscribeToEvents()
         {
             surgerySelector.RegisterValueChangedCallback(SurgerySelectorChanged);
+            patientSelector.RegisterValueChangedCallback(PatientSelectorChanged);
         }
 
         public void UnsubscribeFromEvents()
         {
             surgerySelector.UnregisterValueChangedCallback(SurgerySelectorChanged);
+            patientSelector.UnregisterValueChangedCallback(PatientSelectorChanged);
             LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
         }
 
@@ -212,6 +259,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         //Surgery dropdown filter logic
         private void SurgerySelectorChanged(ChangeEvent<string> evt)
+        {
+            ApplyFilterAndSort();
+        }
+
+        private void PatientSelectorChanged(ChangeEvent<string> evt)
         {
             ApplyFilterAndSort();
         }

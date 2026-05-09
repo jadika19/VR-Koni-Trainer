@@ -41,8 +41,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         public void SetPatientRepository(IPatientRepository patientRepository)
         {
             this.patientRepository = patientRepository;
+            overviewSubView.SetPatientRepository(patientRepository);
             if (detailsRoot != null)
+            {
                 surgeryDetailsSubView.SetupVisualElements(detailsRoot, patientRepository);
+            }
+                
         }
 
         public void SetupVisualElements(VisualElement rootElement)
