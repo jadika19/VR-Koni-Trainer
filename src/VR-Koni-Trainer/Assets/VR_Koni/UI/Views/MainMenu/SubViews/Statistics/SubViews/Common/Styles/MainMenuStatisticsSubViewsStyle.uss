@@ -80,9 +80,35 @@
     justify-content: space-between;
 }
 
+#OverviewListView .unity-collection-view__item {
+    border-bottom-width: 1px;
+    border-bottom-color: #313131;
+    white-space: normal;
+}
+
+#OverviewListView .unity-collection-view__item:hover {
+    background-color: var(--color-darker-blue-rgb);
+}
+
+#OverviewListView .unity-multi-column-header__column {
+    background-color: black;
+    border-right-width: 0;
+    padding: 5px 10px;
+}
+
+#OverviewListView .unity-multi-column-header {
+    border-width: 1px;
+    border-color: white;
+    flex-direction: row;
+}
+
+#OverviewListView .unity-multi-column-header__column .sort-icon {
+    display: flex;
+    width: auto;
+}
+
 .table-header {
     flex-grow: 1;
-    width: 150px; 
     -unity-text-align: upper-center;
 }
 
@@ -103,8 +129,10 @@
 
 .table-entry {
     flex-grow: 1;
-    width: 150px;
     -unity-text-align: upper-center;
+    min-width: 60px;
+    padding: 5px;
+    white-space: normal;
 }
 
 #table-footer-container{
