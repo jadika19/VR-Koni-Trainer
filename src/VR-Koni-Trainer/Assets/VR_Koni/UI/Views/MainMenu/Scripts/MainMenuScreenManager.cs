@@ -64,7 +64,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Label userNameLabel;
         private Button startVRButton, logoutButton, quitButton;
         private TextElement viewHeader;
-        
+
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
         private MainMenuView desiredView = MainMenuView.Home;
         protected override bool RequiresExplicitInitialize => true;
@@ -77,6 +77,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private IOnboardingFlowService onboardingFlowService;
         private ApplicationManager applicationManager;
         private IPatientRepository patientRepository;
+        private IPlatformService platformService;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
 
@@ -92,7 +93,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IPatientRepository patientRepository,
             INavigationService navigationService,
             IOnboardingFlowService onboardingFlowService,
-            ApplicationManager applicationManager)
+            ApplicationManager applicationManager,
+            IPlatformService platformService)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -100,6 +102,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.onboardingFlowService = onboardingFlowService;
             this.applicationManager = applicationManager;
             this.patientRepository = patientRepository;
+            this.platformService = platformService;
             session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
@@ -109,7 +112,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 patientSelectionPresenter);
         }
 
-#region LocalizedStringsEnterVR
+        #region LocalizedStringsEnterVR
 
         private readonly LocalizedString popupHeaderEnterVRLocalized = new()
         {
@@ -153,9 +156,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             TableEntryReference = "ContinueOnboarding.Checkbox.Label"
         };
 
-#endregion
+        #endregion
 
-#region LocalizedStringsLogOut
+        #region LocalizedStringsLogOut
 
         private readonly LocalizedString popupHeaderLogOutLocalized = new()
         {
@@ -181,7 +184,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             TableEntryReference = "Logout.Popup.ConfirmButton"
         };
 
-#endregion
+        #endregion
 
         public void SelectInitialView()
         {
@@ -215,7 +218,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
             aboutSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
             tutorialSubView.SetupVisualElements(rootElement.Q("MainMenuTutorialsView"));
-            
+
+            PlatformScreenBackground.Apply(rootElement, platformService);
+
             switchHomeViewButton = rootElement.Q<Button>("HomeButton");
             switchStatisticsViewButton = rootElement.Q<Button>("StatisticsButton");
             switchGuideViewButton = rootElement.Q<Button>("GuideButton");
@@ -223,7 +228,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchTutorialsViewButton = rootElement.Q<Button>("TutorialsButton");
             switchAdminViewButton = rootElement.Q<Button>("AdminButton");
             switchAboutViewButton = rootElement.Q<Button>("AboutButton");
-            
+
             userNameLabel = rootElement.Q<Label>("UserButtonLabel");
             userNameLabel.text = session?.CurrentUser?.Username ?? "";
 
@@ -232,7 +237,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             quitButton = rootElement.Q<Button>("QuitButton");
 
             viewHeader = rootElement.Q<TextElement>("ContentName");
-            
+
             viewToButtonMap = new Dictionary<IMainMenuView, Button>
             {
                 { homeView, switchHomeViewButton },
@@ -268,7 +273,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
             switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, aboutSubView);
             switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
-            
+
             startVRButton.clicked += EnterVR;
             logoutButton.clicked += Logout;
             quitButton.clicked += QuitButtonClicked;
@@ -293,8 +298,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAboutViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
 
             if (startVRButton != null) startVRButton.clicked -= EnterVR;
-            if (logoutButton  != null) logoutButton.clicked  -= Logout;
-            if (quitButton    != null) quitButton.clicked    -= QuitButtonClicked;
+            if (logoutButton != null) logoutButton.clicked -= Logout;
+            if (quitButton != null) quitButton.clicked -= QuitButtonClicked;
 
             if (allViews != null)
             {
@@ -409,7 +414,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             }
             catch (Exception e)
             {
-                Debug.LogException( e );
+                Debug.LogException(e);
             }
         }
 
@@ -442,8 +447,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 navigationService.NavigateToOperation(
                     GetOperationNavigationContext(onboardingProgress, launchProgress));
             });
-            
-            RootElement.Add(dialog.Build());  
+
+            RootElement.Add(dialog.Build());
         }
 
         private NavigationContext GetOperationNavigationContext(
@@ -507,7 +512,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
             switchAdminViewButton.SetIsVisible(session?.CurrentUser?.IsAdmin() ?? false);
         }
-        
+
         private void SetStatisticsButtonVisibility()
         {
             switchStatisticsViewButton.SetIsVisible(true);

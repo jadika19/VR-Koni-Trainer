@@ -2,7 +2,7 @@
     <ui:Template name="SuccessView" src="../SubViews/Success/UXML/SuccessView.uxml" />
     <ui:Template name="LooseView" src="../SubViews/Loose/UXML/LooseView.uxml" />
     <Style src="../Styles/ResultScreenStyle.uss" />
-    <ui:VisualElement name="ResultScreen" class="result-screen">
+    <ui:VisualElement name="ResultScreen" class="result-screen platform-screen-bg">
         <ui:VisualElement name="Result" class="result">
             <ui:Instance template="SuccessView" name="SuccessView" style="display:none" />
             <ui:Instance template="LooseView" name="LooseView" style="display:none" />
