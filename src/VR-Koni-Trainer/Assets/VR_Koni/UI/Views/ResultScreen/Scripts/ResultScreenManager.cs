@@ -18,7 +18,7 @@ public class ResultScreenManager : UIManager, IResultView
 
     private readonly LooseView looseView = new();
     private readonly SuccessView successView = new();
-    
+
     [Header("Audio")]
     [SerializeField] private AudioSource successAudio;
     [SerializeField] private AudioSource looseAudio;
@@ -26,19 +26,22 @@ public class ResultScreenManager : UIManager, IResultView
     private ResultPresenter resultPresenter;
     private GameManager gameManager;
     private IOperationFlowService operationFlowService;
+    private IPlatformService platformService;
     private GameManager.GameState lastState = GameManager.GameState.OperationOngoing;
 
     [Inject]
     public void Construct(
         ResultPresenter resultPresenter,
         GameManager gameManager,
-        IOperationFlowService operationFlowService)
+        IOperationFlowService operationFlowService,
+        IPlatformService platformService)
     {
         this.resultPresenter = resultPresenter;
         this.gameManager = gameManager;
         this.operationFlowService = operationFlowService;
+        this.platformService = platformService;
     }
-    
+
     public override void SetupVisualElements(VisualElement rootElement)
     {
         this.rootElement = rootElement;
@@ -46,6 +49,8 @@ public class ResultScreenManager : UIManager, IResultView
         successView.SetupVisualElements(rootElement.Q("SuccessView"));
         repeatOperationButton = rootElement.Q<Button>("RepeatOperationButton");
         backToMainMenuButton = rootElement.Q<Button>("MainMenuButton");
+
+        PlatformScreenBackground.Apply(rootElement, platformService);
     }
 
     public override void SubscribeToEvents()
