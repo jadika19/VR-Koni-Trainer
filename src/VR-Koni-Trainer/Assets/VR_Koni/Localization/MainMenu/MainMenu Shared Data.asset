@@ -479,6 +479,10 @@ MonoBehaviour:
     m_Key: Admin.PatientSelection.SaveConfirm.Label
     m_Metadata:
       m_Items: []
+  - m_Id: 2000000000100
+    m_Key: Admin.PatientSelection.ActivePatient.Badge
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

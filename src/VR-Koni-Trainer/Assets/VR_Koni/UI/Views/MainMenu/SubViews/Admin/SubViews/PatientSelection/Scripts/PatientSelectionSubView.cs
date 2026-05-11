@@ -26,7 +26,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         private DropdownField      patientDropdown;
         private Button             setActiveButton;
-        private Label              activeChipLabel;
+        private VisualElement      activePatientChip;
         private Label              saveConfirmLabel;
         private List<IPatientData> patients = new List<IPatientData>();
         private int                activePatientId;
@@ -43,12 +43,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             MinDepthField            = root.Q<IntegerField>("MinDepthField");
             MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
             SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
-            patientDropdown          = root.Q<DropdownField>("PatientDropdown");
-            setActiveButton          = root.Q<Button>("SetActivePatientButton");
-            activeChipLabel          = root.Q<Label>("ActivePatientChipLabel");
-            saveConfirmLabel         = root.Q<Label>("SaveConfirmationLabel");
+            patientDropdown   = root.Q<DropdownField>("PatientDropdown");
+            setActiveButton   = root.Q<Button>("SetActivePatientButton");
+            activePatientChip = root.Q<VisualElement>("ActivePatientChip");
+            saveConfirmLabel  = root.Q<Label>("SaveConfirmationLabel");
 
-            saveConfirmLabel.style.display = DisplayStyle.None;
+            activePatientChip.pickingMode    = PickingMode.Ignore;
+            activePatientChip.style.display  = DisplayStyle.None;
+            saveConfirmLabel.style.display   = DisplayStyle.None;
 
             SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
             setActiveButton.clicked    += OnSetActiveClicked;
@@ -79,8 +81,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         public void SetActivePatient(IPatientData patient)
         {
-            activePatientId      = patient.ID;
-            activeChipLabel.text = $"{patient.Name}  {FormatDiagnosis(patient)}";
+            activePatientId = patient.ID;
             RefreshButtonState();
         }
 
@@ -89,8 +90,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             string formattedAge,
             string formattedChildWish,
             string formattedDiagnosis,
-            string medHistoryTitle,
-            string medicationTitle,
+            string anamneseTitle,
+            string befundTitle,
             int minDepth,
             int maxDepth)
         {
@@ -103,8 +104,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientChildWishLabel.EnableInClassList("negative", !patient.ChildWish);
 
             PatientDescriptionScroll.Clear();
-            AddDescriptionBlock(medHistoryTitle, patient.MedicalHistory);
-            AddDescriptionBlock(medicationTitle, patient.CurrentMedication);
+            AddDescriptionBlock(anamneseTitle, patient.MedicalHistory);
+            AddDescriptionBlock(befundTitle, patient.CurrentMedication);
 
             Texture2D tex = patient.CervixUIScreenshot ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;
@@ -117,7 +118,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         private void RefreshButtonState()
         {
-            setActiveButton.SetEnabled(previewedPatientId != activePatientId);
+            bool isActive = activePatientId > 0 && previewedPatientId == activePatientId;
+            setActiveButton.style.display   = isActive ? DisplayStyle.None : DisplayStyle.Flex;
+            activePatientChip.style.display = isActive ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void OnSaveCutDepthClicked()

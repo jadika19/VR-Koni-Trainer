@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
   ID: 9
   Name: Heike
-  Age: 48
+  Age: 62
   ChildWish: 0
-  CancerDiagnosis: 1
-  MedicalHistory: Miriam_MedicalHistory
-  CurrentMedication: Miriam_Medication
+  CancerDiagnosis: 2
+  medicalHistoryKey: Heike_Anamnese
+  currentMedicationKey: Heike_Befund
   CervixUIScreenshot: {fileID: 2800000, guid: d6c9cc051c3ffd24e86100999ded61ad, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: ec5f095a80e040246941dcb688bddd1b, type: 3}
   Difficulty: 1

@@ -6,18 +6,23 @@
         <!-- HEADER -->
         <ui:VisualElement class="patient-header-row">
             <ui:VisualElement class="patient-selector-col">
-                <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
-                <!-- Button + aktiver Patient nebeneinander -->
+                <ui:VisualElement name="DropdownContainer" class="dropdown-container">
+                    <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
+                    <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
+                        <ui:VisualElement class="active-dot"/>
+                        <ui:Label name="ActivePatientChipLabel" class="active-chip-label">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.ActivePatient.Badge" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
+                </ui:VisualElement>
                 <ui:VisualElement class="button-active-row">
                     <ui:Button name="SetActivePatientButton" class="button set-active-button">
                         <Bindings>
                             <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
                         </Bindings>
                     </ui:Button>
-                    <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
-                        <ui:VisualElement class="active-dot"/>
-                        <ui:Label name="ActivePatientChipLabel" class="active-chip-label"/>
-                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -31,15 +36,27 @@
 
                 <ui:VisualElement class="attributes-container">
                     <ui:VisualElement class="attribute-row">
-                        <ui:Label class="attribute-key" text="Alter"/>
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.Age.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
                         <ui:Label name="PatientAge" class="attribute-value"/>
                     </ui:VisualElement>
                     <ui:VisualElement class="attribute-row">
-                        <ui:Label class="attribute-key" text="Kindeswunsch"/>
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.ChildWish.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
                         <ui:Label name="PatientChildWish" class="attribute-value child-wish-label"/>
                     </ui:VisualElement>
                     <ui:VisualElement class="attribute-row">
-                        <ui:Label class="attribute-key" text="Diagnose"/>
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.Diagnosis.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
                         <ui:Label name="PatientDiagnosis" class="attribute-value"/>
                     </ui:VisualElement>
                 </ui:VisualElement>

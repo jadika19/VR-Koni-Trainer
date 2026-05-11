@@ -16,9 +16,9 @@ MonoBehaviour:
   Name: Nadine
   Age: 33
   ChildWish: 1
-  CancerDiagnosis: 1
-  MedicalHistory: Miriam_MedicalHistory
-  CurrentMedication: Miriam_Medication
+  CancerDiagnosis: 2
+  medicalHistoryKey: Nadine_Anamnese
+  currentMedicationKey: Nadine_Befund
   CervixUIScreenshot: {fileID: 2800000, guid: 91b8a755988016c44b8a070cbc42dae2, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
   Difficulty: 1

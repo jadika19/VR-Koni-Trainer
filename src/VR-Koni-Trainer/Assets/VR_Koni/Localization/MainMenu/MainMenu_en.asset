@@ -228,11 +228,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140076416150839296
-    m_Localized: Pre-existing condition
+    m_Localized: Anamnesis
     m_Metadata:
       m_Items: []
   - m_Id: 140076417673371648
-    m_Localized: Medication
+    m_Localized: Findings
     m_Metadata:
       m_Items: []
   - m_Id: 140076241646821376
@@ -507,6 +507,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3635359832334336
     m_Localized: Saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000100
+    m_Localized: Active Patient
     m_Metadata:
       m_Items: []
   references:

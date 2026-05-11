@@ -16,11 +16,16 @@
     flex-direction: column;
 }
 
-/* VR: DropdownField gross genug fuer Ray Interactor */
-.patient-dropdown {
-    min-width: 300px;
-    min-height: 48px;
+/* Wrapper fuer Dropdown + Badge-Overlay */
+.dropdown-container {
+    position: relative;
     margin-bottom: var(--space-s);
+}
+
+/* VR: DropdownField gross genug fuer Ray Interactor + Badge-Platz */
+.patient-dropdown {
+    min-width: 400px;
+    min-height: 48px;
 }
 
 .patient-dropdown .unity-base-popup-field__input {
@@ -29,7 +34,7 @@
     padding-right: var(--space-s);
 }
 
-/* Button + aktiver Patient in einer Zeile */
+/* Button-Zeile (kein Chip mehr daneben) */
 .button-active-row {
     flex-direction: row;
     align-items: center;
@@ -39,35 +44,43 @@
 .set-active-button {
     min-height: 48px;
     min-width: 200px;
-    margin-right: var(--space-m);
 }
 
-/* Aktiver Patient inline neben Button */
+/* Badge absolut innerhalb des Dropdowns, rechts vor dem Pfeil */
 .active-patient-chip {
+    position: absolute;
+    right: 36px;
+    top: 8px;
+    bottom: 8px;
     flex-direction: row;
     align-items: center;
     background-color: var(--color-surface);
-    border-radius: var(--radius-m);
-    padding-top: var(--space-xs);
-    padding-bottom: var(--space-xs);
-    padding-left: var(--space-s);
-    padding-right: var(--space-s);
-    border-left-width: 3px;
+    border-radius: var(--radius-s);
+    border-left-width: var(--border-width-s);
+    border-right-width: var(--border-width-s);
+    border-top-width: var(--border-width-s);
+    border-bottom-width: var(--border-width-s);
     border-left-color: var(--color-success);
+    border-right-color: var(--color-success);
+    border-top-color: var(--color-success);
+    border-bottom-color: var(--color-success);
+    padding-left: var(--space-xs);
+    padding-right: var(--space-xs);
 }
 
 .active-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
     background-color: var(--color-success);
     flex-shrink: 0;
-    margin-right: var(--space-xs);
+    margin-right: var(--space-2xs);
 }
 
 .active-chip-label {
+    color: var(--color-success);
     -unity-font-style: bold;
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-xs);
 }
 
 /* CONTENT ROW */
@@ -131,7 +144,21 @@
     min-width: 0;
 }
 
-.description-text { white-space: normal; }
+.description-block {
+    margin-bottom: var(--space-m);
+}
+
+.description-title {
+    -unity-font-style: bold;
+    font-size: var(--font-size-s);
+    margin-bottom: var(--space-2xs);
+    color: var(--color-text-secondary);
+}
+
+.description-text {
+    white-space: normal;
+    font-size: var(--font-size-s);
+}
 
 /* RIGHT: oben ausgerichtet, kein oberer Abstand */
 .details-right {

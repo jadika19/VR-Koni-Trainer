@@ -15,10 +15,10 @@ MonoBehaviour:
   ID: 6
   Name: Katharina
   Age: 38
-  ChildWish: 0
-  CancerDiagnosis: 1
-  MedicalHistory: Miriam_MedicalHistory
-  CurrentMedication: Miriam_Medication
+  ChildWish: 1
+  CancerDiagnosis: 2
+  medicalHistoryKey: Katharina_Anamnese
+  currentMedicationKey: Katharina_Befund
   CervixUIScreenshot: {fileID: 2800000, guid: c9981700346dd3f48b458740434fadf1, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
   Difficulty: 1
