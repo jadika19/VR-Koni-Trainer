@@ -6,12 +6,14 @@
         <!-- HEADER -->
         <ui:VisualElement class="patient-header-row">
             <ui:VisualElement class="patient-selector-col">
-                <!-- kein label-Attribut: Platzhalter "Patienten" wird per C# gesetzt -->
                 <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
                 <!-- Button + aktiver Patient nebeneinander -->
                 <ui:VisualElement class="button-active-row">
-                    <ui:Button name="SetActivePatientButton" class="button set-active-button"
-                               text="Als aktiv setzen"/>
+                    <ui:Button name="SetActivePatientButton" class="button set-active-button">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
+                        </Bindings>
+                    </ui:Button>
                     <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
                         <ui:VisualElement class="active-dot"/>
                         <ui:Label name="ActivePatientChipLabel" class="active-chip-label"/>
@@ -49,7 +51,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- RIGHT: Image + parameters (oben ausgerichtet) -->
+            <!-- RIGHT: Image + parameters-->
             <ui:VisualElement class="details-right">
                 <ui:Image name="PatientImage" class="patient-image"/>
 
@@ -85,7 +87,11 @@
                             <localize:LocalizedString table="Common" entry="Save" property="text"/>
                         </Bindings>
                     </ui:Button>
-                    <ui:Label name="SaveConfirmationLabel" class="save-confirm-label" text="&#x2713; Gespeichert"/>
+                    <ui:Label name="SaveConfirmationLabel" class="save-confirm-label">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SaveConfirm.Label" property="text"/>
+                        </Bindings>
+                    </ui:Label>
                 </ui:VisualElement>
             </ui:VisualElement>
 
