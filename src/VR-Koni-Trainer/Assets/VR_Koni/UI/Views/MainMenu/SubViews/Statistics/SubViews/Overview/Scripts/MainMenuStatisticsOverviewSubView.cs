@@ -71,6 +71,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             SetupListViewCells();
             SetupLocalizedDropdownChoices();
+            SetupPatientDropdownChoices();
             SetupLocalizedColumnTitles();
 
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
@@ -306,6 +307,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private void OnLocaleChanged(Locale _)
         {
             SetupLocalizedDropdownChoices();
+            SetupPatientDropdownChoices();
             SetupLocalizedColumnTitles();
         }
 
@@ -371,7 +373,32 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         {
             if (patientRepository == null || patientSelector == null) return;
 
-            List<string> choices = new() { "All" };
+            AsyncOperationHandle<StringTable> handle =
+                LocalizationSettings.StringDatabase.GetTableAsync(ProjectConstants.StringTableStatistics);
+
+            if (handle.IsDone)
+            {
+                ApplyPatientChoices(handle.Result);
+            }
+            else
+            {
+                handle.Completed += op =>
+                {
+                    if (op.Status == AsyncOperationStatus.Succeeded)
+                        ApplyPatientChoices(op.Result);
+                    else
+                        Debug.LogError("[StatisticsOverview] Failed to load StringTable 'Statistics' for patient choices.");
+                };
+            }
+        }
+
+        private void ApplyPatientChoices(StringTable table)
+        {
+            if (patientSelector == null) return;
+
+            string allPatientsLabel = table?.GetEntry("Overview.Filter.AllPatients")?.GetLocalizedString() ?? "All";
+
+            List<string> choices = new() { allPatientsLabel };
             foreach (IPatientData p in patientRepository.GetAll())
                 choices.Add(p.Name);
 

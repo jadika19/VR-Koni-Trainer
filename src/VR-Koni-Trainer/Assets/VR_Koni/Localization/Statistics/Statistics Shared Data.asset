@@ -175,6 +175,10 @@ MonoBehaviour:
     m_Key: Details.Contact.Label
     m_Metadata:
       m_Items: []
+  - m_Id: 3689233515536384
+    m_Key: Overview.Filter.AllPatients
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
