@@ -38,7 +38,7 @@ namespace VR_Koni.Features.Export
         private Button exportButton;
         private Button uploadButton;
 
-        public ExportPresenter(
+        protected ExportPresenter(
             IExcelExportService exportService,
             IUploadOrchestrator uploadOrchestrator,
             ExportViewModel viewModel,
@@ -88,10 +88,7 @@ namespace VR_Koni.Features.Export
 
             if (uploadButton != null)
                 uploadButton.clicked -= OnUploadClicked;
-            if (currentProvider != null)
-            {
-                currentProvider.Cleanup();
-            }
+            currentProvider?.Cleanup();
 
             CancelAndDisposeCts();
             DismissDialog();
@@ -125,7 +122,7 @@ namespace VR_Koni.Features.Export
 
         private void UpdateUploadButtonState()
         {
-            bool enabled = !viewModel.IsRunning && currentProvider != null && currentProvider.IsReady;
+            bool enabled = !viewModel.IsRunning && currentProvider is { IsReady: true };
 
             uploadButton?.SetEnabled(enabled);
         }
@@ -149,7 +146,7 @@ namespace VR_Koni.Features.Export
             cts = new CancellationTokenSource();
 
             // Show progress dialog
-            ProgressContent progressContent = new ProgressContent();
+            ProgressContent progressContent = new();
             ShowDialog(ExportDialogFactory.CreateProgressDialog(
                                                                 progressContent, OnCancelClicked));
 
@@ -200,7 +197,7 @@ namespace VR_Koni.Features.Export
         {
             if (viewModel.IsRunning) return;
 
-            if (currentProvider == null || !currentProvider.IsReady)
+            if (currentProvider is not { IsReady: true })
             {
                 Debug.LogWarning("No upload provider selected or provider not ready.");
                 return;
@@ -219,7 +216,7 @@ namespace VR_Koni.Features.Export
             cts = new CancellationTokenSource();
 
             // Show progress dialog
-            ProgressContent progressContent = new ProgressContent();
+            ProgressContent progressContent = new();
             ShowDialog(ExportDialogFactory.CreateProgressDialog(
                                                                 progressContent, OnCancelClicked));
 
@@ -345,13 +342,11 @@ namespace VR_Koni.Features.Export
 
         private void CancelAndDisposeCts()
         {
-            if (cts != null)
-            {
-                if (!cts.IsCancellationRequested)
-                    cts.Cancel();
-                cts.Dispose();
-                cts = null;
-            }
+            if (cts == null) return;
+            if (!cts.IsCancellationRequested)
+                cts.Cancel();
+            cts.Dispose();
+            cts = null;
         }
 
         // ═════════════════════════════════════════════════════════════════

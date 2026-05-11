@@ -156,39 +156,18 @@ namespace VR_Koni
             float volume,
             Transform koniTransform)
         {
-            if (finalizedSurgery == null || finalizedSurgery.Id < 0)
-            {
-                Surgery fallback = PersistCurrentOperation(recording, volume, koniTransform);
-                OnOperationCompleted?.Invoke(fallback);
-                UpdateGameState(GameState.OperationFailedWithCutout);
-                return;
-            }
+            if (finalizedSurgery != null && finalizedSurgery.Id >= 0)
+                surgeryRepo.Delete(finalizedSurgery.Id);
 
-            Surgery surgery = BuildSurgery(recording, volume, koniTransform);
-            surgery.Id = finalizedSurgery.Id;
-            surgeryRepo.Update(surgery);
-            finalizedSurgery = surgery;
+            operationFinalized = false;
+            finalizedSurgery = null;
+
+            Surgery surgery = PersistCurrentOperation(recording, volume, koniTransform);
             OnOperationCompleted?.Invoke(surgery);
             UpdateGameState(GameState.OperationFailedWithCutout);
-            Debug.Log(
-                $"[GameManager] Replaced surgery id={surgery.Id} with cutout, failures={loseCriteria.Count}, frames={surgery.SurgeryFrame.Count}, volume={volume}.");
         }
 
         private Surgery PersistCurrentOperation(
-            List<SurgeryFrame> recording,
-            float volume,
-            Transform koniTransform)
-        {
-            Surgery surgery = BuildSurgery(recording, volume, koniTransform);
-            surgeryRepo.Insert(surgery);
-            operationFinalized = true;
-            finalizedSurgery = surgery;
-            Debug.Log(
-                $"[GameManager] Persisted surgery id={surgery.Id}, failures={loseCriteria.Count}, frames={surgery.SurgeryFrame.Count}, volume={volume}.");
-            return surgery;
-        }
-
-        private Surgery BuildSurgery(
             List<SurgeryFrame> recording,
             float volume,
             Transform koniTransform)
@@ -202,19 +181,31 @@ namespace VR_Koni
             float slingOnTime = activeSling != null ? (float)activeSling.GetSlingOnTime() : 0f;
             float contactTime = activeSling != null ? (float)activeSling.GetContactTime() : 0f;
 
-            return new Surgery(
+            int patientId = patientService.SelectedPatient?.ID ?? -1;
+            (int dbMin, int dbMax) = patientService.GetCutSettings(patientId);
+            int idealDepthMin = dbMin != 0 ? dbMin : patientService.SelectedPatient?.IdealCuttingDepth.x ?? 8;
+            int idealDepthMax = dbMax != 0 ? dbMax : patientService.SelectedPatient?.IdealCuttingDepth.y ?? 10;
+
+            Surgery surgery = new Surgery(
                 recording ?? new List<SurgeryFrame>(),
                 volume,
                 slingOnTime,
                 contactTime,
                 loseCriteria,
                 username,
-                patientService.SelectedPatient?.ID ?? -1,
-                8,  // TODO Phase 1: idealDepthMin from PatientSettings
-                10,  // TODO Phase 1: idealDepthMax from PatientSettings
+                patientId,
+                idealDepthMin,
+                idealDepthMax,
                 koniPosition,
                 koniRotation
             );
+
+            surgeryRepo.Insert(surgery);
+            operationFinalized = true;
+            finalizedSurgery = surgery;
+            Debug.Log(
+                $"[GameManager] Persisted surgery id={surgery.Id}, failures={loseCriteria.Count}, frames={surgery.SurgeryFrame.Count}, volume={volume}.");
+            return surgery;
         }
 
         private static bool HasSdfData(List<SurgeryFrame> recording)
