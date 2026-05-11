@@ -36,6 +36,21 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 @sling_on_time, @volume, @data, @failure_reason, @finding_id, @koni_transform
             );";
 
+        private const string UPDATE_SQL = @"
+            UPDATE surgery SET
+                username       = @username,
+                Timestamp      = @Timestamp,
+                max_depth      = @max_depth,
+                lletz          = @lletz,
+                contact_time   = @contact_time,
+                sling_on_time  = @sling_on_time,
+                volume         = @volume,
+                data           = @data,
+                failure_reason = @failure_reason,
+                finding_id     = @finding_id,
+                koni_transform = @koni_transform
+            WHERE id = @id;";
+
         private const string FLOAT_FORMAT      = "F7";
         private const string MAX_DEPTH_FORMAT  = "F1";
         private const string TIMESTAMP_FORMAT  = "dd.MM.yyyy HH:mm:ss";
@@ -85,44 +100,27 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         
         public void Insert(Surgery surgery)
         {
-            CultureInfo us = CultureInfo.InvariantCulture;
-            CultureInfo de = new CultureInfo("de-DE");
-
-            string frames = string.Join(";", surgery.SurgeryFrame.Select(x =>
-                $"<{x.Timestamp.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Position.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Rotation.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Depth.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.MainDirectionCoordinate.ToString(FLOAT_FORMAT, us)}," +
-                $"{x.Velocity.ToString(FLOAT_FORMAT, us)}>"));
-
-            string koni =
-                $"{surgery.KoniPosition.ToString(FLOAT_FORMAT, us)};" +
-                $"{surgery.KoniRotation.ToString(FLOAT_FORMAT, us)};" +
-                $"{surgery.KoniScale.ToString(FLOAT_FORMAT, us)}";
-
-            string failureReasons = string.Join(',', surgery.GetLoseCriteriaIds());
-
             using IDbConnection con = db.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
             cmd.CommandText = INSERT_SQL;
-            AddParam(cmd, "@username",       surgery.Username);
-            AddParam(cmd, "@Timestamp",      surgery.Timestamp.ToString(TIMESTAMP_FORMAT, de));
-            AddParam(cmd, "@max_depth",      surgery.MaxDepthInMm.ToString(MAX_DEPTH_FORMAT, us));
-            AddParam(cmd, "@lletz",          surgery.LLETZ);
-            AddParam(cmd, "@contact_time",   surgery.ContactTimeInSeconds.ToString(FLOAT_FORMAT, us));
-            AddParam(cmd, "@sling_on_time",  surgery.SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, us));
-            AddParam(cmd, "@volume",         surgery.VolumeInMm.ToString(FLOAT_FORMAT, us));
-            AddParam(cmd, "@data",           frames);
-            AddParam(cmd, "@failure_reason", failureReasons);
-            AddParam(cmd, "@finding_id",     surgery.FindingID);
-            AddParam(cmd, "@koni_transform", koni);
+            BindSurgeryParams(cmd, surgery);
             cmd.ExecuteNonQuery();
 
             // Retrieve the auto-assigned row ID and write it back to the domain object.
             cmd.Parameters.Clear();
             cmd.CommandText = "SELECT last_insert_rowid();";
             surgery.Id = Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        /// <inheritdoc/>
+        public void Update(Surgery surgery)
+        {
+            using IDbConnection con = db.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = UPDATE_SQL;
+            BindSurgeryParams(cmd, surgery);
+            AddParam(cmd, "@id", surgery.Id);
+            cmd.ExecuteNonQuery();
         }
 
         /// <inheritdoc/>
@@ -146,6 +144,39 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             throw new NotImplementedException("Binary frame storage not yet implemented.");
 
         // --- mapping ---
+
+        private static void BindSurgeryParams(IDbCommand cmd, Surgery surgery)
+        {
+            CultureInfo us = CultureInfo.InvariantCulture;
+            CultureInfo de = new CultureInfo("de-DE");
+
+            string frames = string.Join(";", surgery.SurgeryFrame.Select(x =>
+                $"<{x.Timestamp.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Position.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Rotation.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Depth.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.MainDirectionCoordinate.ToString(FLOAT_FORMAT, us)}," +
+                $"{x.Velocity.ToString(FLOAT_FORMAT, us)}>"));
+
+            string koni =
+                $"{surgery.KoniPosition.ToString(FLOAT_FORMAT, us)};" +
+                $"{surgery.KoniRotation.ToString(FLOAT_FORMAT, us)};" +
+                $"{surgery.KoniScale.ToString(FLOAT_FORMAT, us)}";
+
+            string failureReasons = string.Join(',', surgery.GetLoseCriteriaIds());
+
+            AddParam(cmd, "@username",       surgery.Username);
+            AddParam(cmd, "@Timestamp",      surgery.Timestamp.ToString(TIMESTAMP_FORMAT, de));
+            AddParam(cmd, "@max_depth",      surgery.MaxDepthInMm.ToString(MAX_DEPTH_FORMAT, us));
+            AddParam(cmd, "@lletz",          surgery.LLETZ);
+            AddParam(cmd, "@contact_time",   surgery.ContactTimeInSeconds.ToString(FLOAT_FORMAT, us));
+            AddParam(cmd, "@sling_on_time",  surgery.SlingOnTimeInSeconds.ToString(FLOAT_FORMAT, us));
+            AddParam(cmd, "@volume",         surgery.VolumeInMm.ToString(FLOAT_FORMAT, us));
+            AddParam(cmd, "@data",           frames);
+            AddParam(cmd, "@failure_reason", failureReasons);
+            AddParam(cmd, "@finding_id",     surgery.FindingID);
+            AddParam(cmd, "@koni_transform", koni);
+        }
 
         private static Surgery MapSurgery(IDataReader r)
         {
