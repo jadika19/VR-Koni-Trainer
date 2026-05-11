@@ -34,6 +34,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
         {
             RootElement = rootElement;
             volumeTestPlayer = Object.FindFirstObjectByType<AudioSourceFade>();
+            volumeTestPlayer.SetPreviewVolume(AudioListener.volume);
 
             volumeSlider = rootElement.Q<Slider>("VolumeSlider");
             languageSelector = rootElement.Q<DropdownField>("LanguageDropdownSelector");
@@ -101,7 +102,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts
                 evt.StopPropagation();
                 return;
             }
-            AudioListener.volume = volumeSlider.value;
+            AudioListener.volume = evt.newValue;
+            if (volumeTestPlayer != null && !volumeTestPlayer.IsPlaying)
+                volumeTestPlayer.Play();
             OnVolumeChanged?.Invoke(AudioListener.volume);
         }
 
