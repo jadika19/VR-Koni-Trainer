@@ -376,12 +376,19 @@ namespace VR_Koni.OnBoarding
             DeactivateAllOutlines();
             SetScreenActive(false);
         }
-        
+
+        public void CloseOnBoardingWindow()
+        {
+            isTutorialActive = false;
+            TurnOffAllCallouts();
+            DeactivateAllOutlines();
+            SetScreenActive(false);
+            SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
+        }
+
         public void SkipOnBoarding()
         {
-            SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
-            isTutorialActive = false;
-            SetScreenActive(false);
+            CloseOnBoardingWindow();
 
             operationFlowService.RepeatOperation(OperationFlowContext.OnboardingSkip);
         }

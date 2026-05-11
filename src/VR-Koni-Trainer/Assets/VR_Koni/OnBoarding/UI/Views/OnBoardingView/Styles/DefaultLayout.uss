@@ -9,12 +9,27 @@
     background-color: rgba(10, 10, 10, 0.8);
 }
 
+.onboarding-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 112px;
+    padding: 24px 48px 0 48px;
+}
+
+.onboarding-header-spacer {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+}
+
 .stepper-container {
     display: flex;
     flex-direction: row;
     align-items: center;
-    align-self: center;
-    height: 32px;
+    justify-content: center;
+    height: 80px;
+    flex-grow: 1;
 }
 
 .step {
@@ -37,7 +52,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 75%;
+    flex-grow: 1;
+    min-height: 0;
     overflow: hidden;
 }
 
@@ -63,23 +79,29 @@
 }
 
 .end-onboarding-container {
-    position: absolute;
-    right: 12px;
-    top: 4px;
-    width: 32px;
-    height: 32px;
+    width: 80px;
+    height: 80px;
     justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
 }
 
-.end-onboarding-button {
+.button.end-onboarding-button {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
+    padding: 0;
     color: red;
     background-color: transparent;
     border-color: red;
-    border-radius: 8px;
+    border-width: 3px;
+    border-radius: 10px;
+    font-size: 48px;
     -unity-font-style: bold;
 }
 
-.end-onboarding-button:hover {
+.button.end-onboarding-button:hover {
     color: rgba(255, 0, 0, 0.8);
     border-color: rgba(255, 0, 0, 0.8);
 }
