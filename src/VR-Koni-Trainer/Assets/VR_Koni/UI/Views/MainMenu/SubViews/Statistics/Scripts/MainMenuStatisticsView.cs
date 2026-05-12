@@ -169,12 +169,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         {
             foreach (IMainMenuView view in allSubViews)
             {
-                // ← WICHTIG: Unsubscribe von den anderen Views
+                view.RootElement.SetIsVisible(false);
+                
+                // Andere Views unsubscriben
                 if (view != selectedView)
                 {
                     view.UnsubscribeFromEvents();
                 }
-                view.RootElement.SetIsVisible(false);
+               
             }
 
             selectedView.ResetViewSelections();
@@ -200,11 +202,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             
             overviewSubView.ClearListViewSelection();
             trendSubView.UnsubscribeFromEvents();
-
             
             surgeryDetailsSubView.ResetViewSelections();
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
+            
+            surgeryDetailsSubView.SubscribeToEvents();
+
 
             if (statisticsTabView != null && statisticsTabView.activeTab != null)
             {
