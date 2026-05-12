@@ -17,8 +17,8 @@ MonoBehaviour:
   Age: 31
   ChildWish: 1
   CancerDiagnosis: 3
-  medicalHistoryKey: Franziska_Anamnese
-  currentMedicationKey: Franziska_Befund
+  anamneseKey: Franziska_Anamnese
+  findingsKey: Franziska_Befund
   CervixUIScreenshot: {fileID: 2800000, guid: d6c9cc051c3ffd24e86100999ded61ad, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: ec5f095a80e040246941dcb688bddd1b, type: 3}
   Difficulty: 1

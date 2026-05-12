@@ -104,8 +104,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientChildWishLabel.EnableInClassList("negative", !patient.ChildWish);
 
             PatientDescriptionScroll.Clear();
-            AddDescriptionBlock(anamneseTitle, patient.MedicalHistory);
-            AddDescriptionBlock(befundTitle, patient.CurrentMedication);
+            AddDescriptionBlock(anamneseTitle, patient.Anamnese);
+            AddDescriptionBlock(befundTitle, patient.Findings);
 
             Texture2D tex = patient.CervixUIScreenshot ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;
