@@ -193,6 +193,10 @@ MonoBehaviour:
     m_Localized: Alle Patienten
     m_Metadata:
       m_Items: []
+  - m_Id: 3993058268930048
+    m_Localized: Referenzbereich
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

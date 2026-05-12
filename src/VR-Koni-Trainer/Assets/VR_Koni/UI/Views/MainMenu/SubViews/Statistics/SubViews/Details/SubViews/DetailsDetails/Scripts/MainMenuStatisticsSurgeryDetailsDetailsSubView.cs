@@ -22,6 +22,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
 
         private Label detailsDetailsLletzValueLabel;
         private Label detailsDetailsMaxDepthValueLabel;
+        private Label detailsDetailsReferenceRangeValueLabel;
         private Label detailsDetailContactValueLabel;
         private Label detailsDetailsVolumeValueLabel;
         private VisualElement detailDetailsFailureReasonContainer;
@@ -58,6 +59,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             
             detailsDetailsLletzValueLabel = rootElement.Q<Label>("DetailsDetailsLletzValueLabel");
             detailsDetailsMaxDepthValueLabel = rootElement.Q<Label>("DetailsDetailsMaxDepthValueLabel");
+            detailsDetailsReferenceRangeValueLabel = rootElement.Q<Label>("DetailsReferenceRangeValueLabel");
             detailsDetailContactValueLabel = rootElement.Q<Label>("DetailsDetailContactValueLabel");
             detailsDetailsVolumeValueLabel = rootElement.Q<Label>("DetailsDetailsVolumeValueLabel");
             detailDetailsFailureReasonContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonContainer");
@@ -106,9 +108,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
 
                 cutoutViewer.DisableButton();
             }
-
+            
+            IPatientData patientData = patientRepository.GetById(surgery.FindingID);
+            Vector2Int refRange = new Vector2Int();
+            refRange = patientData.IdealCuttingDepth;
+            
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
+            detailsDetailsReferenceRangeValueLabel.text = "(" + refRange.x + " - " + refRange.y + ")";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMm.ToString("F2") + " mm³";
             

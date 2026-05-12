@@ -179,6 +179,10 @@ MonoBehaviour:
     m_Key: Overview.Filter.AllPatients
     m_Metadata:
       m_Items: []
+  - m_Id: 3993058268930048
+    m_Key: Details.ReferenceRange.Label
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
