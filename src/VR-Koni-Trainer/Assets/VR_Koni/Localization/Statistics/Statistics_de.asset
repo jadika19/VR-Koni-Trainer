@@ -134,11 +134,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30576269582336
-    m_Localized: Erfolgreich Test
+    m_Localized: Erfolgreich
     m_Metadata:
       m_Items: []
   - m_Id: 30429137592320
-    m_Localized: Maximale Tiefe
+    m_Localized: Max Tiefe
     m_Metadata:
       m_Items: []
   - m_Id: 30355963764736
@@ -182,7 +182,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2974258617491456
-    m_Localized: Referenzbereich
+    m_Localized: Ref. Bereich
     m_Metadata:
       m_Items: []
   - m_Id: 2994258271117312

@@ -397,3 +397,17 @@
 .DeviationInfo {
     padding-left: 5px;
 }
+
+.unity-multi-column-list-view__header-cell {
+    padding-left: 4px;
+    padding-right: 4px;
+    min-width: 0;
+}
+
+.unity-multi-column-list-view__header-cell-text {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}

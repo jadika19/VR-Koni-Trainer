@@ -12,12 +12,12 @@
         <ui:MultiColumnListView name="OverviewListView" selection-type="Single" show-border="true" sorting-enabled="true" fixed-item-height="60" allow-remove="false" virtualization-method="FixedHeight" horizontal-scrolling="false" class="overview-list-view" style="flex-shrink: 1; flex-grow: 1; align-items: stretch; justify-content: flex-start; height: auto; width: 100%;">
             <ui:Columns stretch-mode="GrowAndFill">
                 <ui:Column name="date" title="Datum" sortable="true" stretchable="true" width="auto"/>
-                <ui:Column name="time" title="Zeit" sortable="false" stretchable="true" width="auto"/>
-                <ui:Column name="patient" title="patient" sortable="true" stretchable="true" width="auto"/>
-                <ui:Column name="lletz" title="LLETZ Score" sortable="true" stretchable="true" width="auto"/>
-                <ui:Column name="depth" title="Max Depth" sortable="true" stretchable="true" width="auto"/>
-                <ui:Column name="referenceRange" title="referenceRange" sortable="false" stretchable="true" width="auto"/>
-                <ui:Column name="success" title="Success" sortable="true" stretchable="true" width="auto"/>
+                <ui:Column name="time" title="Time" sortable="false" stretchable="true" width="auto"/>
+                <ui:Column name="patient" title="Patient" sortable="true" stretchable="true" width="auto"/>
+                <ui:Column name="lletz" title="LLETZ" sortable="false" stretchable="true" width="auto"/>
+                <ui:Column name="depth" title="Max Depth" sortable="false" stretchable="true" width="auto"/>
+                <ui:Column name="referenceRange" title="ref. Range" sortable="false" stretchable="true" width="auto"/>
+                <ui:Column name="success" title="Success" sortable="false" stretchable="true" width="auto"/>
             </ui:Columns>
         </ui:MultiColumnListView>
         <ui:Label name="TableFooterDisclaimerLabel" text="This is a simulation tool and not designed as an operational tool.">
