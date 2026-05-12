@@ -69,12 +69,12 @@
 }
 
 .active-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 3px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
     background-color: var(--color-success);
     flex-shrink: 0;
-    margin-right: var(--space-2xs);
+    margin-right: 2px;
 }
 
 .active-chip-label {
@@ -90,9 +90,11 @@
     min-height: 0;
 }
 
-/* LEFT */
+/* LEFT: ~55% */
 .details-left {
-    flex-grow: 1;
+    flex-grow: 11;
+    flex-shrink: 1;
+    flex-basis: 0;
     flex-direction: column;
     margin-right: var(--space-m);
     min-width: 0;
@@ -116,7 +118,8 @@
 }
 
 .attribute-key {
-    width: 130px;
+    flex-shrink: 0;
+    margin-right: var(--space-s);
     color: var(--color-text-secondary);
     font-size: var(--font-size-s);
 }
@@ -160,77 +163,103 @@
     font-size: var(--font-size-s);
 }
 
-/* RIGHT: oben ausgerichtet, kein oberer Abstand */
+/* RIGHT: ~45% */
 .details-right {
-    width: 300px;
+    flex-grow: 9;
+    flex-shrink: 0;
+    flex-basis: 0;
     flex-direction: column;
-    min-width: 0;
     align-self: flex-start;
+    min-width: 0;
+    overflow: visible;
 }
 
 .patient-image {
     width: 100%;
-    height: 220px;
+    height: 185px;
     border-radius: var(--radius-m);
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-s);
 }
 
-/* Parameter-Block direkt unter dem Bild */
+/* Parameter-Block */
 .parameter-block {
     background-color: var(--color-surface);
+    border-radius: var(--radius-m);
     padding-top: var(--space-s);
     padding-left: var(--space-s);
     padding-right: var(--space-s);
-    padding-bottom: var(--space-m);
-    border-radius: var(--radius-m);
+    padding-bottom: var(--space-l);
+    overflow: visible;
+}
+
+.parameter-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-xs);
 }
 
 .parameter-title {
     -unity-font-style: bold;
-    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-s);
+    flex-grow: 1;
+}
+
+.patient-lletz-info {
+    overflow: visible;
 }
 
 .depth-row {
-    flex-direction: row;
-    align-items: center;
-    min-height: 40px;
+    flex-direction: column;
     margin-bottom: var(--space-2xs);
 }
 
-.depth-label { flex-grow: 1; font-size: var(--font-size-xs); }
+.depth-label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    white-space: normal;
+    margin-bottom: var(--space-2xs);
+}
+
+.depth-input-row {
+    flex-direction: row;
+    align-items: center;
+}
 
 .depth-field {
-    width: 60px;
-    height: 36px;
-    min-height: 36px;
-    margin-left: var(--space-xs);
+    flex-shrink: 0;
+    width: 76px;
+    height: 42px;
+    min-height: 42px;
 }
 
 .depth-field .unity-base-field__input,
 .depth-field .unity-text-input {
-    height: 36px;
-    min-height: 36px;
+    height: 42px;
+    min-height: 42px;
     padding-top: 0;
     padding-bottom: 0;
+    font-size: var(--font-size-s);
     -unity-text-align: middle-center;
 }
 
 .depth-unit {
+    flex-shrink: 0;
     font-size: var(--font-size-xs);
-    margin-left: var(--space-2xs);
+    margin-left: var(--space-xs);
     color: var(--color-text-secondary);
 }
 
 .save-cut-button {
-    margin-top: var(--space-s);
-    min-height: 44px;
+    margin-top: 0;
+    min-height: 46px;
 }
 
 /* Speicher-Bestaetigung */
 .save-confirm-label {
     color: var(--color-success);
     -unity-font-style: bold;
-    font-size: var(--font-size-xs);
-    margin-top: var(--space-xs);
+    font-size: var(--font-size-s);
+    min-height: 24px;
+    margin-top: var(--space-2xs);
     -unity-text-align: middle-center;
 }

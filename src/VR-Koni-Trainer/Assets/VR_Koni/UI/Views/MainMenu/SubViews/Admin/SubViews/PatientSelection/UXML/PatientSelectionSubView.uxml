@@ -73,12 +73,20 @@
                 <ui:Image name="PatientImage" class="patient-image"/>
 
                 <ui:VisualElement class="parameter-block">
-                    <ui:Label class="parameter-title">
-                        <Bindings>
-                            <localize:LocalizedString table="MainMenu"
-                                entry="Admin.PatientSelection.CutParameters.Title" property="text"/>
-                        </Bindings>
-                    </ui:Label>
+                    <ui:VisualElement class="parameter-header">
+                        <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover
+                            name="PatientLLETZInfo"
+                            class="patient-lletz-info"
+                            table="MainMenu"
+                            tableentry="Admin.PatientSelection.LLETZScore.Explanation"
+                            hierarchydepth="2"/>
+                        <ui:Label class="parameter-title">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu"
+                                    entry="Admin.PatientSelection.CutParameters.Title" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
                     <ui:VisualElement class="depth-row">
                         <ui:Label class="depth-label">
                             <Bindings>
@@ -86,8 +94,10 @@
                                     entry="Admin.PatientSelection.MinCut.Label" property="text"/>
                             </Bindings>
                         </ui:Label>
-                        <ui:IntegerField name="MinDepthField" class="depth-field"/>
-                        <ui:Label text="mm" class="depth-unit"/>
+                        <ui:VisualElement class="depth-input-row">
+                            <ui:IntegerField name="MinDepthField" class="depth-field"/>
+                            <ui:Label text="mm" class="depth-unit"/>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="depth-row">
                         <ui:Label class="depth-label">
@@ -96,8 +106,10 @@
                                     entry="Admin.PatientSelection.MaxCut.Label" property="text"/>
                             </Bindings>
                         </ui:Label>
-                        <ui:IntegerField name="MaxDepthField" class="depth-field"/>
-                        <ui:Label text="mm" class="depth-unit"/>
+                        <ui:VisualElement class="depth-input-row">
+                            <ui:IntegerField name="MaxDepthField" class="depth-field"/>
+                            <ui:Label text="mm" class="depth-unit"/>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Button name="SaveCutDepthButton" class="button save-cut-button">
                         <Bindings>

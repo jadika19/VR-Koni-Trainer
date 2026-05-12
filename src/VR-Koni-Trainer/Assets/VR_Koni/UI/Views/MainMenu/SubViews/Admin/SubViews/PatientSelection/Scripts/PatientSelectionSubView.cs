@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
+using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
@@ -48,9 +49,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             activePatientChip = root.Q<VisualElement>("ActivePatientChip");
             saveConfirmLabel  = root.Q<Label>("SaveConfirmationLabel");
 
-            activePatientChip.pickingMode    = PickingMode.Ignore;
-            activePatientChip.style.display  = DisplayStyle.None;
-            saveConfirmLabel.style.display   = DisplayStyle.None;
+            activePatientChip.pickingMode      = PickingMode.Ignore;
+            activePatientChip.style.display    = DisplayStyle.None;
+            saveConfirmLabel.style.visibility  = Visibility.Hidden;
 
             SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
             setActiveButton.clicked    += OnSetActiveClicked;
@@ -67,8 +68,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         public void LoadPatients(IReadOnlyList<IPatientData> allPatients, IPatientData activePatient)
         {
-            patients = new List<IPatientData>(allPatients ?? Array.Empty<IPatientData>());
-            patientDropdown.choices = patients.Select(p => $"{p.Name}  {FormatDiagnosis(p)}").ToList();
+            patients       = new List<IPatientData>(allPatients ?? Array.Empty<IPatientData>());
+            activePatientId = activePatient?.ID ?? 0;
+
+            patientDropdown.choices = BuildChoices();
 
             if (activePatient != null)
             {
@@ -81,7 +84,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         public void SetActivePatient(IPatientData patient)
         {
-            activePatientId = patient.ID;
+            activePatientId  = patient.ID;
+            int currentIdx   = patientDropdown.index;
+            patientDropdown.choices = BuildChoices();
+            if (currentIdx >= 0 && currentIdx < patientDropdown.choices.Count)
+                patientDropdown.SetValueWithoutNotify(patientDropdown.choices[currentIdx]);
             RefreshButtonState();
         }
 
@@ -132,9 +139,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         private void ShowSaveConfirmation()
         {
-            saveConfirmLabel.style.display = DisplayStyle.Flex;
-            saveConfirmLabel.schedule.Execute(() => saveConfirmLabel.style.display = DisplayStyle.None)
-                            .StartingIn(2000);
+            SaveCutDepthButton.style.display  = DisplayStyle.None;
+            saveConfirmLabel.style.visibility = Visibility.Visible;
+            saveConfirmLabel.schedule.Execute(() =>
+            {
+                saveConfirmLabel.style.visibility = Visibility.Hidden;
+                SaveCutDepthButton.style.display  = DisplayStyle.Flex;
+            }).StartingIn(2000);
         }
 
         private void OnSetActiveClicked()
@@ -158,6 +169,47 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             block.Add(contentLabel);
             PatientDescriptionScroll.Add(block);
         }
+
+        private void AddLastDescriptionBlock(string title, string content)
+        {
+            VisualElement block = new VisualElement();
+            block.AddToClassList("description-block");
+
+            Label titleLabel = new Label(title);
+            titleLabel.AddToClassList("description-title");
+
+            Label contentLabel = new Label(content);
+            contentLabel.AddToClassList("description-text");
+
+            var lletzLabel = new Label("LLETZ-Score");
+            lletzLabel.AddToClassList("lletz-score-label");
+
+            var infoHover = new InfoHover { Table = "Statistics", TableEntry = "Graph.LLETZScore.Explanation" };
+            infoHover.AddToClassList("patient-lletz-info");
+
+            VisualElement lletzRow = new VisualElement();
+            lletzRow.AddToClassList("lletz-score-row");
+            lletzRow.Add(lletzLabel);
+            lletzRow.Add(infoHover);
+
+            VisualElement contentRow = new VisualElement();
+            contentRow.AddToClassList("description-content-row");
+            contentRow.Add(contentLabel);
+            contentRow.Add(lletzRow);
+
+            // Nach dem Anhängen HierarchyDepth setzen damit infoBox über der ScrollView liegt
+            infoHover.schedule.Execute(() => infoHover.HierarchyDepth = 6).ExecuteLater(0);
+
+            block.Add(titleLabel);
+            block.Add(contentRow);
+            PatientDescriptionScroll.Add(block);
+        }
+
+        private List<string> BuildChoices() =>
+            patients.Select(p => p.ID == activePatientId
+                ? $"● {p.Name}  {FormatDiagnosis(p)}"
+                : $"{p.Name}  {FormatDiagnosis(p)}")
+            .ToList();
 
         private static string FormatDiagnosis(IPatientData p) => $"CIN {p.CancerDiagnosis}";
     }
