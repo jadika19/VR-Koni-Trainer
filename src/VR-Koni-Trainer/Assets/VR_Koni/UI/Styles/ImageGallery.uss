@@ -20,6 +20,42 @@
     height: 56px;
 }
 
+.fullscreen-gallery {
+    background-color: var(--overlay-strong);
+}
+
+.fullscreen-navigation-button {
+    position: absolute;
+    top: 45%;
+    width: 120px;
+    height: 160px;
+    background-color: var(--color-button-bg);
+    background-size: 32px 56px;
+    background-repeat: no-repeat;
+    background-position: center;
+    -unity-background-image-tint-color: var(--color-button-text);
+    border-width: 0;
+}
+
+.fullscreen-navigation-button:hover {
+    background-color: var(--color-button-bg-hover);
+}
+
+.fullscreen-navigation-button:disabled {
+    opacity: 0.25;
+    background-color: var(--color-button-disbaled-bg);
+}
+
+.fullscreen-navigation-button-left {
+    left: 24px;
+    background-image: url("../Common/Art/icon_arrow_left.svg");
+}
+
+.fullscreen-navigation-button-right {
+    right: 24px;
+    background-image: url("../Common/Art/icon_arrow_right.svg");
+}
+
 #ImageGallery {
     height: 250px;
 }

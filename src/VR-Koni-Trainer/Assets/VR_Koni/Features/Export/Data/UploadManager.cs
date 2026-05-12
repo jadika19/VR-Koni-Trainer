@@ -2,11 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using CompressionLevel = System.IO.Compression.CompressionLevel;
 
-namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
+namespace VR_Koni.Features.Export.Data
 {
     /// <summary>
     /// Manages the generic file upload process
@@ -88,7 +89,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 {
                     totalItems += GetFileCount(folder);
                 }
-
                 int processedItems = 0;
 
                 // Add individual files
@@ -141,8 +141,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         /// <summary>
         /// Recursively add a folder and all its contents to the zip archive
         /// </summary>
-        private void AddFolderToZip(ZipArchive archive, string folderPath, ref int processedItems, int totalItems,
-                                    IProgress<float> progress)
+        private static void AddFolderToZip(ZipArchive archive, string folderPath, ref int processedItems, int totalItems,
+                                           IProgress<float> progress)
         {
             // Get the folder name to use as the base entry name
             string folderName =
@@ -178,19 +178,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             foreach (string dirPath in directories)
             {
                 // Only add empty directories
-                if (Directory.GetFiles(dirPath).Length == 0 && Directory.GetDirectories(dirPath).Length == 0)
+                if (Directory.GetFiles(dirPath).Length != 0 || Directory.GetDirectories(dirPath).Length != 0) continue;
+                try
                 {
-                    try
-                    {
-                        string relativePath = GetRelativePath(folderPath, dirPath);
-                        string entryName = Path.Combine(folderName, relativePath)
-                                               .Replace(Path.DirectorySeparatorChar, '/') + "/";
-                        archive.CreateEntry(entryName);
-                    }
-                    catch (Exception ex)
-                    {
-                        Debug.LogError($"Error adding empty directory {dirPath} to zip: {ex.Message}");
-                    }
+                    string relativePath = GetRelativePath(folderPath, dirPath);
+                    string entryName = Path.Combine(folderName, relativePath)
+                                           .Replace(Path.DirectorySeparatorChar, '/') + "/";
+                    archive.CreateEntry(entryName);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError($"Error adding empty directory {dirPath} to zip: {ex.Message}");
                 }
             }
         }
@@ -198,7 +196,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         /// <summary>
         /// Get relative path from base path to target path
         /// </summary>
-        private string GetRelativePath(string basePath, string targetPath)
+        private static string GetRelativePath(string basePath, string targetPath)
         {
             // Normalize paths
             basePath = Path.GetFullPath(basePath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -217,7 +215,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         /// <summary>
         /// Count total files in a folder (recursively)
         /// </summary>
-        private int GetFileCount(string folderPath)
+        private static int GetFileCount(string folderPath)
         {
             try
             {
@@ -237,19 +235,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             try
             {
-                if (Directory.Exists(tempDirectory))
+                if (!Directory.Exists(tempDirectory)) return;
+                string[] files = Directory.GetFiles(tempDirectory, "upload_*.zip");
+                foreach (string file in files)
                 {
-                    string[] files = Directory.GetFiles(tempDirectory, "upload_*.zip");
-                    foreach (string file in files)
+                    try
                     {
-                        try
-                        {
-                            File.Delete(file);
-                        }
-                        catch (Exception ex)
-                        {
-                            Debug.LogWarning($"Could not delete temp file {file}: {ex.Message}");
-                        }
+                        File.Delete(file);
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.LogWarning($"Could not delete temp file {file}: {ex.Message}");
                     }
                 }
             }

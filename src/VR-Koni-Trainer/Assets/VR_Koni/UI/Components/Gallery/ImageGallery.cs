@@ -9,7 +9,8 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
     [UxmlElement]
     public partial class ImageGallery : VisualElement
     {
-        private Dictionary<string, Texture2D> images = new();
+        // private Dictionary<string, Texture2D> images = new();
+        private List<GalleryImage> images = new();
         
         private VisualElement imageContainer;
         private VisualElement fullscreenContainer;
@@ -19,7 +20,24 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
         private int galleryWidth = 1920;
         private string folderPath = "no path";
         private bool showTitle = true;
+        private Button previousButton;
+        private Button nextButton;        
         
+        private Image fullscreenImage;
+        private int currentImageIndex = -1;
+
+        private class GalleryImage 
+        {
+            public string Title { get; }
+            public Texture2D Texture { get; }
+            public int Index { get; }
+
+            public GalleryImage(string title, Texture2D texture) 
+            {
+                Title = title;
+                Texture = texture;
+            }
+        }
         
         public ImageGallery()
         {   
@@ -36,8 +54,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
         
         private void OnDetach(DetachFromPanelEvent evt)
         {
-            if (fullscreenContainer != null)
-                fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
+            if (rootElement != null)
+            {
+                rootElement.UnregisterCallback<KeyDownEvent>(
+                    OnFullscreenKeyDown, 
+                    TrickleDown.TrickleDown
+                );
+            }
         }
         
         
@@ -46,14 +69,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             VisualElement rootElement = GetRoot(this);
             imageContainer = rootElement.Q<VisualElement>("GalleryGridContainer");
 
-            if (images == null) return;
-            
             // Clear old images, if any were already added previously so we don't duplicate them
-            if (images.Count > 0) imageContainer.Clear();
-            
-            foreach (KeyValuePair<string, Texture2D> image in images)
+            if (imageContainer == null) return;
+            imageContainer.Clear();
+
+            for (int i = 0; i < images.Count; i++)
             {
-                AddGalleryImage(image.Value, image.Key);
+                AddGalleryImage(images[i], i);
             }
         }
         
@@ -77,12 +99,12 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
                     
                     
                 if (texture.LoadImage(imageData))
-                    images.Add(fileName, texture);
+                    images.Add(new GalleryImage(fileName, texture));
             }
         }
         
         
-        private void AddGalleryImage(Texture2D texture, string title)
+        private void AddGalleryImage(GalleryImage galleryImage, int index)
         {   
             VisualElement galleryImageContainer = new VisualElement
             {  
@@ -99,7 +121,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             
             Image imageIcon = new Image
             {
-                image = texture,
+                image = galleryImage.Texture,
                 style =
                 {   
                     position = Position.Absolute,
@@ -113,7 +135,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             
             Label imageTitle = new Label
             {
-                text = title,
+                text = galleryImage.Title,
                 style =
                 {
                     unityTextAlign = TextAnchor.MiddleCenter,
@@ -138,82 +160,162 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
             
             galleryImageContainer.RegisterCallback<ClickEvent>(_ => 
             {   
-                SetFullscreenImage(texture);
+                // SetFullscreenImage(texture);
+                OpenFullscreenAt(index);
             });
             imageContainer.Add(galleryImageContainer);
         }
-        
-        
-        private void SetFullscreenImage(Texture2D texture)
-        {
-            if (fullscreenContainer == null)
-            {   
-                fullscreenContainer = new VisualElement
-                {
-                    focusable = true,
-                    tabIndex = 0,
-                    style =
-                    {
-                        position = Position.Absolute,
-                        top = 0,
-                        left = 0,
-                        width = Length.Percent(100),
-                        height = Length.Percent(100),
-                        display = DisplayStyle.Flex 
-                    }
-                };
-                
-                Image fullscreenImage = new Image
-                {
-                    image = texture,
-                    scaleMode = ScaleMode.ScaleToFit,
-                    name = "fullscreenImage",
-                    style =
-                    {
-                        width = Length.Percent(100),
-                        height = Length.Percent(100) 
-                    }
-                };
-                fullscreenContainer.Add(fullscreenImage);
 
-                Button fullscreenCloseButton = new Button(OnFullscreenClose)
-                {   name = "fullscreenCloseButton",
-                    style =
-                    {
-                        position = Position.Absolute,
-                        top = 0,
-                        right = 0,
-                    }
-                };
-                fullscreenCloseButton.AddToClassList("fullscreen-close-button");
-                fullscreenCloseButton.AddToClassList("button");
-                fullscreenContainer.Add(fullscreenCloseButton);
-                
-                UIDocument uiDocument = Object.FindFirstObjectByType<UIDocument>();
-                if (uiDocument == null)
-                {
-                    Debug.LogError("ImageGallery: No UIDocument found in scene");
-                    return;
-                }
-                uiDocument.rootVisualElement.Add(fullscreenContainer);
-                fullscreenContainer.Focus();
-                
-                fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
-            }
-            else
+        private void OpenFullscreenAt(int index)
+        {
+            if (index < 0 || index >= images.Count) return;
+            
+            currentImageIndex = index;
+            if (fullscreenContainer == null)
             {
-                Image fullscreenImage = fullscreenContainer.Q<Image>("fullscreenImage");
-                fullscreenImage.image = texture;
-                fullscreenContainer.style.display = DisplayStyle.Flex;
-                fullscreenContainer.Focus();
+                CreateFullscreenContainer();
             }
+
+            fullscreenContainer.style.display = DisplayStyle.Flex;
+            fullscreenContainer.Focus();
+            UpdateFullscreenImage();
         }
 
+        private VisualElement rootElement;
+        
+        private void CreateFullscreenContainer()
+        {
+            fullscreenContainer = new VisualElement
+            {
+                focusable = true,
+                tabIndex = 0,
+                style = {
+                    position = Position.Absolute,
+                    top = 0,
+                    left = 0,
+                    width = Length.Percent(100),
+                    height = Length.Percent(100),
+                    display = DisplayStyle.Flex
+                }
+            };
+            fullscreenContainer.AddToClassList("fullscreen-gallery");
+
+            fullscreenImage = new Image
+            {
+                image = images[currentImageIndex].Texture,
+                scaleMode = ScaleMode.ScaleToFit,
+                name = "fullscreenImage",
+                style =
+                {
+                    width = Length.Percent(100),
+                    height = Length.Percent(100)
+                }
+            };
+            fullscreenContainer.Add(fullscreenImage);
+
+            previousButton = new Button(ShowPreviousImage)
+            {
+                name = "fullscreenPreviousButton"
+            };
+            previousButton.AddToClassList("fullscreen-navigation-button");
+            previousButton.AddToClassList("fullscreen-navigation-button-left");
+            fullscreenContainer.Add(previousButton);
+
+            nextButton = new Button(ShowNextImage)
+            {
+                name = "fullscreenNextButton"
+            };
+            nextButton.AddToClassList("fullscreen-navigation-button");
+            nextButton.AddToClassList("fullscreen-navigation-button-right");
+            fullscreenContainer.Add(nextButton);
+
+            Button fullscreenCloseButton = new Button(OnFullscreenClose)
+            {
+                name = "fullscreenCloseButton",
+                style =
+                {
+                    position = Position.Absolute,
+                    top = 0,
+                    right = 0
+                }
+            };
+            fullscreenCloseButton.AddToClassList("fullscreen-close-button");
+            fullscreenCloseButton.AddToClassList("button");
+            fullscreenContainer.Add(fullscreenCloseButton);
+
+            UIDocument uiDocument = Object.FindFirstObjectByType<UIDocument>();
+            if (uiDocument == null)
+            {
+                Debug.LogError("ImageGallery: No UIDocument found in scene");
+                return;
+            }
+            
+            rootElement = uiDocument.rootVisualElement;
+            rootElement.Add(fullscreenContainer);
+
+            rootElement.RegisterCallback<KeyDownEvent>(
+                OnFullscreenKeyDown,
+                TrickleDown.TrickleDown
+            );
+            //uiDocument.rootVisualElement.Add(fullscreenContainer);
+            //fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
+            
+        }
+        
+        private void ShowPreviousImage()
+        {
+            if (currentImageIndex <= 0) return;
+
+            currentImageIndex--;
+            UpdateFullscreenImage();
+        }
+
+        private void ShowNextImage()
+        {
+            if (currentImageIndex >= images.Count - 1) return;
+
+            currentImageIndex++;
+            UpdateFullscreenImage();
+        }
+
+
+        private void UpdateFullscreenImage()
+        {
+            if (fullscreenImage == null || currentImageIndex < 0 || currentImageIndex >= images.Count) return;
+            fullscreenImage.image = images[currentImageIndex].Texture;
+            bool hasMultipleImages = images.Count > 1;
+            previousButton.style.display = hasMultipleImages ? DisplayStyle.Flex : DisplayStyle.None;
+            nextButton.style.display = hasMultipleImages ? DisplayStyle.Flex : DisplayStyle.None;
+            
+            previousButton.SetEnabled(currentImageIndex > 0);
+            nextButton.SetEnabled(currentImageIndex < images.Count - 1);    
+        }
         
         private void OnFullscreenKeyDown(KeyDownEvent evt)
         {
+            if (fullscreenContainer == null || fullscreenContainer.style.display == DisplayStyle.None)
+            {
+                return;
+            }
             if (evt.keyCode == KeyCode.Escape)
-                fullscreenContainer.style.display = DisplayStyle.None;
+            {
+                OnFullscreenClose();
+                evt.StopPropagation();
+                return;
+            }
+            
+            if (evt.keyCode == KeyCode.LeftArrow)
+            {
+                ShowPreviousImage();
+                evt.StopPropagation();
+                return;
+            }
+            
+            if (evt.keyCode == KeyCode.RightArrow)
+            {
+                ShowNextImage();
+                evt.StopPropagation();
+            }
         }
 
         

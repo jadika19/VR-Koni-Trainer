@@ -3,13 +3,13 @@
   "rootNamespace": "",
   "references": [
     "VR_Koni.Domain",
-    "VR_Koni.Core",
-    "VContainer",
+    "GUID:5a86f7db2fd1abc42804ae6571320a31",
+    "GUID:b0214a6008ed146ff8f122a6a9c2f6cc",
     "Unity.Properties",
-    "Unity.Localization",
-    "VR_Koni.UI.Components",
-    "VR_Koni.UI.Base",
-    "SimpleFileBrowser.Runtime"
+    "GUID:eec0964c48f6f4e40bc3ec2257ccf8c5",
+    "GUID:7abadc679ba7cf746b3e06d3a3c5a1eb",
+    "GUID:47cdcb02c5b043b4984a98acdce1f612",
+    "GUID:c685d05731421f64287ad6d13be5af0e"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
