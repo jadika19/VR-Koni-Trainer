@@ -483,6 +483,10 @@ MonoBehaviour:
     m_Key: Admin.PatientSelection.ActivePatient.Badge
     m_Metadata:
       m_Items: []
+  - m_Id: 4031763747602432
+    m_Key: Admin.PatientSelection.LLETZScore.Explanation
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

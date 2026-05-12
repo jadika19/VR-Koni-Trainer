@@ -520,6 +520,12 @@ MonoBehaviour:
     m_Localized: Aktive Patientin
     m_Metadata:
       m_Items: []
+  - m_Id: 4031763747602432
+    m_Localized: "Der LLETZ-Score entspricht der Abweichung zwischen der erreichten
+      maximalen Exzisionstiefe und diesem definierten Zielbereich. Liegt die maximale
+      Tiefe innerhalb des Bereichs, betr\xE4gt der Score 0."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

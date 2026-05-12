@@ -517,6 +517,12 @@ MonoBehaviour:
     m_Localized: Active Patient
     m_Metadata:
       m_Items: []
+  - m_Id: 4031763747602432
+    m_Localized: The LLETZ score represents the deviation between the achieved maximum
+      excision depth and this defined target range. If the maximum depth is within
+      the range, the score is 0.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
