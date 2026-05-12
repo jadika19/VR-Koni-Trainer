@@ -61,3 +61,37 @@
     white-space: nowrap;
     font-size: 12px;
 }
+
+#PatientDetailsList {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.description-container {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    overflow: hidden;
+}
+
+#PatientDescriptionScroll {
+    min-width: 0;
+    max-width: 100%;
+    flex-grow: 1;
+    white-space: normal;
+    overflow: hidden;
+}
+
+.description-title,
+.description-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+    max-width: 100%;
+}
