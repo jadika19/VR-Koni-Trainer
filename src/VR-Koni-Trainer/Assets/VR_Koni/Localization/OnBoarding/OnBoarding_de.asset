@@ -106,7 +106,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3235147612168
     m_Localized: "Auf dem Bildschirm vor Ihnen werden detaillierte Informationen
-      zu Ihrer Operation angezeigt. \nZudem erhalten Sie einen LLETZ-Score, der die
+      zu Ihrer Operation angezeigt. \nZudem erhalten Sie einen LEETZ Score, der die
       Qualit\xE4t und Pr\xE4zision Ihres Eingriffs bewertet. Ein niedrigerer Score
       ist erstrebenswert, da er auf eine pr\xE4zise und vollst\xE4ndige Gewebeentfernung
       hinweist."

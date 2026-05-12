@@ -240,7 +240,7 @@ namespace VR_Koni.Features.Export.Data
             statsSheet.Cells["C1"].Style.Font.Bold = true;
             statsSheet.Cells["D1"].Value = "Depth [mm]";
             statsSheet.Cells["D1"].Style.Font.Bold = true;
-            statsSheet.Cells["E1"].Value = "LLETZ SCORE";
+            statsSheet.Cells["E1"].Value = "LEETZ Score";
             statsSheet.Cells["E1"].Style.Font.Bold = true;
             statsSheet.Cells["F1"].Value = "Contact Time Loop-Cervix [hh:mm:ss.ms]";
             statsSheet.Cells["F1"].Style.Font.Bold = true;

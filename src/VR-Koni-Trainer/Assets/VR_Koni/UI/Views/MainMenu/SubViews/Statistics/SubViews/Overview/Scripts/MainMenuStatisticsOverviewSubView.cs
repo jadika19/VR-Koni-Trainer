@@ -245,7 +245,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 timeField.name = "TimeField";
                 timeField.AddToClassList("table-entry");
 
-                // LLETZ column
+                // LEETZ Score column
                 Label lletzField = new(surgery.LLETZ.ToString());
                 lletzField.style.width = new StyleLength(75);
                 lletzField.name = "LLETZField";

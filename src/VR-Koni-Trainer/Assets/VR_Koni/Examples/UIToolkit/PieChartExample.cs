@@ -18,10 +18,10 @@ namespace VR_Koni.Examples.UIToolkit
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             pieChart = root.Q<PieChart>("ExamplePieChart");
-            AddDataToPieChart("LLETZScore(0-4)", 30, Color.red);
-            AddDataToPieChart("LLETZScore(4-6)", 50, Color.blue);
-            AddDataToPieChart("LLETZScore(6-8)", 15, Color.green);
-            AddDataToPieChart("LLETZScore(>8)", 5, Color.yellow);
+            AddDataToPieChart("LEETZ Score (0-4)", 30, Color.red);
+            AddDataToPieChart("LEETZ Score (4-6)", 50, Color.blue);
+            AddDataToPieChart("LEETZ Score (6-8)", 15, Color.green);
+            AddDataToPieChart("LEETZ Score (>8)", 5, Color.yellow);
         }
 
         private void AddDataToPieChart(string legend, float value, Color color)

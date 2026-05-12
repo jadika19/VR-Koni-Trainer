@@ -197,7 +197,7 @@ MonoBehaviour:
   - m_Id: 8827807503785984
     m_Localized: '<size=120%><b>Date & Time:</b></size>
 
-      LLETZ-Value:
+      LEETZ Score:
 
       Maximum
       Depth:
@@ -351,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15972805410353152
-    m_Localized: LLETZ Score
+    m_Localized: LEETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 15972805410353153
@@ -458,7 +458,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 58510965505777664
-    m_Localized: LLETZ
+    m_Localized: LEETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 58511065883860992
@@ -570,15 +570,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 130000000000000012
-    m_Localized: LLETZ Score 0-3
+    m_Localized: LEETZ Score 0-3
     m_Metadata:
       m_Items: []
   - m_Id: 130000000000000013
-    m_Localized: LLETZ Score 4-8
+    m_Localized: LEETZ Score 4-8
     m_Metadata:
       m_Items: []
   - m_Id: 130000000000000014
-    m_Localized: LLETZ Score >8
+    m_Localized: LEETZ Score >8
     m_Metadata:
       m_Items: []
   - m_Id: 121152687289794560
@@ -864,7 +864,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140032575738466304
-    m_Localized: "The LLETZ score evaluates the quality of the procedure based on
+    m_Localized: "The LEETZ Score evaluates the quality of the procedure based on
       criteria\nsuch as depth, direction, and control. \nA lower score indicates
       a more optimal and consistent performance."
     m_Metadata:

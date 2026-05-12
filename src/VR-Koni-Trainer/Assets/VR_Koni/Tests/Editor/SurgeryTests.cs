@@ -45,8 +45,8 @@ namespace VR_Koni.Tests.Editor
     //     }
     //     
     //     /// <summary>
-    //     /// Tests that the LLETZ calculation in the constructor works correctly.
-    //     /// Ensures that LLETZ is 0 when MaxDepthInMm is between 8 and 10 (after internal multiplication in constructor).
+    //     /// Tests that the LEETZ Score calculation in the constructor works correctly.
+    //     /// Ensures that LEETZ Score is 0 when MaxDepthInMm is between 8 and 10 (after internal multiplication in constructor).
     //     /// </summary>
     //     [Test]
     //     public void Constructor_ComputesLLETZ_Correctly()
@@ -61,11 +61,11 @@ namespace VR_Koni.Tests.Editor
     //         var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
     //
     //         // ASSERT
-    //         Assert.AreEqual(0, surgery.LLETZ, "LLETZ should be 0 if Depth is between 8 and 10 after multiplication");
+    //         Assert.AreEqual(0, surgery.LLETZ, "LEETZ Score should be 0 if Depth is between 8 and 10 after multiplication");
     //     }
     //     
     //     /// <summary>
-    //     /// Tests that LLETZ calculation handles MaxDepth < 8 correctly.
+    //     /// Tests that LEETZ Score calculation handles MaxDepth < 8 correctly.
     //     /// </summary>
     //     [Test]
     //     public void Constructor_LLETZ_Below8()
@@ -79,12 +79,12 @@ namespace VR_Koni.Tests.Editor
     //         // ACT
     //         var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
     //
-    //         // ASSERT: LLETZ should be > 0 when MaxDepth < 8
-    //         Assert.AreEqual(1, surgery.LLETZ, "LLETZ should be the difference from 8 when MaxDepth < 8");
+    //         // ASSERT: LEETZ Score should be > 0 when MaxDepth < 8
+    //         Assert.AreEqual(1, surgery.LLETZ, "LEETZ Score should be the difference from 8 when MaxDepth < 8");
     //     }
     //
     //     /// <summary>
-    //     /// Tests that LLETZ calculation handles MaxDepth > 10 correctly.
+    //     /// Tests that LEETZ Score calculation handles MaxDepth > 10 correctly.
     //     /// </summary>
     //     [Test]
     //     public void Constructor_LLETZ_Above10()
@@ -98,8 +98,8 @@ namespace VR_Koni.Tests.Editor
     //         // ACT
     //         var surgery = new Surgery(frames, 1f, TEST_SLING_TIME_MS, TEST_CONTACT_TIME_MS, new List<LoseCriteria>());
     //
-    //         // ASSERT: LLETZ should be difference from 10+1 when MaxDepth > 10
-    //         Assert.AreEqual(2, surgery.LLETZ, "LLETZ should handle Depth > 10 correctly according to constructor logic");
+    //         // ASSERT: LEETZ Score should be difference from 10+1 when MaxDepth > 10
+    //         Assert.AreEqual(2, surgery.LLETZ, "LEETZ Score should handle Depth > 10 correctly according to constructor logic");
     //     }
     //
     //     /// <summary>

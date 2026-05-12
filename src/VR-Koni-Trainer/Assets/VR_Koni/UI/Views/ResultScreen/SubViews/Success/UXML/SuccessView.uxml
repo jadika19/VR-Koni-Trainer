@@ -8,7 +8,7 @@
         </ui:Label>
         <ui:VisualElement name="Statistics" class="statistics">
             <ui:VisualElement name="StatisticName" class="statistic-name">
-                <ui:Label text="LLETZ-Score: ">
+                <ui:Label text="LEETZ Score: ">
                     <Bindings>
                         <UnityEngine.Localization.LocalizedString property="text" table="Operation" entry="LLETZScore" />
                     </Bindings>

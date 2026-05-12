@@ -101,7 +101,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3235147612168
     m_Localized: "Detailed information about your operation will be displayed on
-      the screen in front of you. \nYou will also receive a LLETZ score, which evaluates
+      the screen in front of you. \nYou will also receive a LEETZ Score, which evaluates
       the quality and precision of your procedure. A lower score is desirable, as
       it indicates a precise and complete removal of tissue."
     m_Metadata:
