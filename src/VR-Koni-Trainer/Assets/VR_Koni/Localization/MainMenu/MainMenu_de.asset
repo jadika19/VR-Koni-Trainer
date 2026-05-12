@@ -218,17 +218,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140075909571190784
-    m_Localized: Schnittparameter
+    m_Localized: Zielbereich der Exzisionstiefe
     m_Metadata:
       m_Items: []
   - m_Id: 136343246752841728
-    m_Localized: 'Zielbereich der Exzisionstiefe, Minimale Tiefe (mm)
+    m_Localized: 'Minimale Tiefe
 
 '
     m_Metadata:
       m_Items: []
   - m_Id: 140076576918511616
-    m_Localized: 'Zielbereich der Exzisionstiefe Maximale Tiefe (mm)
+    m_Localized: 'Maximale Tiefe
 
 '
     m_Metadata:
