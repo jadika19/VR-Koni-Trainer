@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 

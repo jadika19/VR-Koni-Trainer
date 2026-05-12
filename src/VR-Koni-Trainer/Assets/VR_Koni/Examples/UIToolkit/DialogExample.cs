@@ -124,7 +124,7 @@ namespace VR_Koni.Examples.UIToolkit
         {
             //bool isChecked = false;
 
-            CheckboxContent checkBoxContent = new CheckboxContent(new LocalizedString{ TableReference = "Common", TableEntryReference = "Ok" });
+            CheckboxContent checkBoxContent = new(new LocalizedString{ TableReference = "Common", TableEntryReference = "Ok" });
 
             Dialog dialog = new DialogBuilder()
                             .WithHeader("ExportConfirmHeader", TABLE)
@@ -134,12 +134,18 @@ namespace VR_Koni.Examples.UIToolkit
                             .WithContent(checkBoxContent)
                             .OnClose(confirmed =>
                             {
-                                if (confirmed && checkBoxContent.Value)
-                                    LogAction("Deletion confirmed (checkbox checked)");
-                                else if (confirmed)
-                                    LogAction("Deletion confirmed (checkbox NOT checked!)");
-                                else
-                                    LogAction("Deletion cancelled");
+                                switch (confirmed)
+                                {
+                                    case true when checkBoxContent.Value:
+                                        LogAction("Deletion confirmed (checkbox checked)");
+                                        break;
+                                    case true:
+                                        LogAction("Deletion confirmed (checkbox NOT checked!)");
+                                        break;
+                                    default:
+                                        LogAction("Deletion cancelled");
+                                        break;
+                                }
                             })
                             .Build();
 
@@ -178,15 +184,15 @@ namespace VR_Koni.Examples.UIToolkit
         private IEnumerator SimulateProgress(ProgressContent content, Dialog dialog, bool cancelled)
         {
             string[] phases = { "Collecting data...", "Processing users...", "Creating charts...", "Saving file..." };
-            float duration = 5f;
+            const float DURATION = 5f;
             float elapsed = 0f;
 
-            while (elapsed < duration)
+            while (elapsed < DURATION)
             {
                 if (cancelled) yield break;
 
                 elapsed += Time.deltaTime;
-                float percent = Mathf.Clamp01(elapsed / duration) * 100f;
+                float percent = Mathf.Clamp01(elapsed / DURATION) * 100f;
                 int phaseIndex = Mathf.Min((int)(percent / 25f), phases.Length - 1);
 
                 content.UpdateProgress(percent, phases[phaseIndex]);
@@ -218,7 +224,7 @@ namespace VR_Koni.Examples.UIToolkit
 
         private void ShowProgressWithErrorDialog()
         {
-            ProgressContent progressContent = new ProgressContent(0f, "Starting upload...");
+            ProgressContent progressContent = new(0f, "Starting upload...");
 
             Dialog dialog = new DialogBuilder()
                             .WithHeader("ExportConfirmHeader", TABLE)
@@ -242,14 +248,14 @@ namespace VR_Koni.Examples.UIToolkit
         private IEnumerator SimulateProgressWithError(ProgressContent content, Dialog dialog)
         {
             string[] phases = { "Exporting data...", "Creating ZIP...", "Uploading..." };
-            float failAt = 60f;
+            const float FAIL_AT = 60f;
             float elapsed = 0f;
-            float duration = 3f; // Fails after ~3 seconds
+            const float DURATION = 3f; // Fails after ~3 seconds
 
-            while (elapsed < duration)
+            while (elapsed < DURATION)
             {
                 elapsed += Time.deltaTime;
-                float percent = Mathf.Clamp01(elapsed / duration) * failAt;
+                float percent = Mathf.Clamp01(elapsed / DURATION) * FAIL_AT;
                 int phaseIndex = Mathf.Min((int)(percent / 20f), phases.Length - 1);
 
                 content.UpdateProgress(percent, phases[phaseIndex]);
@@ -257,10 +263,10 @@ namespace VR_Koni.Examples.UIToolkit
             }
 
             // Show error in progress bar
-            content.UpdateProgress(failAt, "Upload failed!");
+            content.UpdateProgress(FAIL_AT, "Upload failed!");
             content.ShowError("Connection refused: Could not reach server at nextcloud.example.com:443");
 
-            // Disable cancel, re-label would be nice but we keep it simple
+            // Disable cancel, re-label would be nice, but we keep it simple
             dialog.SetPrimaryButtonEnabled(true);
             LogAction("Upload failed at 60% — error shown in progress dialog");
         }
@@ -281,11 +287,9 @@ namespace VR_Koni.Examples.UIToolkit
 
         private void StopProgressSimulation()
         {
-            if (progressCoroutine != null)
-            {
-                StopCoroutine(progressCoroutine);
-                progressCoroutine = null;
-            }
+            if (progressCoroutine == null) return;
+            StopCoroutine(progressCoroutine);
+            progressCoroutine = null;
         }
 
         // ReSharper disable Unity.PerformanceAnalysis
