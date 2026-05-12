@@ -80,11 +80,26 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         public void LoadSurgeries(List<Surgery> surgeries)
         {
             allSurgeries = surgeries ?? new List<Surgery>();
+            listView.ClearSelection();
+            listView.selectedIndex = -1;
+
             ApplyFilterAndSort();
+        }
+        
+        public void ClearListViewSelection()
+        {
+            listView.ClearSelection();
+            listView.selectedIndex = -1;
+            displayedList.Clear();
+            listView.itemsSource = displayedList;
+            listView.Rebuild();
         }
 
         public void SubscribeToEvents()
         {
+            // Erst clearen, dann subscriben – verhindert Event-Replay beim Zurückkehren
+            listView.ClearSelection();
+            
             surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged += OnColumnSortingChanged;
@@ -93,6 +108,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         public void UnsubscribeFromEvents()
         {
+            // Selection clearen, bevor Events abgemeldet werden – verhindert Event-Replay
+            listView.ClearSelection();
+            
             surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged -= OnColumnSortingChanged;

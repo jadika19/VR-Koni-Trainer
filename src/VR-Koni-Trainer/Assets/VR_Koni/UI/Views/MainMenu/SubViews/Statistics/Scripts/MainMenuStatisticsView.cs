@@ -169,11 +169,18 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         {
             foreach (IMainMenuView view in allSubViews)
             {
+                // ← WICHTIG: Unsubscribe von den anderen Views
+                if (view != selectedView)
+                {
+                    view.UnsubscribeFromEvents();
+                }
                 view.RootElement.SetIsVisible(false);
             }
 
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
+            
+            selectedView.SubscribeToEvents();
 
             if (statisticsDetailTimestampLabel != null)
             {
@@ -181,6 +188,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 statisticsDetailTimestampLabel.RemoveFromClassList("selected");
             }
         }
+        
+        
 
         private void SwitchToSurgeryDetailsWithSurgery(Surgery surgery)
         {
@@ -188,7 +197,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 view.RootElement.SetIsVisible(false);
             }
+            
+            overviewSubView.ClearListViewSelection();
+            trendSubView.UnsubscribeFromEvents();
 
+            
             surgeryDetailsSubView.ResetViewSelections();
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
