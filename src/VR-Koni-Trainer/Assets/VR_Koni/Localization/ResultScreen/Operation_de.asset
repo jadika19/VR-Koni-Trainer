@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 455358185472
-    m_Localized: 'LLETZ-Wert:'
+    m_Localized: 'LEETZ Score:'
     m_Metadata:
       m_Items: []
   - m_Id: 480930856960
@@ -179,7 +179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 222482375822209024
-    m_Localized: 'LLETZ-Score:'
+    m_Localized: 'LEETZ Score:'
     m_Metadata:
       m_Items: []
   - m_Id: 294577468993429504

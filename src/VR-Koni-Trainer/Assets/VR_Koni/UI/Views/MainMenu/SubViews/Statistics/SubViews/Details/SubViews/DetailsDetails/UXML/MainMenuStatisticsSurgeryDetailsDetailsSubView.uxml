@@ -4,7 +4,7 @@
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
-                <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label">
+                <ui:Label text="LEETZ Score" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.LLETZScore.Label"/>
                     </Bindings>

@@ -197,7 +197,7 @@ MonoBehaviour:
   - m_Id: 8827807503785984
     m_Localized: '<size=120%><b>Datum & Zeit:</b></size>
 
-      LLETZ-Wert:
+      LEETZ Score:
 
       Maximale
       Tiefe:
@@ -353,7 +353,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 15972805410353152
-    m_Localized: LLETZ Score
+    m_Localized: LEETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 15972805410353153
@@ -464,7 +464,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 58510965505777664
-    m_Localized: LLETZ
+    m_Localized: LEETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 58511065883860992
@@ -577,15 +577,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 130000000000000012
-    m_Localized: LLETZ Score 0-3
+    m_Localized: LEETZ Score 0-3
     m_Metadata:
       m_Items: []
   - m_Id: 130000000000000013
-    m_Localized: LLETZ Score 4-8
+    m_Localized: LEETZ Score 4-8
     m_Metadata:
       m_Items: []
   - m_Id: 130000000000000014
-    m_Localized: LLETZ Score >8
+    m_Localized: LEETZ Score >8
     m_Metadata:
       m_Items: []
   - m_Id: 121152687289794560
@@ -873,7 +873,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140032575738466304
-    m_Localized: "Der LLETZ-Score bewertet die Qualit\xE4t des Eingriffs basierend
+    m_Localized: "Der LEETZ Score bewertet die Qualit\xE4t des Eingriffs basierend
       auf definierten Kriterien wie\nTiefe, Richtung und Kontrolle. \nEin niedriger
       Score steht f\xFCr einen optimal und gleichm\xE4\xDFig durchgef\xFChrten Eingriff."
     m_Metadata:

@@ -21,7 +21,7 @@
                     <localize:LocalizedString property="text" table="Statistics" entry="Overview.Time.Label" />
                 </Bindings>
             </ui:Label>
-            <ui:Label text="LLETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header" tooltip="Shows how good you are in your last operiation" >
+            <ui:Label text="LEETZ Score" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LLETZLabel" class="table-header" tooltip="Shows how good you are in your last operiation" >
                 <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="OverviewLLETZInfo" class="LLETZInfo" table="Statistics" tableentry="Graph.LLETZScore.Explanation" hierarchydepth="3"/>
             </ui:Label>
             <ui:Label text="Max Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="MaxDepthLabel" class="table-header">
