@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Object = UnityEngine.Object;
 
 namespace VR_Koni.Infrastructure.Serialization
 {
@@ -186,7 +187,7 @@ namespace VR_Koni.Infrastructure.Serialization
             }
 
             renderer.materials = materialsArray;
-            GameObject.Destroy(gameObjectTemp);
+            Object.Destroy(gameObjectTemp);
             return renderer;
         }
     }
@@ -233,7 +234,7 @@ namespace VR_Koni.Infrastructure.Serialization
             
             MeshFilter filter = gameObjectTemp.AddComponent<MeshFilter>();
             filter.mesh = mesh.UnityMesh;
-            GameObject.Destroy(gameObjectTemp);
+            Object.Destroy(gameObjectTemp);
             return filter;
         }
     }
