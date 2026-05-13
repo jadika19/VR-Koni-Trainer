@@ -1,14 +1,12 @@
 using System;
 using Unity.Mathematics;
-using VR_Koni.Domain;
-using UnityEngine;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {
     public interface ISDFShape
     { 
-        public SDFShapes.ShapeType ShapeType { get; }
-        public SDFShapes.AABB getAABB();
+        SDFShapes.ShapeType ShapeType { get; }
+        SDFShapes.AABB GetAABB();
     }
     
     public class SDFShapes
@@ -36,7 +34,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             public AABB Transform(quaternion rotation, float3 position)
             {
                 // Get the 8 corners of the original AABB
-                float3[] corners = new float3[8]
+                float3[] corners =
                 {
                     new float3(min.x, min.y, min.z), // 000
                     new float3(min.x, min.y, max.z), // 001
@@ -78,7 +76,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 this.radius = radius;
             }
             
-            public AABB getAABB()
+            public AABB GetAABB()
             {
                 float3 min = new float3(-radius, -radius, -radius);
                 float3 max = new float3(radius, radius, radius);
@@ -97,7 +95,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 this.halfDimensions = halfDimensions;
             }
             
-            public AABB getAABB()
+            public AABB GetAABB()
             {
                 return new AABB(-halfDimensions, halfDimensions);
             }
@@ -120,7 +118,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 this.extrusionHeight = extrusionHeight;
             }
             
-            public AABB getAABB()
+            public AABB GetAABB()
             {
                 float xMin = -radius * xScale;
                 float xMax = radius * xScale;

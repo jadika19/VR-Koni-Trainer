@@ -13,11 +13,11 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private Image _fullscreenImage; 
         private SimpleViewer _sceneController;
-        private bool _isDragging = false;
+        private bool _isDragging;
         
         private Transform _cutoutTarget;
         private Transform _donutTarget;
-        private bool _showingDonut = false;
+        private bool _showingDonut;
 
         private LocalizedString openViewerButtonLocalized;
         private LocalizedString switchObjectButtonLocalized;
@@ -66,7 +66,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 openViewerButton.AddToClassList("title");
                 openViewerButton.AddToClassList("cutout-viewer-button");
                 openViewerButton.text = openViewerButtonLocalized.GetLocalizedString();
-                openViewerButton.RegisterCallback<ClickEvent>( evt =>
+                openViewerButton.RegisterCallback<ClickEvent>(_ =>
                 {
                     SetFullscreenImage(RenderTexture);
                 });
@@ -183,7 +183,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 switchObjectButton.AddToClassList("title");
                 switchObjectButton.AddToClassList("cutout-viewer-button");
                 switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
-                switchObjectButton.RegisterCallback<ClickEvent>(evt =>
+                switchObjectButton.RegisterCallback<ClickEvent>(_ =>
                 {
                     OnSwitchObjectClicked();
                 });

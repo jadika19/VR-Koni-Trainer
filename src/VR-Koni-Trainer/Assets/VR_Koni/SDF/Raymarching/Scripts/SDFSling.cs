@@ -28,15 +28,15 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private int maxInterpolationSteps = 10;
         
         [Header("Recording Controls")]
-        [SerializeField] private bool _startRecording = false;
-        [SerializeField] private bool _stopRecording = false;
-        [SerializeField] private bool _clearRecording = false;
-        [SerializeField] private bool _sendToGenerator = false;
+        [SerializeField] private bool _startRecording;
+        [SerializeField] private bool _stopRecording;
+        [SerializeField] private bool _clearRecording;
+        [SerializeField] private bool _sendToGenerator;
         
         [Header("Recording Status")]
-        [SerializeField] private bool _isRecording = false;
-        [SerializeField] private int _frameCount = 0;
-        [SerializeField] private bool _isInside = false;
+        [SerializeField] private bool _isRecording;
+        [SerializeField] private int _frameCount;
+        [SerializeField] private bool _isInside;
         
         [Header("Smoke Generation")]
         [SerializeField] private ParticleSystem _smokeParticleSystem;
@@ -50,29 +50,29 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public Action<bool> OnRecordingStateChanged;
         public Action<bool> OnInsideStateChanged;
 
-        private bool _previousInsideState = false;
+        private bool _previousInsideState;
         
-        private List<Vector3> _bakedEllipsePoints = new List<Vector3>();
+        private List<Vector3> _bakedEllipsePoints;
         
         private SDFDebugger debugger;
         private float materialID = 0f;
     
         // The recorded transform data
-        private List<SurgeryFrame> recordedFrames = new List<SurgeryFrame>(600);
+        private List<SurgeryFrame> recordedFrames = new(600);
     
         // Tracking variables
         private bool isRecording = false;
         private SurgeryFrame lastRecordedSurgeryFrame;
-        private float recordingStartTime = 0f;
-        private Stopwatch _contactStopwatch = new Stopwatch();
-        private Stopwatch _slingOnStopwatch = new Stopwatch();
+        private float recordingStartTime;
+        private Stopwatch _contactStopwatch;
+        private Stopwatch _slingOnStopwatch;
         private GameManager gameManager;
 
         // Public accessor for the recorded data
         public List<SurgeryFrame> RecordedFrames => recordedFrames;
         
         // Bool for GameStateCheck
-        private bool isOnGoing = false;
+        private bool isOnGoing;
         private bool subscribedToGameState;
 
         [Inject]

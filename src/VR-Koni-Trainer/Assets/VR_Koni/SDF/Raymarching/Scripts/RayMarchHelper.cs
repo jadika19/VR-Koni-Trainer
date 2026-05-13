@@ -56,7 +56,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                                                                        object2.rotation.x, object2.rotation.y, object2.rotation.z, object2.rotation.w));
             }
 
-            rayMarchMaterial.SetVector(renderFlagsUniform, (Vector4)renderFlags);
+            rayMarchMaterial.SetVector(renderFlagsUniform, renderFlags);
 
             ApplyPatientTextureIfNeeded();
         }
