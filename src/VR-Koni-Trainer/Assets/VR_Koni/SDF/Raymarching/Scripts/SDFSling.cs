@@ -64,8 +64,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private bool isRecording = false;
         private SurgeryFrame lastRecordedSurgeryFrame;
         private float recordingStartTime;
-        private Stopwatch _contactStopwatch;
-        private Stopwatch _slingOnStopwatch;
+        private Stopwatch _contactStopwatch = new();
+        private Stopwatch _slingOnStopwatch = new();
         private GameManager gameManager;
 
         // Public accessor for the recorded data
