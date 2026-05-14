@@ -169,6 +169,8 @@ namespace VR_Koni.QuickOutline.Scripts
             // Destroy material instances
             Destroy(outlineMaskMaterial);
             Destroy(outlineFillMaterial);
+            
+            registeredMeshes.Clear();
         }
 
         private void Bake()
@@ -211,7 +213,10 @@ namespace VR_Koni.QuickOutline.Scripts
                     index >= 0 ? bakeValues[index].data : SmoothNormals(meshFilter.sharedMesh);
 
                 // Store smooth normals in UV3
-                meshFilter.sharedMesh.SetUVs(3, smoothNormals);
+                if (meshFilter.sharedMesh.isReadable)
+                {
+                    meshFilter.sharedMesh.SetUVs(3, smoothNormals);
+                }
 
                 // Combine submeshes
                 Renderer renderer = meshFilter.GetComponent<Renderer>();
