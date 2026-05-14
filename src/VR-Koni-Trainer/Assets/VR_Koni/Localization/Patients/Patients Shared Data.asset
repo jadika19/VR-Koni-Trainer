@@ -15,28 +15,84 @@ MonoBehaviour:
   m_TableCollectionName: Patients
   m_TableCollectionNameGuidString: 107bdf5ba0a8f6d4bac1603a9f61a473
   m_Entries:
-  - m_Id: 197478088704
-    m_Key: Emilia_MedicalHistory
+  - m_Id: 2000000000001
+    m_Key: Emilia_Anamnese
     m_Metadata:
       m_Items: []
-  - m_Id: 468799225856
-    m_Key: Emilia_Medication
+  - m_Id: 2000000000002
+    m_Key: Emilia_Befund
     m_Metadata:
       m_Items: []
-  - m_Id: 728216928256
-    m_Key: Laura_MedicalHistory
+  - m_Id: 2000000000003
+    m_Key: Laura_Anamnese
     m_Metadata:
       m_Items: []
-  - m_Id: 781895630848
-    m_Key: Miriam_MedicalHistory
+  - m_Id: 2000000000004
+    m_Key: Laura_Befund
     m_Metadata:
       m_Items: []
-  - m_Id: 826262978560
-    m_Key: Laura_Medication
+  - m_Id: 2000000000005
+    m_Key: Miriam_Anamnese
     m_Metadata:
       m_Items: []
-  - m_Id: 1022204084224
-    m_Key: Miriam_Medication
+  - m_Id: 2000000000006
+    m_Key: Miriam_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000007
+    m_Key: Sabine_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000008
+    m_Key: Sabine_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000009
+    m_Key: Jana_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000010
+    m_Key: Jana_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000011
+    m_Key: Katharina_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000012
+    m_Key: Katharina_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000013
+    m_Key: Nadine_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000014
+    m_Key: Nadine_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000015
+    m_Key: Anja_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000016
+    m_Key: Anja_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000017
+    m_Key: Heike_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000018
+    m_Key: Heike_Befund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000019
+    m_Key: Franziska_Anamnese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000020
+    m_Key: Franziska_Befund
     m_Metadata:
       m_Items: []
   m_Metadata:
