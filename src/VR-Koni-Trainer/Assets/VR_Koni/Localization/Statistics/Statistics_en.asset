@@ -178,6 +178,22 @@ MonoBehaviour:
     m_Localized: depth (mm)
     m_Metadata:
       m_Items: []
+  - m_Id: 2974258617491456
+    m_Localized: Ref. Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2994258271117312
+    m_Localized: Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3689233515536384
+    m_Localized: All Patients
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3993058268930048
+    m_Localized: Reference Range
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
