@@ -18,6 +18,8 @@ namespace VR_Koni.Services
         private readonly ApplicationManager applicationManager;
         private readonly IPatientSelectionService patientSelectionService;
         private readonly ISessionService sessionService;
+        private string activeMainScene;
+        private string activeSecondaryScene;
         private MainMenuTarget? pending;
         private bool pendingLogin;
         private AppMode currentMode = AppMode.Unknown;
@@ -153,12 +155,12 @@ namespace VR_Koni.Services
                     $"[ApplicationNavigationService] Loading ConsultationRoom for {targetMode}. Context: {context}.");
                 yield return PrepareXrForConsultationRoom();
 
-                if (!SceneManager.GetSceneByName("ConsultationRoom").isLoaded)
-                {
-                    using (LifetimeScope.EnqueueParent(rootScope))
-                        yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Single);
-                }
+                yield return UnloadActiveScenes();
 
+                using (LifetimeScope.EnqueueParent(rootScope))
+                    yield return SceneHelper.LoadScene("ConsultationRoom", LoadSceneMode.Additive);
+
+                activeMainScene = "ConsultationRoom";
                 currentMode = targetMode;
                 Debug.Log(
                     $"[ApplicationNavigationService] Navigation complete. Current mode: {currentMode}. Context: {context}.");
@@ -167,6 +169,23 @@ namespace VR_Koni.Services
             {
                 activeTransition = NavigationTransition.None;
                 activeContext = NavigationContext.Unknown;
+            }
+        }
+
+        private IEnumerator UnloadActiveScenes()
+        {
+            if (!string.IsNullOrEmpty(activeSecondaryScene))
+            {
+                Debug.Log($"[ApplicationNavigationService] Unloading secondary scene: {activeSecondaryScene}");
+                yield return SceneHelper.UnloadScene(activeSecondaryScene);
+                activeSecondaryScene = null;
+            }
+
+            if (!string.IsNullOrEmpty(activeMainScene))
+            {
+                Debug.Log($"[ApplicationNavigationService] Unloading main scene: {activeMainScene}");
+                yield return SceneHelper.UnloadScene(activeMainScene);
+                activeMainScene = null;
             }
         }
 
@@ -265,11 +284,17 @@ namespace VR_Koni.Services
 
                 yield return EnsureXrLoaderInitialized();
 
+                yield return UnloadActiveScenes();
+
                 using (LifetimeScope.EnqueueParent(rootScope))
                 {
-                    yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Single);
+                    yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Additive);
+                    activeMainScene = "VR_MainScene";
+                    
                     StartXrSubsystems();
-                    yield return SceneHelper.LoadScene("VR_OperationRoom");
+                    
+                    yield return SceneHelper.LoadScene("VR_OperationRoom", LoadSceneMode.Additive);
+                    activeSecondaryScene = "VR_OperationRoom";
                 }
 
                 currentMode = AppMode.Operation;
