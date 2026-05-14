@@ -22,6 +22,7 @@ namespace VR_Koni.OperationRoom
         private Button previousLessonButton;
         private Button endOnBoardingButton;
         private Button skipOnBoardingButton;
+        private VisualElement skipOnBoardingButtonContainer;
         
         private Label defaultText;
         private Label indexText;
@@ -50,8 +51,10 @@ namespace VR_Koni.OperationRoom
             indexText = rootElement.Q<Label>("Index");
             stepperContainer = rootElement.Q<VisualElement>("StepperContainer");
             
+            skipOnBoardingButtonContainer = rootElement.Q<VisualElement>("SkipOnBoardingButtonContainer");
             skipOnBoardingButton = rootElement.Q<Button>("SkipOnBoardingButton");
             endOnBoardingButton = rootElement.Q<Button>("EndOnBoardingButton");
+            SetupSkipOnBoardingHitTarget();
 
             if (nextLessonButton == null || previousLessonButton == null)
                 Debug.LogError("OnBoardingView: Button 'NextLesson' or 'PreviousLesson' not found in UXML!");
@@ -90,12 +93,16 @@ namespace VR_Koni.OperationRoom
 
         public override void SubscribeToEvents()
         {
+            rootElement?.RegisterCallback<PointerDownEvent>(RootPointerDown_OnPointerDown, TrickleDown.TrickleDown);
+
             if (nextLessonButton != null)
                 nextLessonButton.clicked += OnNextLessonButtonClicked;
             if (previousLessonButton != null)
                 previousLessonButton.clicked += OnPreviousLessonButtonClicked;
             if (skipOnBoardingButton != null)
-                skipOnBoardingButton.clicked += EndOnboarding_OnClick;
+                skipOnBoardingButton.clicked += CloseOnboardingWindow_OnClick;
+            if (skipOnBoardingButtonContainer != null)
+                skipOnBoardingButtonContainer.RegisterCallback<PointerUpEvent>(SkipOnboarding_OnPointerUp, TrickleDown.TrickleDown);
             if (endOnBoardingButton != null)
                 endOnBoardingButton.clicked += EndOnboarding_OnClick;
            
@@ -107,12 +114,16 @@ namespace VR_Koni.OperationRoom
 
         public override void UnsubscribeFromEvents()
         {
+            rootElement?.UnregisterCallback<PointerDownEvent>(RootPointerDown_OnPointerDown, TrickleDown.TrickleDown);
+
             if (nextLessonButton != null)
                 nextLessonButton.clicked -= OnNextLessonButtonClicked;
             if (previousLessonButton != null)
                 previousLessonButton.clicked -= OnPreviousLessonButtonClicked;
             if (skipOnBoardingButton != null)
-                skipOnBoardingButton.clicked -= EndOnboarding_OnClick;
+                skipOnBoardingButton.clicked -= CloseOnboardingWindow_OnClick;
+            if (skipOnBoardingButtonContainer != null)
+                skipOnBoardingButtonContainer.UnregisterCallback<PointerUpEvent>(SkipOnboarding_OnPointerUp, TrickleDown.TrickleDown);
             if (endOnBoardingButton != null)
                 endOnBoardingButton.clicked -= EndOnboarding_OnClick;
 
@@ -216,6 +227,17 @@ namespace VR_Koni.OperationRoom
             onBoardingManager?.UpdateOnbordingState((OnboardingState)((int)state - 1));
         }
 
+        private void SetupSkipOnBoardingHitTarget()
+        {
+            skipOnBoardingButtonContainer?.BringToFront();
+
+            if (skipOnBoardingButtonContainer != null)
+                skipOnBoardingButtonContainer.pickingMode = PickingMode.Position;
+
+            if (skipOnBoardingButton != null)
+                skipOnBoardingButton.pickingMode = PickingMode.Position;
+        }
+
         private void UpdateButtonVisibility(OnboardingState state)
         {
             nextLessonButton?.SetIsVisible(true);
@@ -237,6 +259,38 @@ namespace VR_Koni.OperationRoom
                 endOnBoardingButton?.SetIsVisible(true);
             }
         }
+
+        private void SkipOnboarding_OnPointerUp(PointerUpEvent pointerEvent)
+        {
+            pointerEvent.StopPropagation();
+            CloseOnboardingWindow_OnClick();
+        }
+
+        private void RootPointerDown_OnPointerDown(PointerDownEvent pointerEvent)
+        {
+            if (!IsPointerOverSkipOnboardingButton(pointerEvent.position))
+                return;
+
+            pointerEvent.StopImmediatePropagation();
+            CloseOnboardingWindow_OnClick();
+        }
+
+        private bool IsPointerOverSkipOnboardingButton(Vector3 pointerPosition)
+        {
+            if (skipOnBoardingButtonContainer == null)
+                return false;
+
+            Vector2 panelPosition = new(pointerPosition.x, pointerPosition.y);
+            return skipOnBoardingButtonContainer.worldBound.Contains(panelPosition);
+        }
+
+        private void CloseOnboardingWindow_OnClick()
+        {
+            rootElement?.SetIsVisible(false);
+            transform.parent?.gameObject.SetActive(false);
+            onBoardingManager?.CloseOnBoardingWindow();
+        }
+
         private void EndOnboarding_OnClick()
         {
             onBoardingManager?.SkipOnBoarding();
