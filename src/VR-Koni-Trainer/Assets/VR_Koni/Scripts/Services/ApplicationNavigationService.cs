@@ -281,11 +281,11 @@ namespace VR_Koni.Services
                 {
                     Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
                 }
-
-                yield return EnsureXrLoaderInitialized();
-
+                
                 yield return UnloadActiveScenes();
-
+                
+                yield return EnsureXrLoaderInitialized();
+                
                 using (LifetimeScope.EnqueueParent(rootScope))
                 {
                     yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Additive);
@@ -317,7 +317,7 @@ namespace VR_Koni.Services
                 yield break;
             }
 
-            if (!xr.isInitializationComplete)
+            if (!xr.isInitializationComplete || xr.activeLoader == null)
             {
                 Debug.Log("[ApplicationNavigationService] Initializing XR loader.");
                 yield return xr.InitializeLoader();
