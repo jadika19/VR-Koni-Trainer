@@ -11,7 +11,7 @@ using UnityEngine;
 using Vector2 = System.Numerics.Vector2;
 using Vector3 = System.Numerics.Vector3;
 
-namespace VR_Koni.Graph
+namespace VR_Koni.Infrastructure.Statistics
 {
     public class FileHandler<T>
     {
@@ -22,7 +22,7 @@ namespace VR_Koni.Graph
         /// <param name="outputFilePath">The path to the output JSON file.</param>
          public void WriteDataToJsonFile(ICollection<T>? data, string outputFilePath = "output.json")
          {
-             Container<T> container = new() { CuttingData = data };
+             Container<T> container = new() {};
              string jsonString = JsonConvert.SerializeObject(container, Formatting.Indented);
              File.WriteAllText(outputFilePath, jsonString);
 
@@ -47,7 +47,7 @@ namespace VR_Koni.Graph
                 StringBuilder csvBuilder = new();
                 csvBuilder.AppendLine("X, Y" + (typeof(T) == typeof(Vector3) || typeof(T) == typeof(Tuple<float, float, float>) ? ", Z" : ""));
 
-                foreach (T? item in data)
+                foreach (T item in data)
                 {
                     csvBuilder.AppendLine(FormatCsvData(item));
                 }
@@ -136,7 +136,6 @@ namespace VR_Koni.Graph
             float totalTime = primaryData.Max(item => DataPoints<T>.GetTime(item));
 
             ICollection<T> parabola = DemoDataGenerator.GenerateShapeData<T>(
-                Shapes.Parabola,
                 totalTime: totalTime,
                 maxDepth: 8.0f,
                 numberOfPoints: primaryData.Count);
@@ -193,21 +192,16 @@ namespace VR_Koni.Graph
             try
             {
                 if (!File.Exists(inputFilePath))
-                {
                     throw new FileNotFoundException($"{nameof(ReadDataFromCsvFile)}: File {inputFilePath} does not exist!");
-                }
 
                 using StreamReader reader = new(inputFilePath);
                 //can be ignored since we don't want the headers anyway: Value assigned is not used in any execution path
-                string? line = reader.ReadLine();
 
-                while ((line = reader.ReadLine()) != null)
+                while (reader.ReadLine() is { } line)
                 {
                     string[] parts = line.Split(delimiter);
                     if (parts.Length == 1)
-                    {
                         throw new FormatException($"{nameof(ReadDataFromCsvFile)}: Split failed, please check if all the rows in the file use '{delimiter}' as delimiter.");
-                    }
 
                     T item = (T)ConvertToType(parts);
                     data.Add(item);
@@ -278,21 +272,16 @@ namespace VR_Koni.Graph
             try
             {
                 if (!File.Exists(inputFilePath))
-                {
                     throw new FileNotFoundException($"{nameof(ReadDataFromCsvFileWithVelocityData)}: File {inputFilePath} does not exist!");
-                }
 
                 using StreamReader reader = new(inputFilePath);
                 //skipping the header because its useless info: Value assigned is not used in any execution path
-                string? line = reader.ReadLine(); 
 
-                while ((line = reader.ReadLine()) != null)
+                while (reader.ReadLine() is { } line)
                 {
                     string[] parts = line.Split(delimiter);
                     if (parts.Length < 4)
-                    {
                         throw new FormatException($"{nameof(ReadDataFromCsvFileWithVelocityData)}: Expected at least 4 columns for two data sets, but got {parts.Length} columns.");
-                    }
 
                     //splitting the CSV data into two sets to return 2 separate list entities
                     string[] primaryDataParts = parts.Take(parts.Length / 2).ToArray();
@@ -318,7 +307,5 @@ namespace VR_Koni.Graph
     /// </summary>
     /// <typeparam name="T">The type of data to store.</typeparam>
     public class Container<T>
-    {
-        public ICollection<T>? CuttingData { get; set; }
-    }
+    {}
 }

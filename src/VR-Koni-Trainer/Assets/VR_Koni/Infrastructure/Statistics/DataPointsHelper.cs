@@ -6,7 +6,7 @@ using System.Linq;
 using System.Numerics;
 using System.Text;
 
-namespace VR_Koni.Graph
+namespace VR_Koni.Infrastructure.Statistics
 {
     public static class DataPointsHelper
     {
@@ -16,7 +16,7 @@ namespace VR_Koni.Graph
         /// Returns a detailed string representation of all data points
         /// </summary>
         /// <returns>A formatted string containing all data points and collection information</returns>
-        public static string ToString<T>(ICollection<T> dataPoints)
+        public static string ToString<T>(ICollection<T>? dataPoints)
         {
             StringBuilder sb = new();
 
@@ -84,7 +84,7 @@ namespace VR_Koni.Graph
             {
                 if (typeof(T) == typeof(Vector2))
                 {
-                    foreach (T? p in dataPoints)
+                    foreach (T p in dataPoints)
                     {
                         if (p is Vector2 vector2)
                         {
@@ -97,7 +97,7 @@ namespace VR_Koni.Graph
                 }
                 else if (typeof(T) == typeof(Vector3))
                 {
-                    foreach (T? p in dataPoints)
+                    foreach (T p in dataPoints)
                     {
                         if (p is Vector3 vector3)
                         {
@@ -112,7 +112,7 @@ namespace VR_Koni.Graph
                 }
                 else if (typeof(T) == typeof(Tuple<float, float>))
                 {
-                    foreach (T? p in dataPoints)
+                    foreach (T p in dataPoints)
                     {
                         if (p is Tuple<float, float> tuple)
                         {
@@ -125,7 +125,7 @@ namespace VR_Koni.Graph
                 }
                 else if (typeof(T) == typeof(Tuple<float, float, float>))
                 {
-                    foreach (T? p in dataPoints)
+                    foreach (T p in dataPoints)
                     {
                         if (p is Tuple<float, float, float> tuple)
                         {
