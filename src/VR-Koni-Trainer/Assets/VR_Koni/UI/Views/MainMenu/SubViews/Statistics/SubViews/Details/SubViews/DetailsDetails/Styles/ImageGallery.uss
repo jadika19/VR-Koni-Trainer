@@ -17,7 +17,7 @@
 #ImageGallery {
     flex-grow: 0;
     margin-top: 0px;
-    margin-bottom: 30px;
+    margin-bottom: 0px;
 }
 
 .description-container {
@@ -96,6 +96,20 @@
 }
 
 #CutoutViewer {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.patient-details-list {
+    flex-grow: 1;
+    height: 0;
+    min-height: 250px; 
+    width: 100%;
+    max-width: 100%;
     margin-top: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 0px;
+    border-width: 4px;
+    border-color: rgb(0, 0, 0);
+    border-top-color: rgb(255, 240, 245);
+    border-radius: 4px;
 }

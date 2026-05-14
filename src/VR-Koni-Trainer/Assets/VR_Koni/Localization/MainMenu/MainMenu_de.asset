@@ -218,23 +218,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140075909571190784
-    m_Localized: Schnittparameter
+    m_Localized: Zielbereich der Exzisionstiefe
     m_Metadata:
       m_Items: []
   - m_Id: 136343246752841728
-    m_Localized: Min. Schnitt
+    m_Localized: 'Minimale Tiefe
+
+'
     m_Metadata:
       m_Items: []
   - m_Id: 140076576918511616
-    m_Localized: Max. Schnitt
+    m_Localized: 'Maximale Tiefe
+
+'
     m_Metadata:
       m_Items: []
   - m_Id: 140076416150839296
-    m_Localized: Vorerkrankung
+    m_Localized: Anamnese
     m_Metadata:
       m_Items: []
   - m_Id: 140076417673371648
-    m_Localized: Medikamente
+    m_Localized: Befund
     m_Metadata:
       m_Items: []
   - m_Id: 140076241646821376
@@ -502,6 +506,24 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 138981940591005696
     m_Localized: test Vi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3635007347220480
+    m_Localized: Patient aktiv setzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3635359832334336
+    m_Localized: Gespeichert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000100
+    m_Localized: Aktive Patientin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4031763747602432
+    m_Localized: "Der LLETZ-Score entspricht der Abweichung zwischen der erreichten
+      maximalen Exzisionstiefe und diesem definierten Zielbereich. Liegt die maximale
+      Tiefe innerhalb des Bereichs, betr\xE4gt der Score 0."
     m_Metadata:
       m_Items: []
   references:

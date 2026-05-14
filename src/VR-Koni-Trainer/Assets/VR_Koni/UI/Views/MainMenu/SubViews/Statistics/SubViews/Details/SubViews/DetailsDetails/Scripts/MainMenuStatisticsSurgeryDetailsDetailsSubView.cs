@@ -168,8 +168,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             patientDiagnosis.text = $"CIN {patientsData.CancerDiagnosis}";
 
             patientDescriptionScroll.Clear();
-            AddDescriptionBlock(medHistoryLabel.GetLocalizedString(), patientsData.MedicalHistory);
-            AddDescriptionBlock(medicationLabel.GetLocalizedString(), patientsData.CurrentMedication);
+            AddDescriptionBlock(medHistoryLabel.GetLocalizedString(), patientsData.Anamnese);
+            AddDescriptionBlock(medicationLabel.GetLocalizedString(), patientsData.Findings);
         }
 
 

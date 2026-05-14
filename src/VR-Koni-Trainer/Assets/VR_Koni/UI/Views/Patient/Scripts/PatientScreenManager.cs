@@ -139,9 +139,9 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             maxDepth.text = $"{maxCutLocalized.GetLocalizedString()}: {maxCutDepth} mm";
 
             patientDescriptionTitle.text = $"{medicalHistoryLocalized.GetLocalizedString()}";
-            patientDescriptionText.text = $"{patient.MedicalHistory}";
+            patientDescriptionText.text = $"{patient.Anamnese}";
             medicationDescriptionTitle.text = $"{medicationLocalized.GetLocalizedString()}";
-            medicationDescriptionText.text = $"{patient.CurrentMedication}";
+            medicationDescriptionText.text = $"{patient.Findings}";
         }
     }
 }

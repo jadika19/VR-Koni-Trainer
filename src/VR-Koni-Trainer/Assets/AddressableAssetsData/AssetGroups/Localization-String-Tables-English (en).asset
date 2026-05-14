@@ -51,6 +51,7 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8510daa4efeb5e34287f3820825043d1
     m_Address: UIAboutStringTable_en
