@@ -404,10 +404,39 @@
     min-width: 0;
 }
 
+#OverviewListView .unity-multi-column-header__column {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 10px;
+    background-color: black;
+    border-right-width: 0;
+}
+
+#DateLabel .sort-icon {
+    margin-left: 0;
+}
+
+#OverviewListView .unity-multi-column-header__column .sort-icon {
+    margin: 0;
+    flex: 0 0 auto;
+}
+
 .unity-multi-column-list-view__header-cell-text {
     font-size: 11px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
+    -unity-text-align: middle-left;
+    flex: 1 1 auto;
+}
+
+.table-entry {
+    flex-grow: 1;
+    -unity-text-align: middle-center;
+    min-width: 60px;
+    padding: 5px 10px;
+    white-space: normal;
 }
