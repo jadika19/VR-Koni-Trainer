@@ -16,13 +16,13 @@
     flex-direction: column;
 }
 
-/* Wrapper fuer Dropdown + Badge-Overlay */
+
 .dropdown-container {
     position: relative;
     margin-bottom: var(--space-s);
 }
 
-/* VR: DropdownField gross genug fuer Ray Interactor + Badge-Platz */
+
 .patient-dropdown {
     min-width: 480px;
     min-height: var(--space-3xl);
@@ -34,19 +34,17 @@
     padding-right: var(--space-s);
 }
 
-/* Button-Zeile (kein Chip mehr daneben) */
+
 .button-active-row {
     flex-direction: row;
     align-items: center;
 }
 
-/* VR: Button klar getrennt unter Dropdown */
 .set-active-button {
     min-height: var(--space-3xl);
     min-width: 200px;
 }
 
-/* Badge absolut innerhalb des Dropdowns, rechts vor dem Pfeil */
 .active-patient-chip {
     position: absolute;
     right: var(--space-xl);
@@ -255,7 +253,7 @@
     min-height: var(--space-3xl);
 }
 
-/* Speicher-Bestaetigung */
+/* save message */
 .save-confirm-label {
     color: var(--color-success);
     -unity-font-style: bold;
