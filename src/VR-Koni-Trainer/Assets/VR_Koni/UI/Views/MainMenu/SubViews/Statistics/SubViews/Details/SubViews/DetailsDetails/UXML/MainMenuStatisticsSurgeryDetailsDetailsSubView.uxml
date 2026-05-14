@@ -51,7 +51,7 @@
             </ui:Label>
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
         </ui:VisualElement>
-        <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100" style="flex-grow: 0; margin-top: 25px;">
+        <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100">
             <ui:VisualElement name="GalleryContainer" class="galleryContainer" style="flex-grow: 1; margin-top: 0;">
                 <ui:VisualElement name="GalleryGridContainer" class="galleryGridContainer" style="flex-grow: 1;"/>
             </ui:VisualElement>
