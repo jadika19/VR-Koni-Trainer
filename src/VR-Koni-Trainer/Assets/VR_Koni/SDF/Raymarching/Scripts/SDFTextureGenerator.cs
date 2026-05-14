@@ -14,9 +14,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private int _longestDimensionResolution = 256; // Resolution for the longest dimension
         
         [Header("Visualization")]
-        [SerializeField] private Color _boundsColor = new Color(0.2f, 0.8f, 0.2f, 0.5f);
+        [SerializeField] private Color _boundsColor = new(0.2f, 0.8f, 0.2f, 0.5f);
         [SerializeField] private bool _showBoundsWhenSelected = true;
-        [SerializeField] private bool _alwaysShowBounds = false;
+        [SerializeField] private bool _alwaysShowBounds;
         [SerializeField] private Transform koniTransform;
         
         [Header("References")]
@@ -48,7 +48,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         }
         
         // Properties with change detection
-        public int longestDimensionResolution 
+        public int LongestDimensionResolution 
         { 
             get => _longestDimensionResolution; 
             set { _longestDimensionResolution = Mathf.Clamp(value, 32, 512); MarkDirty(); } 
@@ -97,7 +97,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             Vector3 max = _volumeMax;
     
             // Calculate the 8 corners of the bounding box in world space
-            Vector3[] corners = new Vector3[8]
+            Vector3[] corners =
             {
                 new Vector3(min.x, min.y, min.z), // 0: min corner
                 new Vector3(max.x, min.y, min.z), // 1: +X
@@ -254,7 +254,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
             
             // Get the local AABB of the shape
-            SDFShapes.AABB localAABB = _sdfShape.getAABB();
+            SDFShapes.AABB localAABB = _sdfShape.GetAABB();
             
             // Initialize bounds with the first transformed AABB
             SurgeryFrame firstFrame = _recordedFrames[0];
@@ -434,7 +434,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
         }
         
-        Vector4 QuaternionToVector4(Quaternion q) {
+        private Vector4 QuaternionToVector4(Quaternion q) {
             return new Vector4(q.x, q.y, q.z, q.w);
         }
         

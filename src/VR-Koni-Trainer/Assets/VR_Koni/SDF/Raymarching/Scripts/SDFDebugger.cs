@@ -10,14 +10,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     [ExecuteInEditMode]
     public class SDFDebugger : MonoBehaviour
     {
-        [HideInInspector] public bool isInitialized = false;
+        [HideInInspector] public bool isInitialized;
         
         // Reference to the global SDF debug drawer
         [SerializeField] private SDFDebugDrawer debugDrawer;
     
         // Toggle for enabling/disabling this shape's debug visualization
         [SerializeField] private bool debugEnabled = true;
-        [SerializeField] private bool showAABB = false;
+        [SerializeField] private bool showAABB;
     
         // Shape parameters
         private ISDFShape shape;
@@ -27,7 +27,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private uint shapeID = uint.MaxValue;
     
         // Flag to track if this shape is currently registered with the drawer
-        private bool isRegistered = false;
+        private bool isRegistered;
     
         /// <summary>
         /// Initialize the debugger with shape data
@@ -163,19 +163,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void DrawAABBGizmo()
         {
             // Transform the AABB to world space with Rotation and Position
-            SDFShapes.AABB AABB = shape.getAABB().Transform(transform.rotation, transform.position);
+            SDFShapes.AABB aabb = shape.GetAABB().Transform(transform.rotation, transform.position);
             
             // Calculate center and size for the gizmo
             Vector3 center = new Vector3(
-                                         (AABB.min.x + AABB.max.x) * 0.5f,
-                                         (AABB.min.y + AABB.max.y) * 0.5f,
-                                         (AABB.min.z + AABB.max.z) * 0.5f
+                                         (aabb.min.x + aabb.max.x) * 0.5f,
+                                         (aabb.min.y + aabb.max.y) * 0.5f,
+                                         (aabb.min.z + aabb.max.z) * 0.5f
                                         );
             
             Vector3 size = new Vector3(
-                                       AABB.max.x - AABB.min.x,
-                                       AABB.max.y - AABB.min.y,
-                                       AABB.max.z - AABB.min.z
+                                       aabb.max.x - aabb.min.x,
+                                       aabb.max.y - aabb.min.y,
+                                       aabb.max.z - aabb.min.z
                                       );
             
             // Set color and draw the AABB
