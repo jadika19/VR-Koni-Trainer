@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Details/SubViews/DetailsDetails/Styles/ImageGallery.uss?fileID=7433441132597879392&amp;guid=73aa823fc3673784c94fa5097294d456&amp;type=3#ImageGallery"/>
     <ui:VisualElement name="ContentContainer" class="">
-        <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
+        <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid" style="padding-bottom: 32px; padding-top: 32px; flex-wrap: wrap; height: auto; min-height: 150px;">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
                 <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label" style="font-size: 18px;">
@@ -43,7 +43,7 @@
                 </ui:Label>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="DetailsDetailsFailureReasonContainer">
+        <ui:VisualElement name="DetailsDetailsFailureReasonContainer" style="margin-top: 10px;">
             <ui:Label text="Failure Reason:" name="DetailsDetailsFailureReasonDescriptionLabel" class="statistics-subview-surgery-details-failure-reason">
                 <Bindings>
                     <localize:LocalizedString property="text" table="Statistics" entry="Details.FailureReason.Label"/>
@@ -51,14 +51,14 @@
             </ui:Label>
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
         </ui:VisualElement>
-        <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100">
-            <ui:VisualElement name="GalleryContainer" class="galleryContainer" style="flex-grow: 1;">
+        <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100" style="flex-grow: 0; margin-top: 25px;">
+            <ui:VisualElement name="GalleryContainer" class="galleryContainer" style="flex-grow: 1; margin-top: 0;">
                 <ui:VisualElement name="GalleryGridContainer" class="galleryGridContainer" style="flex-grow: 1;"/>
             </ui:VisualElement>
         </VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery>
         <VR_Koni.SDF.Raymarching.Scripts.CutoutViewer name="CutoutViewer" render-texture="project://database/Assets/VR_Koni/OperationRoom/Textures/RT_Viewer.renderTexture?fileID=8400000&amp;guid=b9d8abe22b76ed041b22932e50d2293d&amp;type=2#RT_Viewer"/>
     </ui:VisualElement>
-    <ui:VisualElement name="PatientDetailsList" class="details-left col col-6" style="height: auto; width: 100%; max-width: 100%; top: 20px; left: auto; right: auto; border-top-color: rgb(255, 240, 245); border-top-left-radius: 4px; border-top-width: 4px; border-right-width: 4px; border-bottom-width: 4px; border-left-width: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; border-bottom-left-radius: 4px; border-left-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); bottom: 20px; flex-grow: 0;">
+    <ui:VisualElement name="PatientDetailsList" class="details-left col col-6" style="height: auto; width: 100%; max-width: 100%; margin-top: 30px; margin-bottom: 20px; border-width: 4px; border-color: rgb(0, 0, 0); border-top-color: rgb(255, 240, 245); border-radius: 4px; flex-grow: 0;">
         <ui:Label name="PatientName" text="PatientNameFiller" class="sub-title" style="height: auto; width: auto;"/>
         <ui:Label name="PatientAge" text="PatientAgeFiller" class="label" style="height: auto; width: auto; display: flex; flex-direction: column; flex-wrap: nowrap;"/>
         <ui:Label name="PatientChildWish" text="PatientChildWish filled with x or hacken" class="label" style="height: auto; width: auto; max-width: none;"/>

@@ -97,7 +97,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         public void SubscribeToEvents()
         {
-            // Erst clearen, dann subscriben – verhindert Event-Replay beim Zurückkehren
             listView.ClearSelection();
             
             surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
@@ -108,7 +107,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         public void UnsubscribeFromEvents()
         {
-            // Selection clearen, bevor Events abgemeldet werden – verhindert Event-Replay
             listView.ClearSelection();
             
             surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
@@ -325,7 +323,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         private void OnLocaleChanged(Locale _)
         {
             SetupLocalizedDropdownChoices();
-            SetupPatientDropdownChoices();
+            SetupPatientDropdownChoices();  
             SetupLocalizedColumnTitles();
         }
 
