@@ -80,9 +80,35 @@
     justify-content: space-between;
 }
 
+#OverviewListView .unity-collection-view__item {
+    border-bottom-width: 1px;
+    border-bottom-color: #313131;
+    white-space: normal;
+}
+
+#OverviewListView .unity-collection-view__item:hover {
+    background-color: var(--color-darker-blue-rgb);
+}
+
+#OverviewListView .unity-multi-column-header__column {
+    background-color: black;
+    border-right-width: 0;
+    padding: 5px 10px;
+}
+
+#OverviewListView .unity-multi-column-header {
+    border-width: 1px;
+    border-color: white;
+    flex-direction: row;
+}
+
+#OverviewListView .unity-multi-column-header__column .sort-icon {
+    display: flex;
+    width: auto;
+}
+
 .table-header {
     flex-grow: 1;
-    width: 150px; 
     -unity-text-align: upper-center;
 }
 
@@ -103,8 +129,10 @@
 
 .table-entry {
     flex-grow: 1;
-    width: 150px;
     -unity-text-align: upper-center;
+    min-width: 60px;
+    padding: 5px;
+    white-space: normal;
 }
 
 #table-footer-container{
@@ -368,4 +396,47 @@
 
 .DeviationInfo {
     padding-left: 5px;
+}
+
+.unity-multi-column-list-view__header-cell {
+    padding-left: 4px;
+    padding-right: 4px;
+    min-width: 0;
+}
+
+#OverviewListView .unity-multi-column-header__column {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 10px;
+    background-color: black;
+    border-right-width: 0;
+}
+
+#DateLabel .sort-icon {
+    margin-left: 0;
+}
+
+#OverviewListView .unity-multi-column-header__column .sort-icon {
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.unity-multi-column-list-view__header-cell-text {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    -unity-text-align: middle-left;
+    flex: 1 1 auto;
+}
+
+.table-entry {
+    flex-grow: 1;
+    -unity-text-align: middle-center;
+    min-width: 60px;
+    padding: 5px 10px;
+    white-space: normal;
 }
