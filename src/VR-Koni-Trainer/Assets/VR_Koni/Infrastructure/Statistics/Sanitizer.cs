@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 
-namespace VR_Koni.Graph
+namespace VR_Koni.Infrastructure.Statistics
 {
     /// <summary>
     /// Provides methods to sanitize data collections by removing excessive consecutive duplicates.

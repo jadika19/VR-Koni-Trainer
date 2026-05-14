@@ -10,9 +10,7 @@ namespace VR_Koni.Infrastructure
         {
             GameObject pv = GameObject.Find("PlayerVariant");
             if (pv != null)
-            {
                 Object.Destroy(pv);
-            }
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(loadScene, mode);
             while (asyncLoad is { isDone: false })
             {

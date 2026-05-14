@@ -5,7 +5,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using VR_Koni.Graph;
+using VR_Koni.Infrastructure.Statistics;
 using Vector2 = System.Numerics.Vector2;
 using Vector3 = System.Numerics.Vector3;
 namespace VR_Koni.Tests.DataPointsStaticMethodsTests
