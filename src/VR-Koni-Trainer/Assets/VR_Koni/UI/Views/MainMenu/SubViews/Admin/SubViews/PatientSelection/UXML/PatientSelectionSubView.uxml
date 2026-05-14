@@ -1,96 +1,129 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="True">
-
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization">
     <Style src="../Styles/PatientSelectionSubView.uss"/>
 
-    <ui:VisualElement name="Screen" class="grid-container">
-        <ui:VisualElement name="UI" class="ui grid">
+    <ui:VisualElement name="Screen" class="patient-selection-root">
 
-            <!-- Patient list -->
-            <ui:VisualElement class="patient-list-container col col-3">
-
-                <ui:Label name="patientsTitle" class="sub-title">
-                    <Bindings>
-                        <localize:LocalizedString
-                            table="MainMenu"
-                            entry="Admin.PatientSelection.Patients.Title"
-                            property="text"/>
-                    </Bindings>
-                </ui:Label>
-
-                <ui:ScrollView name="PatientList" class="patient-list slider" flex-grow="1"/>
+        <!-- HEADER -->
+        <ui:VisualElement class="patient-header-row">
+            <ui:VisualElement class="patient-selector-col">
+                <ui:VisualElement name="DropdownContainer" class="dropdown-container">
+                    <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
+                    <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
+                        <ui:VisualElement class="active-dot"/>
+                        <ui:Label name="ActivePatientChipLabel" class="active-chip-label">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.ActivePatient.Badge" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="button-active-row">
+                    <ui:Button name="SetActivePatientButton" class="button set-active-button">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
+                        </Bindings>
+                    </ui:Button>
+                </ui:VisualElement>
             </ui:VisualElement>
+        </ui:VisualElement>
 
-            <!-- Patient Details -->
-            <ui:VisualElement class="patient-details">
+        <!-- CONTENT ROW -->
+        <ui:VisualElement class="patient-content-row">
 
-                <!-- DETAILS LEFT -->
-                <ui:VisualElement class="details-left col col-6">
+            <!-- LEFT: Details -->
+            <ui:VisualElement class="details-left">
+                <ui:Label name="PatientName" class="sub-title patient-name-label"/>
 
-                    <ui:Label name="PatientName" class="sub-title"/>
-                    <ui:Label name="PatientAge" class="label"/>
-                    <ui:Label name="PatientChildWish" class="label"/>
-                    <ui:Label name="PatientDiagnosis" class="label"/>
-
-                    <ui:VisualElement class="description-container">
-                        <ui:VisualElement class="details-divider"/>
-                        <ui:ScrollView name="PatientDescriptionScroll" class="details-scroll slider" flex-grow="1"/>
+                <ui:VisualElement class="attributes-container">
+                    <ui:VisualElement class="attribute-row">
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.Age.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label name="PatientAge" class="attribute-value"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="attribute-row">
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.ChildWish.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label name="PatientChildWish" class="attribute-value child-wish-label"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="attribute-row">
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.Diagnosis.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label name="PatientDiagnosis" class="attribute-value"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
 
-                    <!-- DETAILS RIGHT -->
-                <ui:VisualElement class="details-right col col-3">
-                    <ui:Image name="PatientImage" class="patient-image"/>
+                <ui:VisualElement class="description-container">
+                    <ui:VisualElement class="details-divider"/>
+                    <ui:ScrollView name="PatientDescriptionScroll"
+                                   class="details-scroll slider" flex-grow="1"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
 
-                    <ui:VisualElement class="parameter-block">
+            <!-- RIGHT: Image + parameters-->
+            <ui:VisualElement class="details-right">
+                <ui:Image name="PatientImage" class="patient-image"/>
+
+                <ui:VisualElement class="parameter-block">
+                    <ui:VisualElement class="parameter-header">
+                        <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover
+                            name="PatientLLETZInfo"
+                            class="patient-lletz-info"
+                            table="MainMenu"
+                            tableentry="Admin.PatientSelection.LLETZScore.Explanation"
+                            hierarchydepth="2"/>
                         <ui:Label class="parameter-title">
                             <Bindings>
-                                <localize:LocalizedString
-                                    table="MainMenu"
-                                    entry="Admin.PatientSelection.CutParameters.Title"
-                                    property="text"/>
+                                <localize:LocalizedString table="MainMenu"
+                                    entry="Admin.PatientSelection.CutParameters.Title" property="text"/>
                             </Bindings>
                         </ui:Label>
-
-                        <ui:VisualElement class="depth-row">
-                            <ui:Label name="MinDepth" class="depth-label">
-                                <Bindings>
-                                    <localize:LocalizedString
-                                        table="MainMenu"
-                                        entry="Admin.PatientSelection.MinCut.Label"
-                                        property="text"/>
-                                </Bindings>
-                            </ui:Label>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="depth-row">
+                        <ui:Label class="depth-label">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu"
+                                    entry="Admin.PatientSelection.MinCut.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:VisualElement class="depth-input-row">
                             <ui:IntegerField name="MinDepthField" class="depth-field"/>
                             <ui:Label text="mm" class="depth-unit"/>
                         </ui:VisualElement>
-                        <ui:VisualElement class="depth-row">
-                            <ui:Label name="MaxDepth" class="depth-label">
-                                <Bindings>
-                                    <localize:LocalizedString
-                                        table="MainMenu"
-                                        entry="Admin.PatientSelection.MaxCut.Label"
-                                        property="text"/>
-                                </Bindings>
-                            </ui:Label>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="depth-row">
+                        <ui:Label class="depth-label">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu"
+                                    entry="Admin.PatientSelection.MaxCut.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:VisualElement class="depth-input-row">
                             <ui:IntegerField name="MaxDepthField" class="depth-field"/>
                             <ui:Label text="mm" class="depth-unit"/>
                         </ui:VisualElement>
-                        <ui:Button name="SaveCutDepthButton" class="button save-cut-button">
-                            <Bindings>
-                                <localize:LocalizedString
-                                    table="Common"
-                                    entry="Save"
-                                    property="text"/>
-                            </Bindings>
-                        </ui:Button>
                     </ui:VisualElement>
-
-                    <ui:VisualElement class="difficulty-block">
-                            <ui:Label name="Difficulty" class="difficulty-label"/>
-                    </ui:VisualElement>
-
+                    <ui:Button name="SaveCutDepthButton" class="button save-cut-button">
+                        <Bindings>
+                            <localize:LocalizedString table="Common" entry="Save" property="text"/>
+                        </Bindings>
+                    </ui:Button>
+                    <ui:Label name="SaveConfirmationLabel" class="save-confirm-label">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SaveConfirm.Label" property="text"/>
+                        </Bindings>
+                    </ui:Label>
                 </ui:VisualElement>
             </ui:VisualElement>
+
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

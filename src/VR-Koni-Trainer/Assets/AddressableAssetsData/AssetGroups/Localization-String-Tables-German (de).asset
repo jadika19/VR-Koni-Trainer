@@ -26,6 +26,7 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 23d4cdcffd46efb4194f1792e42e04c6
     m_Address: UIAboutStringTable_de
@@ -51,12 +52,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-de
     - Preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 967a6829437e34244b7f507154350730
-    m_Address: UIToolkitStringTableCollection_de
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-de
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a594e5e470fffa941baf5b8adfb52087
     m_Address: Patients_de

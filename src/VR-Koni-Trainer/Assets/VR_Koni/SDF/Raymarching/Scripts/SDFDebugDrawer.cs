@@ -9,7 +9,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     [ExecuteInEditMode]
     public class SDFDebugDrawer : MonoBehaviour
     {
-        [HideInInspector] public bool isInitialized = false;
+        [HideInInspector] public bool isInitialized;
         public event Action OnInitialize;
         
         private struct DebugShape
@@ -22,15 +22,15 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
             public DebugShape(uint id, ISDFShape shape, float3 position, float4 rotation, float matID)
             {
-                this.ID = id;
-                this.Shape = shape;
-                this.Position = position;
-                this.Rotation = rotation;
-                this.MatID = matID;
+                ID = id;
+                Shape = shape;
+                Position = position;
+                Rotation = rotation;
+                MatID = matID;
             }
         }
         
-        private uint nextId = 0;
+        private uint nextId;
         private List<DebugShape> debugShapes = new List<DebugShape>();
         
         [Header("References")]
@@ -234,8 +234,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                            .Count();
 
             // Create temporary arrays for the data update
-            float3[] positionData = new float3[1] { position };
-            float4[] rotationData = new float4[1] { rotation };
+            float3[] positionData = { position };
+            float4[] rotationData = { rotation };
 
             // Update just the specific Position in the buffers
             debugPositionsBuffer.SetData(positionData, 0, bufferIndex, 1);

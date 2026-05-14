@@ -41,8 +41,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         public void SetPatientRepository(IPatientRepository patientRepository)
         {
             this.patientRepository = patientRepository;
+            overviewSubView.SetPatientRepository(patientRepository);
             if (detailsRoot != null)
+            {
                 surgeryDetailsSubView.SetupVisualElements(detailsRoot, patientRepository);
+            }
+                
         }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -166,10 +170,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             foreach (IMainMenuView view in allSubViews)
             {
                 view.RootElement.SetIsVisible(false);
+                
+                // Andere Views unsubscriben
+                if (view != selectedView)
+                {
+                    view.UnsubscribeFromEvents();
+                }
+               
             }
 
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
+            
+            selectedView.SubscribeToEvents();
 
             if (statisticsDetailTimestampLabel != null)
             {
@@ -177,6 +190,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
                 statisticsDetailTimestampLabel.RemoveFromClassList("selected");
             }
         }
+        
+        
 
         private void SwitchToSurgeryDetailsWithSurgery(Surgery surgery)
         {
@@ -184,10 +199,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 view.RootElement.SetIsVisible(false);
             }
-
+            
+            overviewSubView.ClearListViewSelection();
+            trendSubView.UnsubscribeFromEvents();
+            
             surgeryDetailsSubView.ResetViewSelections();
             surgeryDetailsSubView.DisplaySelectedSurgery(surgery);
             surgeryDetailsSubView.RootElement.SetIsVisible(true);
+            
+            surgeryDetailsSubView.SubscribeToEvents();
+
 
             if (statisticsTabView != null && statisticsTabView.activeTab != null)
             {

@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
@@ -11,8 +13,10 @@ namespace VR_Koni.UI.MainMenu
     {
         private readonly IPatientSelectionService service;
 
-        private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
-        private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString anamneseLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString befundLabel   = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
+
+        private IPatientData currentPatient;
 
         public PatientSelectionPresenter(IPatientSelectionService service)
         {
@@ -21,55 +25,66 @@ namespace VR_Koni.UI.MainMenu
 
         protected override void OnBind()
         {
-            View.OnPatientSelected += HandlePatientSelected;
-            View.OnCutDepthSaveRequested += HandleCutDepthSaveRequested;
-            service.OnPatientSelected += HandleServicePatientSelected;
+            View.OnPatientPreviewed          += HandlePatientPreviewed;
+            View.OnSetActivePatientRequested += HandleSetActivePatientRequested;
+            View.OnCutDepthSaveRequested     += HandleCutDepthSaveRequested;
+            service.OnPatientSelected        += HandleServicePatientSelected;
+            LocalizationSettings.SelectedLocaleChanged += HandleLocaleChanged;
+
             View.LoadPatients(service.AllPatients, service.SelectedPatient);
 
             if (service.SelectedPatient != null)
-                ShowAndHighlight(service.SelectedPatient);
+            {
+                ShowDetailsForPatient(service.SelectedPatient);
+                View.SetActivePatient(service.SelectedPatient);
+            }
         }
 
         protected override void OnUnbind()
         {
-            View.OnPatientSelected -= HandlePatientSelected;
-            View.OnCutDepthSaveRequested -= HandleCutDepthSaveRequested;
-            service.OnPatientSelected -= HandleServicePatientSelected;
+            View.OnPatientPreviewed          -= HandlePatientPreviewed;
+            View.OnSetActivePatientRequested -= HandleSetActivePatientRequested;
+            View.OnCutDepthSaveRequested     -= HandleCutDepthSaveRequested;
+            service.OnPatientSelected        -= HandleServicePatientSelected;
+            LocalizationSettings.SelectedLocaleChanged -= HandleLocaleChanged;
         }
 
-        private void HandlePatientSelected(int patientId)
+        private void HandlePatientPreviewed(int patientId)
         {
-            service.SelectPatient(patientId);
+            IPatientData patient = service.AllPatients.FirstOrDefault(p => p.ID == patientId);
+            if (patient != null) ShowDetailsForPatient(patient);
         }
+
+        private void HandleSetActivePatientRequested(int patientId) => service.SelectPatient(patientId);
 
         private void HandleServicePatientSelected(IPatientData patient)
         {
-            if (patient != null)
-                ShowAndHighlight(patient);
+            if (patient == null) return;
+            ShowDetailsForPatient(patient);
+            View.SetActivePatient(patient);
         }
 
-        private void HandleCutDepthSaveRequested(int patientId, int minDepth, int maxDepth)
+        private void HandleCutDepthSaveRequested(int patientId, int min, int max)
+            => service.SaveCutSettings(patientId, min, max);
+
+        private void HandleLocaleChanged(Locale _)
         {
-            service.SaveCutSettings(patientId, minDepth, maxDepth);
+            if (currentPatient != null) ShowDetailsForPatient(currentPatient);
         }
 
-        private void ShowAndHighlight(IPatientData patient)
+        private void ShowDetailsForPatient(IPatientData patient)
         {
-            View.SetSelectedPatientId(patient.ID);
-
+            currentPatient = patient;
             (int dbMin, int dbMax) = service.GetCutSettings(patient.ID);
-            int minDepth = dbMin != 0 ? dbMin : (int)patient.IdealCuttingDepth.x;
-            int maxDepth = dbMax != 0 ? dbMax : (int)patient.IdealCuttingDepth.y;
-
             View.ShowDetails(
                 patient,
                 formattedAge:       $"{patient.Age}",
                 formattedChildWish: patient.ChildWish ? "✓" : "✗",
                 formattedDiagnosis: $"CIN {patient.CancerDiagnosis}",
-                medHistoryTitle:    medHistoryLabel.GetLocalizedString(),
-                medicationTitle:    medicationLabel.GetLocalizedString(),
-                minDepth:           minDepth,
-                maxDepth:           maxDepth
+                anamneseTitle:      anamneseLabel.GetLocalizedString(),
+                befundTitle:        befundLabel.GetLocalizedString(),
+                minDepth:           dbMin != 0 ? dbMin : (int)patient.IdealCuttingDepth.x,
+                maxDepth:           dbMax != 0 ? dbMax : (int)patient.IdealCuttingDepth.y
             );
         }
 

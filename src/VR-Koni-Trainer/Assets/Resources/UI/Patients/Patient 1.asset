@@ -15,10 +15,10 @@ MonoBehaviour:
   ID: 1
   Name: Emilia
   Age: 30
-  ChildWish: 0
-  CancerDiagnosis: 0
-  medicalHistoryKey: Emilia_MedicalHistory
-  currentMedicationKey: Emilia_Medication
+  ChildWish: 1
+  CancerDiagnosis: 3
+  anamneseKey: Emilia_Anamnese
+  findingsKey: Emilia_Befund
   CervixUIScreenshot: {fileID: 2800000, guid: f4371dcf2906d0b419bb2fb2a3aa583d, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: c6325b820fce51141845763f5148447f, type: 3}
   Difficulty: 1

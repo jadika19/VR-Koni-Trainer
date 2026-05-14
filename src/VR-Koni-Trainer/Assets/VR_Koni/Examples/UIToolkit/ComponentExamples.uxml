@@ -6,20 +6,20 @@
         <ui:Box>
             <VR_Koni.UI.Common.Scripts.Components.Charts.LineChart name="ExampleLineChart" sytle="min-height: 300px;">
                 <Bindings>
-                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection"
-                                              entry="MainMenuStatisticsGraphsSubViewDepthGraphTitle" />
-                    <localize:LocalizedString property="XAxisLabel" table="UIToolkitStringTableCollection"
-                                              entry="MainMenuStatisticsGraphsSubViewDepthGraphXAxisLabel" />
-                    <localize:LocalizedString property="YAxisLabel" table="UIToolkitStringTableCollection"
-                                              entry="MainMenuStatisticsGraphsSubViewDepthGraphYAxisLabel" />
+                    <localize:LocalizedString property="Title" table="Statistics"
+                                              entry="Trend.Depth.Label" />
+                    <localize:LocalizedString property="XAxisLabel" table="Statistics"
+                                              entry="Graph.Depth.XAxis.Label" />
+                    <localize:LocalizedString property="YAxisLabel" table="Statistics"
+                                              entry="Graph.Depth.YAxis.Label" />
                 </Bindings>
             </VR_Koni.UI.Common.Scripts.Components.Charts.LineChart>
         </ui:Box>
         <ui:Box>
             <VR_Koni.UI.Common.Scripts.Components.Charts.PieChart name="ExamplePieChart" sytle="min-height: 300px;">
                 <Bindings>
-                    <localize:LocalizedString property="Title" table="UIToolkitStringTableCollection"
-                                              entry="MainMenuStatisticsGraphsSubViewPieChartTitleLLETZ" />
+                    <localize:LocalizedString property="Title" table="Statistics"
+                                              entry="Graph.LLETZScore.PieChart.Title" />
                 </Bindings>
             </VR_Koni.UI.Common.Scripts.Components.Charts.PieChart>
         </ui:Box>

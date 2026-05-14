@@ -10,7 +10,7 @@ using Mono.Data.Sqlite;
 using UnityEngine;
 using Vector2 = System.Numerics.Vector2;
 
-namespace VR_Koni.Graph
+namespace VR_Koni.Infrastructure.Statistics
 {
     /// <summary>
     /// <see cref="DatabaseExtractor{T}"/> is responsible for handling the extraction and conversion of 
@@ -64,9 +64,9 @@ namespace VR_Koni.Graph
         /// <exception cref="Exception"></exception>
         [Obsolete("The method is deprecated since the recent changes(#412) of storing the values without compressing" +
                   "them into the database. Please use the method ExtractSurgeryFromDatabase instead.")]
-        public ICollection<T>? DecompressDataFromSqLite(string sqliteFileName, bool sanitizeData = true)
+        public ICollection<T> DecompressDataFromSqLite(string sqliteFileName, bool sanitizeData = true)
        {
-           List<T>? cuttingData = new();
+           List<T> cuttingData = new();
            try
            {
                if (!File.Exists(sqliteFileName))
@@ -169,41 +169,6 @@ namespace VR_Koni.Graph
                         "Supported types as of now are System.Numerics.Vector2 and Tuple<float, float>.")
             };
         }
-        
-        [Obsolete("The method is deprecated since the recent changes(#412) of storing the values without compressing" +
-                  "them into the database. Please use the method ExtractSurgeryFromDatabase instead.")]
-        private static List<Tuple<float, float>> DecompressDepthData(string base64Data)
-        {
-            try
-            {
-                byte[] compressedBytes = Convert.FromBase64String(base64Data);
-
-                using MemoryStream compressedStream = new(compressedBytes);
-                using MemoryStream decompressedStream = new();
-                using GZipStream gzipStream = new(compressedStream, CompressionMode.Decompress);
-
-                gzipStream.CopyTo(decompressedStream);
-                decompressedStream.Position = 0;
-
-#pragma warning disable SYSLIB0011 // BinaryFormatter is deprecated but still usable
-                BinaryFormatter formatter = new();
-                ICollection<Tuple<float,float>> data = (List<Tuple<float, float>>)formatter.Deserialize(decompressedStream);
-#pragma warning restore SYSLIB0011
-                
-                //convert from mm to m
-                data = data
-                       .Skip(1)
-                       .Select(t => Tuple.Create(t.Item1, t.Item2 * 1000))
-                       .ToList();
-                DataPoints<Tuple<float,float>>.StartXFromZero(ref data);
-                return data.ToList();
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Decompression failed: {ex.Message}\n{ex.StackTrace}");
-                throw;
-            }
-        }
     }
 
     /// <summary>
@@ -221,9 +186,7 @@ namespace VR_Koni.Graph
         public static void WriteDataToJsonFile<T>(this DatabaseExtractor<T> databaseExtractor, ICollection<T>? data, string outputFilePath = "output.json")
         {
             if (data == null)
-            {
                 return;
-            }
             databaseExtractor.fileHandler.WriteDataToJsonFile(data, outputFilePath);
         }
 
@@ -237,9 +200,7 @@ namespace VR_Koni.Graph
         public static void WriteDataToCsvFile<T>(this DatabaseExtractor<T> databaseExtractor, ICollection<T>? data, string outputFilePath = "output.csv")
         {
             if (data == null)
-            {
                 return;
-            }
             databaseExtractor.fileHandler.WriteDataToCsvFile(data, outputFilePath);
 
         }
@@ -256,9 +217,7 @@ namespace VR_Koni.Graph
         public static List<T> ReadFromCsvFile<T>(this DatabaseExtractor<T> databaseExtractor, string inputFilePath, char delimiter = ',')
         {
             if (!File.Exists(inputFilePath))
-            {
                 throw new FileNotFoundException($"{nameof(ReadFromCsvFile)}: File {inputFilePath} does not exist!");
-            }
 
             return databaseExtractor.fileHandler.ReadDataFromCsvFile(inputFilePath, delimiter);
         }

@@ -8,7 +8,7 @@ using UnityEngine;
 using Vector2 = System.Numerics.Vector2;
 using Vector3 = System.Numerics.Vector3;
 
-namespace VR_Koni.Graph
+namespace VR_Koni.Infrastructure.Statistics
 {
     /// <summary>
     /// Generic helper class that represents an organized version of the data points for graph rendering
@@ -57,7 +57,7 @@ namespace VR_Koni.Graph
                     Debug.LogWarning($"{nameof(DataPoints<T>)}: Detected values in meters. Converted all Y values to mm.");
                 }
 
-                foreach (T? item in typedCollection)
+                foreach (T item in typedCollection)
                 {
                     dataPoints.Add(item);
                 }
@@ -203,9 +203,7 @@ namespace VR_Koni.Graph
                 : pointsList.Where(point => point != null).OrderBy(GetTime).ToList();
             
             if (container.Count != sortedPoints.Count)
-            {
                 Debug.LogWarning($"{nameof(StartXFromZero)}: {container.Count - sortedPoints.Count} point(s) were removed.");
-            }
 
             float originTime = GetTime(sortedPoints.First());
             
@@ -309,10 +307,8 @@ namespace VR_Koni.Graph
         /// <exception cref="ArgumentNullException"></exception>
         private bool IsDataValid(bool throwOnException = false)
         {
-            if (dataPoints != null && dataPoints.Count != 0)
-            {
+            if (dataPoints.Count != 0)
                 return true; //the data was valid, return true to indicate that the data was valid
-            }
 
             //if we manage to reach here, then data was possibly invalid
             if (!throwOnException)
@@ -373,9 +369,7 @@ namespace VR_Koni.Graph
                 _ = IsDataValid(throwOnException: true);
 
                 if (dataPoints.Count < 2)
-                {
                     return velocityComponents;
-                }
 
                 List<T> points = dataPoints.ToList();
                 for (int i = 0; i < points.Count - 1; i++)
@@ -496,7 +490,7 @@ namespace VR_Koni.Graph
         /// <param name="dataPoints"></param>
         /// <returns></returns>
         /// <exception cref="NotSupportedException"></exception>
-        public static Tuple<float, float> GetMinMaxX<T>(this DataPoints<T> dataPoints)
+        public static Tuple<float, float> GetMinMaxX<T>(this DataPoints<T>? dataPoints)
         {
             if (dataPoints == null)
             {
