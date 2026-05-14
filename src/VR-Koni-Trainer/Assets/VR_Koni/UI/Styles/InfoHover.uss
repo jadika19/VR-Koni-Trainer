@@ -24,4 +24,6 @@
     border-radius: var(--radius-m);
     border-color: var(--neutral-0-rgb);
     border-width: var(--border-width-s);
+    max-width: 280px;
+    white-space: normal;
 }

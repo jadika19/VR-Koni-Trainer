@@ -42,12 +42,15 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
 
         private void AddVisualElements()
         {
+            infoBox?.parent?.Remove(infoBox);
+            if (info?.parent != null) Remove(info);
+
             infoBox = new Label
             {
                 text = "Cant find table entry",
             };
             infoBox.AddToClassList("info-box");
-            
+
             info = new Label
             {
                 text = "i",
@@ -55,18 +58,19 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
                 tabIndex = 0,
             };
             info.AddToClassList("info-button");
-            
+
             info.RegisterCallback<PointerEnterEvent>(_ => ShowInfo());
             info.RegisterCallback<PointerLeaveEvent>(_ => HideInfo());
 
             info.RegisterCallback<FocusInEvent>(_ => ShowInfo());
             info.RegisterCallback<FocusOutEvent>(_ => HideInfo());
-            
+
             VisualElement top = this;
             for (int i = 0; i < hierarchydepth; i++)
             {
+                if (top.parent == null) break;
                 top = top.parent;
-            } 
+            }
             top.Add(infoBox);
             Add(info);
         }
