@@ -207,16 +207,16 @@ namespace VR_Koni.QuickOutline.Scripts
                 if (!registeredMeshes.Add(meshFilter.sharedMesh))
                     continue;
 
+                if (!meshFilter.sharedMesh.isReadable)
+                    continue;
+                
                 // Retrieve or generate smooth normals
                 int index = bakeKeys.IndexOf(meshFilter.sharedMesh);
                 List<Vector3> smoothNormals =
                     index >= 0 ? bakeValues[index].data : SmoothNormals(meshFilter.sharedMesh);
 
                 // Store smooth normals in UV3
-                if (meshFilter.sharedMesh.isReadable)
-                {
-                    meshFilter.sharedMesh.SetUVs(3, smoothNormals);
-                }
+                meshFilter.sharedMesh.SetUVs(3, smoothNormals);
 
                 // Combine submeshes
                 Renderer renderer = meshFilter.GetComponent<Renderer>();
