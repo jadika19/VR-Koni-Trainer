@@ -8,9 +8,9 @@ namespace VR_Koni.Features.Export
     /// <summary>
     /// Observable state for the entire export/upload flow.
     /// 
-    /// The ExportPresenter updates this ViewModel as operations progress.
+    /// The ExportPresenter updates this state as operations progress.
     /// Although the current Dialog-based UI doesn't use UXML data binding
-    /// (dialogs are ephemeral), the ViewModel serves two purposes:
+    /// (dialogs are ephemeral), the state serves two purposes:
     /// 
     /// 1. Single source of truth for flow state — the Presenter reads
     ///    Phase/IsRunning to guard against double-clicks, concurrent operations, etc.
