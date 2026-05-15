@@ -3,6 +3,7 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -210,7 +211,7 @@ namespace VR_Koni.Features.Export.Data
             validationLabel.style.display = DisplayStyle.Flex;
         }
         
-        public async Task<UploadResult> UploadAsync(string zipFilePath, IProgress<float> progress)
+        public async Task<UploadResult> UploadAsync(string zipFilePath, IProgress<float> progress, CancellationToken ct = default)
         {
             if (!IsReady)
                 return UploadResult.Failed(GetLocalizedString(errorProviderNotReadyLocalized));
@@ -218,6 +219,7 @@ namespace VR_Koni.Features.Export.Data
             if (!File.Exists(zipFilePath))
                 return UploadResult.Failed(GetLocalizedString(errorFileNotFoundLocalized));
 
+            ct.ThrowIfCancellationRequested();
             string shareUrl = urlField.value.Trim();
             
             try
@@ -247,14 +249,14 @@ namespace VR_Koni.Features.Export.Data
                 Debug.Log($"Uploading to: {uploadUrl}");
                     
                 // Read file
-                byte[] fileData = await File.ReadAllBytesAsync(zipFilePath);
+                byte[] fileData = await File.ReadAllBytesAsync(zipFilePath, ct);
                     
                 // Create content with progress tracking
                 using ProgressableStreamContent content = new(fileData, progress);
                 content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
                         
                 // Upload using PUT request
-                HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content);
+                HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content, ct);
                         
                 progress?.Report(1.0f);
                         
@@ -267,7 +269,11 @@ namespace VR_Koni.Features.Export.Data
                 string errorMessage = await response.Content.ReadAsStringAsync();
                 string failedMessage = GetLocalizedString(uploadFailedLocalized);
                 Debug.LogError($"Upload failed with status {response.StatusCode}: {errorMessage}");
-                return UploadResult.Failed($"{failedMessage} ({response.StatusCode}): {errorMessage}");
+                return UploadResult.Failed($"{failedMessage} ({(int)response.StatusCode} {response.ReasonPhrase})");
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
