@@ -13,7 +13,6 @@ using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
-using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 
 namespace VR_Koni.Scopes
 {
@@ -48,7 +47,7 @@ namespace VR_Koni.Scopes
             builder.Register<IUploadOrchestrator, UploadOrchestrator>(Lifetime.Transient)
                    .WithParameter("dbPath", AppPaths.DBPath)
                    .WithParameter("surgeryDataPath", AppPaths.SurgeryDataPath);
-            builder.Register<ExportViewModel>(Lifetime.Scoped);
+            builder.Register<ExportState>(Lifetime.Scoped);
             builder.Register<IFolderPicker, SimpleFileBrowserFolderPicker>(Lifetime.Scoped);
             builder.Register<ExportPresenter>(Lifetime.Scoped);
 

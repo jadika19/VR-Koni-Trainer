@@ -1,15 +1,8 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:src/VR-Koni-Trainer/Assets/VR_Koni/Localization/Common/Common.asset.meta
 guid: 95e88b2aa4e719c41988d625ea91fe3b
 NativeFormatImporter:
   externalObjects: {}
-  mainObjectFileID: 11400000
-========
-guid: 273a0646404c4fd459aa2cb2ee11e6f5
-folderAsset: yes
-DefaultImporter:
-  externalObjects: {}
->>>>>>>> origin/main:src/VR-Koni-Trainer/Assets/Samples/XR Interaction Toolkit/3.3.1/XR Interaction Simulator.meta
+  mainObjectFileID: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
