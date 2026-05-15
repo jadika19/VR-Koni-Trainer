@@ -232,6 +232,7 @@ namespace VR_Koni.Features.Export.Data
 
                 using HttpClient httpClient = new();
                 httpClient.Timeout = TimeSpan.FromMinutes(10); // Long timeout for large files
+                httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("VR-Koni-Trainer/1.0");
                     
                 // Set up Basic Authentication (username: share token, password: empty)
                 string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{shareToken}:"));
@@ -240,11 +241,9 @@ namespace VR_Koni.Features.Export.Data
                 // Add required header
                 httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
                     
-                // Construct WebDAV URL
-                // Format: https://cloud.h-da.de/public.php/dav/files/rtfxeoQ35zLRc9y/filename.zip
                 string baseUrl = GetBaseUrl(shareUrl);
                 string fileName = Path.GetFileName(zipFilePath);
-                string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{fileName}";
+                string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{Uri.EscapeDataString(fileName)}";
                     
                 Debug.Log($"Uploading to: {uploadUrl}");
                     
