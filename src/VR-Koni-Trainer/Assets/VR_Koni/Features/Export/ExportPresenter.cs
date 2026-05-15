@@ -21,6 +21,8 @@ namespace VR_Koni.Features.Export
     /// 
     /// Dependencies are provided by the active VContainer scope.
     /// </summary>
+    // ReSharper disable once ClassNeverInstantiated.Global - Instantiation is done in vContainer, see registration in 
+    // ConsultationRoomScope.cs
     public class ExportPresenter : IDisposable
     {
         private readonly IExcelExportService exportService;
