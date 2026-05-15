@@ -25,7 +25,7 @@ namespace VR_Koni.Features.Export
     {
         private readonly IExcelExportService exportService;
         private readonly IUploadOrchestrator uploadOrchestrator;
-        private readonly ExportViewModel viewModel;
+        private readonly ExportState viewModel;
         private readonly IFolderPicker folderPicker;
         private readonly ISessionService sessionService;
         private IUploadProvider currentProvider;
@@ -41,7 +41,7 @@ namespace VR_Koni.Features.Export
         protected ExportPresenter(
             IExcelExportService exportService,
             IUploadOrchestrator uploadOrchestrator,
-            ExportViewModel viewModel,
+            ExportState viewModel,
             IFolderPicker folderPicker,
             ISessionService sessionService)
         {

@@ -21,7 +21,7 @@ namespace VR_Koni.Features.Export
     /// UI Toolkit data binding if needed later.
     /// </summary>
     [GeneratePropertyBag]
-    public class ExportViewModel : INotifyBindablePropertyChanged
+    public class ExportState : INotifyBindablePropertyChanged
     {
         public event EventHandler<BindablePropertyChangedEventArgs> propertyChanged;
 

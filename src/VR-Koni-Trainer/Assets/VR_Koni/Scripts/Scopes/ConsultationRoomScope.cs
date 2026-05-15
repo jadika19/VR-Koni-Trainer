@@ -48,7 +48,7 @@ namespace VR_Koni.Scopes
             builder.Register<IUploadOrchestrator, UploadOrchestrator>(Lifetime.Transient)
                    .WithParameter("dbPath", AppPaths.DBPath)
                    .WithParameter("surgeryDataPath", AppPaths.SurgeryDataPath);
-            builder.Register<ExportViewModel>(Lifetime.Scoped);
+            builder.Register<ExportState>(Lifetime.Scoped);
             builder.Register<IFolderPicker, SimpleFileBrowserFolderPicker>(Lifetime.Scoped);
             builder.Register<ExportPresenter>(Lifetime.Scoped);
 
