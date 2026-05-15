@@ -13,6 +13,19 @@ or introducing new abstractions.
 
 Hard rules for AI-assisted implementation:
 
+- Always start implementation work with a short technical plan.
+- Align the plan with this architecture document and the current issue before
+  editing code.
+- Discuss the plan with the user and wait for acceptance before implementation,
+  unless the user explicitly asks for a trivial direct edit.
+- If there are several viable options, or if requirements, ownership, lifecycle, or
+  platform behavior are unclear, stop and discuss the options with the user,
+  including concrete pros and cons.
+- If a change is safer or more correct in the Unity Editor, stop and let the user do
+  that editor work. This includes moving/renaming Unity assets, creating assets that
+  need `.meta` integrity, changing scenes or prefabs, changing string tables,
+  editing localization assets, and other changes where Unity serialization or asset
+  references may be affected.
 - Read the relevant scene lifecycle, scope registration, and existing feature code
   before editing.
 - Do not add static singleton access for new behavior.
