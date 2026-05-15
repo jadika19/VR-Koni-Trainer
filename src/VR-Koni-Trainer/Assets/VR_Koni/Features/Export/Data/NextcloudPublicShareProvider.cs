@@ -268,7 +268,8 @@ namespace VR_Koni.Features.Export.Data
 
                 string errorMessage = await response.Content.ReadAsStringAsync();
                 string failedMessage = GetLocalizedString(uploadFailedLocalized);
-                Debug.LogError($"Upload failed with status {response.StatusCode}: {errorMessage}");
+                Debug.LogWarning(
+                    $"Upload failed with status {(int)response.StatusCode} {response.ReasonPhrase}. Response body length: {errorMessage.Length}");
                 return UploadResult.Failed($"{failedMessage} ({(int)response.StatusCode} {response.ReasonPhrase})");
             }
             catch (OperationCanceledException)
@@ -345,6 +346,7 @@ namespace VR_Koni.Features.Export.Data
     {
         private readonly byte[] content;
         private readonly IProgress<float> progress;
+        private const float PROGRESS_REPORT_STEP = 0.05f;
         private const int BUFFER_SIZE = 8192;
         
         public ProgressableStreamContent(byte[] content, IProgress<float> progress)
@@ -359,14 +361,20 @@ namespace VR_Koni.Features.Export.Data
             byte[] buffer = new byte[BUFFER_SIZE];
             long totalBytes = content.Length;
             long bytesUploaded = 0;
+            float lastReportedProgress = 0f;
             int bytesRead;
                 
             while ((bytesRead = await memoryStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
             {
                 await stream.WriteAsync(buffer, 0, bytesRead);
                 bytesUploaded += bytesRead;
-                    
-                progress?.Report((float)bytesUploaded / totalBytes);
+
+                float currentProgress = (float)bytesUploaded / totalBytes;
+                if (currentProgress - lastReportedProgress < PROGRESS_REPORT_STEP && currentProgress < 1f)
+                    continue;
+
+                lastReportedProgress = currentProgress;
+                progress?.Report(currentProgress);
             }
         }
         
