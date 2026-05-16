@@ -2,13 +2,9 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
-using VR_Koni.Core.Services;
 using VR_Koni.Features.Export.Data;
-using VR_Koni.UI.Common.Scripts.Components.Dialog;
-using VR_Koni.UI.Components.Dialog;
 
 namespace VR_Koni.Features.Export
 {
@@ -16,22 +12,23 @@ namespace VR_Koni.Features.Export
     /// Orchestrates the complete export/upload flow:
     ///   Button click → Confirmation dialog → Progress dialog → Result dialog
     /// 
-    /// Owns the Dialog lifecycle (show/dismiss) and the CancellationTokenSource.
+    /// Owns workflow decisions and the CancellationTokenSource.
+    /// Delegates dialog lifecycle and progress UI updates to ExportDialogController.
     /// Delegates actual work to IExcelExportService and IUploadOrchestrator.
     /// 
     /// Dependencies are provided by the active VContainer scope.
     /// </summary>
+    // ReSharper disable once ClassNeverInstantiated.Global
+    // VContainer instantiates this presenter from ConsultationRoomScope; constructing it manually would bypass scoped dependencies.
     public class ExportPresenter : IDisposable
     {
         private readonly IExcelExportService exportService;
         private readonly IUploadOrchestrator uploadOrchestrator;
-        private readonly ExportViewModel viewModel;
+        private readonly ExportState state;
         private readonly IFolderPicker folderPicker;
-        private readonly ISessionService sessionService;
+        private readonly ExportDialogController dialogController = new();
         private IUploadProvider currentProvider;
 
-        private VisualElement dialogLayer;
-        private Dialog currentDialog;
         private CancellationTokenSource cts;
 
         // Button references — wired via Setup()
@@ -41,15 +38,13 @@ namespace VR_Koni.Features.Export
         protected ExportPresenter(
             IExcelExportService exportService,
             IUploadOrchestrator uploadOrchestrator,
-            ExportViewModel viewModel,
-            IFolderPicker folderPicker,
-            ISessionService sessionService)
+            ExportState state,
+            IFolderPicker folderPicker)
         {
             this.exportService = exportService;
             this.uploadOrchestrator = uploadOrchestrator;
-            this.viewModel = viewModel;
+            this.state = state;
             this.folderPicker = folderPicker;
-            this.sessionService = sessionService;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -64,12 +59,12 @@ namespace VR_Koni.Features.Export
         ///   Button "ExportStatisticsButton"
         ///   Button "UploadButton"
         /// 
-        /// The dialogLayer is the overlay container where Dialogs are added.
+        /// The parameterDialogLayer is the overlay container where Dialogs are added.
         /// Typically, the root of the UIDocument.
         /// </summary>
         public void Setup(VisualElement adminRoot, VisualElement parameterDialogLayer)
         {
-            dialogLayer = parameterDialogLayer;
+            dialogController.Attach(parameterDialogLayer);
 
             exportButton = adminRoot.Q<Button>("ExportStatisticsButton");
             uploadButton = adminRoot.Q<Button>("UploadButton");
@@ -91,7 +86,7 @@ namespace VR_Koni.Features.Export
             currentProvider?.Cleanup();
 
             CancelAndDisposeCts();
-            DismissDialog();
+            dialogController.Dismiss();
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -122,7 +117,7 @@ namespace VR_Koni.Features.Export
 
         private void UpdateUploadButtonState()
         {
-            bool enabled = !viewModel.IsRunning && currentProvider is { IsReady: true };
+            bool enabled = !state.IsRunning && currentProvider is { IsReady: true };
 
             uploadButton?.SetEnabled(enabled);
         }
@@ -132,23 +127,21 @@ namespace VR_Koni.Features.Export
 
         private void OnExportClicked()
         {
-            if (viewModel.IsRunning) return;
+            if (state.IsRunning) return;
 
-            ShowDialog(ExportDialogFactory.CreateExportConfirmation(
-                                                                    onConfirm: () => _ = RunExportAsync(),
-                                                                    onCancel: DismissDialog));
+            dialogController.ShowExportConfirmation(
+                onConfirm: () => _ = RunExportAsync(),
+                onCancel: dialogController.Dismiss);
         }
 
         private async Task RunExportAsync()
         {
-            viewModel.Reset();
+            state.Reset();
             CancelAndDisposeCts();
             cts = new CancellationTokenSource();
 
-            // Show progress dialog
-            ProgressContent progressContent = new();
-            ShowDialog(ExportDialogFactory.CreateProgressDialog(
-                                                                progressContent, OnCancelClicked));
+            dialogController.ShowProgress(OnCancelClicked);
+            SetButtonsEnabled(false);
 
             try
             {
@@ -156,28 +149,26 @@ namespace VR_Koni.Features.Export
                 string targetDir = await folderPicker.OpenSaveFolderDialogAsync();
                 if (string.IsNullOrEmpty(targetDir))
                 {
-                    viewModel.Reset();
-                    DismissDialog();
+                    state.Reset();
+                    dialogController.Dismiss();
                     return;
                 }
 
-                Progress<ExportProgress> progress = CreateProgressHandler(progressContent);
+                Progress<ExportProgress> progress = CreateProgressHandler();
 
                 ExportResult result = await exportService.ExportAsync(
                                                                       targetDir, progress, cts.Token);
 
-                HandleResult(result, isUpload: false);
+                HandleExportResult(result);
             }
             catch (OperationCanceledException)
             {
-                viewModel.SetCancelled();
-                ShowDialog(ExportDialogFactory.CreateExportCancelled(DismissDialog));
+                HandleExportResult(ExportResult.Cancel());
             }
             catch (Exception ex)
             {
                 Debug.LogError($"Export error: {ex}");
-                viewModel.SetFailed(ex.Message);
-                ShowDialog(ExportDialogFactory.CreateExportFailed(ex.Message, DismissDialog));
+                HandleExportResult(ExportResult.Fail(ex.Message));
             }
             finally
             {
@@ -188,14 +179,9 @@ namespace VR_Koni.Features.Export
         // ═════════════════════════════════════════════════════════════════
         //  Upload flow
         // ═════════════════════════════════════════════════════════════════
-
-        public string GetSavedNextcloudUrl()
-        {
-            return sessionService.CurrentUser?.Preferences?.NextcloudUrl ?? "";
-        }
         private void OnUploadClicked()
         {
-            if (viewModel.IsRunning) return;
+            if (state.IsRunning) return;
 
             if (currentProvider is not { IsReady: true })
             {
@@ -203,44 +189,37 @@ namespace VR_Koni.Features.Export
                 return;
             }
 
-            ShowDialog(ExportDialogFactory.CreateUploadConfirmation(
-                                                                    onConfirm: () =>
-                                                                        _ = RunUploadAsync(currentProvider),
-                                                                    onCancel: DismissDialog));
+            dialogController.ShowUploadConfirmation(
+                onConfirm: () => _ = RunUploadAsync(currentProvider),
+                onCancel: dialogController.Dismiss);
         }
 
         private async Task RunUploadAsync(IUploadProvider provider)
         {
-            viewModel.Reset();
+            state.Reset();
             CancelAndDisposeCts();
             cts = new CancellationTokenSource();
 
-            // Show progress dialog
-            ProgressContent progressContent = new();
-            ShowDialog(ExportDialogFactory.CreateProgressDialog(
-                                                                progressContent, OnCancelClicked));
-
+            dialogController.ShowProgress(OnCancelClicked);
             SetButtonsEnabled(false);
 
             try
             {
-                Progress<ExportProgress> progress = CreateProgressHandler(progressContent);
+                Progress<ExportProgress> progress = CreateProgressHandler();
 
                 ExportResult result = await uploadOrchestrator.UploadAsync(
                                                                            provider, progress, cts.Token);
 
-                HandleResult(result, isUpload: true);
+                HandleUploadResult(result);
             }
             catch (OperationCanceledException)
             {
-                viewModel.SetCancelled();
-                ShowDialog(ExportDialogFactory.CreateUploadCancelled(DismissDialog));
+                HandleUploadResult(ExportResult.Cancel());
             }
             catch (Exception ex)
             {
                 Debug.LogError($"Upload error: {ex}");
-                viewModel.SetFailed(ex.Message);
-                ShowDialog(ExportDialogFactory.CreateUploadFailed(ex.Message, DismissDialog));
+                HandleUploadResult(ExportResult.Fail(ex.Message));
             }
             finally
             {
@@ -252,28 +231,31 @@ namespace VR_Koni.Features.Export
         //  Result handling
         // ═════════════════════════════════════════════════════════════════
 
-        private void HandleResult(ExportResult result, bool isUpload)
+        private void HandleExportResult(ExportResult result)
+        {
+            ApplyResultToState(result);
+            dialogController.ShowExportResult(result, dialogController.Dismiss);
+        }
+
+        private void HandleUploadResult(ExportResult result)
+        {
+            ApplyResultToState(result);
+            dialogController.ShowUploadResult(result, dialogController.Dismiss);
+        }
+
+        private void ApplyResultToState(ExportResult result)
         {
             if (result.Success)
             {
-                viewModel.SetSuccess(result.FilePath);
-                ShowDialog(isUpload
-                               ? ExportDialogFactory.CreateUploadSuccess(DismissDialog)
-                               : ExportDialogFactory.CreateExportSuccess(DismissDialog));
+                state.SetSuccess(result.FilePath);
             }
             else if (result.IsCancelled)
             {
-                viewModel.SetCancelled();
-                ShowDialog(isUpload
-                               ? ExportDialogFactory.CreateUploadCancelled(DismissDialog)
-                               : ExportDialogFactory.CreateExportCancelled(DismissDialog));
+                state.SetCancelled();
             }
             else
             {
-                viewModel.SetFailed(result.ErrorMessage);
-                ShowDialog(isUpload
-                               ? ExportDialogFactory.CreateUploadFailed(result.ErrorMessage, DismissDialog)
-                               : ExportDialogFactory.CreateExportFailed(result.ErrorMessage, DismissDialog));
+                state.SetFailed(result.ErrorMessage);
             }
         }
 
@@ -281,54 +263,15 @@ namespace VR_Koni.Features.Export
         //  Progress
         // ═════════════════════════════════════════════════════════════════
 
-        private Progress<ExportProgress> CreateProgressHandler(ProgressContent progressContent)
+        private Progress<ExportProgress> CreateProgressHandler()
         {
             CancellationToken ct = cts.Token; // capture token
             return new Progress<ExportProgress>(p =>
             {
                 if (ct.IsCancellationRequested) return; // filter late reports
-                viewModel.SetProgress(p);
-                string statusText = ResolveStatusMessage(p.StatusMessageKey);
-                progressContent.UpdateProgress(p.Percent, statusText);
+                state.SetProgress(p);
+                dialogController.UpdateProgress(p);
             });
-        }
-
-        /// <summary>
-        /// Resolves a string table key from the "Export" table to localized text.
-        /// Falls back to the key itself if resolution fails.
-        /// </summary>
-        private static string ResolveStatusMessage(string key)
-        {
-            if (string.IsNullOrEmpty(key)) return string.Empty;
-
-            try
-            {
-                StringTable table = UnityEngine.Localization.Settings.LocalizationSettings
-                                               .StringDatabase?.GetTable("Export");
-                StringTableEntry entry = table?.GetEntry(key);
-                return entry?.GetLocalizedString() ?? key;
-            }
-            catch
-            {
-                return key;
-            }
-        }
-
-        // ═════════════════════════════════════════════════════════════════
-        //  Dialog management
-        // ═════════════════════════════════════════════════════════════════
-
-        private void ShowDialog(Dialog dialog)
-        {
-            DismissDialog();
-            currentDialog = dialog;
-            dialogLayer?.Add(currentDialog);
-        }
-
-        private void DismissDialog()
-        {
-            currentDialog?.RemoveFromHierarchy();
-            currentDialog = null;
         }
 
         // ═════════════════════════════════════════════════════════════════

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using CompressionLevel = System.IO.Compression.CompressionLevel;
@@ -63,7 +64,7 @@ namespace VR_Koni.Features.Export.Data
         /// </summary>
         /// <param name="progress">Progress callback (0.0 to 1.0)</param>
         /// <returns>Path to the created zip file</returns>
-        public async Task<string> CreateZipAsync(IProgress<float> progress = null)
+        public async Task<string> CreateZipAsync(IProgress<float> progress = null, CancellationToken ct = default)
         {
             if (filesToUpload.Count == 0 && foldersToUpload.Count == 0)
                 throw new InvalidOperationException("No files or folders to upload. Add files or folders first.");
@@ -82,6 +83,8 @@ namespace VR_Koni.Features.Export.Data
 
             await Task.Run(() =>
             {
+                ct.ThrowIfCancellationRequested();
+
                 using ZipArchive archive = ZipFile.Open(zipPath, ZipArchiveMode.Create);
                 // Calculate total items for progress
                 int totalItems = filesToUpload.Count;
@@ -94,6 +97,8 @@ namespace VR_Koni.Features.Export.Data
                 // Add individual files
                 foreach (string filePath in filesToUpload)
                 {
+                    ct.ThrowIfCancellationRequested();
+
                     if (!File.Exists(filePath))
                     {
                         Debug.LogWarning($"Skipping missing file: {filePath}");
@@ -118,6 +123,8 @@ namespace VR_Koni.Features.Export.Data
                 // Add folders with their structure
                 foreach (string folderPath in foldersToUpload)
                 {
+                    ct.ThrowIfCancellationRequested();
+
                     if (!Directory.Exists(folderPath))
                     {
                         Debug.LogWarning($"Skipping missing folder: {folderPath}");
@@ -126,14 +133,18 @@ namespace VR_Koni.Features.Export.Data
 
                     try
                     {
-                        AddFolderToZip(archive, folderPath, ref processedItems, totalItems, progress);
+                        AddFolderToZip(archive, folderPath, ref processedItems, totalItems, progress, ct);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        throw;
                     }
                     catch (Exception ex)
                     {
                         Debug.LogError($"Error adding folder {folderPath} to zip: {ex.Message}");
                     }
                 }
-            });
+            }, ct);
 
             return zipPath;
         }
@@ -142,7 +153,7 @@ namespace VR_Koni.Features.Export.Data
         /// Recursively add a folder and all its contents to the zip archive
         /// </summary>
         private static void AddFolderToZip(ZipArchive archive, string folderPath, ref int processedItems, int totalItems,
-                                           IProgress<float> progress)
+                                           IProgress<float> progress, CancellationToken ct)
         {
             // Get the folder name to use as the base entry name
             string folderName =
@@ -153,6 +164,8 @@ namespace VR_Koni.Features.Export.Data
 
             foreach (string filePath in files)
             {
+                ct.ThrowIfCancellationRequested();
+
                 try
                 {
                     // Calculate relative path from the folder being added
@@ -177,6 +190,8 @@ namespace VR_Koni.Features.Export.Data
             string[] directories = Directory.GetDirectories(folderPath, "*", SearchOption.AllDirectories);
             foreach (string dirPath in directories)
             {
+                ct.ThrowIfCancellationRequested();
+
                 // Only add empty directories
                 if (Directory.GetFiles(dirPath).Length != 0 || Directory.GetDirectories(dirPath).Length != 0) continue;
                 try

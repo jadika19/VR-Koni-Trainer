@@ -106,13 +106,15 @@ namespace VR_Koni.Features.Export.Data
 
                 Progress<float> zipProgress = new(value =>
                 {
-                    ct.ThrowIfCancellationRequested();
+                    if (ct.IsCancellationRequested)
+                        return;
+
                     float mapped = 25f + value * 25f;
                     progress?.Report(new ExportProgress(
                                                         ExportPhase.Zipping, mapped, "PhaseZipping"));
                 });
 
-                string zipPath = await uploadManager.CreateZipAsync(zipProgress);
+                string zipPath = await uploadManager.CreateZipAsync(zipProgress, ct);
 
                 ct.ThrowIfCancellationRequested();
 
@@ -123,13 +125,15 @@ namespace VR_Koni.Features.Export.Data
 
                 Progress<float> uploadProgress = new(value =>
                 {
-                    ct.ThrowIfCancellationRequested();
+                    if (ct.IsCancellationRequested)
+                        return;
+
                     float mapped = 50f + value * 50f;
                     progress?.Report(new ExportProgress(
                                                         ExportPhase.Uploading, mapped, "PhaseUploading"));
                 });
 
-                UploadResult uploadResult = await provider.UploadAsync(zipPath, uploadProgress);
+                UploadResult uploadResult = await provider.UploadAsync(zipPath, uploadProgress, ct);
 
                 ct.ThrowIfCancellationRequested();
 
