@@ -7,15 +7,15 @@ using VR_Koni.Features.Export.Data;
 namespace VR_Koni.Tests.Export
 {
     [TestFixture]
-    public class ExportViewModelTests
+    public class ExportStateTests
     {
-        private ExportViewModel vm;
+        private ExportState vm;
         private List<string> changedProperties;
 
         [SetUp]
         public void SetUp()
         {
-            vm = new ExportViewModel();
+            vm = new ExportState();
             changedProperties = new List<string>();
             vm.propertyChanged += (_, args) => changedProperties.Add(args.propertyName);
         }
