@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
   ID: 7
   Name: Nadine
-  Age: 33
-  ChildWish: 1
-  CancerDiagnosis: 2
+  Age: 36
+  ChildWish: 0
+  CancerDiagnosis: 3
   anamneseKey: Nadine_Anamnese
   findingsKey: Nadine_Befund
   CervixUIScreenshot: {fileID: 2800000, guid: 91b8a755988016c44b8a070cbc42dae2, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
   Difficulty: 1
-  IdealCuttingDepth: {x: 8, y: 10}
+  IdealCuttingDepth: {x: 8, y: 12}
   MaxDepthMm: 20
