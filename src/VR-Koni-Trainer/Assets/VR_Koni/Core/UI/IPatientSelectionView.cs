@@ -16,7 +16,7 @@ namespace VR_Koni.Core.UI
             string formattedChildWish,
             string formattedDiagnosis,
             string anamneseTitle,
-            string befundTitle,
+            string findingsTitle,
             int minDepth,
             int maxDepth);
         void SetActivePatient(IPatientData patient);
