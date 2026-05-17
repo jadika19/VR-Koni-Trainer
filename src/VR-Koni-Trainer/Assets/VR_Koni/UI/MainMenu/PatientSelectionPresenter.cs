@@ -14,7 +14,7 @@ namespace VR_Koni.UI.MainMenu
         private readonly IPatientSelectionService service;
 
         private readonly LocalizedString anamneseLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
-        private readonly LocalizedString befundLabel   = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString findingsLabel  = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
 
         private IPatientData currentPatient;
 
@@ -82,7 +82,7 @@ namespace VR_Koni.UI.MainMenu
                 formattedChildWish: patient.ChildWish ? "✓" : "✗",
                 formattedDiagnosis: $"CIN {patient.CancerDiagnosis}",
                 anamneseTitle:      anamneseLabel.GetLocalizedString(),
-                befundTitle:        befundLabel.GetLocalizedString(),
+                findingsTitle:      findingsLabel.GetLocalizedString(),
                 minDepth:           dbMin != 0 ? dbMin : (int)patient.IdealCuttingDepth.x,
                 maxDepth:           dbMax != 0 ? dbMax : (int)patient.IdealCuttingDepth.y
             );

@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
-using UnityEngine.Serialization;
 using VR_Koni.Core;
 
 namespace VR_Koni.ScriptableObjects
@@ -35,14 +34,9 @@ namespace VR_Koni.ScriptableObjects
 
 
         [Tooltip("Key in the Patients localization table.")]
-        [FormerlySerializedAs("medicalHistoryKey")]
-        [FormerlySerializedAs("MedicalHistory")]
         [SerializeField] private string anamneseKey;
 
         [Tooltip("Key in the Patients localization table.")]
-        [FormerlySerializedAs("befundKey")]
-        [FormerlySerializedAs("currentMedicationKey")]
-        [FormerlySerializedAs("CurrentMedication")]
         [SerializeField] private string findingsKey;
         
 
@@ -52,11 +46,6 @@ namespace VR_Koni.ScriptableObjects
 
         [Tooltip("Cancer Texture used for the KONI Shader.")]
         public Texture2D CervixCancerTexture;
-
-        
-        [Header("Patient Difficulty Level")]
-        [Tooltip("Patient difficulty level")]
-        public PatientDifficulty Difficulty = PatientDifficulty.Easy;
 
 
         [Header("Cutting Depth Settings (in mm)")]
@@ -94,10 +83,9 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
         string            IPatientData.Anamnese           => string.IsNullOrEmpty(anamneseKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", anamneseKey);
         string            IPatientData.Findings           => string.IsNullOrEmpty(findingsKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", findingsKey);
-        Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
-        Texture2D         IPatientData.CervixCancerTexture => CervixCancerTexture;
-        PatientDifficulty IPatientData.Difficulty         => Difficulty;
-        Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;
+        Texture2D  IPatientData.CervixUIScreenshot  => CervixUIScreenshot;
+        Texture2D  IPatientData.CervixCancerTexture => CervixCancerTexture;
+        Vector2Int IPatientData.IdealCuttingDepth   => IdealCuttingDepth;
         float             IPatientData.MaxDepthMm         => MaxDepthMm;
     }
 }
