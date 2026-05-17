@@ -18,71 +18,23 @@
     justify-content: center;
 }
 
-.graphButton {
-    align-self: stretch;
-    width: 100px;
-    height: 20px;
-    background-color: var(--color-darker-grey-rgb);
-    color: var(--color-white-rgb);
-    font-size: 18px;
-    border-radius: 10px;
-    border-color: var(--color-darker-grey-rgb);
-    padding: 20px;
-    justify-content: center;
-}
-
-.graphButton:hover {
-    background-color: var(--color-grey-rgb);
-}
-
-.graphButton:active {
-    background-color: var(--color-light-grey-rgb);
-}
-
-.graph-header {
-    font-size: 20px;
-    align-self: center;
-    margin-bottom: 1px;
-}
-
-.chart-container {
-    flex-grow: 1;
-    height: 100%;
-    width: 100%;
-    margin-bottom: 5px;
-    margin-top: 20px;
-    border-width: 5px;
-    border-color: var(--color-white-rgb);
-    border-radius: 8px;
-    background-color: lightgray;
-}
-
-#TableHeaderContainer {
-    border-left-color: var(--color-white-rgb);
-    border-right-color: var(--color-white-rgb);
-    border-top-color: var(--color-white-rgb);
-    border-bottom-color: var(--color-white-rgb);
-    border-top-width: 2px;
-    border-right-width: 2px;
-    border-bottom-width: 2px;
-    border-left-width: 2px;
-    flex-direction: row;
-    min-height: 45px;
- 
-}
-
 #OverviewListView {
-    border-top-width: 2px;
-    border-right-width: 2px;
-    border-bottom-width: 2px;
-    border-left-width: 2px;
+    border-top-width: var(--border-width-m);
+    border-right-width: var(--border-width-m);
+    border-bottom-width: var(--border-width-m);
+    border-left-width: var(--border-width-m);
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+    flex-shrink: 1;
+    flex-grow: 1;
+    align-items: stretch;
+    height: auto;
+    width: 100%;
 }
 
 #OverviewListView .unity-collection-view__item {
-    border-bottom-width: 1px;
-    border-bottom-color: #313131;
+    border-bottom-width: var(--border-width-s);
+    border-bottom-color: var(--neutral-100-rgb);
     white-space: normal;
 }
 
@@ -91,48 +43,20 @@
 }
 
 #OverviewListView .unity-multi-column-header__column {
-    background-color: black;
+    background-color: var( --neutral-900-rgb);
     border-right-width: 0;
-    padding: 5px 10px;
+    padding: var(--space-2xs) var(--space-xs);
 }
 
 #OverviewListView .unity-multi-column-header {
-    border-width: 1px;
+    border-width: var(--border-width-s);
     border-color: white;
     flex-direction: row;
-}
-
-#OverviewListView .unity-multi-column-header__column .sort-icon {
-    display: flex;
-    width: auto;
 }
 
 .table-header {
     flex-grow: 1;
     -unity-text-align: upper-center;
-}
-
-#DateLabel .sort-icon {
-    margin-left: 55px;
-}
-
-.all-statistics-entry {
-    flex-direction: row;
-    justify-content: space-between;
-    border-color: var(--color-light-black-rgb);
-    border-bottom-width: 2px;
-}
-
-.all-statistics-entry:hover{
-    background-color: var(--color-darker-blue-rgb);
-}
-
-.table-entry {
-    flex-grow: 1;
-    -unity-text-align: upper-center;
-    min-width: 60px;
-    padding: 5px;
-    white-space: normal;
 }
 
 #table-footer-container{
@@ -141,134 +65,24 @@
 }
 
 #TableFooterDisclaimerLabel{
-    font-size: 18px;
+    font-size: var(--font-size-s);
     white-space: normal;
     margin-bottom: var(--space-l);
 }
 
-.fullscreen-button {
-    width: 30px;
-    height: 30px;
-    border-top-width: 0;
-    border-right-width: 0;
-    border-bottom-width: 0;
-    border-left-width: 0;
-    background-image: url("../../../../../../../Common/Art/icon_fullscreen.png"); 
-    background-color: var(--color-grey-rgba-trans-0);
-}
-
-#SummaryLeftSide{
-    -unity-text-align: middle-right; 
-    width: 50%; 
-    -unity-paragraph-spacing: 30px;
-}
-
-#SummaryRightSide{
-    width: 50%; 
-    -unity-paragraph-spacing: 30px; 
-    -unity-text-align: middle-left;
-}
-
-#BottomContainer{
-    flex-grow: 1; 
-    flex-direction: row; 
-    height: 325px;
-}
-
-#CutoutFrontImageContainer, #CutoutBackImageContainer, #CutoutDepthGraphContainer, #CutoutVelocityGraphContainer{
-    background-color: var(--color-darker-grey-rgb);
-    width: 50%;
-}
-
-.cutoutHeader{
-    flex-direction: row; 
-    justify-content: space-between;
-}
-
-#CutoutFrontImage, #CutoutBackImage{
-    flex-grow: 1;
-    margin: 10px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-#CutoutDepthGraph{
-    flex-grow: 1;
-    margin: 10px;
-    -unity-background-scale-mode: scale-to-fit;
-}
-
-.trend-container{
-    width: 100%;
-    height:  100%;
-}
-
-#depthGraphContainer{
-    width: 100%;
-}
-
-#velocityGraphContainer{
-    display: none;
-}
-
-.bigGraph{
-    -unity-background-scale-mode: scale-to-fit; 
-    width: 100%; 
-    height: 100%;
-}
-
-#SurgeryDetailsContent, #OverviewContent, #OverviewListView{
-    flex-grow: 1;
-}
-
 #OverviewContent {
     padding-bottom: var(--space-l);
-}
-
-#SummaryContainer{
-    flex-direction: row; 
-    flex-grow: 0;
-}
-
-#SummaryLeftSide{
-    -unity-text-align: middle-right; 
-    width: 50%; 
-    -unity-paragraph-spacing: 30px;
-}
-
-#SummaryRightSide{
-    width: 50%; 
-    -unity-paragraph-spacing: 30px; 
-    -unity-text-align: middle-left;
-}
-
-#CutoutDepthGraphContainer{
-    width: 50%;
-}
-
-#CutoutVelocityGraphContainer{
-    display: none; 
-    width: 50%;
-}
-
-#CutoutVelocityGraph{
     flex-grow: 1;
-    margin: 10px;
-    -unity-background-scale-mode: scale-to-fit;
-    display: none;
-}
-
-#graphScrollView{
-    height: 100%; 
-    width: 100%;
+    flex-direction: column;
 }
 
 .statistics-subview-surgery-details-information-box {
     align-items: center;
-    padding: 6px;
+    padding: var(--space-xs);
 }
 
 .statistics-subview-surgery-details-information-box > Label {
-    font-size: 26px;
+    font-size: var(--font-size-l);
     -unity-font-style: bold;
 }
 
@@ -277,12 +91,12 @@
 }
 
 #PieChartContainer {
-    margin-top: 10px;
+    margin-top: var(--space-xs);
     flex-direction: row;
     justify-content: space-between; 
     align-items: flex-start; 
     display: flex;
-    border-width: 0;
+    border-width: var(--border-width-none);
     padding-bottom: var(--space-l);
 }
 
@@ -314,14 +128,14 @@
 .trend-outcome__chart-wrapper > .chart {
     height: 380px;
     min-height: 380px;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-l);
 }
 
 .trend-outcome__chart-note {
-    margin-top: 10px;
+    margin-top: var(--space-s);
     width: 260px;
     max-width: 260px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--color-white-rgb);
     white-space: normal;
     margin-bottom: var(--space-l);
@@ -336,7 +150,7 @@
 }
 
 .statistics-subview-surgery-details-failure-reason {
-    font-size: 24px;
+    font-size: var(--font-size-m);
     white-space: normal;
 }
 
@@ -344,19 +158,16 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-l);
     max-height: 60px;
 }
 
-
-
-.surgeryLabelContainer
-{
+.surgeryLabelContainer {
     justify-content: center;
     flex-grow: 1;  
 }
 
-#SurgerySelectorRow > .action { /* children of the SurgerySelectorRow with class action */
+#SurgerySelectorRow > .action {
     max-width: 320px;
     min-width: 320px;
     min-height: 50px;
@@ -364,10 +175,10 @@
     margin-left: auto;
 }
 
-.surgeryTrendRow{
+.surgeryTrendRow {
     align-items: flex-end;
     margin-top: var(--space-l);
-    margin-bottom: 20px;
+    margin-bottom: var(--space-l);
     max-height: 60px;
     margin-left: 700px;
 }
@@ -381,26 +192,25 @@
     max-width: 320px;
 }
 
-/*#StatisticsContentRoot,*/
 #MainMenuStatisticsOverviewSubView {
     max-height: 670px;
 }
 
 .DepthInfo {
-    padding-left: 57px;
+    padding-left: var(--space-3xl);
 }
 
 .LLETZInfo {
-    padding-left: 20px;
+    padding-left: var(--space-m);
 }
 
 .DeviationInfo {
-    padding-left: 5px;
+    padding-left: var(--space-2xs);
 }
 
 .unity-multi-column-list-view__header-cell {
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-left: var(--space-2xs);
+    padding-right: var(--space-2xs);
     min-width: 0;
 }
 
@@ -409,34 +219,15 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    padding: 5px 10px;
+    padding: var(--space-2xs) var(--space-s);
     background-color: black;
-    border-right-width: 0;
-}
-
-#DateLabel .sort-icon {
-    margin-left: 0;
-}
-
-#OverviewListView .unity-multi-column-header__column .sort-icon {
-    margin: 0;
-    flex: 0 0 auto;
-}
-
-.unity-multi-column-list-view__header-cell-text {
-    font-size: 11px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
-    -unity-text-align: middle-left;
-    flex: 1 1 auto;
+    border-right-width: var(--border-width-none);
 }
 
 .table-entry {
     flex-grow: 1;
     -unity-text-align: middle-center;
     min-width: 60px;
-    padding: 5px 10px;
+    padding: var(--space-2xs) var(--space-xs);
     white-space: normal;
 }

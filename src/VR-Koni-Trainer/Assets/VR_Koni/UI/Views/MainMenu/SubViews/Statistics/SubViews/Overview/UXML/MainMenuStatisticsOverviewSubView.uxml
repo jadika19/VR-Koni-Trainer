@@ -7,9 +7,9 @@
         <ui:DropdownField name="PatientDropdownSelector" class="action"/>
         <ui:DropdownField name="SurgeryDropdownSelector" class="action"/>
     </ui:VisualElement>
-    <ui:VisualElement name="OverviewContent" style="flex-grow: 1; flex-direction: column;">
+    <ui:VisualElement name="OverviewContent">
         <ui:VisualElement name="table-footer-container"/>
-        <ui:MultiColumnListView name="OverviewListView" selection-type="Single" show-border="true" sorting-enabled="true" fixed-item-height="60" allow-remove="false" virtualization-method="FixedHeight" horizontal-scrolling="false" class="overview-list-view" style="flex-shrink: 1; flex-grow: 1; align-items: stretch; justify-content: flex-start; height: auto; width: 100%;">
+        <ui:MultiColumnListView name="OverviewListView" selection-type="Single" show-border="true" sorting-enabled="true" fixed-item-height="60" allow-remove="false" virtualization-method="FixedHeight" horizontal-scrolling="false" class="overview-list-view">
             <ui:Columns stretch-mode="GrowAndFill">
                 <ui:Column name="date" title="Datum" sortable="true" stretchable="true" width="auto"/>
                 <ui:Column name="time" title="Time" sortable="false" stretchable="true" width="auto"/>
