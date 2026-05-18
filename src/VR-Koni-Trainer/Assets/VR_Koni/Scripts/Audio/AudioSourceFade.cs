@@ -9,6 +9,7 @@ namespace VR_Koni.Audio
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private float maxVolume;
 
+
         public float FadeTime;
 
         private int fadeMode;
@@ -38,6 +39,12 @@ namespace VR_Koni.Audio
                 fadeMode = 0;
                 currentFade = Mathf.Clamp01(currentFade);
             }
+        }
+        public void SetPreviewVolume(float volume)
+        {
+            maxVolume = Mathf.Clamp01(volume);
+            if (fadeMode != 0 || audioSource.isPlaying)
+                audioSource.volume = currentFade * maxVolume;
         }
 
         [Button]

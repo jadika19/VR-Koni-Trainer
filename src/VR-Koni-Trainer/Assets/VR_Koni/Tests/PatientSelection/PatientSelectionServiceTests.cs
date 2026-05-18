@@ -16,12 +16,11 @@ namespace VR_Koni.Tests.PatientSelection
         public int               Age               { get; set; }
         public bool              ChildWish         { get; set; }
         public int               CancerDiagnosis   { get; set; }
-        public string            MedicalHistory    { get; set; } = "";
-        public string            CurrentMedication { get; set; } = "";
-        public Texture2D         CervixUIScreenshot { get; set; }
-        public Texture2D         CervixCancerTexture { get; set; }
-        public PatientDifficulty Difficulty        { get; set; }
-        public Vector2Int        IdealCuttingDepth { get; set; }
+        public string            Anamnese          { get; set; } = "";
+        public string            Findings          { get; set; } = "";
+        public Texture2D  CervixUIScreenshot  { get; set; }
+        public Texture2D  CervixCancerTexture { get; set; }
+        public Vector2Int IdealCuttingDepth   { get; set; }
         public float             MaxDepthMm        { get; set; }
         public DateTime          GetBirthDate()    => DateTime.MinValue;
     }

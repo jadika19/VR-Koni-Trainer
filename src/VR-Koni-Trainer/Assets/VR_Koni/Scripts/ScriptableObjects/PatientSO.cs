@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
-using UnityEngine.Serialization;
 using VR_Koni.Core;
 
 namespace VR_Koni.ScriptableObjects
@@ -35,12 +34,10 @@ namespace VR_Koni.ScriptableObjects
 
 
         [Tooltip("Key in the Patients localization table.")]
-        [FormerlySerializedAs("MedicalHistory")]
-        [SerializeField] private string medicalHistoryKey;
+        [SerializeField] private string anamneseKey;
 
         [Tooltip("Key in the Patients localization table.")]
-        [FormerlySerializedAs("CurrentMedication")]
-        [SerializeField] private string currentMedicationKey;
+        [SerializeField] private string findingsKey;
         
 
         [Header("Textures")]
@@ -49,11 +46,6 @@ namespace VR_Koni.ScriptableObjects
 
         [Tooltip("Cancer Texture used for the KONI Shader.")]
         public Texture2D CervixCancerTexture;
-
-        
-        [Header("Patient Difficulty Level")]
-        [Tooltip("Patient difficulty level")]
-        public PatientDifficulty Difficulty = PatientDifficulty.Easy;
 
 
         [Header("Cutting Depth Settings (in mm)")]
@@ -89,12 +81,11 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.Age                => Age;
         bool              IPatientData.ChildWish          => ChildWish;
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
-        string            IPatientData.MedicalHistory     => string.IsNullOrEmpty(medicalHistoryKey)    ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", medicalHistoryKey);
-        string            IPatientData.CurrentMedication  => string.IsNullOrEmpty(currentMedicationKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", currentMedicationKey);
-        Texture2D         IPatientData.CervixUIScreenshot => CervixUIScreenshot;
-        Texture2D         IPatientData.CervixCancerTexture => CervixCancerTexture;
-        PatientDifficulty IPatientData.Difficulty         => Difficulty;
-        Vector2Int        IPatientData.IdealCuttingDepth  => IdealCuttingDepth;
+        string            IPatientData.Anamnese           => string.IsNullOrEmpty(anamneseKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", anamneseKey);
+        string            IPatientData.Findings           => string.IsNullOrEmpty(findingsKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", findingsKey);
+        Texture2D  IPatientData.CervixUIScreenshot  => CervixUIScreenshot;
+        Texture2D  IPatientData.CervixCancerTexture => CervixCancerTexture;
+        Vector2Int IPatientData.IdealCuttingDepth   => IdealCuttingDepth;
         float             IPatientData.MaxDepthMm         => MaxDepthMm;
     }
 }

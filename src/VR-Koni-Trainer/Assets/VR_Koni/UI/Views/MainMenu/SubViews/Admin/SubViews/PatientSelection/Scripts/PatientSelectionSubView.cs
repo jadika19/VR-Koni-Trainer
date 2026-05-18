@@ -1,37 +1,40 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
+using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
     public class PatientSelectionSubView : IPatientSelectionView
     {
-        private VisualElement root;
-        private int selectedPatientId;
-
-        public event Action<int> OnPatientSelected;
+        public event Action<int> OnPatientPreviewed;
+        public event Action<int> OnSetActivePatientRequested;
         public event Action<int, int, int> OnCutDepthSaveRequested;
 
-        public ScrollView    PatientList              { get; private set; }
-        public ScrollView    PatientDescriptionScroll { get; private set; }
-        public Label         PatientNameLabel         { get; private set; }
-        public Label         PatientAgeLabel          { get; private set; }
-        public Label         PatientChildWishLabel    { get; private set; }
-        public Label         PatientDiagnosisLabel    { get; private set; }
-        public Image         PatientImage             { get; private set; }
-        public IntegerField  MinDepthField            { get; private set; }
-        public IntegerField  MaxDepthField            { get; private set; }
-        public Button        SaveCutDepthButton       { get; private set; }
-        public Label         DifficultyLabel          { get; private set; }
+        public ScrollView   PatientDescriptionScroll { get; private set; }
+        public Label        PatientNameLabel         { get; private set; }
+        public Label        PatientAgeLabel          { get; private set; }
+        public Label        PatientChildWishLabel    { get; private set; }
+        public Label        PatientDiagnosisLabel    { get; private set; }
+        public Image        PatientImage             { get; private set; }
+        public IntegerField MinDepthField            { get; private set; }
+        public IntegerField MaxDepthField            { get; private set; }
+        public Button       SaveCutDepthButton       { get; private set; }
 
-        public void SetupVisualElements(VisualElement rootElement)
+        private DropdownField      patientDropdown;
+        private Button             setActiveButton;
+        private VisualElement      activePatientChip;
+        private Label              saveConfirmLabel;
+        private List<IPatientData> patients = new List<IPatientData>();
+        private int                activePatientId;
+        private int                previewedPatientId;
+
+        public void SetupVisualElements(VisualElement root)
         {
-            root = rootElement;
-
-            PatientList              = root.Q<ScrollView>("PatientList");
             PatientDescriptionScroll = root.Q<ScrollView>("PatientDescriptionScroll");
             PatientNameLabel         = root.Q<Label>("PatientName");
             PatientAgeLabel          = root.Q<Label>("PatientAge");
@@ -41,29 +44,52 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             MinDepthField            = root.Q<IntegerField>("MinDepthField");
             MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
             SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
-            DifficultyLabel          = root.Q<Label>("Difficulty");
+            patientDropdown   = root.Q<DropdownField>("PatientDropdown");
+            setActiveButton   = root.Q<Button>("SetActivePatientButton");
+            activePatientChip = root.Q<VisualElement>("ActivePatientChip");
+            saveConfirmLabel  = root.Q<Label>("SaveConfirmationLabel");
 
-            if (PatientList != null)
-                PatientList.style.flexDirection = FlexDirection.Column;
+            activePatientChip.pickingMode      = PickingMode.Ignore;
+            activePatientChip.style.display    = DisplayStyle.None;
+            saveConfirmLabel.style.visibility  = Visibility.Hidden;
 
-            if (SaveCutDepthButton != null)
-                SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
+            SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
+            setActiveButton.clicked    += OnSetActiveClicked;
+
+            patientDropdown.RegisterValueChangedCallback(_ =>
+            {
+                int idx = patientDropdown.index;
+                if (idx < 0 || idx >= patients.Count) return;
+                previewedPatientId = patients[idx].ID;
+                RefreshButtonState();
+                OnPatientPreviewed?.Invoke(previewedPatientId);
+            });
         }
 
-        public void LoadPatients(IReadOnlyList<IPatientData> patients, IPatientData currentSelection)
+        public void LoadPatients(IReadOnlyList<IPatientData> allPatients, IPatientData activePatient)
         {
-            PatientList.Clear();
+            patients       = new List<IPatientData>(allPatients ?? Array.Empty<IPatientData>());
+            activePatientId = activePatient?.ID ?? 0;
 
-            foreach (IPatientData patient in patients ?? Array.Empty<IPatientData>())
+            patientDropdown.choices = BuildChoices();
+
+            if (activePatient != null)
             {
-                PatientCard card = new();
-                card.Bind(patient);
-                card.RegisterCallback<ClickEvent>(_ => OnPatientSelected?.Invoke(patient.ID));
-                PatientList.Add(card);
+                int idx = patients.FindIndex(p => p.ID == activePatient.ID);
+                patientDropdown.SetValueWithoutNotify(patientDropdown.choices.ElementAtOrDefault(idx) ?? "");
+                previewedPatientId = activePatient.ID;
             }
+            RefreshButtonState();
+        }
 
-            if (currentSelection != null)
-                SetSelectedPatientId(currentSelection.ID);
+        public void SetActivePatient(IPatientData patient)
+        {
+            activePatientId  = patient.ID;
+            int currentIdx   = patientDropdown.index;
+            patientDropdown.choices = BuildChoices();
+            if (currentIdx >= 0 && currentIdx < patientDropdown.choices.Count)
+                patientDropdown.SetValueWithoutNotify(patientDropdown.choices[currentIdx]);
+            RefreshButtonState();
         }
 
         public void ShowDetails(
@@ -71,8 +97,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             string formattedAge,
             string formattedChildWish,
             string formattedDiagnosis,
-            string medHistoryTitle,
-            string medicationTitle,
+            string anamneseTitle,
+            string findingsTitle,
             int minDepth,
             int maxDepth)
         {
@@ -81,44 +107,51 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientChildWishLabel.text = formattedChildWish;
             PatientDiagnosisLabel.text = formattedDiagnosis;
 
-            PatientDescriptionScroll.Clear();
-            AddDescriptionBlock(medHistoryTitle, patient.MedicalHistory);
-            AddDescriptionBlock(medicationTitle, patient.CurrentMedication);
+            PatientChildWishLabel.EnableInClassList("positive", patient.ChildWish);
+            PatientChildWishLabel.EnableInClassList("negative", !patient.ChildWish);
 
-            Texture2D tex = patient.CervixUIScreenshot
-                         ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
+            PatientDescriptionScroll.Clear();
+            AddDescriptionBlock(anamneseTitle, patient.Anamnese);
+            AddDescriptionBlock(findingsTitle, patient.Findings);
+
+            Texture2D tex = patient.CervixUIScreenshot ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;
 
             MinDepthField.value = minDepth;
             MaxDepthField.value = maxDepth;
-
-            DifficultyLabel.ClearClassList();
-            DifficultyLabel.AddToClassList("difficulty-label");
-            DifficultyLabel.AddToClassList(patient.Difficulty switch
-            {
-                PatientDifficulty.Easy      => "difficulty-easy",
-                PatientDifficulty.Medium    => "difficulty-medium",
-                PatientDifficulty.Difficult => "difficulty-high",
-                _                           => "difficulty-easy"
-            });
-        }
-
-        public void SetSelectedPatientId(int patientId)
-        {
-            selectedPatientId = patientId;
-
-            foreach (PatientCard card in PatientList.Query<PatientCard>().ToList())
-            {
-                card.EnableInClassList("selected", card.PatientId == patientId);
-            }
         }
 
         public void ResetViewSelections() { }
 
+        private void RefreshButtonState()
+        {
+            bool isActive = activePatientId > 0 && previewedPatientId == activePatientId;
+            setActiveButton.style.display   = isActive ? DisplayStyle.None : DisplayStyle.Flex;
+            activePatientChip.style.display = isActive ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         private void OnSaveCutDepthClicked()
         {
-            if (selectedPatientId <= 0) return;
-            OnCutDepthSaveRequested?.Invoke(selectedPatientId, MinDepthField.value, MaxDepthField.value);
+            if (previewedPatientId <= 0) return;
+            OnCutDepthSaveRequested?.Invoke(previewedPatientId, MinDepthField.value, MaxDepthField.value);
+            ShowSaveConfirmation();
+        }
+
+        private void ShowSaveConfirmation()
+        {
+            SaveCutDepthButton.style.display  = DisplayStyle.None;
+            saveConfirmLabel.style.visibility = Visibility.Visible;
+            saveConfirmLabel.schedule.Execute(() =>
+            {
+                saveConfirmLabel.style.visibility = Visibility.Hidden;
+                SaveCutDepthButton.style.display  = DisplayStyle.Flex;
+            }).StartingIn(2000);
+        }
+
+        private void OnSetActiveClicked()
+        {
+            if (previewedPatientId <= 0) return;
+            OnSetActivePatientRequested?.Invoke(previewedPatientId);
         }
 
         private void AddDescriptionBlock(string title, string content)
@@ -134,8 +167,50 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
             block.Add(titleLabel);
             block.Add(contentLabel);
-
             PatientDescriptionScroll.Add(block);
         }
+
+        private void AddLastDescriptionBlock(string title, string content)
+        {
+            VisualElement block = new VisualElement();
+            block.AddToClassList("description-block");
+
+            Label titleLabel = new Label(title);
+            titleLabel.AddToClassList("description-title");
+
+            Label contentLabel = new Label(content);
+            contentLabel.AddToClassList("description-text");
+
+            var lletzLabel = new Label("LLETZ-Score");
+            lletzLabel.AddToClassList("lletz-score-label");
+
+            var infoHover = new InfoHover { Table = "Statistics", TableEntry = "Graph.LLETZScore.Explanation" };
+            infoHover.AddToClassList("patient-lletz-info");
+
+            VisualElement lletzRow = new VisualElement();
+            lletzRow.AddToClassList("lletz-score-row");
+            lletzRow.Add(lletzLabel);
+            lletzRow.Add(infoHover);
+
+            VisualElement contentRow = new VisualElement();
+            contentRow.AddToClassList("description-content-row");
+            contentRow.Add(contentLabel);
+            contentRow.Add(lletzRow);
+
+            // Nach dem Anhängen HierarchyDepth setzen damit infoBox über der ScrollView liegt
+            infoHover.schedule.Execute(() => infoHover.HierarchyDepth = 6).ExecuteLater(0);
+
+            block.Add(titleLabel);
+            block.Add(contentRow);
+            PatientDescriptionScroll.Add(block);
+        }
+
+        private List<string> BuildChoices() =>
+            patients.Select(p => p.ID == activePatientId
+                ? $"● {p.Name}  {FormatDiagnosis(p)}"
+                : $"{p.Name}  {FormatDiagnosis(p)}")
+            .ToList();
+
+        private static string FormatDiagnosis(IPatientData p) => $"CIN {p.CancerDiagnosis}";
     }
 }

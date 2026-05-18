@@ -18,7 +18,6 @@ namespace VR_Koni.Core
     /// </remarks>
     public static class ProjectConstants
     {
-        public static readonly TableReference UiToolKitLocalizationTableName = "UIToolkitStringTableCollection";
         public static readonly TableReference StringTableCommon    = "Common";
         public static readonly TableReference StringTableExport    = "Export";
         public static readonly TableReference StringTableAuth      = "Auth";

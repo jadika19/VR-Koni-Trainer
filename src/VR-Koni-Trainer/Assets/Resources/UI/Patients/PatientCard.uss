@@ -58,7 +58,7 @@
     width: 10px;
     height: 10px;
     border-radius: var(--radius-m);
-    margin-left: var(--space-s); 
+    margin-left: var(--space-s);
     margin-right: var(--space-s);
     flex-shrink: 0;
 }
