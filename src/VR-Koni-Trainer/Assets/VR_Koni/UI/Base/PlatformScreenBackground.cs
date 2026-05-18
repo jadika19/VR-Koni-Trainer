@@ -40,10 +40,10 @@ namespace VR_Koni.UI.Base
         {
             return platform switch
             {
-                PlatformContext.Tablet => new Color32(0x2B, 0x2B, 0x2B, 0xFF),
-                PlatformContext.PcWithVr => new Color32(0x1F, 0x6B, 0x3A, 0xFF),
-                PlatformContext.QuestVr => new Color32(0x1F, 0x4E, 0x8C, 0xFF),
-                _ => new Color32(0x2B, 0x2B, 0x2B, 0xFF)
+                PlatformContext.Tablet => new Color32(0x2B, 0x2B, 0x2B, 0xFF), // dark gray
+                PlatformContext.PcWithVr => new Color32(0x1F, 0x6B, 0x3A, 0xFF), // deep green
+                PlatformContext.QuestVr => new Color32(0x1F, 0x4E, 0x8C, 0xFF), // deep blue
+                _ => new Color32(0x2B, 0x2B, 0x2B, 0xFF) // dark gray
             };
         }
     }
