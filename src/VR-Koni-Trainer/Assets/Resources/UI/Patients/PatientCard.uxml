@@ -9,8 +9,7 @@
                 <ui:Label name="PatientName" class="patient-card-name"/>
                 <ui:Label name="PatientDiagnosis" class="patient-card-diagnosis"/>
             </ui:VisualElement>
-
-            <ui:VisualElement name="DifficultyDot" class="difficulty-dot"/>
+            
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

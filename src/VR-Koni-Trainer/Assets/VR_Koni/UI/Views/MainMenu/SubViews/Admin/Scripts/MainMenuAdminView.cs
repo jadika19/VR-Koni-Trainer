@@ -145,7 +145,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             availableProviders.Clear();
 
-            string savedUrl = exportPresenter?.GetSavedNextcloudUrl();
+            string savedUrl = sessionService.CurrentUser?.Preferences?.NextcloudUrl ?? "";
 
             NextcloudPublicShareProvider nextcloudProvider = new(
                 initialUrl: savedUrl,

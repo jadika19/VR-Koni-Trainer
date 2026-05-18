@@ -1,0 +1,117 @@
+using System;
+using UnityEngine.Localization.Tables;
+using UnityEngine.UIElements;
+using VR_Koni.Features.Export.Data;
+using VR_Koni.UI.Common.Scripts.Components.Dialog;
+using VR_Koni.UI.Components.Dialog;
+
+namespace VR_Koni.Features.Export
+{
+    public class ExportDialogController
+    {
+        private VisualElement dialogLayer;
+        private Dialog currentDialog;
+        private ProgressContent currentProgressContent;
+
+        public void Attach(VisualElement dialogLayer)
+        {
+            this.dialogLayer = dialogLayer;
+        }
+
+        public void ShowExportConfirmation(Action onConfirm, Action onCancel)
+        {
+            ShowDialog(ExportDialogFactory.CreateExportConfirmation(onConfirm, onCancel));
+        }
+
+        public void ShowUploadConfirmation(Action onConfirm, Action onCancel)
+        {
+            ShowDialog(ExportDialogFactory.CreateUploadConfirmation(onConfirm, onCancel));
+        }
+
+        public void ShowProgress(Action onCancel)
+        {
+            ProgressContent progressContent = new ProgressContent();
+            ShowDialog(ExportDialogFactory.CreateProgressDialog(progressContent, onCancel));
+            currentProgressContent = progressContent;
+        }
+
+        public void UpdateProgress(ExportProgress progress)
+        {
+            if (currentProgressContent == null)
+                return;
+
+            string statusText = ResolveStatusMessage(progress.StatusMessageKey);
+            currentProgressContent.UpdateProgress(progress.Percent, statusText);
+        }
+
+        public void ShowExportResult(ExportResult result, Action onDismiss)
+        {
+            if (result.Success)
+            {
+                ShowDialog(ExportDialogFactory.CreateExportSuccess(onDismiss));
+                return;
+            }
+
+            if (result.IsCancelled)
+            {
+                ShowDialog(ExportDialogFactory.CreateExportCancelled(onDismiss));
+                return;
+            }
+
+            ShowDialog(ExportDialogFactory.CreateExportFailed(result.ErrorMessage, onDismiss));
+        }
+
+        public void ShowUploadResult(ExportResult result, Action onDismiss)
+        {
+            if (result.Success)
+            {
+                ShowDialog(ExportDialogFactory.CreateUploadSuccess(onDismiss));
+                return;
+            }
+
+            if (result.IsCancelled)
+            {
+                ShowDialog(ExportDialogFactory.CreateUploadCancelled(onDismiss));
+                return;
+            }
+
+            ShowDialog(ExportDialogFactory.CreateUploadFailed(result.ErrorMessage, onDismiss));
+        }
+
+        public void Dismiss()
+        {
+            currentDialog?.RemoveFromHierarchy();
+            currentDialog = null;
+            currentProgressContent = null;
+        }
+
+        private void ShowDialog(Dialog dialog)
+        {
+            Dismiss();
+            currentDialog = dialog;
+            dialogLayer?.Add(currentDialog);
+        }
+
+        /// <summary>
+        /// Resolves a string table key from the "Export" table to localized text.
+        /// Falls back to the key itself if resolution fails.
+        /// </summary>
+        private static string ResolveStatusMessage(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return string.Empty;
+
+            try
+            {
+                StringTable table = UnityEngine.Localization.Settings.LocalizationSettings
+                    .StringDatabase?.GetTable("Export");
+                StringTableEntry entry = table?.GetEntry(key);
+                return entry?.GetLocalizedString() ?? key;
+            }
+            catch
+            {
+                return key;
+            }
+        }
+    }
+}

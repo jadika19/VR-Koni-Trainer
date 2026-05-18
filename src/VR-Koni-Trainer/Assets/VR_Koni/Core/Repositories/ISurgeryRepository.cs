@@ -19,6 +19,9 @@ namespace VR_Koni.Core.Repositories
         /// <summary>Saves a new surgery to the database.</summary>
         void Insert(Surgery surgery);
 
+        /// <summary>Updates an existing surgery identified by <see cref="Surgery.Id"/>.</summary>
+        void Update(Surgery surgery);
+
         /// <summary>Deletes the surgery with the given ID.</summary>
         void Delete(int id);
 

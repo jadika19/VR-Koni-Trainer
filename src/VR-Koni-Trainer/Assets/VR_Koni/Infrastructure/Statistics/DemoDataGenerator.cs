@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
-namespace VR_Koni.Graph
+namespace VR_Koni.Infrastructure.Statistics
 {
     /// <summary>
     /// Shapes for which the demo data points are to be generated
@@ -107,17 +107,11 @@ namespace VR_Koni.Graph
         private static T GenerateDataPoint<T>(float t, float depth)
         {
             if (typeof(T) == typeof(Tuple<float, float>))
-            {
                 return (T)(object)new Tuple<float, float>(t, depth);
-            }
             else if (typeof(T) == typeof(Vector2))
-            {
                 return (T)(object)new Vector2(t, depth);
-            }
             else
-            {
                 throw new InvalidOperationException("Unsupported type");
-            }
         }
     }
 }

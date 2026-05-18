@@ -1,51 +1,17 @@
-/*.button-blue {
-    background-color: var(--color-blue-rgb);
-    color: white;
-    border-radius: var(--radius-l);
-    margin-right: 10px;
-}*/
-
 .export-info {
     flex-grow: 1;
     justify-content: center;
 }
 
-/*.export-title {
-    font-size: var(--font-size-l);
-    margin-left: 0;
-}*/
-
-/*.export-subtitle {
-    font-size: var(--font-size-m);
-    margin-top: 10px;
-}*/
-
-/*.row1 {
-    height: 98px;
-}*/
-
-.upload-info {
+upload-info {
     flex-grow: 1;
     justify-content: center;
 }
 
-/*.upload-title {
-    font-size: var(--font-size-l);
-    margin-top: 20px;
-}*/
-/*
-.upload-subtitle {
-    font-size: var(--font-size-m);
-    margin-top: 10px;
-}*/
-
-/*.row2 {
-    height: 120px;
-}*/
 
 .dropdown {
     margin-left: 200px;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-m);
     width: 30%;
     height: 40px;
 }

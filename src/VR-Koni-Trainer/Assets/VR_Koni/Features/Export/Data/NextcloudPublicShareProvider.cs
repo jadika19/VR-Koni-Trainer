@@ -3,6 +3,7 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -210,7 +211,7 @@ namespace VR_Koni.Features.Export.Data
             validationLabel.style.display = DisplayStyle.Flex;
         }
         
-        public async Task<UploadResult> UploadAsync(string zipFilePath, IProgress<float> progress)
+        public async Task<UploadResult> UploadAsync(string zipFilePath, IProgress<float> progress, CancellationToken ct = default)
         {
             if (!IsReady)
                 return UploadResult.Failed(GetLocalizedString(errorProviderNotReadyLocalized));
@@ -218,6 +219,7 @@ namespace VR_Koni.Features.Export.Data
             if (!File.Exists(zipFilePath))
                 return UploadResult.Failed(GetLocalizedString(errorFileNotFoundLocalized));
 
+            ct.ThrowIfCancellationRequested();
             string shareUrl = urlField.value.Trim();
             
             try
@@ -230,6 +232,7 @@ namespace VR_Koni.Features.Export.Data
 
                 using HttpClient httpClient = new();
                 httpClient.Timeout = TimeSpan.FromMinutes(10); // Long timeout for large files
+                httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("VR-Koni-Trainer/1.0");
                     
                 // Set up Basic Authentication (username: share token, password: empty)
                 string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{shareToken}:"));
@@ -238,23 +241,21 @@ namespace VR_Koni.Features.Export.Data
                 // Add required header
                 httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
                     
-                // Construct WebDAV URL
-                // Format: https://cloud.h-da.de/public.php/dav/files/rtfxeoQ35zLRc9y/filename.zip
                 string baseUrl = GetBaseUrl(shareUrl);
                 string fileName = Path.GetFileName(zipFilePath);
-                string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{fileName}";
+                string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{Uri.EscapeDataString(fileName)}";
                     
                 Debug.Log($"Uploading to: {uploadUrl}");
                     
                 // Read file
-                byte[] fileData = await File.ReadAllBytesAsync(zipFilePath);
+                byte[] fileData = await File.ReadAllBytesAsync(zipFilePath, ct);
                     
                 // Create content with progress tracking
                 using ProgressableStreamContent content = new(fileData, progress);
                 content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
                         
                 // Upload using PUT request
-                HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content);
+                HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content, ct);
                         
                 progress?.Report(1.0f);
                         
@@ -266,8 +267,13 @@ namespace VR_Koni.Features.Export.Data
 
                 string errorMessage = await response.Content.ReadAsStringAsync();
                 string failedMessage = GetLocalizedString(uploadFailedLocalized);
-                Debug.LogError($"Upload failed with status {response.StatusCode}: {errorMessage}");
-                return UploadResult.Failed($"{failedMessage} ({response.StatusCode}): {errorMessage}");
+                Debug.LogWarning(
+                    $"Upload failed with status {(int)response.StatusCode} {response.ReasonPhrase}. Response body length: {errorMessage.Length}");
+                return UploadResult.Failed($"{failedMessage} ({(int)response.StatusCode} {response.ReasonPhrase})");
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch (Exception ex)
             {
@@ -339,6 +345,7 @@ namespace VR_Koni.Features.Export.Data
     {
         private readonly byte[] content;
         private readonly IProgress<float> progress;
+        private const float PROGRESS_REPORT_STEP = 0.05f;
         private const int BUFFER_SIZE = 8192;
         
         public ProgressableStreamContent(byte[] content, IProgress<float> progress)
@@ -353,14 +360,20 @@ namespace VR_Koni.Features.Export.Data
             byte[] buffer = new byte[BUFFER_SIZE];
             long totalBytes = content.Length;
             long bytesUploaded = 0;
+            float lastReportedProgress = 0f;
             int bytesRead;
                 
             while ((bytesRead = await memoryStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
             {
                 await stream.WriteAsync(buffer, 0, bytesRead);
                 bytesUploaded += bytesRead;
-                    
-                progress?.Report((float)bytesUploaded / totalBytes);
+
+                float currentProgress = (float)bytesUploaded / totalBytes;
+                if (currentProgress - lastReportedProgress < PROGRESS_REPORT_STEP && currentProgress < 1f)
+                    continue;
+
+                lastReportedProgress = currentProgress;
+                progress?.Report(currentProgress);
             }
         }
         
