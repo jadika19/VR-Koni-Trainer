@@ -50,11 +50,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts
 
         public void SubscribeToEvents()
         {   
+            koniInfoSubView.SubscribeToEvents();
             externLicenseSubView.SubscribeToEvents();
         }
 
         public void UnsubscribeFromEvents()
         {
+            koniInfoSubView.UnsubscribeFromEvents();
             externLicenseSubView.UnsubscribeFromEvents();
         }
         
