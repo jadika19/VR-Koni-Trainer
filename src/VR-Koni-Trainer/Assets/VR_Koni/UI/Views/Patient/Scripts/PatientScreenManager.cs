@@ -19,21 +19,22 @@ namespace VR_Koni.UI.Views.Patient.Scripts
         private Label parameterTitle;
         private Label minDepth;
         private Label maxDepth;
-        private Label patientDescriptionTitle;
-        private Label patientDescriptionText;
-        private Label medicationDescriptionTitle;
-        private Label medicationDescriptionText;
+
+        private Label preexistingCondition;
+
 
         private LocalizedString ageLocalized;
         private LocalizedString childWishLocalized;
         private LocalizedString yesLocalized;
         private LocalizedString noLocalized;
-        private LocalizedString medicalHistoryLocalized;
-        private LocalizedString medicationLocalized;
         private LocalizedString minCutLocalized;
+        private LocalizedString parameterTitleLocalized;
         private LocalizedString maxCutLocalized;
         private LocalizedString diagnosisLocalized;
+        private LocalizedString preexistingConditionLocalized;
         private PatientScreenPresenter patientPresenter;
+
+
 
         [Inject]
         public void Construct(PatientScreenPresenter patientPresenter)
@@ -52,10 +53,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             parameterTitle = rootElement.Q<Label>("parameter-title");
             minDepth = rootElement.Q<Label>("MinDepth");
             maxDepth = rootElement.Q<Label>("MaxDepth");
-            patientDescriptionTitle = rootElement.Q<Label>("patient-description-title");
-            patientDescriptionText = rootElement.Q<Label>("patient-description-text");
-            medicationDescriptionTitle = rootElement.Q<Label>("medication-description-title");
-            medicationDescriptionText = rootElement.Q<Label>("medication-description-text");
+            preexistingCondition = rootElement.Q<Label>("PreExistingCondition");//UXMl
         }
 
         private void InitializeLocalization()
@@ -82,16 +80,6 @@ namespace VR_Koni.UI.Views.Patient.Scripts
                 TableReference = table,
                 TableEntryReference = "Admin.PatientSelection.No.Value"
             };
-            medicalHistoryLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "Admin.PatientSelection.MedicalHistory.Title"
-            };
-            medicationLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "Admin.PatientSelection.Medication.Title"
-            };
             minCutLocalized = new LocalizedString
             {
                 TableReference = table,
@@ -106,6 +94,16 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             {
                 TableReference = table,
                 TableEntryReference = "Admin.PatientSelection.Diagnosis.Label"
+            };
+            parameterTitleLocalized = new LocalizedString
+            {
+                TableReference = table,
+                TableEntryReference = "Admin.PatientSelection.CutParameters.Title"
+            };
+            preexistingConditionLocalized = new LocalizedString
+            {
+                TableReference = table,
+                TableEntryReference = "Admin.PatientSelection.Preexisitngcondition.Label"
             };
         }
 
@@ -131,17 +129,14 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             patientChildWish.text = $"{childWishLocalized.GetLocalizedString()}: " +
                                     $"{(patient.ChildWish ? yesLocalized.GetLocalizedString() : noLocalized.GetLocalizedString())}";
             patientDiagnosis.text = $"{diagnosisLocalized.GetLocalizedString()}: CIN {patient.CancerDiagnosis}";
-
+            preexistingCondition.text = $"{preexistingConditionLocalized.GetLocalizedString()}: {patient.PreexistingCondition}";
             //TODO localize String "Cut parameters"
-            parameterTitle.text = "Cut parameters";
+            parameterTitle.text = parameterTitleLocalized.GetLocalizedString();
 
-            minDepth.text = $"{minCutLocalized.GetLocalizedString()}: {minCutDepth} mm";
-            maxDepth.text = $"{maxCutLocalized.GetLocalizedString()}: {maxCutDepth} mm";
 
-            patientDescriptionTitle.text = $"{medicalHistoryLocalized.GetLocalizedString()}";
-            patientDescriptionText.text = $"{patient.Anamnese}";
-            medicationDescriptionTitle.text = $"{medicationLocalized.GetLocalizedString()}";
-            medicationDescriptionText.text = $"{patient.Findings}";
+            minDepth.text = $"{minCutLocalized.GetLocalizedString()} {minCutDepth} mm";
+            maxDepth.text = $"{maxCutLocalized.GetLocalizedString()} {maxCutDepth} mm";
+
         }
     }
 }

@@ -190,6 +190,46 @@ MonoBehaviour:
       Kinderwunsches geplant.\n\nHistologie: CIN III, R0"
     m_Metadata:
       m_Items: []
+  - m_Id: 24228614924828672
+    m_Localized: PAP IV ap,HPV pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24228775038189568
+    m_Localized: PAP IV ap,HPV pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24229391105949696
+    m_Localized: PAP IIID2, HPV pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24229515223793664
+    m_Localized: PAP IIID2, HPV pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24230570896556032
+    m_Localized: PAP IIID2, HPV neg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24230672973332480
+    m_Localized: PAP IV ap Cervix, HPV neg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24231756726960128
+    m_Localized: PAP IV ap Cervix, HPV neg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24231817359818752
+    m_Localized: PAP IV ap Cervix and cervical canal HPV pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24231947165138944
+    m_Localized: PAP IIIg,cervical canal, HPV pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24238790310526976
+    m_Localized: PAP IV ap Cervix and cervical canal HPV pos
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
