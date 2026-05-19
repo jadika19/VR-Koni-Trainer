@@ -170,7 +170,7 @@ namespace VR_Koni.QuickOutline.Scripts
             Destroy(outlineMaskMaterial);
             Destroy(outlineFillMaterial);
             
-            registeredMeshes.Clear();
+            registeredMeshes.Clear(); //TODO: Investigate Behaviour, if missing
         }
 
         private void Bake()
@@ -207,7 +207,7 @@ namespace VR_Koni.QuickOutline.Scripts
                 if (!registeredMeshes.Add(meshFilter.sharedMesh))
                     continue;
 
-                if (!meshFilter.sharedMesh.isReadable)
+                if (!meshFilter.sharedMesh.isReadable) //TODO: Investigate Behaviour, if missing
                     continue;
                 
                 // Retrieve or generate smooth normals
