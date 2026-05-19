@@ -1,11 +1,9 @@
-/* Root */
 .patient-selection-root {
     flex-direction: column;
     flex-grow: 1;
     min-height: 0;
 }
 
-/* HEADER */
 .patient-header-row {
     flex-direction: row;
     align-items: flex-start;
@@ -22,7 +20,6 @@
     margin-bottom: var(--space-s);
 }
 
-
 .patient-dropdown {
     min-width: 480px;
     min-height: var(--space-3xl);
@@ -33,7 +30,6 @@
     padding-left: var(--space-s);
     padding-right: var(--space-s);
 }
-
 
 .button-active-row {
     flex-direction: row;
@@ -72,7 +68,7 @@
     border-radius: 40%;
     background-color: var(--color-success);
     flex-shrink: 0;
-    margin-right: 2px;
+    margin-right: var(--space-2xs);
 }
 
 .active-chip-label {
@@ -81,14 +77,12 @@
     font-size: var(--font-size-xs);
 }
 
-/* CONTENT ROW */
 .patient-content-row {
     flex-direction: row;
     flex-grow: 1;
     min-height: 0;
 }
 
-/* LEFT: ~55% */
 .details-left {
     flex-grow: 11;
     flex-shrink: 1;
@@ -161,7 +155,6 @@
     font-size: var(--font-size-s);
 }
 
-/* RIGHT: ~45% */
 .details-right {
     flex-grow: 5;
     flex-shrink: 0;
@@ -180,14 +173,10 @@
     margin-bottom: var(--space-s);
 }
 
-/* Parameter-Block */
 .parameter-block {
     background-color: var(--color-surface);
     border-radius: var(--radius-m);
-    padding-top: var(--space-s);
-    padding-left: var(--space-s);
-    padding-right: var(--space-xs);
-    padding-bottom: var(--space-l);
+    padding: var(--space-s) var(--space-xs) var(--space-l) var(--space-s);
     overflow: visible;
 }
 
@@ -253,7 +242,6 @@
     min-height: var(--space-3xl);
 }
 
-/* save message */
 .save-confirm-label {
     color: var(--color-success);
     -unity-font-style: bold;

@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using System.Threading;
 using UnityEngine.UIElements;
 
 namespace VR_Koni.Features.Export.Data
@@ -29,8 +30,9 @@ namespace VR_Koni.Features.Export.Data
         /// </summary>
         /// <param name="zipFilePath">Path to the zip file to upload</param>
         /// <param name="progress">Progress callback (0.0 to 1.0)</param>
+        /// <param name="ct">Cancellation token for aborting an in-progress upload</param>
         /// <returns>True if upload succeeded, false otherwise</returns>
-        Task<UploadResult> UploadAsync(string zipFilePath, System.IProgress<float> progress);
+        Task<UploadResult> UploadAsync(string zipFilePath, System.IProgress<float> progress, CancellationToken ct = default);
         
         /// <summary>
         /// Clean up resources when provider is deselected

@@ -8,7 +8,7 @@ namespace VR_Koni.Features.Export
     /// <summary>
     /// Creates Dialog instances for the export/upload flow.
     /// 
-    /// All dialogs are created, shown, and removed by the ExportPresenter.
+    /// Dialog lifecycle is owned by ExportDialogController.
     /// The factory itself is stateless.
     /// </summary>
     public static class ExportDialogFactory
@@ -149,9 +149,6 @@ namespace VR_Koni.Features.Export
         /// <summary>
         /// Progress dialog with ProgressContent and a Cancel button.
         /// Used by both export and upload flows.
-        /// 
-        /// The caller owns the ProgressContent instance and updates it
-        /// via progressContent.UpdateProgress() as the operation runs.
         /// </summary>
         public static Dialog CreateProgressDialog(
             ProgressContent progressContent,

@@ -98,7 +98,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             string formattedChildWish,
             string formattedDiagnosis,
             string anamneseTitle,
-            string befundTitle,
+            string findingsTitle,
             int minDepth,
             int maxDepth)
         {
@@ -112,7 +112,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
             PatientDescriptionScroll.Clear();
             AddDescriptionBlock(anamneseTitle, patient.Anamnese);
-            AddDescriptionBlock(befundTitle, patient.Findings);
+            AddDescriptionBlock(findingsTitle, patient.Findings);
 
             Texture2D tex = patient.CervixUIScreenshot ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;

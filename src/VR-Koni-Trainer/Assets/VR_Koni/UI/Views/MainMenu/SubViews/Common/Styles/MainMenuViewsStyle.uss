@@ -4,21 +4,9 @@
 }
 
 .row-button {
-    margin: 15px 15px 15px 50px;
+    margin: var(--space-s) var(--space-s) var(--space-s) var(--space-3xl);
     width: 200px;
 }
-
-/*.row {
-    flex-direction: row;
-    align-items: flex-end;
-    margin-bottom: 20px;
-    height: 60px;
-}*/
-
-/*.title {
-    margin-left: 10px;
-    width: 175px;
-}*/
 
 .unity-button-group {
     flex-direction: row;
@@ -49,8 +37,8 @@
 #StatisticsDetailTimestampLabel {
     top: -59px;
     position: absolute;
-    padding: 9px;
-    border-radius: 14px;
+    padding: var(--space-xs);
+    border-radius: var(--radius-xl);
     left: 250px;
     -unity-font-style: bold;
 }
@@ -70,14 +58,6 @@
     height: auto;
 }
 
-.statistics-subview {
-/*    flex-grow: 1;*/
-}
-
-/*#ExportStatisticsRow {
-    height: 98px;
-}*/
-
 #HomeViewDescriptionText {
     white-space: normal;
 }
@@ -88,7 +68,7 @@
 }
 
 .label {
-    margin: 0;
+    margin: var(--space-none);
 }
 
 .action {
@@ -96,7 +76,7 @@
 }
 
 #VolumeSliderExplanationLabel {
-    margin: 0;
+    margin: var(--space-none);
 }
 
 #HandednessButtonGroup {
@@ -106,7 +86,7 @@
 }
 
 #HandednessButtonGroup > .button {
-    flex: 1; /* same width for buttons */
+    flex: 1;
 }
 
 .label-container {
@@ -114,11 +94,7 @@
     justify-content: center;
 }
 
-.surgeryLabelContainer{
+.surgeryLabelContainer {
     flex-grow: 1;
     justify-content: center;
-}
-
-.label {
-    margin: 0;
 }
