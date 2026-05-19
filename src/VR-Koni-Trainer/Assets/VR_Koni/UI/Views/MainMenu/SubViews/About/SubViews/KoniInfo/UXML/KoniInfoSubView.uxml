@@ -16,6 +16,15 @@
         
         <ui:Label name="localDbPathLabel" class="text" text="Lokale Daten:" />
         
+        <ui:Button name="openDbPathButton" text="Open DB Path" class="button" style="align-self: flex-start;">
+            <Bindings>
+                <localize:LocalizedString property="text"
+                                          table="UIAboutStringTable"
+                                          entry="OpenDbPath"
+                />
+            </Bindings>
+        </ui:Button>
+        
         <ui:Label name="localImagePathLabel" class="text" text="Bilder:" />
      
     </ui:VisualElement>
