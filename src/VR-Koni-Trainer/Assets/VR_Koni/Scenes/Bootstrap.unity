@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa85acc39ec70474f93e39a49bcc651f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Debugging.DebugRuntimeDisplayMode
-  forceWorldSpaceConsultationRoom: 1
+  forceWorldSpaceConsultationRoom: 0
   startXrWhenForcingWorldSpace: 1
 --- !u!4 &1504701735
 Transform:
