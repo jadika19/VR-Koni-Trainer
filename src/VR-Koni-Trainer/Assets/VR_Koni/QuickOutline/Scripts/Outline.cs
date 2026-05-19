@@ -17,6 +17,9 @@ namespace VR_Koni.QuickOutline.Scripts
     public class Outline : MonoBehaviour
     {
         private static HashSet<Mesh> registeredMeshes = new();
+        private static readonly int color = Shader.PropertyToID("_OutlineColor");
+        private static readonly int zTest = Shader.PropertyToID("_ZTest");
+        private static readonly int width = Shader.PropertyToID("_OutlineWidth");
 
         public enum Mode
         {
@@ -111,15 +114,15 @@ namespace VR_Koni.QuickOutline.Scripts
 
         private void OnEnable()
         {
-            foreach (Renderer renderer in renderers)
+            foreach (Renderer currentRenderer in renderers)
             {
                 // Append outline shaders
-                List<Material> materials = renderer.sharedMaterials.ToList();
+                List<Material> materials = currentRenderer.sharedMaterials.ToList();
 
                 materials.Add(outlineMaskMaterial);
                 materials.Add(outlineFillMaterial);
 
-                renderer.materials = materials.ToArray();
+                currentRenderer.materials = materials.ToArray();
             }
         }
 
@@ -152,15 +155,15 @@ namespace VR_Koni.QuickOutline.Scripts
 
         private void OnDisable()
         {
-            foreach (Renderer renderer in renderers)
+            foreach (Renderer currentRenderer in renderers)
             {
                 // Remove outline shaders
-                List<Material> materials = renderer.sharedMaterials.ToList();
+                List<Material> materials = currentRenderer.sharedMaterials.ToList();
 
                 materials.Remove(outlineMaskMaterial);
                 materials.Remove(outlineFillMaterial);
 
-                renderer.materials = materials.ToArray();
+                currentRenderer.materials = materials.ToArray();
             }
         }
 
@@ -219,10 +222,10 @@ namespace VR_Koni.QuickOutline.Scripts
                 meshFilter.sharedMesh.SetUVs(3, smoothNormals);
 
                 // Combine submeshes
-                Renderer renderer = meshFilter.GetComponent<Renderer>();
+                Renderer meshFilterRenderer = meshFilter.GetComponent<Renderer>();
 
-                if (renderer != null)
-                    CombineSubmeshes(meshFilter.sharedMesh, renderer.sharedMaterials);
+                if (meshFilterRenderer != null)
+                    CombineSubmeshes(meshFilter.sharedMesh, meshFilterRenderer.sharedMaterials);
 
                 // Mark for GPU upload
                 if (uploadMeshDataAfterCalculation)
@@ -340,38 +343,38 @@ namespace VR_Koni.QuickOutline.Scripts
         private void UpdateMaterialProperties()
         {
             // Apply properties according to mode
-            outlineFillMaterial.SetColor("_OutlineColor", outlineColor);
+            outlineFillMaterial.SetColor(color, outlineColor);
 
             switch (outlineMode)
             {
                 case Mode.OutlineAll:
-                    outlineMaskMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Always);
-                    outlineFillMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Always);
-                    outlineFillMaterial.SetFloat("_OutlineWidth", outlineWidth);
+                    outlineMaskMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Always);
+                    outlineFillMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Always);
+                    outlineFillMaterial.SetFloat(width, outlineWidth);
                     break;
 
                 case Mode.OutlineVisible:
-                    outlineMaskMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Always);
-                    outlineFillMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.LessEqual);
-                    outlineFillMaterial.SetFloat("_OutlineWidth", outlineWidth);
+                    outlineMaskMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Always);
+                    outlineFillMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.LessEqual);
+                    outlineFillMaterial.SetFloat(width, outlineWidth);
                     break;
 
                 case Mode.OutlineHidden:
-                    outlineMaskMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Always);
-                    outlineFillMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Greater);
-                    outlineFillMaterial.SetFloat("_OutlineWidth", outlineWidth);
+                    outlineMaskMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Always);
+                    outlineFillMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Greater);
+                    outlineFillMaterial.SetFloat(width, outlineWidth);
                     break;
 
                 case Mode.OutlineAndSilhouette:
-                    outlineMaskMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.LessEqual);
-                    outlineFillMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Always);
-                    outlineFillMaterial.SetFloat("_OutlineWidth", outlineWidth);
+                    outlineMaskMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.LessEqual);
+                    outlineFillMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Always);
+                    outlineFillMaterial.SetFloat(width, outlineWidth);
                     break;
 
                 case Mode.SilhouetteOnly:
-                    outlineMaskMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.LessEqual);
-                    outlineFillMaterial.SetFloat("_ZTest", (float)UnityEngine.Rendering.CompareFunction.Greater);
-                    outlineFillMaterial.SetFloat("_OutlineWidth", 0f);
+                    outlineMaskMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.LessEqual);
+                    outlineFillMaterial.SetFloat(zTest, (float)UnityEngine.Rendering.CompareFunction.Greater);
+                    outlineFillMaterial.SetFloat(width, 0f);
                     break;
             }
         }
