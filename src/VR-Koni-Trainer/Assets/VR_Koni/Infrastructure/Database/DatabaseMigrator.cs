@@ -1,6 +1,7 @@
 using System.Data;
 using System.IO;
 using UnityEngine;
+using VR_Koni.Infrastructure.Database.Connection;
 
 namespace VR_Koni.Infrastructure.Database
 {
@@ -22,9 +23,9 @@ namespace VR_Koni.Infrastructure.Database
         /// </summary>
         public const int TargetDbVersion = 5;
 
-        private readonly DatabaseConnection db;
+        private readonly LiveDatabaseConnection db;
 
-        public DatabaseMigrator(DatabaseConnection db)
+        public DatabaseMigrator(LiveDatabaseConnection db)
         {
             this.db = db;
         }

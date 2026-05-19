@@ -3,6 +3,7 @@ using System.Data;
 using System.Threading.Tasks;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
+using VR_Koni.Infrastructure.Database.Connection;
 
 namespace VR_Koni.Infrastructure.Database.Repositories
 {
@@ -11,9 +12,9 @@ namespace VR_Koni.Infrastructure.Database.Repositories
     /// </summary>
     public class SqlitePreferencesRepository : IPreferencesRepository
     {
-        private readonly DatabaseConnection db;
+        private readonly LiveDatabaseConnection db;
 
-        public SqlitePreferencesRepository(DatabaseConnection db)
+        public SqlitePreferencesRepository(LiveDatabaseConnection db)
         {
             this.db = db;
         }
