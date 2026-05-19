@@ -19,6 +19,7 @@
 .patient-info-content__right {
     flex: 1;
     padding-left: var(--space-l);
+    flex-direction:column;
 }
 
 .patient-info-content__name {
@@ -47,6 +48,7 @@
 
 .patient-info-content__text-scroll {
     height: 280px;
+    flex-grow:1;
 }
 
 .patient-info-content__text-body {
