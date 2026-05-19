@@ -103,7 +103,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             preexistingConditionLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "Admin.PatientSelection.Preexisitngcondition.Label"
+                TableEntryReference = "Admin.PatientSelection.PreexistingCondition.Label"
             };
         }
 
