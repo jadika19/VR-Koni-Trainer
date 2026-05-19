@@ -1,0 +1,56 @@
+/* ==========================================================================
+   PatientInfoContent Component
+   Requires: Dark.uss, Spacing.uss, Type.uss (token definitions)
+   ========================================================================== */
+
+.patient-info-content {
+    flex-direction: row;
+    min-height: 280px;
+}
+
+.patient-info-content__left {
+    flex: 0 0 220px;
+    overflow: hidden;
+    padding-right: var(--space-l);
+    border-right-width: 1px;
+    border-right-color: var(--color-border);
+}
+
+.patient-info-content__right {
+    flex: 1;
+    padding-left: var(--space-l);
+}
+
+.patient-info-content__name {
+    font-size: var(--font-size-l);
+    -unity-font-style: bold;
+    color: var(--color-text-primary);
+    padding-bottom: var(--space-s);
+    white-space: normal;
+}
+
+.patient-info-content__section-title {
+    font-size: var(--font-size-m);
+    -unity-font-style: bold;
+    color: var(--color-text-primary);
+    white-space: normal;
+    padding-top: var(--space-s);
+    padding-bottom: var(--space-2xs);
+}
+
+.patient-info-content__detail {
+    font-size: var(--font-size-m);
+    color: var(--color-text-secondary);
+    white-space: normal;
+    padding-bottom: var(--space-2xs);
+}
+
+.patient-info-content__text-scroll {
+    height: 280px;
+}
+
+.patient-info-content__text-body {
+    font-size: var(--font-size-m);
+    color: var(--color-text-secondary);
+    white-space: normal;
+}
