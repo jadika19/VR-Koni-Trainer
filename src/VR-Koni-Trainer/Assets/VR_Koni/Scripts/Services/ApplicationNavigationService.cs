@@ -288,9 +288,6 @@ namespace VR_Koni.Services
                 
                 using (LifetimeScope.EnqueueParent(rootScope))
                 {
-                    yield return SceneHelper.LoadScene("VR_MainScene", LoadSceneMode.Additive);
-                    activeMainScene = "VR_MainScene";
-                    
                     StartXrSubsystems();
                     
                     yield return SceneHelper.LoadScene("VR_OperationRoom", LoadSceneMode.Additive);
