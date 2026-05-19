@@ -45,12 +45,15 @@ namespace VR_Koni.Features.Export
         }
 
         /// <summary>
-        /// Opens a dialog to select a folder.
-        /// Serves as a general purpose method, meaning it can be used in other places as well.
+        /// Opens a dialog to select a folder AND optionally a filename.
         /// </summary>
-        /// <returns>The selected folder as a <see langword="string"/> or <see langword="null"/> if the selection was cancelled.</returns>
+        /// <returns>The selected full path as a <see langword="string"/> or <see langword="null"/> if the selection was cancelled.</returns>
         public static async Task<string> OpenSaveFolderDialogAsync() {
             TaskCompletionSource<string> tcs = new();
+            
+            string timestamp = System.DateTime.Now.ToString("dd_MM_yyyy__HH_mm_ss");
+            string defaultName = $"KoniExport__{timestamp}.xlsx";
+
             FileBrowser.ShowSaveDialog(
             onSuccess: (paths) => {
                     if (!string.IsNullOrEmpty(paths?[0])) {
@@ -60,12 +63,12 @@ namespace VR_Koni.Features.Export
                     }
                 },                
                 onCancel: () => tcs.TrySetResult(""),
-                pickMode: FileBrowser.PickMode.Folders,
+                pickMode: FileBrowser.PickMode.Files,
                 allowMultiSelection: false,
-                title: "Save: Choose a Save directory",
+                title: "Save: Choose Name & Location",
+                initialFilename: defaultName,
                 saveButtonText: "Save"
             );
-            //same as above, returns the selected folder path or null if cancelled
             return await tcs.Task;
         }
     }

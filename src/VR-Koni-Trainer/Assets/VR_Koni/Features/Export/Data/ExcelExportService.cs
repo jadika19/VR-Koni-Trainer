@@ -63,14 +63,23 @@ namespace VR_Koni.Features.Export.Data
 
         public async Task<ExportResult> ExportAsync(
             string targetDirectory,
+            string fileName = null,
             IProgress<ExportProgress> progress = null,
             CancellationToken ct = default)
         {
             if (string.IsNullOrEmpty(targetDirectory))
                 return ExportResult.Fail("No target directory specified.");
 
-            string timestamp = DateTime.Now.ToString("dd_MM_yyyy__HH_mm_ss");
-            string fileName = $"KoniExport__{timestamp}.xlsx";
+            if (string.IsNullOrEmpty(fileName))
+            {
+                string timestamp = DateTime.Now.ToString("dd_MM_yyyy__HH_mm_ss");
+                fileName = $"KoniExport__{timestamp}.xlsx";
+            }
+            else if (!fileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
+            {
+                fileName += ".xlsx";
+            }
+
             string filePath = Path.Combine(targetDirectory, fileName);
 
             try
