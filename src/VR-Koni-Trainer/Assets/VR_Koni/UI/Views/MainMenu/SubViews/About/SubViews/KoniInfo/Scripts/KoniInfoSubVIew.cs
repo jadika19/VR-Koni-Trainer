@@ -13,9 +13,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
     public class KoniInfoSubView : IUIView
     {
 #if UNITY_STANDALONE || UNITY_EDITOR
-        private const bool IsOpenDbPathSupported = true;
+        private const bool IS_OPEN_DB_PATH_SUPPORTED = true;
 #else
-        private const bool IsOpenDbPathSupported = false;
+        private const bool IS_OPEN_DB_PATH_SUPPORTED = false;
 #endif
 
         public VisualElement RootElement { get; set; }
@@ -26,16 +26,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
         private Label localImagePathLabel;
         private Button openDbPathButton;
 
-        private readonly LocalizedString _appVersion =
+        private readonly LocalizedString appVersion =
             new(ProjectConstants.StringTableAbout, "AppVersion");
 
-        private readonly LocalizedString _dbVersion =
+        private readonly LocalizedString dbVersion =
             new(ProjectConstants.StringTableAbout, "AppDatabaseVersion");
 
-        private readonly LocalizedString _localDbPath =
+        private readonly LocalizedString localDbPath =
             new(ProjectConstants.StringTableAbout, "LocalDatabasePath");
 
-        private readonly LocalizedString _localImagePath =
+        private readonly LocalizedString localImagePath =
             new(ProjectConstants.StringTableAbout, "LocalImagePath");
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -48,10 +48,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
             localImagePathLabel = rootElement.Q<Label>("localImagePathLabel");
             openDbPathButton    = rootElement.Q<Button>("openDbPathButton");
 
-            _appVersion.StringChanged     += s => appVersionLabel.text = s;
-            _dbVersion.StringChanged      += s => dbVersionLabel.text = s;
-            _localDbPath.StringChanged    += s => localDbPathLabel.text = s;
-            _localImagePath.StringChanged += s => localImagePathLabel.text = s;
+            appVersion.StringChanged     += s => appVersionLabel.text = s;
+            dbVersion.StringChanged      += s => dbVersionLabel.text = s;
+            localDbPath.StringChanged    += s => localDbPathLabel.text = s;
+            localImagePath.StringChanged += s => localImagePathLabel.text = s;
 
             openDbPathButton?.SetIsVisible(CanOpenDbPath());
 
@@ -69,15 +69,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
             string localDbPath,
             string localImagePath)
         {
-            _appVersion.Arguments     = new object[] { appVersion };
-            _dbVersion.Arguments      = new object[] { dbVersion };
-            _localDbPath.Arguments    = new object[] { localDbPath };
-            _localImagePath.Arguments = new object[] { localImagePath };
+            this.appVersion.Arguments     = new object[] { appVersion };
+            this.dbVersion.Arguments      = new object[] { dbVersion };
+            this.localDbPath.Arguments    = new object[] { localDbPath };
+            this.localImagePath.Arguments = new object[] { localImagePath };
 
-            _appVersion.RefreshString();
-            _dbVersion.RefreshString();
-            _localDbPath.RefreshString();
-            _localImagePath.RefreshString();
+            this.appVersion.RefreshString();
+            this.dbVersion.RefreshString();
+            this.localDbPath.RefreshString();
+            this.localImagePath.RefreshString();
         }
 
         public void SubscribeToEvents()
@@ -100,7 +100,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.About.SubViews.KoniInfo.Scripts
 
         private static bool CanOpenDbPath()
         {
-            if (!IsOpenDbPathSupported)
+            if (!IS_OPEN_DB_PATH_SUPPORTED)
                 return false;
 
             if (string.IsNullOrWhiteSpace(AppPaths.DBPath))
