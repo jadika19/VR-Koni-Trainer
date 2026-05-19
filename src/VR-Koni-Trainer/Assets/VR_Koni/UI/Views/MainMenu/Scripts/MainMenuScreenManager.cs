@@ -18,6 +18,7 @@ using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Components.Dialog;
+using VR_Koni.UI.Components.PatientInfo;
 using VR_Koni.UI.MainMenu;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
@@ -62,7 +63,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Button switchAdminViewButton;
         private Button switchAboutViewButton;
         private Label userNameLabel;
-        private Button startVRButton, logoutButton, quitButton;
+        private Button startVRButton, logoutButton, quitButton, patientInfoButton;
         private TextElement viewHeader;
         
         private Dictionary<IMainMenuView, Button> viewToButtonMap;
@@ -77,6 +78,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private IOnboardingFlowService onboardingFlowService;
         private ApplicationManager applicationManager;
         private IPatientRepository patientRepository;
+        private IPatientSelectionService patientSelectionService;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
 
@@ -92,7 +94,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IPatientRepository patientRepository,
             INavigationService navigationService,
             IOnboardingFlowService onboardingFlowService,
-            ApplicationManager applicationManager)
+            ApplicationManager applicationManager,
+            IPatientSelectionService patientSelectionService)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -100,6 +103,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.onboardingFlowService = onboardingFlowService;
             this.applicationManager = applicationManager;
             this.patientRepository = patientRepository;
+            this.patientSelectionService = patientSelectionService;
             session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
@@ -151,6 +155,28 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             TableReference = ProjectConstants.StringTableMainMenu,
             TableEntryReference = "ContinueOnboarding.Checkbox.Label"
+        };
+
+#endregion
+
+#region LocalizedStringsPatientInfo
+
+        private readonly LocalizedString popupHeaderPatientInfoLocalized = new()
+        {
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "MainMenu.PatientInfo.Header"
+        };
+
+        private readonly LocalizedString popupDescriptionPatientInfoLocalized = new()
+        {
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "MainMenu.PatientInfo.Description"
+        };
+
+        private readonly LocalizedString popupCloseButtonPatientInfoLocalized = new()
+        {
+            TableReference = ProjectConstants.StringTableCommon,
+            TableEntryReference = "Ok"
         };
 
 #endregion
@@ -228,6 +254,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             userNameLabel.text = session?.CurrentUser?.Username ?? "";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
+            patientInfoButton = rootElement.Q<Button>("PatientInfoButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");
             quitButton = rootElement.Q<Button>("QuitButton");
 
@@ -270,6 +297,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
             
             startVRButton.clicked += EnterVR;
+            patientInfoButton.clicked += ShowPatientInfo;
             logoutButton.clicked += Logout;
             quitButton.clicked += QuitButtonClicked;
 
@@ -292,9 +320,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAdminViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchAboutViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
 
-            if (startVRButton != null) startVRButton.clicked -= EnterVR;
-            if (logoutButton  != null) logoutButton.clicked  -= Logout;
-            if (quitButton    != null) quitButton.clicked    -= QuitButtonClicked;
+            if (startVRButton    != null) startVRButton.clicked    -= EnterVR;
+            if (patientInfoButton != null) patientInfoButton.clicked -= ShowPatientInfo;
+            if (logoutButton     != null) logoutButton.clicked     -= Logout;
+            if (quitButton       != null) quitButton.clicked       -= QuitButtonClicked;
 
             if (allViews != null)
             {
@@ -456,6 +485,28 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             return onboardingFlowService.IsResumeProgress(persistedProgress)
                 ? NavigationContext.MainMenuContinueOnboarding
                 : NavigationContext.MainMenuStartOperationWithOnboarding;
+        }
+
+        private void ShowPatientInfo()
+        {
+            IPatientData patient = patientSelectionService.SelectedPatient;
+            if (patient == null) return;
+
+            (int dbMin, int dbMax) = patientSelectionService.GetCutSettings(patient.ID);
+            int minDepth = dbMin != 0 ? dbMin : patient.IdealCuttingDepth.x;
+            int maxDepth = dbMax != 0 ? dbMax : patient.IdealCuttingDepth.y;
+
+            PatientInfoContent content = new PatientInfoContent(patient, minDepth, maxDepth);
+
+            Dialog dialog = new DialogBuilder()
+                .WithHeader(popupHeaderPatientInfoLocalized)
+                .WithDescription(popupDescriptionPatientInfoLocalized)
+                .WithPrimaryButton(popupCloseButtonPatientInfoLocalized)
+                .WithContent(content)
+                .Build();
+
+            dialog.Q(null, "dialog__card")?.AddToClassList("dialog__card--wide");
+            RootElement.Add(dialog);
         }
 
         private void Logout()

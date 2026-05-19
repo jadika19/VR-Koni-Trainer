@@ -103,7 +103,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             preexistingConditionLocalized = new LocalizedString
             {
                 TableReference = table,
-                TableEntryReference = "Admin.PatientSelection.Preexisitngcondition.Label"
+                TableEntryReference = "Admin.PatientSelection.PreexistingCondition.Label"
             };
         }
 
@@ -130,7 +130,6 @@ namespace VR_Koni.UI.Views.Patient.Scripts
                                     $"{(patient.ChildWish ? yesLocalized.GetLocalizedString() : noLocalized.GetLocalizedString())}";
             patientDiagnosis.text = $"{diagnosisLocalized.GetLocalizedString()}: CIN {patient.CancerDiagnosis}";
             preexistingCondition.text = $"{preexistingConditionLocalized.GetLocalizedString()}: {patient.PreexistingCondition}";
-            //TODO localize String "Cut parameters"
             parameterTitle.text = parameterTitleLocalized.GetLocalizedString();
 
 

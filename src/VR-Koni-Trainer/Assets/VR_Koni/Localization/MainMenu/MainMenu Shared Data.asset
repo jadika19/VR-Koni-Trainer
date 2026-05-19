@@ -488,7 +488,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078784
-    m_Key: Admin.PatientSelection.Preexisitngcondition.Label
+    m_Key: Admin.PatientSelection.PreexistingCondition.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078785
+    m_Key: Navigation.PatientInfo.Label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078786
+    m_Key: MainMenu.PatientInfo.Header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078787
+    m_Key: MainMenu.PatientInfo.Description
     m_Metadata:
       m_Items: []
   m_Metadata:
