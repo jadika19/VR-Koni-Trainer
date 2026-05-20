@@ -14,6 +14,8 @@ namespace VR_Koni.Core
         int       Age                 { get; }
         bool      ChildWish           { get; }
         int       CancerDiagnosis     { get; }
+
+        string   PreexistingCondition { get; }
         string    Anamnese            { get; }
         string    Findings            { get; }
         Texture2D CervixUIScreenshot  { get; }

@@ -95,6 +95,10 @@ MonoBehaviour:
     m_Key: ExternalLicenses
     m_Metadata:
       m_Items: []
+  - m_Id: 79053267996991488
+    m_Key: OpenDbPath
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
