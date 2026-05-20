@@ -8,8 +8,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     [UxmlElement]
     public partial class CutoutViewer : VisualElement
     {
-        private static readonly Color OverlayColor = new Color(0.05f, 0.08f, 0.12f, 0.94f);
-
         private VisualElement buttonContainer;
         private VisualElement fullscreenContainer;
         
@@ -141,9 +139,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                         width = Length.Percent(100),
                         height = Length.Percent(100),
                         display = DisplayStyle.Flex,
-                        backgroundColor = OverlayColor,
                     }
                 };
+                fullscreenContainer.AddToClassList("fullscreen-gallery");
                 
                 Image fullscreenImage = new Image
                 {
