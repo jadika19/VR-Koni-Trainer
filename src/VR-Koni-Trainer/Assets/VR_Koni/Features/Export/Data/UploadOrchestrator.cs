@@ -72,7 +72,7 @@ namespace VR_Koni.Features.Export.Data
                 });
 
                 ExportResult exportResult = await excelExportService.ExportAsync(
-                    tempDir, exportProgress, ct);
+                    tempDir, null, exportProgress, ct);
 
                 if (!exportResult.Success)
                     return exportResult;

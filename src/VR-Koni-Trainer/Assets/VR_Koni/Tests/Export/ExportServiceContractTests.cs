@@ -56,7 +56,7 @@ namespace VR_Koni.Tests.Export
             var received = new List<ExportProgress>();
             var progress = new Progress<ExportProgress>(p => received.Add(p));
 
-            mock.ExportAsync("/tmp", progress).GetAwaiter().GetResult();
+            mock.ExportAsync("/tmp", progress: progress).GetAwaiter().GetResult();
 
             // Mock reports at 0%, 50%, 100%
             Assert.AreEqual(3, mock.ProgressReports.Count);

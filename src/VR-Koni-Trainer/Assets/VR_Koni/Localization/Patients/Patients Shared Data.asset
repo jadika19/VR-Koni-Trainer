@@ -95,6 +95,46 @@ MonoBehaviour:
     m_Key: Franziska_Befund
     m_Metadata:
       m_Items: []
+  - m_Id: 24228614924828672
+    m_Key: Emilia_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24228775038189568
+    m_Key: Laura_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24229391105949696
+    m_Key: Miriam_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24229515223793664
+    m_Key: Sabine_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24230570896556032
+    m_Key: Jana_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24230672973332480
+    m_Key: Katharina_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24231756726960128
+    m_Key: Nadine_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24231817359818752
+    m_Key: Anja_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24231947165138944
+    m_Key: Franziska_condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24238790310526976
+    m_Key: Heike_condition
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
