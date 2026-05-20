@@ -10,23 +10,15 @@
                 <ui:Label text="Label" name="PatientAge" class="label"/>
                 <ui:Label text="Label" name="PatientChildWish" class="label"/>
                 <ui:Label text="Label" name="PatientDiagnosis" class="label"/>
+                <ui:Label text="Label" name="PreExistingCondition" class="label"/>
             </ui:VisualElement>
-            
+
             <ui:VisualElement class="parameter-container">
                 <ui:Label text="Label" name="parameter-title" class="sub-title"/>
                 <ui:Label text="Label" name="MinDepth" class="label"/>
                 <ui:Label text="Label" name="MaxDepth" class="label"/>
             </ui:VisualElement>
             
-            <ui:VisualElement class="patient-description-container">
-            <ui:Label text="Label" name="patient-description-title" class="sub-title"/>
-            <ui:Label text="Label" name="patient-description-text" class="label"/>
-            </ui:VisualElement>
-            
-            <ui:VisualElement class="medication-container">
-            <ui:Label text="Label" name="medication-description-title" class="sub-title"/>
-            <ui:Label text="Label" name="medication-description-text" class="label"/>
-            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

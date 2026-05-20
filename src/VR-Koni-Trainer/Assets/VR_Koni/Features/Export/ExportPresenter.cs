@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -145,19 +146,22 @@ namespace VR_Koni.Features.Export
 
             try
             {
-                // Open folder dialog (runs on main thread)
-                string targetDir = await folderPicker.OpenSaveFolderDialogAsync();
-                if (string.IsNullOrEmpty(targetDir))
+                // Open file dialog (runs on main thread)
+                string fullPath = await folderPicker.OpenSaveFolderDialogAsync();
+                if (string.IsNullOrEmpty(fullPath))
                 {
                     state.Reset();
                     dialogController.Dismiss();
                     return;
                 }
 
+                string targetDir = Path.GetDirectoryName(fullPath);
+                string fileName = Path.GetFileName(fullPath);
+
                 Progress<ExportProgress> progress = CreateProgressHandler();
 
                 ExportResult result = await exportService.ExportAsync(
-                                                                      targetDir, progress, cts.Token);
+                                                                      targetDir, fileName, progress, cts.Token);
 
                 HandleExportResult(result);
             }

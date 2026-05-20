@@ -11,6 +11,31 @@
 | Final Session / Project Completion            | 2026-07-22              |
 
 ---
+
+## 2026-05-20 - Tablet & Quest Support
+
+- 10:15 Arrival (5m)
+- 10:20 Stand-up Meeting (15m)
+- 10:35 Merge Requests (35m)
+    - Which MRs are open?
+    - Which MRs need review?
+    - Which MRs can be merged?
+    - Which MRs need testing?
+    - Are there MRs relevant for Tablet / Quest support?
+- 11:10 Break (15m)
+- 11:25 Device- / UX-Test on main branch (65m)
+    - Windows / PC
+    - Tablet / Android if available
+    - Quest
+    - Valve + PC 
+    - Document bugs or UX problems as GitLab issues
+- 12:30 Free work and discussions [2D/VR] (50m)
+    - Pair programming
+    - Review
+    - Testing
+    - Bug fixing
+- 13:20 Outro (10m)
+
 ## 2026-05-13 - Milestone: Consolidation ends / Tablet & Quest Support starts
 
 - 10:15 Arrival (5m)

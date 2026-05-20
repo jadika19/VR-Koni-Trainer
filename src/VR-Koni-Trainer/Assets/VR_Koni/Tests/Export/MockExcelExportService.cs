@@ -57,6 +57,7 @@ namespace VR_Koni.Export.Tests
 
         public async Task<ExportResult> ExportAsync(
             string targetDirectory,
+            string fileName = null,
             IProgress<ExportProgress> progress = null,
             CancellationToken ct = default)
         {
