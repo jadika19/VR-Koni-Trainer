@@ -182,6 +182,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 switchObjectButton.AddToClassList("button");
                 switchObjectButton.AddToClassList("title");
                 switchObjectButton.AddToClassList("cutout-viewer-button");
+                switchObjectButton.style.position = Position.Absolute;
+                switchObjectButton.style.bottom = 16;
+                switchObjectButton.style.right = 16;
                 switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
                 switchObjectButton.RegisterCallback<ClickEvent>(_ =>
                 {
