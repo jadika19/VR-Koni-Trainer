@@ -139,9 +139,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                         width = Length.Percent(100),
                         height = Length.Percent(100),
                         display = DisplayStyle.Flex,
+                        backgroundColor = Color.black,
                     }
                 };
-                fullscreenContainer.AddToClassList("fullscreen-gallery");
                 
                 Image fullscreenImage = new Image
                 {
@@ -152,7 +152,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     style =
                     {
                         width = Length.Percent(100),
-                        height = Length.Percent(100)
+                        height = Length.Percent(100) 
                     }
                 };
                 
@@ -166,13 +166,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 fullscreenContainer.Add(fullscreenImage);
                 
                 Button fullscreenCloseButton = new Button(CloseView)
-                {
-                    name = "fullscreenCloseButton",
+                {   name = "fullscreenCloseButton",
                     style =
                     {
                         position = Position.Absolute,
-                        top = 16,
-                        right = 16,
+                        top = 0,
+                        right = 0,
                     }
                 };
                 fullscreenCloseButton.AddToClassList("fullscreen-close-button");
@@ -183,9 +182,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 switchObjectButton.AddToClassList("button");
                 switchObjectButton.AddToClassList("title");
                 switchObjectButton.AddToClassList("cutout-viewer-button");
-                switchObjectButton.style.position = Position.Absolute;
-                switchObjectButton.style.bottom = 16;
-                switchObjectButton.style.right = 16;
                 switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
                 switchObjectButton.RegisterCallback<ClickEvent>(_ =>
                 {
@@ -286,7 +282,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         private void CloseView()
         {
-            _isDragging = false;
             fullscreenContainer.style.display = DisplayStyle.None;
             if (_sceneController != null)
             {
