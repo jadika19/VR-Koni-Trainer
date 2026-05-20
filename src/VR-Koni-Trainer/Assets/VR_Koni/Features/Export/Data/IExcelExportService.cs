@@ -19,6 +19,7 @@ namespace VR_Koni.Features.Export.Data
         /// </summary>
         Task<ExportResult> ExportAsync(
             string targetDirectory,
+            string fileName = null,
             IProgress<ExportProgress> progress = null,
             CancellationToken ct = default);
     }
