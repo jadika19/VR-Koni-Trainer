@@ -16,7 +16,6 @@ namespace VR_Koni
                 {
                     GameObject go = new GameObject("PresenceManager");
                     _instance = go.AddComponent<PresenceManager>();
-                    DontDestroyOnLoad(go);
                 }
                 return _instance;
             }
@@ -48,7 +47,6 @@ namespace VR_Koni
             }
             
             _instance = this;
-            DontDestroyOnLoad(gameObject);
         }
 
         private void OnDestroy()
