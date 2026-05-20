@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Debugging.DebugRuntimeDisplayMode
   forceWorldSpaceConsultationRoom: 0
-  startXrWhenForcingWorldSpace: 1
+  startXrWhenForcingWorldSpace: 0
 --- !u!1 &300997111
 GameObject:
   m_ObjectHideFlags: 0

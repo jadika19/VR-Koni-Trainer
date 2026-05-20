@@ -53,7 +53,7 @@ namespace VR_Koni.Scopes
 
             // EntryPoint: UIDocuments disambiguated by parameter name
             builder.RegisterEntryPoint<ConsultationRoomEntryPoint>()
-                   .WithParameter("loginDoc",    loginDoc)
+                   .WithParameter("loginDoc", loginDoc)
                    .WithParameter("mainMenuDoc", mainMenuDoc);
         }
     }

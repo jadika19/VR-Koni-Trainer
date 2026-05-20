@@ -3,6 +3,7 @@ using VR_Koni.UI.Views.LoginRegister.SubViews.Dsgvo.Scripts;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts;
 using VR_Koni.UI.Base;
+using VR_Koni.Core.Services;
 using VContainer;
 
 namespace VR_Koni.UI.Views.LoginRegister.Scripts
@@ -14,16 +15,18 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
         private readonly DsgvoView dsgvoView = new();
         private Button quitButton;
         private ApplicationManager applicationManager;
+        private IPlatformService platformService;
 
         // Public sub-view accessors for ConsultationRoomEntryPoint
-        public LoginView    LoginView    => loginView;
+        public LoginView LoginView => loginView;
         public RegisterView RegisterView => registerView;
-        public DsgvoView    DsgvoView    => dsgvoView;
+        public DsgvoView DsgvoView => dsgvoView;
 
         [Inject]
-        public void Construct(ApplicationManager applicationManager)
+        public void Construct(ApplicationManager applicationManager, IPlatformService platformService)
         {
             this.applicationManager = applicationManager;
+            this.platformService = platformService;
         }
 
         public override void SetupVisualElements(VisualElement rootElement)
@@ -40,6 +43,8 @@ namespace VR_Koni.UI.Views.LoginRegister.Scripts
             {
                 mainPanelHeader.pickingMode = PickingMode.Ignore;
             }
+
+            PlatformScreenBackground.Apply(rootElement, platformService);
 
             SwitchToLoginView();
         }

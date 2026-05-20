@@ -6,8 +6,7 @@
         "Unity.Localization",
         "Unity.Properties",
         "Unity.Properties.UI",
-        "VR_Koni.Domain",
-        "VR_Koni.UI.Base"
+        "VR_Koni.Domain"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR;
 
 namespace VR_Koni.Infrastructure.Services
 {
@@ -12,7 +14,8 @@ namespace VR_Koni.Infrastructure.Services
 #endif
 
         public static bool UseWorldSpaceConsultationRoom =>
-            Application.platform == RuntimePlatform.Android || ForceWorldSpaceConsultationRoom;
+            (Application.platform == RuntimePlatform.Android && HasAvailableXrSubsystem()) ||
+            ForceWorldSpaceConsultationRoom;
 
         public static bool ForceWorldSpaceConsultationRoom
         {
@@ -39,6 +42,13 @@ namespace VR_Koni.Infrastructure.Services
             if (enabled)
                 Debug.LogWarning("[RuntimeDisplayMode] Force world-space ConsultationRoom is only available in Editor or development builds.");
 #endif
+        }
+
+        private static bool HasAvailableXrSubsystem()
+        {
+            var displays = new List<XRDisplaySubsystem>();
+            SubsystemManager.GetSubsystems(displays);
+            return displays.Count > 0;
         }
     }
 }
