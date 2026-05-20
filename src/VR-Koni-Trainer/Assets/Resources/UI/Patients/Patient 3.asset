@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
   ID: 3
   Name: Miriam
-  Age: 43
+  Age: 30
   ChildWish: 0
-  CancerDiagnosis: 2
+  CancerDiagnosis: 3
+  preexistingConditionKey: 
   anamneseKey: Miriam_Anamnese
   findingsKey: Miriam_Befund
-  CervixUIScreenshot: {fileID: 2800000, guid: a55c8089f25ba064d986e6bf379b19da, type: 3}
-  CervixCancerTexture: {fileID: 2800000, guid: 90cf233822ee55042ae7a728b74d9890, type: 3}
-  Difficulty: 1
-  IdealCuttingDepth: {x: 10, y: 12}
+  CervixUIScreenshot: {fileID: 2800000, guid: e7efa217be467bb49abacaba5967d1dd, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
+  IdealCuttingDepth: {x: 8, y: 10}
   MaxDepthMm: 20
