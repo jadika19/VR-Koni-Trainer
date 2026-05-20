@@ -17,10 +17,10 @@ MonoBehaviour:
   Age: 36
   ChildWish: 0
   CancerDiagnosis: 3
+  preexistingConditionKey: 
   anamneseKey: Nadine_Anamnese
   findingsKey: Nadine_Befund
-  CervixUIScreenshot: {fileID: 2800000, guid: 91b8a755988016c44b8a070cbc42dae2, type: 3}
+  CervixUIScreenshot: {fileID: 2800000, guid: 650b178082615bd4297a0bc3c1f1467d, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
-  Difficulty: 1
   IdealCuttingDepth: {x: 8, y: 12}
   MaxDepthMm: 20

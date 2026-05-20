@@ -17,10 +17,10 @@ MonoBehaviour:
   Age: 55
   ChildWish: 0
   CancerDiagnosis: 3
+  preexistingConditionKey: 
   anamneseKey: Anja_Anamnese
   findingsKey: Anja_Befund
-  CervixUIScreenshot: {fileID: 2800000, guid: f4371dcf2906d0b419bb2fb2a3aa583d, type: 3}
+  CervixUIScreenshot: {fileID: 2800000, guid: aab8fa309fae6ee4f8b34812df0f9391, type: 3}
   CervixCancerTexture: {fileID: 2800000, guid: c6325b820fce51141845763f5148447f, type: 3}
-  Difficulty: 1
   IdealCuttingDepth: {x: 10, y: 15}
   MaxDepthMm: 20
