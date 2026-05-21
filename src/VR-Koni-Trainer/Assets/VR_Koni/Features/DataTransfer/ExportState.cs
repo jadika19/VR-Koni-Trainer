@@ -1,9 +1,9 @@
 using System;
 using Unity.Properties;
 using UnityEngine.UIElements;
-using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.DataTransfer.Data;
 
-namespace VR_Koni.Features.Export
+namespace VR_Koni.Features.DataTransfer
 {
     /// <summary>
     /// Observable state for the entire export/upload flow.

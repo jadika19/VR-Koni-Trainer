@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using UnityEngine.UIElements;
 
-namespace VR_Koni.Features.Export.Data
+namespace VR_Koni.Features.DataTransfer.Data
 {
     /// <summary>
     /// Interface for upload providers implementing the Strategy Pattern

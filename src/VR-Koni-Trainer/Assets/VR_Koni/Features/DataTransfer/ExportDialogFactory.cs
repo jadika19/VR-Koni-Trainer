@@ -3,7 +3,7 @@ using UnityEngine.Localization;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
 using VR_Koni.UI.Components.Dialog;
 
-namespace VR_Koni.Features.Export
+namespace VR_Koni.Features.DataTransfer
 {
     /// <summary>
     /// Creates Dialog instances for the export/upload flow.

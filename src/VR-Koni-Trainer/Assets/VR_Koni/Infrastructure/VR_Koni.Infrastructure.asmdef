@@ -1,22 +1,22 @@
 {
-  "name": "VR_Koni.Infrastructure",
-  "rootNamespace": "",
-  "references": [
-    "VR_Koni.Domain",
-    "VR_Koni.Core",
-    "VContainer",
-    "VR_Koni.Export"
-  ],
-  "includePlatforms": [],
-  "excludePlatforms": [],
-  "allowUnsafeCode": false,
-  "overrideReferences": true,
-  "precompiledReferences": [
-    "Mono.Data.Sqlite.dll",
-    "Newtonsoft.Json.dll"
-  ],
-  "autoReferenced": true,
-  "defineConstraints": [],
-  "versionDefines": [],
-  "noEngineReferences": false
+    "name": "VR_Koni.Infrastructure",
+    "rootNamespace": "",
+    "references": [
+        "VR_Koni.Domain",
+        "VR_Koni.Core",
+        "VContainer",
+        "VR_Koni.DataTransfer"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Mono.Data.Sqlite.dll",
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

@@ -1,4 +1,4 @@
-namespace VR_Koni.Features.Export.Data
+namespace VR_Koni.Features.DataTransfer.Data
 {
     /// <summary>
     /// Outcome of an export or upload operation.

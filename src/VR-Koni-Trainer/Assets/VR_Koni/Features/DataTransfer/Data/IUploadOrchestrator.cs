@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VR_Koni.Features.Export.Data
+namespace VR_Koni.Features.DataTransfer.Data
 {
     /// <summary>
     /// Orchestrates the complete upload pipeline:

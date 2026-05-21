@@ -1,8 +1,8 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using NUnit.Framework;
-using VR_Koni.Features.Export;
-using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.DataTransfer;
+using VR_Koni.Features.DataTransfer.Data;
 
 namespace VR_Koni.Tests.Export
 {

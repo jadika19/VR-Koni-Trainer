@@ -10,7 +10,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 
-namespace VR_Koni.Features.Export.Data
+namespace VR_Koni.Features.DataTransfer.Data
 {
     /// <summary>
     /// Upload provider for Nextcloud public shares

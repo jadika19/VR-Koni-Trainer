@@ -1,11 +1,11 @@
 using System;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
-using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.DataTransfer.Data;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
 using VR_Koni.UI.Components.Dialog;
 
-namespace VR_Koni.Features.Export
+namespace VR_Koni.Features.DataTransfer
 {
     public class ExportDialogController
     {

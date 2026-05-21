@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
-using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.DataTransfer.Data;
 
-namespace VR_Koni.Features.Export
+namespace VR_Koni.Features.DataTransfer
 {
     /// <summary>
     /// Orchestrates the complete export/upload flow:
