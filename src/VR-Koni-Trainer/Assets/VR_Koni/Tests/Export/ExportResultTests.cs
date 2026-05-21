@@ -182,6 +182,22 @@ namespace VR_Koni.Tests.Export
     }
 
     [TestFixture]
+    public class NextcloudPublicShareClientTests
+    {
+        [Test]
+        public void GetWebDavFileUrl_EscapesRemoteFileName()
+        {
+            ParsedNextcloudUrl url = NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token");
+
+            string result = NextcloudPublicShareClient.GetWebDavFileUrl(url, "upload file.zip");
+
+            Assert.AreEqual(
+                "https://cloud.example.com/public.php/dav/files/token/upload%20file.zip",
+                result);
+        }
+    }
+
+    [TestFixture]
     public class NextcloudPublicShareProviderTests
     {
         [Test]

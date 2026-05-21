@@ -1,0 +1,97 @@
+using System;
+using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+
+namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
+{
+    public class NextcloudPublicShareClient
+    {
+        private const string USER_AGENT = "VR-Koni-Trainer/1.0";
+        private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(10);
+
+        public async Task<NextcloudPublicShareUploadResult> UploadAsync(
+            ParsedNextcloudUrl url,
+            string localFilePath,
+            string remoteFileName,
+            IProgress<float> progress,
+            CancellationToken ct = default)
+        {
+            if (!url.IsValid)
+                return NextcloudPublicShareUploadResult.Failed(0, "Invalid parsed URL", 0);
+
+            using HttpClient httpClient = CreateHttpClient(url);
+            string uploadUrl = GetWebDavFileUrl(url, remoteFileName);
+
+            Debug.Log($"Uploading to: {uploadUrl}");
+
+            byte[] fileData = await File.ReadAllBytesAsync(localFilePath, ct);
+
+            using ProgressableStreamContent content = new(fileData, progress);
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
+
+            HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content, ct);
+            progress?.Report(1.0f);
+
+            if (response.IsSuccessStatusCode || response.StatusCode == HttpStatusCode.Created)
+                return NextcloudPublicShareUploadResult.Successful();
+
+            string responseBody = await response.Content.ReadAsStringAsync();
+            return NextcloudPublicShareUploadResult.Failed(
+                (int)response.StatusCode,
+                response.ReasonPhrase,
+                responseBody.Length);
+        }
+
+        public static string GetWebDavFileUrl(ParsedNextcloudUrl url, string remoteFileName) =>
+            $"{url.WebDavBaseUrl}/public.php/dav/files/{url.ShareToken}/{Uri.EscapeDataString(remoteFileName)}";
+
+        private static HttpClient CreateHttpClient(ParsedNextcloudUrl url)
+        {
+            HttpClient httpClient = new();
+            httpClient.Timeout = Timeout;
+            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(USER_AGENT);
+
+            string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{url.ShareToken}:"));
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", authValue);
+            httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+
+            return httpClient;
+        }
+    }
+
+    public readonly struct NextcloudPublicShareUploadResult
+    {
+        public bool Success { get; }
+        public int StatusCode { get; }
+        public string ReasonPhrase { get; }
+        public int ResponseBodyLength { get; }
+        public string DetailMessage => Success ? null : $"{StatusCode} {ReasonPhrase}";
+
+        private NextcloudPublicShareUploadResult(
+            bool success,
+            int statusCode,
+            string reasonPhrase,
+            int responseBodyLength)
+        {
+            Success = success;
+            StatusCode = statusCode;
+            ReasonPhrase = reasonPhrase;
+            ResponseBodyLength = responseBodyLength;
+        }
+
+        public static NextcloudPublicShareUploadResult Successful() =>
+            new(true, 0, null, 0);
+
+        public static NextcloudPublicShareUploadResult Failed(
+            int statusCode,
+            string reasonPhrase,
+            int responseBodyLength) =>
+            new(false, statusCode, reasonPhrase, responseBodyLength);
+    }
+}
