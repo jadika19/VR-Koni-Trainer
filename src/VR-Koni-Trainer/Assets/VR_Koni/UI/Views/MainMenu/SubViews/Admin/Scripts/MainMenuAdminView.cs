@@ -109,7 +109,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             if (providerDropdown != null)
             {
                 providerDropdown.choices = new List<string>(availableProviders.Keys);
-                providerDropdown.RegisterValueChangedCallback(OnProviderChanged);
             }
 
             // ── Failure criteria toggles ────────────────────────────────
@@ -132,6 +131,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         public void SubscribeToEvents()
         {
+            providerDropdown?.RegisterValueChangedCallback(OnProviderChanged);
+
             if (PatientSelectionSubView != null)
                 patientSelectionPresenter?.Bind(PatientSelectionSubView);
         }
@@ -139,8 +140,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
+            if (providerDropdown != null)
+                providerDropdown.UnregisterValueChangedCallback(OnProviderChanged);
+
             currentProviderEntry.UiController?.Unbind();
             currentProviderEntry = default;
+            exportPresenter?.OnProviderChanged(null);
         }
 
         public void ResetViewSelections()
