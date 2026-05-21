@@ -41,7 +41,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         // ─── Injected dependencies ──────────────────────────────────────
         private readonly ExportPresenter exportPresenter;
         private readonly ISessionService sessionService;
-        private readonly IPreferencesRepository prefsRepo;
+        private readonly IPreferencesRepository preferencesRepository;
         private readonly IAdminSettingsRepository adminSettingsRepo;
         private readonly PatientSelectionPresenter patientSelectionPresenter;
 
@@ -73,13 +73,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public MainMenuAdminView(
             ExportPresenter exportPresenter,
             ISessionService sessionService,
-            IPreferencesRepository prefsRepo,
+            IPreferencesRepository preferencesRepository,
             IAdminSettingsRepository adminSettingsRepo,
             PatientSelectionPresenter patientSelectionPresenter)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
-            this.prefsRepo = prefsRepo;
+            this.preferencesRepository = preferencesRepository;
             this.adminSettingsRepo = adminSettingsRepo;
             this.patientSelectionPresenter = patientSelectionPresenter;
         }
@@ -165,8 +165,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             availableProviders.Clear();
 
-            string savedUrl = sessionService.CurrentUser?.Preferences?.NextcloudUrl ?? "";
-
             NextcloudPublicShareProvider nextcloudProvider = new();
             LocalizedString displayNameLocalized = new()
             {
@@ -177,18 +175,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             string displayName = displayNameLocalized.GetLocalizedString() ?? "Nextcloud";
             NextcloudPublicShareProviderUiController uiController = new(
                 nextcloudProvider,
-                savedUrl,
-                SaveNextcloudUrl);
+                preferencesRepository,
+                sessionService.CurrentUser);
 
             availableProviders.Add(displayName, new ProviderEntry(nextcloudProvider, uiController));
-        }
-
-        private void SaveNextcloudUrl(string url)
-        {
-            User user = sessionService.CurrentUser;
-            if (user?.Preferences == null) return;
-            user.Preferences.NextcloudUrl = url;
-            _ = prefsRepo.SaveAsync(user.Username, user.Preferences);
         }
 
         private void OnProviderChanged(ChangeEvent<string> evt)

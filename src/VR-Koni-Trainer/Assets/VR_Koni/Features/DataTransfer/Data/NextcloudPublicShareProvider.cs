@@ -7,6 +7,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
 
 namespace VR_Koni.Features.DataTransfer.Data
 {
@@ -112,8 +114,9 @@ namespace VR_Koni.Features.DataTransfer.Data
     public class NextcloudPublicShareProviderUiController
     {
         private readonly NextcloudPublicShareProvider transport;
+        private readonly IPreferencesRepository preferencesRepository;
+        private readonly User user;
         private readonly string initialUrl;
-        private readonly Action<string> onUrlChanged;
         private TextField urlField;
         private Label validationEmptyUrlLabel;
         private Label validationInvalidFormatLabel;
@@ -124,12 +127,13 @@ namespace VR_Koni.Features.DataTransfer.Data
 
         public NextcloudPublicShareProviderUiController(
             NextcloudPublicShareProvider transport,
-            string initialUrl = "",
-            Action<string> onUrlChanged = null)
+            IPreferencesRepository preferencesRepository,
+            User user)
         {
             this.transport = transport;
-            this.initialUrl = initialUrl ?? "";
-            this.onUrlChanged = onUrlChanged;
+            this.preferencesRepository = preferencesRepository;
+            this.user = user;
+            initialUrl = user?.Preferences?.NextcloudUrl ?? "";
         }
 
         public void Bind(VisualElement container)
@@ -184,7 +188,7 @@ namespace VR_Koni.Features.DataTransfer.Data
         private void OnUrlChanged(ChangeEvent<string> evt)
         {
             ValidateUrl(evt.newValue);
-            onUrlChanged?.Invoke(evt.newValue);
+            SaveNextcloudUrl(evt.newValue);
         }
 
         private void ValidateUrl(string url)
@@ -222,6 +226,13 @@ namespace VR_Koni.Features.DataTransfer.Data
         {
             if (label == null) return;
             label.style.display = label == visibleLabel ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void SaveNextcloudUrl(string url)
+        {
+            if (user?.Preferences == null || preferencesRepository == null) return;
+            user.Preferences.NextcloudUrl = url;
+            _ = preferencesRepository.SaveAsync(user.Username, user.Preferences);
         }
     }
     
