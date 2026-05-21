@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using VR_Koni.Features.DataTransfer.Data;
+using VR_Koni.Features.DataTransfer.Data.Export;
 
 namespace VR_Koni.DataTransfer.Tests
 {

@@ -1,6 +1,8 @@
 #if UNITY_EDITOR
 using NUnit.Framework;
-using VR_Koni.Features.DataTransfer.Data;
+using VR_Koni.Features.DataTransfer.Data.Export;
+using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
+using VR_Koni.Features.DataTransfer.Shared;
 
 namespace VR_Koni.Tests.Export
 {

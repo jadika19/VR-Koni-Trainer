@@ -9,8 +9,10 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
+using VR_Koni.Features.DataTransfer.Data.Upload;
+using VR_Koni.Features.DataTransfer.Shared;
 
-namespace VR_Koni.Features.DataTransfer.Data
+namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 {
     /// <summary>
     /// Upload provider for Nextcloud public shares

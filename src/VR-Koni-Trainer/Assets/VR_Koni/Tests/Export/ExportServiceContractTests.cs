@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using NUnit.Framework;
 using VR_Koni.DataTransfer.Tests;
-using VR_Koni.Features.DataTransfer.Data;
+using VR_Koni.Features.DataTransfer.Data.Export;
 
 namespace VR_Koni.Tests.Export
 {

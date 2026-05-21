@@ -1,4 +1,4 @@
-namespace VR_Koni.Features.DataTransfer.Data
+namespace VR_Koni.Features.DataTransfer.Data.Export
 {
     /// <summary>
     /// States of the export/upload flow.

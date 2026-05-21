@@ -13,7 +13,7 @@ using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
 using Color = System.Drawing.Color;
 
-namespace VR_Koni.Features.DataTransfer.Data
+namespace VR_Koni.Features.DataTransfer.Data.Export
 {
     /// <summary>
     /// Generates an Excel workbook containing surgery statistics, charts, and images.

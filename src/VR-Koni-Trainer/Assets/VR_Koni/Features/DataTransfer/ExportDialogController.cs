@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
-using VR_Koni.Features.DataTransfer.Data;
+using VR_Koni.Features.DataTransfer.Data.Export;
 using VR_Koni.UI.Common.Scripts.Components.Dialog;
 using VR_Koni.UI.Components.Dialog;
 

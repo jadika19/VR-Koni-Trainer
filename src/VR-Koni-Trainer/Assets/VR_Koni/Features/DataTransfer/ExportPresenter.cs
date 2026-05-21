@@ -5,7 +5,8 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
-using VR_Koni.Features.DataTransfer.Data;
+using VR_Koni.Features.DataTransfer.Data.Export;
+using VR_Koni.Features.DataTransfer.Data.Upload;
 
 namespace VR_Koni.Features.DataTransfer
 {

@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace VR_Koni.Features.DataTransfer.Data
+namespace VR_Koni.Features.DataTransfer.Data.Export
 {
     /// <summary>
     /// Generates an Excel file containing surgery data.
