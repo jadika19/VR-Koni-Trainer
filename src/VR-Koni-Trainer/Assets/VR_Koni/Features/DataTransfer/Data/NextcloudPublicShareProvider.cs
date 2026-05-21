@@ -30,11 +30,6 @@ namespace VR_Koni.Features.DataTransfer.Data
         private LocalizedString validationInvalidFormatLocalized;
         private LocalizedString validationInvalidSchemeLocalized;
         private LocalizedString validationValidUrlLocalized;
-        private LocalizedString uploadSuccessLocalized;
-        private LocalizedString uploadFailedLocalized;
-        private LocalizedString uploadErrorLocalized;
-        private LocalizedString errorProviderNotReadyLocalized;
-        private LocalizedString errorFileNotFoundLocalized;
         
         public string DisplayName => GetLocalizedString(displayNameLocalized);
 
@@ -92,35 +87,6 @@ namespace VR_Koni.Features.DataTransfer.Data
                 TableEntryReference = "NextcloudValidationValidUrl"
             };
             
-            uploadSuccessLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudUploadSuccess"
-            };
-            
-            uploadFailedLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudUploadFailed"
-            };
-            
-            uploadErrorLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudUploadError"
-            };
-            
-            errorProviderNotReadyLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudErrorProviderNotReady"
-            };
-            
-            errorFileNotFoundLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudErrorFileNotFound"
-            };
         }
         
         public void Initialize(VisualElement container)
@@ -211,13 +177,13 @@ namespace VR_Koni.Features.DataTransfer.Data
             validationLabel.style.display = DisplayStyle.Flex;
         }
         
-        public async Task<UploadResult> UploadAsync(string zipFilePath, IProgress<float> progress, CancellationToken ct = default)
+        public async Task<TransferResult> UploadAsync(string zipFilePath, IProgress<float> progress, CancellationToken ct = default)
         {
             if (!IsReady)
-                return UploadResult.Failed(GetLocalizedString(errorProviderNotReadyLocalized));
+                return TransferResult.Failed(TransferResultCode.ProviderNotReady);
 
             if (!File.Exists(zipFilePath))
-                return UploadResult.Failed(GetLocalizedString(errorFileNotFoundLocalized));
+                return TransferResult.Failed(TransferResultCode.FileNotFound, zipFilePath);
 
             ct.ThrowIfCancellationRequested();
             string shareUrl = urlField.value.Trim();
@@ -228,7 +194,9 @@ namespace VR_Koni.Features.DataTransfer.Data
                 // URL format: https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
                 string shareToken = ExtractShareToken(shareUrl);
                 if (string.IsNullOrEmpty(shareToken))
-                    return UploadResult.Failed("Could not extract share token from URL");
+                    return TransferResult.Failed(
+                        TransferResultCode.Failed,
+                        "Could not extract share token from URL");
 
                 using HttpClient httpClient = new();
                 httpClient.Timeout = TimeSpan.FromMinutes(10); // Long timeout for large files
@@ -261,15 +229,15 @@ namespace VR_Koni.Features.DataTransfer.Data
                         
                 if (response.IsSuccessStatusCode || response.StatusCode == System.Net.HttpStatusCode.Created)
                 {
-                    string successMessage = GetLocalizedString(uploadSuccessLocalized);
-                    return UploadResult.Successful(successMessage, shareUrl);
+                    return TransferResult.Successful(shareUrl);
                 }
 
                 string errorMessage = await response.Content.ReadAsStringAsync();
-                string failedMessage = GetLocalizedString(uploadFailedLocalized);
                 Debug.LogWarning(
                     $"Upload failed with status {(int)response.StatusCode} {response.ReasonPhrase}. Response body length: {errorMessage.Length}");
-                return UploadResult.Failed($"{failedMessage} ({(int)response.StatusCode} {response.ReasonPhrase})");
+                return TransferResult.Failed(
+                    TransferResultCode.Failed,
+                    $"{(int)response.StatusCode} {response.ReasonPhrase}");
             }
             catch (OperationCanceledException)
             {
@@ -278,8 +246,7 @@ namespace VR_Koni.Features.DataTransfer.Data
             catch (Exception ex)
             {
                 Debug.LogError($"Nextcloud upload error: {ex}");
-                string errorMessage = GetLocalizedString(uploadErrorLocalized);
-                return UploadResult.Failed($"{errorMessage}: {ex.Message}");
+                return TransferResult.Failed(TransferResultCode.Error, ex.Message);
             }
         }
         

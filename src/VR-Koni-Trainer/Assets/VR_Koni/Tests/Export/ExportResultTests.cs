@@ -30,6 +30,18 @@ namespace VR_Koni.Tests.Export
         }
 
         [Test]
+        public void FailWithKey_SetsErrorMessageKeyAndFallbackMessage()
+        {
+            var result = ExportResult.FailWithKey("NextcloudUploadFailed", "503 Service Unavailable");
+
+            Assert.IsFalse(result.Success);
+            Assert.AreEqual("NextcloudUploadFailed", result.ErrorMessageKey);
+            Assert.AreEqual("503 Service Unavailable", result.ErrorDetailMessage);
+            Assert.AreEqual("503 Service Unavailable", result.ErrorMessage);
+            Assert.IsFalse(result.IsCancelled);
+        }
+
+        [Test]
         public void Cancel_SetsIsCancelled()
         {
             var result = ExportResult.Cancel();

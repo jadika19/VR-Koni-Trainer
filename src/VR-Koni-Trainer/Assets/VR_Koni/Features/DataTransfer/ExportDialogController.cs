@@ -75,7 +75,7 @@ namespace VR_Koni.Features.DataTransfer
                 return;
             }
 
-            ShowDialog(ExportDialogFactory.CreateUploadFailed(result.ErrorMessage, onDismiss));
+            ShowDialog(ExportDialogFactory.CreateUploadFailed(ResolveErrorMessage(result), onDismiss));
         }
 
         public void Dismiss()
@@ -112,6 +112,20 @@ namespace VR_Koni.Features.DataTransfer
             {
                 return key;
             }
+        }
+
+        private static string ResolveErrorMessage(ExportResult result)
+        {
+            if (result == null)
+                return string.Empty;
+
+            if (string.IsNullOrEmpty(result.ErrorMessageKey))
+                return result.ErrorMessage;
+
+            string message = ResolveStatusMessage(result.ErrorMessageKey);
+            return string.IsNullOrEmpty(result.ErrorDetailMessage)
+                ? message
+                : $"{message}: {result.ErrorDetailMessage}";
         }
     }
 }

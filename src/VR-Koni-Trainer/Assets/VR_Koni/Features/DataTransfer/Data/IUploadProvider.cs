@@ -31,8 +31,8 @@ namespace VR_Koni.Features.DataTransfer.Data
         /// <param name="zipFilePath">Path to the zip file to upload</param>
         /// <param name="progress">Progress callback (0.0 to 1.0)</param>
         /// <param name="ct">Cancellation token for aborting an in-progress upload</param>
-        /// <returns>True if upload succeeded, false otherwise</returns>
-        Task<UploadResult> UploadAsync(string zipFilePath, System.IProgress<float> progress, CancellationToken ct = default);
+        /// <returns>Result of the transfer operation</returns>
+        Task<TransferResult> UploadAsync(string zipFilePath, System.IProgress<float> progress, CancellationToken ct = default);
         
         /// <summary>
         /// Clean up resources when provider is deselected
@@ -41,22 +41,41 @@ namespace VR_Koni.Features.DataTransfer.Data
     }
     
     /// <summary>
-    /// Result of an upload operation
+    /// Stable result code for transfer operations.
     /// </summary>
-    public class UploadResult
+    public enum TransferResultCode
+    {
+        Success,
+        Failed,
+        Error,
+        ProviderNotReady,
+        FileNotFound
+    }
+
+    /// <summary>
+    /// Result of a transfer operation.
+    /// </summary>
+    public class TransferResult
     {
         public bool Success { get; private set; }
-        public string Message { get; private set; }
-        public string UploadUrl { get; private set; }
-        
-        public static UploadResult Successful(string message = "Upload completed successfully", string uploadUrl = null)
-        {
-            return new UploadResult { Success = true, Message = message, UploadUrl = uploadUrl };
-        }
-        
-        public static UploadResult Failed(string message)
-        {
-            return new UploadResult { Success = false, Message = message };
-        }
+        public TransferResultCode Code { get; private set; }
+        public string DetailMessage { get; private set; }
+        public string TransferUrl { get; private set; }
+
+        public static TransferResult Successful(string transferUrl = null) =>
+            new()
+            {
+                Success = true,
+                Code = TransferResultCode.Success,
+                TransferUrl = transferUrl
+            };
+
+        public static TransferResult Failed(TransferResultCode code, string detailMessage = null) =>
+            new()
+            {
+                Success = false,
+                Code = code,
+                DetailMessage = detailMessage
+            };
     }
 }

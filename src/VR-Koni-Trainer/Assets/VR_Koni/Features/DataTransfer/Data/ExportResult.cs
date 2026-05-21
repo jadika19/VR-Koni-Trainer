@@ -13,14 +13,25 @@ namespace VR_Koni.Features.DataTransfer.Data
         public bool Success { get; private set; }
         public string FilePath { get; private set; }
         public string ErrorMessage { get; private set; }
+        public string ErrorMessageKey { get; private set; }
+        public string ErrorDetailMessage { get; private set; }
 
-        public bool IsCancelled => !Success && ErrorMessage == null;
+        public bool IsCancelled => !Success && ErrorMessage == null && ErrorMessageKey == null;
 
         public static ExportResult Ok(string filePath) =>
             new() { Success = true, FilePath = filePath };
 
         public static ExportResult Fail(string error) =>
             new() { Success = false, ErrorMessage = error };
+
+        public static ExportResult FailWithKey(string errorMessageKey, string detailMessage = null) =>
+            new()
+            {
+                Success = false,
+                ErrorMessageKey = errorMessageKey,
+                ErrorDetailMessage = detailMessage,
+                ErrorMessage = detailMessage ?? errorMessageKey
+            };
 
         public static ExportResult Cancel() =>
             new() { Success = false, ErrorMessage = null };

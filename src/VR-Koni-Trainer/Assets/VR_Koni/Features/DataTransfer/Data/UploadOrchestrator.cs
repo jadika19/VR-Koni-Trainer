@@ -133,16 +133,22 @@ namespace VR_Koni.Features.DataTransfer.Data
                                                         ExportPhase.Uploading, mapped, "PhaseUploading"));
                 });
 
-                UploadResult uploadResult = await provider.UploadAsync(zipPath, uploadProgress, ct);
+                TransferResult uploadResult = await provider.UploadAsync(zipPath, uploadProgress, ct);
 
                 ct.ThrowIfCancellationRequested();
 
                 progress?.Report(new ExportProgress(
                     ExportPhase.Uploading, 100f, "PhaseUploading"));
 
-                if (!uploadResult.Success) return ExportResult.Fail(uploadResult.Message);
-                if (!string.IsNullOrEmpty(uploadResult.UploadUrl))
-                    Debug.Log($"Upload URL: {uploadResult.UploadUrl}");
+                if (!uploadResult.Success)
+                {
+                    return ExportResult.FailWithKey(
+                        GetTransferResultMessageKey(uploadResult.Code),
+                        uploadResult.DetailMessage);
+                }
+
+                if (!string.IsNullOrEmpty(uploadResult.TransferUrl))
+                    Debug.Log($"Upload URL: {uploadResult.TransferUrl}");
 
                 return ExportResult.Ok(zipPath);
 
@@ -179,5 +185,16 @@ namespace VR_Koni.Features.DataTransfer.Data
                 Debug.LogWarning($"Could not delete temporary file: {ex.Message}");
             }
         }
+
+        private static string GetTransferResultMessageKey(TransferResultCode code) =>
+            code switch
+            {
+                TransferResultCode.Success => "NextcloudUploadSuccess",
+                TransferResultCode.Failed => "NextcloudUploadFailed",
+                TransferResultCode.Error => "NextcloudUploadError",
+                TransferResultCode.ProviderNotReady => "NextcloudErrorProviderNotReady",
+                TransferResultCode.FileNotFound => "NextcloudErrorFileNotFound",
+                _ => "NextcloudUploadFailed"
+            };
     }
 }
