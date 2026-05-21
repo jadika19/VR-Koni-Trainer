@@ -1,5 +1,8 @@
 namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 {
+    /// <summary>
+    /// Validation states for a user-entered Nextcloud public-share URL.
+    /// </summary>
     public enum NextcloudPublicShareUrlValidationStatus
     {
         Empty,
@@ -8,6 +11,10 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         Valid
     }
 
+    /// <summary>
+    /// Immutable result of parsing a Nextcloud public-share URL.
+    /// Valid values carry the original share URL, extracted token, and WebDAV base URL.
+    /// </summary>
     public readonly struct ParsedNextcloudUrl
     {
         public bool IsValid { get; }

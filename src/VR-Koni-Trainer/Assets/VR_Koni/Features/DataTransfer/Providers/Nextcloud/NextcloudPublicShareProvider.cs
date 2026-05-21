@@ -9,7 +9,8 @@ using VR_Koni.Features.DataTransfer.Shared;
 namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 {
     /// <summary>
-    /// Upload provider for Nextcloud public shares
+    /// Upload provider adapter for Nextcloud public shares.
+    /// It keeps provider readiness state and maps the reusable WebDAV client result to the upload contract.
     /// </summary>
     public class NextcloudPublicShareProvider : IUploadProvider
     {
@@ -41,12 +42,20 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 
         public event Action<bool> OnReadyStateChanged;
 
+        /// <summary>
+        /// Applies the currently entered public-share URL and updates provider readiness.
+        /// Invalid parsed URLs make the provider unavailable for upload.
+        /// </summary>
         public void Configure(ParsedNextcloudUrl parsedUrl)
         {
             this.parsedUrl = parsedUrl;
             IsReady = parsedUrl.IsValid;
         }
 
+        /// <summary>
+        /// Uploads an already-created zip file to the configured Nextcloud public share.
+        /// Performs provider/file preflight checks before delegating WebDAV transfer to <see cref="NextcloudPublicShareClient"/>.
+        /// </summary>
         public async Task<TransferResult> UploadAsync(
             string zipFilePath,
             IProgress<float> progress,

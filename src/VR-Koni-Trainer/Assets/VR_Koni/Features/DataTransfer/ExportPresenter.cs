@@ -80,6 +80,10 @@ namespace VR_Koni.Features.DataTransfer
             UpdateUploadButtonState();
         }
 
+        /// <summary>
+        /// Releases UI event subscriptions, provider readiness subscriptions, any active cancellation token,
+        /// and the currently visible dialog.
+        /// </summary>
         public void Dispose()
         {
             if (exportButton != null)
@@ -98,6 +102,10 @@ namespace VR_Koni.Features.DataTransfer
         // ═════════════════════════════════════════════════════════════════
         //  UX
         // ═════════════════════════════════════════════════════════════════
+        /// <summary>
+        /// Replaces the active upload transport and keeps upload-button readiness in sync with provider state.
+        /// UI controller binding/unbinding is owned by the view, not by this presenter.
+        /// </summary>
         public void OnProviderChanged(IUploadProvider provider)
         {
             // Unsubscribe from old provider

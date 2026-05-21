@@ -7,12 +7,20 @@ using VR_Koni.UI.Components.Dialog;
 
 namespace VR_Koni.Features.DataTransfer
 {
+    /// <summary>
+    /// Owns the lifecycle of export and upload dialogs.
+    /// It creates dialogs through <see cref="ExportDialogFactory"/>, attaches them to the configured UI layer,
+    /// updates progress content, and resolves localized status/error messages for display.
+    /// </summary>
     public class ExportDialogController
     {
         private VisualElement dialogLayer;
         private Dialog currentDialog;
         private ProgressContent currentProgressContent;
 
+        /// <summary>
+        /// Sets the UI Toolkit layer where transient export/upload dialogs are displayed.
+        /// </summary>
         public void Attach(VisualElement dialogLayer)
         {
             this.dialogLayer = dialogLayer;
@@ -35,6 +43,10 @@ namespace VR_Koni.Features.DataTransfer
             currentProgressContent = progressContent;
         }
 
+        /// <summary>
+        /// Updates the currently visible progress dialog using a progress report from the active export/upload workflow.
+        /// If no progress dialog is visible, the report is ignored.
+        /// </summary>
         public void UpdateProgress(ExportProgress progress)
         {
             if (currentProgressContent == null)
@@ -44,6 +56,9 @@ namespace VR_Koni.Features.DataTransfer
             currentProgressContent.UpdateProgress(progress.Percent, statusText);
         }
 
+        /// <summary>
+        /// Shows the correct terminal dialog for an export operation based on success, cancellation, or failure state.
+        /// </summary>
         public void ShowExportResult(ExportResult result, Action onDismiss)
         {
             if (result.Success)
@@ -61,6 +76,9 @@ namespace VR_Koni.Features.DataTransfer
             ShowDialog(ExportDialogFactory.CreateExportFailed(result.ErrorMessage, onDismiss));
         }
 
+        /// <summary>
+        /// Shows the correct terminal dialog for an upload operation and resolves typed transfer errors to display text.
+        /// </summary>
         public void ShowUploadResult(ExportResult result, Action onDismiss)
         {
             if (result.Success)
@@ -78,6 +96,9 @@ namespace VR_Koni.Features.DataTransfer
             ShowDialog(ExportDialogFactory.CreateUploadFailed(ResolveErrorMessage(result), onDismiss));
         }
 
+        /// <summary>
+        /// Removes the current dialog and clears any progress content reference.
+        /// </summary>
         public void Dismiss()
         {
             currentDialog?.RemoveFromHierarchy();

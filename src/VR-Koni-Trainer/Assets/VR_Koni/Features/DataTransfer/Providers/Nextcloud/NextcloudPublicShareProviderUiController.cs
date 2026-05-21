@@ -5,6 +5,11 @@ using VR_Koni.Domain;
 
 namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 {
+    /// <summary>
+    /// UI Toolkit controller for Nextcloud public-share provider settings.
+    /// It binds the provider UXML, validates URL input, toggles pre-localized validation labels,
+    /// persists URL changes, and configures the UI-free upload transport.
+    /// </summary>
     public class NextcloudPublicShareProviderUiController
     {
         private readonly NextcloudPublicShareProvider transport;
@@ -30,6 +35,10 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             initialUrl = user?.Preferences?.NextcloudUrl ?? "";
         }
 
+        /// <summary>
+        /// Loads and binds the Nextcloud provider settings UI into the supplied container.
+        /// The current saved URL is prefilled and immediately validated so the transport readiness is up to date.
+        /// </summary>
         public void Bind(VisualElement container)
         {
             if (container == null)
@@ -75,6 +84,9 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             ValidateUrl(urlField.value);
         }
 
+        /// <summary>
+        /// Detaches UI callbacks and clears element references owned by this controller.
+        /// </summary>
         public void Unbind()
         {
             urlField?.UnregisterValueChangedCallback(OnUrlChanged);

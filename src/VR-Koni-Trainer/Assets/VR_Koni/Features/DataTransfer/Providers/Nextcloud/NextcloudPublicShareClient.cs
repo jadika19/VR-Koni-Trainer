@@ -10,11 +10,20 @@ using UnityEngine;
 
 namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 {
+    /// <summary>
+    /// UI-free Nextcloud public-share WebDAV client.
+    /// Owns public-share authentication, request headers, URL construction, and file transfer calls.
+    /// Upload providers and future download/list workflows should reuse this client instead of duplicating WebDAV logic.
+    /// </summary>
     public class NextcloudPublicShareClient
     {
         private const string USER_AGENT = "VR-Koni-Trainer/1.0";
         private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(10);
 
+        /// <summary>
+        /// Uploads a local file into the configured public share using WebDAV PUT.
+        /// The parsed URL supplies the share token and WebDAV base URL; callers supply the local path and remote filename.
+        /// </summary>
         public async Task<NextcloudPublicShareUploadResult> UploadAsync(
             ParsedNextcloudUrl url,
             string localFilePath,
@@ -48,6 +57,9 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                 responseBody.Length);
         }
 
+        /// <summary>
+        /// Builds the WebDAV endpoint for a file inside a public share and escapes the remote filename.
+        /// </summary>
         public static string GetWebDavFileUrl(ParsedNextcloudUrl url, string remoteFileName) =>
             $"{url.WebDavBaseUrl}/public.php/dav/files/{url.ShareToken}/{Uri.EscapeDataString(remoteFileName)}";
 
@@ -65,6 +77,10 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         }
     }
 
+    /// <summary>
+    /// Raw HTTP result returned by <see cref="NextcloudPublicShareClient"/>.
+    /// Feature-level providers map this transport result to user-facing transfer result codes.
+    /// </summary>
     public readonly struct NextcloudPublicShareUploadResult
     {
         public bool Success { get; }

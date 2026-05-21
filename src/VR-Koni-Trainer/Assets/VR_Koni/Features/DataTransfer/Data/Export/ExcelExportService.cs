@@ -61,6 +61,10 @@ namespace VR_Koni.Features.DataTransfer.Data.Export
             this.surgeryRepository = surgeryRepository;
         }
 
+        /// <summary>
+        /// Exports all non-admin surgery data into an Excel workbook.
+        /// Unity-dependent image/chart data is resolved before the EPPlus workbook is generated on a background thread.
+        /// </summary>
         public async Task<ExportResult> ExportAsync(
             string targetDirectory,
             string fileName = null,

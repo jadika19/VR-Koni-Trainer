@@ -2,8 +2,16 @@ using System;
 
 namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 {
+    /// <summary>
+    /// Pure parser for Nextcloud public-share URLs.
+    /// It extracts the share token, validates supported schemes, and computes the WebDAV base URL.
+    /// </summary>
     public static class NextcloudPublicShareUrlParser
     {
+        /// <summary>
+        /// Parses a user-entered public-share URL into an immutable value used by transport and UI validation.
+        /// The method never throws for invalid user input; validation failures are represented in the returned value.
+        /// </summary>
         public static ParsedNextcloudUrl Parse(string shareUrl)
         {
             if (string.IsNullOrWhiteSpace(shareUrl))

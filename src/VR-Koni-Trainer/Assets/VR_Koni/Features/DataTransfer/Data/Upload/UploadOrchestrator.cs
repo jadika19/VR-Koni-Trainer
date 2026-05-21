@@ -47,6 +47,10 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
             this.databaseService = databaseService;
         }
 
+        /// <summary>
+        /// Runs the full upload workflow: export Excel, collect database and surgery assets,
+        /// create a zip package, upload through the selected provider, and clean temporary files.
+        /// </summary>
         public async Task<ExportResult> UploadAsync(
             IUploadProvider provider,
             IProgress<ExportProgress> progress = null,
