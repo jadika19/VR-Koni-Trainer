@@ -18,13 +18,13 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
     public class NextcloudPublicShareClient
     {
         private const string USER_AGENT = "VR-Koni-Trainer/1.0";
-        private static readonly TimeSpan Timeout = TimeSpan.FromMinutes(10);
+        private static readonly TimeSpan timeout = TimeSpan.FromMinutes(10);
 
         /// <summary>
         /// Uploads a local file into the configured public share using WebDAV PUT.
         /// The parsed URL supplies the share token and WebDAV base URL; callers supply the local path and remote filename.
         /// </summary>
-        public async Task<NextcloudPublicShareUploadResult> UploadAsync(
+        public static async Task<NextcloudPublicShareUploadResult> UploadAsync(
             ParsedNextcloudUrl url,
             string localFilePath,
             string remoteFileName,
@@ -66,7 +66,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         private static HttpClient CreateHttpClient(ParsedNextcloudUrl url)
         {
             HttpClient httpClient = new();
-            httpClient.Timeout = Timeout;
+            httpClient.Timeout = timeout;
             httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(USER_AGENT);
 
             string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{url.ShareToken}:"));

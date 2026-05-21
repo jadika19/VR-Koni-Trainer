@@ -110,9 +110,7 @@ namespace VR_Koni.Features.DataTransfer
         {
             // Unsubscribe from old provider
             if (currentProvider != null)
-            {
                 currentProvider.OnReadyStateChanged -= OnProviderReadyChanged;
-            }
 
             currentProvider = provider;
 
@@ -262,17 +260,11 @@ namespace VR_Koni.Features.DataTransfer
         private void ApplyResultToState(ExportResult result)
         {
             if (result.Success)
-            {
                 state.SetSuccess(result.FilePath);
-            }
             else if (result.IsCancelled)
-            {
                 state.SetCancelled();
-            }
             else
-            {
                 state.SetFailed(result.ErrorMessage);
-            }
         }
 
         // ═════════════════════════════════════════════════════════════════

@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using VR_Koni.Features.DataTransfer.Data.Export;
 
-namespace VR_Koni.DataTransfer.Tests
+namespace VR_Koni.Tests.DataTransfer
 {
     /// <summary>
     /// In-memory mock for IExcelExportService.
@@ -82,14 +82,12 @@ namespace VR_Koni.DataTransfer.Tests
 
             ct.ThrowIfCancellationRequested();
 
-            if (ReportProgress)
-            {
-                ReportAndCapture(progress, new ExportProgress(
-                    ExportPhase.Exporting, 50f, "PhaseExporting"));
+            if (!ReportProgress) return ResultToReturn;
+            ReportAndCapture(progress, new ExportProgress(
+                                                          ExportPhase.Exporting, 50f, "PhaseExporting"));
 
-                ReportAndCapture(progress, new ExportProgress(
-                    ExportPhase.Exporting, 100f, "PhaseExporting"));
-            }
+            ReportAndCapture(progress, new ExportProgress(
+                                                          ExportPhase.Exporting, 100f, "PhaseExporting"));
 
             return ResultToReturn;
         }
@@ -107,7 +105,7 @@ namespace VR_Koni.DataTransfer.Tests
         {
             CallCount = 0;
             LastTargetDirectory = null;
-            LastCancellationToken = default;
+            LastCancellationToken = CancellationToken.None;
             ProgressReports.Clear();
         }
     }

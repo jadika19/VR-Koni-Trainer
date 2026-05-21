@@ -80,9 +80,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Export
                 fileName = $"KoniExport__{timestamp}.xlsx";
             }
             else if (!fileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
-            {
                 fileName += ".xlsx";
-            }
 
             string filePath = Path.Combine(targetDirectory, fileName);
 

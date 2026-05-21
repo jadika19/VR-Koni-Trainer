@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -63,6 +62,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
         /// Create a zip file containing all the files and folders to upload
         /// </summary>
         /// <param name="progress">Progress callback (0.0 to 1.0)</param>
+        /// <param name="ct">cancel token</param>
         /// <returns>Path to the created zip file</returns>
         public async Task<string> CreateZipAsync(IProgress<float> progress = null, CancellationToken ct = default)
         {

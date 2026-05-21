@@ -12,7 +12,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void Ok_SetsSuccessAndFilePath()
         {
-            var result = ExportResult.Ok("/path/to/file.xlsx");
+            ExportResult result = ExportResult.Ok("/path/to/file.xlsx");
 
             Assert.IsTrue(result.Success);
             Assert.AreEqual("/path/to/file.xlsx", result.FilePath);
@@ -23,7 +23,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void Fail_SetsErrorMessage()
         {
-            var result = ExportResult.Fail("disk full");
+            ExportResult result = ExportResult.Fail("disk full");
 
             Assert.IsFalse(result.Success);
             Assert.AreEqual("disk full", result.ErrorMessage);
@@ -34,7 +34,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void FailWithKey_SetsErrorMessageKeyAndFallbackMessage()
         {
-            var result = ExportResult.FailWithKey("NextcloudUploadFailed", "503 Service Unavailable");
+            ExportResult result = ExportResult.FailWithKey("NextcloudUploadFailed", "503 Service Unavailable");
 
             Assert.IsFalse(result.Success);
             Assert.AreEqual("NextcloudUploadFailed", result.ErrorMessageKey);
@@ -46,7 +46,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void Cancel_SetsIsCancelled()
         {
-            var result = ExportResult.Cancel();
+            ExportResult result = ExportResult.Cancel();
 
             Assert.IsFalse(result.Success);
             Assert.IsNull(result.ErrorMessage);
@@ -70,7 +70,7 @@ namespace VR_Koni.Tests.DataTransfer
         public void IsCancelled_TrueOnlyWhenNotSuccessAndNoError()
         {
             // This is the contract: Cancel() = !Success + null ErrorMessage
-            var result = ExportResult.Cancel();
+            ExportResult result = ExportResult.Cancel();
             Assert.IsTrue(!result.Success && result.ErrorMessage == null);
             Assert.IsTrue(result.IsCancelled);
         }
@@ -203,7 +203,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void NewProvider_IsNotReady()
         {
-            var provider = new NextcloudPublicShareProvider();
+            NextcloudPublicShareProvider provider = new();
 
             Assert.IsFalse(provider.IsReady);
         }
@@ -211,7 +211,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void Configure_InvalidUrl_SetsNotReady()
         {
-            var provider = new NextcloudPublicShareProvider();
+            NextcloudPublicShareProvider provider = new();
 
             provider.Configure(NextcloudPublicShareUrlParser.Parse(""));
 
@@ -221,7 +221,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void Configure_ValidUrl_SetsReady()
         {
-            var provider = new NextcloudPublicShareProvider();
+            NextcloudPublicShareProvider provider = new();
 
             provider.Configure(NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token"));
 
@@ -231,7 +231,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void Configure_RaisesReadyStateChangedOnlyWhenValueChanges()
         {
-            var provider = new NextcloudPublicShareProvider();
+            NextcloudPublicShareProvider provider = new();
             int eventCount = 0;
             bool lastReadyState = false;
             provider.OnReadyStateChanged += isReady =>
@@ -251,7 +251,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void UploadAsync_NotReady_ReturnsProviderNotReady()
         {
-            var provider = new NextcloudPublicShareProvider();
+            NextcloudPublicShareProvider provider = new();
 
             TransferResult result = provider.UploadAsync("/tmp/file.zip", null).GetAwaiter().GetResult();
 
@@ -262,7 +262,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void UploadAsync_MissingFile_ReturnsFileNotFound()
         {
-            var provider = new NextcloudPublicShareProvider();
+            NextcloudPublicShareProvider provider = new();
             provider.Configure(NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token"));
 
             TransferResult result = provider.UploadAsync("/tmp/vr-koni-missing-upload.zip", null)

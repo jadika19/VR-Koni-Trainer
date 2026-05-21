@@ -73,21 +73,21 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             try
             {
                 if (!url.IsValid)
+                {
                     return TransferResult.Failed(
-                        TransferResultCode.Failed,
-                        "Could not extract share token from URL");
+                                                 TransferResultCode.Failed,
+                                                 "Could not extract share token from URL");
+                }
 
                 string fileName = Path.GetFileName(zipFilePath);
                 NextcloudPublicShareUploadResult uploadResult =
-                    await client.UploadAsync(url, zipFilePath, fileName, progress, ct);
+                    await NextcloudPublicShareClient.UploadAsync(url, zipFilePath, fileName, progress, ct);
 
                 if (uploadResult.Success)
-                {
                     return TransferResult.Successful(url.ShareUrl);
-                }
 
                 Debug.LogWarning(
-                    $"Upload failed with status {uploadResult.StatusCode} {uploadResult.ReasonPhrase}. Response body length: {uploadResult.ResponseBodyLength}");
+                                 $"Upload failed with status {uploadResult.StatusCode} {uploadResult.ReasonPhrase}. Response body length: {uploadResult.ResponseBodyLength}");
                 return TransferResult.Failed(TransferResultCode.Failed, uploadResult.DetailMessage);
             }
             catch (OperationCanceledException)

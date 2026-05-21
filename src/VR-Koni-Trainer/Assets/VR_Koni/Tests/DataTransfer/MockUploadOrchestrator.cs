@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using VR_Koni.Features.DataTransfer.Data.Export;
 using VR_Koni.Features.DataTransfer.Data.Upload;
 
-namespace VR_Koni.DataTransfer.Tests
+namespace VR_Koni.Tests.DataTransfer
 {
     /// <summary>
     /// In-memory mock for IUploadOrchestrator.
@@ -85,14 +85,12 @@ namespace VR_Koni.DataTransfer.Tests
 
             ct.ThrowIfCancellationRequested();
 
-            if (ReportProgress)
-            {
-                ReportAndCapture(progress, new ExportProgress(
-                    ExportPhase.Zipping, 50f, "PhaseZipping"));
+            if (!ReportProgress) return ResultToReturn;
+            ReportAndCapture(progress, new ExportProgress(
+                                                          ExportPhase.Zipping, 50f, "PhaseZipping"));
 
-                ReportAndCapture(progress, new ExportProgress(
-                    ExportPhase.Uploading, 100f, "PhaseUploading"));
-            }
+            ReportAndCapture(progress, new ExportProgress(
+                                                          ExportPhase.Uploading, 100f, "PhaseUploading"));
 
             return ResultToReturn;
         }
@@ -110,7 +108,7 @@ namespace VR_Koni.DataTransfer.Tests
         {
             CallCount = 0;
             LastProvider = null;
-            LastCancellationToken = default;
+            LastCancellationToken = CancellationToken.None;
             ProgressReports.Clear();
         }
     }

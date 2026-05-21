@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using NUnit.Framework;
-using VR_Koni.DataTransfer.Tests;
 using VR_Koni.Features.DataTransfer.Data.Export;
 
 namespace VR_Koni.Tests.DataTransfer
@@ -53,8 +52,8 @@ namespace VR_Koni.Tests.DataTransfer
         public void ExportAsync_ReportsProgress()
         {
             mock.ReportProgress = true;
-            var received = new List<ExportProgress>();
-            var progress = new Progress<ExportProgress>(p => received.Add(p));
+            List<ExportProgress> received = new();
+            Progress<ExportProgress> progress = new(p => received.Add(p));
 
             mock.ExportAsync("/tmp", progress: progress).GetAwaiter().GetResult();
 
@@ -104,7 +103,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void ExportAsync_ThrowsOnCancelledToken()
         {
-            var cts = new CancellationTokenSource();
+            CancellationTokenSource cts = new();
             cts.Cancel();
 
             Assert.Throws<OperationCanceledException>(() =>
@@ -114,7 +113,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void ExportAsync_CapturesCancellationToken()
         {
-            var cts = new CancellationTokenSource();
+            CancellationTokenSource cts = new();
 
             mock.ExportAsync("/tmp", ct: cts.Token).GetAwaiter().GetResult();
 
@@ -181,7 +180,7 @@ namespace VR_Koni.Tests.DataTransfer
         [Test]
         public void UploadAsync_ThrowsOnCancelledToken()
         {
-            var cts = new CancellationTokenSource();
+            CancellationTokenSource cts = new();
             cts.Cancel();
 
             Assert.Throws<OperationCanceledException>(() =>

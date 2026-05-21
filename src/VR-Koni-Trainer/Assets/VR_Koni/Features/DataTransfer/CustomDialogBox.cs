@@ -25,13 +25,9 @@ namespace VR_Koni.Features.DataTransfer
             FileBrowser.ShowLoadDialog(onSuccess: (paths) =>
                                        {
                                            if (paths.Length > 0)
-                                           {
                                                tcs.TrySetResult(paths[0]); //return only the first file since we don't support multi load here
-                                           }
                                            else
-                                           {
                                                tcs.TrySetResult(null);
-                                           }
                                        },                                       
                                        onCancel: () => tcs.TrySetResult(null),
                                        pickMode: FileBrowser.PickMode.Files,
@@ -56,12 +52,11 @@ namespace VR_Koni.Features.DataTransfer
 
             FileBrowser.ShowSaveDialog(
             onSuccess: (paths) => {
-                    if (!string.IsNullOrEmpty(paths?[0])) {
-                        tcs.TrySetResult(paths?[0]);
-                    } else {
+                    if (!string.IsNullOrEmpty(paths?[0]))
+                        tcs.TrySetResult(paths[0]);
+                    else
                         tcs.TrySetResult(null);
-                    }
-                },                
+            },                
                 onCancel: () => tcs.TrySetResult(""),
                 pickMode: FileBrowser.PickMode.Files,
                 allowMultiSelection: false,
