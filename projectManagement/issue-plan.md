@@ -175,10 +175,11 @@ before implementation:
   Unity Editor before code implementation continues. The feature should own export,
   upload, future download/import package-transfer code, and their shared transfer
   contracts. Do not create a generic `Core.Transport` abstraction for this issue.
-- **`TransferResult` placement**: move to a standalone top-level class in the
-  DataTransfer feature namespace. It is not a Domain model and should not be placed
-  under `Domain`. It is also not specific to the interface contract and should not be
-  nested inside `IUploadProvider`.
+- **`TransferResult` placement**: move to a standalone top-level class under
+  `Features/DataTransfer/Shared`. It is shared by upload now and future
+  upload/download transfer workflows, but it is not a Domain model and should not be
+  placed under `Domain`. It is also not specific to the interface contract and should
+  not be nested inside `IUploadProvider`.
 - **Concrete class name**: keep `NextcloudPublicShareProvider`. The class is named
   after the service it connects to, not the operation it performs. It implements
   `IUploadProvider` now and can implement additional transport interfaces (package
@@ -194,11 +195,11 @@ before implementation:
 ### `TransferResult`
 
 Move the nested `TransferResult` class out of `IUploadProvider` and into its own file
-in the DataTransfer feature namespace, for example
-`VR_Koni.Features.DataTransfer.Data`. The type is reused by upload now and can later
-be reused by review-source download/list work inside the same feature. Do not put it
-in `Domain`, because it describes transfer workflow outcome rather than clinical or
-business domain data.
+under `Features/DataTransfer/Shared`, using
+`VR_Koni.Features.DataTransfer.Shared`. The type is reused by upload now and can
+later be reused by review-source download/list work inside the same feature. Do not
+put it in `Domain`, because it describes transfer workflow outcome rather than
+clinical or business domain data.
 
 Replace any localized string message field with a typed `TransferResultCode` enum so
 the transport carries no localization dependency. Update all references in

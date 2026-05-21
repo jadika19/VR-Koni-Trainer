@@ -19,7 +19,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         private bool isReady;
         private ParsedNextcloudUrl parsedUrl = ParsedNextcloudUrl.Invalid(
             NextcloudPublicShareUrlValidationStatus.Empty);
-        
+
         public bool IsReady
         {
             get => isReady;
@@ -32,14 +32,17 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         }
 
         public event Action<bool> OnReadyStateChanged;
-        
+
         public void Configure(ParsedNextcloudUrl parsedUrl)
         {
             this.parsedUrl = parsedUrl;
             IsReady = parsedUrl.IsValid;
         }
-        
-        public async Task<TransferResult> UploadAsync(string zipFilePath, IProgress<float> progress, CancellationToken ct = default)
+
+        public async Task<TransferResult> UploadAsync(
+            string zipFilePath,
+            IProgress<float> progress,
+            CancellationToken ct = default)
         {
             if (!IsReady)
                 return TransferResult.Failed(TransferResultCode.ProviderNotReady);
@@ -49,7 +52,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 
             ct.ThrowIfCancellationRequested();
             ParsedNextcloudUrl url = parsedUrl;
-            
+
             try
             {
                 if (!url.IsValid)
@@ -60,31 +63,31 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                 using HttpClient httpClient = new();
                 httpClient.Timeout = TimeSpan.FromMinutes(10); // Long timeout for large files
                 httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("VR-Koni-Trainer/1.0");
-                    
+
                 // Set up Basic Authentication (username: share token, password: empty)
                 string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{url.ShareToken}:"));
                 httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", authValue);
-                    
+
                 // Add required header
                 httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
-                    
+
                 string fileName = Path.GetFileName(zipFilePath);
                 string uploadUrl = $"{url.WebDavBaseUrl}/public.php/dav/files/{url.ShareToken}/{Uri.EscapeDataString(fileName)}";
-                    
+
                 Debug.Log($"Uploading to: {uploadUrl}");
-                    
+
                 // Read file
                 byte[] fileData = await File.ReadAllBytesAsync(zipFilePath, ct);
-                    
+
                 // Create content with progress tracking
                 using ProgressableStreamContent content = new(fileData, progress);
                 content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
-                        
+
                 // Upload using PUT request
                 HttpResponseMessage response = await httpClient.PutAsync(uploadUrl, content, ct);
-                        
+
                 progress?.Report(1.0f);
-                        
+
                 if (response.IsSuccessStatusCode || response.StatusCode == System.Net.HttpStatusCode.Created)
                 {
                     return TransferResult.Successful(url.ShareUrl);
@@ -107,7 +110,6 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                 return TransferResult.Failed(TransferResultCode.Error, ex.Message);
             }
         }
-        
     }
 
     /// <summary>
@@ -115,17 +117,18 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
     /// </summary>
     internal class ProgressableStreamContent : HttpContent
     {
-        private readonly byte[] content;
-        private readonly IProgress<float> progress;
         private const float PROGRESS_REPORT_STEP = 0.05f;
         private const int BUFFER_SIZE = 8192;
-        
+
+        private readonly byte[] content;
+        private readonly IProgress<float> progress;
+
         public ProgressableStreamContent(byte[] content, IProgress<float> progress)
         {
             this.content = content ?? throw new ArgumentNullException(nameof(content));
             this.progress = progress;
         }
-        
+
         protected override async Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext context)
         {
             using MemoryStream memoryStream = new(content);
@@ -134,7 +137,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             long bytesUploaded = 0;
             float lastReportedProgress = 0f;
             int bytesRead;
-                
+
             while ((bytesRead = await memoryStream.ReadAsync(buffer, 0, buffer.Length)) > 0)
             {
                 await stream.WriteAsync(buffer, 0, bytesRead);
@@ -148,12 +151,11 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                 progress?.Report(currentProgress);
             }
         }
-        
+
         protected override bool TryComputeLength(out long length)
         {
             length = content.Length;
             return true;
         }
     }
-
 }
