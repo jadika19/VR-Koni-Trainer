@@ -21,6 +21,8 @@ namespace VR_Koni.Features.DataTransfer.Data
         private Label validationLabel;
         private Label helperLabel;
         private bool isReady;
+        private ParsedNextcloudUrl parsedUrl = ParsedNextcloudUrl.Invalid(
+            NextcloudPublicShareUrlValidationStatus.Empty);
         private readonly string initialUrl;
         private readonly Action<string> onUrlChanged;
         
@@ -140,33 +142,25 @@ namespace VR_Koni.Features.DataTransfer.Data
         
         private void ValidateUrl(string url)
         {
-            // Check if URL is empty
-            if (string.IsNullOrWhiteSpace(url))
+            parsedUrl = NextcloudPublicShareUrlParser.Parse(url);
+            IsReady = parsedUrl.IsValid;
+
+            switch (parsedUrl.ValidationStatus)
             {
-                ShowValidationMessage(GetLocalizedString(validationEmptyUrlLocalized), true);
-                IsReady = false;
-                return;
+                case NextcloudPublicShareUrlValidationStatus.Valid:
+                    ShowValidationMessage(GetLocalizedString(validationValidUrlLocalized), false);
+                    break;
+                case NextcloudPublicShareUrlValidationStatus.InvalidScheme:
+                    ShowValidationMessage(GetLocalizedString(validationInvalidSchemeLocalized), true);
+                    break;
+                case NextcloudPublicShareUrlValidationStatus.InvalidFormat:
+                    ShowValidationMessage(GetLocalizedString(validationInvalidFormatLocalized), true);
+                    break;
+                case NextcloudPublicShareUrlValidationStatus.Empty:
+                default:
+                    ShowValidationMessage(GetLocalizedString(validationEmptyUrlLocalized), true);
+                    break;
             }
-            
-            // Check if it's a valid URL
-            if (!Uri.TryCreate(url, UriKind.Absolute, out Uri uriResult))
-            {
-                ShowValidationMessage(GetLocalizedString(validationInvalidFormatLocalized), true);
-                IsReady = false;
-                return;
-            }
-            
-            // Check if it uses HTTP or HTTPS
-            if (uriResult.Scheme != Uri.UriSchemeHttp && uriResult.Scheme != Uri.UriSchemeHttps)
-            {
-                ShowValidationMessage(GetLocalizedString(validationInvalidSchemeLocalized), true);
-                IsReady = false;
-                return;
-            }
-            
-            // All validations passed
-            ShowValidationMessage(GetLocalizedString(validationValidUrlLocalized), false);
-            IsReady = true;
         }
         
         private void ShowValidationMessage(string message, bool isError)
@@ -186,14 +180,11 @@ namespace VR_Koni.Features.DataTransfer.Data
                 return TransferResult.Failed(TransferResultCode.FileNotFound, zipFilePath);
 
             ct.ThrowIfCancellationRequested();
-            string shareUrl = urlField.value.Trim();
+            ParsedNextcloudUrl url = parsedUrl;
             
             try
             {
-                // Extract share token from URL
-                // URL format: https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
-                string shareToken = ExtractShareToken(shareUrl);
-                if (string.IsNullOrEmpty(shareToken))
+                if (!url.IsValid)
                     return TransferResult.Failed(
                         TransferResultCode.Failed,
                         "Could not extract share token from URL");
@@ -203,15 +194,14 @@ namespace VR_Koni.Features.DataTransfer.Data
                 httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("VR-Koni-Trainer/1.0");
                     
                 // Set up Basic Authentication (username: share token, password: empty)
-                string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{shareToken}:"));
+                string authValue = Convert.ToBase64String(Encoding.ASCII.GetBytes($"{url.ShareToken}:"));
                 httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", authValue);
                     
                 // Add required header
                 httpClient.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
                     
-                string baseUrl = GetBaseUrl(shareUrl);
                 string fileName = Path.GetFileName(zipFilePath);
-                string uploadUrl = $"{baseUrl}/public.php/dav/files/{shareToken}/{Uri.EscapeDataString(fileName)}";
+                string uploadUrl = $"{url.WebDavBaseUrl}/public.php/dav/files/{url.ShareToken}/{Uri.EscapeDataString(fileName)}";
                     
                 Debug.Log($"Uploading to: {uploadUrl}");
                     
@@ -229,7 +219,7 @@ namespace VR_Koni.Features.DataTransfer.Data
                         
                 if (response.IsSuccessStatusCode || response.StatusCode == System.Net.HttpStatusCode.Created)
                 {
-                    return TransferResult.Successful(shareUrl);
+                    return TransferResult.Successful(url.ShareUrl);
                 }
 
                 string errorMessage = await response.Content.ReadAsStringAsync();
@@ -248,50 +238,6 @@ namespace VR_Koni.Features.DataTransfer.Data
                 Debug.LogError($"Nextcloud upload error: {ex}");
                 return TransferResult.Failed(TransferResultCode.Error, ex.Message);
             }
-        }
-        
-        private static string ExtractShareToken(string shareUrl)
-        {
-            // Extract token from URLs like:
-            // https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
-            // https://cloud.h-da.de/index.php/s/rtfxeoQ35zLRc9y
-            
-            try
-            {
-                Uri uri = new(shareUrl);
-                string path = uri.AbsolutePath;
-                
-                // Remove trailing slash
-                path = path.TrimEnd('/');
-                
-                // Get the last segment after /s/
-                int sIndex = path.LastIndexOf("/s/", StringComparison.Ordinal);
-                if (sIndex >= 0)
-                    return path[(sIndex + 3)..];
-
-                // Fallback: just get the last segment
-                int lastSlash = path.LastIndexOf('/');
-                return lastSlash >= 0 ? path[(lastSlash + 1)..] : null;
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Error extracting share token: {ex.Message}");
-                return null;
-            }
-        }
-        
-        private static string GetBaseUrl(string shareUrl)
-        {
-            // Extract base URL from share URL
-            // From: https://cloud.h-da.de/s/rtfxeoQ35zLRc9y
-            // To: https://cloud.h-da.de
-            
-            Uri uri = new(shareUrl);
-            string baseUrl = $"{uri.Scheme}://{uri.Host}";
-            if (!uri.IsDefaultPort)
-                baseUrl += $":{uri.Port}";
-
-            return baseUrl;
         }
         
         public void Cleanup()
@@ -348,6 +294,86 @@ namespace VR_Koni.Features.DataTransfer.Data
         {
             length = content.Length;
             return true;
+        }
+    }
+
+    public enum NextcloudPublicShareUrlValidationStatus
+    {
+        Empty,
+        InvalidFormat,
+        InvalidScheme,
+        Valid
+    }
+
+    public readonly struct ParsedNextcloudUrl
+    {
+        public bool IsValid { get; }
+        public NextcloudPublicShareUrlValidationStatus ValidationStatus { get; }
+        public string ShareUrl { get; }
+        public string ShareToken { get; }
+        public string WebDavBaseUrl { get; }
+
+        private ParsedNextcloudUrl(
+            bool isValid,
+            NextcloudPublicShareUrlValidationStatus validationStatus,
+            string shareUrl,
+            string shareToken,
+            string webDavBaseUrl)
+        {
+            IsValid = isValid;
+            ValidationStatus = validationStatus;
+            ShareUrl = shareUrl;
+            ShareToken = shareToken;
+            WebDavBaseUrl = webDavBaseUrl;
+        }
+
+        public static ParsedNextcloudUrl Valid(string shareUrl, string shareToken, string webDavBaseUrl) =>
+            new(true, NextcloudPublicShareUrlValidationStatus.Valid, shareUrl, shareToken, webDavBaseUrl);
+
+        public static ParsedNextcloudUrl Invalid(NextcloudPublicShareUrlValidationStatus validationStatus) =>
+            new(false, validationStatus, null, null, null);
+    }
+
+    public static class NextcloudPublicShareUrlParser
+    {
+        public static ParsedNextcloudUrl Parse(string shareUrl)
+        {
+            if (string.IsNullOrWhiteSpace(shareUrl))
+                return ParsedNextcloudUrl.Invalid(NextcloudPublicShareUrlValidationStatus.Empty);
+
+            string trimmedUrl = shareUrl.Trim();
+            if (!Uri.TryCreate(trimmedUrl, UriKind.Absolute, out Uri uri))
+                return ParsedNextcloudUrl.Invalid(NextcloudPublicShareUrlValidationStatus.InvalidFormat);
+
+            if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)
+                return ParsedNextcloudUrl.Invalid(NextcloudPublicShareUrlValidationStatus.InvalidScheme);
+
+            string shareToken = ExtractShareToken(uri);
+            if (string.IsNullOrWhiteSpace(shareToken))
+                return ParsedNextcloudUrl.Invalid(NextcloudPublicShareUrlValidationStatus.InvalidFormat);
+
+            return ParsedNextcloudUrl.Valid(trimmedUrl, shareToken, GetBaseUrl(uri));
+        }
+
+        private static string ExtractShareToken(Uri uri)
+        {
+            string path = uri.AbsolutePath.TrimEnd('/');
+
+            int sIndex = path.LastIndexOf("/s/", StringComparison.Ordinal);
+            if (sIndex >= 0)
+                return path[(sIndex + 3)..];
+
+            int lastSlash = path.LastIndexOf('/');
+            return lastSlash >= 0 ? path[(lastSlash + 1)..] : null;
+        }
+
+        private static string GetBaseUrl(Uri uri)
+        {
+            string baseUrl = $"{uri.Scheme}://{uri.Host}";
+            if (!uri.IsDefaultPort)
+                baseUrl += $":{uri.Port}";
+
+            return baseUrl;
         }
     }
 }

@@ -73,5 +73,82 @@ namespace VR_Koni.Tests.Export
             Assert.IsTrue(result.IsCancelled);
         }
     }
+
+    [TestFixture]
+    public class NextcloudPublicShareUrlParserTests
+    {
+        [Test]
+        public void Parse_EmptyUrl_ReturnsEmptyStatus()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("");
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(NextcloudPublicShareUrlValidationStatus.Empty, result.ValidationStatus);
+        }
+
+        [Test]
+        public void Parse_InvalidUrl_ReturnsInvalidFormatStatus()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("not a url");
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(NextcloudPublicShareUrlValidationStatus.InvalidFormat, result.ValidationStatus);
+        }
+
+        [Test]
+        public void Parse_NonHttpScheme_ReturnsInvalidSchemeStatus()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("ftp://cloud.example.com/s/token");
+
+            Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(NextcloudPublicShareUrlValidationStatus.InvalidScheme, result.ValidationStatus);
+        }
+
+        [Test]
+        public void Parse_SharePath_ExtractsTokenAndBaseUrl()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token");
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("token", result.ShareToken);
+            Assert.AreEqual("https://cloud.example.com", result.WebDavBaseUrl);
+        }
+
+        [Test]
+        public void Parse_IndexPhpSharePath_ExtractsToken()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/index.php/s/token");
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("token", result.ShareToken);
+        }
+
+        [Test]
+        public void Parse_TrailingSlash_ExtractsToken()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token/");
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("token", result.ShareToken);
+        }
+
+        [Test]
+        public void Parse_FallbackLastSegment_ExtractsToken()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/public/token");
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("token", result.ShareToken);
+        }
+
+        [Test]
+        public void Parse_CustomPort_IncludesPortInBaseUrl()
+        {
+            ParsedNextcloudUrl result = NextcloudPublicShareUrlParser.Parse("https://cloud.example.com:8443/s/token");
+
+            Assert.IsTrue(result.IsValid);
+            Assert.AreEqual("https://cloud.example.com:8443", result.WebDavBaseUrl);
+        }
+    }
 }
 #endif
