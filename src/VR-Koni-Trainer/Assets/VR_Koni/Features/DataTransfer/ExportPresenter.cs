@@ -75,6 +75,8 @@ namespace VR_Koni.Features.DataTransfer
 
             if (uploadButton != null)
                 uploadButton.clicked += OnUploadClicked;
+
+            UpdateUploadButtonState();
         }
 
         public void Dispose()

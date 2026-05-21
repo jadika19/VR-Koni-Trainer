@@ -150,5 +150,57 @@ namespace VR_Koni.Tests.Export
             Assert.AreEqual("https://cloud.example.com:8443", result.WebDavBaseUrl);
         }
     }
+
+    [TestFixture]
+    public class NextcloudPublicShareProviderTests
+    {
+        [Test]
+        public void NewProvider_IsNotReady()
+        {
+            var provider = new NextcloudPublicShareProvider();
+
+            Assert.IsFalse(provider.IsReady);
+        }
+
+        [Test]
+        public void Configure_InvalidUrl_SetsNotReady()
+        {
+            var provider = new NextcloudPublicShareProvider();
+
+            provider.Configure(NextcloudPublicShareUrlParser.Parse(""));
+
+            Assert.IsFalse(provider.IsReady);
+        }
+
+        [Test]
+        public void Configure_ValidUrl_SetsReady()
+        {
+            var provider = new NextcloudPublicShareProvider();
+
+            provider.Configure(NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token"));
+
+            Assert.IsTrue(provider.IsReady);
+        }
+
+        [Test]
+        public void Configure_RaisesReadyStateChangedOnlyWhenValueChanges()
+        {
+            var provider = new NextcloudPublicShareProvider();
+            int eventCount = 0;
+            bool lastReadyState = false;
+            provider.OnReadyStateChanged += isReady =>
+            {
+                eventCount++;
+                lastReadyState = isReady;
+            };
+
+            provider.Configure(NextcloudPublicShareUrlParser.Parse(""));
+            provider.Configure(NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token"));
+            provider.Configure(NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token2"));
+
+            Assert.AreEqual(1, eventCount);
+            Assert.IsTrue(lastReadyState);
+        }
+    }
 }
 #endif
