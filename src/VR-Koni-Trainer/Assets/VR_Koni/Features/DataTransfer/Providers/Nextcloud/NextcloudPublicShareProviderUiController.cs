@@ -17,7 +17,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         private Label validationInvalidSchemeLabel;
         private Label validationValidUrlLabel;
 
-        private static string uxmlPath => "UI/Providers/UXML/NextcloudPublicShare";
+        private const string UXML_PATH = "UI/Providers/UXML/NextcloudPublicShare";
 
         public NextcloudPublicShareProviderUiController(
             NextcloudPublicShareProvider transport,
@@ -32,10 +32,16 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 
         public void Bind(VisualElement container)
         {
-            VisualTreeAsset visualTree = Resources.Load<VisualTreeAsset>(uxmlPath);
+            if (container == null)
+            {
+                Debug.LogError("Cannot bind Nextcloud provider UI without a container.");
+                return;
+            }
+
+            VisualTreeAsset visualTree = Resources.Load<VisualTreeAsset>(UXML_PATH);
             if (!visualTree)
             {
-                Debug.LogError($"Failed to load UXML at path: {uxmlPath}. Make sure the file exists in Resources/{uxmlPath}.uxml");
+                Debug.LogError($"Failed to load UXML at path: {UXML_PATH}. Make sure the file exists in Resources/{UXML_PATH}.uxml");
                 return;
             }
 

@@ -1,5 +1,6 @@
-using System.Threading.Tasks;
+using System;
 using System.Threading;
+using System.Threading.Tasks;
 using VR_Koni.Features.DataTransfer.Shared;
 
 namespace VR_Koni.Features.DataTransfer.Data.Upload
@@ -17,7 +18,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
         /// <summary>
         /// Event fired when the ready state changes
         /// </summary>
-        event System.Action<bool> OnReadyStateChanged;
+        event Action<bool> OnReadyStateChanged;
 
         /// <summary>
         /// Upload the zipped file to the provider's destination
@@ -26,6 +27,9 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
         /// <param name="progress">Progress callback (0.0 to 1.0)</param>
         /// <param name="ct">Cancellation token for aborting an in-progress upload</param>
         /// <returns>Result of the transfer operation</returns>
-        Task<TransferResult> UploadAsync(string zipFilePath, System.IProgress<float> progress, CancellationToken ct = default);
+        Task<TransferResult> UploadAsync(
+            string zipFilePath,
+            IProgress<float> progress,
+            CancellationToken ct = default);
     }
 }
