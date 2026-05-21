@@ -6,7 +6,7 @@ using NUnit.Framework;
 using VR_Koni.DataTransfer.Tests;
 using VR_Koni.Features.DataTransfer.Data.Export;
 
-namespace VR_Koni.Tests.Export
+namespace VR_Koni.Tests.DataTransfer
 {
     /// <summary>
     /// Tests the mock services to verify they honor the contract

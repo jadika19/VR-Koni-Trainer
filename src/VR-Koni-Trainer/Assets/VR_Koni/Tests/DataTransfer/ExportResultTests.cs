@@ -4,7 +4,7 @@ using VR_Koni.Features.DataTransfer.Data.Export;
 using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
 using VR_Koni.Features.DataTransfer.Shared;
 
-namespace VR_Koni.Tests.Export
+namespace VR_Koni.Tests.DataTransfer
 {
     [TestFixture]
     public class ExportResultTests
