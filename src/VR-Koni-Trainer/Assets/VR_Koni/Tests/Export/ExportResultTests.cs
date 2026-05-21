@@ -75,6 +75,34 @@ namespace VR_Koni.Tests.Export
     }
 
     [TestFixture]
+    public class TransferResultTests
+    {
+        [Test]
+        public void Successful_SetsSuccessCodeAndTransferUrl()
+        {
+            TransferResult result = TransferResult.Successful("https://cloud.example.com/s/token");
+
+            Assert.IsTrue(result.Success);
+            Assert.AreEqual(TransferResultCode.Success, result.Code);
+            Assert.AreEqual("https://cloud.example.com/s/token", result.TransferUrl);
+            Assert.IsNull(result.DetailMessage);
+        }
+
+        [Test]
+        public void Failed_SetsCodeAndDetailMessage()
+        {
+            TransferResult result = TransferResult.Failed(
+                TransferResultCode.FileNotFound,
+                "/tmp/missing.zip");
+
+            Assert.IsFalse(result.Success);
+            Assert.AreEqual(TransferResultCode.FileNotFound, result.Code);
+            Assert.AreEqual("/tmp/missing.zip", result.DetailMessage);
+            Assert.IsNull(result.TransferUrl);
+        }
+    }
+
+    [TestFixture]
     public class NextcloudPublicShareUrlParserTests
     {
         [Test]
@@ -200,6 +228,32 @@ namespace VR_Koni.Tests.Export
 
             Assert.AreEqual(1, eventCount);
             Assert.IsTrue(lastReadyState);
+        }
+
+        [Test]
+        public void UploadAsync_NotReady_ReturnsProviderNotReady()
+        {
+            var provider = new NextcloudPublicShareProvider();
+
+            TransferResult result = provider.UploadAsync("/tmp/file.zip", null).GetAwaiter().GetResult();
+
+            Assert.IsFalse(result.Success);
+            Assert.AreEqual(TransferResultCode.ProviderNotReady, result.Code);
+        }
+
+        [Test]
+        public void UploadAsync_MissingFile_ReturnsFileNotFound()
+        {
+            var provider = new NextcloudPublicShareProvider();
+            provider.Configure(NextcloudPublicShareUrlParser.Parse("https://cloud.example.com/s/token"));
+
+            TransferResult result = provider.UploadAsync("/tmp/vr-koni-missing-upload.zip", null)
+                .GetAwaiter()
+                .GetResult();
+
+            Assert.IsFalse(result.Success);
+            Assert.AreEqual(TransferResultCode.FileNotFound, result.Code);
+            Assert.AreEqual("/tmp/vr-koni-missing-upload.zip", result.DetailMessage);
         }
     }
 }
