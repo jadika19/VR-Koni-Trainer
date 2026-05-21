@@ -185,7 +185,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 switchObjectButton.style.position = Position.Absolute;
                 switchObjectButton.style.bottom = 16;
                 switchObjectButton.style.right = 16;
-                switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
+                switchObjectButton.SetBinding("text", switchObjectButtonLocalized);
                 switchObjectButton.RegisterCallback<ClickEvent>(_ =>
                 {
                     OnSwitchObjectClicked();
