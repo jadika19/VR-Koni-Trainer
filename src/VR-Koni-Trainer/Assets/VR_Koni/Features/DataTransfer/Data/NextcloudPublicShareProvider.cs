@@ -6,9 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.UIElements;
-using VR_Koni.Core;
 
 namespace VR_Koni.Features.DataTransfer.Data
 {
@@ -116,12 +114,11 @@ namespace VR_Koni.Features.DataTransfer.Data
         private readonly NextcloudPublicShareProvider transport;
         private readonly string initialUrl;
         private readonly Action<string> onUrlChanged;
-        private readonly LocalizedString validationEmptyUrlLocalized;
-        private readonly LocalizedString validationInvalidFormatLocalized;
-        private readonly LocalizedString validationInvalidSchemeLocalized;
-        private readonly LocalizedString validationValidUrlLocalized;
         private TextField urlField;
-        private Label validationLabel;
+        private Label validationEmptyUrlLabel;
+        private Label validationInvalidFormatLabel;
+        private Label validationInvalidSchemeLabel;
+        private Label validationValidUrlLabel;
 
         private static string uxmlPath => "UI/Providers/UXML/NextcloudPublicShare";
 
@@ -133,10 +130,6 @@ namespace VR_Koni.Features.DataTransfer.Data
             this.transport = transport;
             this.initialUrl = initialUrl ?? "";
             this.onUrlChanged = onUrlChanged;
-            validationEmptyUrlLocalized = CreateLocalizedString("NextcloudValidationEmptyUrl");
-            validationInvalidFormatLocalized = CreateLocalizedString("NextcloudValidationInvalidFormat");
-            validationInvalidSchemeLocalized = CreateLocalizedString("NextcloudValidationInvalidScheme");
-            validationValidUrlLocalized = CreateLocalizedString("NextcloudValidationValidUrl");
         }
 
         public void Bind(VisualElement container)
@@ -151,7 +144,10 @@ namespace VR_Koni.Features.DataTransfer.Data
             visualTree.CloneTree(container);
 
             urlField = container.Q<TextField>("nextcloud-url");
-            validationLabel = container.Q<Label>("validation-message");
+            validationEmptyUrlLabel = container.Q<Label>("validation-empty-url");
+            validationInvalidFormatLabel = container.Q<Label>("validation-invalid-format");
+            validationInvalidSchemeLabel = container.Q<Label>("validation-invalid-scheme");
+            validationValidUrlLabel = container.Q<Label>("validation-valid-url");
 
             if (urlField == null)
             {
@@ -159,11 +155,14 @@ namespace VR_Koni.Features.DataTransfer.Data
                 return;
             }
 
-            if (validationLabel == null)
-                Debug.LogWarning("Failed to find Label 'validation-message' in UXML");
-
-            if (validationLabel != null)
-                validationLabel.style.display = DisplayStyle.None;
+            if (validationEmptyUrlLabel == null)
+                Debug.LogWarning("Failed to find Label 'validation-empty-url' in UXML");
+            if (validationInvalidFormatLabel == null)
+                Debug.LogWarning("Failed to find Label 'validation-invalid-format' in UXML");
+            if (validationInvalidSchemeLabel == null)
+                Debug.LogWarning("Failed to find Label 'validation-invalid-scheme' in UXML");
+            if (validationValidUrlLabel == null)
+                Debug.LogWarning("Failed to find Label 'validation-valid-url' in UXML");
 
             urlField.RegisterValueChangedCallback(OnUrlChanged);
             if (!string.IsNullOrEmpty(initialUrl))
@@ -176,7 +175,10 @@ namespace VR_Koni.Features.DataTransfer.Data
         {
             urlField?.UnregisterValueChangedCallback(OnUrlChanged);
             urlField = null;
-            validationLabel = null;
+            validationEmptyUrlLabel = null;
+            validationInvalidFormatLabel = null;
+            validationInvalidSchemeLabel = null;
+            validationValidUrlLabel = null;
         }
 
         private void OnUrlChanged(ChangeEvent<string> evt)
@@ -193,38 +195,34 @@ namespace VR_Koni.Features.DataTransfer.Data
             switch (parsedUrl.ValidationStatus)
             {
                 case NextcloudPublicShareUrlValidationStatus.Valid:
-                    ShowValidationMessage(GetLocalizedString(validationValidUrlLocalized), false);
+                    ShowValidationLabel(validationValidUrlLabel);
                     break;
                 case NextcloudPublicShareUrlValidationStatus.InvalidScheme:
-                    ShowValidationMessage(GetLocalizedString(validationInvalidSchemeLocalized), true);
+                    ShowValidationLabel(validationInvalidSchemeLabel);
                     break;
                 case NextcloudPublicShareUrlValidationStatus.InvalidFormat:
-                    ShowValidationMessage(GetLocalizedString(validationInvalidFormatLocalized), true);
+                    ShowValidationLabel(validationInvalidFormatLabel);
                     break;
                 case NextcloudPublicShareUrlValidationStatus.Empty:
                 default:
-                    ShowValidationMessage(GetLocalizedString(validationEmptyUrlLocalized), true);
+                    ShowValidationLabel(validationEmptyUrlLabel);
                     break;
             }
         }
 
-        private void ShowValidationMessage(string message, bool isError)
+        private void ShowValidationLabel(Label visibleLabel)
         {
-            if (validationLabel == null) return;
-            validationLabel.text = message;
-            validationLabel.style.color = isError ? Color.red : Color.green;
-            validationLabel.style.display = DisplayStyle.Flex;
+            SetValidationLabelVisible(validationEmptyUrlLabel, visibleLabel);
+            SetValidationLabelVisible(validationInvalidFormatLabel, visibleLabel);
+            SetValidationLabelVisible(validationInvalidSchemeLabel, visibleLabel);
+            SetValidationLabelVisible(validationValidUrlLabel, visibleLabel);
         }
 
-        private static LocalizedString CreateLocalizedString(string key) =>
-            new()
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = key
-            };
-
-        private static string GetLocalizedString(LocalizedString localizedString) =>
-            localizedString.GetLocalizedString() ?? "Missing Translation";
+        private static void SetValidationLabelVisible(Label label, Label visibleLabel)
+        {
+            if (label == null) return;
+            label.style.display = label == visibleLabel ? DisplayStyle.Flex : DisplayStyle.None;
+        }
     }
     
     /// <summary>
