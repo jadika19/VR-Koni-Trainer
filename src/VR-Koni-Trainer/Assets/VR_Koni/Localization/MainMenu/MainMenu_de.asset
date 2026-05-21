@@ -526,6 +526,10 @@ MonoBehaviour:
       Tiefe innerhalb des Bereichs, betr\xE4gt der Score 0."
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078784
+    m_Localized: Vorerkrankung
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -16,6 +16,7 @@ namespace VR_Koni.Tests.PatientSelection
         public int               Age               { get; set; }
         public bool              ChildWish         { get; set; }
         public int               CancerDiagnosis   { get; set; }
+        public string            PreexistingCondition  { get; set; } = "";
         public string            Anamnese          { get; set; } = "";
         public string            Findings          { get; set; } = "";
         public Texture2D  CervixUIScreenshot  { get; set; }

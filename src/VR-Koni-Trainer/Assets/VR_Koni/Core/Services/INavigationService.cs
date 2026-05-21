@@ -29,6 +29,7 @@ namespace VR_Koni.Core.Services
     public enum NavigationContext
     {
         Unknown,
+        Bootstrap,
         MainMenuStartOperation,
         MainMenuStartOperationWithOnboarding,
         MainMenuContinueOnboarding,

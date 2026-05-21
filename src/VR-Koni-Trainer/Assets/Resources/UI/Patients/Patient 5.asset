@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
   ID: 5
   Name: Jana
-  Age: 24
+  Age: 30
   ChildWish: 1
-  CancerDiagnosis: 1
+  CancerDiagnosis: 2
+  preexistingConditionKey: 
   anamneseKey: Jana_Anamnese
   findingsKey: Jana_Befund
-  CervixUIScreenshot: {fileID: 2800000, guid: c9981700346dd3f48b458740434fadf1, type: 3}
-  CervixCancerTexture: {fileID: 2800000, guid: 4a4c65bcfeefc874783d3530d1a75dde, type: 3}
-  Difficulty: 1
+  CervixUIScreenshot: {fileID: 2800000, guid: e6d14ee0a2d4fcb4abc08c8971b840e8, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: 90cf233822ee55042ae7a728b74d9890, type: 3}
   IdealCuttingDepth: {x: 8, y: 10}
   MaxDepthMm: 20

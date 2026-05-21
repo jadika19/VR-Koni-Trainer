@@ -1,5 +1,5 @@
 .details {
-    width: 50%;
+    width: 100%;
     padding-left: var(--grid-gutter);
     padding-right: var(--grid-gutter);
     background-color: var(--blue-200-rgb);
@@ -7,7 +7,7 @@
 }
 
 .parameter-container {
-    width: 50%;
+    width: 100%;
     padding-left: var(--grid-gutter);
     padding-right: var(--grid-gutter);
     background-color: var(--blue-200-rgb);

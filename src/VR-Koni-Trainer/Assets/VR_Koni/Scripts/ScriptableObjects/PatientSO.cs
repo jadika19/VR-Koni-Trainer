@@ -32,6 +32,9 @@ namespace VR_Koni.ScriptableObjects
         [Range(1, 3)]
         public int CancerDiagnosis;
 
+        [Tooltip("Key in the Patients localization table for the preexisting condition.")]
+        [SerializeField] private string preexistingConditionKey;
+
 
         [Tooltip("Key in the Patients localization table.")]
         [SerializeField] private string anamneseKey;
@@ -81,6 +84,7 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.Age                => Age;
         bool              IPatientData.ChildWish          => ChildWish;
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
+        string            IPatientData.PreexistingCondition => LocalizationSettings.StringDatabase.GetLocalizedString("Patients", string.IsNullOrEmpty(preexistingConditionKey) ? $"{Name}_condition" : preexistingConditionKey);
         string            IPatientData.Anamnese           => string.IsNullOrEmpty(anamneseKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", anamneseKey);
         string            IPatientData.Findings           => string.IsNullOrEmpty(findingsKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", findingsKey);
         Texture2D  IPatientData.CervixUIScreenshot  => CervixUIScreenshot;
