@@ -17,25 +17,9 @@ namespace VR_Koni.Features.DataTransfer.Data
     /// </summary>
     public class NextcloudPublicShareProvider : IUploadProvider
     {
-        private TextField urlField;
-        private Label validationLabel;
-        private Label helperLabel;
         private bool isReady;
         private ParsedNextcloudUrl parsedUrl = ParsedNextcloudUrl.Invalid(
             NextcloudPublicShareUrlValidationStatus.Empty);
-        private readonly string initialUrl;
-        private readonly Action<string> onUrlChanged;
-        
-        // Localized strings - only for DisplayName and dynamic validation/error messages
-        private LocalizedString displayNameLocalized;
-        private LocalizedString validationEmptyUrlLocalized;
-        private LocalizedString validationInvalidFormatLocalized;
-        private LocalizedString validationInvalidSchemeLocalized;
-        private LocalizedString validationValidUrlLocalized;
-        
-        public string DisplayName => GetLocalizedString(displayNameLocalized);
-
-        private static string uxmlPath => "UI/Providers/UXML/NextcloudPublicShare";
         
         public bool IsReady
         {
@@ -50,125 +34,10 @@ namespace VR_Koni.Features.DataTransfer.Data
 
         public event Action<bool> OnReadyStateChanged;
         
-        public NextcloudPublicShareProvider(string initialUrl = "", Action<string> onUrlChanged = null)
+        public void Configure(ParsedNextcloudUrl parsedUrl)
         {
-            this.initialUrl = initialUrl ?? "";
-            this.onUrlChanged = onUrlChanged;
-            InitializeLocalization();
-        }
-        
-        private void InitializeLocalization()
-        {
-            displayNameLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudDisplayName"
-            };
-            
-            validationEmptyUrlLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudValidationEmptyUrl"
-            };
-            
-            validationInvalidFormatLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudValidationInvalidFormat"
-            };
-            
-            validationInvalidSchemeLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudValidationInvalidScheme"
-            };
-            
-            validationValidUrlLocalized = new LocalizedString
-            {
-                TableReference = ProjectConstants.StringTableExport,
-                TableEntryReference = "NextcloudValidationValidUrl"
-            };
-            
-        }
-        
-        public void Initialize(VisualElement container)
-        {
-            // Load UXML template
-            VisualTreeAsset visualTree = Resources.Load<VisualTreeAsset>(uxmlPath);
-            
-            if (!visualTree)
-            {
-                Debug.LogError($"Failed to load UXML at path: {uxmlPath}. Make sure the file exists in Resources/{uxmlPath}.uxml");
-                return;
-            }
-            
-            visualTree.CloneTree(container);
-            
-            // Query elements from UXML
-            urlField = container.Q<TextField>("nextcloud-url");
-            validationLabel = container.Q<Label>("validation-message");
-            helperLabel = container.Q<Label>("helper-text");
-            
-            // Validate that all required elements were found
-            if (urlField == null)
-            {
-                Debug.LogError("Failed to find TextField 'nextcloud-url' in UXML");
-                return;
-            }
-            
-            if (validationLabel == null)
-                Debug.LogWarning("Failed to find Label 'validation-message' in UXML");
-
-            if (helperLabel == null)
-                Debug.LogWarning("Failed to find Label 'helper-text' in UXML");
-
-            // Hide validation message initially
-            if (validationLabel != null)
-                validationLabel.style.display = DisplayStyle.None;
-
-            // Register validation
-            urlField.RegisterValueChangedCallback(OnUrlChanged);
-            // Pre-populate with persisted URL
-            if (!string.IsNullOrEmpty(initialUrl))
-                urlField.value = initialUrl;
-            ValidateUrl(urlField.value);
-        }
-        
-        private void OnUrlChanged(ChangeEvent<string> evt)
-        {
-            ValidateUrl(evt.newValue);
-            onUrlChanged?.Invoke(evt.newValue);
-        }
-        
-        private void ValidateUrl(string url)
-        {
-            parsedUrl = NextcloudPublicShareUrlParser.Parse(url);
+            this.parsedUrl = parsedUrl;
             IsReady = parsedUrl.IsValid;
-
-            switch (parsedUrl.ValidationStatus)
-            {
-                case NextcloudPublicShareUrlValidationStatus.Valid:
-                    ShowValidationMessage(GetLocalizedString(validationValidUrlLocalized), false);
-                    break;
-                case NextcloudPublicShareUrlValidationStatus.InvalidScheme:
-                    ShowValidationMessage(GetLocalizedString(validationInvalidSchemeLocalized), true);
-                    break;
-                case NextcloudPublicShareUrlValidationStatus.InvalidFormat:
-                    ShowValidationMessage(GetLocalizedString(validationInvalidFormatLocalized), true);
-                    break;
-                case NextcloudPublicShareUrlValidationStatus.Empty:
-                default:
-                    ShowValidationMessage(GetLocalizedString(validationEmptyUrlLocalized), true);
-                    break;
-            }
-        }
-        
-        private void ShowValidationMessage(string message, bool isError)
-        {
-            if (validationLabel == null) return;
-            validationLabel.text = message;
-            validationLabel.style.color = isError ? Color.red : Color.green;
-            validationLabel.style.display = DisplayStyle.Flex;
         }
         
         public async Task<TransferResult> UploadAsync(string zipFilePath, IProgress<float> progress, CancellationToken ct = default)
@@ -240,15 +109,122 @@ namespace VR_Koni.Features.DataTransfer.Data
             }
         }
         
-        public void Cleanup()
+    }
+
+    public class NextcloudPublicShareProviderUiController
+    {
+        private readonly NextcloudPublicShareProvider transport;
+        private readonly string initialUrl;
+        private readonly Action<string> onUrlChanged;
+        private readonly LocalizedString validationEmptyUrlLocalized;
+        private readonly LocalizedString validationInvalidFormatLocalized;
+        private readonly LocalizedString validationInvalidSchemeLocalized;
+        private readonly LocalizedString validationValidUrlLocalized;
+        private TextField urlField;
+        private Label validationLabel;
+
+        private static string uxmlPath => "UI/Providers/UXML/NextcloudPublicShare";
+
+        public NextcloudPublicShareProviderUiController(
+            NextcloudPublicShareProvider transport,
+            string initialUrl = "",
+            Action<string> onUrlChanged = null)
+        {
+            this.transport = transport;
+            this.initialUrl = initialUrl ?? "";
+            this.onUrlChanged = onUrlChanged;
+            validationEmptyUrlLocalized = CreateLocalizedString("NextcloudValidationEmptyUrl");
+            validationInvalidFormatLocalized = CreateLocalizedString("NextcloudValidationInvalidFormat");
+            validationInvalidSchemeLocalized = CreateLocalizedString("NextcloudValidationInvalidScheme");
+            validationValidUrlLocalized = CreateLocalizedString("NextcloudValidationValidUrl");
+        }
+
+        public void Bind(VisualElement container)
+        {
+            VisualTreeAsset visualTree = Resources.Load<VisualTreeAsset>(uxmlPath);
+            if (!visualTree)
+            {
+                Debug.LogError($"Failed to load UXML at path: {uxmlPath}. Make sure the file exists in Resources/{uxmlPath}.uxml");
+                return;
+            }
+
+            visualTree.CloneTree(container);
+
+            urlField = container.Q<TextField>("nextcloud-url");
+            validationLabel = container.Q<Label>("validation-message");
+
+            if (urlField == null)
+            {
+                Debug.LogError("Failed to find TextField 'nextcloud-url' in UXML");
+                return;
+            }
+
+            if (validationLabel == null)
+                Debug.LogWarning("Failed to find Label 'validation-message' in UXML");
+
+            if (validationLabel != null)
+                validationLabel.style.display = DisplayStyle.None;
+
+            urlField.RegisterValueChangedCallback(OnUrlChanged);
+            if (!string.IsNullOrEmpty(initialUrl))
+                urlField.value = initialUrl;
+
+            ValidateUrl(urlField.value);
+        }
+
+        public void Unbind()
         {
             urlField?.UnregisterValueChangedCallback(OnUrlChanged);
+            urlField = null;
+            validationLabel = null;
         }
-        
-        private static string GetLocalizedString(LocalizedString localizedString)
+
+        private void OnUrlChanged(ChangeEvent<string> evt)
         {
-            return localizedString.GetLocalizedString() ?? "Missing Translation";
+            ValidateUrl(evt.newValue);
+            onUrlChanged?.Invoke(evt.newValue);
         }
+
+        private void ValidateUrl(string url)
+        {
+            ParsedNextcloudUrl parsedUrl = NextcloudPublicShareUrlParser.Parse(url);
+            transport.Configure(parsedUrl);
+
+            switch (parsedUrl.ValidationStatus)
+            {
+                case NextcloudPublicShareUrlValidationStatus.Valid:
+                    ShowValidationMessage(GetLocalizedString(validationValidUrlLocalized), false);
+                    break;
+                case NextcloudPublicShareUrlValidationStatus.InvalidScheme:
+                    ShowValidationMessage(GetLocalizedString(validationInvalidSchemeLocalized), true);
+                    break;
+                case NextcloudPublicShareUrlValidationStatus.InvalidFormat:
+                    ShowValidationMessage(GetLocalizedString(validationInvalidFormatLocalized), true);
+                    break;
+                case NextcloudPublicShareUrlValidationStatus.Empty:
+                default:
+                    ShowValidationMessage(GetLocalizedString(validationEmptyUrlLocalized), true);
+                    break;
+            }
+        }
+
+        private void ShowValidationMessage(string message, bool isError)
+        {
+            if (validationLabel == null) return;
+            validationLabel.text = message;
+            validationLabel.style.color = isError ? Color.red : Color.green;
+            validationLabel.style.display = DisplayStyle.Flex;
+        }
+
+        private static LocalizedString CreateLocalizedString(string key) =>
+            new()
+            {
+                TableReference = ProjectConstants.StringTableExport,
+                TableEntryReference = key
+            };
+
+        private static string GetLocalizedString(LocalizedString localizedString) =>
+            localizedString.GetLocalizedString() ?? "Missing Translation";
     }
     
     /// <summary>

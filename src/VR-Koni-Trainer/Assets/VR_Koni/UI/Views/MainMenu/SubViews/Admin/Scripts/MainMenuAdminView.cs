@@ -53,7 +53,22 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private VisualElement providerFieldsContainer;
         private Label statusLabel;
 
-        private readonly Dictionary<string, IUploadProvider> availableProviders = new();
+        private readonly Dictionary<string, ProviderEntry> availableProviders = new();
+        private ProviderEntry currentProviderEntry;
+
+        private readonly struct ProviderEntry
+        {
+            public ProviderEntry(
+                IUploadProvider transport,
+                NextcloudPublicShareProviderUiController uiController)
+            {
+                Transport = transport;
+                UiController = uiController;
+            }
+
+            public IUploadProvider Transport { get; }
+            public NextcloudPublicShareProviderUiController UiController { get; }
+        }
 
         public MainMenuAdminView(
             ExportPresenter exportPresenter,
@@ -124,6 +139,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
+            currentProviderEntry.UiController?.Unbind();
+            currentProviderEntry = default;
         }
 
         public void ResetViewSelections()
@@ -131,7 +148,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             if (providerDropdown != null)
                 providerDropdown.value = null;
 
+            currentProviderEntry.UiController?.Unbind();
+            currentProviderEntry = default;
             providerFieldsContainer?.Clear();
+            exportPresenter?.OnProviderChanged(null);
 
             if (statusLabel != null)
                 statusLabel.text = "";
@@ -147,11 +167,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             string savedUrl = sessionService.CurrentUser?.Preferences?.NextcloudUrl ?? "";
 
-            NextcloudPublicShareProvider nextcloudProvider = new(
-                initialUrl: savedUrl,
-                onUrlChanged: url => SaveNextcloudUrl(url));
+            NextcloudPublicShareProvider nextcloudProvider = new();
+            LocalizedString displayNameLocalized = new()
+            {
+                TableReference = ProjectConstants.StringTableExport,
+                TableEntryReference = "NextcloudDisplayName"
+            };
 
-            availableProviders.Add(nextcloudProvider.DisplayName, nextcloudProvider);
+            string displayName = displayNameLocalized.GetLocalizedString() ?? "Nextcloud";
+            NextcloudPublicShareProviderUiController uiController = new(
+                nextcloudProvider,
+                savedUrl,
+                SaveNextcloudUrl);
+
+            availableProviders.Add(displayName, new ProviderEntry(nextcloudProvider, uiController));
         }
 
         private void SaveNextcloudUrl(string url)
@@ -164,17 +193,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         private void OnProviderChanged(ChangeEvent<string> evt)
         {
+            currentProviderEntry.UiController?.Unbind();
+            currentProviderEntry = default;
             providerFieldsContainer?.Clear();
             if (statusLabel != null)
                 statusLabel.text = "";
 
             if (string.IsNullOrEmpty(evt.newValue))
-                return;
-
-            if (availableProviders.TryGetValue(evt.newValue, out IUploadProvider provider))
             {
-                provider?.Initialize(providerFieldsContainer);
-                exportPresenter?.OnProviderChanged(provider);
+                exportPresenter?.OnProviderChanged(null);
+                return;
+            }
+
+            if (availableProviders.TryGetValue(evt.newValue, out ProviderEntry provider))
+            {
+                currentProviderEntry = provider;
+                provider.UiController?.Bind(providerFieldsContainer);
+                exportPresenter?.OnProviderChanged(provider.Transport);
             }
         }
 

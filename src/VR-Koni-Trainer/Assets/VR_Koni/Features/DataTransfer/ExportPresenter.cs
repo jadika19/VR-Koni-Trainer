@@ -84,7 +84,9 @@ namespace VR_Koni.Features.DataTransfer
 
             if (uploadButton != null)
                 uploadButton.clicked -= OnUploadClicked;
-            currentProvider?.Cleanup();
+
+            if (currentProvider != null)
+                currentProvider.OnReadyStateChanged -= OnProviderReadyChanged;
 
             CancelAndDisposeCts();
             dialogController.Dismiss();
@@ -98,7 +100,6 @@ namespace VR_Koni.Features.DataTransfer
             // Unsubscribe from old provider
             if (currentProvider != null)
             {
-                currentProvider.Cleanup();
                 currentProvider.OnReadyStateChanged -= OnProviderReadyChanged;
             }
 

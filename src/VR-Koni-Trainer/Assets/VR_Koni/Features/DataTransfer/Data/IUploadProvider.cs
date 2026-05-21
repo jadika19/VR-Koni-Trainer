@@ -1,6 +1,5 @@
 using System.Threading.Tasks;
 using System.Threading;
-using UnityEngine.UIElements;
 
 namespace VR_Koni.Features.DataTransfer.Data
 {
@@ -18,13 +17,7 @@ namespace VR_Koni.Features.DataTransfer.Data
         /// Event fired when the ready state changes
         /// </summary>
         event System.Action<bool> OnReadyStateChanged;
-        
-        /// <summary>
-        /// Initialize the provider with the UI container
-        /// </summary>
-        /// <param name="container">Container to add provider-specific UI elements to</param>
-        void Initialize(VisualElement container);
-        
+
         /// <summary>
         /// Upload the zipped file to the provider's destination
         /// </summary>
@@ -33,11 +26,6 @@ namespace VR_Koni.Features.DataTransfer.Data
         /// <param name="ct">Cancellation token for aborting an in-progress upload</param>
         /// <returns>Result of the transfer operation</returns>
         Task<TransferResult> UploadAsync(string zipFilePath, System.IProgress<float> progress, CancellationToken ct = default);
-        
-        /// <summary>
-        /// Clean up resources when provider is deselected
-        /// </summary>
-        void Cleanup();
     }
     
     /// <summary>
