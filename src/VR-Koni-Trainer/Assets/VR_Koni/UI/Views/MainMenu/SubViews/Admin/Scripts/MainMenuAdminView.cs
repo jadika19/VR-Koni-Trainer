@@ -7,8 +7,9 @@ using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
-using VR_Koni.Features.Export;
-using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.DataTransfer;
+using VR_Koni.Features.DataTransfer.Data.Upload;
+using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
 using VR_Koni.GUI;
 using VR_Koni.UI.Components.ToggleFailureCriteria;
 using VR_Koni.UI.MainMenu;
@@ -41,7 +42,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         // ─── Injected dependencies ──────────────────────────────────────
         private readonly ExportPresenter exportPresenter;
         private readonly ISessionService sessionService;
-        private readonly IPreferencesRepository prefsRepo;
+        private readonly IPreferencesRepository preferencesRepository;
         private readonly IAdminSettingsRepository adminSettingsRepo;
         private readonly PatientSelectionPresenter patientSelectionPresenter;
 
@@ -53,18 +54,33 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private VisualElement providerFieldsContainer;
         private Label statusLabel;
 
-        private readonly Dictionary<string, IUploadProvider> availableProviders = new();
+        private readonly Dictionary<string, ProviderEntry> availableProviders = new();
+        private ProviderEntry currentProviderEntry;
+
+        private readonly struct ProviderEntry
+        {
+            public ProviderEntry(
+                IUploadProvider transport,
+                NextcloudPublicShareProviderUiController uiController)
+            {
+                Transport = transport;
+                UiController = uiController;
+            }
+
+            public IUploadProvider Transport { get; }
+            public NextcloudPublicShareProviderUiController UiController { get; }
+        }
 
         public MainMenuAdminView(
             ExportPresenter exportPresenter,
             ISessionService sessionService,
-            IPreferencesRepository prefsRepo,
+            IPreferencesRepository preferencesRepository,
             IAdminSettingsRepository adminSettingsRepo,
             PatientSelectionPresenter patientSelectionPresenter)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
-            this.prefsRepo = prefsRepo;
+            this.preferencesRepository = preferencesRepository;
             this.adminSettingsRepo = adminSettingsRepo;
             this.patientSelectionPresenter = patientSelectionPresenter;
         }
@@ -94,7 +110,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             if (providerDropdown != null)
             {
                 providerDropdown.choices = new List<string>(availableProviders.Keys);
-                providerDropdown.RegisterValueChangedCallback(OnProviderChanged);
             }
 
             // ── Failure criteria toggles ────────────────────────────────
@@ -117,6 +132,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         public void SubscribeToEvents()
         {
+            providerDropdown?.RegisterValueChangedCallback(OnProviderChanged);
+
             if (PatientSelectionSubView != null)
                 patientSelectionPresenter?.Bind(PatientSelectionSubView);
         }
@@ -124,6 +141,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
+            if (providerDropdown != null)
+                providerDropdown.UnregisterValueChangedCallback(OnProviderChanged);
+
+            currentProviderEntry.UiController?.Unbind();
+            currentProviderEntry = default;
+            exportPresenter?.OnProviderChanged(null);
         }
 
         public void ResetViewSelections()
@@ -131,7 +154,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             if (providerDropdown != null)
                 providerDropdown.value = null;
 
+            currentProviderEntry.UiController?.Unbind();
+            currentProviderEntry = default;
             providerFieldsContainer?.Clear();
+            exportPresenter?.OnProviderChanged(null);
 
             if (statusLabel != null)
                 statusLabel.text = "";
@@ -145,36 +171,41 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             availableProviders.Clear();
 
-            string savedUrl = sessionService.CurrentUser?.Preferences?.NextcloudUrl ?? "";
+            NextcloudPublicShareProvider nextcloudProvider = new();
+            LocalizedString displayNameLocalized = new()
+            {
+                TableReference = ProjectConstants.StringTableExport,
+                TableEntryReference = "NextcloudDisplayName"
+            };
 
-            NextcloudPublicShareProvider nextcloudProvider = new(
-                initialUrl: savedUrl,
-                onUrlChanged: url => SaveNextcloudUrl(url));
+            string displayName = displayNameLocalized.GetLocalizedString() ?? "Nextcloud";
+            NextcloudPublicShareProviderUiController uiController = new(
+                nextcloudProvider,
+                preferencesRepository,
+                sessionService.CurrentUser);
 
-            availableProviders.Add(nextcloudProvider.DisplayName, nextcloudProvider);
-        }
-
-        private void SaveNextcloudUrl(string url)
-        {
-            User user = sessionService.CurrentUser;
-            if (user?.Preferences == null) return;
-            user.Preferences.NextcloudUrl = url;
-            _ = prefsRepo.SaveAsync(user.Username, user.Preferences);
+            availableProviders.Add(displayName, new ProviderEntry(nextcloudProvider, uiController));
         }
 
         private void OnProviderChanged(ChangeEvent<string> evt)
         {
+            currentProviderEntry.UiController?.Unbind();
+            currentProviderEntry = default;
             providerFieldsContainer?.Clear();
             if (statusLabel != null)
                 statusLabel.text = "";
 
             if (string.IsNullOrEmpty(evt.newValue))
-                return;
-
-            if (availableProviders.TryGetValue(evt.newValue, out IUploadProvider provider))
             {
-                provider?.Initialize(providerFieldsContainer);
-                exportPresenter?.OnProviderChanged(provider);
+                exportPresenter?.OnProviderChanged(null);
+                return;
+            }
+
+            if (availableProviders.TryGetValue(evt.newValue, out ProviderEntry provider))
+            {
+                currentProviderEntry = provider;
+                provider.UiController?.Bind(providerFieldsContainer);
+                exportPresenter?.OnProviderChanged(provider.Transport);
             }
         }
 

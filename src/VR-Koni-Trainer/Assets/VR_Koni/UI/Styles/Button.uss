@@ -101,3 +101,9 @@
 
     padding: 16px 28px;
 }
+
+.cutout-switch-object-button {
+    position: absolute;
+    bottom: var(--space-m);
+    right: var(--space-m);
+}
