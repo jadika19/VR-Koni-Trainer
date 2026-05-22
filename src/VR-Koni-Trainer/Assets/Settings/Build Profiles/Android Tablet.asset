@@ -21,6 +21,8 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
+    m_path: Assets/VR_Koni/Scenes/Bootstrap.unity
+  - m_enabled: 1
     m_path: Assets/VR_Koni/Scenes/ConsultationRoom.unity
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
