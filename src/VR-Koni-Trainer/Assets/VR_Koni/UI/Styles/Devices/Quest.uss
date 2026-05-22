@@ -1,0 +1,49 @@
+/* Quest.uss */
+:root {
+    --font-size-xs: var(--font-size-m);
+    --font-size-s: var(--font-size-l);
+    --font-size-m: var(--font-size-world-body);
+    --font-size-l: var(--font-size-world-section);
+    --font-size-xl: var(--font-size-world-section);
+    --font-size-2xl: var(--font-size-world-title);
+
+    --space-s: var(--space-m);
+    --space-m: var(--space-l);
+    --space-l: var(--space-xl);
+
+    --target-size-min: var(--target-size-world-min);
+    --target-size-comfortable: var(--target-size-world);
+    --input-min-height: var(--input-min-height-tablet);
+    --close-button-size: var(--target-size-world);
+    --nav-icon-size: var(--nav-icon-size-tablet);
+}
+
+.button,
+.unity-button {
+    min-height: var(--target-size-world);
+}
+
+.unity-base-text-field__input {
+    min-height: var(--input-min-height);
+    font-size: var(--font-size-m);
+    padding: var(--space-s) var(--space-m);
+}
+
+.dialog__close-button,
+.fullscreen-close-button,
+.close-button {
+    width: var(--close-button-size);
+    height: var(--close-button-size);
+    min-width: var(--close-button-size);
+    min-height: var(--close-button-size);
+}
+
+.button-sidebar {
+    height: var(--target-size-world);
+    min-height: var(--target-size-world);
+}
+
+.button-icon-sidebar {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+}

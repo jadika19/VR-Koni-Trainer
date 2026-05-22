@@ -1,61 +1,51 @@
-/* Platform/Quest.uss */
+/* Platform/Tablet.uss */
 :root {
-    --font-size-xs: var(--font-size-m);
-    --font-size-s: var(--font-size-l);
-    --font-size-m: var(--font-size-world-body);
-    --font-size-l: var(--font-size-world-section);
-    --font-size-xl: var(--font-size-world-section);
-    --font-size-2xl: var(--font-size-world-title);
+    --font-size-xs: var(--font-size-s);
+    --font-size-s: var(--font-size-m);
+    --font-size-m: var(--font-size-tablet-body);
 
-    --space-s: var(--space-m);
-    --space-m: var(--space-l);
-    --space-l: var(--space-xl);
-
-    --target-size-min: var(--target-size-world-min);
-    --target-size-comfortable: var(--target-size-world);
-    --input-min-height: var(--input-min-height-tablet);
-    --close-button-size: var(--target-size-world);
+    --target-size-min: var(--space-3xl);
+    --input-min-height: var(--target-size-comfortable);
+    --close-button-size: var(--target-size-comfortable);
     --nav-icon-size: var(--nav-icon-size-tablet);
-    
+
     --icon-top-absolute: 50%;
     --icon-left-absolute: 85%;
 }
 
 .button,
 .unity-button {
-    min-height: var(--target-size-world);
+    min-height: var(--target-size-comfortable);
 }
 
 .unity-base-text-field__input {
     min-height: var(--input-min-height);
-    font-size: var(--font-size-m);
     padding: var(--space-s) var(--space-m);
 }
 
-.dialog__close-button,
-.fullscreen-close-button,
-.close-button {
-    width: var(--close-button-size);
-    height: var(--close-button-size);
-    min-width: var(--close-button-size);
-    min-height: var(--close-button-size);
+.dsgvo-toggle {
+    width: var(--target-size-min);
+    height: var(--target-size-min);
 }
 
-.button-sidebar {
-    height: var(--target-size-world);
-    min-height: var(--target-size-world);
-}
-
-.button-icon-sidebar {
-    width: var(--nav-icon-size);
-    height: var(--nav-icon-size);
-}
-.icon{
-    min-height: var(--nav-icon-size);
-    min-width: var(--nav-icon-size);
+.icon {
+    width: var(--target-size-min);
+    height: var(--target-size-min);
 }
 
 .eye-icon {
     top: var(--icon-top-absolute);
     left: var(--icon-left-absolute);
+}
+
+.main-panel {
+    width: 72%;
+    height: 86%;
+    max-width: var(--grid-max-width);
+}
+
+.side-panel {
+    width: var(--nav-sidebar-width);
+    height: 86%;
+    max-width: 24%;
 }
