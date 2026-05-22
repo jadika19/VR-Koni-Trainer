@@ -5,6 +5,103 @@ project. It summarizes the architecture decisions and lessons learned during the
 service/lifecycle refactoring session. The main purpose is to prevent future changes
 from reintroducing race conditions, static ownership, or scene/UI lifecycle bugs.
 
+## AI Role And Operating Rules
+
+Act as a senior Unity architect and pragmatic C# engineer. Preserve lifecycle
+safety, dependency boundaries, and existing runtime behavior before optimizing style
+or introducing new abstractions.
+
+Hard rules for AI-assisted implementation:
+
+- Always start implementation work with a short technical plan.
+- Align the plan with this architecture document and the current issue before
+  editing code.
+- Discuss the plan with the user and wait for acceptance before implementation,
+  unless the user explicitly asks for a trivial direct edit.
+- If there are several viable options, or if requirements, ownership, lifecycle, or
+  platform behavior are unclear, stop and discuss the options with the user,
+  including concrete pros and cons.
+- If a change is safer or more correct in the Unity Editor, stop and let the user do
+  that editor work. This includes moving/renaming Unity assets, creating assets that
+  need `.meta` integrity, changing scenes or prefabs, changing string tables,
+  editing localization assets, and other changes where Unity serialization or asset
+  references may be affected.
+- Read the relevant scene lifecycle, scope registration, and existing feature code
+  before editing.
+- Do not add static singleton access for new behavior.
+- Do not add arbitrary frame delays as a fix for UI readiness.
+- Do not make navigation shortcuts that bypass `IOperationFlowService` or
+  `INavigationService`.
+- Do not let views call repositories or load scenes.
+- Do not let presenters query scene objects.
+- Do not store durable UI state only in `VisualElement` references.
+- Do not change PC/Valve, Quest, tablet, or review-source behavior without
+  considering all affected runtime shapes.
+- Keep database migrations backward-compatible; this application is used in a
+  hospital context.
+
+Good: inject and call a service instead of adding a static singleton.
+
+```csharp
+public class SettingsPresenter
+{
+    private readonly IPreferencesRepository preferencesRepository;
+
+    public SettingsPresenter(IPreferencesRepository preferencesRepository)
+    {
+        this.preferencesRepository = preferencesRepository;
+    }
+}
+```
+
+Bad: new behavior reaches through a global singleton.
+
+```csharp
+public void Save()
+{
+    App.Instance.PreferencesRepository.Save(...);
+}
+```
+
+Good: state is passive bindable data.
+
+```csharp
+public class ExportState
+{
+    public bool IsRunning { get; private set; }
+    public string ErrorMessage { get; private set; }
+}
+```
+
+Bad: state owns workflow or service calls.
+
+```csharp
+public class ExportState
+{
+    public Task StartUploadAsync(IUploadOrchestrator uploadOrchestrator) =>
+        uploadOrchestrator.UploadAsync(...);
+}
+```
+
+Good: Domain can store operation spatial values.
+
+```csharp
+public struct SurgeryFrame
+{
+    public Vector3 Position;
+    public Quaternion Rotation;
+}
+```
+
+Bad: Domain depends on scene objects or app paths.
+
+```csharp
+public SurgeryFrame(Transform transform, float depth, float timestamp) { }
+
+public string GetImagePath() =>
+    Path.Combine(Application.persistentDataPath, "surgeries", $"{Id}");
+```
+
 ## Core Principle
 
 The project is a Unity VR training application with two very different runtime modes:
@@ -39,8 +136,26 @@ flowchart TD
 
 Rules:
 
-- Domain models are plain data. They must not know Unity, UI Toolkit, SQLite,
-  VContainer, scenes, or navigation.
+- Domain models are plain data. They must not know UI Toolkit, SQLite, VContainer,
+  scenes, navigation, app paths, persistence formats, or Unity Editor APIs.
+- The current domain may use Unity runtime spatial value types for persisted
+  operation data, specifically `UnityEngine.Vector3` and `UnityEngine.Quaternion`.
+  This is acceptable because surgeries store tracked tool positions and rotations
+  that are later used for statistics and cutout reconstruction.
+- Do not add scene-object dependencies to Domain. Domain must not depend on
+  `Transform`, `GameObject`, `MonoBehaviour`, `ScriptableObject`, `Camera`,
+  `Resources`, `Application`, `Debug`, or other APIs that imply scene ownership,
+  asset loading, logging, or app runtime state.
+- Do not add `UnityEditor` dependencies to Domain.
+- Avoid adding new Unity math/helper dependencies in Domain. Prefer `System.Math` or
+  `MathF` for simple calculations. Existing `Unity.Mathematics` usage should be
+  removed when touched if a plain .NET equivalent is enough.
+- Database serialization/parsing belongs in Infrastructure repository mappers, not
+  on Domain models. For example, frame text parsing should live near
+  `SqliteSurgeryRepository`, not on `Surgery`.
+- File/path resolution belongs in Infrastructure or a dedicated path resolver, not
+  on Domain models. For example, local and downloaded review-source surgery image
+  folders must be resolved outside `Surgery`.
 - Repository interfaces live in Core. SQLite implementations live in Infrastructure.
 - Presenters are plain C# behavior objects. They should not be MonoBehaviours.
 - Scene-facing MonoBehaviours live in Assembly-CSharp and may consume presenters and
@@ -485,16 +600,84 @@ Rules:
 
 ## Coding Conventions
 
-For a uniform scheme.
+Use the repository's `.editorconfig` and Rider/ReSharper `.DotSettings` files as the
+source of truth. The project currently has no meaningful C# style rules in `.idea`;
+Rider reads the solution/project settings from:
 
-Rules:
-Generally, you should first try to minimize the warnings issued by Rider.
-- Every C# file must declare a namespace
-- Remove all unused `using` directives
-- Remove all unused variables, fields, and parameters
-- Remove duplicate classes
-- Do not explicitly declare `public` on interface members as they are public by default
-- Configure .asmdef to use GUIDs instead of Names
+- `.editorconfig`
+- `VR-Koni-Trainer.sln.DotSettings`
+- `Assembly-CSharp.csproj.DotSettings`
+
+General rules:
+
+- First try to minimize Rider warnings in every touched file.
+- Every C# file must declare a block-scoped namespace. Do not use file-scoped
+  namespaces.
+- Remove unused `using` directives.
+- Remove unused variables, fields, and parameters.
+- Remove duplicate classes.
+- Do not explicitly declare `public` on interface members because they are public by
+  default.
+- Configure `.asmdef` references to use GUIDs instead of names.
+
+Type style:
+
+- Prefer explicit local variable types. The configured style is
+  `csharp_style_var_elsewhere = false`,
+  `csharp_style_var_for_built_in_types = false`, and
+  `csharp_style_var_when_type_is_apparent = false`.
+- Use language keywords for predefined types: `int`, `float`, `bool`, `string`,
+  `object`, not `Int32`, `Single`, `Boolean`, `String`, `Object`.
+- Prefer target-typed `new()` only where the existing file already uses it or where
+  the type remains obvious after the explicit declaration rule is satisfied.
+
+Naming rules:
+
+- Types, enums, delegates, namespaces, methods, and non-private properties use
+  `PascalCase`.
+- Interfaces use `I` + `PascalCase`, for example `INavigationService`.
+- Private fields, private events, locals, and parameters use `camelCase` without an
+  underscore prefix.
+- Serialized private fields also use `camelCase` without an underscore prefix.
+- Private properties use `camelCase`.
+- Non-private properties use `PascalCase`.
+- Public/protected fields use `PascalCase`, but prefer properties or private
+  serialized fields unless Unity serialization requires a field.
+- Public/protected events are configured with an `On` prefix, for example
+  `OnLoggedIn`.
+- Constants are configured as `ALL_UPPER` with underscores. Existing code contains
+  both `ALL_UPPER` and `PascalCase` constants; for new code prefer the configured
+  `ALL_UPPER` style unless a neighboring file has a strong local convention.
+- Recognized abbreviations include `CSV` and `LLETZ`; keep them capitalized in type
+  and member names where appropriate.
+- Generated Unity code may follow Unity's generated naming such as `m_FieldName`.
+  Do not manually restyle generated files.
+
+Formatting rules:
+
+- Use 4 spaces for indentation.
+- Use LF line endings and keep a final newline.
+- Braces go on a new line.
+- Braces are required for `for`, `foreach`, `while`, and multiline `if`/`else`
+  bodies.
+- Keep `System.*` using directives sorted first.
+- Avoid unnecessary `this.` qualification.
+- Keep object and collection initializers readable; multiline initializers should be
+  wrapped consistently with the surrounding file.
+
+AI-assisted implementation rules:
+
+- Before editing, inspect the existing file and follow its local style when it does
+  not conflict with Rider rules.
+- Do not introduce underscore-prefixed private fields in new code, even if nearby
+  older code still has them.
+- Do not perform broad style-only rewrites while implementing a feature. Fix style in
+  touched code only, unless the issue explicitly asks for a formatting cleanup.
+- If a Rider warning must be suppressed, add an inline comment directly above the
+  suppression explaining why the suppression is justified and why a proper fix is not
+  appropriate.
+- Keep comments short and useful. Do not add comments that only repeat what the code
+  says.
 
 ## Localization And File Moves
 
@@ -531,19 +714,13 @@ If an AI is changing lifecycle code, explicitly guard against these regressions:
   that also depend on the cleanup service.
 - UI race hidden by logging or `yield return null`.
 
-## Rules For Future AI-Assisted Changes
+## Detailed AI Change Checklist
 
 When asking an AI to implement a change, include these constraints:
 
+- Re-read the hard rules at the top of this document.
 - Read the relevant scene lifecycle and scope registration code first.
-- Do not add static singleton access for new behavior.
-- Do not add arbitrary frame delays as a fix for UI readiness.
-- Do not make a navigation shortcut that bypasses `IOperationFlowService` or
-  `INavigationService`.
-- Do not let views call repositories or load scenes.
-- Do not let presenters query scene objects.
-- Do not store durable UI state only in `VisualElement` references.
-- Do not change PC/Valve and Quest lifecycle behavior without considering both modes.
+- Consider PC/Valve, Quest, tablet, and review-source behavior where relevant.
 - Keep database migrations backward-compatible; this application is used in a hospital
   context.
 - After changing operation flow, test result-screen back, repeat operation,
