@@ -1,18 +1,31 @@
 using System;
 using UnityEngine;
+using UnityEngine.XR;
 
 namespace VR_Koni.Infrastructure.Services
 {
     public static class RuntimeDisplayMode
     {
-        public static event Action<bool> WorldSpaceConsultationRoomChanged;
+        public static event Action<bool> OnWorldSpaceConsultationRoomChanged;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         private static bool forceWorldSpaceConsultationRoom;
 #endif
 
         public static bool UseWorldSpaceConsultationRoom =>
-            Application.platform == RuntimePlatform.Android || ForceWorldSpaceConsultationRoom;
+            (Application.platform == RuntimePlatform.Android && IsAndroidXrBuild) || ForceWorldSpaceConsultationRoom;
+
+        private static bool IsAndroidXrBuild
+        {
+            get
+            {
+                if (XRSettings.isDeviceActive)
+                    return true;
+
+                string loadedDeviceName = XRSettings.loadedDeviceName;
+                return !string.IsNullOrEmpty(loadedDeviceName) && loadedDeviceName != "None";
+            }
+        }
 
         public static bool ForceWorldSpaceConsultationRoom
         {
@@ -34,7 +47,7 @@ namespace VR_Koni.Infrastructure.Services
 
             forceWorldSpaceConsultationRoom = enabled;
             Debug.Log($"[RuntimeDisplayMode] Force world-space ConsultationRoom: {enabled}.");
-            WorldSpaceConsultationRoomChanged?.Invoke(UseWorldSpaceConsultationRoom);
+            OnWorldSpaceConsultationRoomChanged?.Invoke(UseWorldSpaceConsultationRoom);
 #else
             if (enabled)
                 Debug.LogWarning("[RuntimeDisplayMode] Force world-space ConsultationRoom is only available in Editor or development builds.");
