@@ -14,20 +14,6 @@ namespace VR_Koni
 {
     public class ApplicationManager : MonoBehaviour
     {
-        private static ApplicationManager instance;
-
-        private void Awake()
-        {
-            if (instance)
-            {
-                DestroyImmediate(gameObject);
-                return;
-            }
-
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-
         private void OnApplicationQuit()
         {
             ShutdownXr();
@@ -35,11 +21,7 @@ namespace VR_Koni
 
         private void OnDestroy()
         {
-            if (instance != this)
-                return;
-
             ShutdownXr();
-            instance = null;
         }
 
         public void StartIEnumerator(IEnumerator coroutine) => StartCoroutine(coroutine);

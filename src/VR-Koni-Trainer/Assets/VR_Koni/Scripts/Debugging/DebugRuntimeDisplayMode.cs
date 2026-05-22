@@ -26,7 +26,7 @@ namespace VR_Koni.Debugging
             }
 
             if (forceWorldSpaceConsultationRoom)
-                RuntimeDisplayMode.SetForceWorldSpaceConsultationRoom(false);
+                RuntimeDisplayMode.SetForceWorldSpaceConsultationRoom(true);
         }
 
         private void OnValidate()
@@ -46,7 +46,6 @@ namespace VR_Koni.Debugging
         {
             if (startXrRoutine != null)
                 return;
-
             startXrRoutine = StartCoroutine(StartXrIfNeededRoutine());
         }
 
