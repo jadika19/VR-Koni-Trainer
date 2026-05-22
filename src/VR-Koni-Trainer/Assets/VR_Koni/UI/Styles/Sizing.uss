@@ -1,14 +1,14 @@
 :root {
     --close-button-size: 56px;
+    --target-size-comfortable: 56px;
 
     /*---Input Size: ---*/
     --input-min-height: 48px;
     --input-min-height-tablet: 48px;
-
-
+    
     /*---Navigation Size: ---*/
     --nav-sidebar-width: 20%;
-    --nav-sidebar-width-compact: 96px;
+    --nav-sidebar-width-compact: 100px;
     
     /**---Font Size: ---*/
     --font-size-tablet-body: 24px;
