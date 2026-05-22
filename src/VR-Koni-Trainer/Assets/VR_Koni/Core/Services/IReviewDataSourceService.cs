@@ -11,6 +11,6 @@ namespace VR_Koni.Core.Services
         void RegisterReviewSource(ReviewDataSource source);
         void SetCurrentReviewSource(ReviewDataSource source);
         bool IsCurrentReviewSourceReadOnly { get; }
-        event Action<ReviewDataSource> CurrentReviewSourceChanged;
+        event Action<ReviewDataSource> OnCurrentReviewSourceChanged;
     }
 }
