@@ -3,9 +3,9 @@
     <ui:Template name="LoginView" src="project://database/Assets/VR_Koni/UI/Views/LoginRegister/SubViews/Login/UXML/LoginView.uxml?fileID=9197481963319205126&amp;guid=85eff56a4b62f1b4c9b2928d5e25d6f8&amp;type=3#LoginView"/>
     <ui:Template name="RegisterView" src="project://database/Assets/VR_Koni/UI/Views/LoginRegister/SubViews/Register/UXML/RegisterView.uxml?fileID=9197481963319205126&amp;guid=ea0b6e3bb5d014a469cb46cc1ecb0186&amp;type=3#RegisterView"/>
     <Style src="project://database/Assets/VR_Koni/UI/Views/LoginRegister/Styles/LoginRegisterScreenStyle.uss?fileID=7433441132597879392&amp;guid=2a3f0a05b26a1624883a17fae9cb60a1&amp;type=3#LoginRegisterScreenStyle"/>
-    <ui:VisualElement name="Screen" class="screen" style="justify-content: center; background-color: rgb(0, 0, 0);">
-        <ui:VisualElement name="UI" class="ui" style="justify-content: center; margin-top: 0; margin-bottom: 0; width: auto;">
-            <ui:VisualElement name="MainPanel" class="panel-background login__panel-background" style="justify-content: flex-start; align-items: flex-start; width: 100%; height: 900px; background-color: rgb(0, 0, 0);">
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="UI" class="ui">
+            <ui:VisualElement name="MainPanel" class="panel-background login__panel-background">
                 <ui:VisualElement name="HeaderContainerRight" style="background-image: none;"/>
                 <ui:Button name="QuitButton" text="" class="quit-button"/>
                 <ui:VisualElement name="MainPanelHeader" class="grid-container">

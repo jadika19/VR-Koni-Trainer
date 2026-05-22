@@ -9,6 +9,8 @@
     --close-button-size: var(--target-size-comfortable);
     --nav-icon-size: var(--nav-icon-size-tablet);
 
+    --platform-debug-bg: var(--neutral-500-rgb);
+    
     --icon-top-absolute: 50%;
     --icon-left-absolute: 85%;
 }
@@ -23,7 +25,7 @@
     padding: var(--space-s) var(--space-m);
 }
 
-.dsgvo-toggle {
+#unity-checkmark {
     width: var(--target-size-min);
     height: var(--target-size-min);
 }
@@ -38,14 +40,24 @@
     left: var(--icon-left-absolute);
 }
 
-.main-panel {
-    width: 72%;
-    height: 86%;
-    max-width: var(--grid-max-width);
+.screen {
+    background-color: var(--platform-debug-bg);
 }
 
-.side-panel {
-    width: var(--nav-sidebar-width);
+.ui {
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 72%;
+    height: 100%;
+    max-width: var(--layout-grid-max-width)
+}
+
+.login__panel-background {
+    justify-content: flex-start;
+    align-items: flex-start;
+    align-self: center;
+    width: 72%;
     height: 86%;
-    max-width: 24%;
+    background-color: rgb(0, 0, 0);
 }
