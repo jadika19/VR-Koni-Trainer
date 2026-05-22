@@ -26,7 +26,7 @@ namespace VR_Koni.Scripts.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
-            RuntimeDisplayMode.WorldSpaceConsultationRoomChanged += StartPanelSwitch;
+            RuntimeDisplayMode.OnWorldSpaceConsultationRoomChanged += StartPanelSwitch;
 
             if (uiManager != null)
                 uiManager.VisualTreeReady += OnVisualTreeReady;
@@ -36,7 +36,7 @@ namespace VR_Koni.Scripts.GUI
 
         private void OnDisable()
         {
-            RuntimeDisplayMode.WorldSpaceConsultationRoomChanged -= StartPanelSwitch;
+            RuntimeDisplayMode.OnWorldSpaceConsultationRoomChanged -= StartPanelSwitch;
 
             if (uiManager != null)
                 uiManager.VisualTreeReady -= OnVisualTreeReady;
