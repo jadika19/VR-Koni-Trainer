@@ -5,7 +5,6 @@ using System.Security.Cryptography;
 using System.Text;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Domain;
-using VR_Koni.Infrastructure.Database.Connection;
 
 namespace VR_Koni.Infrastructure.Database.Repositories
 {
@@ -14,9 +13,9 @@ namespace VR_Koni.Infrastructure.Database.Repositories
     /// </summary>
     public class SqliteUserRepository : IUserRepository
     {
-        private readonly LiveDatabaseConnection db;
+        private readonly DatabaseConnection db;
 
-        public SqliteUserRepository(LiveDatabaseConnection db)
+        public SqliteUserRepository(DatabaseConnection db)
         {
             this.db = db;
         }

@@ -9,7 +9,6 @@ using VR_Koni.Debugging;
 #endif
 using VR_Koni.Infrastructure;
 using VR_Koni.Infrastructure.Database;
-using VR_Koni.Infrastructure.Database.Connection;
 using VR_Koni.Infrastructure.Database.Repositories;
 using VR_Koni.Infrastructure.Resources;
 using VR_Koni.Infrastructure.Services;
@@ -46,12 +45,8 @@ namespace VR_Koni
         protected override void Configure(IContainerBuilder builder)
         {
             // ── Phase 1: Infrastructure ──────────────────────────────────────────
-            builder.Register<LiveDatabaseConnection>(Lifetime.Singleton)
+            builder.Register<DatabaseConnection>(Lifetime.Singleton)
                    .WithParameter("dbPath", AppPaths.DBPath);
-            
-            builder.Register<ReviewDatabaseConnection>(Lifetime.Singleton)
-                   .WithParameter("dbPath", AppPaths.DBPath);
-            
             builder.Register<DatabaseMigrator>(Lifetime.Singleton);
 
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────

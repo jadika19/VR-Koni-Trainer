@@ -1,6 +1,5 @@
 using System.Data;
 using VR_Koni.Core.Repositories;
-using VR_Koni.Infrastructure.Database.Connection;
 
 namespace VR_Koni.Infrastructure.Database.Repositories
 {
@@ -11,9 +10,9 @@ namespace VR_Koni.Infrastructure.Database.Repositories
     /// </summary>
     public class SqlitePatientSettingsRepository : IPatientSettingsRepository
     {
-        private readonly ReviewDatabaseConnection db;
+        private readonly DatabaseConnection db;
 
-        public SqlitePatientSettingsRepository(ReviewDatabaseConnection db)
+        public SqlitePatientSettingsRepository(DatabaseConnection db)
         {
             this.db = db;
         }
