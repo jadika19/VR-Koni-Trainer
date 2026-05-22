@@ -48,13 +48,13 @@
 .icon {
     background-repeat: no-repeat;
     background-position: center;
-    width: 30px;
-    height: 30px;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
     margin: var(--space-none);
     padding: var(--space-none);
     position: absolute;
-    left: 90%;
-    top: 47px;
+    top: var(--icon-top-absolute);
+    left: var(--icon-left-absolute);
     background-color: transparent;
     border-width: var(--border-width-none);
 }
@@ -103,25 +103,6 @@
 #ShowPrivacyPolicyLabel {
     color: var(--color-accent);
     margin-bottom: var(--space-m);
-}
-
-.login_register__bottomcontainer {
-    flex-grow: 1;
-    flex-direction: row;
-    justify-content: space-around;
-    align-self: auto;
-    align-items: center;
-    margin-top: var(--space-m);
-}
-
-.login_register__bottomcontainer__label {
-    height: 27px;
-}
-
-.login_register__bottomcontainer__link {
-    height: 27px;
-    width: 100px;
-    color: var(--color-accent);
 }
 
 .ui {
@@ -187,7 +168,6 @@
     width: 100%;
     height: 100%;
     align-items: auto;
-    
 }
 
 #HeaderContainerDown {
@@ -225,7 +205,6 @@
 }
 
 #LoginView {
-
 }
 
 .main-content-text-field {
