@@ -18,7 +18,7 @@ namespace VR_Koni.Scripts.GUI
         private void Awake()
         {
             uiDocument = GetComponent<UIDocument>();
-            uiManager  = GetComponent<UIManager>();
+            uiManager = GetComponent<UIManager>();
         }
 
         // Apply initial state here, not in Awake — UIDocument creates its panel in OnEnable,
@@ -83,16 +83,16 @@ namespace VR_Koni.Scripts.GUI
 
             if (useWorldSpace)
             {
-                root.style.width  = 1920;
+                root.style.width = 1920;
                 root.style.height = 1080;
             }
             else
             {
-                root.style.top    = 0;
+                root.style.top = 0;
                 root.style.bottom = 0;
-                root.style.left   = 0;
-                root.style.right  = 0;
-                root.style.width  = StyleKeyword.Auto;
+                root.style.left = 0;
+                root.style.right = 0;
+                root.style.width = StyleKeyword.Auto;
                 root.style.height = StyleKeyword.Auto;
             }
         }
