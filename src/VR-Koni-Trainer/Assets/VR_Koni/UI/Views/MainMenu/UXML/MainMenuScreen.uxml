@@ -68,12 +68,10 @@
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" class="spacer"/>
-                <ui:Label name="UserButtonLabel"  display-tooltip-when-elided="true" class="button-sidebar">
-                    <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar"/>
-                    <ui:Label text="InsertName" class="button-sidebar-label">
-                        
-                    </ui:Label>
-                </ui:Label>
+                <ui:VisualElement display-tooltip-when-elided="true" class="button-sidebar">
+                    <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar" style="margin-top: 15px;"/>
+                    <ui:Label name="UserButtonLabel" text="InsertName" class="button-sidebar-label"/>
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="MainPanel" class="col col-9">
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
