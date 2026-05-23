@@ -18,7 +18,8 @@
 
 .button,
 .unity-button {
-    min-height: var(--target-size-comfortable);
+    min-width: var(--nav-icon-size);
+    min-height: var(--nav-icon-size);
 }
 
 .unity-base-text-field__input {

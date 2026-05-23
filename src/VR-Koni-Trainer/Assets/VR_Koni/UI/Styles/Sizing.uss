@@ -24,7 +24,7 @@
     /*--- Navigation Icon Size ---*/
     --nav-icon-size: 30px;
     --nav-icon-size-tablet: 48px;
-    --nav-icon-size-pc: 48px;
+    --nav-icon-size-pc: 30px;
     --nav-icon-size-vr: 48px;
     
     /*--- World Panel Size ---*/
