@@ -1,5 +1,5 @@
 :root {
-    --close-button-size: 56px;
+    --close-button-size: 32px;
     --target-size-comfortable: 56px;
 
     /*---Input Size: ---*/

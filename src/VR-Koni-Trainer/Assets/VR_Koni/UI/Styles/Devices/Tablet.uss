@@ -3,6 +3,7 @@
     --font-size-xs: var(--font-size-s);
     --font-size-s: var(--font-size-m);
     --font-size-m: var(--font-size-tablet-body);
+    --font-size-xl: var(--font-size-2xl);
 
     --target-size-min: var(--space-3xl);
     --input-min-height: var(--target-size-comfortable);
