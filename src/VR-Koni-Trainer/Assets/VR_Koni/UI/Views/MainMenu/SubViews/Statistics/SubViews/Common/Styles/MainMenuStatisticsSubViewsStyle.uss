@@ -122,12 +122,9 @@
     max-width: 320px;
 }
 
-.DepthInfo {
-    padding-left: var(--space-3xl);
-}
-.LLETZInfo {
-    padding-left: var(--space-m);
-}
-.DeviationInfo {
-    padding-left: var(--space-2xs);
+.DetailsInfoHover > .label {
+    font-size: var(--nav-icon-size);
+    -unity-text-align: middle-center;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
 }
