@@ -10,7 +10,7 @@
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col-3">
                 <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>

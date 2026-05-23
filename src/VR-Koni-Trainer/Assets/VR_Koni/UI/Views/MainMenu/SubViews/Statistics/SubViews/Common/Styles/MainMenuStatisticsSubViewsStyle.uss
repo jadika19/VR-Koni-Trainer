@@ -4,22 +4,32 @@
 
 .statistics-subview-toggle-button-group-container {
     align-content: center;
-    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
 }
+
 .statistics-subview-toggle-button-group {
     display: flex;
     flex-grow: 1;
     flex-direction: row;
     justify-content: space-between;
     align-content: center;
+    flex-shrink: 0;
 }
 
 .statistics-subview-toggle-button {
     flex-grow: 1;
+    flex-shrink: 0;
     flex-basis: 0;
-    min-width: 0;
+    min-width: 100px;
     align-content: center;
     justify-content: center;
+}
+
+.DetailsInfoHover .info-button {
+    font-size: var(--nav-icon-size);
+    -unity-text-align: middle-center;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
 }
 
 #table-footer-container {
@@ -38,11 +48,20 @@
     white-space: normal;
 }
 
+.info-label {
+    width: var(--font-size-l);
+    height: var(--font-size-l);
+    font-size: var(--font-size-l);
+    
+}
+
+
+
 .statistics-subview-surgery-details-information-box {
     align-items: center;
     padding: var(--space-xs);
 }
-.statistics-subview-surgery-details-information-box > Label {
+.statistics-subview-surgery-details-information-box {
     font-size: var(--font-size-l);
     -unity-font-style: var(--font-family-bold);
 }
