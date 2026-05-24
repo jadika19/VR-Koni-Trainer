@@ -48,6 +48,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.Magnifier.HeadTriggerDetection
   playerCamera: {fileID: 0}
   colposcopeCamera: {fileID: 0}
+  positionDragSpeed: 2
+  breakDistance: 0.1
+  rotationDragSpeed: 2
+  breakAngle: 15
 --- !u!65 &3983992541435300237
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -147,6 +151,11 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7669544640665438504, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 220c52c89bb0e2c4e8b4848ea0347296, type: 2}
     - target: {fileID: -7049359965522496386, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
         type: 3}
       propertyPath: m_CastShadows
@@ -167,6 +176,11 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6602751421067165623, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 220c52c89bb0e2c4e8b4848ea0347296, type: 2}
     - target: {fileID: -5264311959970321213, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
         type: 3}
       propertyPath: m_CastShadows
@@ -232,6 +246,11 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2607010281941939951, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 220c52c89bb0e2c4e8b4848ea0347296, type: 2}
     - target: {fileID: 4326584784135244107, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
         type: 3}
       propertyPath: m_CastShadows
@@ -257,11 +276,21 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7533255962966334221, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 220c52c89bb0e2c4e8b4848ea0347296, type: 2}
     - target: {fileID: 7754619466364477027, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
         type: 3}
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7754619466364477027, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 220c52c89bb0e2c4e8b4848ea0347296, type: 2}
     - target: {fileID: 8032750206264916975, guid: b90b1348bfa4a7b4ea8190c7977b5a1c,
         type: 3}
       propertyPath: m_CastShadows
