@@ -44,6 +44,14 @@ namespace VR_Koni.UI.Components.PatientInfo
             rightCol.AddToClassList("patient-info-content__right");
             Add(rightCol);
 
+            if (patient.CervixUIScreenshot != null)
+            {
+                Image screenshot = new Image();
+                screenshot.AddToClassList("patient-info-content__screenshot");
+                screenshot.image = patient.CervixUIScreenshot;
+                rightCol.Add(screenshot);
+            }
+
             ScrollView textScroll = new ScrollView(ScrollViewMode.Vertical);
             textScroll.AddToClassList("patient-info-content__text-scroll");
             rightCol.Add(textScroll);

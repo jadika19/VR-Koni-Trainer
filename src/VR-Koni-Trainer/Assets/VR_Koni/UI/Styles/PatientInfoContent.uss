@@ -19,7 +19,17 @@
 .patient-info-content__right {
     flex: 1;
     padding-left: var(--space-l);
-    flex-direction:column;
+    flex-direction: column;
+    position: relative;
+}
+
+.patient-info-content__screenshot {
+    position: absolute;
+    top: 0;
+    right: var(--space-l);
+    width: 240px;
+    height: 185px;
+    border-radius: var(--radius-l);
 }
 
 .patient-info-content__name {
@@ -55,4 +65,5 @@
     font-size: var(--font-size-m);
     color: var(--color-text-secondary);
     white-space: normal;
+    width: 75%;
 }
