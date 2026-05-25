@@ -170,7 +170,7 @@
     width: 100%;
     height: 185px;
     border-radius: var(--radius-l);
-    margin-bottom: var(--space-s);
+    margin-bottom: var(--space-l);
 }
 
 .parameter-block {

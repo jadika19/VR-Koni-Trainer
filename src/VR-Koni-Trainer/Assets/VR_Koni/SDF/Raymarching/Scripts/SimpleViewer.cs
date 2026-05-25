@@ -43,7 +43,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public void OrbitCamera(Vector3 deltaPosition)
         {
             rotX += deltaPosition.x * rotationSpeed;
-            rotY -= deltaPosition.y * rotationSpeed;
+            rotY += deltaPosition.y * rotationSpeed;
             
             rotY = Mathf.Clamp(rotY, minPitch, maxPitch);
 
