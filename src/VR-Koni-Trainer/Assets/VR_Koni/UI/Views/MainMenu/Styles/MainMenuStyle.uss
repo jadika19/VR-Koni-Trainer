@@ -9,13 +9,27 @@
 .button-sidebar {
     width: 100%;
     height: 60px;
+    flex-direction: row;
+    -unity-font: var(--font-family-medium);
+    -unity-font-style: bold;
+    padding-left: var(--space-m);
     margin-top: var(--space-s);
     margin-bottom: var(--space-s);
 }
 
 .button-icon-sidebar {
-    width: 30px;
-    height: 30px;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-start;
+    margin-right: var(--space-s);
+}
+
+.button-sidebar-label {
+    flex-grow: 1;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
 }
 
 #UserButtonLabel {
