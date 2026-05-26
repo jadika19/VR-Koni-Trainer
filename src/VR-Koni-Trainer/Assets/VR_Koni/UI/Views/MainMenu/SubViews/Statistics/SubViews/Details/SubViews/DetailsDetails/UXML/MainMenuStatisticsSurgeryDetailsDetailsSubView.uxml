@@ -1,18 +1,18 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Details/SubViews/DetailsDetails/Styles/ImageGallery.uss?fileID=7433441132597879392&amp;guid=73aa823fc3673784c94fa5097294d456&amp;type=3#ImageGallery"/>
     <ui:VisualElement name="ContentContainer" class="">
-        <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid" style="padding-bottom: 32px; padding-top: 32px; flex-wrap: wrap; height: auto; min-height: 150px;">
+        <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
-                <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label" style="font-size: 18px;">
+                <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.LLETZScore.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col-3">
                 <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
-                <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" style="font-size: 18px;">
+                <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.MaxDepth.Label"/>
                     </Bindings>
@@ -20,7 +20,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsReferenceRangeValueLabel"/>
-                <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" style="font-size: 18px;">
+                <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="GUID:6c687f49b5aae2e44afbb4979f3c7d3c" entry="Id(3993058268930048)"/>
                     </Bindings>
@@ -28,7 +28,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailContactValueLabel"/>
-                <ui:Label text="Contact" class="statistics-subview-surgery-details-information-box-label" style="font-size: 18px;">
+                <ui:Label text="Contact" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.Contact.Label"/>
                     </Bindings>
@@ -36,14 +36,14 @@
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsVolumeValueLabel"/>
-                <ui:Label text="Volume" class="statistics-subview-surgery-details-information-box-label" style="font-size: 18px;">
+                <ui:Label text="Volume" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.Volume.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="DetailsDetailsFailureReasonContainer" style="margin-top: 10px;">
+        <ui:VisualElement name="DetailsDetailsFailureReasonContainer">
             <ui:Label text="Failure Reason:" name="DetailsDetailsFailureReasonDescriptionLabel" class="statistics-subview-surgery-details-failure-reason">
                 <Bindings>
                     <localize:LocalizedString property="text" table="Statistics" entry="Details.FailureReason.Label"/>
@@ -52,20 +52,25 @@
             <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
         </ui:VisualElement>
         <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100">
-            <ui:VisualElement name="GalleryContainer" class="galleryContainer" style="flex-grow: 1; margin-top: 0;">
+            <ui:VisualElement name="GalleryContainer" class="galleryContainer">
                 <ui:VisualElement name="GalleryGridContainer" class="galleryGridContainer" style="flex-grow: 1;"/>
             </ui:VisualElement>
         </VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery>
         <VR_Koni.SDF.Raymarching.Scripts.CutoutViewer name="CutoutViewer" render-texture="project://database/Assets/VR_Koni/OperationRoom/Textures/RT_Viewer.renderTexture?fileID=8400000&amp;guid=b9d8abe22b76ed041b22932e50d2293d&amp;type=2#RT_Viewer"/>
     </ui:VisualElement>
-    <ui:VisualElement name="PatientDetailsList" class="details-left col col-6 patient-details-list">
-        <ui:Label name="PatientName" text="PatientNameFiller" class="sub-title" style="height: auto; width: auto;"/>
-        <ui:Label name="PatientAge" text="PatientAgeFiller" class="label" style="height: auto; width: auto; display: flex; flex-direction: column; flex-wrap: nowrap;"/>
-        <ui:Label name="PatientChildWish" text="PatientChildWish filled with x or hacken" class="label" style="height: auto; width: auto; max-width: none;"/>
-        <ui:Label name="PatientDiagnosis" text="PatientDiagnsoisFiller" class="label"/>
-        <ui:VisualElement class="description-container" style="height: auto; min-width: auto; max-width: none; max-height: none; flex-grow: 1; white-space: normal; text-overflow: ellipsis; flex-direction: column;">
-            <ui:VisualElement class="details-divider" style="flex-grow: 1; text-overflow: clip; white-space: normal;"/>
-            <ui:ScrollView name="PatientDescriptionScroll" flex-grow="1" class="details-scroll slider"/>
+    <ui:VisualElement name="PatientDetailsList" class="details-left col col-6 patient-details-list" style="flex-grow: 1; height: 100%;">
+        <ui:Label name="PatientName" text="Sabine" class="sub-title" />
+        <ui:Label name="PatientAge" text="35" class="label" />
+        <ui:Label name="PatientChildWish" text="✓" class="label" />
+        <ui:Label name="PatientDiagnosis" text="CIN 3" class="label" />
+        <ui:VisualElement class="description-container" style="flex-grow: 1; flex-direction: column; overflow: hidden;">
+            <ui:VisualElement class="details-divider" style="height: 2px; background-color: #333; flex-shrink: 0;" />
+            <ui:ScrollView name="PatientDescriptionScroll" class="details-scroll slider" style="flex-grow: 1; height: 100%;">
+                <ui:Label text="" class="label" style="white-space: normal;" />
+                <ui:Label text="" class="label" />
+                <ui:Label text="" class="label" />
+                <ui:Label text="" class="label" style="white-space: normal;" />
+            </ui:ScrollView>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

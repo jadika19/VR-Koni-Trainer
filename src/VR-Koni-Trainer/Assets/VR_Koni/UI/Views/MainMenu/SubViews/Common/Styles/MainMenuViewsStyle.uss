@@ -69,6 +69,7 @@
 
 .label {
     margin: var(--space-none);
+    font-size: var(--font-size-m);
 }
 
 .action {
@@ -77,6 +78,7 @@
 
 #VolumeSliderExplanationLabel {
     margin: var(--space-none);
+    font-size: var(--font-size-m);
 }
 
 #HandednessButtonGroup {
