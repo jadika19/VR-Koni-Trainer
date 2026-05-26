@@ -3,7 +3,7 @@ namespace VR_Koni.Core.Services
     public enum RuntimeScenario
     {
         PcOnly,
-        PcWithValveIndex,
+        PcWithVR,
         TabletOnly,
         QuestOnly
     }

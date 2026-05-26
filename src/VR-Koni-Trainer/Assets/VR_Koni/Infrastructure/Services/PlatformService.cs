@@ -25,12 +25,12 @@ namespace VR_Koni.Infrastructure.Services
             Scenario = DetectScenario();
             
             CanRunOperation =
-                Scenario is RuntimeScenario.PcWithValveIndex or RuntimeScenario.QuestOnly;
+                Scenario is RuntimeScenario.PcWithVR or RuntimeScenario.QuestOnly;
 
             CanReviewOperations = true;
 
             CanUploadReviewSources =
-                Scenario is RuntimeScenario.PcOnly or RuntimeScenario.PcWithValveIndex or RuntimeScenario.QuestOnly;
+                Scenario is RuntimeScenario.PcOnly or RuntimeScenario.PcWithVR or RuntimeScenario.QuestOnly;
 
             UsesWorldSpaceConsultationUi =
                 Scenario == RuntimeScenario.QuestOnly;
@@ -46,7 +46,7 @@ namespace VR_Koni.Infrastructure.Services
 
             ThemeClass = Scenario switch
             {
-                RuntimeScenario.PcOnly or RuntimeScenario.PcWithValveIndex => "platform-pc",
+                RuntimeScenario.PcOnly or RuntimeScenario.PcWithVR => "platform-pc",
                 RuntimeScenario.TabletOnly => "platform-tablet",
                 RuntimeScenario.QuestOnly => "platform-quest",
                 _ => throw new ArgumentOutOfRangeException()
@@ -68,7 +68,7 @@ namespace VR_Koni.Infrastructure.Services
                 return RuntimeScenario.TabletOnly;
 
             return xrAvailable
-                ? RuntimeScenario.PcWithValveIndex
+                ? RuntimeScenario.PcWithVR
                 : RuntimeScenario.PcOnly;
         }
 
@@ -81,10 +81,8 @@ namespace VR_Koni.Infrastructure.Services
         
         private static bool IsQuestDeviceModel()
         {
-            // throw new NotImplementedException();
-            Debug.LogWarning("IsQuestDeviceModel() NOT IMPLEMENTED YET");
-            return false;
+            string model = SystemInfo.deviceModel.ToLower(); //Apk
+            return model.Contains("oculus") || model.Contains("quest") || model.Contains("meta");
         }
-
     }
 }
