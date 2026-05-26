@@ -1,0 +1,78 @@
+#OverviewContent {
+    padding-bottom: var(--space-l);
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.surgeryRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-l);
+    max-height: 60px;
+}
+
+.surgeryLabelContainer {
+    justify-content: center;
+    flex-grow: 1;
+}
+
+#SurgerySelectorRow > .action {
+    max-width: 320px;
+    min-width: 320px;
+    min-height: 50px;
+    max-height: 50px;
+    margin-left: auto;
+}
+
+#OverviewListView {
+    border-top-width: var(--border-width-m);
+    border-right-width: var(--border-width-m);
+    border-bottom-width: var(--border-width-m);
+    border-left-width: var(--border-width-m);
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-shrink: 1;
+    flex-grow: 1;
+    align-items: stretch;
+    height: auto;
+    width: 100%;
+}
+
+#TableFooterDisclaimerLabel {
+    font-size: var(--font-size-s);
+    white-space: normal;
+    margin-bottom: var(--space-l);
+}
+
+#OverviewListView .unity-collection-view__item {
+    border-bottom-width: var(--border-width-s);
+    border-bottom-color: var(--neutral-100-rgb);
+    white-space: normal;
+}
+
+#OverviewListView .unity-collection-view__item:hover {
+    background-color: var(--color-darker-blue-rgb);
+}
+
+#OverviewListView .unity-multi-column-header {
+    border-width: var(--border-width-s);
+    border-color: white;
+    flex-direction: row;
+}
+
+#OverviewListView .unity-multi-column-header__column {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: var(--space-2xs) var(--space-s);
+    background-color: black;
+    border-right-width: var(--border-width-none);
+}
+
+.unity-multi-column-list-view__header-cell {
+    padding-left: var(--space-2xs);
+    padding-right: var(--space-2xs);
+    min-width: 0;
+}

@@ -1,6 +1,6 @@
 
 #detailsCloseButton{
     background-image: url("/Assets/VR_Koni/UI/Common/Art/icon_close.png");
-    height: 30px;
-    width: 30px;
+    height: var(--close-button-size);
+    width: var(--close-button-size);
 }

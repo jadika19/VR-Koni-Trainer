@@ -16,8 +16,8 @@
 
 #ImageGallery {
     flex-grow: 0;
-    margin-top: 0px;
-    margin-bottom: 0px;
+    margin-top: var(--space-none);
+    margin-bottom: var(--space-none);
 }
 
 .description-container {
@@ -30,19 +30,22 @@
 
 #DetailsDetailsInformationContainer {
     flex-direction: row;
-    flex-wrap: nowrap;
     align-items: center;
     box-sizing: border-box;
+    padding-bottom: var(--space-xl);
+    padding-top: var(--space-xl);
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 150px;
 }
 
 .statistics-subview-surgery-details-information-box {
-    flex: 1 1 0%;
-    min-width: 0;
-    display: flex;
+    flex: 1 0 0%;        /* flex-shrink: 0 → kein Schrumpfen */
+    min-width: 80px;     /* Mindestbreite pro Box */
     flex-direction: column;
     align-items: center;
     box-sizing: border-box;
-    padding: 6px 8px;
+    padding: var(--space-xs);
 }
 
 .statistics-subview-surgery-details-information-box > Label {
@@ -58,7 +61,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 #PatientDetailsList {
@@ -96,8 +99,8 @@
 }
 
 #CutoutViewer {
-    margin-top: 5px;
-    margin-bottom: 5px;
+    margin-top: var(--space-2xs);
+    margin-bottom: var(--space-2xs);
 }
 
 .patient-details-list {
@@ -107,9 +110,22 @@
     width: 100%;
     max-width: 100%;
     margin-top: 10px;
-    margin-bottom: 0px;
+    margin-bottom: var(--space-none);
     border-width: 4px;
     border-color: rgb(0, 0, 0);
     border-top-color: rgb(255, 240, 245);
     border-radius: 4px;
+}
+
+.statistics-subview-surgery-details-information-box-label {
+    font-size: var(--font-size-s);
+}
+
+.DetailsDetailsFailureReasonContainer {
+    margin-top: var(--space-s)
+}
+
+.GalleryContainer {
+    flex-grow: 1; 
+    margin-top: var(--space-none);
 }
