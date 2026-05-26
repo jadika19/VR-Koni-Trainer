@@ -37,13 +37,21 @@ namespace VR_Koni
             builder.Register<IPatientSettingsRepository, SqlitePatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository, SqliteAdminSettingsRepository>(Lifetime.Singleton);
             builder.Register<IPreferencesRepository, SqlitePreferencesRepository>(Lifetime.Singleton);
-            builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
-
-            builder.RegisterBuildCallback(resolver =>
-            {
-                resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
-            });
             
+            // ── Phase 2: Services (Singleton) ────────────────────────────────────
+            builder.RegisterComponent(ResolveApplicationManager());
+            builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
+            builder.Register<INavigationService, ApplicationNavigationService>(Lifetime.Singleton);
+            builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
+            builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
+            builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
+            builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
+#if UNITY_EDITOR
+            builder.Register<DebugUserService>(Lifetime.Singleton);
+#endif
+
+            // ── Phase 3: Entry Points ────────────────────────────────────────────
+            builder.RegisterEntryPoint<BootstrapEntryPoint>();
             builder.RegisterBuildCallback(resolver =>
             {
                 resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
@@ -61,20 +69,6 @@ namespace VR_Koni
                 reviewService.RegisterReviewSource(liveSource);
                 reviewService.SetCurrentReviewSource(liveSource);
             });
-            
-            // ── Phase 2: Services (Singleton) ────────────────────────────────────
-            builder.RegisterComponent(ResolveApplicationManager());
-            builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
-            builder.Register<INavigationService, ApplicationNavigationService>(Lifetime.Singleton);
-            builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
-            builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
-            builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
-#if UNITY_EDITOR
-            builder.Register<DebugUserService>(Lifetime.Singleton);
-#endif
-
-            // ── Phase 3: Entry Points ────────────────────────────────────────────
-            builder.RegisterEntryPoint<BootstrapEntryPoint>();
         }
 
         private ApplicationManager ResolveApplicationManager()
