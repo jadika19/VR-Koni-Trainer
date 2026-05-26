@@ -15,8 +15,7 @@
 
             <ui:VisualElement class="parameter-container">
                 <ui:Label text="Label" name="parameter-title" class="sub-title"/>
-                <ui:Label text="Label" name="MinDepth" class="label"/>
-                <ui:Label text="Label" name="MaxDepth" class="label"/>
+                <ui:Label text="Label" name="DepthRange" class="label"/>
             </ui:VisualElement>
             
         </ui:VisualElement>

@@ -17,19 +17,14 @@ namespace VR_Koni.UI.Views.Patient.Scripts
         private Label patientChildWish;
         private Label patientDiagnosis;
         private Label parameterTitle;
-        private Label minDepth;
-        private Label maxDepth;
-
+        private Label depthRange;
         private Label preexistingCondition;
-
 
         private LocalizedString ageLocalized;
         private LocalizedString childWishLocalized;
         private LocalizedString yesLocalized;
         private LocalizedString noLocalized;
-        private LocalizedString minCutLocalized;
         private LocalizedString parameterTitleLocalized;
-        private LocalizedString maxCutLocalized;
         private LocalizedString diagnosisLocalized;
         private LocalizedString preexistingConditionLocalized;
         private PatientScreenPresenter patientPresenter;
@@ -51,8 +46,7 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             patientChildWish = rootElement.Q<Label>("PatientChildWish");
             patientDiagnosis = rootElement.Q<Label>("PatientDiagnosis");
             parameterTitle = rootElement.Q<Label>("parameter-title");
-            minDepth = rootElement.Q<Label>("MinDepth");
-            maxDepth = rootElement.Q<Label>("MaxDepth");
+            depthRange = rootElement.Q<Label>("DepthRange");
             preexistingCondition = rootElement.Q<Label>("PreExistingCondition");//UXMl
         }
 
@@ -79,16 +73,6 @@ namespace VR_Koni.UI.Views.Patient.Scripts
             {
                 TableReference = table,
                 TableEntryReference = "Admin.PatientSelection.No.Value"
-            };
-            minCutLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "Admin.PatientSelection.MinCut.Label"
-            };
-            maxCutLocalized = new LocalizedString
-            {
-                TableReference = table,
-                TableEntryReference = "Admin.PatientSelection.MaxCut.Label"
             };
             diagnosisLocalized = new LocalizedString
             {
@@ -130,12 +114,9 @@ namespace VR_Koni.UI.Views.Patient.Scripts
                                     $"{(patient.ChildWish ? yesLocalized.GetLocalizedString() : noLocalized.GetLocalizedString())}";
             patientDiagnosis.text = $"{diagnosisLocalized.GetLocalizedString()}: CIN {patient.CancerDiagnosis}";
             preexistingCondition.text = $"{preexistingConditionLocalized.GetLocalizedString()}: {patient.PreexistingCondition}";
-            //TODO localize String "Cut parameters"
             parameterTitle.text = parameterTitleLocalized.GetLocalizedString();
-
-
-            minDepth.text = $"{minCutLocalized.GetLocalizedString()} {minCutDepth} mm";
-            maxDepth.text = $"{maxCutLocalized.GetLocalizedString()} {maxCutDepth} mm";
+            depthRange.text = $"{minCutDepth} - {maxCutDepth} mm";
+            
 
         }
     }
