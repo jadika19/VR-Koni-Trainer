@@ -77,6 +77,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private INavigationService navigationService;
         private IOnboardingFlowService onboardingFlowService;
         private ApplicationManager applicationManager;
+        private IPlatformService platformService;
         private IPatientRepository patientRepository;
         private IPatientSelectionService patientSelectionService;
         private IMainMenuView selectedView;
@@ -95,6 +96,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             INavigationService navigationService,
             IOnboardingFlowService onboardingFlowService,
             ApplicationManager applicationManager,
+            IPlatformService platformService,
             IPatientSelectionService patientSelectionService)
         {
             this.settingsPresenter = settingsPresenter;
@@ -103,6 +105,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.onboardingFlowService = onboardingFlowService;
             this.applicationManager = applicationManager;
             this.patientRepository = patientRepository;
+            this.platformService = platformService;
             this.patientSelectionService = patientSelectionService;
             session = sessionService;
             adminView = new MainMenuAdminView(
@@ -254,6 +257,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             userNameLabel.text = session?.CurrentUser?.Username ?? "";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
+            startVRButton.SetIsVisible(platformService.CanRunOperation);
             patientInfoButton = rootElement.Q<Button>("PatientInfoButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");
             quitButton = rootElement.Q<Button>("QuitButton");

@@ -49,6 +49,7 @@ namespace VR_Koni
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
             builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
             builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
+            builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif
