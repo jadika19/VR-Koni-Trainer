@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 152483299328
-    m_Localized: Herausgeschnitten
+    m_Localized: Konisatpräparat
     m_Metadata:
       m_Items: []
   - m_Id: 190286561280
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 574455447552
-    m_Localized: 'Zeit in der die Schlinge an war:'
+    m_Localized: 'Aktivierungsdauer der LLETZ-Schlinge:'
     m_Metadata:
       m_Items: []
   - m_Id: 222485545197694976
