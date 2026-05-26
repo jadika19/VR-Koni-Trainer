@@ -207,11 +207,25 @@ namespace VR_Koni.Infrastructure.Database
                     // V5 → V6: surgery.patient_id column migrated from finding_id.
                     using (IDbCommand cmd = con.CreateCommand())
                     {
-                        cmd.CommandText = "ALTER TABLE surgery ADD COLUMN patient_id INTEGER DEFAULT 1;";
-                        cmd.ExecuteNonQuery();
+                        // Defensive check: only add if missing
+                        bool hasPatientId = false;
+                        cmd.CommandText = "PRAGMA table_info(surgery);";
+                        using (IDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                if (reader.GetString(1) == "patient_id") { hasPatientId = true; break; }
+                            }
+                        }
 
-                        cmd.CommandText = "UPDATE surgery SET patient_id = finding_id;";
-                        cmd.ExecuteNonQuery();
+                        if (!hasPatientId)
+                        {
+                            cmd.CommandText = "ALTER TABLE surgery ADD COLUMN patient_id INTEGER DEFAULT 1;";
+                            cmd.ExecuteNonQuery();
+
+                            cmd.CommandText = "UPDATE surgery SET patient_id = finding_id;";
+                            cmd.ExecuteNonQuery();
+                        }
                     }
                     break;
 
