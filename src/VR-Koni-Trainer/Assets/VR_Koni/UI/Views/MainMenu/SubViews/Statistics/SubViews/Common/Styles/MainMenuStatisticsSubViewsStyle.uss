@@ -1,91 +1,70 @@
+#MainMenuStatisticsOverviewSubView {
+    max-height: 670px;
+}
+
 .statistics-subview-toggle-button-group-container {
     align-content: center;
-    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
 }
+
 .statistics-subview-toggle-button-group {
     display: flex;
     flex-grow: 1;
     flex-direction: row;
     justify-content: space-between;
     align-content: center;
+    flex-shrink: 0;
 }
 
 .statistics-subview-toggle-button {
     flex-grow: 1;
+    flex-shrink: 0;
     flex-basis: 0;
-    min-width: 0;  
+    min-width: 100px;
     align-content: center;
     justify-content: center;
 }
 
-#OverviewListView {
-    border-top-width: var(--border-width-m);
-    border-right-width: var(--border-width-m);
-    border-bottom-width: var(--border-width-m);
-    border-left-width: var(--border-width-m);
-    flex-direction: column;
-    justify-content: flex-start;
-    flex-shrink: 1;
-    flex-grow: 1;
-    align-items: stretch;
-    height: auto;
-    width: 100%;
+.DetailsInfoHover .info-button {
+    font-size: var(--nav-icon-size);
+    -unity-text-align: middle-center;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
 }
 
-#OverviewListView .unity-collection-view__item {
-    border-bottom-width: var(--border-width-s);
-    border-bottom-color: var(--neutral-100-rgb);
-    white-space: normal;
+#table-footer-container {
+    display: flex;
+    flex-wrap: wrap;
 }
-
-#OverviewListView .unity-collection-view__item:hover {
-    background-color: var(--color-darker-blue-rgb);
-}
-
-#OverviewListView .unity-multi-column-header__column {
-    background-color: var( --neutral-900-rgb);
-    border-right-width: 0;
-    padding: var(--space-2xs) var(--space-xs);
-}
-
-#OverviewListView .unity-multi-column-header {
-    border-width: var(--border-width-s);
-    border-color: white;
-    flex-direction: row;
-}
-
 .table-header {
     flex-grow: 1;
     -unity-text-align: upper-center;
 }
-
-#table-footer-container{
-    display: flex;
-    flex-wrap: wrap;
-}
-
-#TableFooterDisclaimerLabel{
-    font-size: var(--font-size-s);
-    white-space: normal;
-    margin-bottom: var(--space-l);
-}
-
-#OverviewContent {
-    padding-bottom: var(--space-l);
+.table-entry {
     flex-grow: 1;
-    flex-direction: column;
+    -unity-text-align: middle-center;
+    min-width: 60px;
+    padding: var(--space-2xs) var(--space-xs);
+    white-space: normal;
 }
+
+.info-label {
+    width: var(--font-size-l);
+    height: var(--font-size-l);
+    font-size: var(--font-size-l);
+    
+}
+
+
 
 .statistics-subview-surgery-details-information-box {
     align-items: center;
     padding: var(--space-xs);
 }
-
-.statistics-subview-surgery-details-information-box > Label {
+.statistics-subview-surgery-details-information-box {
     font-size: var(--font-size-l);
-    -unity-font-style: bold;
+    -unity-font-style: var(--font-family-bold);
 }
-
 .statistics-subview-surgery-details-information-box-label {
     color: var(--color-accent);
 }
@@ -93,13 +72,12 @@
 #PieChartContainer {
     margin-top: var(--space-xs);
     flex-direction: row;
-    justify-content: space-between; 
-    align-items: flex-start; 
+    justify-content: space-between;
+    align-items: flex-start;
     display: flex;
     border-width: var(--border-width-none);
     padding-bottom: var(--space-l);
 }
-
 .trend-outcome__chart-wrapper {
     flex-direction: column;
     align-items: center;
@@ -108,29 +86,24 @@
     min-width: 460px;
     padding-bottom: var(--space-m);
 }
-
-.trend-outcome__chart-wrapper--winloss .chart {
-    min-width: 600px;
-    min-height: 480px;
-}
-
-.trend-outcome__chart-wrapper--winloss .chart__legend {
-    flex-wrap: nowrap;
-    justify-content: center;
-    white-space: nowrap;
-}
-
-.trend-outcome__chart-wrapper--lletz .chart {
-    min-width: 600px;
-    min-height: 480px;
-}
-
 .trend-outcome__chart-wrapper > .chart {
     height: 380px;
     min-height: 380px;
     margin-bottom: var(--space-l);
 }
-
+.trend-outcome__chart-wrapper--winloss .chart {
+    min-width: 600px;
+    min-height: 480px;
+}
+.trend-outcome__chart-wrapper--winloss .chart__legend {
+    flex-wrap: nowrap;
+    justify-content: center;
+    white-space: nowrap;
+}
+.trend-outcome__chart-wrapper--lletz .chart {
+    min-width: 600px;
+    min-height: 480px;
+}
 .trend-outcome__chart-note {
     margin-top: var(--space-s);
     width: 260px;
@@ -148,31 +121,9 @@
     justify-content: center;
     align-items: center;
 }
-
 .statistics-subview-surgery-details-failure-reason {
     font-size: var(--font-size-m);
     white-space: normal;
-}
-
-.surgeryRow {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: var(--space-l);
-    max-height: 60px;
-}
-
-.surgeryLabelContainer {
-    justify-content: center;
-    flex-grow: 1;  
-}
-
-#SurgerySelectorRow > .action {
-    max-width: 320px;
-    min-width: 320px;
-    min-height: 50px;
-    max-height: 50px;
-    margin-left: auto;
 }
 
 .surgeryTrendRow {
@@ -182,52 +133,17 @@
     max-height: 60px;
     margin-left: 700px;
 }
-
-.surgeryTrendLabelContainer{
+.surgeryTrendLabelContainer {
     justify-content: center;
     flex-grow: 1;
 }
-
 #SurgeryTrendSelectorRow > .action {
     max-width: 320px;
 }
 
-#MainMenuStatisticsOverviewSubView {
-    max-height: 670px;
-}
-
-.DepthInfo {
-    padding-left: var(--space-3xl);
-}
-
-.LLETZInfo {
-    padding-left: var(--space-m);
-}
-
-.DeviationInfo {
-    padding-left: var(--space-2xs);
-}
-
-.unity-multi-column-list-view__header-cell {
-    padding-left: var(--space-2xs);
-    padding-right: var(--space-2xs);
-    min-width: 0;
-}
-
-#OverviewListView .unity-multi-column-header__column {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    padding: var(--space-2xs) var(--space-s);
-    background-color: black;
-    border-right-width: var(--border-width-none);
-}
-
-.table-entry {
-    flex-grow: 1;
+.DetailsInfoHover > .label {
+    font-size: var(--nav-icon-size);
     -unity-text-align: middle-center;
-    min-width: 60px;
-    padding: var(--space-2xs) var(--space-xs);
-    white-space: normal;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
 }
