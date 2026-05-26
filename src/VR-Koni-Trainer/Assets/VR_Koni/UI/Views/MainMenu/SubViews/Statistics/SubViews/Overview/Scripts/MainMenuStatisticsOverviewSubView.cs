@@ -138,7 +138,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("PatientField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    IPatientData patient = patientRepository?.GetById(displayedList[i].FindingID);
+                    IPatientData patient = patientRepository?.GetById(displayedList[i].PatientId);
                     ((Label)el).text = patient?.Name ?? "-";
                 });
 
@@ -155,7 +155,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("ReferenceRangeField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    IPatientData patient = patientRepository?.GetById(displayedList[i].FindingID);
+                    IPatientData patient = patientRepository?.GetById(displayedList[i].PatientId);
                     ((Label)el).text = "(" + patient?.IdealCuttingDepth.x.ToString() + " - " + patient?.IdealCuttingDepth.y.ToString() + ")" ;
                 });
 
@@ -251,7 +251,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             IEnumerable<Surgery> filtered = patientID == -1
                 ? allSurgeries
-                : allSurgeries.Where(s => s.FindingID == patientID);
+                : allSurgeries.Where(s => s.PatientId == patientID);
 
             // ── Surgery-type filter (localized) ─────────────────────────────────
             StringTable table = LocalizationSettings.StringDatabase
@@ -293,8 +293,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                     : source.OrderByDescending(s => s.Timestamp),
 
                 "patient" => ascending
-                    ? source.OrderBy(s =>    patientRepository?.GetById(s.FindingID)?.Name ?? "")
-                    : source.OrderByDescending(s => patientRepository?.GetById(s.FindingID)?.Name ?? ""),
+                    ? source.OrderBy(s =>    patientRepository?.GetById(s.PatientId)?.Name ?? "")
+                    : source.OrderByDescending(s => patientRepository?.GetById(s.PatientId)?.Name ?? ""),
 
                 "lletz"   => ascending
                     ? source.OrderBy(s => s.LLETZ)

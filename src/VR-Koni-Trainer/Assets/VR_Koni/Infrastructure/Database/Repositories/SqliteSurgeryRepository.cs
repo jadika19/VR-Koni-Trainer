@@ -25,15 +25,15 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         // Column order must match MapSurgery's reader.GetXxx(index) calls.
         private const string SELECT_COLUMNS =
             "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-            "volume, data, failure_reason, koni_transform, finding_id";
+            "volume, data, failure_reason, koni_transform, patient_id, finding_id";
 
         private const string INSERT_SQL = @"
             INSERT INTO surgery (
                 username, Timestamp, max_depth, lletz, contact_time, sling_on_time,
-                volume, data, failure_reason, finding_id, koni_transform
+                volume, data, failure_reason, patient_id, koni_transform
             ) VALUES (
                 @username, @Timestamp, @max_depth, @lletz, @contact_time,
-                @sling_on_time, @volume, @data, @failure_reason, @finding_id, @koni_transform
+                @sling_on_time, @volume, @data, @failure_reason, @patient_id, @koni_transform
             );";
 
         private const string UPDATE_SQL = @"
@@ -47,7 +47,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 volume         = @volume,
                 data           = @data,
                 failure_reason = @failure_reason,
-                finding_id     = @finding_id,
+                patient_id     = @patient_id,
                 koni_transform = @koni_transform
             WHERE id = @id;";
 
@@ -60,7 +60,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         {
             using IDbConnection con = db.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {SELECT_COLUMNS} FROM surgery WHERE id = @id;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con)} FROM surgery WHERE id = @id;";
             AddParam(cmd, "@id", id);
             using IDataReader reader = cmd.ExecuteReader();
             return reader.Read() ? MapSurgery(reader) : null;
@@ -71,7 +71,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         {
             using IDbConnection con = db.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {SELECT_COLUMNS} FROM surgery WHERE username = @u ORDER BY Timestamp ASC;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con)} FROM surgery WHERE username = @u ORDER BY Timestamp ASC;";
             AddParam(cmd, "@u", username);
             using IDataReader reader = cmd.ExecuteReader();
             List<Surgery> list = new List<Surgery>();
@@ -87,7 +87,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         {
             using IDbConnection con = db.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
-            cmd.CommandText = $"SELECT {SELECT_COLUMNS} FROM surgery WHERE username != 'admin' ORDER BY username;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con)} FROM surgery WHERE username != 'admin' ORDER BY username;";
             using IDataReader reader = cmd.ExecuteReader();
             List<Surgery> list = new List<Surgery>();
             while (reader.Read())
@@ -145,6 +145,36 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
         // --- mapping ---
 
+        private string GetCompatibleSelectColumns(IDbConnection con)
+        {
+            // Check if patient_id column exists
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = "PRAGMA table_info(surgery);";
+            bool hasPatientId = false;
+            using (IDataReader reader = cmd.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    if (reader.GetString(1) == "patient_id")
+                    {
+                        hasPatientId = true;
+                        break;
+                    }
+                }
+            }
+
+            if (hasPatientId)
+            {
+                return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
+                       "volume, data, failure_reason, koni_transform, patient_id";
+            }
+            else
+            {
+                return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
+                       "volume, data, failure_reason, koni_transform, finding_id";
+            }
+        }
+
         private static void BindSurgeryParams(IDbCommand cmd, Surgery surgery)
         {
             CultureInfo us = CultureInfo.InvariantCulture;
@@ -174,13 +204,13 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             AddParam(cmd, "@volume",         surgery.VolumeInMm.ToString(FLOAT_FORMAT, us));
             AddParam(cmd, "@data",           frames);
             AddParam(cmd, "@failure_reason", failureReasons);
-            AddParam(cmd, "@finding_id",     surgery.FindingID);
+            AddParam(cmd, "@patient_id",     surgery.PatientId);
             AddParam(cmd, "@koni_transform", koni);
         }
 
         private static Surgery MapSurgery(IDataReader r)
         {
-            // Column index order matches SelectColumns exactly.
+            // Column index order matches GetCompatibleSelectColumns exactly.
             int      id          = r.GetInt16(0);
             string   username    = r.GetString(1);
             DateTime timestamp   = DateTime.ParseExact(r.GetString(2), TIMESTAMP_FORMAT, CultureInfo.InvariantCulture);
@@ -194,11 +224,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             string[] parts       = r.GetString(10).Split(';');
             Vector3    koniPos   = Surgery.ParseVector3(parts[0]);
             Quaternion koniRot   = Surgery.ParseQuaternion(parts[1]);
-            int      findingId   = r.GetInt16(11);
+            int      patientId   = r.GetInt16(11);
 
             return new Surgery(id, username, timestamp, maxDepth, lletz,
                 contactTime, slingTime, volume, frames, criteria,
-                koniPos, koniRot, findingId);
+                koniPos, koniRot, patientId);
         }
 
         private static void AddParam(IDbCommand cmd, string name, object value)

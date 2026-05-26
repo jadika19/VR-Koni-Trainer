@@ -19,8 +19,9 @@ namespace VR_Koni.Infrastructure.Database
         ///   3 → user_preferences.nextcloud_url column
         ///   4 → patient_settings table
         ///   5 → remove tutorial_progress from user table
+        ///   6 → surgery.patient_id column migrated from finding_id
         /// </summary>
-        public const int TargetDbVersion = 5;
+        public const int TargetDbVersion = 6;
 
         private readonly DatabaseConnection db;
 
@@ -198,6 +199,18 @@ namespace VR_Koni.Infrastructure.Database
                         cmd.ExecuteNonQuery();
 
                         cmd.CommandText = "PRAGMA foreign_keys = ON;";
+                        cmd.ExecuteNonQuery();
+                    }
+                    break;
+
+                case 6:
+                    // V5 → V6: surgery.patient_id column migrated from finding_id.
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        cmd.CommandText = "ALTER TABLE surgery ADD COLUMN patient_id INTEGER DEFAULT 1;";
+                        cmd.ExecuteNonQuery();
+
+                        cmd.CommandText = "UPDATE surgery SET patient_id = finding_id;";
                         cmd.ExecuteNonQuery();
                     }
                     break;
