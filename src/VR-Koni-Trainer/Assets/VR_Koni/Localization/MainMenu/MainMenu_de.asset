@@ -530,6 +530,18 @@ MonoBehaviour:
     m_Localized: Vorerkrankung
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078785
+    m_Localized: Patient Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078786
+    m_Localized: Patienteninformation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078787
+    m_Localized: "Details zur aktuellen Patientin f\xFCr die bevorstehende Operation."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

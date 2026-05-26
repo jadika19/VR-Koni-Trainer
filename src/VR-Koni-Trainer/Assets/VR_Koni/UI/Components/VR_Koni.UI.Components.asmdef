@@ -3,7 +3,8 @@
   "rootNamespace": "",
   "references": [
     "Unity.Localization",
-    "VR_Koni.UI.Base"
+    "VR_Koni.UI.Base",
+    "VR_Koni.Core"
   ],
   "autoReferenced": true
 }
