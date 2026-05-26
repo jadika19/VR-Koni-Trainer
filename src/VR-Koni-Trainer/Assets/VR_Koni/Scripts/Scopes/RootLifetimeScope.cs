@@ -4,6 +4,7 @@ using VContainer.Unity;
 using UnityEngine;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
+using VR_Koni.Domain;
 #if UNITY_EDITOR
 using VR_Koni.Debugging;
 #endif
@@ -36,12 +37,31 @@ namespace VR_Koni
             builder.Register<IPatientSettingsRepository, SqlitePatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository, SqliteAdminSettingsRepository>(Lifetime.Singleton);
             builder.Register<IPreferencesRepository, SqlitePreferencesRepository>(Lifetime.Singleton);
+            builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
 
             builder.RegisterBuildCallback(resolver =>
             {
                 resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
             });
+            
+            builder.RegisterBuildCallback(resolver =>
+            {
+                resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
 
+                var reviewService = resolver.Resolve<IReviewDataSourceService>();
+                ReviewDataSource liveSource = new ReviewDataSource
+                {
+                    Name       = "Local live database",
+                    FilePath   = AppPaths.DBPath,
+                    RootPath   = Application.persistentDataPath,
+                    SourceType = ReviewDataSourceType.Live,
+                    DeviceId   = "",
+                    UploadedAt = null
+                };
+                reviewService.RegisterReviewSource(liveSource);
+                reviewService.SetCurrentReviewSource(liveSource);
+            });
+            
             // ── Phase 2: Services (Singleton) ────────────────────────────────────
             builder.RegisterComponent(ResolveApplicationManager());
             builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
