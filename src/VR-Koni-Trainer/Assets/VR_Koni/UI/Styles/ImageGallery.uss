@@ -37,7 +37,7 @@
     border-width: 0;
 }
 
-.fullscreen-navigation-button:hover {
+.fullscreen-navigation-button:hover:enabled {
     background-color: var(--color-button-bg-hover);
 }
 
