@@ -115,7 +115,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.14780939, z: -0, w: 0.9890159}
   m_LocalPosition: {x: 1.8078399, y: 0.22877002, z: -1.09909}
-  m_LocalScale: {x: 0.30000007, y: 0.016207477, z: 0.30000007}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1997132633603172093}
@@ -528,7 +528,6 @@ MonoBehaviour:
   object1: {fileID: 8703475637041658343}
   obj1PosUniform: _ObjectOnePos
   obj1RotUniform: _ObjectOneRotQuat
-  obj1WorldToBakeUniform: _WorldToBakeObj1
   object2: {fileID: 1997132633603172093}
   obj2PosUniform: _ObjectTwoPos
   obj2RotUniform: _ObjectTwoRotQuat
