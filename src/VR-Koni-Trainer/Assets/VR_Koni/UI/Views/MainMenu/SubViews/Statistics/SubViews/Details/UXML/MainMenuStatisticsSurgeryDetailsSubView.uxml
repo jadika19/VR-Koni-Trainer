@@ -4,7 +4,7 @@
     <ui:Template name="MainMenuStatisticsSurgeryDetailsDetailsSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Details/SubViews/DetailsDetails/UXML/MainMenuStatisticsSurgeryDetailsDetailsSubView.uxml?fileID=9197481963319205126&amp;guid=df775ff17dfc401194c0ce4069ea1828&amp;type=3#MainMenuStatisticsSurgeryDetailsDetailsSubView"/>
     <ui:Template name="MainMenuStatisticsVelocitySubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/SubViews/Velocity/UXML/MainMenuStatisticsVelocitySubView.uxml?fileID=9197481963319205126&amp;guid=cf4140956cb84e83acc49c361a5b97c0&amp;type=3#MainMenuStatisticsVelocitySubView"/>
     <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/Styles/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle"/>
-    <ui:VisualElement name="Content" class="details-container" style="margin-bottom: 0;">
+    <ui:VisualElement name="Content" class="details-container">
         <ui:VisualElement class="statistics-subview-toggle-button-group-container">
             <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
                 <ui:Button text="Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDetailsButton" class="button statistics-subview-toggle-button title">

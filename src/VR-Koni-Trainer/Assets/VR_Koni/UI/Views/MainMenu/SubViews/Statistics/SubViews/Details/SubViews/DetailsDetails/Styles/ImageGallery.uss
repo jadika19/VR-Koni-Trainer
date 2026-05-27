@@ -12,6 +12,7 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    flex-grow: 1;
 }
 
 #ImageGallery {
@@ -109,18 +110,34 @@
 
 .patient-details-list {
     flex-grow: 1;
-    height: 0;
+    height: 100%;
     min-height: 250px; 
     width: 100%;
     max-width: 100%;
-    margin-top: 10px;
+    margin-top: var(--space-xs);
     margin-bottom: var(--space-none);
-    border-width: 4px;
-    border-color: rgb(0, 0, 0);
-    border-top-color: rgb(255, 240, 245);
-    border-radius: 4px;
+    border-width: var(--space-2xs);
+    border-color: var(--black-76);
+    border-top-color: var(--white-80);
+    border-radius: var(--radius-s);
 }
 
+.description-container {
+    flex-grow: 1;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.details-divider {
+    height: 2px;
+    background-color: var(--neutral-500-rgb);
+    flex-shrink: 0;
+}
+
+.details-scroll {
+    flex-grow: 1;
+    height: 100%;
+}
 .statistics-subview-surgery-details-information-box-label {
     font-size: var(--font-size-s);
 }
