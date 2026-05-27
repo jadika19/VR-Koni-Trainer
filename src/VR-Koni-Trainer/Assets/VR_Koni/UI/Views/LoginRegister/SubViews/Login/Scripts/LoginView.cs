@@ -38,12 +38,23 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
 
             ResetViewSelections();
         }
+        private void OnUsernamePointerDown(PointerDownEvent evt)
+        {
+            if (usernameTextField.focusController?.focusedElement == usernameTextField)
+            {
+                usernameTextField.Blur();
+                usernameTextField.schedule.Execute(() => usernameTextField.Focus());
+            }
+        }
+
 
         public void SubscribeToEvents()
         {
             togglePasswordVisibilityButton.clicked += TogglePasswordVisibility;
             formNav = new FormNavigationManipulator(() => OnSubmitRequested?.Invoke(), usernameTextField, passwordTextField);
             RootElement.AddManipulator(formNav);
+            usernameTextField.RegisterCallback<PointerDownEvent>(OnUsernamePointerDown);
+
             // NOTE: LoginButton.clicked and RegisterLink click are wired by Presenter
         }
 
@@ -56,6 +67,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
                 state.propertyChanged -= OnViewModelChanged;
                 state = null;
             }
+            usernameTextField.UnregisterCallback<PointerDownEvent>(OnUsernamePointerDown);
+
         }
 
         public void ResetViewSelections()
