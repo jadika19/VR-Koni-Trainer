@@ -22,35 +22,6 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             this.db = db;
         }
 
-        // Column order must match MapSurgery's reader.GetXxx(index) calls.
-        private const string SELECT_COLUMNS =
-            "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-            "volume, data, failure_reason, koni_transform, patient_id, finding_id";
-
-        private const string INSERT_SQL = @"
-            INSERT INTO surgery (
-                username, Timestamp, max_depth, lletz, contact_time, sling_on_time,
-                volume, data, failure_reason, patient_id, koni_transform
-            ) VALUES (
-                @username, @Timestamp, @max_depth, @lletz, @contact_time,
-                @sling_on_time, @volume, @data, @failure_reason, @patient_id, @koni_transform
-            );";
-
-        private const string UPDATE_SQL = @"
-            UPDATE surgery SET
-                username       = @username,
-                Timestamp      = @Timestamp,
-                max_depth      = @max_depth,
-                lletz          = @lletz,
-                contact_time   = @contact_time,
-                sling_on_time  = @sling_on_time,
-                volume         = @volume,
-                data           = @data,
-                failure_reason = @failure_reason,
-                patient_id     = @patient_id,
-                koni_transform = @koni_transform
-            WHERE id = @id;";
-
         private const string FLOAT_FORMAT      = "F7";
         private const string MAX_DEPTH_FORMAT  = "F1";
         private const string TIMESTAMP_FORMAT  = "dd.MM.yyyy HH:mm:ss";
@@ -107,7 +78,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
             cmd.CommandText = GetCompatibleInsertSql(hasPatientId);
-            BindSurgeryParams(cmd, surgery, hasPatientId);
+            BindSurgeryParams(cmd, surgery);
             cmd.ExecuteNonQuery();
 
             // Retrieve the auto-assigned row ID and write it back to the domain object.
@@ -123,7 +94,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
             cmd.CommandText = GetCompatibleUpdateSql(hasPatientId);
-            BindSurgeryParams(cmd, surgery, hasPatientId);
+            BindSurgeryParams(cmd, surgery);
             AddParam(cmd, "@id", surgery.Id);
             cmd.ExecuteNonQuery();
         }
@@ -211,7 +182,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 WHERE id = @id;";
         }
 
-        private static void BindSurgeryParams(IDbCommand cmd, Surgery surgery, bool hasPatientId)
+        private static void BindSurgeryParams(IDbCommand cmd, Surgery surgery)
         {
             CultureInfo us = CultureInfo.InvariantCulture;
             CultureInfo de = new CultureInfo("de-DE");
