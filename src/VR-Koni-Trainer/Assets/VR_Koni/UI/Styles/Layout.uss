@@ -16,7 +16,7 @@
     --grid-glutter-inv: var(--grid-gutter-m-inv);
 
     /* Max content width (centered layouts) */
-    --grid-max-width: 1700px;
+    --layout-grid-max-width: 1700px;
 
     /* Page padding */
     --grid-page-padding: 16px;
