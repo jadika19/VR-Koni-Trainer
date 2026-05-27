@@ -32,6 +32,8 @@ public class XRBuildProfilePreprocessor : IPreprocessBuildWithReport
             xrSettings.InitManagerOnStart = false;
 
             Debug.Log("XRBuildProfilePreprocessor: Tablet Profile detected. REMOVED OpenXR Loader from build.");
+        } else if(activeProfile != null && (activeProfile.name == "Android™" || activeProfile.name == "Android")){
+            Debug.Log("XRBuildProfilePreprocessor: Meta Quest Profile detected.");
         }
        // Do nothing when building for the Meta Quest
     }
