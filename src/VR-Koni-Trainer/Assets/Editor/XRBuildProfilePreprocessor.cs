@@ -1,60 +1,3 @@
-/*
-#if UNITY_EDITOR
-using UnityEditor;
-using UnityEditor.Build;
-using UnityEditor.Build.Reporting;
-using UnityEditor.XR.Management;
-using UnityEngine;
-using UnityEngine.XR.Management;
-
-public sealed class XRBuildProfilePreprocessor : IPreprocessBuildWithReport
-{
-    public int callbackOrder => 0;
-
-    public void OnPreprocessBuild(BuildReport report)
-    {
-        XRGeneralSettings xrSettings = XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Android);
-        if (xrSettings == null)
-        {
-            Debug.LogWarning("XR General Settings for Android not found. Skipping InitManagerOnStart toggle.");
-            return;
-        }
-
-        string profileName = GetActiveBuildProfileName();
-        bool isAndroidTabletProfile = profileName == "Android Tablet";
-
-        xrSettings.InitManagerOnStart = !isAndroidTabletProfile;
-
-        if (isAndroidTabletProfile)
-        {
-            Debug.Log("Build profile 'Android Tablet' detected. Setting InitManagerOnStart to false.");
-        }
-        else
-        {
-            Debug.Log($"Build profile '{profileName}' detected. Setting InitManagerOnStart to true.");
-        }
-    }
-
-    private static string GetActiveBuildProfileName()
-    {
-        var buildProfileProperty = typeof(EditorUserBuildSettings).GetProperty("activeBuildProfile");
-        if (buildProfileProperty == null)
-        {
-            return string.Empty;
-        }
-
-        object buildProfile = buildProfileProperty.GetValue(null, null);
-        if (buildProfile == null)
-        {
-            return string.Empty;
-        }
-
-        var nameProperty = buildProfile.GetType().GetProperty("name");
-        return nameProperty?.GetValue(buildProfile, null) as string ?? string.Empty;
-    }
-}
-#endif
-*/
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.Build;
@@ -71,7 +14,7 @@ public class XRBuildProfilePreprocessor : IPreprocessBuildWithReport
 
     public void OnPreprocessBuild(BuildReport report)
     {
-        // 1. Get Settings
+        // Get Settings
         XRGeneralSettings xrSettings = XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Android);
         if (xrSettings == null || xrSettings.Manager == null) return;
 
@@ -90,14 +33,7 @@ public class XRBuildProfilePreprocessor : IPreprocessBuildWithReport
 
             Debug.Log("XRBuildProfilePreprocessor: Tablet Profile detected. REMOVED OpenXR Loader from build.");
         }
-        else
-        {
-            // Restore the loader for VR profiles
-            XRPackageMetadataStore.AssignLoader(managerSettings, openXRLoaderName, BuildTargetGroup.Android);
-            xrSettings.InitManagerOnStart = true;
-
-            Debug.Log("XRBuildProfilePreprocessor: VR Profile detected. RESTORED OpenXR Loader for build.");
-        }
+       // Do nothing when building for the Meta Quest
     }
 }
 #endif
