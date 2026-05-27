@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.Core;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
@@ -324,15 +325,15 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
             Collider[] colliders = target.GetComponentsInChildren<Collider>(true);
 
-            foreach (var col in colliders)
+            foreach (Collider col in colliders)
             {
                 col.enabled = active;
             }
 
-            var interactables = target.GetComponentsInChildren<
-                UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>(true);
+            XRGrabInteractable[] interactables = target.GetComponentsInChildren<
+                XRGrabInteractable>(true);
 
-            foreach (var interactable in interactables)
+            foreach (XRGrabInteractable interactable in interactables)
             {
                 interactable.enabled = active;
             }
