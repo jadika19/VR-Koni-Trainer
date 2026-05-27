@@ -10,6 +10,7 @@ using VR_Koni.Debugging;
 #endif
 using VR_Koni.Infrastructure;
 using VR_Koni.Infrastructure.Database;
+using VR_Koni.Infrastructure.Database.Connection;
 using VR_Koni.Infrastructure.Database.Repositories;
 using VR_Koni.Infrastructure.Resources;
 using VR_Koni.Infrastructure.Services;
@@ -46,6 +47,7 @@ namespace VR_Koni
             builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
             builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
             builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
+            builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif
