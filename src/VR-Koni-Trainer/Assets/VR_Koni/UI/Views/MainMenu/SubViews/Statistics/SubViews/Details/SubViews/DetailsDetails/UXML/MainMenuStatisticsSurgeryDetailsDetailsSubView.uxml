@@ -3,7 +3,7 @@
     <ui:VisualElement name="ContentContainer" class="">
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
-                <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
+                <ui:Label text="x" name="DetailsDetailsLletzValueLabel" class="details-value"/>
                 <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.LLETZScore.Label"/>
@@ -11,7 +11,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col-3">
-                <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel"/>
+                <ui:Label text="x" name="DetailsDetailsMaxDepthValueLabel" class="details-value"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.MaxDepth.Label"/>
@@ -19,7 +19,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
-                <ui:Label text="x" name="DetailsReferenceRangeValueLabel"/>
+                <ui:Label text="x" name="DetailsReferenceRangeValueLabel" class="details-value"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="GUID:6c687f49b5aae2e44afbb4979f3c7d3c" entry="Id(3993058268930048)"/>
@@ -27,7 +27,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
-                <ui:Label text="x" name="DetailsDetailContactValueLabel"/>
+                <ui:Label text="x" name="DetailsDetailContactValueLabel" class="details-value"/>
                 <ui:Label text="Contact" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.Contact.Label"/>
@@ -35,7 +35,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
-                <ui:Label text="x" name="DetailsDetailsVolumeValueLabel"/>
+                <ui:Label text="x" name="DetailsDetailsVolumeValueLabel" class="details-value"/>
                 <ui:Label text="Volume" class="statistics-subview-surgery-details-information-box-label" >
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.Volume.Label"/>
