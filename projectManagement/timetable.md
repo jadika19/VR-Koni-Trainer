@@ -12,6 +12,37 @@
 
 ---
 
+## 2026-05-27 - Tablet & Quest Support
+
+- 10:15 Arrival (5m)
+- 10:20 Stand-up Meeting (15m)
+- 10:35 Team Sync: Process and Collaboration Issues (20m)
+    - Discuss issue imbalance
+    - Discuss inconsistencies in KoniVR UI (font sizes, spelling, wording, etc.)
+    - Reminder to test changes before creating MRs
+        - especially when AI tools were used during implementation
+    - Issue #856
+- 10:55 Merge Requests (35m)
+    - Which MRs are open?
+    - Which MRs need review?
+    - Which MRs can be merged?
+    - Which MRs need testing?
+    - Are there MRs relevant for Tablet / Quest support?
+- 11:30 Break (15m)
+- 11:45 Device- / UX-Test on main branch (65m)
+    - Windows / PC
+    - Tablet / Android if available
+    - Quest
+    - Valve + PC 
+    - Document bugs or UX problems as GitLab issues
+- 11:45 Free work and discussions [2D/VR] (35m)
+    - Pair programming
+    - Review
+    - Bug fixing
+- 13:20 Outro (10m)
+
+---
+
 ## 2026-05-20 - Tablet & Quest Support
 
 - 10:15 Arrival (5m)
