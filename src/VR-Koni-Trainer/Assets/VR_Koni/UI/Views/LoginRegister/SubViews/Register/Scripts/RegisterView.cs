@@ -45,6 +45,16 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             LinkToLoginLabel      = rootElement.Q<Label>("LinkToLoginScreenLabel");
             ResetViewSelections();
         }
+        private void OnUsernamePointerDown(PointerDownEvent evt)
+        {
+            if (usernameTextField.focusController?.focusedElement == usernameTextField)
+            {
+                usernameTextField.Blur();
+                usernameTextField.schedule.Execute(() => usernameTextField.Focus());
+            }
+        }
+
+        
 
         public void SubscribeToEvents()
         {
@@ -53,6 +63,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             dsgvoToggle.RegisterValueChangedCallback(UpdateBorderColor);
             formNav = new FormNavigationManipulator(() => OnSubmitRequested?.Invoke(), usernameTextField, passwordTextField, passwordRepeatTextField);
             RootElement.AddManipulator(formNav);
+            usernameTextField.RegisterCallback<PointerDownEvent>(OnUsernamePointerDown);
+
             // NOTE: RegisterButton.clicked, ShowPrivacyPolicyLink and LinkToLoginLabel are wired by Presenter
         }
 
@@ -67,6 +79,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
                 state.propertyChanged -= OnViewModelChanged;
                 state = null;
             }
+            usernameTextField.UnregisterCallback<PointerDownEvent>(OnUsernamePointerDown);
+
         }
 
         public void ResetViewSelections()
