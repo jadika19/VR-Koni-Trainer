@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.Core;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
@@ -115,6 +116,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 _rayMarchHelper.RenderOnlyObject2();
 
             _showingDonut = false;
+            SetInteractionActive(_cutoutTarget, true);
+            SetInteractionActive(_donutTarget, false);
             _sceneController.SetTarget(_cutoutTarget, resetOrbit: true);
 
             GameObject column = GameObject.Find("Column");
@@ -218,6 +221,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (_sceneController == null) return;
 
             _showingDonut = !_showingDonut;
+            
+            SetInteractionActive(_donutTarget, _showingDonut);
+            SetInteractionActive(_cutoutTarget, !_showingDonut);
 
             Transform nextTarget = _showingDonut ? _donutTarget : _cutoutTarget;
 
@@ -311,6 +317,26 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 TableReference = ProjectConstants.StringTableOperation,
                 TableEntryReference = "Viewer.SwitchCutout.Label"
             };
+        }
+        
+        private void SetInteractionActive(Transform target, bool active)
+        {
+            if (target == null) return;
+
+            Collider[] colliders = target.GetComponentsInChildren<Collider>(true);
+
+            foreach (Collider col in colliders)
+            {
+                col.enabled = active;
+            }
+
+            XRGrabInteractable[] interactables = target.GetComponentsInChildren<
+                XRGrabInteractable>(true);
+
+            foreach (XRGrabInteractable interactable in interactables)
+            {
+                interactable.enabled = active;
+            }
         }
     }
 }
