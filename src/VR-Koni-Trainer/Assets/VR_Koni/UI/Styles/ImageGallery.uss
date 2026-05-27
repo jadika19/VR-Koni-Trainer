@@ -42,8 +42,8 @@
 }
 
 .fullscreen-navigation-button:disabled {
-    opacity: 0.25;
-    background-color: var(--color-button-disbaled-bg);
+    opacity: 0.15;
+    background-color: var(--color-button-disabled-bg);
 }
 
 .fullscreen-navigation-button-left {
