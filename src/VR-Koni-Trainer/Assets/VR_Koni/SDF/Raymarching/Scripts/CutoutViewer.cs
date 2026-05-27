@@ -8,6 +8,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     [UxmlElement]
     public partial class CutoutViewer : VisualElement
     {
+        private static readonly Color CutoutButtonBackgroundColor = new(18f / 255f, 18f / 255f, 18f / 255f);
+        private static readonly Color CutoutButtonTextColor = Color.white;
+        private static readonly Color CutoutButtonBorderColor = new(0f, 122f / 255f, 1f);
+
         private VisualElement buttonContainer;
         private VisualElement fullscreenContainer;
         
@@ -18,9 +22,18 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private Transform _cutoutTarget;
         private Transform _donutTarget;
         private bool _showingDonut;
+        private Button _openViewerButton;
+        private Button _switchObjectButton;
+        private Button _cervixButton;
+        private Button _biopsyButton;
+        private bool _openViewerLocalizationCallbackRegistered;
+        private bool _fullscreenLocalizationCallbacksRegistered;
 
         private LocalizedString openViewerButtonLocalized;
         private LocalizedString switchObjectButtonLocalized;
+        
+        private LocalizedString cervixButtonLocalized;
+        private LocalizedString biopsyButtonLocalized;
 
         private RayMarchHelper _rayMarchHelper;
         private MeshRenderer _columnRenderer;
@@ -36,10 +49,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (!Application.isPlaying) return;
             AddVisualElements();
+            RegisterOpenViewerLocalizationCallback();
         }
         
         private void OnDetach(DetachFromPanelEvent evt)
         {
+            UnregisterOpenViewerLocalizationCallback();
+            UnregisterFullscreenLocalizationCallbacks();
+
             if (fullscreenContainer != null)
             {
                 fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
@@ -61,16 +78,17 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 buttonContainer = new VisualElement();
                 buttonContainer.AddToClassList("cutout-button-container");
             
-                Button openViewerButton = new Button();
-                openViewerButton.AddToClassList("button");
-                openViewerButton.AddToClassList("title");
-                openViewerButton.AddToClassList("cutout-viewer-button");
-                openViewerButton.text = openViewerButtonLocalized.GetLocalizedString();
-                openViewerButton.RegisterCallback<ClickEvent>(_ =>
+                _openViewerButton = new Button();
+                _openViewerButton.AddToClassList("button");
+                _openViewerButton.AddToClassList("title");
+                _openViewerButton.AddToClassList("cutout-viewer-button");
+                _openViewerButton.text = openViewerButtonLocalized.GetLocalizedString();
+                ApplyHighlightedButtonStyle(_openViewerButton);
+                _openViewerButton.RegisterCallback<ClickEvent>(_ =>
                 {
                     SetFullscreenImage(RenderTexture);
                 });
-                buttonContainer.Add(openViewerButton);
+                buttonContainer.Add(_openViewerButton);
                 Add(buttonContainer);
             }
         }
@@ -178,16 +196,47 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 fullscreenCloseButton.AddToClassList("button");
                 fullscreenContainer.Add(fullscreenCloseButton);
 
-                Button switchObjectButton = new Button();
-                switchObjectButton.AddToClassList("button");
-                switchObjectButton.AddToClassList("title");
-                switchObjectButton.AddToClassList("cutout-viewer-button");
-                switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
-                switchObjectButton.RegisterCallback<ClickEvent>(_ =>
+                _switchObjectButton = new Button();
+                _switchObjectButton.AddToClassList("button");
+                _switchObjectButton.AddToClassList("title");
+                _switchObjectButton.AddToClassList("cutout-viewer-button");
+                _switchObjectButton.text = switchObjectButtonLocalized.GetLocalizedString();
+                _switchObjectButton.style.position = Position.Absolute;
+                _switchObjectButton.style.right = 24;
+                _switchObjectButton.style.bottom = 16;
+                _switchObjectButton.RegisterCallback<ClickEvent>(_ =>
                 {
                     OnSwitchObjectClicked();
                 });
-                fullscreenContainer.Add(switchObjectButton);
+                fullscreenContainer.Add(_switchObjectButton);
+
+                _cervixButton = new Button();
+                _cervixButton.AddToClassList("button");
+                _cervixButton.AddToClassList("title");
+                _cervixButton.AddToClassList("cutout-viewer-button");
+                _cervixButton.text = cervixButtonLocalized.GetLocalizedString();
+                _cervixButton.style.position = Position.Absolute;
+                _cervixButton.style.right = 24;
+                _cervixButton.style.bottom = 88;
+                _cervixButton.RegisterCallback<ClickEvent>(_ =>
+                {
+                    ShowCervixView();
+                });
+                fullscreenContainer.Add(_cervixButton);
+
+                _biopsyButton = new Button();
+                _biopsyButton.AddToClassList("button");
+                _biopsyButton.AddToClassList("title");
+                _biopsyButton.AddToClassList("cutout-viewer-button");
+                _biopsyButton.text = biopsyButtonLocalized.GetLocalizedString();
+                _biopsyButton.style.position = Position.Absolute;
+                _biopsyButton.style.right = 24;
+                _biopsyButton.style.bottom = 160;
+                _biopsyButton.RegisterCallback<ClickEvent>(_ =>
+                {
+                    ShowBiopsyView();
+                });
+                fullscreenContainer.Add(_biopsyButton);
                 
                 UIDocument uiDocument = Object.FindFirstObjectByType<UIDocument>();
                 if (uiDocument == null)
@@ -196,6 +245,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 }
 
                 uiDocument.rootVisualElement.Add(fullscreenContainer);
+                RegisterFullscreenLocalizationCallbacks();
+                UpdateActiveViewButtons();
                 fullscreenContainer.Focus();
                 
                 fullscreenContainer.RegisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
@@ -208,6 +259,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 fullscreenImage.style.width = Length.Percent(100);
                 fullscreenImage.style.height = Length.Percent(100);
                 fullscreenContainer.style.display = DisplayStyle.Flex;
+                RegisterFullscreenLocalizationCallbacks();
+                UpdateActiveViewButtons();
                 fullscreenContainer.Focus();
             }
         }
@@ -233,6 +286,153 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
 
             _sceneController.SetTarget(nextTarget, resetOrbit: true);
+            UpdateActiveViewButtons();
+        }
+
+        private void ShowCervixView()
+        {
+            if (_sceneController == null) return;
+            if (_donutTarget == null)
+            {
+                Debug.LogWarning("ShowCervixView: target is null");
+                return;
+            }
+
+            _showingDonut = true;
+
+            if (_rayMarchHelper != null)
+                _rayMarchHelper.RenderOnlyObject1();
+
+            _sceneController.SetTarget(_donutTarget, resetOrbit: true);
+            UpdateActiveViewButtons();
+        }
+
+        private void ShowBiopsyView()
+        {
+            if (_sceneController == null) return;
+            if (_cutoutTarget == null)
+            {
+                Debug.LogWarning("ShowBiopsyView: target is null");
+                return;
+            }
+
+            _showingDonut = false;
+
+            if (_rayMarchHelper != null)
+                _rayMarchHelper.RenderOnlyObject2();
+
+            _sceneController.SetTarget(_cutoutTarget, resetOrbit: true);
+            UpdateActiveViewButtons();
+        }
+
+        private void UpdateActiveViewButtons()
+        {
+            if (_cervixButton == null || _biopsyButton == null) return;
+
+            ApplyHighlightedButtonStyle(_cervixButton, _showingDonut);
+            ApplyHighlightedButtonStyle(_biopsyButton, !_showingDonut);
+        }
+
+        private static void ApplyHighlightedButtonStyle(Button button, bool isHighlighted = true)
+        {
+            if (button == null) return;
+
+            if (!isHighlighted)
+            {
+                button.style.backgroundColor = StyleKeyword.Null;
+                button.style.color = StyleKeyword.Null;
+                button.style.borderTopWidth = StyleKeyword.Null;
+                button.style.borderRightWidth = StyleKeyword.Null;
+                button.style.borderBottomWidth = StyleKeyword.Null;
+                button.style.borderLeftWidth = StyleKeyword.Null;
+                button.style.borderTopColor = StyleKeyword.Null;
+                button.style.borderRightColor = StyleKeyword.Null;
+                button.style.borderBottomColor = StyleKeyword.Null;
+                button.style.borderLeftColor = StyleKeyword.Null;
+                return;
+            }
+
+            button.style.backgroundColor = CutoutButtonBackgroundColor;
+            button.style.color = CutoutButtonTextColor;
+            button.style.borderTopWidth = 2;
+            button.style.borderRightWidth = 2;
+            button.style.borderBottomWidth = 2;
+            button.style.borderLeftWidth = 2;
+            button.style.borderTopColor = CutoutButtonBorderColor;
+            button.style.borderRightColor = CutoutButtonBorderColor;
+            button.style.borderBottomColor = CutoutButtonBorderColor;
+            button.style.borderLeftColor = CutoutButtonBorderColor;
+        }
+
+        private void RegisterOpenViewerLocalizationCallback()
+        {
+            if (_openViewerLocalizationCallbackRegistered || _openViewerButton == null) return;
+
+            openViewerButtonLocalized.StringChanged += OnOpenViewerButtonTextChanged;
+            _openViewerLocalizationCallbackRegistered = true;
+            openViewerButtonLocalized.RefreshString();
+        }
+
+        private void UnregisterOpenViewerLocalizationCallback()
+        {
+            if (!_openViewerLocalizationCallbackRegistered) return;
+
+            openViewerButtonLocalized.StringChanged -= OnOpenViewerButtonTextChanged;
+            _openViewerLocalizationCallbackRegistered = false;
+        }
+
+        private void RegisterFullscreenLocalizationCallbacks()
+        {
+            if (_fullscreenLocalizationCallbacksRegistered ||
+                _switchObjectButton == null ||
+                _cervixButton == null ||
+                _biopsyButton == null)
+            {
+                return;
+            }
+
+            switchObjectButtonLocalized.StringChanged += OnSwitchObjectButtonTextChanged;
+            cervixButtonLocalized.StringChanged += OnCervixButtonTextChanged;
+            biopsyButtonLocalized.StringChanged += OnBiopsyButtonTextChanged;
+            _fullscreenLocalizationCallbacksRegistered = true;
+
+            switchObjectButtonLocalized.RefreshString();
+            cervixButtonLocalized.RefreshString();
+            biopsyButtonLocalized.RefreshString();
+        }
+
+        private void UnregisterFullscreenLocalizationCallbacks()
+        {
+            if (!_fullscreenLocalizationCallbacksRegistered) return;
+
+            switchObjectButtonLocalized.StringChanged -= OnSwitchObjectButtonTextChanged;
+            cervixButtonLocalized.StringChanged -= OnCervixButtonTextChanged;
+            biopsyButtonLocalized.StringChanged -= OnBiopsyButtonTextChanged;
+            _fullscreenLocalizationCallbacksRegistered = false;
+        }
+
+        private void OnSwitchObjectButtonTextChanged(string value)
+        {
+            if (_switchObjectButton != null)
+                _switchObjectButton.text = value;
+        }
+
+        private void OnOpenViewerButtonTextChanged(string value)
+        {
+            if (_openViewerButton != null)
+                _openViewerButton.text = value;
+        }
+
+        private void OnCervixButtonTextChanged(string value)
+        {
+            if (_cervixButton != null)
+                _cervixButton.text = value;
+        }
+
+        private void OnBiopsyButtonTextChanged(string value)
+        {
+            if (_biopsyButton != null)
+                _biopsyButton.text = value;
         }
 
         private void OnPointerDown(PointerDownEvent evt)
@@ -249,7 +449,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (_isDragging && _sceneController != null)
             {
-                _sceneController.OrbitCamera(evt.deltaPosition);
+                _sceneController.OrbitCamera(new Vector3(
+                    evt.deltaPosition.x,
+                    -evt.deltaPosition.y,
+                    evt.deltaPosition.z));
             }
         }
 
@@ -309,6 +512,17 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 TableReference = ProjectConstants.StringTableOperation,
                 TableEntryReference = "Viewer.SwitchCutout.Label"
+            };
+            cervixButtonLocalized = new LocalizedString
+            {
+                TableReference = ProjectConstants.StringTableOperation,
+                TableEntryReference = "Viewer.Cervix.Label"
+            };
+
+            biopsyButtonLocalized = new LocalizedString
+            {
+                TableReference = ProjectConstants.StringTableOperation,
+                TableEntryReference = "Viewer.Biopsy.Label"
             };
         }
     }
