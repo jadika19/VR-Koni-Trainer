@@ -1,9 +1,10 @@
 ﻿<Solution>
   <Project Path="ConstrainedDelaunayTriangulation.csproj" />
-  <Project Path="VContainer.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="VContainer.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.InteractionSimulator.csproj" />
   <Project Path="VR_Koni.Infrastructure.csproj" />
+  <Project Path="VR_Koni.DataTransfer.csproj" />
   <Project Path="Unity.XR.Hands.Samples.VisualizerSample.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.SpatialKeyboard.Editor.csproj" />
   <Project Path="VR_Koni.Core.csproj" />
@@ -16,7 +17,6 @@
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="VR_Koni.UI.Components.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj" />
-  <Project Path="VR_Koni.Export.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.csproj" />
   <Project Path="SimpleFileBrowser.Runtime.csproj" />
   <Project Path="QuickOutline.csproj" />
