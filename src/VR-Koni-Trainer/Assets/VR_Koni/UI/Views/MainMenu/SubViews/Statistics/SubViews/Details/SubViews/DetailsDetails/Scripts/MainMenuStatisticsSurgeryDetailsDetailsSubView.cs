@@ -113,7 +113,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 cutoutViewer.DisableButton();
             }
             
-            IPatientData patientData = patientRepository.GetById(surgery.FindingID);
+            IPatientData patientData = patientRepository.GetById(surgery.PatientId);
             Vector2Int refRange = new Vector2Int();
             refRange = patientData.IdealCuttingDepth;
             
@@ -150,7 +150,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 return;
             }
             
-            Texture2D cervixTexture = patientRepository?.GetById(surgery.FindingID)?.CervixCancerTexture;
+            Texture2D cervixTexture = patientRepository?.GetById(surgery.PatientId)?.CervixCancerTexture;
             helper.SetTexture(cervixTexture);
                      
             generator.SetSDFDataRebased(
@@ -175,9 +175,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             }
         }
 
-        public void ShowDetails(int surgeryFindingId)
+        public void ShowDetails(int patientId)
         {
-            IPatientData patientsData = this.patientRepository.GetById(surgeryFindingId);
+            IPatientData patientsData = this.patientRepository.GetById(patientId);
             patientName.text      = patientsData.Name;
             patientAge.text       = patientsData.Age.ToString();
             patientChildWish.text = patientsData.ChildWish ? "✓" : "x";
