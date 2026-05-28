@@ -61,6 +61,14 @@
     border-radius: var(--radius-s);
 }
 
+.description-title {
+    font-size: var(--font-size-l);
+}
+
+.description-text {
+    font-size: var(--font-size-m);
+}
+
 .statistics-subview-toggle-button-group-container {
     align-content: center;
     flex-shrink: 0;
