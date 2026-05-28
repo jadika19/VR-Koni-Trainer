@@ -28,7 +28,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000002
-    m_Localized: "Findings\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, pronounced
       acetowhite reaction 12\u20136 o'clock with mosaic pattern. No evidence of invasion.
       Tissue-sparing approach (narrow LLETZ) planned due to existing desire for children.\n\nHistology:
@@ -45,7 +45,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000004
-    m_Localized: "Findings\nCytology: PAP IVb\nPortio: T1, major change\nEC: unremarkable\n\nClinical
+    m_Localized: "Findings:\nCytology: PAP IVb\nPortio: T1, major change\nEC: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T1, atypical
       vessel structures and punctation at 3\u20139 o'clock. No evidence of invasion.
       Tissue-sparing approach (narrow LLETZ) planned due to existing desire for children.\n\nHistology:
@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000006
-    m_Localized: 'Findings
+    m_Localized: 'Findings:
 
       Cytology:
 
@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000008
-    m_Localized: "Findings\nCytology: PAP IIID2\nPortio: T2, minor change\nEC: unremarkable\n\nClinical
+    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T2, minor change\nEC: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, fine mosaic
       pattern at 6\u20139 o'clock with moderate acetowhite reaction. No evidence
       of invasion.\n\nHistology: CIN II"
@@ -143,7 +143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000010
-    m_Localized: 'Findings
+    m_Localized: 'Findings:
 
       Cytology: PAP IIID1
 
@@ -175,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000012
-    m_Localized: "Findings\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, dense
       acetowhite reaction 9\u20133 o'clock, mosaic pattern and punctation. No evidence
       of invasion. Tissue-sparing approach (narrow LLETZ) planned due to existing
@@ -192,7 +192,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000014
-    m_Localized: "Findings\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, acetowhite
       reaction 11\u20132 o'clock with mosaic pattern. No evidence of invasion. Tissue-sparing
       approach (narrow LLETZ) planned due to desire for children.\n\nHistology: CIN
@@ -211,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000016
-    m_Localized: 'Findings
+    m_Localized: 'Findings:
 
       Cytology: PAP IIID2
 
@@ -243,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000018
-    m_Localized: "Findings\nCytology: PAP IIID2\nPortio: T3, limited assessment\nEC:
+    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T3, limited assessment\nEC:
       suspicious\n\nClinical examination:\nVulva and vagina atrophic. Limited colposcopy
       (TZ type 3). After dilation, acetowhite reaction visible in lower EC section,
       mosaic pattern. ECC: CIN I\u2013II. Indication for conisation due to persistent
@@ -260,7 +260,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000020
-    m_Localized: "Findings\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, pronounced
       acetowhite reaction 12\u20133 o'clock with mosaic pattern and leukoplakia.
       No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned due

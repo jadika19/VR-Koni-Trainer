@@ -67,7 +67,7 @@
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
-            <ui:VisualElement class="col col-6">
+            <ui:VisualElement class="col">
                 <ui:Toggle name="MirrorMovementControlsToggle" />
             </ui:VisualElement>
         </ui:VisualElement>
