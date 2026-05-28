@@ -170,6 +170,8 @@ namespace VR_Koni.Domain
         /// <summary>Returns the integer values of all loss criteria for DB serialization.</summary>
         public IReadOnlyList<int> GetLoseCriteriaIds() =>
             loseCriteria.Select(c => (int)c).ToList();
+
+        public IReadOnlyList<LoseCriteria> GetFailureCriteriaList() => loseCriteria;
         
         
         // ---  parsing ---

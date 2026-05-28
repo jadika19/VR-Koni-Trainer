@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
+using VR_Koni.Domain;
+using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Base;
@@ -27,7 +31,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label detailsDetailsVolumeValueLabel;
         private VisualElement detailDetailsFailureReasonContainer;
         private Label detailsDetailsFailureReasonDescriptionLabel;
-        private Label detailsDetailsFailureReasonValueLabel;
+        private VisualElement failureReasonListContainer;
         private ImageGallery imageGallery;
 
         // Information about the Patient
@@ -64,7 +68,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             detailsDetailsVolumeValueLabel = rootElement.Q<Label>("DetailsDetailsVolumeValueLabel");
             detailDetailsFailureReasonContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonContainer");
             detailsDetailsFailureReasonDescriptionLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonDescriptionLabel");
-            detailsDetailsFailureReasonValueLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonValueLabel");
+            failureReasonListContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonListContainer");
             imageGallery = rootElement.Q<ImageGallery>("ImageGallery");
             
             // Information about Patient:
@@ -121,8 +125,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             
             detailDetailsFailureReasonContainer.style.display = failureReason != "" ? DisplayStyle.Flex : DisplayStyle.None;
             detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;
-            detailsDetailsFailureReasonValueLabel.style.color = ChartColors.Orange;
-            detailsDetailsFailureReasonValueLabel.text = failureReason;
+            PopulateFailureReasonList(surgery.GetFailureCriteriaList());
 
             if (failureReason == "")
             {
@@ -159,6 +162,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 surgery.KoniScale
             );
         }
+        private void PopulateFailureReasonList(IReadOnlyList<LoseCriteria> criteria)
+        {
+            failureReasonListContainer.Clear();
+            List<string> localizedReasons = FailureChecker.GetLoseCriteriaListAsString(criteria.ToArray());
+            foreach (string reason in localizedReasons)
+            {
+                Label bullet = new Label("• " + reason);
+                bullet.AddToClassList("failure-reason-bullet");
+                bullet.style.color = ChartColors.Orange;
+                failureReasonListContainer.Add(bullet);
+            }
+        }
+
         public void ShowDetails(int surgeryFindingId)
         {
             IPatientData patientsData = this.patientRepository.GetById(surgeryFindingId);
