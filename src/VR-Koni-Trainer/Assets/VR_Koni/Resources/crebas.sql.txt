@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS surgery (
     failure_reason      BLOB            NOT NULL,
     game_over_reason    INTEGER,
     sling_id            INTEGER         DEFAULT 1,
+    patient_id          INTEGER         DEFAULT 1,
     finding_id          INTEGER         DEFAULT 1,
     koni_transform BLOB DEFAULT '(0.7816359,0.79655,0.0);(0.3535534,-0.6123724,0.3535534,0.6123724);(5.0,5.0,5.0)',
     CONSTRAINT fk_user  FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
