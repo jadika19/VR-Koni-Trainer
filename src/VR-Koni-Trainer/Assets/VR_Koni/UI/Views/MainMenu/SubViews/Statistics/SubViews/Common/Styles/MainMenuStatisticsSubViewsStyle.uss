@@ -182,15 +182,25 @@
 #DetailsDetailsFailureReasonContainer {
     margin-top: var(--space-s);
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
 }
 
 .statistics-subview-surgery-details-failure-reason {
     font-size: var(--font-size-m);
     white-space: normal;
+}
+.failure-reason-list {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: var(--space-2xs);
+}
+.failure-reason-bullet {
+    font-size: var(--font-size-m);
+    white-space: normal;
+    margin-top: var(--space-2xs);
 }
 
 .surgeryTrendRow {
