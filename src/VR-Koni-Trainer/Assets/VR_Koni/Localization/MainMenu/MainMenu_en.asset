@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
-    m_Localized: Volume of the LLETZ loop
+    m_Localized: Volume
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114944
@@ -216,7 +216,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140075909571190784
-    m_Localized: Target Excision Depth Range
+    m_Localized: Target Excision range of depth
     m_Metadata:
       m_Items: []
   - m_Id: 136343246752841728
