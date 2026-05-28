@@ -208,8 +208,8 @@
 }
 
 .checkbox-content__toggle:disabled  {
-    background-color: var(--color-button-disbaled-bg);
-    border-color: var(--color-button-disbaled-bg);
+    background-color: var(--color-button-disabled-bg);
+    border-color: var(--color-button-disabled-bg);
 }
 
 

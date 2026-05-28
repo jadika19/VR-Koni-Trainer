@@ -65,9 +65,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: "The glowing sling serves as your surgical instrument.  \nTo pick
-      it up, move your hand to the loop and hold the Grip button; a controller vibration
-      will signal the correct grab point."
+    m_Localized: The LLETZ sling serves as your surgical instrument.
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
@@ -145,7 +143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11994385982132224
-    m_Localized: Activate Sling
+    m_Localized: Activate LLETZ Sling
     m_Metadata:
       m_Items: []
   - m_Id: 11994537140654080

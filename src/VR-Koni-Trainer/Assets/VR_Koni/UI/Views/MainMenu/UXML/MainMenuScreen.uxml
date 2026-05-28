@@ -87,7 +87,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" text="Start VR" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom"/>
+                    <ui:Button name="StartVRButton" text="Start Operation" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom"/>
                     <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.PatientInfo.Label" />

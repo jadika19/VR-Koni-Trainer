@@ -4,11 +4,13 @@ using VContainer.Unity;
 using UnityEngine;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
+using VR_Koni.Domain;
 #if UNITY_EDITOR
 using VR_Koni.Debugging;
 #endif
 using VR_Koni.Infrastructure;
 using VR_Koni.Infrastructure.Database;
+using VR_Koni.Infrastructure.Database.Connection;
 using VR_Koni.Infrastructure.Database.Repositories;
 using VR_Koni.Infrastructure.Resources;
 using VR_Koni.Infrastructure.Services;
@@ -36,12 +38,7 @@ namespace VR_Koni
             builder.Register<IPatientSettingsRepository, SqlitePatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository, SqliteAdminSettingsRepository>(Lifetime.Singleton);
             builder.Register<IPreferencesRepository, SqlitePreferencesRepository>(Lifetime.Singleton);
-
-            builder.RegisterBuildCallback(resolver =>
-            {
-                resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
-            });
-
+            
             // ── Phase 2: Services (Singleton) ────────────────────────────────────
             builder.RegisterComponent(ResolveApplicationManager());
             builder.Register<ISessionService, SessionService>(Lifetime.Singleton);
@@ -49,12 +46,31 @@ namespace VR_Koni
             builder.Register<IPatientSelectionService, PatientSelectionService>(Lifetime.Singleton);
             builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
             builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
+            builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
+            builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif
 
             // ── Phase 3: Entry Points ────────────────────────────────────────────
             builder.RegisterEntryPoint<BootstrapEntryPoint>();
+            builder.RegisterBuildCallback(resolver =>
+            {
+                resolver.Resolve<DatabaseMigrator>().MigrateIfNeeded();
+
+                var reviewService = resolver.Resolve<IReviewDataSourceService>();
+                ReviewDataSource liveSource = new ReviewDataSource
+                {
+                    Name       = "Local live database",
+                    FilePath   = AppPaths.DBPath,
+                    RootPath   = Application.persistentDataPath,
+                    SourceType = ReviewDataSourceType.Live,
+                    DeviceId   = "",
+                    UploadedAt = null
+                };
+                reviewService.RegisterReviewSource(liveSource);
+                reviewService.SetCurrentReviewSource(liveSource);
+            });
         }
 
         private ApplicationManager ResolveApplicationManager()

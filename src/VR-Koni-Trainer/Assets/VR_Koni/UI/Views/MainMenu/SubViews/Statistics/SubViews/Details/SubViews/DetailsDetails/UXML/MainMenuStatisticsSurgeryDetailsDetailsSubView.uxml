@@ -49,7 +49,7 @@
                     <localize:LocalizedString property="text" table="Statistics" entry="Details.FailureReason.Label"/>
                 </Bindings>
             </ui:Label>
-            <ui:Label text="x" name="DetailsDetailsFailureReasonValueLabel" class="statistics-subview-surgery-details-failure-reason"/>
+            <ui:VisualElement name="DetailsDetailsFailureReasonListContainer" class="failure-reason-list"/>
         </ui:VisualElement>
         <VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery name="ImageGallery" image-height="140" image-width="250" show-title="false" gallery-width="1100">
             <ui:VisualElement name="GalleryContainer" class="galleryContainer">
