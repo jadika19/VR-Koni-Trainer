@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Base;
 
-namespace VR_Koni.Scripts.GUI
+namespace VR_Koni.GUI
 
 {
     [RequireComponent(typeof(UIDocument))]
@@ -11,6 +11,7 @@ namespace VR_Koni.Scripts.GUI
     {
         [SerializeField] private PanelSettings screenSpacePanelSettings;
         [SerializeField] private PanelSettings worldSpacePanelSettings;
+        [SerializeField] private PanelSettings tabletPanelSettings;
         private UIDocument uiDocument;
         private UIManager uiManager;
         private bool? pendingWorldSpaceStyle;
