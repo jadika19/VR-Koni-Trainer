@@ -33,7 +33,8 @@ namespace VR_Koni
 
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
             builder.Register<IUserRepository, SqliteUserRepository>(Lifetime.Singleton);
-            builder.Register<ISurgeryRepository, SqliteSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<ILiveSurgeryRepository, SqliteLiveSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<IReviewSurgeryRepository, SqliteReviewSurgeryRepository>(Lifetime.Singleton);
             builder.Register<IPatientRepository, ResourcePatientRepository>(Lifetime.Singleton);
             builder.Register<IPatientSettingsRepository, SqlitePatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository, SqliteAdminSettingsRepository>(Lifetime.Singleton);
