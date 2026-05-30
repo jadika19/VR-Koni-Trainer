@@ -76,3 +76,12 @@
     padding-right: var(--space-2xs);
     min-width: 0;
 }
+
+#OverviewListView .unity-collection-view__item .unity-text-element {
+    font-size: var(--font-size-m);
+}
+
+#OverviewListView .unity-multi-column-header__column .unity-text-element
+{
+    font-size: var(--font-size-m);
+}

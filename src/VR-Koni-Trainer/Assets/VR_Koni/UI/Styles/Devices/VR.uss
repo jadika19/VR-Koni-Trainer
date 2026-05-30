@@ -12,13 +12,13 @@
        Targets: ~35 px body → 0.67° visual angle at 1.5 m / 1 m panel */
     --font-size-xs:  22px;
     --font-size-s:   26px;
-    --font-size-m:   30px;
-    --font-size-l:   40px;
+    --font-size-m:   28px;
+    --font-size-l:   35px;
     --font-size-xl:  48px;
     --font-size-2xl: 56px;
 
     /* ── Spacing scale (+33 %) ───────────────────────────────────
-       Keeps padding proportional to the larger text */
+       Keeps padding proportional to the larger text 
     --space-2xs:  6px;
     --space-xs:  10px;
     --space-s:   16px;
@@ -27,6 +27,8 @@
     --space-xl:  40px;
     --space-2xl: 52px;
     --space-3xl: 64px;
+    */
+     
 }
 
 /* ── Buttons ─────────────────────────────────────────────────────
@@ -121,4 +123,8 @@
 
 .dsgvo-toggle:hover {
     border-color: var(--color-border);
+}
+
+#BottomActionBar {
+    padding: var(--space-none);
 }
