@@ -43,6 +43,10 @@
     -unity-font-style: bold;
 }
 
+#TabContainer {
+    min-height: 80px;
+}
+
 .statistics-toggle-button-group-container {
     top: -62px;
     flex-direction: row;
