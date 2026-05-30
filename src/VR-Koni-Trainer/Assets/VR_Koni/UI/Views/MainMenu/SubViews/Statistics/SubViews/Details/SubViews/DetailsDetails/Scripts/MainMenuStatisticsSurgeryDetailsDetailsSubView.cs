@@ -6,6 +6,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.OperationRoom;
 using VR_Koni.SDF.Raymarching.Scripts;
@@ -49,12 +50,22 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
 
         private Surgery surgery;
         private IPatientRepository patientRepository;
+        private IReviewPatientSettingsRepository reviewPatientSettings;
+        private IReviewAssetPathResolver assetPathResolver;
 
         public VisualElement RootElement { get; private set; }
 
         public void SetPatientRepository(IPatientRepository patientRepository)
         {
             this.patientRepository = patientRepository;
+        }
+
+        public void SetReviewServices(
+            IReviewPatientSettingsRepository reviewPatientSettings,
+            IReviewAssetPathResolver assetPathResolver)
+        {
+            this.reviewPatientSettings = reviewPatientSettings;
+            this.assetPathResolver = assetPathResolver;
         }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -114,8 +125,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             }
             
             IPatientData patientData = patientRepository.GetById(surgery.PatientId);
-            Vector2Int refRange = new Vector2Int();
-            refRange = patientData.IdealCuttingDepth;
+            PatientSettings reviewSettings = reviewPatientSettings.GetForPatient(surgery.PatientId);
+            Vector2Int idealRange = patientData.IdealCuttingDepth;
+            Vector2Int refRange = new Vector2Int(
+                                                 reviewSettings.IdealCutDepthMin != 0 ? reviewSettings.IdealCutDepthMin : idealRange.x,
+                                                 reviewSettings.IdealCutDepthMax != 0 ? reviewSettings.IdealCutDepthMax : idealRange.y);
             
             detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
@@ -130,7 +144,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             if (failureReason == "")
             {
                 cutoutViewer.EnableButton();
-                imageGallery.FolderPath = surgery.GetImagePath();
+                imageGallery.FolderPath = assetPathResolver.GetSurgeryImageFolder(surgery);
             }
 
             GameObject rayMarchingVolume = GameObject.Find("RayMarchingVolume");
