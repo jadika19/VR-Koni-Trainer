@@ -10,7 +10,7 @@
     --close-button-size: var(--target-size-comfortable);
     --nav-icon-size: var(--nav-icon-size-tablet);
 
-    --platform-debug-bg: var(--neutral-500-rgb);
+    --platform-bg: var(--neutral-600-rgb);
     
     --icon-top-absolute: 50%;
     --icon-left-absolute: 85%;
@@ -43,7 +43,8 @@
 }
 
 .screen {
-    background-color: var(--platform-debug-bg);
+    background-image: none;
+    background-color: var(--platform-bg);
 }
 
 .ui {
@@ -61,7 +62,7 @@
     align-self: center;
     width: 72%;
     height: 86%;
-    background-color: rgb(0, 0, 0);
+    background-color: var(--neutral-900-rgb);
 }
 
 .tablet-text-hide,

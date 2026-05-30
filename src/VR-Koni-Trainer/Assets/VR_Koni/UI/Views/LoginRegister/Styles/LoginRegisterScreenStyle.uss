@@ -1,6 +1,6 @@
 .screen{
     justify-content: center; 
-    background-color: rgb(0, 0, 0);
+    background-color: var(--platform-bg);
 }
 
 .ui {
@@ -18,7 +18,7 @@
     align-self: center;
     width: 900px;
     height: 900px;
-    background-color: rgb(0, 0, 0);
+    background-color: var(--neutral-900-rgb);
 }
 
 .side-panel {
