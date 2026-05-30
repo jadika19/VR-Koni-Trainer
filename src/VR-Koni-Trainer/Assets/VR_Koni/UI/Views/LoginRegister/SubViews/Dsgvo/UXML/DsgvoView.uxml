@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-
-    <ui:VisualElement name="Content" style="flex-grow: 1;">
+    <Style src="../Styles/DsgvoView.uss"/>
+    <ui:VisualElement name="Content">
         <ui:Label tabindex="-1" text="Back" parse-escape-sequences="true" display-tooltip-when-elided="true" name="GoBackToRegisterScreenLabel">
             <localize:LocalizedString property="text" table="Common" entry="Back"/>
         </ui:Label>
         <ui:ScrollView name="PrivacyPolicyScrollView" class="privacy-policy-scrollview">
             <ui:Label text="PrivacyPolicyText" name="PrivacyPolicyLabel" class="privacy-policy-text">
-                <localize:LocalizedString property="text" table="Auth" entry="PrivacyPolicyText" />
+                <localize:LocalizedString property="text" table="Auth" entry="PrivacyPolicyText"/>
             </ui:Label>
         </ui:ScrollView>
     </ui:VisualElement>
