@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════════════════════════════
+   Platform_VR.uss — applied when PresenceManager.IsUserPresent
+   World-space panel 1920×1080 px at ~1.5 m viewing distance.
+   Override strategy: redefine design tokens at :root so that
+   every component using var(--font-size-*) / var(--space-*) scales
+   automatically. Then fix specific elements that use hard-coded px.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── Font scale (+35 % across the board) ────────────────────
+       xs 16→22  s 18→26  m 22→30  l 30→40  xl 35→48  2xl 40→56
+       Targets: ~35 px body → 0.67° visual angle at 1.5 m / 1 m panel */
+    --font-size-xs:  22px;
+    --font-size-s:   26px;
+    --font-size-m:   30px;
+    --font-size-l:   40px;
+    --font-size-xl:  48px;
+    --font-size-2xl: 56px;
+
+    /* ── Spacing scale (+33 %) ───────────────────────────────────
+       Keeps padding proportional to the larger text */
+    --space-2xs:  6px;
+    --space-xs:  10px;
+    --space-s:   16px;
+    --space-m:   20px;
+    --space-l:   30px;
+    --space-xl:  40px;
+    --space-2xl: 52px;
+    --space-3xl: 64px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────
+   Base .button uses var(--font-size-m) and var(--space-s/m) padding,
+   so font + padding already scale from :root. Add min-height to
+   guarantee the 88 px ray-cast target even if text is short. */
+.button {
+    min-height: 88px;
+}
+
+/* ── Sidebar navigation buttons ──────────────────────────────────
+   MainMenuStyle.uss sets height: 60px explicitly → override needed */
+.button-sidebar {
+    height: 80px;
+    min-height: 80px;
+}
+
+/* Button icons: scale with sidebar button */
+.button-icon-sidebar {
+    width: 40px;
+    height: 40px;
+}
+
+/* ── Bottom action bar (Enter VR / Logout / Quit) ────────────────
+   Fixed at 100px in MainMenuStyle.uss → needs room for 88px buttons */
+#BottomActionBar {
+    height: 128px;
+    min-height: 128px;
+}
+
+/* ── Input fields ────────────────────────────────────────────────
+   Unity default input height is too short; font already scales from
+   :root but the inner input container needs an explicit min-height */
+.unity-base-text-field__input {
+    min-height: 72px;
+    padding: 16px 20px;
+}
+
+/* ── Toggles ─────────────────────────────────────────────────────
+   Toggle.uss sets padding: 16px on __input and padding: 13px on
+   __checkmark. Scale both for a comfortable 64 px overall target. */
+.unity-toggle__input {
+    padding: 20px;
+}
+.unity-toggle__checkmark {
+    padding: 16px;
+}
+/* Toggle label already scales from --font-size-s */
+
+/* ── DSGVO checkbox (LoginRegisterScreenStyle.uss: 24×24 px) ─────
+   24 px is far too small for controller ray-cast; increase to 44×44 */
+.dsgvo-toggle {
+    width: 44px;
+    height: 44px;
+}
+
+/* ── Password eye-icon (LoginRegisterScreenStyle.uss: 30×30 px) ──
+   Absolute-positioned; adjust size and vertical position to match
+   taller input field (field top ≈ 0, input min-height 72px → centre ~36px) */
+.icon {
+    width: 44px;
+    height: 44px;
+    top: 14px;   /* re-centre in 72px input: (72-44)/2 = 14 */
+}
+
+/* ── Login panel ─────────────────────────────────────────────────
+   Fixed 900×900 px in LoginRegisterScreenStyle.uss. With larger fonts
+   the content overflows; switch to auto-height with generous min. */
+.login__panel-background {
+    width: 1100px;
+    height: auto;
+    min-height: 960px;
+}
+
+#MainPanelContent {
+    height: auto;
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+/* ── Suppress all hover effects ──────────────────────────────────
+   No mouse cursor in VR — hover states are confusing artefacts */
+.button:hover:enabled {
+    background-color: var(--color-button-bg);
+}
+.button-blue:hover:enabled {
+    background-color: var(--color-button-primary-bg);
+}
+.button-orange:hover:enabled {
+    background-color: var(--color-button-accent-bg);
+}
+
+.dsgvo-toggle:hover {
+    border-color: var(--color-border);
+}
