@@ -6,24 +6,37 @@ using NUnit.Framework;
 using UnityEngine;
 using VR_Koni.Domain;
 using VR_Koni.Infrastructure.Database;
+using VR_Koni.Infrastructure.Database.Connection;
 using VR_Koni.Infrastructure.Database.Repositories;
+using VR_Koni.Infrastructure.Services;
 
 namespace VR_Koni.Tests.Editor
 {
     [TestFixture]
-    public class SqliteSurgeryRepositoryTests
+    public class SqliteLiveSurgeryRepositoryTests
     {
         private string dbPath;
-        private DatabaseConnection db;
-        private SqliteSurgeryRepository repo;
+        private SqliteReviewSurgeryRepository repo;
+        private ReviewDatabaseConnectionProvider provider;
 
         [SetUp]
         public void SetUp()
         {
             dbPath = Path.Combine(Application.temporaryCachePath, "test_repo.db");
             if (File.Exists(dbPath)) File.Delete(dbPath);
-            db = new DatabaseConnection(dbPath);
-            repo = new SqliteSurgeryRepository(db);
+
+            ReviewDataSource source = new ReviewDataSource
+            {
+                FilePath   = dbPath,
+                SourceType = ReviewDataSourceType.Live
+            };
+
+            ReviewDataSourceService service = new ReviewDataSourceService();
+            service.RegisterReviewSource(source);
+            service.SetCurrentReviewSource(source);
+
+            provider = new ReviewDatabaseConnectionProvider(service);
+            repo = new SqliteReviewSurgeryRepository(provider);
         }
 
         [TearDown]
@@ -36,7 +49,7 @@ namespace VR_Koni.Tests.Editor
         public void GetById_WorksWithLegacyFindingIdColumn()
         {
             // 1. Create a database with only finding_id
-            using (IDbConnection con = db.OpenConnection())
+            using (IDbConnection con = provider.OpenConnection())
             {
                 using (IDbCommand cmd = con.CreateCommand())
                 {
@@ -82,7 +95,7 @@ namespace VR_Koni.Tests.Editor
         public void GetById_WorksWithNewPatientIdColumn()
         {
             // 1. Create a database with patient_id
-            using (IDbConnection con = db.OpenConnection())
+            using (IDbConnection con = provider.OpenConnection())
             {
                 using (IDbCommand cmd = con.CreateCommand())
                 {
@@ -130,7 +143,7 @@ namespace VR_Koni.Tests.Editor
             // 1. Create a database with a specific LLETZ value that might differ from calculation
             // Calculation for 12mm depth with ideal range 8-10 would be abs(10-(12+1)) = 3.
             // We store 99.
-            using (IDbConnection con = db.OpenConnection())
+            using (IDbConnection con = provider.OpenConnection())
             {
                 using (IDbCommand cmd = con.CreateCommand())
                 {
