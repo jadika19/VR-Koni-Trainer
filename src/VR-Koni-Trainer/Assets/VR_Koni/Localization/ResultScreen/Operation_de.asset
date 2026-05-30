@@ -231,6 +231,22 @@ MonoBehaviour:
     m_Localized: Der aktive Schlingendraht hatte Kontakt mit dem Spekulum.
     m_Metadata:
       m_Items: []
+  - m_Id: 294577980000000000
+    m_Localized: Perfektes Ergebnis. Sie haben den Zielwert erreicht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577980000000001
+    m_Localized: Sehr gutes Ergebnis. Sie sind nah am perfekten Wert 0.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577980000000002
+    m_Localized: Gutes Ergebnis im gewünschten Bereich. Verfeinern Sie Ihre Technik weiter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577980000000003
+    m_Localized: Üben Sie weiter. Dieses Ergebnis liegt außerhalb des gewünschten Bereichs, aber jeder Versuch hilft, Ihre Technik zu verbessern.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

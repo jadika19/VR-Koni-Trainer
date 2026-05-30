@@ -99,6 +99,22 @@ MonoBehaviour:
     m_Key: Failure.SpeculumContact.Description
     m_Metadata:
       m_Items: []
+  - m_Id: 294577980000000000
+    m_Key: LLETZFeedback.Perfect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577980000000001
+    m_Key: LLETZFeedback.VeryGood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577980000000002
+    m_Key: LLETZFeedback.Acceptable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 294577980000000003
+    m_Key: LLETZFeedback.NotAcceptable
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
