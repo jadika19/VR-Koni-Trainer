@@ -49,6 +49,7 @@ namespace VR_Koni
             builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
             builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
             builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
+            builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif
