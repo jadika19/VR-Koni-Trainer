@@ -21,7 +21,7 @@ namespace VR_Koni
         private SDFSling activeSling = null;
         private ISessionService sessionService;
         private IPatientSelectionService patientService;
-        private ISurgeryRepository surgeryRepo;
+        private ILiveSurgeryRepository surgeryRepo;
         private bool operationFinalized;
         private Surgery finalizedSurgery;
 
@@ -29,7 +29,7 @@ namespace VR_Koni
         public void Construct(
             ISessionService sessionService,
             IPatientSelectionService patientService,
-            ISurgeryRepository surgeryRepo)
+            ILiveSurgeryRepository surgeryRepo)
         {
             this.sessionService = sessionService;
             this.patientService = patientService;
