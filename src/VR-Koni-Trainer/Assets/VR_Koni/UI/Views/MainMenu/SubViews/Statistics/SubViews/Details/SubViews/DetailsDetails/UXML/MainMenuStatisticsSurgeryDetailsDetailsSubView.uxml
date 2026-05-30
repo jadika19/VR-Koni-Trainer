@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Details/SubViews/DetailsDetails/Styles/ImageGallery.uss?fileID=7433441132597879392&amp;guid=73aa823fc3673784c94fa5097294d456&amp;type=3#ImageGallery"/>
+    <Style src="../Styles/ImageGallery.uss"/>
     <ui:ScrollView name="ContentContainer">
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">

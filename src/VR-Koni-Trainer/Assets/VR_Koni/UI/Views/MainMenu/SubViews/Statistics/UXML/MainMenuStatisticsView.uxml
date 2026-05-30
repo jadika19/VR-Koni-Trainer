@@ -1,8 +1,14 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <ui:Template name="MainMenuStatisticsOverviewSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Overview/UXML/MainMenuStatisticsOverviewSubView.uxml?fileID=9197481963319205126&amp;guid=1726e30d291b8d04a9f74e6d1f62fff5&amp;type=3#MainMenuStatisticsOverviewSubView"/>
-    <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Details/UXML/MainMenuStatisticsSurgeryDetailsSubView.uxml?fileID=9197481963319205126&amp;guid=fd32a4709bb738141889574328fcc55a&amp;type=3#MainMenuStatisticsSurgeryDetailsSubView"/>
-    <ui:Template name="MainMenuStatisticsTrendSubView" src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Trend/UXML/MainMenuStatisticsTrendSubView.uxml?fileID=9197481963319205126&amp;guid=7398317826910934dbe038f6b9ad1a35&amp;type=3#MainMenuStatisticsTrendSubView"/>
-    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Common/Styles/MainMenuViewsStyle.uss?fileID=7433441132597879392&amp;guid=9cc498e414ac49bcae73fe6d443d6804&amp;type=3#MainMenuViewsStyle"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+          xmlns:uie="UnityEditor.UIElements"
+          xmlns:localize="UnityEngine.Localization"
+          editor-extension-mode="False">
+
+    <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+
+    <ui:Template name="MainMenuStatisticsSurgeryDetailsSubView" src="../SubViews/Details/UXML/MainMenuStatisticsSurgeryDetailsSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsOverviewSubView" src="../SubViews/Overview/UXML/MainMenuStatisticsOverviewSubView.uxml" />
+    <ui:Template name="MainMenuStatisticsTrendSubView" src="../SubViews/Trend/UXML/MainMenuStatisticsTrendSubView.uxml" />
+
     <ui:VisualElement name="Content" class="">
         <ui:Label name="StatisticsDetailTimestampLabel"/>
         <ui:VisualElement name="TabContainer">
