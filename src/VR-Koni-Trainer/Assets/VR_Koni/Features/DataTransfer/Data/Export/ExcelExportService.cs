@@ -37,7 +37,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Export
         private const int OVERVIEW_CHART_ROW_SIZE = 22;
         private const int IMAGE_ROW_SIZE = 19;
 
-        private readonly ISurgeryRepository surgeryRepository;
+        private readonly IReviewSurgeryRepository surgeryRepository;
 
         private ExcelPackage excel;
 
@@ -56,7 +56,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Export
             public string FailureReasons { get; set; }
         }
 
-        protected ExcelExportService(ISurgeryRepository surgeryRepository)
+        protected ExcelExportService(IReviewSurgeryRepository surgeryRepository)
         {
             this.surgeryRepository = surgeryRepository;
         }

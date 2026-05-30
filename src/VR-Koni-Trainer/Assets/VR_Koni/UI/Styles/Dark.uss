@@ -39,7 +39,7 @@
     --color-button-accent-bg-hover: var(--orange-300-rgb);
     --color-button-accent-bg-active: var(--orange-100-rgb);
 
-    --color-button-disbaled-bg: var(--neutral-700-rgb);
+    --color-button-disabled-bg: var(--neutral-700-rgb);
     
     /* slider */
     --color-slider-tracker-bg: var(--neutral-500-rgb);
