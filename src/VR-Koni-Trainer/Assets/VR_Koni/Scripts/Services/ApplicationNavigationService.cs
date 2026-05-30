@@ -18,6 +18,7 @@ namespace VR_Koni.Services
         private readonly ApplicationManager applicationManager;
         private readonly IPatientSelectionService patientSelectionService;
         private readonly ISessionService sessionService;
+        private readonly IPlatformService platformService;
         private string activeMainScene;
         private string activeSecondaryScene;
         private MainMenuTarget? pending;
@@ -56,12 +57,14 @@ namespace VR_Koni.Services
             LifetimeScope rootScope,
             ApplicationManager applicationManager,
             IPatientSelectionService patientSelectionService,
-            ISessionService sessionService)
+            ISessionService sessionService,
+            IPlatformService platformService)
         {
             this.rootScope = rootScope;
             this.applicationManager = applicationManager;
             this.patientSelectionService = patientSelectionService;
             this.sessionService = sessionService;
+            this.platformService = platformService;
         }
 
         public bool ConsumePendingLogin()
@@ -102,6 +105,12 @@ namespace VR_Koni.Services
 
         public void NavigateToOperation(NavigationContext context = NavigationContext.Unknown)
         {
+            if (!platformService.CanRunOperation)
+            {
+                Debug.LogWarning("[Navigation] Operation ignored: platform cannot run operations.");
+                return;
+            }
+            
             if (IsNavigationRunning(nameof(NavigateToOperation))) return;
 
             StartNavigation(
