@@ -76,7 +76,7 @@ namespace VR_Koni.Infrastructure.Services
         {
             // throw new NotImplementedException();
             Debug.LogWarning("HasConfiguredOrAvailableXr() NOT IMPLEMENTED YET");
-            return false;
+            return true;
         }
         
         private static bool IsQuestDeviceModel()

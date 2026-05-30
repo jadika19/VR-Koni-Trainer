@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
+using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Base;
 
@@ -15,6 +17,14 @@ namespace VR_Koni.GUI
         private UIDocument uiDocument;
         private UIManager uiManager;
         private bool? pendingWorldSpaceStyle;
+
+        private IPlatformService platformService;
+
+        [Inject]
+        public void Construct(IPlatformService platformService)
+        {
+            this.platformService = platformService;
+        }
 
         private void Awake()
         {
@@ -51,11 +61,33 @@ namespace VR_Koni.GUI
 
         private void StartPanelSwitch(bool useWorldSpace)
         {
-            PanelSettings targetSettings = useWorldSpace ? worldSpacePanelSettings : screenSpacePanelSettings;
-            pendingWorldSpaceStyle = useWorldSpace;
+            PanelSettings targetSettings;
 
-            if (targetSettings != null && uiDocument.panelSettings != targetSettings)
-                uiDocument.panelSettings = targetSettings;
+            if (useWorldSpace)
+            {
+                targetSettings = worldSpacePanelSettings;
+                pendingWorldSpaceStyle = true;
+            }
+            else
+            {
+                targetSettings = platformService?.Scenario switch
+                {
+                    RuntimeScenario.PcOnly => screenSpacePanelSettings,
+                    RuntimeScenario.TabletOnly => tabletPanelSettings,
+                    RuntimeScenario.PcWithVR => screenSpacePanelSettings,
+                    RuntimeScenario.QuestOnly => worldSpacePanelSettings,
+                    _ => screenSpacePanelSettings
+                };
+                pendingWorldSpaceStyle = (platformService?.Scenario == RuntimeScenario.QuestOnly);
+            }
+
+            ApplyPanelSettings(targetSettings);
+        }
+
+        private void ApplyPanelSettings(PanelSettings settingsToApply)
+        {
+            if (settingsToApply != null && uiDocument.panelSettings != settingsToApply)
+                uiDocument.panelSettings = settingsToApply;
 
             uiManager?.Reinitialize();
             ApplyPendingStyles();
