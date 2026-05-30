@@ -61,7 +61,7 @@ namespace VR_Koni.Infrastructure.Services
             bool xrAvailable = HasConfiguredOrAvailableXr();
             bool questLike = IsQuestDeviceModel();
 
-            if (isAndroid && (xrAvailable || questLike))
+            if (isAndroid &&  questLike)
                 return RuntimeScenario.QuestOnly;
 
             if (isTabletOs)
@@ -74,8 +74,8 @@ namespace VR_Koni.Infrastructure.Services
 
         private static bool HasConfiguredOrAvailableXr()
         {
-            // throw new NotImplementedException();
-            Debug.LogWarning("HasConfiguredOrAvailableXr() NOT IMPLEMENTED YET");
+            // To-Do Implement xrloader detection
+            
             return true;
         }
         
