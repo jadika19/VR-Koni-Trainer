@@ -39,7 +39,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label patientAge;
         private Label patientDiagnosis;
         private Label patientChildWish;
-        private ScrollView patientDescriptionScroll;
+        private VisualElement patientDiagnosisText;
         private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
         private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
 
@@ -76,7 +76,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             patientAge = rootElement.Q<Label>("PatientAge");
             patientChildWish = rootElement.Q<Label>("PatientChildWish");
             patientDiagnosis = rootElement.Q<Label>("PatientDiagnosis");
-            patientDescriptionScroll = rootElement.Q<ScrollView>("PatientDescriptionScroll");
+            patientDiagnosisText = rootElement.Q<VisualElement>("PatientDiagnosisText");
             
             imageGalleryParent = imageGallery.parent;
             galleryGridContainer = imageGalleryParent.Q<VisualElement>("GalleryGridContainer");
@@ -182,8 +182,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             patientAge.text       = patientsData.Age.ToString();
             patientChildWish.text = patientsData.ChildWish ? "✓" : "x";
             patientDiagnosis.text = $"CIN {patientsData.CancerDiagnosis}";
-
-            patientDescriptionScroll.Clear();
+            
+            patientDiagnosisText.Clear();
             AddDescriptionBlock(medHistoryLabel.GetLocalizedString(), patientsData.Anamnese);
             AddDescriptionBlock(medicationLabel.GetLocalizedString(), patientsData.Findings);
         }
@@ -203,7 +203,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             block.Add(titleLabel);
             block.Add(contentLabel);
 
-            patientDescriptionScroll.Add(block);
+            patientDiagnosisText.Add(block);
         }
     }
 }
