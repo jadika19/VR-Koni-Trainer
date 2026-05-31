@@ -104,3 +104,16 @@
     flex-grow: 1;
     justify-content: center;
 }
+
+.review-source-badge {
+    align-self: flex-start;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-light-black-rgb);
+    color: var(--color-white-rgb);
+    font-size: var(--font-size-m);
+}
+
+.review-source-badge--readonly {
+    -unity-font-style: italic;
+}
