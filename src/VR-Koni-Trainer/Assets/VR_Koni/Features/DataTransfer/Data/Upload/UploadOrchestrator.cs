@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using VR_Koni.Core.Services;
+using VR_Koni.Domain;
 using VR_Koni.Features.DataTransfer.Data.Export;
 using VR_Koni.Features.DataTransfer.Shared;
 
@@ -24,27 +25,34 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
     /// - dbPath for the SQLite file path
     /// - surgeryDataPath for the surgery data folder
     /// - IDatabaseService for upload preparation
+    /// - IReviewPackageManifestSerializer to write manifest.json into the package
     /// </summary>
     public class UploadOrchestrator : IUploadOrchestrator
     {
+        private const int ManifestSchemaVersion = 1;
+        private const string ManifestFileName = "manifest.json";
+
         private readonly IExcelExportService excelExportService;
         private readonly UploadManager uploadManager;
         private readonly string dbPath;
         private readonly string surgeryDataPath;
         private readonly IDatabaseService databaseService;
+        private readonly IReviewPackageManifestSerializer manifestSerializer;
 
         protected UploadOrchestrator(
             IExcelExportService excelExportService,
             UploadManager uploadManager,
             string dbPath,
             string surgeryDataPath,
-            IDatabaseService databaseService)
+            IDatabaseService databaseService,
+            IReviewPackageManifestSerializer manifestSerializer)
         {
             this.excelExportService = excelExportService;
             this.uploadManager = uploadManager;
             this.dbPath = dbPath;
             this.surgeryDataPath = surgeryDataPath;
             this.databaseService = databaseService;
+            this.manifestSerializer = manifestSerializer;
         }
 
         /// <summary>
@@ -57,6 +65,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
             CancellationToken ct = default)
         {
             string tempExcelPath = null;
+            string tempManifestPath = null;
 
             try
             {
@@ -93,10 +102,13 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
 
                 ct.ThrowIfCancellationRequested();
 
+                tempManifestPath = WriteManifest();
+
                 uploadManager.ClearFiles();
                 uploadManager.AddFile(tempExcelPath);
                 uploadManager.AddFile(dbPath);
                 uploadManager.AddFolder(surgeryDataPath);
+                uploadManager.AddFile(tempManifestPath);
 
                 await databaseService.PrepareForUploadAsync();
 
@@ -174,7 +186,36 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
                 // Cleanup temp files
                 uploadManager.CleanupTempFiles();
                 CleanupTempFile(tempExcelPath);
+                CleanupTempFile(tempManifestPath);
             }
+        }
+
+        private string WriteManifest()
+        {
+            ReviewPackageManifest manifest = new()
+            {
+                SchemaVersion = ManifestSchemaVersion,
+                PackageId = Guid.NewGuid().ToString("N"),
+                DeviceId = SystemInfo.deviceUniqueIdentifier,
+                DeviceName = SystemInfo.deviceModel,
+                AppVersion = Application.version,
+                CreatedAtUtc = DateTime.UtcNow,
+                DbFileName = Path.GetFileName(dbPath),
+                SurgeriesFolderName = Path.GetFileName(surgeryDataPath),
+                SurgeryCount = CountSurgeries()
+            };
+
+            string manifestPath = Path.Combine(Application.temporaryCachePath, ManifestFileName);
+            manifestSerializer.Write(manifest, manifestPath);
+            return manifestPath;
+        }
+
+        private int CountSurgeries()
+        {
+            if (string.IsNullOrEmpty(surgeryDataPath) || !Directory.Exists(surgeryDataPath))
+                return 0;
+
+            return Directory.GetDirectories(surgeryDataPath).Length;
         }
 
         private static void CleanupTempFile(string path)
