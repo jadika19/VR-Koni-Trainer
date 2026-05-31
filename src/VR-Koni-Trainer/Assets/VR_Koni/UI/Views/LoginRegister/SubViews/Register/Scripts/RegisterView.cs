@@ -45,6 +45,8 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             LinkToLoginLabel      = rootElement.Q<Label>("LinkToLoginScreenLabel");
             ResetViewSelections();
         }
+       
+        
 
         public void SubscribeToEvents()
         {
@@ -53,6 +55,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             dsgvoToggle.RegisterValueChangedCallback(UpdateBorderColor);
             formNav = new FormNavigationManipulator(() => OnSubmitRequested?.Invoke(), usernameTextField, passwordTextField, passwordRepeatTextField);
             RootElement.AddManipulator(formNav);
+
             // NOTE: RegisterButton.clicked, ShowPrivacyPolicyLink and LinkToLoginLabel are wired by Presenter
         }
 
@@ -67,6 +70,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
                 state.propertyChanged -= OnViewModelChanged;
                 state = null;
             }
+
         }
 
         public void ResetViewSelections()
@@ -75,11 +79,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, false);
         }
 
-        public void FocusUsernameField()
-        {
-            usernameTextField?.schedule.Execute(() => usernameTextField.Focus());
-        }
-
+       
         private void TogglePasswordVisibility()
         {
             passwordTextField.TogglePasswordVisibility(togglePasswordVisibilityButton);

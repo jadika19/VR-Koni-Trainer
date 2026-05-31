@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
-    m_Localized: Volume of the sling
+    m_Localized: Volume
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114944
@@ -216,7 +216,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140075909571190784
-    m_Localized: Target Excision Depth Range
+    m_Localized: Target Excision range of depth
     m_Metadata:
       m_Items: []
   - m_Id: 136343246752841728
@@ -264,7 +264,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138978999628926976
-    m_Localized: Englisch Description
+    m_Localized: English Description
     m_Metadata:
       m_Items: []
   - m_Id: 138979100409663488
@@ -524,7 +524,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078784
-    m_Localized: "Pre-exisiting Condition\t"
+    m_Localized: Pre-existing Condition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078785
+    m_Localized: Patient Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078786
+    m_Localized: Patient Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078787
+    m_Localized: Details about the current patient for the upcoming operation.
     m_Metadata:
       m_Items: []
   references:

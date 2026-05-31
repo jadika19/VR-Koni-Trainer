@@ -10,40 +10,35 @@
     <ui:Template name="MainMenuStatisticsTrendSubView" src="../SubViews/Trend/UXML/MainMenuStatisticsTrendSubView.uxml" />
 
     <ui:VisualElement name="Content" class="">
+        <ui:Label name="StatisticsReviewSourceBadge" class="review-source-badge"/>
         <ui:Label name="StatisticsDetailTimestampLabel"/>
-        <ui:VisualElement>
+        <ui:VisualElement name="TabContainer">
             <ui:TabView>
                 <ui:Tab label="Overview">
                     <Bindings>
-                        <localize:LocalizedString property="label"
-                                                  table="Statistics"
-                                                  entry="Statistics.Overview.Label"/>
+                        <localize:LocalizedString property="label" table="Statistics" entry="Statistics.Overview.Label"/>
                     </Bindings>
-                    <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView" style="display:none" />
+                    <ui:Instance template="MainMenuStatisticsOverviewSubView" name="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" style="display: none;"/>
                 </ui:Tab>
                 <ui:Tab label="Trend">
                     <Bindings>
-                        <localize:LocalizedString property="label"
-                                                  table="Statistics"
-                                                  entry="Statistics.Trend.Label"/>
+                        <localize:LocalizedString property="label" table="Statistics" entry="Statistics.Trend.Label"/>
                     </Bindings>
-                    <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView" style="display:none" />
+                    <ui:Instance template="MainMenuStatisticsTrendSubView" name="MainMenuStatisticsTrendSubView" class="subview statistics-subview" style="display: none;"/>
                 </ui:Tab>
             </ui:TabView>
         </ui:VisualElement>
         <ui:VisualElement name="StatisticsEmptyState" class="emptyState" style="display: none;">
-            <ui:Label text="No operations have been performed yet." >
+            <ui:Label text="No operations have been performed yet.">
                 <Bindings>
-                    <localize:LocalizedString property="text"
-                     table="Statistics"
-                     entry="Statistics.Empty.Label"/>
+                    <localize:LocalizedString property="text" table="Statistics" entry="Statistics.Empty.Label"/>
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="StatisticsContentRoot">
-            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" class="subview statistics-subview" name="MainMenuStatisticsSurgeryDetailsSubView" style="display:none" />
-            <ui:Instance template="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" name="MainMenuStatisticsOverviewSubView" style="display:none" />
-            <ui:Instance template="MainMenuStatisticsTrendSubView" class="subview statistics-subview" name="MainMenuStatisticsTrendSubView" style="display:none" />
+            <ui:Instance template="MainMenuStatisticsSurgeryDetailsSubView" name="MainMenuStatisticsSurgeryDetailsSubView" class="subview statistics-subview" style="display: none;"/>
+            <ui:Instance template="MainMenuStatisticsOverviewSubView" name="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" style="display: none;"/>
+            <ui:Instance template="MainMenuStatisticsTrendSubView" name="MainMenuStatisticsTrendSubView" class="subview statistics-subview" style="display: none;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

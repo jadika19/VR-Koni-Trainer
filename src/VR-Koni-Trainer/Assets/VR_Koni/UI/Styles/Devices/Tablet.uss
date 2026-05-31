@@ -1,0 +1,110 @@
+/* Platform/Tablet.uss */
+:root {
+    --font-size-xs: var(--font-size-s);
+    --font-size-s: var(--font-size-m);
+    --font-size-m: var(--font-size-tablet-body);
+    --font-size-xl: var(--font-size-2xl);
+
+    --target-size-min: var(--space-3xl);
+    --input-min-height: var(--target-size-comfortable);
+    --close-button-size: var(--target-size-comfortable);
+    --nav-icon-size: var(--nav-icon-size-tablet);
+
+    --platform-debug-bg: var(--neutral-500-rgb);
+    
+    --icon-top-absolute: 50%;
+    --icon-left-absolute: 85%;
+}
+
+.button,
+.unity-button {
+    min-width: var(--nav-icon-size);
+    min-height: var(--nav-icon-size);
+}
+
+.unity-base-text-field__input {
+    min-height: var(--input-min-height);
+    padding: var(--space-s) var(--space-m);
+}
+
+#unity-checkmark {
+    width: var(--target-size-min);
+    height: var(--target-size-min);
+}
+
+.icon {
+    width: var(--target-size-min);
+    height: var(--target-size-min);
+}
+
+.eye-icon {
+    top: var(--icon-top-absolute);
+    left: var(--icon-left-absolute);
+}
+
+.screen {
+    background-color: var(--platform-debug-bg);
+}
+
+.ui {
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 72%;
+    height: 100%;
+    max-width: var(--layout-grid-max-width)
+}
+
+.login__panel-background {
+    justify-content: flex-start;
+    align-items: flex-start;
+    align-self: center;
+    width: 72%;
+    height: 86%;
+    background-color: rgb(0, 0, 0);
+}
+
+.tablet-text-hide,
+.button-sidebar-label,
+.tablet-hide-unneeded-button {
+    display: none !important;
+}
+/* Tablet.uss */
+
+#SideBar {
+    width: var(--nav-sidebar-width);
+    min-width: var(--nav-sidebar-width-compact);
+    max-width: var(--nav-sidebar-width-compact);
+}
+
+.col-3 {
+    width: var(--nav-sidebar-width-compact);
+    min-width: var(--nav-sidebar-width-compact);
+    flex-grow: 0;
+    flex-shrink: 0;
+}
+
+.col-9 {
+    flex-grow: 1;
+    width: auto;
+}
+
+.button-sidebar {
+    width: 100%;
+    height: 60px;
+    min-height: 60px;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.button-icon-sidebar {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    position: absolute;
+}
+
+#VRKoniLogo {
+    width: 70px;
+    height: 70px;
+}

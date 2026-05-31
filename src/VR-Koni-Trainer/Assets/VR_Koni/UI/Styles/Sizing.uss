@@ -1,0 +1,37 @@
+:root {
+    --close-button-size: 32px;
+    --target-size-comfortable: 56px;
+
+    /*---Input Size: ---*/
+    --input-min-height: 48px;
+    --input-min-height-tablet: 48px;
+    
+    /*---Navigation Size: ---*/
+    --nav-sidebar-width: 20%;
+    --nav-sidebar-width-compact: 100px;
+    
+    /**---Font Size: ---*/
+    --font-size-tablet-body: 24px;
+    
+    /**--- World Size: ---*/
+    --input-min-height-world: 76px;
+    --target-size-world: 88px;
+    --target-size-world-min: 72px;
+    --font-size-world-body: 32px;
+    --font-size-world-section: 42px;
+    --font-size-world-title: 58px;
+    
+    /*--- Navigation Icon Size ---*/
+    --nav-icon-size: 30px;
+    --nav-icon-size-tablet: 48px;
+    --nav-icon-size-pc: 30px;
+    --nav-icon-size-vr: 48px;
+    
+    /*--- World Panel Size ---*/
+    --world-panel-width: 1920px;
+    --world-panel-height: 1080px;
+
+    --icon-top-absolute: 55%;
+    --icon-left-absolute: 90%;
+}
+

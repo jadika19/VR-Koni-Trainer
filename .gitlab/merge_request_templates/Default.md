@@ -1,5 +1,3 @@
-_Title analogous to commits, [feat/fix/docs/style/refactor/learn/orga/test]: Summary, eg feat: Add search endpoint to server_
-
 ## What does this MR do?
 
 _Briefly describe what this MR is about._
@@ -28,6 +26,16 @@ _Link related issues below. Insert the issue link or reference after the word "C
 - [ ] Code review carried out with another person
 - [ ] ReadMe updated
 - [ ] If a change is related to the database, the change was coordinated with db architects
+- [ ] Debug OP was successfully completed without any issues
+
+## VR's checklist
+
+- [ ] the project is runnable in VR
+- [ ] all functionality that existed before the MR works as before
+- [ ] all added functionality works as expected
+- [ ] the tests are repeated once
+- [ ] the tests are repeated twice!
+- [ ] you're sure that everything will work (the team will blame you if your MR breaks the project!) 
 
 ## Reviewer's checklist
 
@@ -42,15 +50,6 @@ _Link related issues below. Insert the issue link or reference after the word "C
   - [ ] DRY
   - [ ] separation of concerns
   - [ ] Consistency also in comparison to existing code
-
-## VR's checklist
-
-- [ ] the project is runnable in VR
-- [ ] all functionality that existed before the MR works as before
-- [ ] all added functionality works as expected
-- [ ] the tests are repeated once
-- [ ] the tests are repeated twice!
-- [ ] you're sure that everything will work (the team will blame you if your MR breaks the project!) 
 
 
 Thanks for your MR, you're awesome! :+1:

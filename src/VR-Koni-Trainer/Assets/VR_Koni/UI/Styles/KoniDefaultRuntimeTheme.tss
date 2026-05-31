@@ -26,10 +26,12 @@
 @import url("Subview.uss");
 @import url("ImageGallery.uss");
 @import url("Dialog.uss");
+@import url("PatientInfoContent.uss");
 @import url("Cursor.uss");
 @import url("Tab.uss");
 @import url("InfoHover.uss");
 @import url("Toggle.uss");
+@import url("Sizing.uss")
 
 
 

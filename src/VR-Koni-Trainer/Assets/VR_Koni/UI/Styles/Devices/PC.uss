@@ -1,0 +1,15 @@
+/* Platform/Quest.uss */
+:root {
+    --icon-top-absolute: 55%;
+    --icon-left-absolute: 90%;
+}
+
+.icon{
+    min-height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
+}
+
+.eye-icon {
+    top: var(--icon-top-absolute);
+    left: var(--icon-left-absolute);
+}
