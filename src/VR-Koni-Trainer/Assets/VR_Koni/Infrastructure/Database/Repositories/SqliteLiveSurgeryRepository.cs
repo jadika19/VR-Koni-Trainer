@@ -10,8 +10,8 @@ using static VR_Koni.Infrastructure.Database.Repositories.SurgeryRepositoryHelpe
 namespace VR_Koni.Infrastructure.Database.Repositories
 {
     /// <summary>
-    /// SQLite implementation of ISurgeryRepository. Extracts surgery read/write from DataManager.
-    /// SQL and serialization that previously lived in Surgery.cs now lives here.
+    /// SQLite implementation of ILiveSurgeryRepository, reading and writing surgeries
+    /// against the local live database.
     /// </summary>
     public class SqliteLiveSurgeryRepository : ILiveSurgeryRepository
     {
