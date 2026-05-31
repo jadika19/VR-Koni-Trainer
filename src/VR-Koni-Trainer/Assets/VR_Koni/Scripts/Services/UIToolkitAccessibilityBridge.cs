@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Accessibility;
 using UnityEngine.UIElements;
 
-namespace VR_Koni.Examples.UIToolkit
+namespace VR_Koni.Services
 {
     /// <summary>
     /// Recursively mirrors a UI Toolkit tree into Unity's accessibility hierarchy.
