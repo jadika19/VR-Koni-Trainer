@@ -70,10 +70,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. \nUm sie
-      aufzunehmen, f\xFChren Sie Ihre Hand zur Schlinge und halten Sie die Greifen-Taste
-      gedr\xFCckt; eine Vibration am Controller signalisiert Ihnen den korrekten
-      Greifpunkt."
+    m_Localized: Die LLETZ-Schlinge ist Ihr Operationsinstrument
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
@@ -151,7 +148,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11994385982132224
-    m_Localized: Schlinge aktivieren
+    m_Localized: LLETZ-Schlinge aktivieren
     m_Metadata:
       m_Items: []
   - m_Id: 11994537140654080

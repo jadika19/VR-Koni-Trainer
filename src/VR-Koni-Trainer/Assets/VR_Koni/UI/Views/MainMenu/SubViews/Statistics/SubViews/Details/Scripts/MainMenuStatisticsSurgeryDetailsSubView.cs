@@ -5,6 +5,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Dev
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Common.SubViews.Velocity.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts;
 using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
 using VR_Koni.UI.Base;
@@ -56,6 +57,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts
         {
             SetupVisualElements(rootElement);
             detailsSubView.SetPatientRepository(patientRepository);
+        }
+
+        public void SetReviewServices(
+            IReviewPatientSettingsRepository reviewPatientSettings,
+            IReviewAssetPathResolver assetPathResolver)
+        {
+            detailsSubView.SetReviewServices(reviewPatientSettings, assetPathResolver);
         }
 
         public void SubscribeToEvents()
@@ -122,7 +130,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts
             surgery = surgeryPara;
             
             detailsSubView.DisplaySurgeryDetails(surgery);
-            detailsSubView.ShowDetails(surgery.FindingID);
+            detailsSubView.ShowDetails(surgery.PatientId);
 
             depthSubView.DisplaySelectedSurgery(surgery);
             deviationSubView.DisplaySelectedSurgery(surgery);

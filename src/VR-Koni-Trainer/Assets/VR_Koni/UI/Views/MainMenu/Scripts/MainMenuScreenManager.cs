@@ -77,8 +77,11 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private INavigationService navigationService;
         private IOnboardingFlowService onboardingFlowService;
         private ApplicationManager applicationManager;
+        private IPlatformService platformService;
         private IPatientRepository patientRepository;
         private IPatientSelectionService patientSelectionService;
+        private IReviewPatientSettingsRepository reviewPatientSettings;
+        private IReviewAssetPathResolver reviewAssetPathResolver;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
 
@@ -95,7 +98,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             INavigationService navigationService,
             IOnboardingFlowService onboardingFlowService,
             ApplicationManager applicationManager,
-            IPatientSelectionService patientSelectionService)
+            IPlatformService platformService,
+            IPatientSelectionService patientSelectionService,
+            IReviewPatientSettingsRepository reviewPatientSettings,
+            IReviewAssetPathResolver reviewAssetPathResolver)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -103,7 +109,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.onboardingFlowService = onboardingFlowService;
             this.applicationManager = applicationManager;
             this.patientRepository = patientRepository;
+            this.platformService = platformService;
             this.patientSelectionService = patientSelectionService;
+            this.reviewPatientSettings = reviewPatientSettings;
+            this.reviewAssetPathResolver = reviewAssetPathResolver;
             session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
@@ -236,6 +245,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
             statisticsView.SetPatientRepository(patientRepository);
+            statisticsView.SetReviewServices(reviewPatientSettings, reviewAssetPathResolver);
             guideView.SetupVisualElements(rootElement.Q("MainMenuGuideView"));
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
@@ -254,6 +264,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             userNameLabel.text = session?.CurrentUser?.Username ?? "";
 
             startVRButton = rootElement.Q<Button>("StartVRButton");
+            startVRButton.SetIsVisible(platformService.CanRunOperation);
             patientInfoButton = rootElement.Q<Button>("PatientInfoButton");
             logoutButton = rootElement.Q<Button>("LogoutButton");
             quitButton = rootElement.Q<Button>("QuitButton");

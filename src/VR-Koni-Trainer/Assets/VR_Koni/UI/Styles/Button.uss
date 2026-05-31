@@ -70,7 +70,7 @@
 }
 
 .disabled, .disabled:hover:enabled, .disabled:focus, .disabled:active {
-    background-color: var(--color-button-disbaled-bg);
+    background-color: var(--color-button-disabled-bg);
     color: var(--color-text-disabled);
 }
 
