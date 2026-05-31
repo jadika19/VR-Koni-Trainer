@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.XR.OpenXR.Features.Interactions;
 using VContainer;
 using VR_Koni.Localization;
 
@@ -14,6 +16,9 @@ namespace VR_Koni.OnBoarding
             public OnboardingState lesson;
             public AudioClip de;
             public AudioClip en;
+            [Header("Valve Index")]
+            public AudioClip deIndex;
+            public AudioClip enIndex;
         }
 
         [Header("Audio Sources")]
@@ -56,16 +61,20 @@ namespace VR_Koni.OnBoarding
             LessonAudioClips clips = lessonClips.FirstOrDefault(c => c.lesson == state);
             if (clips == null) return;
 
+            bool isValveIndex = IsValveIndexConnected();
+
             if (LocalizationUtility.GetLocaleCode() == "de")
             {
-                if (clips.de == null) return;
-                narratorDe.clip = clips.de;
+                AudioClip clip = isValveIndex && clips.deIndex != null ? clips.deIndex : clips.de;
+                if (clip == null) return;
+                narratorDe.clip = clip;
                 narratorDe.Play();
             }
             else
             {
-                if (clips.en == null) return;
-                narratorEn.clip = clips.en;
+                AudioClip clip = isValveIndex && clips.enIndex != null ? clips.enIndex : clips.en;
+                if (clip == null) return;
+                narratorEn.clip = clip;
                 narratorEn.Play();
             }
         }
@@ -74,6 +83,18 @@ namespace VR_Koni.OnBoarding
         {
             narratorDe?.Stop();
             narratorEn?.Stop();
+        }
+
+        private static bool IsValveIndexConnected()
+        {
+            foreach (InputDevice device in InputSystem.devices)
+            {
+                if (device is ValveIndexControllerProfile.ValveIndexController)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
