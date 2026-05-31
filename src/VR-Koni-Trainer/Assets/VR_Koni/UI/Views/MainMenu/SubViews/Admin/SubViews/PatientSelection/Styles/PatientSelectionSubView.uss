@@ -62,15 +62,6 @@
     padding-right: var(--space-xs);
 }
 
-.active-dot {
-    width: 2px;
-    height: 2px;
-    border-radius: 40%;
-    background-color: var(--color-success);
-    flex-shrink: 0;
-    margin-right: var(--space-2xs);
-}
-
 .active-chip-label {
     color: var(--color-success);
     -unity-font-style: bold;
@@ -170,7 +161,7 @@
     width: 100%;
     height: 185px;
     border-radius: var(--radius-l);
-    margin-bottom: var(--space-s);
+    margin-bottom: var(--space-l);
 }
 
 .parameter-block {
@@ -189,11 +180,8 @@
 .parameter-title {
     -unity-font-style: bold;
     font-size: var(--font-size-s);
+    margin-left: var(--space-xs);
     flex-grow: 1;
-}
-
-.patient-lletz-info {
-    overflow: visible;
 }
 
 .depth-row {
@@ -249,4 +237,36 @@
     min-height: var(--space-l);
     margin-top: var(--space-2xs);
     -unity-text-align: middle-center;
+}
+
+.parameter-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+css.parameter-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+    gap: 8px;                        /* NEU */
+}
+
+.patient-lletz-info {
+    overflow: visible;
+    width: var(--font-size-m);
+    height: var(--font-size-m);           
+    min-width: var(--font-size-m);                
+    flex-shrink: 0;   
+}
+
+#PatientLLETZInfo .info-button {
+    width: var(--font-size-m); 
+    height: var(--font-size-m);
+    font-size: var(--font-size-m);
+    margin: var(--space-none);
+    padding: var(--space-none);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-right: 0;                 /* kein extra margin, gap reicht */
 }

@@ -12,104 +12,21 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    flex-grow: 1;
 }
 
 #ImageGallery {
     flex-grow: 0;
-    margin-top: 0px;
-    margin-bottom: 0px;
-}
-
-.description-container {
-    white-space: normal;
-    width: 100%;
-    max-width: 100%;
-    overflow: visible;
-    height: auto;
-}
-
-#DetailsDetailsInformationContainer {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    box-sizing: border-box;
-}
-
-.statistics-subview-surgery-details-information-box {
-    flex: 1 1 0%;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-sizing: border-box;
-    padding: 6px 8px;
-}
-
-.statistics-subview-surgery-details-information-box > Label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-align: center;
-}
-
-.statistics-subview-surgery-details-information-box > .statistics-subview-surgery-details-information-box-label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 12px;
-}
-
-#PatientDetailsList {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.description-container {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    max-width: 100%;
-    height: auto;
-    white-space: normal;
-    overflow: hidden;
-}
-
-#PatientDescriptionScroll {
-    min-width: 0;
-    max-width: 100%;
-    flex-grow: 1;
-    white-space: normal;
-    overflow: hidden;
-}
-
-.description-title,
-.description-text {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    min-width: 0;
-    max-width: 100%;
+    margin-top: var(--space-none);
+    margin-bottom: var(--space-none);
 }
 
 #CutoutViewer {
-    margin-top: 5px;
-    margin-bottom: 5px;
+    margin-top: var(--space-2xs);
+    margin-bottom: var(--space-2xs);
 }
 
-.patient-details-list {
-    flex-grow: 1;
-    height: 0;
-    min-height: 250px; 
-    width: 100%;
-    max-width: 100%;
-    margin-top: 10px;
-    margin-bottom: 0px;
-    border-width: 4px;
-    border-color: rgb(0, 0, 0);
-    border-top-color: rgb(255, 240, 245);
-    border-radius: 4px;
+.GalleryContainer {
+    flex-grow: 1; 
+    margin-top: var(--space-none);
 }

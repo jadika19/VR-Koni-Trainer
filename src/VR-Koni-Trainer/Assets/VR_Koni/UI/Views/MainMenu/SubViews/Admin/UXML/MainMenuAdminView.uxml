@@ -2,8 +2,8 @@
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
 
-    <ui:Template name="exportSubView" src="../../../../../../Features/Export/Views/ExportView.uxml" />
-    <ui:Template name="databaseUploadSubView" src="../../../../../../Features/Export/Views/DatabaseUploadView.uxml" />
+    <ui:Template name="exportSubView" src="../../../../../../Features/DataTransfer/Views/ExportView.uxml" />
+    <ui:Template name="databaseUploadSubView" src="../../../../../../Features/DataTransfer/Views/DatabaseUploadView.uxml" />
     <ui:Template name="patientSelectionSubView" src="../SubViews/PatientSelection/UXML/PatientSelectionSubView.uxml" />
 
     <ui:VisualElement name="Content" class="">

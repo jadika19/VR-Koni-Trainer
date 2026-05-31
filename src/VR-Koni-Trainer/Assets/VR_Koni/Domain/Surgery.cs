@@ -19,7 +19,7 @@ namespace VR_Koni.Domain
         public float    ContactTimeInSeconds { get; private set; }
         public float    MaxDepthInMm         { get; private set; }
         public double   VolumeInMm           { get; private set; }
-        public int      FindingID            { get; private set; }
+        public int      PatientId            { get; private set; }
 
         public List<SurgeryFrame>     SurgeryFrame;
         private List<LoseCriteria> loseCriteria;
@@ -48,7 +48,7 @@ namespace VR_Koni.Domain
             float              contactTime,
             List<LoseCriteria> loseCriteria,
             string             username,
-            int                findingId,
+            int                patientId,
             int                idealDepthMin,
             int                idealDepthMax,
             Vector3            koniPosition = default,
@@ -57,7 +57,7 @@ namespace VR_Koni.Domain
             Username      = username;
             Id            = -1;
             Timestamp     = DateTime.Now;
-            FindingID     = findingId;
+            PatientId     = patientId;
             this.loseCriteria = loseCriteria != null
                 ? new List<LoseCriteria>(loseCriteria)
                 : new List<LoseCriteria>();
@@ -110,7 +110,7 @@ namespace VR_Koni.Domain
             List<LoseCriteria>     loseCriteria,
             Vector3         koniPosition,
             Quaternion      koniRotation,
-            int             findingId)
+            int             patientId)
         {
             Id                   = id;
             Username             = username;
@@ -125,7 +125,7 @@ namespace VR_Koni.Domain
             KoniPosition         = koniPosition;
             KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
-            FindingID            = findingId;
+            PatientId            = patientId;
         }
         // --- public helpers ---
 
@@ -170,6 +170,8 @@ namespace VR_Koni.Domain
         /// <summary>Returns the integer values of all loss criteria for DB serialization.</summary>
         public IReadOnlyList<int> GetLoseCriteriaIds() =>
             loseCriteria.Select(c => (int)c).ToList();
+
+        public IReadOnlyList<LoseCriteria> GetFailureCriteriaList() => loseCriteria;
         
         
         // ---  parsing ---

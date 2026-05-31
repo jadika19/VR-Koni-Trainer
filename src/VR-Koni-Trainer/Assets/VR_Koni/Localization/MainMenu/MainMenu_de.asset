@@ -95,7 +95,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
-    m_Localized: "Lautst\xE4rke der Schlinge"
+    m_Localized: "Lautst\xE4rke"
     m_Metadata:
       m_Items: []
   - m_Id: 6149532114944
@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 53642406183034880
-    m_Localized: Bewegungssteuerung spiegeln
+    m_Localized: Steuerung invertieren
     m_Metadata:
       m_Items: []
   - m_Id: 14327427162591232
@@ -266,7 +266,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138978999628926976
-    m_Localized: Beschriebung
+    m_Localized: Beschreibung
     m_Metadata:
       m_Items: []
   - m_Id: 138979100409663488
@@ -528,6 +528,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6570453225078784
     m_Localized: Vorerkrankung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078785
+    m_Localized: Patient Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078786
+    m_Localized: Patienteninformation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6570453225078787
+    m_Localized: "Details zur aktuellen Patientin f\xFCr die bevorstehende Operation."
     m_Metadata:
       m_Items: []
   references:

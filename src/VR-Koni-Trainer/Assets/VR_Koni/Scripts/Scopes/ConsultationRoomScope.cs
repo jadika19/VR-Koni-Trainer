@@ -4,8 +4,10 @@ using VContainer;
 using VContainer.Unity;
 using VR_Koni.Core;
 using VR_Koni.Infrastructure;
-using VR_Koni.Features.Export;
-using VR_Koni.Features.Export.Data;
+using VR_Koni.Features.DataTransfer;
+using VR_Koni.Features.DataTransfer.Data.Export;
+using VR_Koni.Features.DataTransfer.Data.Upload;
+using VR_Koni.GUI;
 using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Auth;
 using VR_Koni.UI.MainMenu;
@@ -28,6 +30,14 @@ namespace VR_Koni.Scopes
             // MonoBehaviour components — VContainer injects into them
             builder.RegisterComponent(loginRegisterScreenManager);
             builder.RegisterComponent(mainMenuScreenManager);
+            builder.RegisterBuildCallback(container =>
+            {
+                var switchers = GetComponentsInChildren<UIPanelSettingsSwitcher>(true);
+                foreach (var switcher in switchers)
+                {
+                    container.Inject(switcher);
+                }
+            });
 
             // ViewModels (no deps)
             builder.Register<LoginState>(Lifetime.Scoped);

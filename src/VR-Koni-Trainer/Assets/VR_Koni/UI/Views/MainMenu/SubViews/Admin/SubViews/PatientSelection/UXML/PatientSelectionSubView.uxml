@@ -9,7 +9,6 @@
                 <ui:VisualElement name="DropdownContainer" class="dropdown-container">
                     <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
                     <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
-                        <ui:VisualElement class="active-dot"/>
                         <ui:Label name="ActivePatientChipLabel" class="active-chip-label">
                             <Bindings>
                                 <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.ActivePatient.Badge" property="text"/>

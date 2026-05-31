@@ -79,10 +79,6 @@ namespace VR_Koni.Debugging
             }
 
             debugUserService.EnsureDebugUserLoggedIn();
-            if (SceneManager.GetSceneByName("VR_MainScene").isLoaded == false)
-            {
-                SceneManager.LoadScene("VR_MainScene", LoadSceneMode.Additive);
-            }
         }
 
         [Button]

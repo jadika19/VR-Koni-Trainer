@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
+using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Base;
 
-namespace VR_Koni.Scripts.GUI
+namespace VR_Koni.GUI
 
 {
     [RequireComponent(typeof(UIDocument))]
@@ -11,14 +13,23 @@ namespace VR_Koni.Scripts.GUI
     {
         [SerializeField] private PanelSettings screenSpacePanelSettings;
         [SerializeField] private PanelSettings worldSpacePanelSettings;
+        [SerializeField] private PanelSettings tabletPanelSettings;
         private UIDocument uiDocument;
         private UIManager uiManager;
         private bool? pendingWorldSpaceStyle;
 
+        private IPlatformService platformService;
+
+        [Inject]
+        public void Construct(IPlatformService platformService)
+        {
+            this.platformService = platformService;
+        }
+
         private void Awake()
         {
             uiDocument = GetComponent<UIDocument>();
-            uiManager  = GetComponent<UIManager>();
+            uiManager = GetComponent<UIManager>();
         }
 
         // Apply initial state here, not in Awake — UIDocument creates its panel in OnEnable,
@@ -26,7 +37,7 @@ namespace VR_Koni.Scripts.GUI
         // We rely on component order: UIDocument.OnEnable runs before this component's OnEnable.
         private void OnEnable()
         {
-            RuntimeDisplayMode.WorldSpaceConsultationRoomChanged += StartPanelSwitch;
+            RuntimeDisplayMode.OnWorldSpaceConsultationRoomChanged += StartPanelSwitch;
 
             if (uiManager != null)
                 uiManager.VisualTreeReady += OnVisualTreeReady;
@@ -36,7 +47,7 @@ namespace VR_Koni.Scripts.GUI
 
         private void OnDisable()
         {
-            RuntimeDisplayMode.WorldSpaceConsultationRoomChanged -= StartPanelSwitch;
+            RuntimeDisplayMode.OnWorldSpaceConsultationRoomChanged -= StartPanelSwitch;
 
             if (uiManager != null)
                 uiManager.VisualTreeReady -= OnVisualTreeReady;
@@ -50,11 +61,33 @@ namespace VR_Koni.Scripts.GUI
 
         private void StartPanelSwitch(bool useWorldSpace)
         {
-            PanelSettings targetSettings = useWorldSpace ? worldSpacePanelSettings : screenSpacePanelSettings;
-            pendingWorldSpaceStyle = useWorldSpace;
+            PanelSettings targetSettings;
 
-            if (targetSettings != null && uiDocument.panelSettings != targetSettings)
-                uiDocument.panelSettings = targetSettings;
+            if (useWorldSpace)
+            {
+                targetSettings = worldSpacePanelSettings;
+                pendingWorldSpaceStyle = true;
+            }
+            else
+            {
+                targetSettings = platformService?.Scenario switch
+                {
+                    RuntimeScenario.PcOnly => screenSpacePanelSettings,
+                    RuntimeScenario.TabletOnly => tabletPanelSettings,
+                    RuntimeScenario.PcWithVR => screenSpacePanelSettings,
+                    RuntimeScenario.QuestOnly => worldSpacePanelSettings,
+                    _ => screenSpacePanelSettings
+                };
+                pendingWorldSpaceStyle = (platformService?.Scenario == RuntimeScenario.QuestOnly);
+            }
+
+            ApplyPanelSettings(targetSettings);
+        }
+
+        private void ApplyPanelSettings(PanelSettings settingsToApply)
+        {
+            if (settingsToApply != null && uiDocument.panelSettings != settingsToApply)
+                uiDocument.panelSettings = settingsToApply;
 
             uiManager?.Reinitialize();
             ApplyPendingStyles();
@@ -83,16 +116,16 @@ namespace VR_Koni.Scripts.GUI
 
             if (useWorldSpace)
             {
-                root.style.width  = 1920;
+                root.style.width = 1920;
                 root.style.height = 1080;
             }
             else
             {
-                root.style.top    = 0;
+                root.style.top = 0;
                 root.style.bottom = 0;
-                root.style.left   = 0;
-                root.style.right  = 0;
-                root.style.width  = StyleKeyword.Auto;
+                root.style.left = 0;
+                root.style.right = 0;
+                root.style.width = StyleKeyword.Auto;
                 root.style.height = StyleKeyword.Auto;
             }
         }

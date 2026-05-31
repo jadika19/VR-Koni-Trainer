@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.ScriptableObjects.PatientSO
   ID: 2
   Name: Laura
-  Age: 35
-  ChildWish: 1
+  Age: 40
+  ChildWish: 0
   CancerDiagnosis: 3
+  preexistingConditionKey: 
   anamneseKey: Laura_Anamnese
   findingsKey: Laura_Befund
-  CervixUIScreenshot: {fileID: 2800000, guid: 91b8a755988016c44b8a070cbc42dae2, type: 3}
-  CervixCancerTexture: {fileID: 2800000, guid: af12ec4c0cc65e844b5776b29de236dd, type: 3}
-  Difficulty: 1
-  IdealCuttingDepth: {x: 10, y: 12}
+  CervixUIScreenshot: {fileID: 2800000, guid: aab8fa309fae6ee4f8b34812df0f9391, type: 3}
+  CervixCancerTexture: {fileID: 2800000, guid: c6325b820fce51141845763f5148447f, type: 3}
+  IdealCuttingDepth: {x: 8, y: 10}
   MaxDepthMm: 20
