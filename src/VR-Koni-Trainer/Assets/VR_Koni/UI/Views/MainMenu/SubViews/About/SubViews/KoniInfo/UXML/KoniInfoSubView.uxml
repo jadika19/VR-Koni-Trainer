@@ -16,7 +16,7 @@
         
         <ui:Label name="localDbPathLabel" class="text" text="Lokale Daten:" />
         
-        <ui:Button name="openDbPathButton" text="Open DB Path" class="button" style="align-self: flex-start;">
+        <ui:Button name="openDbPathButton" text="Open DB Path" class="button" style="align-self: flex-start;" accessibility-label="Open DB Path" focusable="true" tabindex="1">
             <Bindings>
                 <localize:LocalizedString property="text"
                                           table="UIAboutStringTable"

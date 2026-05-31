@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
 
     <ui:VisualElement>
-        <ui:ScrollView>
+        <ui:ScrollView accessibility-label="License Terms Scroll View" focusable="true" tabindex="1">
             
             <ui:Label text="GeneralLicensingTermsTitle" class="sub-title">
                 <Bindings>

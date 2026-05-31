@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="../Styles/ImageGallery.uss"/>
-    <ui:ScrollView name="ContentContainer">
+    <ui:ScrollView name="ContentContainer" accessibility-label="Content" focusable="true" tabindex="1">
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>

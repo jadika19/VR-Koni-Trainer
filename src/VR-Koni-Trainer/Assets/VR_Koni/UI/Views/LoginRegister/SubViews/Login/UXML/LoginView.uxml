@@ -2,18 +2,18 @@
     <Style src="project://database/Assets/VR_Koni/UI/Views/LoginRegister/SubViews/Login/Style/LoginView.uss?fileID=7433441132597879392&amp;guid=06f5b9a6142b4ec59a78afd2c694ac2a&amp;type=3#LoginView"/>
     <ui:VisualElement name="Content" class="Content">
         <ui:Label name="ErrorLabel"/>
-        <ui:TextField label="Username" tabindex="1" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field">
+        <ui:TextField label="Username" tabindex="1" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field" accessibility-label="Username" focusable="true">
             <Bindings>
                 <localize:LocalizedString property="label" table="Auth" entry="Username"/>
             </Bindings>
         </ui:TextField>
-        <ui:TextField label="Password" tabindex="2" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field password-field">
+        <ui:TextField label="Password" tabindex="2" name="PasswordTextField" tooltip="Password eingeben" class="main-content-text-field password-field" accessibility-label="Password" focusable="true">
             <Bindings>
                 <localize:LocalizedString property="label" table="Auth" entry="Password"/>
             </Bindings>
-            <ui:Button name="TogglePasswordVisibilityButton" tabindex="2" focusable="false" text="" class="icon eye-icon"/>
+            <ui:Button name="TogglePasswordVisibilityButton" tabindex="3" focusable="true" text="" class="icon eye-icon" accessibility-label="Toggle Password Visibility"/>
         </ui:TextField>
-        <ui:Button name="LoginButton" text="Anmelden" focusable="false" class="button button-big button-blue">
+        <ui:Button name="LoginButton" text="Anmelden" focusable="true" class="button button-big button-blue" accessibility-label="Login" tabindex="4">
             <Bindings>
                 <localize:LocalizedString property="text" table="Auth" entry="Login"/>
             </Bindings>
@@ -24,7 +24,7 @@
                     <localize:LocalizedString property="text" table="Auth" entry="NotRegisteredYet"/>
                 </Bindings>
             </ui:Label>
-            <ui:Label name="LinkToRegisterScreenLabel" tabindex="-1" focusable="false" text="Register" parse-escape-sequences="true" display-tooltip-when-elided="true" class="login_register__bottomcontainer__link">
+            <ui:Label name="LinkToRegisterScreenLabel" tabindex="5" focusable="true" text="Register" parse-escape-sequences="true" display-tooltip-when-elided="true" class="login_register__bottomcontainer__link" accessibility-label="Register" accessibility-role="Button">
                 <Bindings>
                     <localize:LocalizedString property="text" table="Auth" entry="Register"/>
                 </Bindings>

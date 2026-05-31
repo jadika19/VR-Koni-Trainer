@@ -14,13 +14,13 @@
         <ui:Label name="StatisticsDetailTimestampLabel"/>
         <ui:VisualElement name="TabContainer">
             <ui:TabView>
-                <ui:Tab label="Overview">
+                <ui:Tab label="Overview" accessibility-label="Overview" focusable="true" tabindex="1">
                     <Bindings>
                         <localize:LocalizedString property="label" table="Statistics" entry="Statistics.Overview.Label"/>
                     </Bindings>
                     <ui:Instance template="MainMenuStatisticsOverviewSubView" name="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" style="display: none;"/>
                 </ui:Tab>
-                <ui:Tab label="Trend">
+                <ui:Tab label="Trend" accessibility-label="Trend" focusable="true" tabindex="2">
                     <Bindings>
                         <localize:LocalizedString property="label" table="Statistics" entry="Statistics.Trend.Label"/>
                     </Bindings>
