@@ -10,9 +10,9 @@ namespace VR_Koni.UI.MainMenu.Statistics
     public class StatisticsPresenter : PresenterBase<IStatisticsView>
     {
         private readonly ISessionService sessionService;
-        private readonly ISurgeryRepository surgeryRepository;
+        private readonly IReviewSurgeryRepository surgeryRepository;
 
-        public StatisticsPresenter(ISessionService sessionService, ISurgeryRepository surgeryRepository)
+        public StatisticsPresenter(ISessionService sessionService, IReviewSurgeryRepository surgeryRepository)
         {
             this.sessionService = sessionService;
             this.surgeryRepository = surgeryRepository;

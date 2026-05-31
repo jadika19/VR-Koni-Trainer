@@ -10,6 +10,7 @@ using VR_Koni.Debugging;
 #endif
 using VR_Koni.Infrastructure;
 using VR_Koni.Infrastructure.Database;
+using VR_Koni.Infrastructure.Database.Connection;
 using VR_Koni.Infrastructure.Database.Repositories;
 using VR_Koni.Infrastructure.Resources;
 using VR_Koni.Infrastructure.Services;
@@ -32,7 +33,8 @@ namespace VR_Koni
 
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
             builder.Register<IUserRepository, SqliteUserRepository>(Lifetime.Singleton);
-            builder.Register<ISurgeryRepository, SqliteSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<ILiveSurgeryRepository, SqliteLiveSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<IReviewSurgeryRepository, SqliteReviewSurgeryRepository>(Lifetime.Singleton);
             builder.Register<IPatientRepository, ResourcePatientRepository>(Lifetime.Singleton);
             builder.Register<IPatientSettingsRepository, SqlitePatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository, SqliteAdminSettingsRepository>(Lifetime.Singleton);
@@ -46,6 +48,8 @@ namespace VR_Koni
             builder.Register<IDatabaseService, DatabaseService>(Lifetime.Singleton);
             builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
             builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
+            builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
+            builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif
