@@ -69,7 +69,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" class="spacer"/>
                 <ui:VisualElement display-tooltip-when-elided="true" class="button-sidebar">
-                    <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar" style="margin-top: 15px;"/>
+                    <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar"/>
                     <ui:Label name="UserButtonLabel" text="InsertName" class="button-sidebar-label"/>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -77,13 +77,13 @@
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
                     <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title"/>
                     <ui:VisualElement name="Content">
-                        <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="subview main-menu-view" style="display: none;"/>
-                        <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="subview main-menu-view" style="display: none;"/>
-                        <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="subview main-menu-view" style="display: none;"/>
-                        <ui:Instance template="MainMenuSettingsView" name="MainMenuSettingsView" class="subview main-menu-view" style="display: none;"/>
-                        <ui:Instance template="MainMenuTutorialsView" name="MainMenuTutorialsView" class="subview main-menu-view" style="display: none;"/>
-                        <ui:Instance template="MainMenuAdminView" name="MainMenuAdminView" class="subview main-menu-view" style="display: none;"/>
-                        <ui:Instance template="MainMenuAboutView" name="MainMenuAboutView" class="subview main-menu-view" style="display: none;"/>
+                        <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="subview main-menu-view"/>
+                        <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="subview main-menu-view"/>
+                        <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="subview main-menu-view"/>
+                        <ui:Instance template="MainMenuSettingsView" name="MainMenuSettingsView" class="subview main-menu-view"/>
+                        <ui:Instance template="MainMenuTutorialsView" name="MainMenuTutorialsView" class="subview main-menu-view"/>
+                        <ui:Instance template="MainMenuAdminView" name="MainMenuAdminView" class="subview main-menu-view"/>
+                        <ui:Instance template="MainMenuAboutView" name="MainMenuAboutView" class="subview main-menu-view"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">

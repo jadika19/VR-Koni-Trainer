@@ -1,0 +1,22 @@
+#GoBackToRegisterScreenLabel {
+    color: var(--color-accent);
+    height: 25px;
+    width: 74px;
+    font-size: var(--font-size-m);
+}
+
+.privacy-policy-scrollview {
+    margin-top: var(--space-s);
+    height: 530px;
+    flex-shrink: 0;
+    flex-grow: 0;
+    border-width: var(--border-width-s);
+    border-color: var(--color-border);
+    border-radius: var(--radius-m);
+    padding: var(--space-s);
+}
+
+.privacy-policy-text {
+    white-space: normal;
+    overflow: visible;
+}
