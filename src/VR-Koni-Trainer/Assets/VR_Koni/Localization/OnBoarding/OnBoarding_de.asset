@@ -70,7 +70,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: Die LLETZ-Schlinge ist Ihr Operationsinstrument
+    m_Localized: 'Die leuchtende Schlinge ist Ihr Operationsinstrument. Greif danach.
+
+'
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
@@ -98,15 +100,11 @@ MonoBehaviour:
     m_Localized: "Betrachten Sie nun das entfernte Gewebe, das vor Ihnen liegt. \nNutzen
       Sie den Controller, um das Gewebe vorsichtig zu greifen und anzuheben. Drehen
       und betrachten Sie es aus verschiedenen Winkeln, um die Pr\xE4zision und Qualit\xE4t
-      der Exzision sorgf\xE4ltig zu beurteilen."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3235147612168
-    m_Localized: "Auf dem Bildschirm vor Ihnen werden detaillierte Informationen
-      zu Ihrer Operation angezeigt. \nZudem erhalten Sie einen LLETZ-Score, der die
-      Qualit\xE4t und Pr\xE4zision Ihres Eingriffs bewertet. Ein niedrigerer Score
-      ist erstrebenswert, da er auf eine pr\xE4zise und vollst\xE4ndige Gewebeentfernung
-      hinweist."
+      der Exzision sorgf\xE4ltig zu beurteilen.Auf dem Bildschirm vor Ihnen werden
+      detaillierte Informationen zu Ihrer Operation angezeigt. \nZudem erhalten Sie
+      einen LLETZ-Score, der die Qualit\xE4t und Pr\xE4zision Ihres Eingriffs bewertet.
+      Ein niedrigerer Score ist erstrebenswert, da er auf eine pr\xE4zise und vollst\xE4ndige
+      Gewebeentfernung hinweist."
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672

@@ -23174,7 +23174,7 @@ MonoBehaviour:
     enIndex: {fileID: 0}
   - lesson: 7
     de: {fileID: 0}
-    en: {fileID: 8300000, guid: 0d3d615cfd6790446ad285c63656c851, type: 3}
+    en: {fileID: 8300000, guid: 637649d8cc632474bbf8772e4e698fbe, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 8300000, guid: 2a0691ab0ab0ec84fa6c22b937db5146, type: 3}
   - lesson: 8
@@ -23194,12 +23194,7 @@ MonoBehaviour:
     enIndex: {fileID: 0}
   - lesson: 11
     de: {fileID: 0}
-    en: {fileID: 8300000, guid: 82d48745eb54eeb4faf827b80ded98fa, type: 3}
-    deIndex: {fileID: 0}
-    enIndex: {fileID: 0}
-  - lesson: 12
-    de: {fileID: 0}
-    en: {fileID: 8300000, guid: f8a977032e85cee49a9ce048dac7b02b, type: 3}
+    en: {fileID: 8300000, guid: 337bbc133695107449af22c18e63aa62, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
 --- !u!4 &1449338212 stripped
