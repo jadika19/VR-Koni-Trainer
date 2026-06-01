@@ -36,8 +36,8 @@ namespace VR_Koni.UI.Components.PatientInfo
             AddLabel(leftCol, $"{preexisting}: {patient.PreexistingCondition}", "patient-info-content__detail");
 
             AddLabel(leftCol, cutTitle, "patient-info-content__section-title");
-            AddLabel(leftCol, $"{minCut}: {minDepth} mm", "patient-info-content__detail");
-            AddLabel(leftCol, $"{maxCut}: {maxDepth} mm", "patient-info-content__detail");
+            AddLabel(leftCol, $"{minCut}: {minDepth} mm", "patient-info-content__detail--nowrap");
+            AddLabel(leftCol, $"{maxCut}: {maxDepth} mm", "patient-info-content__detail--nowrap");
 
             // ── Right column: Anamnese + Befund in one shared ScrollView ─────
             VisualElement rightCol = new VisualElement();
