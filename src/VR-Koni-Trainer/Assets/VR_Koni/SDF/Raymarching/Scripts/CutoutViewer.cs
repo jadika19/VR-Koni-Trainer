@@ -98,11 +98,15 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 GameObject rayMarchingVolumeObject = GameObject.Find("CutoutViewer/RayMarchingVolume");
                 rayMarchHelper = rayMarchingVolumeObject?.GetComponent<RayMarchHelper>();
                 if (rayMarchHelper == null)
+                {
                     Debug.LogWarning("CutoutViewer: No RayMarchHelper found in scene.");
+                }
             }
 
             if (rayMarchHelper != null)
+            {
                 rayMarchHelper.RenderOnlyObject2();
+            }
 
             SetInteractionActive(cutoutTarget, true);
             SetInteractionActive(GameObject.Find("CutoutViewer/RayMarchingVolume/Donut")?.transform, false);
@@ -113,11 +117,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 columnRenderer = columnObject.GetComponentInChildren<MeshRenderer>(true);
                 if (columnRenderer != null)
+                {
                     columnRenderer.enabled = true;
+                }
             }
 
             if (fullscreenContainer == null)
-            {   
+            {
                 fullscreenContainer = new VisualElement
                 {
                     focusable = true,
@@ -135,14 +141,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 fullscreenImage.AddToClassList("cutout-viewer-fullscreen-image");
 
                 fullscreenImageElement = fullscreenImage;
-                
+
                 fullscreenImageElement.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
                 fullscreenImageElement.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
                 fullscreenImageElement.RegisterCallback<PointerUpEvent>(OnPointerUp, TrickleDown.TrickleDown);
                 fullscreenImageElement.RegisterCallback<WheelEvent>(OnWheel, TrickleDown.TrickleDown);
 
                 fullscreenContainer.Add(fullscreenImage);
-                
+
                 Button fullscreenCloseButton = new Button(CloseView)
                 {
                     name = "fullscreenCloseButton"
@@ -153,8 +159,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
                 UIDocument uiDocument = Object.FindFirstObjectByType<UIDocument>();
                 if (uiDocument == null)
-
+                {
                     Debug.LogError("CutoutViewer: No UIDocument found in scene");
+                }
 
                 StyleSheet cutoutViewerStyleSheet = FindCutoutViewerStyleSheet(this);
                 if (cutoutViewerStyleSheet != null)
@@ -218,7 +225,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void OnFullscreenKeyDown(KeyDownEvent evt)
         {
             if (evt.keyCode == KeyCode.Escape)
+            {
                 CloseView();
+            }
         }
 
         private void CloseView()
@@ -233,7 +242,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 rayMarchHelper.RenderBoth();
             }
             if (columnRenderer != null)
-                    columnRenderer.enabled = false;
+            {
+                columnRenderer.enabled = false;
+            }
         }
 
         [UxmlAttribute]

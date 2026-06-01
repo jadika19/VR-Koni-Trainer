@@ -23,7 +23,7 @@
                 <ui:Label text="x" name="DetailsReferenceRangeValueLabel"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="GUID:6c687f49b5aae2e44afbb4979f3c7d3c" entry="Id(3993058268930048)"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.ReferenceRange.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
