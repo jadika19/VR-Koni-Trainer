@@ -80,6 +80,10 @@
     width: 100%;
 }
 
+.settings-row {
+    align-items: center;
+}
+
 #VolumeSliderExplanationLabel {
     margin: var(--space-none);
     font-size: var(--font-size-m);
@@ -93,6 +97,11 @@
 
 #HandednessButtonGroup > .button {
     flex: 1;
+}
+
+#MirrorMovementControlsToggle > .unity-toggle__input {
+    background-color: transparent;
+    padding-left: var(--space-none);
 }
 
 .label-container {

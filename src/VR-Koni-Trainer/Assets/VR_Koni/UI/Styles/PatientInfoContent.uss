@@ -9,7 +9,7 @@
 }
 
 .patient-info-content__left {
-    flex: 0 0 220px;
+    flex: 0 0 300px;
     overflow: hidden;
     padding-right: var(--space-l);
     border-right-width: 1px;
@@ -53,6 +53,13 @@
     font-size: var(--font-size-m);
     color: var(--color-text-secondary);
     white-space: normal;
+    padding-bottom: var(--space-2xs);
+}
+
+.patient-info-content__detail--nowrap {
+    font-size: var(--font-size-m);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
     padding-bottom: var(--space-2xs);
 }
 
