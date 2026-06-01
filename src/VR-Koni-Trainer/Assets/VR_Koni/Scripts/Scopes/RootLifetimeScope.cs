@@ -33,9 +33,11 @@ namespace VR_Koni
 
             // ── Phase 1: Repositories (Singleton — outlive all scenes) ──────────
             builder.Register<IUserRepository, SqliteUserRepository>(Lifetime.Singleton);
-            builder.Register<ISurgeryRepository, SqliteSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<ILiveSurgeryRepository, SqliteLiveSurgeryRepository>(Lifetime.Singleton);
+            builder.Register<IReviewSurgeryRepository, SqliteReviewSurgeryRepository>(Lifetime.Singleton);
             builder.Register<IPatientRepository, ResourcePatientRepository>(Lifetime.Singleton);
             builder.Register<IPatientSettingsRepository, SqlitePatientSettingsRepository>(Lifetime.Singleton);
+            builder.Register<IReviewPatientSettingsRepository, SqliteReviewPatientSettingsRepository>(Lifetime.Singleton);
             builder.Register<IAdminSettingsRepository, SqliteAdminSettingsRepository>(Lifetime.Singleton);
             builder.Register<IPreferencesRepository, SqlitePreferencesRepository>(Lifetime.Singleton);
             
@@ -48,6 +50,8 @@ namespace VR_Koni
             builder.Register<IOnboardingFlowService, OnboardingFlowService>(Lifetime.Singleton);
             builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
             builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
+            builder.Register<IReviewAssetPathResolver, ReviewAssetPathResolver>(Lifetime.Singleton);
+            builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
 #endif

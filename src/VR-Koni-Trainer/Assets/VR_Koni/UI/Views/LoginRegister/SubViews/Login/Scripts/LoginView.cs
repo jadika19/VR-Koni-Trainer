@@ -38,12 +38,14 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
 
             ResetViewSelections();
         }
+     
 
         public void SubscribeToEvents()
         {
             togglePasswordVisibilityButton.clicked += TogglePasswordVisibility;
             formNav = new FormNavigationManipulator(() => OnSubmitRequested?.Invoke(), usernameTextField, passwordTextField);
             RootElement.AddManipulator(formNav);
+
             // NOTE: LoginButton.clicked and RegisterLink click are wired by Presenter
         }
 
@@ -56,6 +58,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
                 state.propertyChanged -= OnViewModelChanged;
                 state = null;
             }
+
         }
 
         public void ResetViewSelections()
@@ -64,10 +67,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
             errorLabel.SetIsVisible(false);
         }
 
-        public void FocusUsernameField()
-        {
-            usernameTextField?.schedule.Execute(() => usernameTextField.Focus());
-        }
+        
 
         /// <summary>
         /// Injects the ViewModel, sets it as dataSource, and wires data bindings for error label and login button.

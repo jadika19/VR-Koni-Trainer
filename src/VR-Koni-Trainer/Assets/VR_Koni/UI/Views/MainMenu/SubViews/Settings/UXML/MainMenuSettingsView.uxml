@@ -4,7 +4,7 @@
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
 
     <ui:VisualElement name="Content" class="grid-container">
-        <ui:VisualElement name="VolumeSliderRow" class="grid">
+        <ui:VisualElement name="VolumeSliderRow" class="grid settings-row">
             <ui:VisualElement name="VolumeSliderLabelContainer" class="col col-6">
                 <ui:Label name="VolumeSliderExplanationLabel" parse-escape-sequences="true"
                           display-tooltip-when-elided="true">
@@ -18,7 +18,7 @@
                 <ui:Slider high-value="1" name="VolumeSlider" class="action" picking-mode="Ignore" value="0.5" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="LanguageSelectorRow" class="grid">
+        <ui:VisualElement name="LanguageSelectorRow" class="grid settings-row">
             <ui:VisualElement name="LanguageSelectorLabelContainer " class="col col-6">
                 <ui:Label name="LanguageLabel" parse-escape-sequences="true" display-tooltip-when-elided="true"
                           class="label">
@@ -32,7 +32,7 @@
                 <ui:DropdownField name="LanguageDropdownSelector" class="action" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="HandednessSelectorRow" class="grid">
+        <ui:VisualElement name="HandednessSelectorRow" class="grid settings-row">
             <ui:VisualElement name="HandednessSelectorLabelContainer" class="col col-6">
                 <ui:Label name="HandednessLabel" parse-escape-sequences="true" display-tooltip-when-elided="true"
                           class="label">
@@ -57,7 +57,7 @@
                 </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="MirrorMovementControlsRow" class="grid">
+        <ui:VisualElement name="MirrorMovementControlsRow" class="grid settings-row">
             <ui:VisualElement name="MirrorMovementControlsLabelContainer" class="col col-6">
                 <ui:Label name="MirrorMovementControlsLabel" parse-escape-sequences="true"
                           display-tooltip-when-elided="true" class="label">

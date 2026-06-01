@@ -1,5 +1,69 @@
-#MainMenuStatisticsOverviewSubView {
-    max-height: 670px;
+.description-container {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    white-space: normal;
+}
+
+.patient-info {
+    flex-direction: column;
+    min-width: 250px;
+}
+
+.description-title,
+.description-text {
+    white-space: normal;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.statistics-subview-surgery-details-information-box {
+    flex: 1 0 0;
+}
+
+.statistics-subview-surgery-details-information-box > Label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-l);
+}
+
+.statistics-subview-surgery-details-information-box > .statistics-subview-surgery-details-information-box-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-size-m);
+    color: var(--color-accent);
+}
+
+.patient-details-list {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    height: 100%;
+    min-height: 250px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-none);
+    border-width: var(--space-2xs);
+    border-color: var(--black-76);
+    border-top-color: var(--white-80);
+    border-radius: var(--radius-s);
+}
+
+.description-title {
+    font-size: var(--font-size-l);
+}
+
+.description-text {
+    font-size: var(--font-size-m);
 }
 
 .statistics-subview-toggle-button-group-container {
@@ -36,10 +100,12 @@
     display: flex;
     flex-wrap: wrap;
 }
+
 .table-header {
     flex-grow: 1;
     -unity-text-align: upper-center;
 }
+
 .table-entry {
     flex-grow: 1;
     -unity-text-align: middle-center;
@@ -48,25 +114,15 @@
     white-space: normal;
 }
 
-.info-label {
-    width: var(--font-size-l);
-    height: var(--font-size-l);
-    font-size: var(--font-size-l);
-    
-}
-
-
-
 .statistics-subview-surgery-details-information-box {
     align-items: center;
     padding: var(--space-xs);
-}
-.statistics-subview-surgery-details-information-box {
     font-size: var(--font-size-l);
     -unity-font-style: var(--font-family-bold);
 }
+
 .statistics-subview-surgery-details-information-box-label {
-    color: var(--color-accent);
+
 }
 
 #PieChartContainer {
@@ -78,6 +134,7 @@
     border-width: var(--border-width-none);
     padding-bottom: var(--space-l);
 }
+
 .trend-outcome__chart-wrapper {
     flex-direction: column;
     align-items: center;
@@ -86,24 +143,29 @@
     min-width: 460px;
     padding-bottom: var(--space-m);
 }
+
 .trend-outcome__chart-wrapper > .chart {
     height: 380px;
     min-height: 380px;
     margin-bottom: var(--space-l);
 }
+
 .trend-outcome__chart-wrapper--winloss .chart {
     min-width: 600px;
     min-height: 480px;
 }
+
 .trend-outcome__chart-wrapper--winloss .chart__legend {
     flex-wrap: nowrap;
     justify-content: center;
     white-space: nowrap;
 }
+
 .trend-outcome__chart-wrapper--lletz .chart {
     min-width: 600px;
     min-height: 480px;
 }
+
 .trend-outcome__chart-note {
     margin-top: var(--space-s);
     width: 260px;
@@ -115,12 +177,14 @@
 }
 
 #DetailsDetailsFailureReasonContainer {
+    margin-top: var(--space-s);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     margin-top: var(--space-s);
     margin-bottom: var(--space-s);
 }
+
 .statistics-subview-surgery-details-failure-reason {
     font-size: var(--font-size-m);
     white-space: normal;
@@ -143,14 +207,19 @@
     max-height: 60px;
     margin-left: 700px;
 }
+
 .surgeryTrendLabelContainer {
     justify-content: center;
     flex-grow: 1;
 }
+
 #SurgeryTrendSelectorRow > .action {
     max-width: 320px;
 }
 
+.info-button,
+.TrendDepthButton > .label,
+.TrendDeviationInfo > .label,
 .DetailsInfoHover > .label {
     font-size: var(--nav-icon-size);
     -unity-text-align: middle-center;

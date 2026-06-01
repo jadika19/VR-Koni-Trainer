@@ -1,16 +1,26 @@
 namespace VR_Koni.Core.Services
 {
-    public enum PlatformContext
+    public enum RuntimeScenario
     {
-        QuestVr,     // Android + XR subsystem active — always VR
-        PcWithVr,    // Windows/Mac with XR available — ConsultationRoom 2D, operation VR
-        Tablet       // Android/iOS/Windows without XR — always 2D
+        PcOnly,
+        PcWithVR,
+        TabletOnly,
+        QuestOnly
     }
 
     public interface IPlatformService
     {
-        PlatformContext Platform { get; }
-        bool IsVrCapable { get; }   // shorthand: QuestVr || PcWithVr
-    }
+        RuntimeScenario Scenario { get; }
 
+        bool CanRunOperation { get; }
+        bool CanReviewOperations { get; }
+        bool CanUploadReviewSources { get; }
+
+        bool UsesScreenSpaceConsultationUi { get; }
+        bool UsesWorldSpaceConsultationUi { get; }
+        bool UsesTouchUi { get; }
+        bool UsesVrControllers { get; }
+
+        string ThemeClass { get; } // "platform-pc", "platform-tablet", "platform-quest"
+    }
 }
