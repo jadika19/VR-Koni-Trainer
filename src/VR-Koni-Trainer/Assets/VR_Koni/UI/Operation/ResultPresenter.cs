@@ -27,7 +27,7 @@ namespace VR_Koni.UI.Operation
 
         private void HandleOperationCompleted(Surgery surgery)
         {
-            View.ShowSuccess(surgery.LLETZ, surgery.MaxDepthInMm, surgery.ContactTimeInSeconds);
+            View.ShowSuccess(surgery.LLETZ, surgery.MaxDepthInMm, surgery.ContactTimeInSeconds, surgery.Username);
         }
 
         private void HandleGameStateChanged(GameManager.GameState state)

@@ -48,3 +48,10 @@
     -unity-text-align: middle-center;
     white-space: revert-layer;
 }
+
+.result-reminder {
+    align-self: center;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-top: var(--space-s);
+}
