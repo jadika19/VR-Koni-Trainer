@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -29,6 +30,7 @@ namespace VR_Koni.OnBoarding
         [SerializeField] private LessonAudioClips[] lessonClips;
 
         private OnBoardingManager onBoardingManager;
+        private readonly HashSet<OnboardingState> playedStates = new();
 
         [Inject]
         public void Construct(OnBoardingManager onBoardingManager)
@@ -55,6 +57,8 @@ namespace VR_Koni.OnBoarding
 
         private void Play(OnboardingState state)
         {
+            if (!playedStates.Add(state)) return;
+
             Stop();
 
             if (lessonClips == null) return;
@@ -89,10 +93,7 @@ namespace VR_Koni.OnBoarding
         {
             foreach (InputDevice device in InputSystem.devices)
             {
-                if (device is ValveIndexControllerProfile.ValveIndexController)
-                {
-                    return true;
-                }
+                if (device is ValveIndexControllerProfile.ValveIndexController) return true;
             }
             return false;
         }
