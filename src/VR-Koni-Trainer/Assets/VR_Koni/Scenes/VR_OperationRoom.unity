@@ -23138,62 +23138,62 @@ MonoBehaviour:
   narratorEn: {fileID: 1197137286}
   lessonClips:
   - lesson: 0
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: fe3274fcad9a4b5478b638f57700a560, type: 3}
     en: {fileID: 8300000, guid: b6ba5a63b725f0e44aa8231200633c02, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 1
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: 38f8cc745a917e24cae39ceae41dd4d6, type: 3}
     en: {fileID: 8300000, guid: 62c6ad1a352bd1f4894c39e6d36b62c6, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 2
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: 581802b13c6544a4fa58f0e6e7343b61, type: 3}
     en: {fileID: 8300000, guid: ea1d764e954b96e4ebf95fa217f9821b, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 3
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: c935f800a2f480a42a9024f09531a2b8, type: 3}
     en: {fileID: 8300000, guid: ddc55abe1a6b0af4c8a60808af8b63bf, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 4
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: ba9e1ba87c3ec5a4796cb503ed570765, type: 3}
     en: {fileID: 8300000, guid: fff076cbae2ea224ea8c90459b1acd71, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 5
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: d5d9be30509c85748830e4f8d88b467d, type: 3}
     en: {fileID: 8300000, guid: 8b44aa62340dab74eb2098ca8be02751, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 6
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: 8cf97af7ee328454c8fcd8276e95474d, type: 3}
     en: {fileID: 8300000, guid: f662bde5a4a71bd49bef1bc9f36c3ca1, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 7
-    de: {fileID: 0}
-    en: {fileID: 8300000, guid: 637649d8cc632474bbf8772e4e698fbe, type: 3}
-    deIndex: {fileID: 0}
+    de: {fileID: 8300000, guid: 6ebefb294366d464c8096c6263adb031, type: 3}
+    en: {fileID: 8300000, guid: 0d3d615cfd6790446ad285c63656c851, type: 3}
+    deIndex: {fileID: 8300000, guid: 5b488622a4d97cb458860ab778abf8bc, type: 3}
     enIndex: {fileID: 8300000, guid: 2a0691ab0ab0ec84fa6c22b937db5146, type: 3}
   - lesson: 8
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: fe04f0070bed4e940833e2d03a9b8702, type: 3}
     en: {fileID: 8300000, guid: 8662edbd0a98eab41911b6be8eb09310, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 9
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: ab1b72a844c440c4798d2af26c50954f, type: 3}
     en: {fileID: 8300000, guid: 0390bc88c5bb3dd4eadbf7c7269fef61, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 10
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: 7e37bbbc2820de147a6f7e30311f7b23, type: 3}
     en: {fileID: 8300000, guid: b7ea8815aa2759f4ab0f889a8666ad05, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 11
-    de: {fileID: 0}
+    de: {fileID: 8300000, guid: 66e4186df06ff1b41b4e1686ac27310c, type: 3}
     en: {fileID: 8300000, guid: 337bbc133695107449af22c18e63aa62, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}

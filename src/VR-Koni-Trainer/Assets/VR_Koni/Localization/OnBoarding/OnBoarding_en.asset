@@ -65,8 +65,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: "The glowing sling serves as your surgical instrument. \nReach out
-      and grab it."
+    m_Localized: The glowing sling serves as your surgical instrument. Grab the sling
+      to take control of the instrument.
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
