@@ -53,6 +53,25 @@ namespace VR_Koni.Localization
                 initializeOperation.Completed += _ => LocalizationSettings.SelectedLocale = locale;
             }
         }
+        
+        public static void ApplyLocaleCode(string code)
+        {
+            if (string.IsNullOrWhiteSpace(code))
+                return;
+
+            ILocalesProvider locales = LocalizationSettings.AvailableLocales;
+            if (locales == null)
+                return;
+
+            Locale locale = locales.GetLocale(code);
+            if (locale == null)
+            {
+                Debug.LogWarning($"[LocalizationUtility] Locale with code '{code}' was not found.");
+                return;
+            }
+
+            ApplyLocale(locale);
+        }
 
         public static void ApplySystemLocale()
         {

@@ -137,6 +137,7 @@ namespace VR_Koni.Scopes
         private void ShowMainMenu()
         {
             desiredScreenMode = ScreenMode.MainMenu;
+            ApplyCurrentUserLanguage();
             EnsurePatientSelectionInitialized();
             ApplyPendingMainMenuTarget();
             ApplyDesiredScreenMode();
@@ -212,6 +213,16 @@ namespace VR_Koni.Scopes
 
             patientSelectionService.Initialize(username);
             initializedPatientSelectionForUser = username;
+        }
+        
+        private void ApplyCurrentUserLanguage()
+        {
+            string languageCode = session.CurrentUser?.Preferences?.PreferredLanguage;
+
+            if (string.IsNullOrWhiteSpace(languageCode))
+                return;
+
+            LocalizationUtility.ApplyLocaleCode(languageCode);
         }
     }
 }
