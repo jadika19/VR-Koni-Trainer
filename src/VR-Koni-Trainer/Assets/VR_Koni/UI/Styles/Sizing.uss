@@ -7,8 +7,8 @@
     --input-min-height-tablet: 48px;
     
     /*---Navigation Size: ---*/
-    --nav-sidebar-width: 20%;
-    --nav-sidebar-width-compact: 100px;
+    --nav-sidebar-width: 10%;
+    --nav-sidebar-width-compact: 130px;
     
     /**---Font Size: ---*/
     --font-size-tablet-body: 24px;
