@@ -13,7 +13,7 @@
     <ui:Template name="Lesson_Sling_Reach_Around" src="../SubViews/Lesson_Sling_Reach_Around.uxml"/>
     <ui:Template name="Lesson_Start" src="../SubViews/Lesson_Start.uxml"/>
     <Style src="../Styles/DefaultLayout.uss"/>
-    <ui:VisualElement name="ContainerElement" class="container" style="flex-grow: 1; flex-direction: column; flex-wrap: nowrap;">
+    <ui:VisualElement name="ContainerElement" class="container">
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
             <ui:VisualElement name="HeaderSpacer" class="onboarding-header-spacer"/>
             <ui:VisualElement name="StepperContainer" class="stepper-container"/>
@@ -21,8 +21,8 @@
                 <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="TutorialContainer" class="tutorial-container" style="overflow: hidden;">
-            <ui:VisualElement name="SubViewElement" class="lessons-container" style="white-space: pre-wrap;">
+        <ui:VisualElement name="TutorialContainer" class="tutorial-container">
+            <ui:VisualElement name="SubViewElement" class="lessons-container">
                 <ui:Instance template="Lesson_Start"/>
                 <ui:Instance template="Lesson_Reset"/>
                 <ui:Instance template="Lesson_Menu"/>
@@ -38,7 +38,7 @@
                 <ui:Instance template="Lesson_Lletz"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="FooterElement" class="footer" style="flex-grow: 1;">
+        <ui:VisualElement name="FooterElement" class="footer">
             <ui:Button text="Back" name="PreviousLesson" class="button title main-content-big-button button-blue">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
