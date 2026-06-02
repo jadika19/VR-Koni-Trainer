@@ -51,6 +51,10 @@ namespace VR_Koni
             builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
             builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
             builder.Register<IReviewAssetPathResolver, ReviewAssetPathResolver>(Lifetime.Singleton);
+            builder.Register<IReviewPackageManifestSerializer, ReviewPackageManifestSerializer>(Lifetime.Singleton);
+            builder.Register<IReviewPackageValidator, SqliteReviewPackageValidator>(Lifetime.Singleton);
+            builder.Register<IDownloadedReviewSourceRegistry, DownloadedReviewSourceRegistry>(Lifetime.Singleton)
+                   .WithParameter("reviewSourcesRoot", AppPaths.ReviewSourcesRoot);
             builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
@@ -74,6 +78,9 @@ namespace VR_Koni
                 };
                 reviewService.RegisterReviewSource(liveSource);
                 reviewService.SetCurrentReviewSource(liveSource);
+
+                // Re-register previously downloaded review sources so they survive app restarts.
+                resolver.Resolve<IDownloadedReviewSourceRegistry>().RescanAndRegisterAll();
             });
         }
 

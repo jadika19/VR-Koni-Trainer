@@ -8,6 +8,7 @@ namespace VR_Koni.OnBoarding
     public class OnBoardingManager : MonoBehaviour
     {
         public event Action<OnboardingState> OnBoardingStateChanged;
+        public event Action OnBoardingClosed;
 
         private int onboardingProgress;
         private ISessionService sessionService;
@@ -384,6 +385,7 @@ namespace VR_Koni.OnBoarding
             DeactivateAllOutlines();
             SetScreenActive(false);
             SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
+            OnBoardingClosed?.Invoke();
         }
 
         public void SkipOnBoarding()
