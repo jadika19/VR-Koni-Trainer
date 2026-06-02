@@ -4,6 +4,7 @@ using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
+using VR_Koni.Localization;
 
 namespace VR_Koni.UI.MainMenu.Settings
 {
@@ -61,6 +62,7 @@ namespace VR_Koni.UI.MainMenu.Settings
         {
             try
             {
+                LocalizationUtility.SaveSelectedLocaleCode(code);
                 UserPreferences prefs = sessionService.CurrentUser?.Preferences;
                 if (prefs == null) return;
                 prefs.PreferredLanguage = code;

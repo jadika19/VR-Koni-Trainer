@@ -13,7 +13,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         [SerializeField]
         [Tooltip("Enable fallback to head tracking if eye tracking is unavailable.")]
-        bool m_FallbackIfEyeTrackingUnavailable = true;
+        bool m_FallbackIfEyeTrackingUnavailable = false;
 
         /// <summary>
         /// Enable fallback to head tracking if eye tracking is unavailable.

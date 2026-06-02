@@ -5,3 +5,17 @@
 #MainMenuAboutView .unity-tab-view__content-container {
     max-height: 670px;
 }
+
+.about-path-text {
+    padding-left: var(--space-none);
+}
+
+.about-path-row {
+    align-items: center;
+    padding-top: var(--space-none);
+    padding-bottom: var(--space-none);
+}
+
+.about-path-action {
+    align-items: flex-end;
+}

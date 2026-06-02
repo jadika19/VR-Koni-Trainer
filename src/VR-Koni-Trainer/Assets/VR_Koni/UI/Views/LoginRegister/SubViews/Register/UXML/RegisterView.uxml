@@ -1,65 +1,54 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
          editor-extension-mode="False">
-
     <ui:VisualElement name="Content" class="Content">
         <ui:Label name="ErrorLabel" />
-        <ui:TextField label="Benutzername" tabindex="1" name="UsernameTextField" tooltip="Benutzername eingeben"
-                      class="main-content-text-field">
+        <ui:TextField label="Benutzername" tabindex="1" name="UsernameTextField" 
+                      tooltip="Benutzername eingeben" class="main-content-text-field">
             <Bindings>
-                <localize:LocalizedString property="label" table="Auth"
-                                          entry="Username" />
+                <localize:LocalizedString property="label" table="Auth" entry="Username" />
             </Bindings>
         </ui:TextField>
-        <ui:TextField label="Password" tabindex="2" name="PasswordTextField" tooltip="Password eingeben"
-                      class="main-content-password-field">
+        <ui:TextField label="Password" tabindex="2" name="PasswordTextField" 
+                      tooltip="Password eingeben" class="main-content-password-field">
             <Bindings>
-                <localize:LocalizedString property="label" table="Auth"
-                                          entry="Password" />
+                <localize:LocalizedString property="label" table="Auth" entry="Password" />
             </Bindings>
             <ui:Button name="TogglePasswordVisibilityButton" focusable="false" class="icon eye-icon" />
         </ui:TextField>
         <ui:TextField label="Passwort wiederholen" tabindex="3" name="PasswordRepeatTextField"
                       tooltip="Passwort wiederholen" class="main-content-password-field">
-            <localize:LocalizedString property="label" table="Auth"
-                                      entry="PasswordRepeat" />
+            <localize:LocalizedString property="label" table="Auth" entry="PasswordRepeat" />
             <ui:Button name="TogglePasswordRepeatVisibilityButton" focusable="false"
                        class="icon eye-icon" />
         </ui:TextField>
-
         <ui:VisualElement name="DSGVOContainer" class="dsgvo-container">
-            <ui:Label text="I have read and accepted the privacy policy" name="DSGVOLabel" class="dsgvo-label">
-                <localize:LocalizedString property="text" table="Auth"
-                                          entry="PrivacyPolicyCheckbox" />
+            <ui:Label text="I have read and accepted the privacy policy" 
+                      name="DSGVOLabel" class="dsgvo-label">
+                <localize:LocalizedString property="text" table="Auth" entry="PrivacyPolicyCheckbox" />
             </ui:Label>
             <ui:Toggle name="DSGVOToggle" focusable="false" class="dsgvo-toggle" />
         </ui:VisualElement>
         <ui:Label tabindex="-1" text="Show Privacy Policy" parse-escape-sequences="true"
                   display-tooltip-when-elided="true" name="ShowPrivacyPolicyLabel">
-            <localize:LocalizedString property="text" table="Auth"
-                                      entry="PrivacyPolicy" />
+            <localize:LocalizedString property="text" table="Auth" entry="PrivacyPolicy" />
         </ui:Label>
-
         <ui:Button name="RegisterButton" text="Registrieren" focusable="false"
                    class="button button-big button-blue">
-            <localize:LocalizedString property="text" table="Auth"
-                                      entry="Register" />
+            <localize:LocalizedString property="text" table="Auth" entry="Register" />
         </ui:Button>
-        <ui:Label tabindex="-1" text="Passwort ist nach Registrierung unveränderbar." name="RegisterButtonHint"
-                  class="button-hint">
-            <localize:LocalizedString property="text" table="Auth"
-                                      entry="PasswordImmutableHint" />
+        <ui:Label tabindex="-1" text="Passwort ist nach Registrierung unveränderbar." 
+                  name="RegisterButtonHint" class="button-hint">
+            <localize:LocalizedString property="text" table="Auth" entry="PasswordImmutableHint" />
         </ui:Label>
         <ui:VisualElement name="BottomContainerRegister" class="login_register__bottomcontainer">
             <ui:Label tabindex="-1" text="Already registered?" parse-escape-sequences="true"
                       display-tooltip-when-elided="true" name="AlreadyRegistered"
                       class="login_register__bottomcontainer__label">
-                <localize:LocalizedString property="text" table="Auth"
-                                          entry="AlreadyRegistered" />
+                <localize:LocalizedString property="text" table="Auth" entry="AlreadyRegistered" />
             </ui:Label>
             <ui:Label tabindex="-1" text="Login" parse-escape-sequences="true" display-tooltip-when-elided="true"
                       name="LinkToLoginScreenLabel" class="login_register__bottomcontainer__link">
-                <localize:LocalizedString property="text" table="Auth"
-                                          entry="Login" />
+                <localize:LocalizedString property="text" table="Auth" entry="Login" />
             </ui:Label>
         </ui:VisualElement>
     </ui:VisualElement>

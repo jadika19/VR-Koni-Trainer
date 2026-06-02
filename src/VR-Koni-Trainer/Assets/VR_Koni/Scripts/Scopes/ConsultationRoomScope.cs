@@ -3,10 +3,13 @@ using UnityEngine.UIElements;
 using VContainer;
 using VContainer.Unity;
 using VR_Koni.Core;
+using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure;
 using VR_Koni.Features.DataTransfer;
 using VR_Koni.Features.DataTransfer.Data.Export;
+using VR_Koni.Features.DataTransfer.Data.Import;
 using VR_Koni.Features.DataTransfer.Data.Upload;
+using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
 using VR_Koni.GUI;
 using VR_Koni.Infrastructure.Services;
 using VR_Koni.UI.Auth;
@@ -60,6 +63,13 @@ namespace VR_Koni.Scopes
             builder.Register<ExportState>(Lifetime.Scoped);
             builder.Register<IFolderPicker, SimpleFileBrowserFolderPicker>(Lifetime.Scoped);
             builder.Register<ExportPresenter>(Lifetime.Scoped);
+
+            // Import feature
+            builder.Register<PackageExtractor>(Lifetime.Transient);
+            builder.Register<IImportOrchestrator, ReviewPackageImportOrchestrator>(Lifetime.Transient)
+                   .WithParameter("reviewSourcesRoot", AppPaths.ReviewSourcesRoot);
+            builder.Register<NextcloudPublicShareDownloadProvider>(Lifetime.Transient);
+            builder.Register<INextcloudReviewImportService, NextcloudReviewImportService>(Lifetime.Transient);
 
             // EntryPoint: UIDocuments disambiguated by parameter name
             builder.RegisterEntryPoint<ConsultationRoomEntryPoint>()
