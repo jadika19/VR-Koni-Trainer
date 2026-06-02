@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.DataTransfer.Data.Export;
@@ -29,9 +30,6 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
     /// </summary>
     public class UploadOrchestrator : IUploadOrchestrator
     {
-        private const int ManifestSchemaVersion = 1;
-        private const string ManifestFileName = "manifest.json";
-
         private readonly IExcelExportService excelExportService;
         private readonly UploadManager uploadManager;
         private readonly string dbPath;
@@ -102,7 +100,10 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
 
                 ct.ThrowIfCancellationRequested();
 
-                tempManifestPath = WriteManifest();
+                // Stamp device id and upload time once, so the manifest and the package file name agree.
+                string deviceId = SystemInfo.deviceUniqueIdentifier;
+                DateTime uploadedAtUtc = DateTime.UtcNow;
+                tempManifestPath = WriteManifest(deviceId, uploadedAtUtc);
 
                 uploadManager.ClearFiles();
                 uploadManager.AddFile(tempExcelPath);
@@ -132,7 +133,8 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
                                                         ExportPhase.Zipping, mapped, "PhaseZipping"));
                 });
 
-                string zipPath = await uploadManager.CreateZipAsync(zipProgress, ct);
+                string packageFileName = ReviewPackageFileName.Build(deviceId, uploadedAtUtc);
+                string zipPath = await uploadManager.CreateZipAsync(zipProgress, ct, packageFileName);
 
                 ct.ThrowIfCancellationRequested();
 
@@ -190,22 +192,23 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
             }
         }
 
-        private string WriteManifest()
+        private string WriteManifest(string deviceId, DateTime createdAtUtc)
         {
             ReviewPackageManifest manifest = new()
             {
-                SchemaVersion = ManifestSchemaVersion,
+                SchemaVersion = ReviewPackageContract.MANIFEST_SCHEMA_VERSION,
                 PackageId = Guid.NewGuid().ToString("N"),
-                DeviceId = SystemInfo.deviceUniqueIdentifier,
+                DeviceId = deviceId,
                 DeviceName = SystemInfo.deviceModel,
                 AppVersion = Application.version,
-                CreatedAtUtc = DateTime.UtcNow,
+                CreatedAtUtc = createdAtUtc,
                 DbFileName = Path.GetFileName(dbPath),
                 SurgeriesFolderName = Path.GetFileName(surgeryDataPath),
                 SurgeryCount = CountSurgeries()
             };
 
-            string manifestPath = Path.Combine(Application.temporaryCachePath, ManifestFileName);
+            string manifestPath = Path.Combine(
+                Application.temporaryCachePath, ReviewPackageContract.MANIFEST_FILE_NAME);
             manifestSerializer.Write(manifest, manifestPath);
             return manifestPath;
         }
