@@ -11,7 +11,7 @@
     <ui:VisualElement name="OverviewContent">
         <ui:VisualElement name="table-footer-container"/>
         <ui:MultiColumnListView name="OverviewListView" selection-type="Single" show-border="true" sorting-enabled="true" fixed-item-height="60" allow-remove="false" virtualization-method="FixedHeight" horizontal-scrolling="false" class="overview-list-view">
-            <ui:Columns stretch-mode="GrowAndFill">
+            <ui:Columns stretch-mode="GrowAndFill" reorderable="false" resizable="false">
                 <ui:Column name="date" title="Datum" sortable="true" stretchable="true" width="auto"/>
                 <ui:Column name="time" title="Time" sortable="false" stretchable="true" width="auto"/>
                 <ui:Column name="patient" title="Patient" sortable="true" stretchable="true" width="auto"/>

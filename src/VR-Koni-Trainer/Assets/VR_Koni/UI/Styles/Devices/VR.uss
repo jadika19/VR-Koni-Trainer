@@ -16,6 +16,10 @@
     --font-size-l:   35px;
     --font-size-xl:  48px;
     --font-size-2xl: 56px;
+    
+    --nav-icon-size: 40px;
+    --close-button-size: 88px;
+    
 
     /* ── Spacing scale (+33 %) ───────────────────────────────────
        Keeps padding proportional to the larger text 
@@ -48,8 +52,7 @@
 
 /* Button icons: scale with sidebar button */
 .button-icon-sidebar {
-    width: 40px;
-    height: 40px;
+    align-self: center;
 }
 
 /* ── Bottom action bar (Enter VR / Logout / Quit) ────────────────
@@ -127,4 +130,9 @@
 
 #BottomActionBar {
     padding: var(--space-none);
+}
+
+#StatisticsDetailTimestampLabel {
+    top: -79px;
+    left: 240px;
 }
