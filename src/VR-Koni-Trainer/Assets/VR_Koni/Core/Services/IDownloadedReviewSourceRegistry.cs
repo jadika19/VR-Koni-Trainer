@@ -8,7 +8,7 @@ namespace VR_Koni.Core.Services
     public interface IDownloadedReviewSourceRegistry
     {
         /// <summary>
-        /// Scans the downloaded review-packages root and registers every valid package folder as a
+        /// Scans the ReviewSources root and registers every valid package folder as a
         /// Downloaded review source. Invalid or incomplete folders are skipped.
         /// </summary>
         void RescanAndRegisterAll();

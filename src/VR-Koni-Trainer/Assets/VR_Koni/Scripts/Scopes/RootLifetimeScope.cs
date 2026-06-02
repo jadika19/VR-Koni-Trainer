@@ -54,7 +54,7 @@ namespace VR_Koni
             builder.Register<IReviewPackageManifestSerializer, ReviewPackageManifestSerializer>(Lifetime.Singleton);
             builder.Register<IReviewPackageValidator, SqliteReviewPackageValidator>(Lifetime.Singleton);
             builder.Register<IDownloadedReviewSourceRegistry, DownloadedReviewSourceRegistry>(Lifetime.Singleton)
-                   .WithParameter("reviewPackagesRoot", AppPaths.ReviewPackagesRoot);
+                   .WithParameter("reviewSourcesRoot", AppPaths.ReviewSourcesRoot);
             builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);

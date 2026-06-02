@@ -26,7 +26,7 @@ namespace VR_Koni.Core
         /// </summary>
         public static string Build(string deviceId, DateTime uploadedAt)
         {
-            string sanitizedDeviceId = Sanitize(deviceId);
+            string sanitizedDeviceId = SanitizeDeviceId(deviceId);
             string timestamp = uploadedAt.ToUniversalTime().ToString(TIMESTAMP_FORMAT, CultureInfo.InvariantCulture);
             return $"{sanitizedDeviceId}_{timestamp}{EXTENSION}";
         }
@@ -70,7 +70,11 @@ namespace VR_Koni.Core
             return true;
         }
 
-        private static string Sanitize(string deviceId)
+        /// <summary>
+        /// Returns a file-system-safe device id (only [A-Za-z0-9-], other characters replaced with
+        /// '-'). Shared by the upload file-name convention and the downloaded review-source folder name.
+        /// </summary>
+        public static string SanitizeDeviceId(string deviceId)
         {
             if (string.IsNullOrEmpty(deviceId))
                 return "unknown-device";

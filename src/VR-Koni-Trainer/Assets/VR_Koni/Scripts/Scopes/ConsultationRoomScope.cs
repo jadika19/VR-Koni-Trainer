@@ -67,7 +67,7 @@ namespace VR_Koni.Scopes
             // Import feature
             builder.Register<PackageExtractor>(Lifetime.Transient);
             builder.Register<IImportOrchestrator, ReviewPackageImportOrchestrator>(Lifetime.Transient)
-                   .WithParameter("reviewPackagesRoot", AppPaths.ReviewPackagesRoot);
+                   .WithParameter("reviewSourcesRoot", AppPaths.ReviewSourcesRoot);
             builder.Register<NextcloudPublicShareDownloadProvider>(Lifetime.Transient);
             builder.Register<INextcloudReviewImportService, NextcloudReviewImportService>(Lifetime.Transient);
 

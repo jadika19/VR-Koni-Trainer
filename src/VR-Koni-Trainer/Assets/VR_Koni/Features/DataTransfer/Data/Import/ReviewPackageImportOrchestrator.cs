@@ -15,7 +15,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
     ///   1. Download the package archive (0–50%)
     ///   2. Extract into a staging directory (50–75%)
     ///   3. Read the manifest and validate the package (75–85%)
-    ///   4. Commit into the review-packages directory (85–100%)
+    ///   4. Commit into the ReviewSources directory (85–100%)
     ///
     /// Returns a ReviewDataSource describing the imported package. It does NOT register or
     /// activate the source; the caller decides when to do so.
@@ -24,25 +24,25 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
     /// - PackageExtractor for step 2
     /// - IReviewPackageManifestSerializer to read manifest.json (tolerant of legacy packages)
     /// - IReviewPackageValidator for step 3
-    /// - reviewPackagesRoot for the committed-package destination root
+    /// - reviewSourcesRoot for the committed-package destination root
     /// </summary>
     public class ReviewPackageImportOrchestrator : IImportOrchestrator
     {
         private readonly PackageExtractor extractor;
         private readonly IReviewPackageManifestSerializer manifestSerializer;
         private readonly IReviewPackageValidator validator;
-        private readonly string reviewPackagesRoot;
+        private readonly string reviewSourcesRoot;
 
         protected ReviewPackageImportOrchestrator(
             PackageExtractor extractor,
             IReviewPackageManifestSerializer manifestSerializer,
             IReviewPackageValidator validator,
-            string reviewPackagesRoot)
+            string reviewSourcesRoot)
         {
             this.extractor = extractor;
             this.manifestSerializer = manifestSerializer;
             this.validator = validator;
-            this.reviewPackagesRoot = reviewPackagesRoot;
+            this.reviewSourcesRoot = reviewSourcesRoot;
         }
 
         /// <summary>
@@ -142,7 +142,10 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
                     ? manifest.PackageId
                     : Guid.NewGuid().ToString("N");
 
-                string finalDir = Path.Combine(reviewPackagesRoot, packageId);
+                // Folder name <DeviceId>_<packageId>: the device id keeps it human-readable while the
+                // package id (the "packageHash") keeps it unique and stable for re-download de-dup.
+                string deviceId = ReviewPackageFileName.SanitizeDeviceId(manifest?.DeviceId);
+                string finalDir = Path.Combine(reviewSourcesRoot, $"{deviceId}_{packageId}");
                 CommitDirectory(stagingDir, finalDir);
                 stagingDir = null;
 

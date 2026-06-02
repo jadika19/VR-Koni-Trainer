@@ -9,7 +9,7 @@ using VR_Koni.Features.DataTransfer.Data.Import;
 namespace VR_Koni.Infrastructure.Services
 {
     /// <summary>
-    /// Scans <see cref="AppPaths.ReviewPackagesRoot"/> on startup and re-registers every valid
+    /// Scans <see cref="AppPaths.ReviewSourcesRoot"/> on startup and re-registers every valid
     /// downloaded package as a read-only review source, so imports survive app restarts without
     /// re-downloading. Uses the same validator and source factory as the import pipeline.
     /// </summary>
@@ -18,27 +18,27 @@ namespace VR_Koni.Infrastructure.Services
         private readonly IReviewDataSourceService reviewDataSourceService;
         private readonly IReviewPackageManifestSerializer manifestSerializer;
         private readonly IReviewPackageValidator validator;
-        private readonly string reviewPackagesRoot;
+        private readonly string reviewSourcesRoot;
 
         public DownloadedReviewSourceRegistry(
             IReviewDataSourceService reviewDataSourceService,
             IReviewPackageManifestSerializer manifestSerializer,
             IReviewPackageValidator validator,
-            string reviewPackagesRoot)
+            string reviewSourcesRoot)
         {
             this.reviewDataSourceService = reviewDataSourceService;
             this.manifestSerializer = manifestSerializer;
             this.validator = validator;
-            this.reviewPackagesRoot = reviewPackagesRoot;
+            this.reviewSourcesRoot = reviewSourcesRoot;
         }
 
         /// <inheritdoc/>
         public void RescanAndRegisterAll()
         {
-            if (string.IsNullOrEmpty(reviewPackagesRoot) || !Directory.Exists(reviewPackagesRoot))
+            if (string.IsNullOrEmpty(reviewSourcesRoot) || !Directory.Exists(reviewSourcesRoot))
                 return;
 
-            foreach (string packageDirectory in Directory.GetDirectories(reviewPackagesRoot))
+            foreach (string packageDirectory in Directory.GetDirectories(reviewSourcesRoot))
             {
                 try
                 {
