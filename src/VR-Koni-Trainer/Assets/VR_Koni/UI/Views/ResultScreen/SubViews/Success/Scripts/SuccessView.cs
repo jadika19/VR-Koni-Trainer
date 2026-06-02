@@ -78,15 +78,15 @@ public class SuccessView : IUIView
         switch (feedbackCategory)
         {
             case LLETZScoreFeedbackCategory.Perfect:
-                return "LLETZFeedback.Perfect";
+                return "LLETZFeedback.Result.Perfect";
             case LLETZScoreFeedbackCategory.VeryGood:
-                return "LLETZFeedback.VeryGood";
+                return "LLETZFeedback.Result.VeryGood";
             case LLETZScoreFeedbackCategory.Acceptable:
-                return "LLETZFeedback.Acceptable";
+                return "LLETZFeedback.Result.Acceptable";
             case LLETZScoreFeedbackCategory.NotAcceptable:
-                return "LLETZFeedback.NotAcceptable";
+                return "LLETZFeedback.Result.NotAcceptable";
             default:
-                return "LLETZFeedback.NotAcceptable";
+                return "LLETZFeedback.Result.NotAcceptable";
         }
     }
 }
