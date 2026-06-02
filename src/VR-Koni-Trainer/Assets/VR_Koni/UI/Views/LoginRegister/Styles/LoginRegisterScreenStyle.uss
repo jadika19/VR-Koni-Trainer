@@ -1,6 +1,6 @@
 .screen{
     justify-content: center; 
-    background-color: rgb(0, 0, 0);
+    background-color: var(--platform-bg);
 }
 
 .ui {
@@ -18,7 +18,7 @@
     align-self: center;
     width: 900px;
     height: 900px;
-    background-color: rgb(0, 0, 0);
+    background-color: var(--neutral-900-rgb);
 }
 
 .side-panel {
@@ -36,42 +36,6 @@
     flex-direction: column;
     overflow: visible;
     font-size: var(--font-size-m);
-}
-
-.dsgvo-container {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    min-height: 60px;
-}
-
-.dsgvo-label {
-    white-space: normal;
-    flex: 1;
-}
-
-.dsgvo-toggle {
-    width: 24px;
-    height: 24px;
-    border-radius: var(--radius-s);
-    border-width: var(--border-width-l);
-    border-bottom-color: transparent;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
-.dsgvo-toggle:checked {
-    border-color: var(--color-button-bg-selected);
-}
-
-.dsgvo-toggle:hover {
-    border-color: var(--color-button-primary-bg-hover);
-}
-
-.dsgvo-toggle-error-state {
-    border-color: var(--color-danger);
 }
 
 .icon {
@@ -100,35 +64,6 @@
     color: var(--color-danger);
 }
 
-.privacy-policy-scrollview {
-    margin-top: var(--space-s);
-    height: 530px;
-    flex-shrink: 0;
-    flex-grow: 0;
-    border-width: var(--border-width-s);
-    border-color: var(--color-border);
-    border-radius: var(--radius-m);
-    padding: var(--space-s);
-}
-
-.privacy-policy-text {
-    white-space: normal;
-    overflow: visible;
-}
-
-.button-hint {
-    align-self: center;
-    color: var(--color-text-secondary);
-    padding-left: var(--space-2xs);
-}
-
-#GoBackToRegisterScreenLabel {
-    color: var(--color-accent);
-    height: 25px;
-    width: 74px;
-    font-size: var(--font-size-m);
-}
-
 #ShowPrivacyPolicyLabel {
     color: var(--color-accent);
     margin-bottom: var(--space-m);
@@ -137,8 +72,6 @@
 .ui {
     flex-direction: column;
 }
-
-
 
 .quit-button {
     background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/icon_close.png?fileID=21300000&guid=40894c112e294d36a297108fcffe6bd8&type=3#icon_close");
@@ -170,7 +103,8 @@
 }
 
 #HeaderContainerUp {
-    width: 600px;
+    /*width: 600px;*/
+    width: 75%;
     height: 150px;
 }
 
@@ -220,17 +154,23 @@
 #VRKoniLogo {
     background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/logo_konitrainer.svg?fileID=7388822144124034973&guid=f85ea465a9d493c4f8ac587b3e39f6ee&type=3#logo_konitrainer");
     -unity-background-scale-mode: scale-to-fit;
-    width: 50%;
+    width: 75%;
 }
 
 #MainPanelContent {
     padding-left: 25%;
     padding-right: 25%;
-    height: 314px;
-    width: 859px;
+    width: 100%;
+    height: 70%;
+}
+#LoginView {
+    display: flex;
 }
 
-#LoginView {
+#RegisterView,
+#DsgvoView
+{
+    display: none;
 }
 
 .main-content-text-field {
@@ -241,4 +181,52 @@
 #LoginButton {
     margin-bottom: var(--space-xl);
     margin-top: var(--space-m);
+}
+
+#HeaderContainerRight {
+    background-image: none;
+}
+
+.dsgvo-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 60px;
+}
+
+.dsgvo-label {
+    white-space: normal;
+    flex: 1;
+}
+
+.dsgvo-toggle {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    border-radius: var(--radius-s);
+    border-width: var(--border-width-l);
+    border-bottom-color: transparent;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.dsgvo-toggle:checked {
+    border-color: var(--color-button-bg-selected);
+}
+
+.dsgvo-toggle:hover {
+    border-color: var(--color-button-primary-bg-hover);
+}
+
+.dsgvo-toggle-error-state {
+    border-color: var(--color-danger);
+}
+
+.button-hint {
+    align-self: flex-start;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    white-space: normal;
+    padding-left: var(--space-2xs);
 }

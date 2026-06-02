@@ -6,10 +6,10 @@
     <ui:VisualElement name="Screen" class="screen">
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="MainPanel" class="panel-background login__panel-background">
-                <ui:VisualElement name="HeaderContainerRight" style="background-image: none;"/>
+                <ui:VisualElement name="HeaderContainerRight" />
                 <ui:Button name="QuitButton" text="" class="quit-button"/>
                 <ui:VisualElement name="MainPanelHeader" class="grid-container">
-                    <ui:VisualElement name="HeaderContainerUp" class="grid" style="width: 75%;">
+                    <ui:VisualElement name="HeaderContainerUp" class="grid">
                         <ui:VisualElement class="col col-6">
                             <ui:Image name="HeaderImages1"/>
                         </ui:VisualElement>
@@ -19,15 +19,15 @@
                     </ui:VisualElement>
                     <ui:VisualElement name="HeaderContainerDown" class="grid">
                         <ui:VisualElement name="ProgramTitle" class="col col-12">
-                            <ui:Image name="VRKoniLogo" style="width: 75%;"/>
+                            <ui:Image name="VRKoniLogo"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="MainPanelContent" style="width: 100%; height: 70%;">
-                    <ui:Instance template="LoginView" name="LoginView" class="subview" style="display: flex;"/>
-                    <ui:Instance template="RegisterView" name="RegisterView" class="subview" style="display: none;"/>
-                    <ui:Instance template="DsgvoView" name="DsgvoView" class="subview" style="display: none;"/>
-                </ui:VisualElement>
+                <ui:ScrollView name="MainPanelContent">
+                    <ui:Instance template="LoginView" name="LoginView" class="subview"/>
+                    <ui:Instance template="RegisterView" name="RegisterView" class="subview"/>
+                    <ui:Instance template="DsgvoView" name="DsgvoView" class="subview"/>
+                </ui:ScrollView>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

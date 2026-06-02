@@ -4,6 +4,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
+using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
 using VR_Koni.GUI;
@@ -30,6 +31,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private readonly MainMenuStatisticsTrendSubView trendSubView = new();
 
         private Label statisticsDetailTimestampLabel;
+        private Label statisticsReviewSourceBadge;
 
         private VisualElement statisticsContentRoot;
         private VisualElement statisticsEmptyState;
@@ -46,13 +48,28 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 surgeryDetailsSubView.SetupVisualElements(detailsRoot, patientRepository);
             }
-                
+
+        }
+
+        public void SetReviewServices(
+            IReviewPatientSettingsRepository reviewPatientSettings,
+            IReviewAssetPathResolver assetPathResolver)
+        {
+            surgeryDetailsSubView.SetReviewServices(reviewPatientSettings, assetPathResolver);
+        }
+
+        public void SetReviewSourceInfo(string displayName, bool isReadOnly)
+        {
+            if (statisticsReviewSourceBadge == null) return;
+            statisticsReviewSourceBadge.text = displayName;
+            statisticsReviewSourceBadge.EnableInClassList("review-source-badge--readonly", isReadOnly);
         }
 
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
             statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
+            statisticsReviewSourceBadge = rootElement.Q<Label>("StatisticsReviewSourceBadge");
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
             statisticsTabView = rootElement.Q<TabView>();

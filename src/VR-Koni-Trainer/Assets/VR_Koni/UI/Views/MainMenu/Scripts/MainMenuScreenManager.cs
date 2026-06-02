@@ -80,6 +80,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private IPlatformService platformService;
         private IPatientRepository patientRepository;
         private IPatientSelectionService patientSelectionService;
+        private IReviewPatientSettingsRepository reviewPatientSettings;
+        private IReviewAssetPathResolver reviewAssetPathResolver;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
 
@@ -97,7 +99,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IOnboardingFlowService onboardingFlowService,
             ApplicationManager applicationManager,
             IPlatformService platformService,
-            IPatientSelectionService patientSelectionService)
+            IPatientSelectionService patientSelectionService,
+            IReviewPatientSettingsRepository reviewPatientSettings,
+            IReviewAssetPathResolver reviewAssetPathResolver)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -107,6 +111,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.patientRepository = patientRepository;
             this.platformService = platformService;
             this.patientSelectionService = patientSelectionService;
+            this.reviewPatientSettings = reviewPatientSettings;
+            this.reviewAssetPathResolver = reviewAssetPathResolver;
             session = sessionService;
             adminView = new MainMenuAdminView(
                 exportPresenter,
@@ -179,7 +185,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly LocalizedString popupCloseButtonPatientInfoLocalized = new()
         {
             TableReference = ProjectConstants.StringTableCommon,
-            TableEntryReference = "Ok"
+            TableEntryReference = "Close"
         };
 
 #endregion
@@ -239,6 +245,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
             statisticsView.SetPatientRepository(patientRepository);
+            statisticsView.SetReviewServices(reviewPatientSettings, reviewAssetPathResolver);
             guideView.SetupVisualElements(rootElement.Q("MainMenuGuideView"));
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));

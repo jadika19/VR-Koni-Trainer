@@ -1,6 +1,6 @@
 .chart {
     --chart-color: var(--color-black-rgb);
-    --marker-font-size-int: 12;
+    --marker-font-size-int: 16;
     min-width: 400px;
     min-height: 300px;
     flex-direction: column;

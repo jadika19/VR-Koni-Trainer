@@ -1,5 +1,6 @@
 :root {
     --unity-focus-ring-color: transparent;
+    --platform-bg: rgb(0,0,0);
 }
 
 .screen {
