@@ -17,8 +17,6 @@
 .description-title,
 .description-text {
     white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
     min-width: 0;
     max-width: 100%;
 }
@@ -32,7 +30,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    text-align: center;
     font-size: var(--font-size-l);
 }
 
@@ -220,6 +217,9 @@
     max-width: 320px;
 }
 
+.info-button,
+.TrendDepthButton > .label,
+.TrendDeviationInfo > .label,
 .DetailsInfoHover > .label {
     font-size: var(--nav-icon-size);
     -unity-text-align: middle-center;

@@ -142,7 +142,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
                 Vector2 start = MapDataPointToCanvasPoint(new Vector2(x, 0));
                 Vector2 end = new(start.x, start.y + MARKER_LENGTH);
                 DrawLine(context, start, end, ChartColor, true);
-                context.DrawText(x.ToString(), end, markerFontSize, ChartColor);
+                DrawXAxisMarkerLabel(context, x, end);
             }
 
             // Draw the negative x-axis markers
@@ -151,7 +151,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
                 Vector2 start = MapDataPointToCanvasPoint(new Vector2(x, 0));
                 Vector2 end = new(start.x, start.y + MARKER_LENGTH);
                 DrawLine(context, start, end, ChartColor, true);
-                context.DrawText(x.ToString(), end, markerFontSize, ChartColor);
+                DrawXAxisMarkerLabel(context, x, end);
             }
 
             // Draw the positive y-axis markers
@@ -182,6 +182,14 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
             context.DrawText(YAxisLabel,
                              MapDataPointToCanvasPoint(new Vector2(0, chartGeometry.RangeY.Max)) +
                              new Vector2(PADDING_LABEL_AXIS, 0), markerFontSize, ChartColor);
+        }
+
+        private void DrawXAxisMarkerLabel(MeshGenerationContext context, int value, Vector2 tickEnd)
+        {
+            string label = value.ToString();
+            float estimatedTextWidth = label.Length * markerFontSize / 2.0f;
+            context.DrawText(label, tickEnd - new Vector2(estimatedTextWidth / 2.0f + X_AXIS_LABEL_OFFSET, 0),
+                             markerFontSize, ChartColor);
         }
 
         /// <summary>
@@ -484,6 +492,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Charts
         private const int MIN_SPACING = 30; // minimum spacing between markers
         private const float LINE_WIDTH = 2.0f; // width of the axis lines
         private const int PADDING_LABEL_AXIS = 5; // padding for the axis label
+        private const int X_AXIS_LABEL_OFFSET = 2; // visual correction for text baseline positioning
 
 #endregion
     }
