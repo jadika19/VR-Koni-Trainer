@@ -28923,7 +28923,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   snapToTransform: {fileID: 1778993330}
   snapToInitialPosition: 1
-  snapTime: 0.5
+  snapTime: 2
   speed: 2
   applyTranslation: 1
   applyRotation: 1
