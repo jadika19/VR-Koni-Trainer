@@ -69,7 +69,7 @@ namespace VR_Koni.Scopes
             mainMenuScreenManager.VisualTreeReady += OnMainMenuVisualTreeReady;
 
             // Apply system locale if no user is logged in
-            if (session.CurrentUser == null)
+            if (session.CurrentUser == null && !LocalizationUtility.TryApplySavedLocale())
                 LocalizationUtility.ApplySystemLocale();
 
             bool showLogin = navigationService.ConsumePendingLogin() || session.CurrentUser == null;
@@ -127,7 +127,9 @@ namespace VR_Koni.Scopes
         {
             desiredScreenMode = ScreenMode.Login;
             initializedPatientSelectionForUser = null;
-            LocalizationUtility.ApplySystemLocale();
+            
+            if (!LocalizationUtility.TryApplySavedLocale())
+                LocalizationUtility.ApplySystemLocale();
 
             ApplyDesiredScreenMode();
 
@@ -222,6 +224,7 @@ namespace VR_Koni.Scopes
             if (string.IsNullOrWhiteSpace(languageCode))
                 return;
 
+            LocalizationUtility.SaveSelectedLocaleCode(languageCode);
             LocalizationUtility.ApplyLocaleCode(languageCode);
         }
     }

@@ -9,6 +9,8 @@ namespace VR_Koni.Localization
 {
     public static class LocalizationUtility
     {
+        private const string SelectedLocaleCodeKey = "SelectedLocaleCode";
+        
         public static Locale GetSystemLocale()
         {
             ILocalesProvider locales = LocalizationSettings.AvailableLocales;
@@ -71,6 +73,31 @@ namespace VR_Koni.Localization
             }
 
             ApplyLocale(locale);
+        }
+        
+        public static void SaveSelectedLocaleCode(string code)
+        {
+            if (string.IsNullOrWhiteSpace(code))
+                return;
+
+            PlayerPrefs.SetString(SelectedLocaleCodeKey, code);
+            PlayerPrefs.Save();
+        }
+
+        public static string GetSavedLocaleCode()
+        {
+            return PlayerPrefs.GetString(SelectedLocaleCodeKey, string.Empty);
+        }
+
+        public static bool TryApplySavedLocale()
+        {
+            string code = GetSavedLocaleCode();
+
+            if (string.IsNullOrWhiteSpace(code))
+                return false;
+
+            ApplyLocaleCode(code);
+            return true;
         }
 
         public static void ApplySystemLocale()
