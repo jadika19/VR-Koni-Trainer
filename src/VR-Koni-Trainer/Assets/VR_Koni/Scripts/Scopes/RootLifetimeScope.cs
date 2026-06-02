@@ -51,6 +51,8 @@ namespace VR_Koni
             builder.Register<IReviewDataSourceService, ReviewDataSourceService>(Lifetime.Singleton);
             builder.Register<IReviewDatabaseConnectionProvider, ReviewDatabaseConnectionProvider>(Lifetime.Singleton);
             builder.Register<IReviewAssetPathResolver, ReviewAssetPathResolver>(Lifetime.Singleton);
+            builder.Register<IReviewPackageManifestSerializer, ReviewPackageManifestSerializer>(Lifetime.Singleton);
+            builder.Register<IReviewPackageValidator, SqliteReviewPackageValidator>(Lifetime.Singleton);
             builder.Register<IPlatformService, PlatformService>(Lifetime.Singleton);
 #if UNITY_EDITOR
             builder.Register<DebugUserService>(Lifetime.Singleton);
