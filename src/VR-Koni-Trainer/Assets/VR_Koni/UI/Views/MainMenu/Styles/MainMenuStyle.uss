@@ -77,6 +77,10 @@
     margin-bottom: var(--space-s);
 }
 
+.subview {
+    display: none;
+}
+
 #HomeButtonIcon {
     background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_home.png?fileID=21300000&guid=5f904cbb22997304abcc138a557c2d24&type=3#icon_home");
 }
@@ -106,5 +110,6 @@
 }
 
 #UserButtonIcon {
+    margin-top: var(--space-m);
     background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_person.png?fileID=21300000&guid=0f90ce238502f4243bff99397ecf6f96&type=3#icon_person");
 }
