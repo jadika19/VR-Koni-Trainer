@@ -15,6 +15,7 @@ namespace VR_Koni.Core.Services
         bool CanRunOperation { get; }
         bool CanReviewOperations { get; }
         bool CanUploadReviewSources { get; }
+        bool CanDownloadReviewSources { get; }
 
         bool UsesScreenSpaceConsultationUi { get; }
         bool UsesWorldSpaceConsultationUi { get; }
