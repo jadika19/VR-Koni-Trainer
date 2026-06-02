@@ -30,8 +30,14 @@
     /*--- World Panel Size ---*/
     --world-panel-width: 1920px;
     --world-panel-height: 1080px;
+    --login-panel-width: 900px;
+    --login-panel-height: 900px;
 
     --icon-top-absolute: 55%;
     --icon-left-absolute: 90%;
+    
+    /*--- Positions ---*/
+    --absolute-position-top: -59px;
+    --absolute-position-left: 250px;
 }
 

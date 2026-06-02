@@ -20,86 +20,54 @@
     --nav-icon-size: 40px;
     --close-button-size: 88px;
     
-
-    /* ── Spacing scale (+33 %) ───────────────────────────────────
-       Keeps padding proportional to the larger text 
-    --space-2xs:  6px;
-    --space-xs:  10px;
-    --space-s:   16px;
-    --space-m:   20px;
-    --space-l:   30px;
-    --space-xl:  40px;
-    --space-2xl: 52px;
-    --space-3xl: 64px;
-    */
-     
+    --absolute-position-top: -69px;
+    --absolute-position-left: 350px;
+    
+    --login-panel-width: 1100px;
+    --login-panel-height: 1000px;
 }
 
-/* ── Buttons ─────────────────────────────────────────────────────
-   Base .button uses var(--font-size-m) and var(--space-s/m) padding,
-   so font + padding already scale from :root. Add min-height to
-   guarantee the 88 px ray-cast target even if text is short. */
 .button {
     min-height: 88px;
 }
 
-/* ── Sidebar navigation buttons ──────────────────────────────────
-   MainMenuStyle.uss sets height: 60px explicitly → override needed */
 .button-sidebar {
     height: 80px;
     min-height: 80px;
 }
 
-/* Button icons: scale with sidebar button */
 .button-icon-sidebar {
     align-self: center;
 }
 
-/* ── Bottom action bar (Enter VR / Logout / Quit) ────────────────
-   Fixed at 100px in MainMenuStyle.uss → needs room for 88px buttons */
 #BottomActionBar {
     height: 128px;
     min-height: 128px;
 }
 
-/* ── Input fields ────────────────────────────────────────────────
-   Unity default input height is too short; font already scales from
-   :root but the inner input container needs an explicit min-height */
 .unity-base-text-field__input {
     min-height: 72px;
     padding: 16px 20px;
 }
 
-/* ── Toggles ─────────────────────────────────────────────────────
-   Toggle.uss sets padding: 16px on __input and padding: 13px on
-   __checkmark. Scale both for a comfortable 64 px overall target. */
 .unity-toggle__input {
     padding: 20px;
 }
 .unity-toggle__checkmark {
     padding: 16px;
 }
-/* Toggle label already scales from --font-size-s */
 
-/* ── DSGVO checkbox (LoginRegisterScreenStyle.uss: 24×24 px) ─────
-   24 px is far too small for controller ray-cast; increase to 44×44 */
 .dsgvo-toggle {
     width: 44px;
     height: 44px;
 }
 
-/* ── Password eye-icon (LoginRegisterScreenStyle.uss: 30×30 px) ──
-   Absolute-positioned; adjust size and vertical position to match
-   taller input field (field top ≈ 0, input min-height 72px → centre ~36px) */
 .icon {
     width: 44px;
     height: 44px;
-    top: 14px;   /* re-centre in 72px input: (72-44)/2 = 14 */
+    top: 14px;
 }
 
-/* ── Login panel ─────────────────────────────────────────────────
-   Fixed 900×900 px in LoginRegisterScreenStyle.uss. With larger fonts
-   the content overflows; switch to auto-height with generous min. */
 .login__panel-background {
     width: 1100px;
     height: auto;
@@ -132,7 +100,6 @@
     padding: var(--space-none);
 }
 
-#StatisticsDetailTimestampLabel {
-    top: -79px;
-    left: 240px;
+.login_register__bottomcontainer {
+    flex-direction: column;
 }
