@@ -12,6 +12,49 @@
 
 ---
 
+## 2026-06-03 - Milestone: Tablet & Quest Support ends / Self-Learning Mode & Multiple Loops starts
+
+- 10:15 Arrival (5m)
+
+- 10:20 Sprint Review / Milestone Review: Tablet & Quest Support (60m)
+    - Review issues in the milestone
+    - Burndown chart
+    - Story Points / weight
+    - Demo on the running system
+        - Tablet / Android support
+        - Quest support
+        - Relevant UI / UX improvements
+        - Upload / export workflow
+    - Follow-up
+
+- 11:20 Device- / UX-Test on main branch (40m)
+    - Quest
+    - Tablet / Android
+    - Valve + PC
+    - Windows / PC
+
+- 12:00 Break (10m)
+
+- 12:10 Retro: Tablet & Quest Support (50m)
+    - What worked well?
+    - What did not work well?
+    - What should we improve for the next milestone?
+    - Did we identify blockers early enough?
+    - How well did MR review and testing work?
+    - Did everyone have enough meaningful work?
+    - How can BA students be better involved?
+    - How can we improve pairing and collaboration?
+    - Are team members testing their own changes before MRs?
+
+- 13:00 Free work and discussions [2D/VR] (20m)
+    - Pair programming
+    - Review
+    - Bug fixing
+
+- 13:20 Outro (10m)
+
+---
+
 ## 2026-05-27 - Tablet & Quest Support
 
 - 10:15 Arrival (5m)
