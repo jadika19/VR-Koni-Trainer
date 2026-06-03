@@ -63,8 +63,11 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
         /// </summary>
         /// <param name="progress">Progress callback (0.0 to 1.0)</param>
         /// <param name="ct">cancel token</param>
+        /// <param name="fileName">Desired zip file name (incl. extension). Falls back to a timestamped
+        /// name when null/empty.</param>
         /// <returns>Path to the created zip file</returns>
-        public async Task<string> CreateZipAsync(IProgress<float> progress = null, CancellationToken ct = default)
+        public async Task<string> CreateZipAsync(
+            IProgress<float> progress = null, CancellationToken ct = default, string fileName = null)
         {
             if (filesToUpload.Count == 0 && foldersToUpload.Count == 0)
                 throw new InvalidOperationException("No files or folders to upload. Add files or folders first.");
@@ -73,9 +76,11 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
             if (!Directory.Exists(tempDirectory))
                 Directory.CreateDirectory(tempDirectory);
 
-            // Create unique zip file name
-            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-            string zipPath = Path.Combine(tempDirectory, $"upload_{timestamp}.zip");
+            string fallbackTimestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string zipFileName = string.IsNullOrEmpty(fileName)
+                ? $"upload_{fallbackTimestamp}.zip"
+                : fileName;
+            string zipPath = Path.Combine(tempDirectory, zipFileName);
 
             // Delete if already exists
             if (File.Exists(zipPath))
@@ -251,7 +256,9 @@ namespace VR_Koni.Features.DataTransfer.Data.Upload
             try
             {
                 if (!Directory.Exists(tempDirectory)) return;
-                string[] files = Directory.GetFiles(tempDirectory, "upload_*.zip");
+                // The Uploads folder is dedicated to created upload archives, so every zip here is
+                // a temporary artifact regardless of its (convention-based) file name.
+                string[] files = Directory.GetFiles(tempDirectory, "*.zip");
                 foreach (string file in files)
                 {
                     try
