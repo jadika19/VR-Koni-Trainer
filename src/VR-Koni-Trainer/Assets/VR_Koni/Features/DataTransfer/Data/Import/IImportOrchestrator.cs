@@ -6,7 +6,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
 {
     /// <summary>
     /// Orchestrates the review-package import pipeline:
-    /// download → extract → validate → commit into the review-packages directory.
+    /// download → extract → validate → commit into the ReviewSources directory.
     ///
     /// Returns the resulting ReviewDataSource; it does NOT register or activate the source.
     /// </summary>
