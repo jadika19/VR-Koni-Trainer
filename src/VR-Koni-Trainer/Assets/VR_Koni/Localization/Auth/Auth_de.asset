@@ -92,6 +92,12 @@ MonoBehaviour:
     m_Localized: "\xD6ffne Datenschutzerkl\xE4rung."
     m_Metadata:
       m_Items: []
+  - m_Id: 30291900226662400
+    m_Localized: 'Nimm das Konisat in die Hand und untersuche es genau: Hat es die
+      typische Kegelform? Sind die R\xE4nder vollst\xE4ndig frei? Ist die Tiefe in
+      der Mitte am gr\xF6\xDFten - und nicht \xFCberall gleich?'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

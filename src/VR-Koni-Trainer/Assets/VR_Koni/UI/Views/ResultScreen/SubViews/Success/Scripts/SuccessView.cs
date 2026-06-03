@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
+using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.UI.Base;
 
 public class SuccessView : IUIView
@@ -13,17 +14,30 @@ public class SuccessView : IUIView
     private Label contactTimeLabel;
     private Label coneReminderLabel;
 
+    private LocalizedString coneReminderLocalized;
+
     private const string ReminderCountKeyPrefix = "ResultConeReminderCount";
     private const string ReminderDateKeyPrefix = "ResultConeReminderDate";
     private const int ReminderDailyLimit = 2;
 
     public void SetupVisualElements(VisualElement rootElement)
     {
+        InitializeLocalization();
+
         RootElement = rootElement;
         LLETZScoreLabel = rootElement.Q<Label>("LLETZScoreLabel");
         maximumDepthLabel = rootElement.Q<Label>("MaximumDepthLabel");
         contactTimeLabel = rootElement.Q<Label>("ContactTimeLabel");
         coneReminderLabel = rootElement.Q<Label>("ConeReminderLabel");
+    }
+
+    private void InitializeLocalization()
+    {
+        coneReminderLocalized = new LocalizedString
+        {
+            TableReference = ProjectConstants.StringTableOperation,
+            TableEntryReference = "Result.ConeReminder"
+        };
     }
 
     public void SubscribeToEvents()
@@ -72,23 +86,10 @@ public class SuccessView : IUIView
             return;
         }
 
-        coneReminderLabel.text = GetReminderText();
+        coneReminderLabel.text = coneReminderLocalized?.GetLocalizedString() ?? string.Empty;
         coneReminderLabel.SetIsVisible(true);
         PlayerPrefs.SetInt(countKey, shownCount + 1);
         PlayerPrefs.SetString(dateKey, today);
         PlayerPrefs.Save();
-    }
-
-    private static string GetReminderText()
-    {
-        //TODO: Use localization system instead of hardcoding English/German text. For now, just show German if the locale starts with "de", otherwise English.
-        string localeCode = LocalizationSettings.SelectedLocale?.Identifier.Code ?? "en";
-        // Keep it simple: use German when the locale starts with "de", otherwise English.
-        if (localeCode.StartsWith("de", StringComparison.OrdinalIgnoreCase))
-        {
-            return "Nimm das Konisat in die Hand und untersuche es genau: Hat es die typische Kegelform? Sind die R\u00e4nder vollst\u00e4ndig frei? Ist die Tiefe in der Mitte am gr\u00f6\u00dften \u2013 und nicht \u00fcberall gleich?";
-        }
-
-        return "Pick up the cone specimen and examine it carefully: Does it have the typical cone shape? Are all margins fully clear? Is the depth greatest at the center \u2014 not uniform throughout?";
     }
 }

@@ -90,6 +90,12 @@ MonoBehaviour:
     m_Localized: Open Privacy Policy.
     m_Metadata:
       m_Items: []
+  - m_Id: 30291900226662400
+    m_Localized: 'Pick up the cone specimen and examine it carefully: Does it have
+      the typical cone shape? Are all margins fully clear? Is the depth greatest
+      at the center - not uniform throughout?'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
