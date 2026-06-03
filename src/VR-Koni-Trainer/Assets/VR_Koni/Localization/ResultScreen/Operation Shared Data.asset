@@ -99,6 +99,10 @@ MonoBehaviour:
     m_Key: Failure.SpeculumContact.Description
     m_Metadata:
       m_Items: []
+  - m_Id: 306468162264580096
+    m_Key: Result.ConeReminder
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
