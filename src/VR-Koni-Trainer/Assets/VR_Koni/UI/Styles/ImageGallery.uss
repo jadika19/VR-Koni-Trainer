@@ -24,7 +24,7 @@
 }
 
 .fullscreen-gallery {
-    background-color: var(--overlay-strong);
+    background-color: var(--neutral-0-rgb);
 }
 
 .fullscreen-navigation-button {
