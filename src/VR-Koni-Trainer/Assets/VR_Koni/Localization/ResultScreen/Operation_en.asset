@@ -209,6 +209,26 @@ MonoBehaviour:
     m_Localized: The cutting wire was in contact with the speculum while turned on
     m_Metadata:
       m_Items: []
+  - m_Id: 306276573602750464
+    m_Localized: Outstanding precision! You achieved the absolute best score. Perfect
+      execution!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276575439855616
+    m_Localized: Great job! You are incredibly close to a perfect score. Excellent
+      control.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276576983359488
+    m_Localized: You are safely within the target range. With a bit more refinement,
+      you'll hit perfection!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276578543640576
+    m_Localized: This attempt missed the target range, but it's a valuable step to
+      perfect your technique. Try again!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

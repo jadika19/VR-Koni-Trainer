@@ -5,6 +5,7 @@ using VR_Koni;
 using VR_Koni.Audio;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
+using VR_Koni.Domain;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Operation;
 
@@ -91,9 +92,13 @@ public class ResultScreenManager : UIManager, IResultView
             OperationFlowContext.ResultScreenBackToMainMenu);
     }
 
-    public void ShowSuccess(int lletz, float maxDepth, float contactTime)
+    public void ShowSuccess(
+        int lletz,
+        float maxDepth,
+        float contactTime,
+        LLETZScoreFeedbackCategory feedbackCategory)
     {
-        successView.ShowResults(lletz, maxDepth, contactTime);
+        successView.ShowResults(lletz, maxDepth, contactTime, feedbackCategory);
     }
 
     public void ShowFailure(string description)

@@ -48,3 +48,11 @@
     -unity-text-align: middle-center;
     white-space: revert-layer;
 }
+
+.lletz-feedback {
+    align-self: center;
+    margin-top: var(--space-s);
+    max-width: 80%;
+    -unity-text-align: middle-center;
+    white-space: pre-wrap;
+}
