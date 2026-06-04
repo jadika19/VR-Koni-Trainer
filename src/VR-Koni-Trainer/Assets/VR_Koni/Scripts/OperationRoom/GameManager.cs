@@ -50,7 +50,6 @@ namespace VR_Koni
         }
 
         public GameState CurrentState { get; private set; } = GameState.OperationOngoing;
-        public Surgery FinalizedSurgery => finalizedSurgery;
 
         private void Start()
         {

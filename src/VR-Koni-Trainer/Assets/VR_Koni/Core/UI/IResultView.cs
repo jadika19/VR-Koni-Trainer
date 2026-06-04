@@ -10,6 +10,6 @@ namespace VR_Koni.Core.UI
             float contactTime,
             LLETZScoreFeedbackCategory feedbackCategory);
 
-        void ShowFailure(string description, LLETZScoreFeedbackCategory feedbackCategory);
+        void ShowFailure(string description);
     }
 }

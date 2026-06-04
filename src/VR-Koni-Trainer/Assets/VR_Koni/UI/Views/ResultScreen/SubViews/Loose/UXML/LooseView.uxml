@@ -13,6 +13,5 @@
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>
-        <ui:Label name="LLETZFeedbackLabel" class="lletz-feedback" />
     </ui:VisualElement>
 </ui:UXML>
