@@ -91,9 +91,9 @@ public class ResultScreenManager : UIManager, IResultView
             OperationFlowContext.ResultScreenBackToMainMenu);
     }
 
-    public void ShowSuccess(int lletz, float maxDepth, float contactTime, string username)
+    public void ShowSuccess(int lletz, float maxDepth, float contactTime, int successfulSurgeriesToday)
     {
-        successView.ShowResults(lletz, maxDepth, contactTime, username);
+        successView.ShowResults(lletz, maxDepth, contactTime, successfulSurgeriesToday);
     }
 
     public void ShowFailure(string description)

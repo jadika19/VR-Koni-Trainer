@@ -1,5 +1,4 @@
-using System;
-using UnityEngine;
+
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
@@ -16,8 +15,6 @@ public class SuccessView : IUIView
 
     private LocalizedString coneReminderLocalized;
 
-    private const string ReminderCountKeyPrefix = "ResultConeReminderCount";
-    private const string ReminderDateKeyPrefix = "ResultConeReminderDate";
     private const int ReminderDailyLimit = 2;
 
     public void SetupVisualElements(VisualElement rootElement)
@@ -50,37 +47,20 @@ public class SuccessView : IUIView
 
     public void ResetViewSelections() { }
 
-    public void ShowResults(int lletz, float maxDepth, float contactTime, string username)
+    public void ShowResults(int lletz, float maxDepth, float contactTime, int successfulSurgeriesToday)
     {
         LLETZScoreLabel.text = lletz.ToString();
         maximumDepthLabel.text = maxDepth.ToString("F1") + " mm";
         contactTimeLabel.text = contactTime.ToString("F2") + " s";
-        UpdateConeReminder(username);
+        UpdateConeReminder(successfulSurgeriesToday);
     }
 
-    private void UpdateConeReminder(string username)
+    private void UpdateConeReminder(int successfulSurgeriesToday)
     {
-        if (coneReminderLabel == null)
-            return;
+        if (coneReminderLabel == null) return;
 
-        string sanitizedUser = string.IsNullOrWhiteSpace(username) ? "unknown" : username.Trim();
-        string dateKey = $"{ReminderDateKeyPrefix}.{sanitizedUser}";
-        string countKey = $"{ReminderCountKeyPrefix}.{sanitizedUser}";
-        string today = DateTime.Now.ToString("yyyy-MM-dd");
-
-        string lastDate = PlayerPrefs.GetString(dateKey, string.Empty);
-        int shownCount = PlayerPrefs.GetInt(countKey, 0);
-
-        // Reset daily count on local date change.
-        if (!string.Equals(lastDate, today, StringComparison.Ordinal))
-        {
-            shownCount = 0;
-            PlayerPrefs.SetString(dateKey, today);
-            PlayerPrefs.SetInt(countKey, 0);
-        }
-
-        // Show at most twice per day per user.
-        if (shownCount >= ReminderDailyLimit)
+        // Show at most twice per day per user based on current day's successful surgeries.
+        if (successfulSurgeriesToday >= ReminderDailyLimit)
         {
             coneReminderLabel.SetIsVisible(false);
             return;
@@ -88,8 +68,5 @@ public class SuccessView : IUIView
 
         coneReminderLabel.text = coneReminderLocalized?.GetLocalizedString() ?? string.Empty;
         coneReminderLabel.SetIsVisible(true);
-        PlayerPrefs.SetInt(countKey, shownCount + 1);
-        PlayerPrefs.SetString(dateKey, today);
-        PlayerPrefs.Save();
     }
 }
