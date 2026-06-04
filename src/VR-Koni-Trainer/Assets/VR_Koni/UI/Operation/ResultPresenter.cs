@@ -44,7 +44,12 @@ namespace VR_Koni.UI.Operation
                                      ? FailureChecker.GetLoseCriteriaAsString(gameManager.loseCriteria[0])
                                      : string.Empty;
 
-            View.ShowFailure(description);
+            LLETZScoreFeedbackCategory feedbackCategory =
+                gameManager.FinalizedSurgery != null
+                    ? LLETZScoreFeedback.GetCategory(gameManager.FinalizedSurgery.LLETZ)
+                    : LLETZScoreFeedbackCategory.NotAcceptable;
+
+            View.ShowFailure(description, feedbackCategory);
         }
     }
 }

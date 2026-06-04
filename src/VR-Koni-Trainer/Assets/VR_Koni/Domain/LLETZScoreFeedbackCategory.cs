@@ -4,7 +4,7 @@ namespace VR_Koni.Domain
     {
         Perfect = 0,
         VeryGood = 1,
-        Acceptable = 2, // Acceptable between Score 2 and 3, 
+        Acceptable = 2, // Acceptable between Score 2 and 3
         NotAcceptable = 4 
     }
 

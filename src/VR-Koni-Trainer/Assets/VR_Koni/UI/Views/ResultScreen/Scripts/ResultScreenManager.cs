@@ -101,9 +101,9 @@ public class ResultScreenManager : UIManager, IResultView
         successView.ShowResults(lletz, maxDepth, contactTime, feedbackCategory);
     }
 
-    public void ShowFailure(string description)
+    public void ShowFailure(string description, LLETZScoreFeedbackCategory feedbackCategory)
     {
-        looseView.ShowMistake(description);
+        looseView.ShowMistake(description, feedbackCategory);
     }
 
     private void OnGameStateChanged(GameManager.GameState newState)
