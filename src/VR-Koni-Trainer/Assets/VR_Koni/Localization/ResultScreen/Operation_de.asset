@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 152483299328
-    m_Localized: Konisatpräparat
+    m_Localized: "Konisatpr\xE4parat"
     m_Metadata:
       m_Items: []
   - m_Id: 190286561280
@@ -187,7 +187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294577375615639552
-    m_Localized: "3D Ansicht des OP Pr\xE4parats"
+    m_Localized: 3D Ansicht
     m_Metadata:
       m_Items: []
   - m_Id: 294577507862044672

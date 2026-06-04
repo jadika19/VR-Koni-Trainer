@@ -95,6 +95,7 @@
     flex-basis: auto;
     align-self: center;
 
+    font-size: var(--font-size-s);
     width: auto;
     min-width: 160px;
     min-height: 48px;

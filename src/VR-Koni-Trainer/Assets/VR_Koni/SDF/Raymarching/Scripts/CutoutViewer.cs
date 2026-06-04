@@ -10,6 +10,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     public partial class CutoutViewer : VisualElement
     {
         private VisualElement buttonContainer;
+        private Button openViewerButton;
         private VisualElement fullscreenContainer;
         
         private Image fullscreenImageElement;
@@ -33,11 +34,17 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void OnAttach(AttachToPanelEvent evt)
         {
             if (!Application.isPlaying) return;
+
             AddVisualElements();
+            openViewerButtonLocalized.StringChanged -= UpdateOpenViewerButtonLabel;
+            openViewerButtonLocalized.StringChanged += UpdateOpenViewerButtonLabel;
+            openViewerButtonLocalized.RefreshString();
         }
         
         private void OnDetach(DetachFromPanelEvent evt)
         {
+            openViewerButtonLocalized.StringChanged -= UpdateOpenViewerButtonLabel;
+
             if (fullscreenContainer != null)
             {
                 fullscreenContainer.UnregisterCallback<KeyDownEvent>(OnFullscreenKeyDown);
@@ -59,15 +66,21 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 buttonContainer = new VisualElement();
                 buttonContainer.AddToClassList("cutout-button-container");
             
-                Button openViewerButton = new Button();
+                openViewerButton = new Button();
                 openViewerButton.AddToClassList("button");
                 openViewerButton.AddToClassList("title");
                 openViewerButton.AddToClassList("cutout-viewer-button");
-                openViewerButton.text = openViewerButtonLocalized.GetLocalizedString();
                 openViewerButton.clicked += () => { SetFullscreenImage(RenderTexture); };
                 buttonContainer.Add(openViewerButton);
                 Add(buttonContainer);
             }
+        }
+
+        private void UpdateOpenViewerButtonLabel(string localizedText)
+        {
+            if (openViewerButton == null) return;
+
+            openViewerButton.text = localizedText;
         }
 
         public void DisableButton()
