@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 152483299328
-    m_Localized: Konisatpräparat
+    m_Localized: "Konisatpr\xE4parat"
     m_Metadata:
       m_Items: []
   - m_Id: 190286561280
@@ -229,6 +229,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 294577937346191360
     m_Localized: Der aktive Schlingendraht hatte Kontakt mit dem Spekulum.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276573602750464
+    m_Localized: "Herausragende Pr\xE4zision! Sie haben das perfekte Ergebnis erzielt.
+      Perfekte Ausf\xFChrung!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276575439855616
+    m_Localized: "Gro\xDFartige Arbeit! Sie sind unglaublich nah dran am perfekten
+      Ergebnis. Absolute Spitzenkontrolle!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276576983359488
+    m_Localized: Guter Fortschritt! Sie liegen sicher im Zielbereich. Mit etwas mehr
+      Feinschliff erreichen Sie die Perfektion!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276578543640576
+    m_Localized: "Dieser Versuch lag noch au\xDFerhalb des Zielbereichs, aber jeder
+      Durchgang sch\xE4rft Ihre Technik. Versuchen Sie es noch einmal!"
     m_Metadata:
       m_Items: []
   references:
