@@ -231,11 +231,6 @@ MonoBehaviour:
     m_Localized: Der aktive Schlingendraht hatte Kontakt mit dem Spekulum.
     m_Metadata:
       m_Items: []
-  - m_Id: 306276573602750464
-    m_Localized: "Herausragende Pr\xE4zision! Sie haben das perfekte Ergebnis erzielt.
-      Perfekte Ausf\xFChrung!"
-    m_Metadata:
-      m_Items: []
   - m_Id: 306276575439855616
     m_Localized: "Gro\xDFartige Arbeit! Sie sind unglaublich nah dran am perfekten
       Ergebnis. Absolute Spitzenkontrolle!"
@@ -249,6 +244,17 @@ MonoBehaviour:
   - m_Id: 306276578543640576
     m_Localized: "Dieser Versuch lag noch au\xDFerhalb des Zielbereichs, aber jeder
       Durchgang sch\xE4rft Ihre Technik. Versuchen Sie es noch einmal!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276573602750464
+    m_Localized: "Herausragende P\xE4zision! Sie haben das perfekte Ergebnis erzielt.
+      Perfekte Ausf\xFChrung!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 307220497753763840
+    m_Localized: "Nimm das Konisat in die Hand und untersuche es genau: Hat es die
+      typische Kegelform? Sind die R\xE4nder vollst\xE4ndig frei? Ist die Tiefe in
+      der Mitte am gr\xF6\xDFten - und nicht \xFCberall gleich?"
     m_Metadata:
       m_Items: []
   references:
