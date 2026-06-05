@@ -60,7 +60,8 @@ public class SuccessView : IUIView
         if (coneReminderLabel == null) return;
 
         // Show at most twice per day per user based on current day's successful surgeries.
-        if (successfulSurgeriesToday >= ReminderDailyLimit)
+        // Because the surgery counter is requested after the operation, we have to compare if the value is above the limit, not if it is equal or above
+        if (successfulSurgeriesToday > ReminderDailyLimit)
         {
             coneReminderLabel.SetIsVisible(false);
             return;
