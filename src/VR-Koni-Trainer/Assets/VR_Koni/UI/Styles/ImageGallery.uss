@@ -15,13 +15,16 @@
 }
 
 .fullscreen-close-button{
+    position: absolute;
+    top: var(--space-l);
+    right: var(--space-l);
     background-image: url("../Common/Art/icon_close.png");
-    width: 56px;
-    height: 56px;
+    width: var(--space-4xl);
+    height: var(--space-4xl);
 }
 
 .fullscreen-gallery {
-    background-color: var(--overlay-strong);
+    background-color: var(--neutral-0-rgb);
 }
 
 .fullscreen-navigation-button {

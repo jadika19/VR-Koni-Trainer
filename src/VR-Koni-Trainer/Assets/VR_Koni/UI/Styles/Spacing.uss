@@ -12,7 +12,7 @@
     --space-xl:   32px; /* base x 8 */
     --space-2xl:  40px; /* base x 10 */
     --space-3xl:  48px; /* base x 12 */
-
+    --space-4xl:  56px; /* base x 14 */
 
     /* border radius scale */
     --radius-none: 0px;
