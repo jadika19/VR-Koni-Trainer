@@ -19,8 +19,8 @@
     top: var(--space-l);
     right: var(--space-l);
     background-image: url("../Common/Art/icon_close.png");
-    width: var(--space-3xl);
-    height: var(--space-3xl);
+    width: var(--space-4xl);
+    height: var(--space-4xl);
 }
 
 .fullscreen-gallery {
