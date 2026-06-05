@@ -99,7 +99,23 @@ MonoBehaviour:
     m_Key: Failure.SpeculumContact.Description
     m_Metadata:
       m_Items: []
-  - m_Id: 306468162264580096
+  - m_Id: 306276573602750464
+    m_Key: LLETZFeedback.Result.Perfect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276575439855616
+    m_Key: LLETZFeedback.Result.VeryGood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276576983359488
+    m_Key: LLETZFeedback.Result.Acceptable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306276578543640576
+    m_Key: LLETZFeedback.Result.NotAcceptable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 307220497753763840
     m_Key: Result.ConeReminder
     m_Metadata:
       m_Items: []

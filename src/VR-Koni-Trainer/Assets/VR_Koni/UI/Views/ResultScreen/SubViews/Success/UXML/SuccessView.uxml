@@ -31,5 +31,6 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label name="ConeReminderLabel" class="result-reminder" text="" />
+        <ui:Label name="LLETZFeedbackLabel" class="lletz-feedback" />
     </ui:VisualElement>
 </ui:UXML>
