@@ -19,7 +19,7 @@ public class ResultScreenManager : UIManager, IResultView
 
     private readonly LooseView looseView = new();
     private readonly SuccessView successView = new();
-    
+
     [Header("Audio")]
     [SerializeField] private AudioSource successAudio;
     [SerializeField] private AudioSource looseAudio;
@@ -39,7 +39,7 @@ public class ResultScreenManager : UIManager, IResultView
         this.gameManager = gameManager;
         this.operationFlowService = operationFlowService;
     }
-    
+
     public override void SetupVisualElements(VisualElement rootElement)
     {
         this.rootElement = rootElement;
@@ -92,13 +92,9 @@ public class ResultScreenManager : UIManager, IResultView
             OperationFlowContext.ResultScreenBackToMainMenu);
     }
 
-    public void ShowSuccess(
-        int lletz,
-        float maxDepth,
-        float contactTime,
-        LLETZScoreFeedbackCategory feedbackCategory)
+    public void ShowSuccess(int lletz, float maxDepth, float contactTime, LLETZScoreFeedbackCategory feedbackCategory, int successfulSurgeriesToday)
     {
-        successView.ShowResults(lletz, maxDepth, contactTime, feedbackCategory);
+        successView.ShowResults(lletz, maxDepth, contactTime, feedbackCategory, successfulSurgeriesToday);
     }
 
     public void ShowFailure(string description)
