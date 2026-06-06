@@ -30,3 +30,11 @@
     flex-grow: 1; 
     margin-top: var(--space-none);
 }
+
+.attribute-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--space-xl);
+    border-bottom-width: var(--border-width-s);
+    border-bottom-color: var(--color-border);
+}
