@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
 using VR_Koni.Features.DataTransfer.Shared;
@@ -14,7 +15,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
     ///   1. Download the package archive (0–50%)
     ///   2. Extract into a staging directory (50–75%)
     ///   3. Read the manifest and validate the package (75–85%)
-    ///   4. Commit into the review-packages directory (85–100%)
+    ///   4. Commit into the ReviewSources directory (85–100%)
     ///
     /// Returns a ReviewDataSource describing the imported package. It does NOT register or
     /// activate the source; the caller decides when to do so.
@@ -23,29 +24,25 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
     /// - PackageExtractor for step 2
     /// - IReviewPackageManifestSerializer to read manifest.json (tolerant of legacy packages)
     /// - IReviewPackageValidator for step 3
-    /// - reviewPackagesRoot for the committed-package destination root
+    /// - reviewSourcesRoot for the committed-package destination root
     /// </summary>
     public class ReviewPackageImportOrchestrator : IImportOrchestrator
     {
-        private const string DefaultDbFileName = "koni.sqlite";
-        private const string DefaultSurgeriesFolderName = "surgeries";
-        private const string ManifestFileName = "manifest.json";
-
         private readonly PackageExtractor extractor;
         private readonly IReviewPackageManifestSerializer manifestSerializer;
         private readonly IReviewPackageValidator validator;
-        private readonly string reviewPackagesRoot;
+        private readonly string reviewSourcesRoot;
 
         protected ReviewPackageImportOrchestrator(
             PackageExtractor extractor,
             IReviewPackageManifestSerializer manifestSerializer,
             IReviewPackageValidator validator,
-            string reviewPackagesRoot)
+            string reviewSourcesRoot)
         {
             this.extractor = extractor;
             this.manifestSerializer = manifestSerializer;
             this.validator = validator;
-            this.reviewPackagesRoot = reviewPackagesRoot;
+            this.reviewSourcesRoot = reviewSourcesRoot;
         }
 
         /// <summary>
@@ -119,14 +116,15 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
                 progress?.Report(new ImportProgress(ImportPhase.Validating, 75f, "PhaseValidating"));
 
                 bool hasManifest = manifestSerializer.TryRead(
-                    Path.Combine(stagingDir, ManifestFileName), out ReviewPackageManifest manifest);
+                    Path.Combine(stagingDir, ReviewPackageContract.MANIFEST_FILE_NAME),
+                    out ReviewPackageManifest manifest);
 
                 string dbFileName = hasManifest && !string.IsNullOrEmpty(manifest.DbFileName)
                     ? manifest.DbFileName
-                    : DefaultDbFileName;
+                    : ReviewPackageContract.DEFAULT_DB_FILE_NAME;
                 string surgeriesFolderName = hasManifest && !string.IsNullOrEmpty(manifest.SurgeriesFolderName)
                     ? manifest.SurgeriesFolderName
-                    : DefaultSurgeriesFolderName;
+                    : ReviewPackageContract.DEFAULT_SURGERIES_FOLDER_NAME;
 
                 ReviewPackageValidationResult validation =
                     validator.Validate(stagingDir, dbFileName, surgeriesFolderName);
@@ -144,12 +142,18 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
                     ? manifest.PackageId
                     : Guid.NewGuid().ToString("N");
 
-                string finalDir = Path.Combine(reviewPackagesRoot, packageId);
+                // Folder name <DeviceId>_<packageId>: the device id keeps it human-readable while the
+                // package id (the "packageHash") keeps it unique and stable for re-download de-dup.
+                string deviceId = ReviewPackageFileName.SanitizeDeviceId(manifest?.DeviceId);
+                string finalDir = Path.Combine(reviewSourcesRoot, $"{deviceId}_{packageId}");
                 CommitDirectory(stagingDir, finalDir);
                 stagingDir = null;
 
-                ReviewDataSource source = BuildReviewDataSource(
-                    finalDir, dbFileName, hasManifest ? manifest : null, package);
+                ReviewDataSource source = ReviewDataSourceFactory.CreateDownloaded(
+                    finalDir,
+                    hasManifest ? manifest : null,
+                    Path.GetFileNameWithoutExtension(package.FileName),
+                    package.LastModifiedUtc);
 
                 progress?.Report(new ImportProgress(ImportPhase.Success, 100f, "PhaseSuccess"));
                 return ImportResult.Ok(source);
@@ -169,27 +173,6 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
                 CleanupFile(tempZipPath);
                 CleanupDirectory(stagingDir);
             }
-        }
-
-        private static ReviewDataSource BuildReviewDataSource(
-            string finalDir,
-            string dbFileName,
-            ReviewPackageManifest manifest,
-            RemotePackageInfo package)
-        {
-            string name = manifest != null && !string.IsNullOrEmpty(manifest.DeviceName)
-                ? manifest.DeviceName
-                : Path.GetFileNameWithoutExtension(package.FileName);
-
-            return new ReviewDataSource
-            {
-                Name = name,
-                FilePath = Path.Combine(finalDir, dbFileName),
-                RootPath = finalDir,
-                SourceType = ReviewDataSourceType.Downloaded,
-                DeviceId = manifest?.DeviceId,
-                UploadedAt = manifest?.CreatedAtUtc ?? package.LastModifiedUtc
-            };
         }
 
         private static void CommitDirectory(string sourceDir, string destinationDir)
