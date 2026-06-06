@@ -131,7 +131,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                                                  reviewSettings.IdealCutDepthMin != 0 ? reviewSettings.IdealCutDepthMin : idealRange.x,
                                                  reviewSettings.IdealCutDepthMax != 0 ? reviewSettings.IdealCutDepthMax : idealRange.y);
             
-            detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
+            detailsDetailsLletzValueLabel.text = failureReason != "" ? "-" : surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
             detailsDetailsReferenceRangeValueLabel.text = "(" + refRange.x + " - " + refRange.y + ")";
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
