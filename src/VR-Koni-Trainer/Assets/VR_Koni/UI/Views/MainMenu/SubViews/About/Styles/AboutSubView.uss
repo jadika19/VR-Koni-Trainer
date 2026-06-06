@@ -19,7 +19,3 @@
 .about-path-action {
     align-items: flex-end;
 }
-
-#localDbPathLabel {
-    white-space: normal;
-}

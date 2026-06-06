@@ -103,3 +103,7 @@
 .login_register__bottomcontainer {
     flex-direction: column;
 }
+
+#localDbPathLabel {
+    white-space: normal;
+}
