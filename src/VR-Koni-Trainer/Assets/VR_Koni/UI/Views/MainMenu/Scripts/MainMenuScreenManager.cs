@@ -110,6 +110,11 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             this.applicationManager = applicationManager;
             this.patientRepository = patientRepository;
             this.platformService = platformService;
+
+            
+            Common.Scripts.Components.InfoHover.InfoHover.SetDefaultUseTabletDelay(
+                                                                                   platformService.Scenario == RuntimeScenario.TabletOnly
+                                                                                   );
             this.patientSelectionService = patientSelectionService;
             this.reviewPatientSettings = reviewPatientSettings;
             this.reviewAssetPathResolver = reviewAssetPathResolver;
