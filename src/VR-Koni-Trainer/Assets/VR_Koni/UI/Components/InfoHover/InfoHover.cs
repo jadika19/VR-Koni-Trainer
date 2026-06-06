@@ -149,11 +149,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             const float OFFSET = 8f;
             
             float boxHeight = infoBox.resolvedStyle.height;
-            if (boxHeight <= 0f)
-            {
-                schedule.Execute(() => PositionInfoBox(localPs, OFFSET)).ExecuteLater(1);
-                return;
-            }
 
             PositionInfoBox(localPs, OFFSET);
         }
