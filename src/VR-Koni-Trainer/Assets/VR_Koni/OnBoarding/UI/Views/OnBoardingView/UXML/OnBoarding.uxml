@@ -3,7 +3,6 @@
     <ui:Template name="Lesson_Colposcope" src="../SubViews/Lesson_Colposcope.uxml"/>
     <ui:Template name="Lesson_Colposcope_Zoom" src="../SubViews/Lesson_Colposcope_Zoom.uxml"/>
     <ui:Template name="Lesson_Cutout" src="../SubViews/Lesson_Cutout.uxml"/>
-    <ui:Template name="Lesson_Lletz" src="../SubViews/Lesson_Lletz.uxml"/>
     <ui:Template name="Lesson_Menu" src="../SubViews/Lesson_Menu.uxml"/>
     <ui:Template name="Lesson_Movement" src="../SubViews/Lesson_Movement.uxml"/>
     <ui:Template name="Lesson_Overview" src="../SubViews/Lesson_Overview.uxml"/>
@@ -35,7 +34,6 @@
                 <ui:Instance template="Lesson_Overview"/>
                 <ui:Instance template="Lesson_Sling_Cut"/>
                 <ui:Instance template="Lesson_Cutout"/>
-                <ui:Instance template="Lesson_Lletz"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="FooterElement" class="footer" style="flex-grow: 1;">
