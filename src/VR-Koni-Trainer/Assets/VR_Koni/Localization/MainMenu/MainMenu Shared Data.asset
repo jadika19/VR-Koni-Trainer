@@ -36,7 +36,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 48624477877952512
-    m_Key: Navigation.About.Label
+    m_Key: Navigation.Version.Label
     m_Metadata:
       m_Items: []
   - m_Id: 8463111940513792
@@ -68,7 +68,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 48624707625148416
-    m_Key: About.View.Title
+    m_Key: Version.View.Title
     m_Metadata:
       m_Items: []
   - m_Id: 11016678815604736
@@ -81,10 +81,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7425135911018496
     m_Key: Home.Description.Text
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4737662279680
-    m_Key: Settings.VolumeSlider.Label
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
@@ -501,6 +497,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6570453225078787
     m_Key: MainMenu.PatientInfo.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13595112880726016
+    m_Key: Navigation.PcFallback.Message
     m_Metadata:
       m_Items: []
   m_Metadata:

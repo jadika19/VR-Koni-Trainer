@@ -71,7 +71,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3235147612163
     m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. Durch das
-      Greifen der Schlinge \xFCbernehmen Sie die Kontrolle \xFCber das Instrument.\r\n"
+      Greifen der Schlinge \xFCbernehmen Sie die Kontrolle \xFCber das Instrument."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164

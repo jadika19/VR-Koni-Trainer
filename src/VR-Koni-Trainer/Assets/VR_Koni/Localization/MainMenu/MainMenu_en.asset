@@ -39,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 48624477877952512
-    m_Localized: About
+    m_Localized: Version
     m_Metadata:
       m_Items: []
   - m_Id: 8463111940513792
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 48624707625148416
-    m_Localized: About
+    m_Localized: Version
     m_Metadata:
       m_Items: []
   - m_Id: 11016678815604736
@@ -90,8 +90,9 @@ MonoBehaviour:
       maneuvers (LLETZ).
     m_Metadata:
       m_Items: []
-  - m_Id: 4737662279680
-    m_Localized: Volume
+  - m_Id: 13595112880726016
+    m_Localized: "Please remove the headset. \nThe application is shown on the PC
+      screen"
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
@@ -260,11 +261,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138978999628926976
-    m_Localized: English Description
+    m_Localized: Description
     m_Metadata:
       m_Items: []
   - m_Id: 138979100409663488
-    m_Localized: Link englisch
+    m_Localized: Link
     m_Metadata:
       m_Items: []
   - m_Id: 138981470296281088

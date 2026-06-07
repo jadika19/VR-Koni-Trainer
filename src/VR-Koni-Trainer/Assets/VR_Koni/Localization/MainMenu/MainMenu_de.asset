@@ -90,8 +90,9 @@ MonoBehaviour:
       K\xFCrettage) und therapeutischen Man\xF6vern (LLETZ)."
     m_Metadata:
       m_Items: []
-  - m_Id: 4737662279680
-    m_Localized: "Lautst\xE4rke"
+  - m_Id: 13595112880726016
+    m_Localized: "Bitte nehmen Sie das Headset ab. \nDie Anwendung wird auf dem PC-Bildschirm
+      gezeigt"
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
@@ -266,7 +267,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138979100409663488
-    m_Localized: link
+    m_Localized: Link
     m_Metadata:
       m_Items: []
   - m_Id: 138981470296281088

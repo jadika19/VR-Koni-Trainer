@@ -95,11 +95,11 @@ MonoBehaviour:
   - m_Id: 3235147612167
     m_Localized: "Now examine the removed tissue lying in front of you. \nUse the
       controller to gently pick up and lift the tissue. \nTurn and examine it from
-      various angles to carefully evaluate the precision and quality of the excision.Detailed
-      information about your operation will be displayed on the screen in front of
-      you. \nYou will also receive a LLETZ score, which evaluates the quality and
-      precision of your procedure. A lower score is desirable, as it indicates a
-      precise and complete removal of tissue."
+      various angles to carefully evaluate the precision and quality of the excision.
+      Detailed information about your operation will be displayed on the screen in
+      front of you. \nYou will also receive a LLETZ score, which evaluates the quality
+      and precision of your procedure. A lower score is desirable, as it indicates
+      a precise and complete removal of tissue."
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672
