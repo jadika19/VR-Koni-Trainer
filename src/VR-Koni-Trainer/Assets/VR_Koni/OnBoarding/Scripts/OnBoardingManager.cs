@@ -186,9 +186,7 @@ namespace VR_Koni.OnBoarding
                     calloutAffordanceGrab.TurnOnStuff();
                     break;
                 
-                case OnboardingState.Lesson_Lletz:
-                    calloutAffordanceTriggerUI.TurnOnStuff();
-                    break;
+                
             }
         }
         

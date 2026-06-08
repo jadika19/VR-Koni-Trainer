@@ -254,7 +254,7 @@ namespace VR_Koni.OperationRoom
                 previousLessonButton?.SetIsVisible(false);
             }
 
-            if (state == OnboardingState.Lesson_Lletz)
+            if (state == OnboardingState.Lesson_Cutout)
             {
                 endOnBoardingButton?.SetIsVisible(true);
             }
