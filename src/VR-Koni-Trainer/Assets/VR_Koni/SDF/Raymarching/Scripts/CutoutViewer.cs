@@ -36,7 +36,6 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (!Application.isPlaying) return;
 
             AddVisualElements();
-            openViewerButtonLocalized.StringChanged -= UpdateOpenViewerButtonLabel;
             openViewerButtonLocalized.StringChanged += UpdateOpenViewerButtonLabel;
             openViewerButtonLocalized.RefreshString();
         }
