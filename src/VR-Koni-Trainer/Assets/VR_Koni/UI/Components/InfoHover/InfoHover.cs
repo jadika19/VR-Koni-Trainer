@@ -77,6 +77,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
                 tabIndex = 0,
             };
             info.AddToClassList("info-button");
+            info.RemoveFromClassList("hidden");
             
             info.RegisterCallback<PointerEnterEvent>(_ =>
             {
@@ -142,14 +143,14 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             Vector2 worldPos = info.worldBound.position;
             Vector2 localPs = infoBox.parent.WorldToLocal(worldPos);
             
+            info.AddToClassList("hidden");
+
             infoBox.style.position = Position.Absolute;
             infoBox.style.display = DisplayStyle.Flex;
             infoBox.BringToFront();
             
             const float OFFSET = 8f;
             
-            float boxHeight = infoBox.resolvedStyle.height;
-
             PositionInfoBox(localPs, OFFSET);
         }
 
@@ -172,6 +173,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
         private void HideInfo()
         {
             infoBox.style.display = DisplayStyle.None;
+            info.RemoveFromClassList("hidden");
         }
         
         [UxmlAttribute]
