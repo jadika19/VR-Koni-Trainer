@@ -144,7 +144,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             SetupColumn("lletz",
                 makeCell: () => MakeLabel("LLETZField", "table-entry"),
-                bindCell: (el, i) => ((Label)el).text = displayedList[i].LLETZ.ToString());
+                bindCell: (el, i) => 
+                {
+                    bool failed = !string.IsNullOrEmpty(displayedList[i].GetFailureReasons());
+                    ((Label)el).text = failed ? "-" : displayedList[i].LLETZ.ToString();
+                });
+
 
             SetupColumn("depth",
                 makeCell: () => MakeLabel("MaxDepthField", "table-entry"),
