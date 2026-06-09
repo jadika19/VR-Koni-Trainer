@@ -220,15 +220,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 136343246752841728
-    m_Localized: 'Minimum Depth
-
-'
+    m_Localized: Minimum Depth
     m_Metadata:
       m_Items: []
   - m_Id: 140076576918511616
-    m_Localized: 'Maximum Depth
-
-'
+    m_Localized: Maximum Depth
     m_Metadata:
       m_Items: []
   - m_Id: 140076416150839296

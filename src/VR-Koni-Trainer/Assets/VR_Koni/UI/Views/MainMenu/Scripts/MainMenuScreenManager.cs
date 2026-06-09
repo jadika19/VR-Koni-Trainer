@@ -188,7 +188,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly LocalizedString popupCloseButtonPatientInfoLocalized = new()
         {
             TableReference = ProjectConstants.StringTableCommon,
-            TableEntryReference = "Ok"
+            TableEntryReference = "Close"
         };
 
 #endregion

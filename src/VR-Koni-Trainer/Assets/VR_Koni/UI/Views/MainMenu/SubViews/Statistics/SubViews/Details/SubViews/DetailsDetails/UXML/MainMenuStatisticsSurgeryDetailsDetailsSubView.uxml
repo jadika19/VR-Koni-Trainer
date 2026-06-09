@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="../Styles/ImageGallery.uss"/>
+    <Style src="project://database/Assets/VR_Koni/SDF/Raymarching/Scripts/CutoutViewer.uss?fileID=7433441132597879392&amp;guid=961b7f2eb9cc433ca4003f0488436c2f&amp;type=3#CutoutViewer"/>
     <ui:ScrollView name="ContentContainer" accessibility-label="Content" focusable="true" tabindex="1">
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
@@ -22,7 +23,7 @@
                 <ui:Label text="x" name="DetailsReferenceRangeValueLabel"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label">
                     <Bindings>
-                        <localize:LocalizedString property="text" table="GUID:6c687f49b5aae2e44afbb4979f3c7d3c" entry="Id(3993058268930048)"/>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.ReferenceRange.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
@@ -58,10 +59,33 @@
         </VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery>
         <VR_Koni.SDF.Raymarching.Scripts.CutoutViewer name="CutoutViewer" render-texture="project://database/Assets/VR_Koni/OperationRoom/Textures/RT_Viewer.renderTexture?fileID=8400000&amp;guid=b9d8abe22b76ed041b22932e50d2293d&amp;type=2#RT_Viewer"/>
         <ui:VisualElement name="PatientDetailsList" class="details-left col col-6 patient-details-list">
-            <ui:Label name="PatientName" text="Sabine" class="sub-title"/>
-            <ui:Label name="PatientAge" text="35" class="label"/>
-            <ui:Label name="PatientChildWish" text="✓" class="label"/>
-            <ui:Label name="PatientDiagnosis" text="CIN 3" class="label"/>
+            <ui:Label name="PatientName" class="sub-title patient-name-label"/>
+            <ui:VisualElement class="attributes-container">
+                <ui:VisualElement class="attribute-row">
+                    <ui:Label class="attribute-key">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.Age.Label" property="text"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label name="PatientAge" class="attribute-value"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="attribute-row">
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.ChildWish.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label name="PatientChildWish" class="attribute-value child-wish-label"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="attribute-row">
+                        <ui:Label class="attribute-key">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.Diagnosis.Label" property="text"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label name="PatientDiagnosis" class="attribute-value"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
             <ui:VisualElement name="PatientDiagnosisText"/>
         </ui:VisualElement>
     </ui:ScrollView>

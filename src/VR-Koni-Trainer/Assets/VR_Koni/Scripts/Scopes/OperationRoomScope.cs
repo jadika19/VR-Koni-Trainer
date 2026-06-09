@@ -45,6 +45,7 @@ namespace VR_Koni.Scopes
                 InjectAllInScene<SDFSling>(resolver);
                 InjectAllInScene<SDFTextureGenerator>(resolver);
                 InjectAllInScene<HapticFeedback>(resolver);
+                InjectAllInScene<OnBoardingNarrator>(resolver);
                 InjectAllInScene<SmokeExhaustSound>(resolver);
                 InjectAllInScene<TeleportPlayer>(resolver);
                 InjectAllInScene<HeadTriggerDetection>(resolver);

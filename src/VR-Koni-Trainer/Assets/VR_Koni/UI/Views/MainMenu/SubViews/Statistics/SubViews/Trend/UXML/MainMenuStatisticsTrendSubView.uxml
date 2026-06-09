@@ -38,10 +38,10 @@
                 </ui:VisualElement>
                 <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action"  accessibility-label="Surgery Trend Dropdown Selector" focusable="true" tabindex="5"/>
             </ui:VisualElement>
-            <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" name="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview" style="display: none;" />
-            <ui:Instance template="MainMenuStatisticsDepthSubView" name="MainMenuStatisticsDepthSubView" class="subview statistics-subview" style="display: none;" />
-            <ui:Instance template="MainMenuStatisticsVelocitySubView" name="MainMenuStatisticsVelocitySubView" class="subview statistics-subview" style="display: none;" />
-            <ui:Instance template="MainMenuStatisticsDeviationSubView" name="MainMenuStatisticsDeviationSubView" class="subview statistics-subview" style="display: none;" />
+            <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" name="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview"/>
+            <ui:Instance template="MainMenuStatisticsDepthSubView" name="MainMenuStatisticsDepthSubView" class="subview statistics-subview"/>
+            <ui:Instance template="MainMenuStatisticsVelocitySubView" name="MainMenuStatisticsVelocitySubView" class="subview statistics-subview"/>
+            <ui:Instance template="MainMenuStatisticsDeviationSubView" name="MainMenuStatisticsDeviationSubView" class="subview statistics-subview"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

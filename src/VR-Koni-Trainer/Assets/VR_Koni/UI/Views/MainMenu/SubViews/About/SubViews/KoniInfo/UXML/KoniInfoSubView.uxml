@@ -14,17 +14,22 @@
         
         <ui:Label name="appDbVersionLabel" class="text" text="Datenbankversion:" />
         
-        <ui:Label name="localDbPathLabel" class="text" text="Lokale Daten:" />
-        
-        <ui:Button name="openDbPathButton" text="Open DB Path" class="button" style="align-self: flex-start;" accessibility-label="Open DB Path" focusable="true" tabindex="1">
-            <Bindings>
-                <localize:LocalizedString property="text"
-                                          table="UIAboutStringTable"
-                                          entry="OpenDbPath"
-                />
-            </Bindings>
-        </ui:Button>
-        
+        <ui:VisualElement class="grid about-path-row">
+            <ui:VisualElement class="col col-6 about-path-text">
+                <ui:Label name="localDbPathLabel" class="text" text="Lokale Daten:" />
+            </ui:VisualElement>
+            <ui:VisualElement class="col col-6 about-path-action">
+                <ui:Button name="openDbPathButton" text="Open DB Path" class="button">
+                    <Bindings>
+                        <localize:LocalizedString property="text"
+                                                  table="UIAboutStringTable"
+                                                  entry="OpenDbPath"
+                        />
+                    </Bindings>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
         <ui:Label name="localImagePathLabel" class="text" text="Bilder:" />
      
     </ui:VisualElement>

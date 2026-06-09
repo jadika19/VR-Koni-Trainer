@@ -1,6 +1,6 @@
 .pie-chart.chart {
     --chart-color: var(--color-white-rgb);
-    --marker-font-size-int: 12;
+    --marker-font-size-int: 16;
     min-width: 560px;
     min-height: 420px;
     flex-direction: column;
@@ -24,7 +24,7 @@
     align-items: center;
     -unity-text-align: middle-center;
     color: var(--color-black-rgb);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-s);
 }
 
 .pie-chart .chart__canvas {

@@ -12,6 +12,7 @@ namespace VR_Koni.Infrastructure.Services
         public bool CanRunOperation { get; }
         public bool CanReviewOperations { get; }
         public bool CanUploadReviewSources { get; }
+        public bool CanDownloadReviewSources { get; }
 
         public bool UsesScreenSpaceConsultationUi { get; }
         public bool UsesWorldSpaceConsultationUi { get; }
@@ -31,6 +32,9 @@ namespace VR_Koni.Infrastructure.Services
 
             CanUploadReviewSources =
                 Scenario is RuntimeScenario.PcOnly or RuntimeScenario.PcWithVR or RuntimeScenario.QuestOnly;
+
+            CanDownloadReviewSources =
+                Scenario is RuntimeScenario.PcOnly or RuntimeScenario.PcWithVR or RuntimeScenario.TabletOnly;
 
             UsesWorldSpaceConsultationUi =
                 Scenario == RuntimeScenario.QuestOnly;

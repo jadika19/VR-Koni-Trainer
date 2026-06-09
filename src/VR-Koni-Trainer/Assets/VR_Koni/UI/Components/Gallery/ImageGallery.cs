@@ -231,13 +231,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Gallery
 
             Button fullscreenCloseButton = new Button(OnFullscreenClose)
             {
-                name = "fullscreenCloseButton",
-                style =
-                {
-                    position = Position.Absolute,
-                    top = 0,
-                    right = 0
-                }
+                name = "fullscreenCloseButton"
             };
             fullscreenCloseButton.AddToClassList("fullscreen-close-button");
             fullscreenCloseButton.AddToClassList("button");
