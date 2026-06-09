@@ -76,3 +76,14 @@
     padding-right: var(--space-2xs);
     min-width: 0;
 }
+
+#OverviewListView .unity-multi-column-view__header-container {
+    background-color: black;
+}
+
+#OverviewListView #success {
+    border-right-width: var(--border-width-s);
+    border-right-color: white;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
