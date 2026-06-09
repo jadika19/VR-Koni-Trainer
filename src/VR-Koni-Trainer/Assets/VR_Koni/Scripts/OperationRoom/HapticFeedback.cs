@@ -60,6 +60,7 @@ namespace VR_Koni.OperationRoom
         private void TriggerHapticFeedbackOnSelectedController()
         {
             if (interactor == null) return;
+            if (interactor.transform.gameObject.GetComponent<NearFarInteractor>() == null) return;
 
             HapticImpulsePlayer hapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
             hapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
