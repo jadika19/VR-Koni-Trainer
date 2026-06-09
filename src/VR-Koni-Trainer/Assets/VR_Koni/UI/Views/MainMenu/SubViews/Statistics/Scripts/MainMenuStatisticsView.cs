@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
@@ -40,6 +42,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private VisualElement detailsRoot;
         private IPatientRepository patientRepository;
 
+        public StatisticsFilterState FilterState
+        {
+            get => overviewSubView.FilterState;
+            set
+            {
+                overviewSubView.FilterState = value;
+                trendSubView.FilterState = value;
+            }
+        }
+
+        public void SelectOverview() => SwitchToOverviewSubView();
+        public void ClearSelection() => ResetViewSelections();
+
         public void SetPatientRepository(IPatientRepository patientRepository)
         {
             this.patientRepository = patientRepository;
@@ -58,10 +73,21 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             surgeryDetailsSubView.SetReviewServices(reviewPatientSettings, assetPathResolver);
         }
 
-        public void SetReviewSourceInfo(string displayName, bool isReadOnly)
+        public void SetReviewSourceInfo(ReviewDataSource source, bool isReadOnly)
         {
-            if (statisticsReviewSourceBadge == null) return;
-            statisticsReviewSourceBadge.text = displayName;
+            if (statisticsReviewSourceBadge == null || source == null) return;
+            
+            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            if (source.SourceType == ReviewDataSourceType.Live)
+            {
+                statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
+            }
+            else
+            {
+                string format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "Review source: {0}";
+                statisticsReviewSourceBadge.text = string.Format(format, source.Name);
+            }
+            
             statisticsReviewSourceBadge.EnableInClassList("review-source-badge--readonly", isReadOnly);
         }
 
@@ -102,15 +128,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsEmptyState?.SetIsVisible(true);
         }
 
-        public void LoadData(List<Surgery> surgeries)
+        public void LoadData(List<Surgery> surgeries, bool isSourceEmpty)
         {
-            bool hasSurgeries = surgeries != null && surgeries.Count > 0;
+            statisticsTabView?.SetIsVisible(!isSourceEmpty);
+            statisticsContentRoot?.SetIsVisible(!isSourceEmpty);
+            statisticsEmptyState?.SetIsVisible(isSourceEmpty);
 
-            statisticsTabView?.SetIsVisible(hasSurgeries);
-            statisticsContentRoot?.SetIsVisible(hasSurgeries);
-            statisticsEmptyState?.SetIsVisible(!hasSurgeries);
-
-            if (!hasSurgeries)
+            if (isSourceEmpty)
             {
                 surgeryDetailsSubView.RootElement?.SetIsVisible(false);
                 return;
@@ -118,7 +142,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
             overviewSubView.LoadSurgeries(surgeries);
             trendSubView.LoadSurgeries(surgeries);
-            ShowSubView(overviewSubView);
+            
+            // Only switch to overview if no tab is currently active (initial load)
+            if (statisticsTabView != null && statisticsTabView.activeTab == null)
+            {
+                ShowSubView(overviewSubView);
+            }
         }
 
         public void SubscribeToEvents()
@@ -242,8 +271,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void SwitchToOverviewSubView()
         {
-            overviewTab?.tabHeader.SetCheckedPseudoState(true);
-            overviewTab?.SetCheckedPseudoState(true);
+            if (statisticsTabView != null && overviewTab != null)
+            {
+                statisticsTabView.activeTab = overviewTab;
+            }
             ShowSubView(overviewSubView);
         }
     }

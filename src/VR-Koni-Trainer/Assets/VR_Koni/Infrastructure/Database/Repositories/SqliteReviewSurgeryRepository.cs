@@ -63,6 +63,80 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
             return list;
         }
+
+        public IReadOnlyList<string> GetDistinctUsernames()
+        {
+            using IDbConnection con = provider.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = "SELECT DISTINCT username FROM surgery WHERE username != 'admin' ORDER BY username ASC;";
+            using IDataReader reader = cmd.ExecuteReader();
+            List<string> list = new List<string>();
+            while (reader.Read())
+            {
+                list.Add(reader.GetString(0));
+            }
+            return list;
+        }
+
+        public IReadOnlyList<Surgery> GetSurgeries(StatisticsQuery query)
+        {
+            using IDbConnection con = provider.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            bool hasPatientId = HasColumn(con, "surgery", "patient_id");
+
+            List<string> filters = new List<string>();
+
+            // User Scope
+            if (query.UserScope.Type == UserScopeType.SingleUser)
+            {
+                filters.Add("username = @user");
+                AddParam(cmd, "@user", query.UserScope.Username);
+            }
+            else if (query.UserScope.Type == UserScopeType.Self)
+            {
+                // This assumes Self is handled by providing the username in the presenter
+                // but if we are here, we might need a fallback. 
+                // However, the plan says Admin sees AllUsers or SingleUser.
+                // For a Participant, we should have a SingleUser(themself) query or handle Self here.
+                // Let's assume Username is set in UserScope for Self if we want to filter it here,
+                // or the presenter must convert it. 
+                // Given the UserScope implementation, Self has no username.
+                // Let's assume for now GetSurgeries is only called with SingleUser or AllUsers for Admin,
+                // or the repository caller ensures SingleUser is used for the current user.
+            }
+            else if (query.UserScope.Type == UserScopeType.AllUsers)
+            {
+                filters.Add("username != 'admin'");
+            }
+
+            // Outcome Filter
+            if (query.OutcomeFilter == OutcomeFilter.Failed)
+            {
+                filters.Add("(failure_reason IS NOT NULL AND failure_reason != '' AND failure_reason != '[]')");
+            }
+            else if (query.OutcomeFilter == OutcomeFilter.Succeeded)
+            {
+                filters.Add("(failure_reason IS NULL OR failure_reason = '' OR failure_reason = '[]')");
+            }
+
+            // Patient Filter
+            if (query.PatientFilter.Type == PatientFilterType.SinglePatient)
+            {
+                filters.Add(hasPatientId ? "patient_id = @pid" : "finding_id = @pid");
+                AddParam(cmd, "@pid", query.PatientFilter.PatientId);
+            }
+
+            string whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery {whereClause} ORDER BY Timestamp ASC;";
+
+            using IDataReader reader = cmd.ExecuteReader();
+            List<Surgery> list = new List<Surgery>();
+            while (reader.Read())
+            {
+                list.Add(MapSurgery(reader));
+            }
+            return list;
+        }
         
         
         private string GetCompatibleSelectColumns(bool hasPatientId)

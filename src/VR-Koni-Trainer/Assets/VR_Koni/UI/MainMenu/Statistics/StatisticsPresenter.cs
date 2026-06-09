@@ -12,6 +12,9 @@ namespace VR_Koni.UI.MainMenu.Statistics
         private readonly ISessionService sessionService;
         private readonly IReviewSurgeryRepository surgeryRepository;
         private readonly IReviewDataSourceService reviewDataSource;
+        private readonly StatisticsFilterState filterState;
+        
+        private UserScope lastUserScope;
 
         public StatisticsPresenter(
             ISessionService sessionService,
@@ -21,42 +24,100 @@ namespace VR_Koni.UI.MainMenu.Statistics
             this.sessionService = sessionService;
             this.surgeryRepository = surgeryRepository;
             this.reviewDataSource = reviewDataSource;
+            this.filterState = new StatisticsFilterState();
         }
 
         protected override void OnBind()
         {
+            View.FilterState = filterState;
+            lastUserScope = filterState.UserScope;
+
             reviewDataSource.OnCurrentReviewSourceChanged += OnReviewSourceChanged;
+            filterState.OnChanged += HandleFilterChanged;
+
+            ApplyPermissions();
+            ReloadFilterOptions();
             RefreshData();
         }
 
         protected override void OnUnbind()
         {
             reviewDataSource.OnCurrentReviewSourceChanged -= OnReviewSourceChanged;
+            filterState.OnChanged -= HandleFilterChanged;
+        }
+
+        private void HandleFilterChanged()
+        {
+            if (!filterState.UserScope.Equals(lastUserScope))
+            {
+                lastUserScope = filterState.UserScope;
+                View.ClearSelection();
+                View.SelectOverview();
+            }
+            RefreshData();
+        }
+
+        private void ApplyPermissions()
+        {
+            bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
+            filterState.CanSelectUserScope = isAdmin;
+            if (isAdmin)
+            {
+                filterState.SetUserScope(UserScope.AllUsers());
+            }
+            else
+            {
+                filterState.SetUserScope(UserScope.Self());
+            }
+        }
+
+        private void ReloadFilterOptions()
+        {
+            if (filterState.CanSelectUserScope)
+            {
+                var usernames = surgeryRepository.GetDistinctUsernames();
+                filterState.SetUserOptions(usernames);
+            }
         }
 
         public void RefreshData()
         {
             if (View == null) return;
 
-            string username = sessionService.CurrentUser?.Username;
-            List<Surgery> surgeries = username != null
-                                          ? surgeryRepository.GetByUsername(username).ToList()
-                                          : new List<Surgery>();
+            string currentUsername = sessionService.CurrentUser?.Username;
+            var query = filterState.ToQuery(currentUsername);
+            var surgeries = surgeryRepository.GetSurgeries(query).ToList();
 
-            View.LoadData(surgeries);
+            // Check if the source is fundamentally empty for this user/admin
+            bool isSourceEmpty = false;
+            if (sessionService.CurrentUser?.IsAdmin() == true)
+            {
+                // Admin sees an empty source if there are no distinct usernames at all
+                isSourceEmpty = surgeryRepository.GetDistinctUsernames().Count == 0;
+            }
+            else if (currentUsername != null)
+            {
+                // Participant sees an empty source if they personally have no surgeries
+                isSourceEmpty = surgeryRepository.GetByUsername(currentUsername).Count == 0;
+            }
 
-            ReviewDataSource source = reviewDataSource.CurrentReviewSource;
-            View.SetReviewSourceInfo(BuildSourceLabel(source), reviewDataSource.IsCurrentReviewSourceReadOnly);
+            View.LoadData(surgeries, isSourceEmpty);
+
+            View.SetReviewSourceInfo(reviewDataSource.CurrentReviewSource, reviewDataSource.IsCurrentReviewSourceReadOnly);
         }
 
         private void OnReviewSourceChanged(ReviewDataSource source)
         {
+            ReloadFilterOptions();
+
+            // Reset user scope if selected user is gone
+            if (filterState.UserScope.Type == UserScopeType.SingleUser &&
+                !filterState.UserOptions.Contains(filterState.UserScope.Username))
+            {
+                filterState.SetUserScope(UserScope.AllUsers());
+            }
+
             RefreshData();
         }
-
-        private static string BuildSourceLabel(ReviewDataSource source) =>
-            source.SourceType == ReviewDataSourceType.Live
-                ? "Live local data"
-                : $"Review source: {source.Name}";
     }
 }
