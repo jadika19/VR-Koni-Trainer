@@ -14,6 +14,5 @@ namespace VR_Koni.OnBoarding
         Lesson_Overview,
         Lesson_Sling_Cut,
         Lesson_Cutout,
-        Lesson_Lletz,
     }
 }
