@@ -79,6 +79,7 @@
 
 #OverviewListView .unity-multi-column-view__header-container {
     background-color: var(--neutral-900-rgb);
+    border-width: 0;
 }
 
 #OverviewListView #success {
