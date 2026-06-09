@@ -57,7 +57,7 @@
 
 #OverviewListView .unity-multi-column-header {
     border-width: var(--border-width-s);
-    border-color: white;
+    border-color: var(--neutral-0-rgb);
     flex-direction: row;
 }
 
@@ -67,7 +67,7 @@
     align-items: center;
     justify-content: flex-start;
     padding: var(--space-2xs) var(--space-s);
-    background-color: black;
+    background-color: var(--neutral-900-rgb);
     border-right-width: var(--border-width-none);
 }
 
@@ -78,12 +78,12 @@
 }
 
 #OverviewListView .unity-multi-column-view__header-container {
-    background-color: black;
+    background-color: var(--neutral-900-rgb);
 }
 
 #OverviewListView #success {
     border-right-width: var(--border-width-s);
-    border-right-color: white;
+    border-right-color: var(--neutral-0-rgb);
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
