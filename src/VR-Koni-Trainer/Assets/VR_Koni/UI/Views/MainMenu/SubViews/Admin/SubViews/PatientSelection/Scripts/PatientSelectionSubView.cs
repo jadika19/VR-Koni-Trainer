@@ -44,6 +44,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             MinDepthField            = root.Q<IntegerField>("MinDepthField");
             MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
             SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
+            MinDepthField.RegisterCallback<PointerDownEvent>(OnMinDepthPointerDown);
+            MaxDepthField.RegisterCallback<PointerDownEvent>(OnMaxDepthPointerDown);
             patientDropdown   = root.Q<DropdownField>("PatientDropdown");
             setActiveButton   = root.Q<Button>("SetActivePatientButton");
             activePatientChip = root.Q<VisualElement>("ActivePatientChip");
@@ -203,6 +205,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             block.Add(titleLabel);
             block.Add(contentRow);
             PatientDescriptionScroll.Add(block);
+        }
+        private void OnMinDepthPointerDown(PointerDownEvent evt)
+        {
+            MinDepthField.Q<TextField>()?.Focus();
+
+        }
+        private void OnMaxDepthPointerDown(PointerDownEvent evt)
+        {
+            MaxDepthField.Q<TextField>()?.Focus();
         }
 
         private List<string> BuildChoices() =>
