@@ -3,37 +3,34 @@
    World-space panel 1920×1080 px at ~1.5 m viewing distance.
    Override strategy: redefine design tokens at :root so that
    every component using var(--font-size-*) / var(--space-*) scales
-   automatically. Then fix specific elements that use hard-coded px.
+   automatically.
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-    /* ── Font scale (+35 % across the board) ────────────────────
-       xs 16→22  s 18→26  m 22→30  l 30→40  xl 35→48  2xl 40→56
-       Targets: ~35 px body → 0.67° visual angle at 1.5 m / 1 m panel */
-    --font-size-xs:  22px;
-    --font-size-s:   26px;
-    --font-size-m:   28px;
-    --font-size-l:   35px;
-    --font-size-xl:  48px;
-    --font-size-2xl: 56px;
+    --font-size-xs:  var(--font-size-m);
+    --font-size-s:   var(--font-size-vr-s);
+    --font-size-m:   var(--font-size-vr-m);
+    --font-size-l:   var(--font-size-xl);
+    --font-size-xl:  var(--font-size-vr-xl);
+    --font-size-2xl: var(--font-size-vr-2xl);
     
-    --nav-icon-size: 40px;
-    --close-button-size: 88px;
+    --nav-icon-size: var(--nav-icon-size-vr);
+    --close-button-size: var(--target-size-world);
     
     --absolute-position-top: -69px;
     --absolute-position-left: 350px;
     
-    --login-panel-width: 1100px;
-    --login-panel-height: 1000px;
+    --login-panel-width: var(--login-panel-width-vr);
+    --login-panel-height: var(--login-panel-height-vr);
 }
 
 .button {
-    min-height: 88px;
+    min-height: var(--target-size-world);
 }
 
 .button-sidebar {
-    height: 80px;
-    min-height: 80px;
+    height: var(--sidebar-button-size-vr);
+    min-height: var(--sidebar-button-size-vr);
 }
 
 .button-icon-sidebar {
@@ -41,8 +38,8 @@
 }
 
 #BottomActionBar {
-    height: 128px;
-    min-height: 128px;
+    height: var(--actionbar-size-vr);
+    min-height: var(--actionbar-size-vr);
 }
 
 .unity-base-text-field__input {
@@ -51,27 +48,27 @@
 }
 
 .unity-toggle__input {
-    padding: 20px;
+    padding: var(--space-m);
 }
 .unity-toggle__checkmark {
-    padding: 16px;
+    padding: var(--space-m);
 }
 
 .dsgvo-toggle {
-    width: 44px;
-    height: 44px;
+    width: var(--icon-size-vr);
+    height: var(--icon-size-vr);
 }
 
 .icon {
-    width: 44px;
-    height: 44px;
-    top: 14px;
+    width: var(--icon-size-vr);
+    height: var(--icon-size-vr);
+    /*top: 14px;*/
 }
 
 .login__panel-background {
-    width: 1100px;
+    width: var(--login-panel-width-vr);
     height: auto;
-    min-height: 960px;
+    min-height: var(--login-panel-height-vr);
 }
 
 #MainPanelContent {
