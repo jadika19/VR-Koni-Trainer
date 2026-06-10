@@ -14,6 +14,8 @@
     --space-3xl:  48px; /* base x 12 */
     --space-4xl:  56px; /* base x 14 */
 
+    --space-ml-vr: 20px;
+
     /* border radius scale */
     --radius-none: 0px;
     --radius-s:    4px;

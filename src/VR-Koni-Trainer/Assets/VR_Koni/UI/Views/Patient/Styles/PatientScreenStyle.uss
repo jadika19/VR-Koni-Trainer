@@ -8,7 +8,6 @@
 
 .parameter-container {
     width: 100%;
-    flex-direction: row;
     align-items: center;
     padding-left: var(--grid-gutter);
     padding-right: var(--grid-gutter);
