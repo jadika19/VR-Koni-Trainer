@@ -10,25 +10,12 @@
     /*---Navigation Size: ---*/
     --nav-sidebar-width: 10%;
     --nav-sidebar-width-compact: 130px;
-    
-    /**---Font Size: ---*/
-    --font-size-tablet-body: 24px;
-
-    --font-size-vr-s: 26px;
-    --font-size-vr-m: 28px;
-    --font-size-vr-l: 35px;
-    --font-size-vr-xl: 48px;
-    --font-size-vr-2xl: 56px;
 
     /**--- World Size: ---*/
     --input-min-height-world: 76px;
     --target-size-world: 88px;
     --target-size-world-min: 72px;
-    --font-size-world-body: 32px;
-    --font-size-world-section: 42px;
-    --font-size-world-title: 58px;
     --textfield-input-size: 72px;
-    --space-ml-vr: 20px;
     
     /*--- Navigation Icon Size ---*/
     --nav-icon-size: 30px;
@@ -49,10 +36,6 @@
     --icon-top-absolute: 55%;
     --icon-left-absolute: 90%;
 
-
-
-
-    
     /*--- Positions ---*/
     --absolute-position-top: -59px;
     --absolute-position-left: 250px;
