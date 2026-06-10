@@ -57,7 +57,7 @@
 
 #OverviewListView .unity-multi-column-header {
     border-width: var(--border-width-s);
-    border-color: var(--neutral-0-rgb);
+    border-color: white;
     flex-direction: row;
 }
 
@@ -67,7 +67,7 @@
     align-items: center;
     justify-content: flex-start;
     padding: var(--space-2xs) var(--space-s);
-    background-color: var(--neutral-900-rgb);
+    background-color: black;
     border-right-width: var(--border-width-none);
 }
 
@@ -75,6 +75,15 @@
     padding-left: var(--space-2xs);
     padding-right: var(--space-2xs);
     min-width: 0;
+}
+
+#OverviewListView .unity-collection-view__item .unity-text-element {
+    font-size: var(--font-size-m);
+}
+
+#OverviewListView .unity-multi-column-header__column .unity-text-element
+{
+    font-size: var(--font-size-m);
 }
 
 #OverviewListView .unity-multi-column-view__header-container {
