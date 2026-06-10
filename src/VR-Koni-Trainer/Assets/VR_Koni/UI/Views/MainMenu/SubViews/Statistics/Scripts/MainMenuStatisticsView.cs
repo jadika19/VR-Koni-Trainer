@@ -43,6 +43,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private VisualElement detailsRoot;
         private IPatientRepository patientRepository;
 
+        private ReviewDataSource currentSource;
+        private bool             currentIsReadOnly;
+
         public StatisticsFilterState FilterState
         {
             get => overviewSubView.FilterState;
@@ -76,20 +79,27 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void SetReviewSourceInfo(ReviewDataSource source, bool isReadOnly)
         {
-            if (statisticsReviewSourceBadge == null || source == null) return;
-            
+            currentSource     = source;
+            currentIsReadOnly = isReadOnly;
+            UpdateReviewSourceBadge();
+        }
+
+        private void UpdateReviewSourceBadge()
+        {
+            if (statisticsReviewSourceBadge == null || currentSource == null) return;
+
             StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-            if (source.SourceType == ReviewDataSourceType.Live)
+            if (currentSource.SourceType == ReviewDataSourceType.Live)
             {
                 statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
             }
             else
             {
                 string format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "Review source: {0}";
-                statisticsReviewSourceBadge.text = string.Format(format, source.Name);
+                statisticsReviewSourceBadge.text = string.Format(format, currentSource.Name);
             }
-            
-            statisticsReviewSourceBadge.EnableInClassList("review-source-badge--readonly", isReadOnly);
+
+            statisticsReviewSourceBadge.EnableInClassList("review-source-badge--readonly", currentIsReadOnly);
         }
 
         public void SetReviewSourceVisible(bool visible)
@@ -170,6 +180,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void SubscribeToEvents()
         {
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
             if (statisticsTabView != null)
             {
                 statisticsTabView.activeTabChanged += OnActiveTabChanged;
@@ -188,6 +199,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         public void UnsubscribeFromEvents()
         {
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
             if (statisticsTabView != null)
             {
                 statisticsTabView.activeTabChanged -= OnActiveTabChanged;
@@ -200,6 +212,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 view.UnsubscribeFromEvents();
             }
+        }
+
+        private void OnSelectedLocaleChanged(Locale _)
+        {
+            UpdateReviewSourceBadge();
         }
 
         public void ResetViewSelections()

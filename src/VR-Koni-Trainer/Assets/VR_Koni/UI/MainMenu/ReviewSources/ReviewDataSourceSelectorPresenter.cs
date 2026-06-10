@@ -20,6 +20,7 @@ namespace VR_Koni.UI.MainMenu.ReviewSources
         {
             View.OnSourceSelected += OnSourceSelected;
             dataSourceService.OnCurrentReviewSourceChanged += OnDataSourceChanged;
+            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
             UpdateState();
         }
 
@@ -27,6 +28,12 @@ namespace VR_Koni.UI.MainMenu.ReviewSources
         {
             View.OnSourceSelected -= OnSourceSelected;
             dataSourceService.OnCurrentReviewSourceChanged -= OnDataSourceChanged;
+            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+        }
+
+        private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
+        {
+            View.Render(state);
         }
 
         private void OnSourceSelected(ReviewDataSource source)
