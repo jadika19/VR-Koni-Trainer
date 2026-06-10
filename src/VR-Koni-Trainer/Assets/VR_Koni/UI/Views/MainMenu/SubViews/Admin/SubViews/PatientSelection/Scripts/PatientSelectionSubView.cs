@@ -206,15 +206,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             block.Add(contentRow);
             PatientDescriptionScroll.Add(block);
         }
-        private void OnMinDepthPointerDown(PointerDownEvent evt)
-        {
-            MinDepthField.Q<TextField>()?.Focus();
-
-        }
-        private void OnMaxDepthPointerDown(PointerDownEvent evt)
-        {
-            MaxDepthField.Q<TextField>()?.Focus();
-        }
+        private void OnMinDepthPointerDown(PointerDownEvent evt) => MinDepthField.Focus();
+        private void OnMaxDepthPointerDown(PointerDownEvent evt) => MaxDepthField.Focus();
 
         private List<string> BuildChoices() =>
             patients.Select(p => p.ID == activePatientId
