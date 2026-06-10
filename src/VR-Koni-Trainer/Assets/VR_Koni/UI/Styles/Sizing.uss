@@ -1,6 +1,7 @@
 :root {
     --close-button-size: 32px;
     --target-size-comfortable: 56px;
+    --sidebar-button-size-vr: 80px;
 
     /*---Input Size: ---*/
     --input-min-height: 48px;
@@ -9,29 +10,36 @@
     /*---Navigation Size: ---*/
     --nav-sidebar-width: 10%;
     --nav-sidebar-width-compact: 130px;
-    
-    /**---Font Size: ---*/
-    --font-size-tablet-body: 24px;
-    
+
     /**--- World Size: ---*/
     --input-min-height-world: 76px;
     --target-size-world: 88px;
     --target-size-world-min: 72px;
-    --font-size-world-body: 32px;
-    --font-size-world-section: 42px;
-    --font-size-world-title: 58px;
+    --textfield-input-size: 72px;
     
     /*--- Navigation Icon Size ---*/
     --nav-icon-size: 30px;
     --nav-icon-size-tablet: 48px;
     --nav-icon-size-pc: 30px;
     --nav-icon-size-vr: 48px;
+    --icon-size-vr: 44px;
     
     /*--- World Panel Size ---*/
     --world-panel-width: 1920px;
     --world-panel-height: 1080px;
+    --login-panel-width: 900px;
+    --login-panel-height: 900px;
+    --login-panel-width-vr: 1100px;
+    --login-panel-height-vr: 970px;
+    --actionbar-size-vr: 128px;
 
     --icon-top-absolute: 55%;
     --icon-left-absolute: 90%;
+
+    /*--- Positions ---*/
+    --absolute-position-top: -59px;
+    --absolute-position-left: 250px;
+    --absolute-position-top-vr: -69px;
+    --absolute-position-left-vr: 350px;
 }
 

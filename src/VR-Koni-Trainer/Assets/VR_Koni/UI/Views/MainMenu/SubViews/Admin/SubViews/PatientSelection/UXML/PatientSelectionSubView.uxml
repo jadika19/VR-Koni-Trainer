@@ -15,13 +15,13 @@
                             </Bindings>
                         </ui:Label>
                     </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement class="button-active-row">
-                    <ui:Button name="SetActivePatientButton" class="button set-active-button">
-                        <Bindings>
-                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
-                        </Bindings>
-                    </ui:Button>
+                    <ui:VisualElement class="button-active-row">
+                        <ui:Button name="SetActivePatientButton" class="button set-active-button">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
+                            </Bindings>
+                        </ui:Button>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -78,7 +78,7 @@
                             class="patient-lletz-info"
                             table="MainMenu"
                             tableentry="Admin.PatientSelection.LLETZScore.Explanation"
-                            hierarchydepth="2"/>
+                            hierarchydepth="6"/>
                         <ui:Label class="parameter-title">
                             <Bindings>
                                 <localize:LocalizedString table="MainMenu"
