@@ -183,11 +183,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294577468993429504
-    m_Localized: "OP Pr\xE4parat wechseln"
+    m_Localized: "OP-Pr\xE4parat wechseln"
     m_Metadata:
       m_Items: []
   - m_Id: 294577375615639552
-    m_Localized: "3D Ansicht des OP Pr\xE4parats"
+    m_Localized: 3D-Viewer
     m_Metadata:
       m_Items: []
   - m_Id: 294577507862044672

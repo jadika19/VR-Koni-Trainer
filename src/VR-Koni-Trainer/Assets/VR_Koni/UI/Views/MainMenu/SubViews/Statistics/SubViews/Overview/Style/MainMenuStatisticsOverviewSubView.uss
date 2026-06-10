@@ -85,3 +85,15 @@
 {
     font-size: var(--font-size-m);
 }
+
+#OverviewListView .unity-multi-column-view__header-container {
+    background-color: var(--neutral-900-rgb);
+    border-width: 0;
+}
+
+#OverviewListView #success {
+    border-right-width: var(--border-width-s);
+    border-right-color: var(--neutral-0-rgb);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}

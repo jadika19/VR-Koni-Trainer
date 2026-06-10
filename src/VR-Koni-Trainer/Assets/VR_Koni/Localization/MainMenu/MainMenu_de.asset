@@ -190,7 +190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 129894204589322240
-    m_Localized: Patientenwahl
+    m_Localized: "Patientin ausw\xE4hlen"
     m_Metadata:
       m_Items: []
   - m_Id: 126610568543248384
@@ -198,7 +198,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 136330747450097664
-    m_Localized: Patienten
+    m_Localized: Patientinnen
     m_Metadata:
       m_Items: []
   - m_Id: 140075911123083264
@@ -505,7 +505,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3635007347220480
-    m_Localized: Patient aktiv setzen
+    m_Localized: Patientin aktiv setzen
     m_Metadata:
       m_Items: []
   - m_Id: 3635359832334336
@@ -527,7 +527,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078785
-    m_Localized: Patient Info
+    m_Localized: Patienteninformation
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078786
