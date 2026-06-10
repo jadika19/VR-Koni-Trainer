@@ -16,6 +16,7 @@
 
     --font-size-vr-s: 26px;
     --font-size-vr-m: 28px;
+    --font-size-vr-l: 35px;
     --font-size-vr-xl: 48px;
     --font-size-vr-2xl: 56px;
 
@@ -42,7 +43,7 @@
     --login-panel-width: 900px;
     --login-panel-height: 900px;
     --login-panel-width-vr: 1100px;
-    --login-panel-height-vr: 1100px;
+    --login-panel-height-vr: 970px;
     --actionbar-size-vr: 128px;
 
     --icon-top-absolute: 55%;

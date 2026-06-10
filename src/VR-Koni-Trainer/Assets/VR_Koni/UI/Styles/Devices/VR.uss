@@ -10,7 +10,7 @@
     --font-size-xs:  var(--font-size-m);
     --font-size-s:   var(--font-size-vr-s);
     --font-size-m:   var(--font-size-vr-m);
-    --font-size-l:   var(--font-size-xl);
+    --font-size-l:   var(--font-size-vr-l);
     --font-size-xl:  var(--font-size-vr-xl);
     --font-size-2xl: var(--font-size-vr-2xl);
     
@@ -18,7 +18,7 @@
     --close-button-size: var(--target-size-world);
     
     --absolute-position-top: var(--absolute-position-top-vr);
-    --absolute-position-left: var(--absolute-position-left -vr);
+    --absolute-position-left: var(--absolute-position-left-vr);
     
     --login-panel-width: var(--login-panel-width-vr);
     --login-panel-height: var(--login-panel-height-vr);
