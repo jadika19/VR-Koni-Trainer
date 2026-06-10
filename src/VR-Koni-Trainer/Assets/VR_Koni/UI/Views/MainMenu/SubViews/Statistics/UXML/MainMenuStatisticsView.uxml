@@ -14,6 +14,11 @@
             <ui:Label name="StatisticsReviewSourceBadge" class="review-source-badge"/>
             <ui:Label name="StatisticsDetailTimestampLabel"/>
         </ui:VisualElement>
+        <ui:VisualElement class="statistics-badges-container">
+            <ui:Label name="StatisticsReviewSourceBadge" class="review-source-badge"/>
+            <ui:Label name="StatisticsUserBadge" class="review-source-badge statistics-user-badge"/>
+        </ui:VisualElement>
+        <ui:Label name="StatisticsDetailTimestampLabel"/>
         <ui:VisualElement name="TabContainer">
             <ui:TabView>
                 <ui:Tab label="Overview" accessibility-label="Overview" focusable="true" tabindex="1">

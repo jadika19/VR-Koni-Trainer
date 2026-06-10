@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
@@ -105,6 +106,23 @@ namespace VR_Koni.UI.MainMenu.Statistics
             View.LoadData(surgeries, isSourceEmpty);
 
             View.SetReviewSourceInfo(reviewDataSource.CurrentReviewSource, reviewDataSource.IsCurrentReviewSourceReadOnly);
+            
+            bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
+            View.SetSelectedUserVisible(isAdmin);
+            if (isAdmin)
+            {
+                string userInfo;
+                if (filterState.UserScope.Type == UserScopeType.AllUsers)
+                {
+                    var table = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                    userInfo = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
+                }
+                else
+                {
+                    userInfo = filterState.UserScope.Username ?? filterState.UserScope.ToString();
+                }
+                View.SetSelectedUserInfo(userInfo);
+            }
         }
 
         private void OnReviewSourceChanged(ReviewDataSource source)

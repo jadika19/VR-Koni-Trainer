@@ -34,6 +34,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         private Label statisticsDetailTimestampLabel;
         private Label statisticsReviewSourceBadge;
+        private Label statisticsUserBadge;
 
         private VisualElement statisticsContentRoot;
         private VisualElement statisticsEmptyState;
@@ -96,11 +97,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsReviewSourceBadge?.SetIsVisible(visible);
         }
 
+        public void SetSelectedUserInfo(string userInfo)
+        {
+            if (statisticsUserBadge != null)
+                statisticsUserBadge.text = userInfo;
+        }
+
+        public void SetSelectedUserVisible(bool visible)
+        {
+            statisticsUserBadge?.SetIsVisible(visible);
+        }
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
             statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
             statisticsReviewSourceBadge = rootElement.Q<Label>("StatisticsReviewSourceBadge");
+            statisticsUserBadge = rootElement.Q<Label>("StatisticsUserBadge");
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
             statisticsTabView = rootElement.Q<TabView>();
