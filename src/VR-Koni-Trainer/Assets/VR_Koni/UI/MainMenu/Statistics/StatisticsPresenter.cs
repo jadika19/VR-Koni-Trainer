@@ -61,6 +61,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
         {
             bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
             filterState.CanSelectUserScope = isAdmin;
+            View.SetReviewSourceVisible(isAdmin);
             if (isAdmin)
             {
                 filterState.SetUserScope(UserScope.AllUsers());

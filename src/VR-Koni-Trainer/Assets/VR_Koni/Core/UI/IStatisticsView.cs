@@ -7,6 +7,7 @@ namespace VR_Koni.Core.UI
     {
         void LoadData(List<Surgery> surgeries, bool isSourceEmpty);
         void SetReviewSourceInfo(ReviewDataSource source, bool isReadOnly);
+        void SetReviewSourceVisible(bool visible);
         void SelectOverview();
         void ClearSelection();
         StatisticsFilterState FilterState { get; set; }

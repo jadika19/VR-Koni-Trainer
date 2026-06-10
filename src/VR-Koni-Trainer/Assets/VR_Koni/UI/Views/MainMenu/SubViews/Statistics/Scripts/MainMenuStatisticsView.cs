@@ -91,6 +91,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsReviewSourceBadge.EnableInClassList("review-source-badge--readonly", isReadOnly);
         }
 
+        public void SetReviewSourceVisible(bool visible)
+        {
+            statisticsReviewSourceBadge?.SetIsVisible(visible);
+        }
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
