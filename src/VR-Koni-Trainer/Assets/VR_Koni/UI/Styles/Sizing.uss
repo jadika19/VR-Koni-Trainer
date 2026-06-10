@@ -26,6 +26,8 @@
     --font-size-world-body: 32px;
     --font-size-world-section: 42px;
     --font-size-world-title: 58px;
+    --textfield-input-size: 72px;
+    --space-ml-vr: 20px;
     
     /*--- Navigation Icon Size ---*/
     --nav-icon-size: 30px;
@@ -47,9 +49,13 @@
     --icon-left-absolute: 90%;
 
 
+
+
     
     /*--- Positions ---*/
     --absolute-position-top: -59px;
     --absolute-position-left: 250px;
+    --absolute-position-top-vr: -69px;
+    --absolute-position-left-vr: 350px;
 }
 

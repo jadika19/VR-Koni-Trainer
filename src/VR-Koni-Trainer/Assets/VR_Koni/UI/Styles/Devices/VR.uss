@@ -17,8 +17,8 @@
     --nav-icon-size: var(--nav-icon-size-vr);
     --close-button-size: var(--target-size-world);
     
-    --absolute-position-top: -69px;
-    --absolute-position-left: 350px;
+    --absolute-position-top: var(--absolute-position-top-vr);
+    --absolute-position-left: var(--absolute-position-left -vr);
     
     --login-panel-width: var(--login-panel-width-vr);
     --login-panel-height: var(--login-panel-height-vr);
@@ -43,8 +43,8 @@
 }
 
 .unity-base-text-field__input {
-    min-height: 72px;
-    padding: 16px 20px;
+    min-height: var(--textfield-input-size);
+    padding: var(--space-m) var(--space-ml-vr);
 }
 
 .unity-toggle__input {
