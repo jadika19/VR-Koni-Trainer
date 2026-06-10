@@ -231,3 +231,14 @@
 .info-button.hidden {
     color: transparent;
 }
+
+.button .button-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.statistics-subview-toggle-button .button-label {
+    -unity-font-style: bold;
+}
