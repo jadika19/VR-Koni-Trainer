@@ -38,7 +38,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ef9cbf3fe3591240aaf4f085fc78aa1
     m_Address: Common_en
@@ -57,14 +56,12 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bc2984aedcf07b043ad6aa3f579fc286
     m_Address: OnBoarding_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: de1b42515c5c3a741a0bfb189bfbc446
     m_Address: Export_en
