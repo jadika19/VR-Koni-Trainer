@@ -32,7 +32,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 31a4e8e3953463a4e983c9c470bfa237
     m_Address: Statistics_de
@@ -45,14 +44,12 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 59a95532a872e5e49b4a5346480d3011
     m_Address: Operation_de
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-de
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a594e5e470fffa941baf5b8adfb52087
     m_Address: Patients_de
