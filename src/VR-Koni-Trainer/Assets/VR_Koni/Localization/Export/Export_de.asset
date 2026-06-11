@@ -133,8 +133,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 26139800728756224
-    m_Localized: Geben Sie die URL zu Ihrem Nextcloud Public Share Ordner ein. Die
-      Datei wird an diesen share hochgeladen.
+    m_Localized: Gib die URL zu deinem Nextcloud Public Share Ordner ein. Die Datei
+      wird an diesen Share hochgeladen.
     m_Metadata:
       m_Items: []
   - m_Id: 26140385729306624
