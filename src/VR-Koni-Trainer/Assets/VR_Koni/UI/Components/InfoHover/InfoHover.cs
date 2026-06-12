@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
-using VContainer;
 using VR_Koni.Core.Services;
 
 namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
@@ -14,8 +13,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
         private int hideToken;
         private const int HIDE_DELAY_MS = 3000;
 
-        private IPlatformService platformService;
-        private bool? useTabletDelayOverride;
+        private bool useTabletDelay;
 
         [UxmlAttribute]
         private string table { get; set; }
@@ -32,17 +30,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             RegisterCallback<DetachFromPanelEvent>(OnDetach);
         }
 
-        [Inject]
-        public void Construct(IPlatformService platformService)
+        public void SetPlatformService(IPlatformService platformService)
         {
-            this.platformService = platformService;
+            useTabletDelay = platformService != null &&
+                             platformService.Scenario == RuntimeScenario.TabletOnly;
         }
         
-        public bool UseTabletDelay
-        {
-            get => useTabletDelayOverride ?? (platformService?.Scenario == RuntimeScenario.TabletOnly);
-            set => useTabletDelayOverride = value;
-        }
+        public bool UseTabletDelay => useTabletDelay;
 
         private void OnAttach(AttachToPanelEvent evt)
         {

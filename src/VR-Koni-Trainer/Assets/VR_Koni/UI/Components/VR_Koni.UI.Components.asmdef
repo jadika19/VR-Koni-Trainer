@@ -4,8 +4,7 @@
   "references": [
     "Unity.Localization",
     "VR_Koni.UI.Base",
-    "VR_Koni.Core",
-    "VContainer"
+    "VR_Koni.Core"
   ],
   "autoReferenced": true
 }
