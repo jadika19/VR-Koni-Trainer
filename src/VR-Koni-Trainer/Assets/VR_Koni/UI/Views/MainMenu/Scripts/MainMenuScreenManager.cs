@@ -646,6 +646,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             accessibility.RegisterElement(viewHeader, AccessibilityRole.Header, labelProvider: () => viewHeader?.text);
             accessibility.RegisterElement(userNameLabel, AccessibilityRole.StaticText, labelProvider: () => userNameLabel?.text);
+
+            RegisterMainMenuSubviewNodes();
         }
 
         private void RegisterSidebarButton(Button button)
@@ -655,6 +657,28 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 AccessibilityRole.Button,
                 onInvoked: () => ScreenReaderHierarchyController.InvokeAsSubmit(button),
                 stateProvider: () => GetButtonState(button));
+        }
+
+        private void RegisterMainMenuSubviewNodes()
+        {
+            RegisterSubviewRoot(homeView.RootElement);
+            RegisterSubviewRoot(statisticsView.RootElement);
+            RegisterSubviewRoot(guideView.RootElement);
+            RegisterSubviewRoot(settingsView.RootElement);
+            RegisterSubviewRoot(tutorialSubView.RootElement);
+            RegisterSubviewRoot(adminView.RootElement);
+            RegisterSubviewRoot(aboutSubView.RootElement);
+
+            VisualElement guideImage = guideView.RootElement?.Q("GuideImageContainer");
+            accessibility.RegisterElement(
+                guideImage,
+                AccessibilityRole.Image,
+                labelProvider: () => "Controller guide image");
+        }
+
+        private void RegisterSubviewRoot(VisualElement root)
+        {
+            accessibility.RegisterFocusableDescendants(root, includeStaticText: true);
         }
 
         private static AccessibilityState GetButtonState(Button button)
