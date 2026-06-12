@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Localization;
+using VContainer;
+using VR_Koni.Core.Services;
 
 namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
 {
@@ -12,8 +14,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
         private int hideToken;
         private const int HIDE_DELAY_MS = 3000;
 
-        private static bool defaultUseTabletDelay = false;
-        
+        private IPlatformService platformService;
         private bool? useTabletDelayOverride;
 
         [UxmlAttribute]
@@ -30,15 +31,16 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             RegisterCallback<AttachToPanelEvent>(OnAttach);
             RegisterCallback<DetachFromPanelEvent>(OnDetach);
         }
-        
-        public static void SetDefaultUseTabletDelay(bool enabled)
+
+        [Inject]
+        public void Construct(IPlatformService platformService)
         {
-            defaultUseTabletDelay = enabled;
+            this.platformService = platformService;
         }
         
         public bool UseTabletDelay
         {
-            get => useTabletDelayOverride ?? defaultUseTabletDelay;
+            get => useTabletDelayOverride ?? (platformService?.Scenario == RuntimeScenario.TabletOnly);
             set => useTabletDelayOverride = value;
         }
 
