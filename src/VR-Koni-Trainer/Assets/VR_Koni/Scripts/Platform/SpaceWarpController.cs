@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Management;
 using UnityEngine.XR.OpenXR;
 using UnityEngine.XR.OpenXR.Features;
 
@@ -29,6 +30,16 @@ namespace VR_Koni.Misc
         }
         void Start()
         {
+            // SpaceWarp is an OpenXR-only feature. If tablet we dont need this
+            XRManagerSettings xrManager = XRGeneralSettings.Instance != null
+                ? XRGeneralSettings.Instance.Manager
+                : null;
+            if (xrManager == null || xrManager.activeLoader == null)
+            {
+                enabled = false;
+                return;
+            }
+
             // Turn on SpaceWarp when scene loads if it is
             // enabled in Project Settings
             m_SpaceWarpFeature =
