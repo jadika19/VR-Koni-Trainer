@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1015237345280
-    m_Localized: ' Benutzername oder Passwort falsch.'
+    m_Localized: Benutzername oder Passwort falsch.
     m_Metadata:
       m_Items: []
   - m_Id: 1071428435968

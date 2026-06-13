@@ -2,10 +2,12 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
+using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure;
 using VR_Koni.Infrastructure.Services;
@@ -273,7 +275,7 @@ namespace VR_Koni.Services
             textRect.offsetMax = new Vector2(-80, -80);
 
             TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-            text.text = "Bitte nehmen Sie das Headset ab\n\nDie Anwendung wird auf dem PC-Bildschirm gezeigt";
+            text.text = new LocalizedString(ProjectConstants.StringTableMainMenu, "Navigation.PcFallback.Message").GetLocalizedString();
             text.color = Color.white;
             text.fontSize = 64;
             text.alignment = TextAlignmentOptions.Center;
