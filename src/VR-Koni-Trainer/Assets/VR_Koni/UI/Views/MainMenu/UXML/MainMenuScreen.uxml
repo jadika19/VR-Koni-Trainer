@@ -62,7 +62,7 @@
                         <ui:VisualElement name="AboutButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="About Notes" class="button-sidebar-label">
                             <Bindings>
-                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.About.Label"/>
+                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Version.Label"/>
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
