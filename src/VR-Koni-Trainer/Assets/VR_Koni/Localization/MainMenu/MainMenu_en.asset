@@ -256,18 +256,6 @@ MonoBehaviour:
     m_Localized: No
     m_Metadata:
       m_Items: []
-  - m_Id: 138978855860768768
-    m_Localized: Setup & Getting Started for All Devices
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138978999628926976
-    m_Localized: Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138979100409663488
-    m_Localized: Link
-    m_Metadata:
-      m_Items: []
   - m_Id: 138981470296281088
     m_Localized: "Meta Quest \u2013 Setup and Getting Started\n"
     m_Metadata:

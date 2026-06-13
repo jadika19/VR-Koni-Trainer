@@ -243,18 +243,6 @@ MonoBehaviour:
     m_Key: Admin.PatientSelection.No.Value
     m_Metadata:
       m_Items: []
-  - m_Id: 138978855860768768
-    m_Key: Tutorial.Generic.Title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138978999628926976
-    m_Key: Tutorial.Generic.Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138979100409663488
-    m_Key: Tutorial.Generic.Link
-    m_Metadata:
-      m_Items: []
   - m_Id: 138981470296281088
     m_Key: Tutorial.MetaQuest.MainTitle
     m_Metadata:
