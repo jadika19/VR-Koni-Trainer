@@ -1,12 +1,10 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using VContainer;
-using VR_Koni.Audio;
 using VR_Koni.Localization;
 using VR_Koni.SDF.Raymarching.Scripts;
 
@@ -60,6 +58,7 @@ namespace VR_Koni.OperationRoom
         private void TriggerHapticFeedbackOnSelectedController()
         {
             if (interactor == null) return;
+            if (interactor.transform.gameObject.GetComponent<NearFarInteractor>() == null) return;
 
             HapticImpulsePlayer hapticImpulsePlayer = interactor.transform.GetComponentInParent<HapticImpulsePlayer>();
             hapticImpulsePlayer.SendHapticImpulse(collisionHapticAmplitude, collisionHapticDuration);
@@ -144,9 +143,7 @@ namespace VR_Koni.OperationRoom
                 StopAllSounds();
             }
             else if (newState == GameManager.GameState.OperationOngoing)
-            {
                 shouldPlayWarning = true;
-            }
         }
 
         private void StopAllSounds()

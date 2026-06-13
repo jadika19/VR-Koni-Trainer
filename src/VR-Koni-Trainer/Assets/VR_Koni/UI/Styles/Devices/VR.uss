@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════════════════
+   Platform_VR.uss — applied when PresenceManager.IsUserPresent
+   World-space panel 1920×1080 px at ~1.5 m viewing distance.
+   Override strategy: redefine design tokens at :root so that
+   every component using var(--font-size-*) / var(--space-*) scales
+   automatically.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+    --font-size-xs:  var(--font-size-m);
+    --font-size-s:   var(--font-size-vr-s);
+    --font-size-m:   var(--font-size-vr-m);
+    --font-size-l:   var(--font-size-vr-l);
+    --font-size-xl:  var(--font-size-vr-xl);
+    --font-size-2xl: var(--font-size-vr-2xl);
+    
+    --nav-icon-size: var(--nav-icon-size-vr);
+    --close-button-size: var(--target-size-world);
+    
+    --absolute-position-top: var(--absolute-position-top-vr);
+    --absolute-position-left: var(--absolute-position-left-vr);
+    
+    --login-panel-width: var(--login-panel-width-vr);
+    --login-panel-height: var(--login-panel-height-vr);
+}
+
+.button {
+    min-height: var(--target-size-world);
+}
+
+.button-sidebar {
+    height: var(--sidebar-button-size-vr);
+    min-height: var(--sidebar-button-size-vr);
+}
+
+.button-icon-sidebar {
+    align-self: center;
+}
+
+#BottomActionBar {
+    height: var(--actionbar-size-vr);
+    min-height: var(--actionbar-size-vr);
+}
+
+.unity-base-text-field__input {
+    min-height: var(--textfield-input-size);
+    padding: var(--space-m) var(--space-ml-vr);
+}
+
+.unity-toggle__input {
+    padding: var(--space-m);
+}
+.unity-toggle__checkmark {
+    padding: var(--space-m);
+}
+
+.dsgvo-toggle {
+    width: var(--icon-size-vr);
+    height: var(--icon-size-vr);
+}
+
+.icon {
+    width: var(--icon-size-vr);
+    height: var(--icon-size-vr);
+    /*top: 14px;*/
+}
+
+.login__panel-background {
+    width: var(--login-panel-width-vr);
+    height: auto;
+    min-height: var(--login-panel-height-vr);
+}
+
+#MainPanelContent {
+    height: auto;
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+/* ── Suppress all hover effects ──────────────────────────────────
+   No mouse cursor in VR — hover states are confusing artefacts */
+.button:hover:enabled {
+    background-color: var(--color-button-bg);
+}
+.button-blue:hover:enabled {
+    background-color: var(--color-button-primary-bg);
+}
+.button-orange:hover:enabled {
+    background-color: var(--color-button-accent-bg);
+}
+
+.dsgvo-toggle:hover {
+    border-color: var(--color-border);
+}
+
+#BottomActionBar {
+    padding: var(--space-none);
+}
+
+.login_register__bottomcontainer {
+    flex-direction: column;
+}
+
+#localDbPathLabel {
+    white-space: normal;
+}

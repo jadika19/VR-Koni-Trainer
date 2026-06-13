@@ -124,7 +124,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14327511019311104
-    m_Localized: "Sie k\xF6nnen sich nun von Ihrem Account abmelden."
+    m_Localized: Du kannst dich nun von deinem Account abmelden.
     m_Metadata:
       m_Items: []
   - m_Id: 14327629797806080
@@ -140,8 +140,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14682820258713600
-    m_Localized: "Sie k\xF6nnen nun den VR KoniTrainer beenden. Vielen Dank f\xFCr
-      die Nutzung des VR KoniTrainers!"
+    m_Localized: "Du kannst nun den VR KoniTrainer beenden. Vielen Dank f\xFCr die
+      Nutzung des VR KoniTrainers!"
     m_Metadata:
       m_Items: []
   - m_Id: 14682985988247552
@@ -157,8 +157,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14325895444713472
-    m_Localized: "Sie k\xF6nnen nun die Operation starten. Stellen Sie sicher, dass
-      Ihr VR-Headset eingeschaltet und bereit ist, bevor Sie fortfahren."
+    m_Localized: "Du kannst nun die Operation starten. Stelle sicher, dass dein VR-Headset
+      eingeschaltet und bereit ist, bevor du fortf\xE4hrst."
     m_Metadata:
       m_Items: []
   - m_Id: 14325960347373568
@@ -279,21 +279,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138981514953035776
-    m_Localized: "Dieses Tutorial unterst\xFCtzt Sie dabei, Ihre Meta Quest strukturiert
+    m_Localized: "Dieses Tutorial unterst\xFCtzt dich dabei, deine Meta Quest strukturiert
       einzurichten und sicher in Betrieb zu nehmen. \xDCber die unten verlinkten
-      Ressourcen erhalten Sie Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
-      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen Sie
-      die Steuerung und typische Interaktionen in VR in Ruhe ausprobieren k\xF6nnen."
+      Ressourcen erh\xE4lst du Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
+      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen du die
+      Steuerung und typische Interaktionen in VR in Ruhe ausprobieren kannst."
     m_Metadata:
       m_Items: []
   - m_Id: 141808847746490368
-    m_Localized: "F\xFCr die erste Einrichtung Ihrer Meta Quest finden Sie das offizielle
+    m_Localized: "F\xFCr die erste Einrichtung deiner Meta Quest findest du das offizielle
       Setup-Video hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141809350500933632
     m_Localized: "Ausf\xFChrliche Hilfe zu Einrichtung, Kontoeinstellungen und grundlegenden
-      Funktionen erhalten Sie hier:"
+      Funktionen erh\xE4lst du hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141809198176395264
@@ -317,8 +317,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 141809755133829120
-    m_Localized: "Wenn Sie VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
-      m\xF6chten, sind diese Inhalte ein guter Startpunkt:"
+    m_Localized: "Wenn du VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
+      m\xF6chtest, sind diese Inhalte ein guter Startpunkt:"
     m_Metadata:
       m_Items: []
   - m_Id: 141809802458161152
@@ -346,21 +346,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138981728992563200
-    m_Localized: "Dieses Tutorial unterst\xFCtzt Sie dabei, Ihre Meta Quest strukturiert
+    m_Localized: "Dieses Tutorial unterst\xFCtzt dich dabei, deine Meta Quest strukturiert
       einzurichten und sicher in Betrieb zu nehmen. \xDCber die unten verlinkten
-      Ressourcen erhalten Sie Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
-      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen Sie
-      die Steuerung und typische Interaktionen in VR in Ruhe ausprobieren k\xF6nnen."
+      Ressourcen erh\xE4lst du Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
+      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen du die
+      Steuerung und typische Interaktionen in VR in Ruhe ausprobieren kannst."
     m_Metadata:
       m_Items: []
   - m_Id: 141826541354999808
-    m_Localized: "F\xFCr die erste Einrichtung Ihrer Oculus finden Sie das offizielle
+    m_Localized: "F\xFCr die erste Einrichtung deiner Oculus findest du das offizielle
       Setup-Video hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141827430862020608
     m_Localized: "Ausf\xFChrliche Hilfe zu Einrichtung, Kontoeinstellungen und grundlegenden
-      Funktionen erhalten Sie hier:"
+      Funktionen erh\xE4lst du hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141826792077910016
@@ -384,7 +384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 141828060146032640
-    m_Localized: "Wenn Sie VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
+    m_Localized: "Wenn du VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
       m\xF6chten, sind diese Inhalte ein guter Startpunkt:"
     m_Metadata:
       m_Items: []
@@ -413,22 +413,22 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138981329879371776
-    m_Localized: "Dieses Tutorial bietet Ihnen einen kompakten Einstieg in die Einrichtung
-      und Nutzung der Valve Index. Die unten aufgef\xFChrten Ressourcen f\xFChren
-      Sie durch die Einrichtung von Headset, Basisstationen und Controllern und zeigen
-      Ihnen anhand ausgew\xE4hlter Beispiele, wie Sie Ihr System testen, den Sitz
-      des Headsets optimieren und sich mit Bewegung und Interaktion in VR vertraut
-      machen k\xF6nnen."
+    m_Localized: "Dieses Tutorial bietet dir einen kompakten Einstieg in die Einrichtung
+      und Nutzung der Valve Index. Die unten aufgef\xFChrten Ressourcen f\xFChrt
+      dich durch die Einrichtung von Headset, Basisstationen und Controllern und
+      zeigt dir anhand ausgew\xE4hlter Beispiele, wie du dein System testen, den
+      Sitz des Headsets optimieren und sich mit Bewegung und Interaktion in VR vertraut
+      machen kannst."
     m_Metadata:
       m_Items: []
   - m_Id: 141804470856048640
-    m_Localized: "F\xFCr die erste Einrichtung der Valve Index und von SteamVR finden
-      Sie hier die offizielle Anleitung von Valve:"
+    m_Localized: "F\xFCr die erste Einrichtung der Valve Index und von SteamVR findest
+      du hier die offizielle Anleitung von Valve:"
     m_Metadata:
       m_Items: []
   - m_Id: 141804835445923840
-    m_Localized: "Eine kompakte \xDCbersicht zur Inbetriebnahme des Headsets erhalten
-      Sie im Quick-Start-Handbuch:"
+    m_Localized: "Eine kompakte \xDCbersicht zur Inbetriebnahme des Headsets erh\xE4lst
+      du im Quick-Start-Handbuch:"
     m_Metadata:
       m_Items: []
   - m_Id: 141804588988620800
@@ -452,8 +452,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 141805580677275648
-    m_Localized: "Wenn Sie erste praktische Erfahrungen in VR sammeln oder Ihre Einrichtung
-      testen m\xF6chten, bieten sich diese Titel an:"
+    m_Localized: "Wenn du erste praktische Erfahrungen in VR sammeln oder deine Einrichtung
+      testen m\xF6chtest, bieten sich diese Titel an:"
     m_Metadata:
       m_Items: []
   - m_Id: 141805659328864256
@@ -466,7 +466,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 141861654717521920
     m_Localized: 'Hinweise zum optimalen Sitz, Komfort und zur Anpassung des Headsets
-      finden Sie hier:'
+      findest du hier:'
     m_Metadata:
       m_Items: []
   - m_Id: 141860728409677824
