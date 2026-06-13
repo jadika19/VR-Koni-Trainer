@@ -16,6 +16,7 @@
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
             <ui:VisualElement name="HeaderSpacer" class="onboarding-header-spacer"/>
             <ui:VisualElement name="StepperContainer" class="stepper-container"/>
+            <ui:Button name="MuteNarratorButton" class="narrator-button button"/>
             <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container">
                 <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button"/>
             </ui:VisualElement>

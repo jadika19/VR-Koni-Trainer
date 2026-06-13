@@ -108,3 +108,30 @@
     color: rgba(255, 0, 0, 0.8);
     border-color: rgba(255, 0, 0, 0.8);
 }
+
+.button.narrator-button {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
+    padding: var(--space-m);
+    margin-right: var(--space-xs);
+    background-color: transparent;
+    border-color: var(--color-accent);
+    border-width: var(--border-width-l);
+    border-radius: 10px;
+    background-image: url("../../../../../UI/Common/Art/icon_audio_on.svg");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--color-accent);
+}
+
+.button.narrator-button:hover {
+    border-color: var(--color-accent-hover);
+    -unity-background-image-tint-color: var(--color-accent-hover);
+}
+
+.button.narrator-button.muted {
+    background-image: url("../../../../../UI/Common/Art/icon_audio_off.svg");
+    border-color: var(--color-text-disabled);
+    -unity-background-image-tint-color: var(--color-text-disabled);
+}
