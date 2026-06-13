@@ -21,8 +21,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
         public Label        PatientChildWishLabel    { get; private set; }
         public Label        PatientDiagnosisLabel    { get; private set; }
         public Image        PatientImage             { get; private set; }
-        public IntegerField MinDepthField            { get; private set; }
-        public IntegerField MaxDepthField            { get; private set; }
+        public TextField    MinDepthField            { get; private set; }
+        public TextField    MaxDepthField            { get; private set; }
         public Button       SaveCutDepthButton       { get; private set; }
 
         private DropdownField      patientDropdown;
@@ -41,11 +41,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientChildWishLabel    = root.Q<Label>("PatientChildWish");
             PatientDiagnosisLabel    = root.Q<Label>("PatientDiagnosis");
             PatientImage             = root.Q<Image>("PatientImage");
-            MinDepthField            = root.Q<IntegerField>("MinDepthField");
-            MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
+            MinDepthField            = root.Q<TextField>("MinDepthField");
+            MaxDepthField            = root.Q<TextField>("MaxDepthField");
             SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
-            MinDepthField.RegisterCallback<PointerDownEvent>(OnMinDepthPointerDown);
-            MaxDepthField.RegisterCallback<PointerDownEvent>(OnMaxDepthPointerDown);
+            MinDepthField.RegisterValueChangedCallback(OnDepthFieldChanged);
+            MaxDepthField.RegisterValueChangedCallback(OnDepthFieldChanged);
             patientDropdown   = root.Q<DropdownField>("PatientDropdown");
             setActiveButton   = root.Q<Button>("SetActivePatientButton");
             activePatientChip = root.Q<VisualElement>("ActivePatientChip");
@@ -119,8 +119,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             Texture2D tex = patient.CervixUIScreenshot ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;
 
-            MinDepthField.value = minDepth;
-            MaxDepthField.value = maxDepth;
+            MinDepthField.value = minDepth.ToString();
+            MaxDepthField.value = maxDepth.ToString();
         }
 
         public void ResetViewSelections() { }
@@ -135,7 +135,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
         private void OnSaveCutDepthClicked()
         {
             if (previewedPatientId <= 0) return;
-            OnCutDepthSaveRequested?.Invoke(previewedPatientId, MinDepthField.value, MaxDepthField.value);
+            int minDepth = ParseDepth(MinDepthField.value);
+            int maxDepth = ParseDepth(MaxDepthField.value);
+            OnCutDepthSaveRequested?.Invoke(previewedPatientId, minDepth, maxDepth);
             ShowSaveConfirmation();
         }
 
@@ -206,8 +208,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             block.Add(contentRow);
             PatientDescriptionScroll.Add(block);
         }
-        private void OnMinDepthPointerDown(PointerDownEvent evt) => MinDepthField.Focus();
-        private void OnMaxDepthPointerDown(PointerDownEvent evt) => MaxDepthField.Focus();
+        private static void OnDepthFieldChanged(ChangeEvent<string> evt)
+        {
+            if (evt.target is not TextField field) return;
+
+            string digitsOnly = new string(evt.newValue.Where(char.IsDigit).ToArray());
+            if (digitsOnly != evt.newValue)
+                field.SetValueWithoutNotify(digitsOnly);
+        }
+
+        private static int ParseDepth(string text) =>
+            int.TryParse(text, out int value) ? value : 0;
 
         private List<string> BuildChoices() =>
             patients.Select(p => p.ID == activePatientId
