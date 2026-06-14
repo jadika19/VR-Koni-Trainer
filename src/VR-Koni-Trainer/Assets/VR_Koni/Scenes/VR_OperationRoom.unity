@@ -9880,8 +9880,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.05, z: 0.6}
-  m_Center: {x: 0, y: 0, z: -0.13}
+  m_Size: {x: 0.03, y: 0.05, z: 0.2}
+  m_Center: {x: 0, y: 0, z: -0.08}
 --- !u!114 &542529612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9913,7 +9913,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 4
+    m_Bits: 256
   m_Handedness: 0
   m_AttachTransform: {fileID: 1096542540}
   m_KeepSelectedTargetValid: 1
@@ -24240,8 +24240,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.05, z: 0.6}
-  m_Center: {x: 0, y: 0, z: -0.13}
+  m_Size: {x: 0.03, y: 0.05, z: 0.2}
+  m_Center: {x: 0, y: 0, z: -0.08}
 --- !u!114 &1121121347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24273,7 +24273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 4
+    m_Bits: 64
   m_Handedness: 0
   m_AttachTransform: {fileID: 1104524084}
   m_KeepSelectedTargetValid: 1
@@ -27452,8 +27452,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.05, z: 0.6}
-  m_Center: {x: 0, y: 0, z: -0.13}
+  m_Size: {x: 0.03, y: 0.05, z: 0.2}
+  m_Center: {x: 0, y: 0, z: -0.08}
 --- !u!114 &1323025205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27485,7 +27485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 4
+    m_Bits: 32
   m_Handedness: 0
   m_AttachTransform: {fileID: 1549618401}
   m_KeepSelectedTargetValid: 1
@@ -29558,6 +29558,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450652698692805}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1616380294
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1616380295}
+  - component: {fileID: 1616380297}
+  - component: {fileID: 1616380296}
+  m_Layer: 0
+  m_Name: ElectroSnareSDF
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1616380295
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616380294}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: -0.000000014901159, z: -0.000000014901159, w: -0.7071068}
+  m_LocalPosition: {x: 0.08105512, y: 0.00034999847, z: -0.18025403}
+  m_LocalScale: {x: 100, y: 100.00005, z: 100.000046}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1096736184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1616380296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616380294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a38147f87d085f547a934b84a2345e10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetTransform: {fileID: 1616380295}
+  koniTransform: {fileID: 1267913122}
+  slingParams:
+    radius: 0.01225
+    xScale: 0.8
+    boxHeight: 0.0019
+    extrusionHeight: 0.0005
+  numEllipsePoints: 64
+  activeSlingSound: {fileID: 850518807}
+  fleshContactSound: {fileID: 850518806}
+  sdfTextureGenerator: {fileID: 309975333}
+  autoSendToGenerator: 1
+  maxDistancePerFrame: 0.0005
+  maxAnglePerFrame: 3
+  maxInterpolationSteps: 100
+  _startRecording: 0
+  _stopRecording: 0
+  _clearRecording: 0
+  _sendToGenerator: 0
+  _isRecording: 0
+  _frameCount: 0
+  _isInside: 0
+  _smokeParticleSystem: {fileID: 1743080606}
+--- !u!114 &1616380297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616380294}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a167d45813436740b363f3af5d36c47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isInitialized: 1
+  debugDrawer: {fileID: 309975334}
+  debugEnabled: 0
+  showAABB: 0
 --- !u!1 &1622376653 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 313730654563304682, guid: 7138dd309bec341489bb9b0217278824,
@@ -36360,8 +36444,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.05, z: 0.6}
-  m_Center: {x: 0, y: 0, z: -0.13}
+  m_Size: {x: 0.03, y: 0.05, z: 0.2}
+  m_Center: {x: 0, y: 0, z: -0.08}
 --- !u!114 &1880575237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36393,7 +36477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 4
+    m_Bits: 128
   m_Handedness: 0
   m_AttachTransform: {fileID: 1249426613}
   m_KeepSelectedTargetValid: 1
@@ -37041,8 +37125,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.05, z: 0.6}
-  m_Center: {x: 0, y: 0, z: -0.13}
+  m_Size: {x: 0.03, y: 0.05, z: 0.2}
+  m_Center: {x: 0, y: 0, z: -0.08}
 --- !u!114 &2002664717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37074,7 +37158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 4
+    m_Bits: 16
   m_Handedness: 0
   m_AttachTransform: {fileID: 578530802}
   m_KeepSelectedTargetValid: 1
@@ -40084,6 +40168,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6323466338469534879, guid: e763fd43d1c568b4aa56befd2e3e155a,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1616380295}
     - targetCorrespondingSourceObject: {fileID: 4356855916748141418, guid: e763fd43d1c568b4aa56befd2e3e155a,
         type: 3}
       insertIndex: 0
