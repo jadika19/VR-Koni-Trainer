@@ -4,6 +4,7 @@ using UnityEngine;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
+using VR_Koni.Features.Study;
 using VR_Koni.OperationRoom;
 
 namespace VR_Koni.UI.Operation
@@ -33,6 +34,8 @@ namespace VR_Koni.UI.Operation
 
         private void HandleOperationCompleted(Surgery surgery)
         {
+            StudyLogger.Log(StudyEventType.TaskCompleted,
+                $"lletz={surgery.LLETZ},depth_mm={surgery.MaxDepthInMm},contact_s={surgery.ContactTimeInSeconds}");
                int successfulToday = GetSuccessfulSurgeriesToday(surgery.Username);
             View.ShowSuccess(
                 surgery.LLETZ,
@@ -62,6 +65,7 @@ namespace VR_Koni.UI.Operation
                 ? FailureChecker.GetLoseCriteriaAsString(gameManager.loseCriteria[0])
                 : string.Empty;
 
+            StudyLogger.Log(StudyEventType.TaskFailed, $"reason={description}");
             View.ShowFailure(description);
         }
     }

@@ -5,6 +5,7 @@ using UnityEngine.Localization.Settings;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
+using VR_Koni.Features.Study;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
 namespace VR_Koni.UI.MainMenu
@@ -55,7 +56,11 @@ namespace VR_Koni.UI.MainMenu
             if (patient != null) ShowDetailsForPatient(patient);
         }
 
-        private void HandleSetActivePatientRequested(int patientId) => service.SelectPatient(patientId);
+        private void HandleSetActivePatientRequested(int patientId)
+        {
+            StudyLogger.Log(StudyEventType.UIInteraction, $"action=patient_selected,patient_id={patientId}");
+            service.SelectPatient(patientId);
+        }
 
         private void HandleServicePatientSelected(IPatientData patient)
         {

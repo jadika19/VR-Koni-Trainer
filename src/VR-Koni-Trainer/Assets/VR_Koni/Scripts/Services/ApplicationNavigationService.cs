@@ -8,6 +8,7 @@ using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure;
+using VR_Koni.Features.Study;
 using VR_Koni.Infrastructure.Services;
 
 namespace VR_Koni.Services
@@ -78,6 +79,7 @@ namespace VR_Koni.Services
         {
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
 
+            StudyLogger.Log(StudyEventType.NavigationEvent, $"target=Login,context={context}");
             pending = null;
             pendingLogin = true;
             sessionService.Logout();
@@ -94,6 +96,7 @@ namespace VR_Koni.Services
         {
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
+            StudyLogger.Log(StudyEventType.NavigationEvent, $"target=MainMenu_{target},context={context}");
             pending = target;
             pendingLogin = false;
             StartNavigation(
@@ -110,9 +113,10 @@ namespace VR_Koni.Services
                 Debug.LogWarning("[Navigation] Operation ignored: platform cannot run operations.");
                 return;
             }
-            
+
             if (IsNavigationRunning(nameof(NavigateToOperation))) return;
 
+            StudyLogger.Log(StudyEventType.NavigationEvent, $"target=Operation,context={context}");
             StartNavigation(
                 NavigateToOperationRoutine(context),
                 NavigationTransition.ToOperation,
