@@ -352,6 +352,7 @@ namespace VR_Koni.Services
 
             Debug.Log("[ApplicationNavigationService] Starting XR subsystems.");
             xr.StartSubsystems();
+            Debug.Log("[ApplicationNavigationService] XR subsystems started.");
         }
     }
 }
