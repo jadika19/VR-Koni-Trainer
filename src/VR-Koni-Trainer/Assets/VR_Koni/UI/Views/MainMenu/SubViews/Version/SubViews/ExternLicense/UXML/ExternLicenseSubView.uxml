@@ -4,12 +4,12 @@
     
     <ui:VisualElement>
         <ui:VisualElement name="detailsContainer">
-            <ui:Button name="detailsCloseButton" class="button" />
-            <ui:ScrollView name="detailsScrollView">
+            <ui:Button name="detailsCloseButton" class="button"  accessibility-label="Close Details" focusable="true" tabindex="1"/>
+            <ui:ScrollView name="detailsScrollView" accessibility-label="Details Scroll View" focusable="true" tabindex="2">
                 
             </ui:ScrollView>
         </ui:VisualElement>
-        <ui:ScrollView name="externalLicenseScrollView">
+        <ui:ScrollView name="externalLicenseScrollView" accessibility-label="External License Scroll View" focusable="true" tabindex="3">
                      
             
         </ui:ScrollView>

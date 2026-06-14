@@ -7,7 +7,7 @@
         <Style src="../Styles/TutorialView.uss" />
 
         <ui:VisualElement name="Content" class="bottom-container">
-            <ui:ScrollView class="tutorial-scroll">
+            <ui:ScrollView class="tutorial-scroll" accessibility-label="Tutorial Links Scroll View" focusable="true" tabindex="1">
                 
                 <ui:VisualElement name="Content" class="main-container">
                     <ui:Label name="MainTitle"
@@ -24,20 +24,20 @@
                               class="tutorial-text"/>
 
                     <ui:Label name="SetupLink"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Setup Link" focusable="true" tabindex="2" accessibility-role="Button"/>
                     
 
                     <ui:Label name="HardwareText"
                               class="tutorial-text"/>
 
                     <ui:Label name="HardwareLink"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Hardware Link" focusable="true" tabindex="3" accessibility-role="Button"/>
                     
                     <ui:Label name="FitGuideText"
                               class="tutorial-text"/>
                     
                     <ui:Label name="FitGuideLink"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Fit Guide Link" focusable="true" tabindex="4" accessibility-role="Button"/>
 
                     <ui:Label name="FurtherTitle"
                               class="tutorial-section-title"/>
@@ -46,16 +46,16 @@
                               class="tutorial-text"/>
                     
                     <ui:Label name="LabLink"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Lab Link" focusable="true" tabindex="5" accessibility-role="Button"/>
                     
                     <ui:Label name="LabLink2"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Lab Link 2" focusable="true" tabindex="6" accessibility-role="Button"/>
                     
                     <ui:Label name="HalfLifeLink"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Half Life Link" focusable="true" tabindex="7" accessibility-role="Button"/>
                     
                     <ui:Label name="CommunityLink"
-                              class="tutorial-link"/>
+                              class="tutorial-link" accessibility-label="Community Link" focusable="true" tabindex="8" accessibility-role="Button"/>
                     
                 </ui:VisualElement>
             </ui:ScrollView>

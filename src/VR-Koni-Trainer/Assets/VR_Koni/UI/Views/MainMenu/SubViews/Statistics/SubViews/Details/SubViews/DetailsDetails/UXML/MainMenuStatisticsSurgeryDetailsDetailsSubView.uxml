@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
     <Style src="../Styles/ImageGallery.uss"/>
     <Style src="project://database/Assets/VR_Koni/SDF/Raymarching/Scripts/CutoutViewer.uss?fileID=7433441132597879392&amp;guid=961b7f2eb9cc433ca4003f0488436c2f&amp;type=3#CutoutViewer"/>
-    <ui:ScrollView name="ContentContainer">
+    <ui:ScrollView name="ContentContainer" accessibility-label="Content" focusable="true" tabindex="1">
         <ui:VisualElement name="DetailsDetailsInformationContainer" class="grid">
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>

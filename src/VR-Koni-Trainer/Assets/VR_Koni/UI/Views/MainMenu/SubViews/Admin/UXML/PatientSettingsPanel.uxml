@@ -25,7 +25,7 @@
                              binding-mode="TwoWay"/>
         </ui:VisualElement>
 
-        <ui:Button name="SaveSettingsButton" text="Save"/>
+        <ui:Button name="SaveSettingsButton" text="Save" accessibility-label="Save" focusable="true" tabindex="1"/>
 
     </ui:VisualElement>
 </ui:UXML>

@@ -8,25 +8,25 @@
 
     <ui:VisualElement name="Content" class="">
         <ui:TabView>
-            <ui:Tab label="Export">
+            <ui:Tab label="Export" accessibility-label="Export" focusable="true" tabindex="1">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.Export"/>
                 </Bindings>
                 <ui:Instance template="exportSubView" name="MainMenuAdminSubViewExportSubView" />
             </ui:Tab>
-            <ui:Tab label="failureCriteria">
+            <ui:Tab label="Failure Criteria" accessibility-label="Failure Criteria" focusable="true" tabindex="2">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.FailureCriteria"/>
                 </Bindings>
                 <VR_Koni.UI.Components.ToggleFailureCriteria.ToggleFailureCriteria name="MainMenuAdminSubViewFailureCriteriaSubView"/>
             </ui:Tab>
-            <ui:Tab label="databaseUpload">
+            <ui:Tab label="Database Upload" accessibility-label="Database Upload" focusable="true" tabindex="3">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Upload.Status"/>
                 </Bindings>
                 <ui:Instance template="databaseUploadSubView" name="MainMenuAdminSubViewDatabaseUploadSubView" />
             </ui:Tab>
-            <ui:Tab label="patientSelection">
+            <ui:Tab label="Patient Selection" accessibility-label="Patient Selection" focusable="true" tabindex="4">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.PatientSelection" />
                 </Bindings>
