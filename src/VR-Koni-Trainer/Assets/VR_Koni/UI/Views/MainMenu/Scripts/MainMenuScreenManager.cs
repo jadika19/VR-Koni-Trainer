@@ -667,7 +667,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             RegisterSubviewRoot(settingsView.RootElement);
             RegisterSubviewRoot(tutorialSubView.RootElement);
             RegisterSubviewRoot(adminView.RootElement);
-            RegisterSubviewRoot(aboutSubView.RootElement);
 
             VisualElement guideImage = guideView.RootElement?.Q("GuideImageContainer");
             accessibility.RegisterElement(
