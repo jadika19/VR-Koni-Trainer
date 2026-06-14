@@ -39816,7 +39816,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 1149534612}
+  - {fileID: 4785423286805918978}
   m_InteractionLayers:
     m_Bits: 65
   m_DistanceCalculationMode: 1
@@ -41749,7 +41749,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 1149534612}
+  - {fileID: 6362229507359015660}
   m_InteractionLayers:
     m_Bits: 17
   m_DistanceCalculationMode: 1
@@ -42400,7 +42400,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 1149534612}
+  - {fileID: 8311229881073850206}
   m_InteractionLayers:
     m_Bits: 33
   m_DistanceCalculationMode: 1
