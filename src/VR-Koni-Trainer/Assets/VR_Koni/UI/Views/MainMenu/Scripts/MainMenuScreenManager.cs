@@ -30,6 +30,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.InfoHover;
+using VR_Koni.Features.Study;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
 {
@@ -426,6 +427,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             this.selectedView = selectedView;
             desiredView = ViewFor(selectedView);
+            StudyLogger.Log(StudyEventType.NavigationEvent, $"menu={desiredView}");
             int switchVersion = ++viewSwitchVersion;
 
             foreach (IMainMenuView view in allViews)
