@@ -81,7 +81,7 @@ namespace VR_Koni.Services
         {
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
 
-            StudyLogger.Log(StudyEventType.NavigationEvent, $"target=Login,context={context}");
+            StudyLogger.Log(StudyEventType.SessionEnd, "reason=logout");
             pending = null;
             pendingLogin = true;
             sessionService.Logout();
