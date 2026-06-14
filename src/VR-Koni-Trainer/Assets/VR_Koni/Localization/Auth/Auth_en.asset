@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 30389600256
-    m_Localized: User Name
+    m_Localized: Username
     m_Metadata:
       m_Items: []
   - m_Id: 87897702400

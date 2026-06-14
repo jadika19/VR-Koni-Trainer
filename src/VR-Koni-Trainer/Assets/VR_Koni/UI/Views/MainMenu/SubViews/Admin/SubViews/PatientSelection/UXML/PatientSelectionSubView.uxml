@@ -7,7 +7,7 @@
         <ui:VisualElement class="patient-header-row">
             <ui:VisualElement class="patient-selector-col">
                 <ui:VisualElement name="DropdownContainer" class="dropdown-container">
-                    <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
+                    <ui:DropdownField name="PatientDropdown" class="patient-dropdown" accessibility-label="Patient Dropdown" focusable="true" tabindex="1"/>
                     <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
                         <ui:Label name="ActivePatientChipLabel" class="active-chip-label">
                             <Bindings>
@@ -63,7 +63,7 @@
                 <ui:VisualElement class="description-container">
                     <ui:VisualElement class="details-divider"/>
                     <ui:ScrollView name="PatientDescriptionScroll"
-                                   class="details-scroll slider" flex-grow="1"/>
+                                   class="details-scroll slider" flex-grow="1" accessibility-label="Patient Description Scroll" focusable="true" tabindex="3"/>
                 </ui:VisualElement>
             </ui:VisualElement>
 
@@ -110,7 +110,7 @@
                             <ui:Label text="mm" class="depth-unit"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Button name="SaveCutDepthButton" class="button save-cut-button">
+                    <ui:Button name="SaveCutDepthButton" class="button save-cut-button" accessibility-label="Save Cut Depth" focusable="true" tabindex="4">
                         <Bindings>
                             <localize:LocalizedString table="Common" entry="Save" property="text"/>
                         </Bindings>
