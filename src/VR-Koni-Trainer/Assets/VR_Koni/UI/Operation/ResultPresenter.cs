@@ -33,7 +33,7 @@ namespace VR_Koni.UI.Operation
 
         private void HandleOperationCompleted(Surgery surgery)
         {
-               int successfulToday = GetSuccessfulSurgeriesToday(surgery.Username);
+            int successfulToday = GetSuccessfulSurgeriesToday(surgery.Username);
             View.ShowSuccess(
                 surgery.LLETZ,
                 surgery.MaxDepthInMm,

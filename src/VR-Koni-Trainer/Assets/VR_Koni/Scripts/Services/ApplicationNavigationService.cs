@@ -10,6 +10,7 @@ using VContainer.Unity;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure;
+using VR_Koni.Features.Study;
 using VR_Koni.Infrastructure.Services;
 
 namespace VR_Koni.Services
@@ -67,6 +68,7 @@ namespace VR_Koni.Services
             this.patientSelectionService = patientSelectionService;
             this.sessionService = sessionService;
             this.platformService = platformService;
+            sessionService.OnLoggedOut += () => StudyLogger.EndSession("logout");
         }
 
         public bool ConsumePendingLogin()
@@ -79,7 +81,6 @@ namespace VR_Koni.Services
         public void NavigateToLogin(NavigationContext context = NavigationContext.Unknown)
         {
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
-
             pending = null;
             pendingLogin = true;
             sessionService.Logout();
@@ -96,6 +97,7 @@ namespace VR_Koni.Services
         {
             if (IsNavigationRunning(nameof(NavigateToMainMenu))) return;
 
+            StudyLogger.Log(StudyEventType.NavigationEvent, $"target=MainMenu_{target},context={context}");
             pending = target;
             pendingLogin = false;
             StartNavigation(
@@ -112,9 +114,10 @@ namespace VR_Koni.Services
                 Debug.LogWarning("[Navigation] Operation ignored: platform cannot run operations.");
                 return;
             }
-            
+
             if (IsNavigationRunning(nameof(NavigateToOperation))) return;
 
+            StudyLogger.Log(StudyEventType.NavigationEvent, $"target=Operation,context={context}");
             StartNavigation(
                 NavigateToOperationRoutine(context),
                 NavigationTransition.ToOperation,
