@@ -40,7 +40,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private readonly MainMenuSettingsView settingsView = new();
         private MainMenuAdminView adminView;
         public MainMenuAdminView AdminView => adminView;
-        private readonly AboutSubView aboutSubView = new();
+        private readonly VersionSubView versionSubView = new();
         private readonly MainMenuTutorialsView tutorialSubView = new();
 
         public enum MainMenuView
@@ -242,7 +242,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             allViews = new IMainMenuView[]
             {
-                homeView, statisticsView, guideView, settingsView, adminView, aboutSubView, tutorialSubView
+                homeView, statisticsView, guideView, settingsView, adminView, versionSubView, tutorialSubView
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
@@ -252,7 +252,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             guideView.SetupVisualElements(rootElement.Q("MainMenuGuideView"));
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
-            aboutSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
+            versionSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
             tutorialSubView.SetupVisualElements(rootElement.Q("MainMenuTutorialsView"));
             
             switchHomeViewButton = rootElement.Q<Button>("HomeButton");
@@ -281,7 +281,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { guideView, switchGuideViewButton },
                 { settingsView, switchSettingsViewButton },
                 { adminView, switchAdminViewButton },
-                { aboutSubView, switchAboutViewButton },
+                { versionSubView, switchAboutViewButton },
                 { tutorialSubView, switchTutorialsViewButton },
             };
 
@@ -292,7 +292,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 { MainMenuView.Guide, guideView },
                 { MainMenuView.Settings, settingsView },
                 { MainMenuView.Admin, adminView },
-                { MainMenuView.About, aboutSubView },
+                { MainMenuView.About, versionSubView },
                 { MainMenuView.Tutorials, tutorialSubView }
             };
 
@@ -307,7 +307,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchGuideViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, guideView);
             switchSettingsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
-            switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, aboutSubView);
+            switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, versionSubView);
             switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
             
             startVRButton.clicked += EnterVR;
