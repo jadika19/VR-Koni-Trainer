@@ -61,8 +61,8 @@ MonoBehaviour:
     m_Localized: "Now, while you are looking through the eyepieces, you can choose
       between 3 magnification levels. \nTo do this, use the marked buttons on the
       controller. Press the top button to zoom in, and the bottom button to zoom
-      out again. Additionally, you can also still move your head slightly forward                                                                                                                                                
-      \r\n      65 +      while zooming."
+      out again. Additionally, you can also still move your head slightly forward
+      while zooming."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
