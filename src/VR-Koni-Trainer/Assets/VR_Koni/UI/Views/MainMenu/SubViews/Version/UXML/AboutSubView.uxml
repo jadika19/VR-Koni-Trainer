@@ -7,19 +7,19 @@
     <ui:Template name="externalLicenseSubView" src="../SubViews/ExternLicense/UXML/ExternLicenseSubView.uxml" />
     
     <ui:TabView>
-        <ui:Tab label="Koni Info" >
+        <ui:Tab label="Koni Info"  accessibility-label="Koni Info" focusable="true" tabindex="1">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIAboutStringTable" entry="KoniInfo"/>
             </Bindings>
             <ui:Instance template="koniInfoSubView" name="koniInfoSubView" class="subview" />
         </ui:Tab>
-        <ui:Tab label="Koni License">
+        <ui:Tab label="Koni License" accessibility-label="Koni License" focusable="true" tabindex="2">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIAboutStringTable" entry="KoniLicense"/>
             </Bindings>
             <ui:Instance template="koniLicenseSubView" name="koniLicenseSubView" class="subview"/>
         </ui:Tab>
-        <ui:Tab label="External Licenses">
+        <ui:Tab label="External Licenses" accessibility-label="External Licenses" focusable="true" tabindex="3">
             <Bindings>
                 <localize:LocalizedString property="label" table="UIAboutStringTable" entry="ExternalLicenses"/>
             </Bindings>

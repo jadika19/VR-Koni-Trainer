@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Accessibility;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -15,7 +16,9 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.OnBoarding;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
+using VR_Koni.GUI;
 using VR_Koni.UI.Base;
+using VR_Koni.UI.Accessibility;
 using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Components.PatientInfo;
 using VR_Koni.UI.MainMenu;
@@ -84,6 +87,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private IReviewAssetPathResolver reviewAssetPathResolver;
         private IMainMenuView selectedView;
         private int viewSwitchVersion;
+        private ScreenReaderHierarchyController accessibility;
 
         [Inject]
         public void InjectDependencies(
@@ -237,6 +241,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
+            accessibility?.Dispose();
+
             allViews = new IMainMenuView[]
             {
                 homeView, statisticsView, guideView, settingsView, adminView, versionSubView, tutorialSubView
@@ -295,6 +301,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             SetAdminButtonVisibility();
             SetStatisticsButtonVisibility();
+
+            accessibility = new ScreenReaderHierarchyController();
+            RegisterAccessibilityNodes();
+            accessibility.Refresh();
             InitializeInfoHovers(rootElement);
         }
         
@@ -354,6 +364,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             settingsPresenter?.Unbind();
             statisticsPresenter?.Unbind();
+            accessibility?.Dispose();
+            accessibility = null;
         }
 
         public override void ResetViewSelections()
@@ -428,6 +440,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             //It is important that the statistics view is always reset to the overview. That is why this is done here.
             if (selectedView is MainMenuStatisticsView statistics)
                 statistics.SwitchToOverviewSubView();
+
+            accessibility?.Refresh();
 
             return switchVersion;
         }
@@ -554,6 +568,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             if (userNameLabel != null)
                 userNameLabel.text = session?.CurrentUser?.Username ?? "";
             SetAdminButtonVisibility();
+            accessibility?.Refresh();
         }
 
         private void QuitButtonClicked()
@@ -578,11 +593,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             // Checks if User is Admin.
             // If user is admin the switchAdminViewButton is displayed otherwise hidden.
             switchAdminViewButton.SetIsVisible(session?.CurrentUser?.IsAdmin() ?? false);
+            accessibility?.Refresh();
         }
         
         private void SetStatisticsButtonVisibility()
         {
             switchStatisticsViewButton.SetIsVisible(true);
+            accessibility?.Refresh();
         }
 
         /// <summary>
@@ -600,6 +617,88 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             if (viewToButtonMap.TryGetValue(selectedView, out Button selectedButton))
                 selectedButton.AddToClassList("selected");
+
+            accessibility?.Refresh();
+        }
+
+        private void RegisterAccessibilityNodes()
+        {
+            if (accessibility == null)
+                return;
+
+            RegisterSidebarButton(switchHomeViewButton);
+            RegisterSidebarButton(switchStatisticsViewButton);
+            RegisterSidebarButton(switchGuideViewButton);
+            RegisterSidebarButton(switchSettingsViewButton);
+            RegisterSidebarButton(switchTutorialsViewButton);
+            RegisterSidebarButton(switchAdminViewButton);
+            RegisterSidebarButton(switchAboutViewButton);
+
+            accessibility.RegisterElement(
+                startVRButton,
+                AccessibilityRole.Button,
+                onInvoked: () => ScreenReaderHierarchyController.InvokeAsSubmit(startVRButton),
+                stateProvider: () => GetButtonState(startVRButton));
+            accessibility.RegisterElement(
+                patientInfoButton,
+                AccessibilityRole.Button,
+                onInvoked: () => ScreenReaderHierarchyController.InvokeAsSubmit(patientInfoButton),
+                stateProvider: () => GetButtonState(patientInfoButton));
+            accessibility.RegisterElement(
+                logoutButton,
+                AccessibilityRole.Button,
+                onInvoked: () => ScreenReaderHierarchyController.InvokeAsSubmit(logoutButton),
+                stateProvider: () => GetButtonState(logoutButton));
+            accessibility.RegisterElement(
+                quitButton,
+                AccessibilityRole.Button,
+                onInvoked: () => ScreenReaderHierarchyController.InvokeAsSubmit(quitButton),
+                stateProvider: () => GetButtonState(quitButton));
+
+            accessibility.RegisterElement(viewHeader, AccessibilityRole.Header, labelProvider: () => viewHeader?.text);
+            accessibility.RegisterElement(userNameLabel, AccessibilityRole.StaticText, labelProvider: () => userNameLabel?.text);
+
+            RegisterMainMenuSubviewNodes();
+        }
+
+        private void RegisterSidebarButton(Button button)
+        {
+            accessibility.RegisterElement(
+                button,
+                AccessibilityRole.Button,
+                onInvoked: () => ScreenReaderHierarchyController.InvokeAsSubmit(button),
+                stateProvider: () => GetButtonState(button));
+        }
+
+        private void RegisterMainMenuSubviewNodes()
+        {
+            RegisterSubviewRoot(homeView.RootElement);
+            RegisterSubviewRoot(statisticsView.RootElement);
+            RegisterSubviewRoot(guideView.RootElement);
+            RegisterSubviewRoot(settingsView.RootElement);
+            RegisterSubviewRoot(tutorialSubView.RootElement);
+            RegisterSubviewRoot(adminView.RootElement);
+
+            VisualElement guideImage = guideView.RootElement?.Q("GuideImageContainer");
+            accessibility.RegisterElement(
+                guideImage,
+                AccessibilityRole.Image,
+                labelProvider: () => "Controller guide image");
+        }
+
+        private void RegisterSubviewRoot(VisualElement root)
+        {
+            accessibility.RegisterFocusableDescendants(root, includeStaticText: true);
+        }
+
+        private static AccessibilityState GetButtonState(Button button)
+        {
+            if (button == null || !button.enabledSelf)
+                return AccessibilityState.Disabled;
+
+            return button.ClassListContains("selected")
+                ? AccessibilityState.Selected
+                : AccessibilityState.None;
         }
     }
 }

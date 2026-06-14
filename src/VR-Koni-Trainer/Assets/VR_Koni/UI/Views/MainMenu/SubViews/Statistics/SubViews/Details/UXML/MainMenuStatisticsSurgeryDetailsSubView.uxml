@@ -10,7 +10,7 @@
     <ui:VisualElement name="Content" class="details-container">
         <ui:VisualElement class="statistics-subview-toggle-button-group-container">
             <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
-                <ui:Button text="Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDetailsButton" class="button statistics-subview-toggle-button title">
+                <ui:Button text="Details" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsDetailsButton" class="button statistics-subview-toggle-button title" accessibility-label="Details" focusable="true" tabindex="1">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Trend.Details.Label"/>
                     </Bindings>
@@ -25,7 +25,7 @@
                         </ui:Label>
                     </ui:VisualElement>
                 </ui:Button>
-                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsVelocityButton" class="button statistics-subview-toggle-button title">
+                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="DetailsVelocityButton" class="button statistics-subview-toggle-button title" accessibility-label="Velocity" focusable="true" tabindex="3">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Trend.Velocity.Label"/>
                     </Bindings>
