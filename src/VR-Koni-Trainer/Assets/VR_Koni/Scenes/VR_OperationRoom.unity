@@ -10282,7 +10282,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 578530801}
   serializedVersion: 2
-  m_LocalRotation: {x: 1, y: -0, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100.000015, y: 100.00006, z: 100.00002}
   m_ConstrainProportionsScale: 0
@@ -10364,8 +10364,8 @@ MonoBehaviour:
     boxHeight: 0.0019
     extrusionHeight: 0.0005
   numEllipsePoints: 64
-  activeSlingSound: {fileID: 850518807}
-  fleshContactSound: {fileID: 850518806}
+  activeSlingSound: {fileID: 1131498340}
+  fleshContactSound: {fileID: 662126494}
   sdfTextureGenerator: {fileID: 309975333}
   autoSendToGenerator: 1
   maxDistancePerFrame: 0.0005
@@ -22814,30 +22814,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
---- !u!114 &850518806 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3933499685953868525, guid: 7728ea29d447224419a2347d714b4f5e,
-    type: 3}
-  m_PrefabInstance: {fileID: 1393834779}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e970154974e41f7b4facd47fdb96cfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &850518807 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3261804861659198929, guid: 7728ea29d447224419a2347d714b4f5e,
-    type: 3}
-  m_PrefabInstance: {fileID: 1393834779}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e970154974e41f7b4facd47fdb96cfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &856847642 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 427675325883961125, guid: 7138dd309bec341489bb9b0217278824,
@@ -24045,7 +24021,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1096542539}
   serializedVersion: 2
-  m_LocalRotation: {x: 1, y: -0, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100.000015, y: 100.00006, z: 100.00002}
   m_ConstrainProportionsScale: 0
@@ -24088,7 +24064,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1104524083}
   serializedVersion: 2
-  m_LocalRotation: {x: 1, y: -0, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100.000015, y: 100.00006, z: 100.00002}
   m_ConstrainProportionsScale: 0
@@ -27108,8 +27084,8 @@ MonoBehaviour:
     boxHeight: 0.0019
     extrusionHeight: 0.0005
   numEllipsePoints: 64
-  activeSlingSound: {fileID: 850518807}
-  fleshContactSound: {fileID: 850518806}
+  activeSlingSound: {fileID: 101302358}
+  fleshContactSound: {fileID: 830850918}
   sdfTextureGenerator: {fileID: 309975333}
   autoSendToGenerator: 1
   maxDistancePerFrame: 0.0005
@@ -27663,8 +27639,8 @@ MonoBehaviour:
     boxHeight: 0.0019
     extrusionHeight: 0.0005
   numEllipsePoints: 64
-  activeSlingSound: {fileID: 850518807}
-  fleshContactSound: {fileID: 850518806}
+  activeSlingSound: {fileID: 1879698652}
+  fleshContactSound: {fileID: 422543868}
   sdfTextureGenerator: {fileID: 309975333}
   autoSendToGenerator: 1
   maxDistancePerFrame: 0.0005
@@ -29361,7 +29337,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1549618400}
   serializedVersion: 2
-  m_LocalRotation: {x: 1, y: -0, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100.000015, y: 100.00006, z: 100.00002}
   m_ConstrainProportionsScale: 0
@@ -29647,8 +29623,8 @@ MonoBehaviour:
     boxHeight: 0.0019
     extrusionHeight: 0.0005
   numEllipsePoints: 64
-  activeSlingSound: {fileID: 850518807}
-  fleshContactSound: {fileID: 850518806}
+  activeSlingSound: {fileID: 2089448001}
+  fleshContactSound: {fileID: 977532011}
   sdfTextureGenerator: {fileID: 309975333}
   autoSendToGenerator: 1
   maxDistancePerFrame: 0.0005
@@ -29846,8 +29822,8 @@ MonoBehaviour:
     boxHeight: 0.0019
     extrusionHeight: 0.0005
   numEllipsePoints: 64
-  activeSlingSound: {fileID: 850518807}
-  fleshContactSound: {fileID: 850518806}
+  activeSlingSound: {fileID: 1882323442}
+  fleshContactSound: {fileID: 376072364}
   sdfTextureGenerator: {fileID: 309975333}
   autoSendToGenerator: 1
   maxDistancePerFrame: 0.0005
