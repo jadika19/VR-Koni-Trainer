@@ -222,9 +222,14 @@
 .TrendDeviationInfo > .label,
 .DetailsInfoHover > .label {
     font-size: var(--nav-icon-size);
+    color: var(--color-white-rgb);
     -unity-text-align: middle-center;
     width: var(--nav-icon-size);
     height: var(--nav-icon-size);
+}
+
+.info-button.hidden {
+    color: transparent;
 }
 
 .button .button-content {
