@@ -3,6 +3,7 @@ using UnityEngine.Localization;
 using UnityEngine.UIElements;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using VR_Koni.Core;
+using VR_Koni.Features.Study;
 
 namespace VR_Koni.SDF.Raymarching.Scripts
 {
@@ -69,7 +70,11 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 openViewerButton.AddToClassList("button");
                 openViewerButton.AddToClassList("title");
                 openViewerButton.AddToClassList("cutout-viewer-button");
-                openViewerButton.clicked += () => { SetFullscreenImage(RenderTexture); };
+                openViewerButton.clicked += () =>
+                {
+                    StudyLogger.Log(StudyEventType.UIInteraction, "action=cutout_viewer_opened");
+                    SetFullscreenImage(RenderTexture);
+                };
                 buttonContainer.Add(openViewerButton);
                 Add(buttonContainer);
             }

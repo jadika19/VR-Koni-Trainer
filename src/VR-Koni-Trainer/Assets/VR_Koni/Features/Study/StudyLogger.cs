@@ -8,13 +8,10 @@ namespace VR_Koni.Features.Study
     public enum StudyEventType
     {
         SessionStart,
+        SessionEnd,
         NavigationEvent,
         OnboardingStep,
-        OperationEvent,
-        UIInteraction,
-        TaskCompleted,
-        TaskFailed,
-        Error
+        UIInteraction
     }
 
     public static class StudyLogger
@@ -34,6 +31,8 @@ namespace VR_Koni.Features.Study
         {
 #if UNITY_EDITOR
             if (!UnityEditor.EditorPrefs.GetBool("VRKoni.StudyLogger.Active", false)) return;
+#else
+            if (!System.Array.Exists(System.Environment.GetCommandLineArgs(), a => a == "--study-logging")) return;
 #endif
             lock (_lock)
             {
@@ -50,9 +49,10 @@ namespace VR_Koni.Features.Study
                 _filePath = Path.Combine(dir, $"study_{participantId}_{ts}.csv");
 
                 File.WriteAllText(_filePath,
-                    "seq_num,event_type,timestamp,participant_id,session_id,elapsed_ms,scene_name,details\n");
+                    "seq_num,activity,timestamp,participant_id,session_id,elapsed_ms,scene_name,details\n");
             }
 
+            Application.quitting += OnApplicationQuitting;
             Log(StudyEventType.SessionStart, $"participant={participantId}");
             Debug.Log($"[StudyLogger] Logging started — participant={participantId}, file={_filePath}");
         }
@@ -81,6 +81,12 @@ namespace VR_Koni.Features.Study
 
                 File.AppendAllText(_filePath, row);
             }
+        }
+
+        private static void OnApplicationQuitting()
+        {
+            Log(StudyEventType.SessionEnd, $"participant={_participantId}");
+            Application.quitting -= OnApplicationQuitting;
         }
 
         private static string Escape(string value)
