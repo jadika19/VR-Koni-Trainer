@@ -2,10 +2,12 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
+using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Infrastructure;
 using VR_Koni.Infrastructure.Services;
@@ -142,8 +144,6 @@ namespace VR_Koni.Services
             {
                 activeTransition = transition;
                 activeContext = context;
-                Debug.Log(
-                    $"[ApplicationNavigationService] Starting {transition} from {currentMode}. Context: {context}.");
                 applicationManager.StartIEnumerator(routine);
             }
             catch (Exception e)
@@ -160,8 +160,6 @@ namespace VR_Koni.Services
         {
             try
             {
-                Debug.Log(
-                    $"[ApplicationNavigationService] Loading ConsultationRoom for {targetMode}. Context: {context}.");
                 yield return PrepareXrForConsultationRoom();
 
                 yield return UnloadActiveScenes();
@@ -171,8 +169,6 @@ namespace VR_Koni.Services
 
                 activeMainScene = "ConsultationRoom";
                 currentMode = targetMode;
-                Debug.Log(
-                    $"[ApplicationNavigationService] Navigation complete. Current mode: {currentMode}. Context: {context}.");
             }
             finally
             {
@@ -185,14 +181,12 @@ namespace VR_Koni.Services
         {
             if (!string.IsNullOrEmpty(activeSecondaryScene))
             {
-                Debug.Log($"[ApplicationNavigationService] Unloading secondary scene: {activeSecondaryScene}");
                 yield return SceneHelper.UnloadScene(activeSecondaryScene);
                 activeSecondaryScene = null;
             }
 
             if (!string.IsNullOrEmpty(activeMainScene))
             {
-                Debug.Log($"[ApplicationNavigationService] Unloading main scene: {activeMainScene}");
                 yield return SceneHelper.UnloadScene(activeMainScene);
                 activeMainScene = null;
             }
@@ -210,7 +204,6 @@ namespace VR_Koni.Services
             ShowPcHeadsetFallbackFrame();
             yield return new WaitForEndOfFrame();
 
-            Debug.Log("[ApplicationNavigationService] Stopping and deinitializing XR for ConsultationRoom.");
             xr.StopSubsystems();
             xr.DeinitializeLoader();
         }
@@ -273,7 +266,7 @@ namespace VR_Koni.Services
             textRect.offsetMax = new Vector2(-80, -80);
 
             TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-            text.text = "Bitte nehmen Sie das Headset ab\n\nDie Anwendung wird auf dem PC-Bildschirm gezeigt";
+            text.text = new LocalizedString(ProjectConstants.StringTableMainMenu, "Navigation.PcFallback.Message").GetLocalizedString();
             text.color = Color.white;
             text.fontSize = 64;
             text.alignment = TextAlignmentOptions.Center;
@@ -284,8 +277,6 @@ namespace VR_Koni.Services
         {
             try
             {
-                Debug.Log(
-                    $"[ApplicationNavigationService] Loading operation scenes. Context: {context}.");
                 if (patientSelectionService.SelectedPatient == null)
                 {
                     Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
@@ -304,8 +295,6 @@ namespace VR_Koni.Services
                 }
 
                 currentMode = AppMode.Operation;
-                Debug.Log(
-                    $"[ApplicationNavigationService] Navigation complete. Current mode: {currentMode}. Context: {context}.");
             }
             finally
             {
@@ -325,12 +314,11 @@ namespace VR_Koni.Services
 
             if (!xr.isInitializationComplete || xr.activeLoader == null)
             {
-                Debug.Log("[ApplicationNavigationService] Initializing XR loader.");
                 yield return xr.InitializeLoader();
             }
             else
             {
-                Debug.Log("[ApplicationNavigationService] XR loader already initialized; skipping InitializeLoader.");
+                Debug.LogWarning("[ApplicationNavigationService] XR loader already initialized; skipping InitializeLoader.");
             }
         }
 
@@ -348,8 +336,7 @@ namespace VR_Koni.Services
                 Debug.LogWarning("[ApplicationNavigationService] XR loader is not available; continuing without XR subsystems.");
                 return;
             }
-
-            Debug.Log("[ApplicationNavigationService] Starting XR subsystems.");
+            
             xr.StartSubsystems();
         }
     }
