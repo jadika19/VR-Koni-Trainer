@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using VContainer;
 using VR_Koni.Core.Services;
+using VR_Koni.Features.Study;
 
 namespace VR_Koni.OnBoarding
 {
@@ -195,6 +196,7 @@ namespace VR_Koni.OnBoarding
             if (isTutorialActive)
             {
                 _currentState = newState;
+                StudyLogger.Log(StudyEventType.OnboardingStep, $"state={newState}");
 
                 if (!onboardingFlowService.IsCompletionState(_currentState))
                 {
@@ -383,6 +385,7 @@ namespace VR_Koni.OnBoarding
             DeactivateAllOutlines();
             SetScreenActive(false);
             SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
+            StudyLogger.Log(StudyEventType.UIInteraction, "action=tutorial_closed");
             OnBoardingClosed?.Invoke();
         }
 
