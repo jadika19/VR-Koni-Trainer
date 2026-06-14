@@ -5,8 +5,8 @@
         <ui:VisualElement name="SurgerySelectorLabelContainer" class="surgeryLabelContainer">
             <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label"/>
         </ui:VisualElement>
-        <ui:DropdownField name="PatientDropdownSelector" class="action"/>
-        <ui:DropdownField name="SurgeryDropdownSelector" class="action"/>
+        <ui:DropdownField name="PatientDropdownSelector" class="action" accessibility-label="Patient Dropdown Selector" focusable="true" tabindex="1"/>
+        <ui:DropdownField name="SurgeryDropdownSelector" class="action" accessibility-label="Surgery Dropdown Selector" focusable="true" tabindex="2"/>
     </ui:VisualElement>
     <ui:VisualElement name="OverviewContent">
         <ui:VisualElement name="table-footer-container"/>

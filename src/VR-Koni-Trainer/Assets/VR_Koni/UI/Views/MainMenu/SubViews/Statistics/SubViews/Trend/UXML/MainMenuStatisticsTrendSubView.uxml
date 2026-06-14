@@ -7,7 +7,7 @@
     <ui:VisualElement name="Content" class="trend-container">
         <ui:VisualElement class="statistics-subview-toggle-button-group-container">
             <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
-                <ui:Button text="Outcome" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendOutcomeButton" class="button statistics-subview-toggle-button">
+                <ui:Button text="Outcome" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendOutcomeButton" class="button statistics-subview-toggle-button" accessibility-label="Outcome" focusable="true" tabindex="1">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Trend.Outcome.Label" />
                     </Bindings>
@@ -22,7 +22,7 @@
                         </ui:Label>
                     </ui:VisualElement>
                 </ui:Button>
-                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendVelocityButton" class="button statistics-subview-toggle-button">
+                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendVelocityButton" class="button statistics-subview-toggle-button" accessibility-label="Velocity" focusable="true" tabindex="3">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Trend.Velocity.Label" />
                     </Bindings>
@@ -44,7 +44,7 @@
                 <ui:VisualElement name="SurgeryTrendSelectorLabelContainer " class="surgeryTrendLabelContainer">
                     <ui:Label name="SurgeryTrendLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label" />
                 </ui:VisualElement>
-                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action" />
+                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action"  accessibility-label="Surgery Trend Dropdown Selector" focusable="true" tabindex="5"/>
             </ui:VisualElement>
             <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" name="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview"/>
             <ui:Instance template="MainMenuStatisticsDepthSubView" name="MainMenuStatisticsDepthSubView" class="subview statistics-subview"/>
