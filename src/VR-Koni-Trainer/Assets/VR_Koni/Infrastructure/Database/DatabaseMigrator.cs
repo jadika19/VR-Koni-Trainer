@@ -21,7 +21,7 @@ namespace VR_Koni.Infrastructure.Database
         ///   5 → remove tutorial_progress from user table
         ///   6 → surgery.patient_id column migrated from finding_id
         /// </summary>
-        public const int TargetDbVersion = 6;
+        public const int TargetDbVersion = 7;
 
         private readonly DatabaseConnection db;
 
@@ -226,6 +226,41 @@ namespace VR_Koni.Infrastructure.Database
                             cmd.CommandText = "UPDATE surgery SET patient_id = finding_id;";
                             cmd.ExecuteNonQuery();
                         }
+                    }
+                    break;
+                case 7:
+                    using (IDbCommand cmd=con.CreateCommand())
+                    {
+                        cmd.CommandText=@"
+                        CREATE TABLE IF NOT EXISTS sling(
+                            id INTEGER PRIMARY KEY,
+                            name VARCHAR(100) NOT NULL
+                        );
+                        ";
+                        cmd.ExecuteNonQuery();
+                        cmd.CommandText=@"
+                        IINSERT OR IGNORE INTO sling (id, name) VALUES (1, 'Default');
+                        INSERT OR IGNORE INTO sling (id, name) VALUES (2, 'Snare_10w10h');
+                        INSERT OR IGNORE INTO sling (id, name) VALUES (3, 'Snare_15w12h');
+                        INSERT OR IGNORE INTO sling (id, name) VALUES (4, 'Snare_15w15h');
+                        INSERT OR IGNORE INTO sling (id, name) VALUES (5, 'Snare_20w15h');
+                        INSERT OR IGNORE INTO sling (id, name) VALUES (6, 'Snare_25w8h');";
+                        cmd.ExecuteNonQuery();
+                        bool hasSlingId=false;
+                        cmd.CommandText=" PRAGMA table_info(surgery);";
+                        using(IDataReader reader = cmd.ExecuteReader())
+                        {
+                            while(reader.Read())
+                             if(reader.GetString(1)=="sling_id"){hasSlingId=true;break;}
+                        }
+                        if (!hasSlingId)
+                        {
+                            cmd.CommandText="ALTER TABLE surgery ADD COLUMN sling_id INTEGER DEFAULT 1;";
+                            cmd.ExecuteNonQuery();
+                        }
+                        
+                        
+
                     }
                     break;
 
