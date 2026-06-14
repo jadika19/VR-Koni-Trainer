@@ -15,7 +15,6 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.OnBoarding;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
-using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Components.PatientInfo;
@@ -27,6 +26,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
+using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
 {
@@ -295,6 +295,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             SetAdminButtonVisibility();
             SetStatisticsButtonVisibility();
+            InitializeInfoHovers(rootElement);
+        }
+        
+        private void InitializeInfoHovers(VisualElement root)
+        {
+            if (root == null) return;
+
+            root.Query<InfoHover>().ForEach(hover =>
+                                                hover.SetPlatformService(platformService)
+                                           );
         }
 
         public override void SubscribeToEvents()
