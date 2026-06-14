@@ -62,7 +62,8 @@ MonoBehaviour:
     m_Localized: "Jetzt kannst du, w\xE4hrend du durch die Okulare schaust, zwischen
       3 Vergr\xF6\xDFerungsstufen w\xE4hlen. \nBenutze dazu die markierten Kn\xF6pfe
       am Controller. Dr\xFCcke den oberen Knopf, um hineinzuzoomen, und den unteren
-      Knopf, um wieder herauszuzoomen."
+      Knopf, um wieder herauszuzoomen. Zus\xE4tzlich kannst du deinen Kopf auch beim
+      Zoomen noch leicht nach vorne bewegen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
