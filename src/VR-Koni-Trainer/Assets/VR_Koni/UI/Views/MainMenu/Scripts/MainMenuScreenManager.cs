@@ -30,6 +30,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
 using VR_Koni.UI.Common.Scripts.Components.InfoHover;
+using VR_Koni.Features.Study;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
 {
@@ -412,11 +413,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             return target;
         }
 
-        private void SwitchToView(ClickEvent _, IMainMenuView selectedView)
+        private void SwitchToView(ClickEvent evt, IMainMenuView selectedView)
         {
             int switchVersion = ApplySelectedView(selectedView);
             if (switchVersion == 0) return;
 
+            if (evt != null)
+                StudyLogger.Log(StudyEventType.NavigationEvent, $"menu={desiredView}");
             UpdateViewHeaderAsync(selectedView, switchVersion);
         }
 
