@@ -11,7 +11,7 @@ public class RadialMenuTrigger : MonoBehaviour
     
     [SerializeField] private GameObject target;
 
-    private bool isLeftHanded = false;
+    private bool isLeftHanded;
     private ISessionService sessionService;
     private bool subscribedToMenuAction;
 

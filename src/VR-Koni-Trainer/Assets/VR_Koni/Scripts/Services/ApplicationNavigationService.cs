@@ -224,7 +224,7 @@ namespace VR_Koni.Services
 
         private static void ShowPcHeadsetFallbackFrame()
         {
-            Camera camera = Camera.main ?? UnityEngine.Object.FindObjectOfType<Camera>();
+            Camera camera = Camera.main ?? UnityEngine.Object.FindFirstObjectByType<Camera>();
             if (camera == null)
             {
                 Debug.LogWarning("[ApplicationNavigationService] Cannot show PC headset fallback: no camera found.");
@@ -279,7 +279,7 @@ namespace VR_Koni.Services
             text.color = Color.white;
             text.fontSize = 64;
             text.alignment = TextAlignmentOptions.Center;
-            text.enableWordWrapping = true;
+            text.textWrappingMode = TextWrappingModes.Normal;
         }
 
         private IEnumerator NavigateToOperationRoutine(NavigationContext context)
@@ -289,9 +289,8 @@ namespace VR_Koni.Services
                 Debug.Log(
                     $"[ApplicationNavigationService] Loading operation scenes. Context: {context}.");
                 if (patientSelectionService.SelectedPatient == null)
-                {
                     Debug.LogWarning("[ApplicationNavigationService] No selected patient available before operation load.");
-                }
+                
                 
                 yield return UnloadActiveScenes();
                 

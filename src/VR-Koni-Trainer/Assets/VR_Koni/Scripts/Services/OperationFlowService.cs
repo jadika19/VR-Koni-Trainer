@@ -46,14 +46,23 @@ namespace VR_Koni.Services
         {
             Debug.Log($"[OperationFlowService] Preparing operation room for exit. Context: {context}.");
 
-            foreach (RadialMenuTrigger radialMenuTrigger in Object.FindObjectsOfType<RadialMenuTrigger>(true))
+            foreach (RadialMenuTrigger radialMenuTrigger in Object.FindObjectsByType<RadialMenuTrigger>(FindObjectsSortMode.None))
+            {
                 radialMenuTrigger.PrepareForOperationExit();
+            }
 
-            foreach (SmokeExhaustSound smokeExhaustSound in Object.FindObjectsOfType<SmokeExhaustSound>(true))
+
+            foreach (SmokeExhaustSound smokeExhaustSound in Object.FindObjectsByType<SmokeExhaustSound>(FindObjectsSortMode.None))
+            {
                 smokeExhaustSound.PrepareForOperationExit();
+            }
 
-            foreach (OnBoardingManager onBoardingManager in Object.FindObjectsOfType<OnBoardingManager>(true))
+
+            foreach (OnBoardingManager onBoardingManager in Object.FindObjectsByType<OnBoardingManager>(FindObjectsSortMode.None))
+            {
                 onBoardingManager.PrepareForOperationExit();
+            }
+                
         }
 
         private static NavigationContext ToNavigationContext(OperationFlowContext context)

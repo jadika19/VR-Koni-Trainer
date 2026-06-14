@@ -32,7 +32,7 @@ namespace VR_Koni.UI.Views.HeightAdjustment.Scripts
             this.prefsRepo = prefsRepo;
         }
 
-        private void Awake()
+        private new void Awake()
         {
             GameObject[] patientObjects = GameObject.FindGameObjectsWithTag("Patient");
             gameObjectsToMove = new Tuple<GameObject, Vector3>[patientObjects.Length];

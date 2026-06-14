@@ -66,8 +66,10 @@ namespace VR_Koni.Scopes
 
         private static void InjectAllInScene<T>(IObjectResolver resolver) where T : Component
         {
-            foreach (T component in Object.FindObjectsOfType<T>(true))
+            foreach (T component in FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
                 resolver.Inject(component);
+            }
         }
     }
 }
