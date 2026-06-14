@@ -29,6 +29,7 @@ using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts;
+using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 
 namespace VR_Koni.UI.Views.MainMenu.Scripts
 {
@@ -304,6 +305,16 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             accessibility = new ScreenReaderHierarchyController();
             RegisterAccessibilityNodes();
             accessibility.Refresh();
+            InitializeInfoHovers(rootElement);
+        }
+        
+        private void InitializeInfoHovers(VisualElement root)
+        {
+            if (root == null) return;
+
+            root.Query<InfoHover>().ForEach(hover =>
+                                                hover.SetPlatformService(platformService)
+                                           );
         }
 
         public override void SubscribeToEvents()
