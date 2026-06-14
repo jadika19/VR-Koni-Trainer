@@ -5,6 +5,7 @@
     <ui:Template name="exportSubView" src="../../../../../../Features/DataTransfer/Views/ExportView.uxml" />
     <ui:Template name="databaseUploadSubView" src="../../../../../../Features/DataTransfer/Views/DatabaseUploadView.uxml" />
     <ui:Template name="patientSelectionSubView" src="../SubViews/PatientSelection/UXML/PatientSelectionSubView.uxml" />
+    <ui:Template name="nextcloudImportSubView" src="../SubViews/NextcloudImport/UXML/NextcloudImportSubView.uxml" />
 
     <ui:VisualElement name="Content" class="">
         <ui:TabView>
@@ -31,6 +32,12 @@
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.PatientSelection" />
                 </Bindings>
                 <ui:Instance template="patientSelectionSubView" name="MainMenuAdminSubViewPatientSelectionSubView" />
+            </ui:Tab>
+            <ui:Tab label="nextcloudImport">
+                <Bindings>
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.NextcloudImport" />
+                </Bindings>
+                <ui:Instance template="nextcloudImportSubView" name="MainMenuAdminSubViewNextcloudImportSubView" />
             </ui:Tab>
         </ui:TabView>
     </ui:VisualElement>

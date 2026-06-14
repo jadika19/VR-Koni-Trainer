@@ -1,0 +1,85 @@
+.import-root {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.import-header {
+    margin-bottom: 20px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.title-label {
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: white;
+}
+
+.state-container {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    display: none; /* hidden by default */
+}
+
+.state-label {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.state-sub-label {
+    font-size: 14px;
+    margin-bottom: 20px;
+    white-space: normal;
+}
+
+.error-text {
+    color: #ff6b6b;
+}
+
+.content-container {
+    flex-grow: 1;
+    display: none; /* hidden by default */
+}
+
+.package-list {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Package List Item Styles */
+.package-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.package-info-container {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.package-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: white;
+}
+
+.package-details {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+}
+
+.download-button {
+    width: 120px;
+    height: 35px;
+}
