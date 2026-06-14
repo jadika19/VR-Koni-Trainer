@@ -83,11 +83,15 @@ namespace VR_Koni.Features.Study
             }
         }
 
-        private static void OnApplicationQuitting()
+        public static void EndSession(string reason)
         {
-            Log(StudyEventType.SessionEnd, $"participant={_participantId}");
+            if (!_enabled) return;
+            Log(StudyEventType.SessionEnd, $"reason={reason}");
+            lock (_lock) { _enabled = false; }
             Application.quitting -= OnApplicationQuitting;
         }
+
+        private static void OnApplicationQuitting() => EndSession("app_quit");
 
         private static string Escape(string value)
         {

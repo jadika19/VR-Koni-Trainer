@@ -68,6 +68,7 @@ namespace VR_Koni.Services
             this.patientSelectionService = patientSelectionService;
             this.sessionService = sessionService;
             this.platformService = platformService;
+            sessionService.OnLoggedOut += () => StudyLogger.EndSession("logout");
         }
 
         public bool ConsumePendingLogin()
@@ -80,8 +81,6 @@ namespace VR_Koni.Services
         public void NavigateToLogin(NavigationContext context = NavigationContext.Unknown)
         {
             if (IsNavigationRunning(nameof(NavigateToLogin))) return;
-
-            StudyLogger.Log(StudyEventType.SessionEnd, "reason=logout");
             pending = null;
             pendingLogin = true;
             sessionService.Logout();

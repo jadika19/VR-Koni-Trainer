@@ -413,11 +413,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             return target;
         }
 
-        private void SwitchToView(ClickEvent _, IMainMenuView selectedView)
+        private void SwitchToView(ClickEvent evt, IMainMenuView selectedView)
         {
             int switchVersion = ApplySelectedView(selectedView);
             if (switchVersion == 0) return;
 
+            if (evt != null)
+                StudyLogger.Log(StudyEventType.NavigationEvent, $"menu={desiredView}");
             UpdateViewHeaderAsync(selectedView, switchVersion);
         }
 
@@ -427,7 +429,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             this.selectedView = selectedView;
             desiredView = ViewFor(selectedView);
-            StudyLogger.Log(StudyEventType.NavigationEvent, $"menu={desiredView}");
             int switchVersion = ++viewSwitchVersion;
 
             foreach (IMainMenuView view in allViews)
