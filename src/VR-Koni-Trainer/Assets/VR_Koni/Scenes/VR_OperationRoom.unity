@@ -37319,6 +37319,36 @@ MonoBehaviour:
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+--- !u!23 &2013006642 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 485020190252467282, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+    type: 3}
+  m_PrefabInstance: {fileID: 5892483976610634853}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2013006643 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1986825652449982857, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+    type: 3}
+  m_PrefabInstance: {fileID: 5892483976610634853}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2013006644 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2328446641416927154, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+    type: 3}
+  m_PrefabInstance: {fileID: 5892483976610634853}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2013006645 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5357624467456862146, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+    type: 3}
+  m_PrefabInstance: {fileID: 5892483976610634853}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2013006646 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8918054059702915581, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+    type: 3}
+  m_PrefabInstance: {fileID: 5892483976610634853}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2023673371
 GameObject:
   m_ObjectHideFlags: 0
@@ -40974,19 +41004,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HapticFeedback
   collisionHapticDuration: 0.1
   collisionHapticAmplitude: 0.5
-  sdfSling: {fileID: 700548549}
+  sdfSling: {fileID: 586747541}
   plasticPointTransforms:
-  - {fileID: 1393834790}
-  - {fileID: 1393834789}
-  - {fileID: 1393834788}
-  - {fileID: 1393834787}
-  - {fileID: 1393834786}
-  - {fileID: 1393834785}
-  - {fileID: 1393834784}
-  - {fileID: 1393834783}
-  - {fileID: 1393834781}
-  ttsAttentionSoundDe: {fileID: 1810834791}
-  ttsAttentionSoundEn: {fileID: 1535347597}
+  - {fileID: 1747758444}
+  - {fileID: 1971212217}
+  - {fileID: 1643036742}
+  - {fileID: 686897152}
+  - {fileID: 857070432}
+  - {fileID: 1165639624}
+  - {fileID: 2088150017}
+  - {fileID: 378645976}
+  - {fileID: 1765012819}
+  ttsAttentionSoundDe: {fileID: 1366523642}
+  ttsAttentionSoundEn: {fileID: 1004675081}
 --- !u!114 &5892483976610634856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41012,24 +41042,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf331aab28a2641b61e78782bfaf91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sdfSling: {fileID: 700548549}
+  sdfSling: {fileID: 586747541}
   maxContactTime: 8
   wirePointTransforms:
-  - {fileID: 1393834790}
-  - {fileID: 1393834789}
-  - {fileID: 1393834788}
-  - {fileID: 1393834787}
-  - {fileID: 1393834786}
-  - {fileID: 1393834785}
-  - {fileID: 1393834784}
-  - {fileID: 1393834783}
-  - {fileID: 1393834781}
+  - {fileID: 1747758444}
+  - {fileID: 1971212217}
+  - {fileID: 1643036742}
+  - {fileID: 686897152}
+  - {fileID: 857070432}
+  - {fileID: 1165639624}
+  - {fileID: 2088150017}
+  - {fileID: 378645976}
+  - {fileID: 1765012819}
   plasticPointTransforms:
-  - {fileID: 1393834790}
-  - {fileID: 1393834781}
-  - {fileID: 1097824487}
-  - {fileID: 891371760}
-  rayCastOriginTransform: {fileID: 1393834791}
+  - {fileID: 1747758444}
+  - {fileID: 1765012819}
+  - {fileID: 1790603769}
+  - {fileID: 1237528927}
+  rayCastOriginTransform: {fileID: 1417024147}
 --- !u!136 &5892483976610634858
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -41087,7 +41117,11 @@ MonoBehaviour:
   m_TintOnHover: 1
   m_TintOnSelection: 0
   m_TintRenderers:
-  - {fileID: 1149534614}
+  - {fileID: 2013006646}
+  - {fileID: 2013006645}
+  - {fileID: 2013006644}
+  - {fileID: 2013006643}
+  - {fileID: 2013006642}
 --- !u!114 &5892483976610634861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41102,7 +41136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 1149534612}
+  - {fileID: 5892483976610634858}
   m_InteractionLayers:
     m_Bits: 129
   m_DistanceCalculationMode: 1
@@ -41119,8 +41153,8 @@ MonoBehaviour:
   m_FirstHoverEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1149534613}
-        m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.MoveToPoint, Assembly-CSharp
+      - m_Target: {fileID: 5892483976610634859}
+        m_TargetAssemblyTypeName: VR_Koni.Debugging.MoveToPoint, Assembly-CSharp
         m_MethodName: SetHovered
         m_Mode: 6
         m_Arguments:
@@ -41134,7 +41168,7 @@ MonoBehaviour:
   m_LastHoverExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1149534613}
+      - m_Target: {fileID: 5892483976610634859}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.MoveToPoint, Assembly-CSharp
         m_MethodName: SetHovered
         m_Mode: 6
@@ -41155,7 +41189,7 @@ MonoBehaviour:
   m_FirstSelectEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1149534613}
+      - m_Target: {fileID: 5892483976610634859}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.MoveToPoint, Assembly-CSharp
         m_MethodName: SetSelected
         m_Mode: 6
@@ -41182,7 +41216,7 @@ MonoBehaviour:
   m_LastSelectExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1149534613}
+      - m_Target: {fileID: 5892483976610634859}
         m_TargetAssemblyTypeName: VR_Koni.ElectroSnare.MoveToPoint, Assembly-CSharp
         m_MethodName: SetSelected
         m_Mode: 6
@@ -41194,7 +41228,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1149534611}
+      - m_Target: {fileID: 5892483976610634857}
         m_TargetAssemblyTypeName: VR_Koni.OperationRoom.FailureChecker, Assembly-CSharp
         m_MethodName: CheckOnDrop
         m_Mode: 1
@@ -41206,7 +41240,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 700548549}
+      - m_Target: {fileID: 586747541}
         m_TargetAssemblyTypeName: VR_Koni.SDF.Raymarching.Scripts.SDFSling, Assembly-CSharp
         m_MethodName: StopRecording
         m_Mode: 1
@@ -41263,7 +41297,7 @@ MonoBehaviour:
   m_Activated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 700548549}
+      - m_Target: {fileID: 586747541}
         m_TargetAssemblyTypeName: VR_Koni.SDF.Raymarching.Scripts.SDFSling, Assembly-CSharp
         m_MethodName: StartRecording
         m_Mode: 6
@@ -41278,7 +41312,7 @@ MonoBehaviour:
   m_Deactivated:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 700548549}
+      - m_Target: {fileID: 586747541}
         m_TargetAssemblyTypeName: VR_Koni.SDF.Raymarching.Scripts.SDFSling, Assembly-CSharp
         m_MethodName: StopRecording
         m_Mode: 1
@@ -41292,7 +41326,7 @@ MonoBehaviour:
         m_CallState: 2
   m_StartingHoverFilters: []
   m_StartingSelectFilters:
-  - {fileID: 1393834782}
+  - {fileID: 5892483976610634856}
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
