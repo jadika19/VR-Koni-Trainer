@@ -527,6 +527,38 @@ MonoBehaviour:
     m_Localized: "Details zur aktuellen Patientin f\xFCr die bevorstehende Operation."
     m_Metadata:
       m_Items: []
+  - m_Id: 15938456320425984
+    m_Localized: Nextcloud Import
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938465757609984
+    m_Localized: Pakete werden geladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938468274192384
+    m_Localized: Pakete konnten nicht geladen werden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938469926748160
+    m_Localized: Erneut versuchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938928309649408
+    m_Localized: Herunterladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938943715328000
+    m_Localized: Wird heruntergeladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938946122858496
+    m_Localized: Abgeschlossen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938947993518080
+    m_Localized: "Keine Pakete verf\xFCgbar."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
