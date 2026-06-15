@@ -1,8 +1,10 @@
 using System;
 using Unity.Properties;
+using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Auth;
 using VR_Koni.UI.Base;
+using VR_Koni.UI.Components.Spinner;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
 {
@@ -23,6 +25,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         private TextField usernameTextField, passwordTextField;
         private FormNavigationManipulator formNav;
         private Label errorLabel;
+        private Spinner loadingSpinner;
         private LoginState state;
         
         public void SetupVisualElements(VisualElement rootElement)
@@ -35,8 +38,16 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
             errorLabel = rootElement.Q<Label>("ErrorLabel");
             togglePasswordVisibilityButton = rootElement.Q<Button>("TogglePasswordVisibilityButton");
             RegisterLink = rootElement.Q<Label>("LinkToRegisterScreenLabel");
+            loadingSpinner = rootElement.Q<Spinner>("LoadingSpinner");
 
             ResetViewSelections();
+        }
+
+        // While loading the spinner replaces the login button: button hidden, spinner shown.
+        private void ApplyLoadingVisuals(bool loading)
+        {
+            loadingSpinner?.SetIsVisible(loading);
+            LoginButton?.SetIsVisible(!loading);
         }
      
 
@@ -65,6 +76,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
         {
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, false);
             errorLabel.SetIsVisible(false);
+            ApplyLoadingVisuals(false);
         }
 
         
@@ -96,8 +108,10 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts
 
         private void OnViewModelChanged(object sender, BindablePropertyChangedEventArgs e)
         {
-            if (state != null)
-                errorLabel.SetIsVisible(state.IsErrorVisible);
+            if (state == null) return;
+
+            errorLabel.SetIsVisible(state.IsErrorVisible);
+            ApplyLoadingVisuals(state.IsLoading);
         }
 
         private void TogglePasswordVisibility() =>
