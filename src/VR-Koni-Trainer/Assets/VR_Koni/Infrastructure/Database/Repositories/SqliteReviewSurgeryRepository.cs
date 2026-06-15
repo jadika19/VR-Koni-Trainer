@@ -80,11 +80,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
         public IReadOnlyList<Surgery> GetSurgeries(StatisticsQuery query)
         {
-            using var con = provider.OpenConnection();
-            using var cmd = con.CreateCommand();
-            var hasPatientId = HasColumn(con, "surgery", "patient_id");
+            using IDbConnection con = provider.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            bool hasPatientId = HasColumn(con, "surgery", "patient_id");
 
-            var filters = new List<string>();
+            List<string> filters = new List<string>();
 
             // User Scope
             if (query.UserScope.Type == UserScopeType.SingleUser)
@@ -124,11 +124,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 AddParam(cmd, "@pid", query.PatientFilter.PatientId);
             }
 
-            var whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
+            string whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
             cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery {whereClause} ORDER BY Timestamp ASC;";
 
-            using var reader = cmd.ExecuteReader();
-            var list = new List<Surgery>();
+            using IDataReader reader = cmd.ExecuteReader();
+            List<Surgery> list = new List<Surgery>();
             while (reader.Read())
             {
                 list.Add(MapSurgery(reader));

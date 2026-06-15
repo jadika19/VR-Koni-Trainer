@@ -88,14 +88,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         {
             if (statisticsReviewSourceBadge == null || currentSource == null) return;
 
-            var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             if (currentSource.SourceType == ReviewDataSourceType.Live)
             {
                 statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
             }
             else
             {
-                var format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "Review source: {0}";
+                string format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "Review source: {0}";
                 statisticsReviewSourceBadge.text = string.Format(format, currentSource.Name);
             }
 

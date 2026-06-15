@@ -71,7 +71,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
 
         private void ApplyPermissions()
         {
-            var isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
+            bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
             filterState.CanSelectUserScope = isAdmin;
             View.SetReviewSourceVisible(platformService.CanSelectReviewSources);
             if (isAdmin)
@@ -88,7 +88,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
         {
             if (filterState.CanSelectUserScope)
             {
-                var usernames = surgeryRepository.GetDistinctUsernames();
+                IReadOnlyList<string> usernames = surgeryRepository.GetDistinctUsernames();
                 filterState.SetUserOptions(usernames);
             }
         }
@@ -97,12 +97,12 @@ namespace VR_Koni.UI.MainMenu.Statistics
         {
             if (View == null) return;
 
-            var currentUsername = sessionService.CurrentUser?.Username;
-            var query = filterState.ToQuery(currentUsername);
-            var surgeries = surgeryRepository.GetSurgeries(query).ToList();
+            string currentUsername = sessionService.CurrentUser?.Username;
+            StatisticsQuery query = filterState.ToQuery(currentUsername);
+            List<Surgery> surgeries = surgeryRepository.GetSurgeries(query).ToList();
 
             // Check if the source is fundamentally empty for this user/admin
-            var isSourceEmpty = false;
+            bool isSourceEmpty = false;
             if (sessionService.CurrentUser?.IsAdmin() == true)
             {
                 // Admin sees an empty source if there are no distinct usernames at all
@@ -118,14 +118,14 @@ namespace VR_Koni.UI.MainMenu.Statistics
 
             View.SetReviewSourceInfo(reviewDataSource.CurrentReviewSource, reviewDataSource.IsCurrentReviewSourceReadOnly);
             
-            var isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
+            bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
             View.SetSelectedUserVisible(isAdmin);
             if (isAdmin)
             {
                 string userInfo;
                 if (filterState.UserScope.Type == UserScopeType.AllUsers)
                 {
-                    var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                    UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
                     userInfo = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
                 }
                 else

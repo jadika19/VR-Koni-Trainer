@@ -63,11 +63,11 @@ namespace VR_Koni.Infrastructure.Services
         
         private static RuntimeScenario DetectScenario()
         {
-            var platform = Application.platform;
-            var isAndroid = platform == RuntimePlatform.Android;
-            var isTabletOs = isAndroid || platform == RuntimePlatform.IPhonePlayer;
-            var xrAvailable = HasConfiguredOrAvailableXr();
-            var questLike = IsQuestDeviceModel();
+            RuntimePlatform platform = Application.platform;
+            bool isAndroid = platform == RuntimePlatform.Android;
+            bool isTabletOs = isAndroid || platform == RuntimePlatform.IPhonePlayer;
+            bool xrAvailable = HasConfiguredOrAvailableXr();
+            bool questLike = IsQuestDeviceModel();
 
             if (isAndroid && questLike)
             {
@@ -93,7 +93,7 @@ namespace VR_Koni.Infrastructure.Services
         
         private static bool IsQuestDeviceModel()
         {
-            var model = SystemInfo.deviceModel.ToLower(); //Apk
+            string model = SystemInfo.deviceModel.ToLower(); //Apk
             return model.Contains("oculus") || model.Contains("quest") || model.Contains("meta");
         }
     }

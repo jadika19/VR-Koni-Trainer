@@ -50,7 +50,7 @@ namespace VR_Koni.UI.MainMenu.ReviewSources
 
         private void UpdateState()
         {
-            var sources = dataSourceService.AvailableReviewSources
+            List<ReviewDataSource> sources = dataSourceService.AvailableReviewSources
                 .OrderBy(s => s.SourceType != ReviewDataSourceType.Live) // Live first
                 .ThenByDescending(s => s.UploadedAt) // Then newest first for downloads
                 .ToList();

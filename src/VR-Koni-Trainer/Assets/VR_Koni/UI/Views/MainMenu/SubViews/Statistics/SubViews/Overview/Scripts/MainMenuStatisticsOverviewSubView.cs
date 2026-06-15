@@ -156,8 +156,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 }
 
                 // Sync Surgery Selector
-                var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-                var key = FilterState.Outcome switch
+                UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                string key = FilterState.Outcome switch
                 {
                     OutcomeFilter.Failed => "Overview.Filter.Failed",
                     OutcomeFilter.Succeeded => "Overview.Filter.Succeeded",
@@ -173,7 +173,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 }
                 else
                 {
-                    var patient = patientRepository?.GetById(FilterState.Patient.PatientId);
+                    IPatientData patient = patientRepository?.GetById(FilterState.Patient.PatientId);
                     if (patient != null)
                     {
                         patientSelector.value = patient.Name;
@@ -188,10 +188,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         private void UpdateUserDropdownChoices()
         {
-            var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-            var allUsersLabel = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
+            UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            string allUsersLabel = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
 
-            var choices = new List<string> { allUsersLabel };
+            List<string> choices = new List<string> { allUsersLabel };
             choices.AddRange(FilterState.UserOptions);
             userSelector.choices = choices;
 
@@ -225,7 +225,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("PatientField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    var patient = patientRepository?.GetById(displayedList[i].PatientId);
+                    IPatientData patient = patientRepository?.GetById(displayedList[i].PatientId);
                     ((Label)el).text = patient?.Name ?? "-";
                 });
 
@@ -233,7 +233,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("LLETZField", "table-entry"),
                 bindCell: (el, i) => 
                 {
-                    var failed = !string.IsNullOrEmpty(displayedList[i].GetFailureReasons());
+                    bool failed = !string.IsNullOrEmpty(displayedList[i].GetFailureReasons());
                     ((Label)el).text = failed ? "-" : displayedList[i].LLETZ.ToString();
                 });
 
@@ -247,7 +247,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("ReferenceRangeField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    var patient = patientRepository?.GetById(displayedList[i].PatientId);
+                    IPatientData patient = patientRepository?.GetById(displayedList[i].PatientId);
                     ((Label)el).text = "(" + patient?.IdealCuttingDepth.x.ToString() + " - " + patient?.IdealCuttingDepth.y.ToString() + ")" ;
                 });
 
@@ -255,8 +255,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("SuccessField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    var label = (Label)el;
-                    var failed = !string.IsNullOrEmpty(displayedList[i].GetFailureReasons());
+                    Label label = (Label)el;
+                    bool failed = !string.IsNullOrEmpty(displayedList[i].GetFailureReasons());
                     label.text        = failed ? "x" : "✓";
                     label.style.color = failed ? ChartColors.Orange : ChartColors.Lime;
                 });
@@ -332,7 +332,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         private void RefreshView()
         {
-            var sorted = ApplyColumnSort(displayedList);
+            IEnumerable<Surgery> sorted = ApplyColumnSort(displayedList);
             displayedList = sorted.ToList();
             listView.itemsSource = displayedList;
             listView.Rebuild();
@@ -407,7 +407,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 FilterState.SetPatient(PatientFilter.AllPatients());
             else
             {
-                var patient = patientRepository?.GetAll().FirstOrDefault(p => p.Name == evt.newValue);
+                IPatientData patient = patientRepository?.GetAll().FirstOrDefault(p => p.Name == evt.newValue);
                 if (patient != null) FilterState.SetPatient(PatientFilter.SinglePatient(patient.ID));
             }
         }

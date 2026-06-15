@@ -25,11 +25,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Script
         public void Render(ReviewDataSourceSelectorState state)
         {
             sourcesList.Clear();
-            var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
 
-            foreach (var source in state.AvailableSources)
+            foreach (ReviewDataSource source in state.AvailableSources)
             {
-                var item = new Button(() => OnSourceSelected?.Invoke(source));
+                Button item = new Button(() => OnSourceSelected?.Invoke(source));
                 
                 if (source.SourceType == ReviewDataSourceType.Live)
                 {
@@ -37,8 +37,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Script
                 }
                 else
                 {
-                    var format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "{0} ({1})";
-                    var timeStr = source.UploadedAt?.ToString("g") ?? "unknown";
+                    string format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "{0} ({1})";
+                    string timeStr = source.UploadedAt?.ToString("g") ?? "unknown";
                     item.text = string.Format(format, source.Name, timeStr);
                 }
                 
