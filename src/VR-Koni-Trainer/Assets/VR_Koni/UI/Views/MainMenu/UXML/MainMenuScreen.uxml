@@ -77,6 +77,13 @@
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
                     <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title"/>
                     <ui:VisualElement name="Content">
+                        <ui:VisualElement name="ReadOnlyBanner" class="read-only-banner" style="display: none;">
+                            <ui:Label text="Read-Only Mode: Live data is protected." class="read-only-banner-label">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="MainMenu" entry="Banner.ReadOnly.Text"/>
+                                </Bindings>
+                            </ui:Label>
+                        </ui:VisualElement>
                         <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="subview main-menu-view"/>
