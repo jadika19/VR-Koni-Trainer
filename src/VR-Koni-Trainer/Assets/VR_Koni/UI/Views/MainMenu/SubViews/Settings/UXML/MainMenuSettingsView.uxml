@@ -1,4 +1,4 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
+    <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization"
         editor-extension-mode="False">
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
@@ -7,7 +7,7 @@
         <ui:VisualElement name="VolumeSliderRow" class="grid settings-row">
             <ui:VisualElement name="VolumeSliderLabelContainer" class="col col-6">
                 <ui:Label name="VolumeSliderExplanationLabel" parse-escape-sequences="true"
-                          display-tooltip-when-elided="true">
+                          display-tooltip-when-elided="true" class="label">
                     <Bindings>
                         <localize:LocalizedString property="text" table="MainMenu"
                                                   entry="Settings.VolumeSlider.Explanation" />
@@ -15,7 +15,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="col col-6">
-                <ui:Slider high-value="1" name="VolumeSlider" class="action" picking-mode="Ignore" value="0.5" />
+                <ui:Slider high-value="1" name="VolumeSlider" class="action" picking-mode="Ignore" value="0.5"  accessibility-label="Volume Slider" focusable="true" tabindex="1"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="LanguageSelectorRow" class="grid settings-row">
@@ -29,7 +29,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="col col-6">
-                <ui:DropdownField name="LanguageDropdownSelector" class="action" />
+                <ui:DropdownField name="LanguageDropdownSelector" class="action"  accessibility-label="Language Dropdown Selector" focusable="true" tabindex="2"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="HandednessSelectorRow" class="grid settings-row">
@@ -43,13 +43,13 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement name="HandednessButtonGroup" class="col col-6">
-                <ui:Button name="LeftHandedButton" class="button action">
+                <ui:Button name="LeftHandedButton" class="button action" accessibility-label="Left Handed" focusable="true" tabindex="3">
                     <Bindings>
                         <localize:LocalizedString property="text" table="MainMenu"
                                                   entry="Settings.Handedness.Left" />
                     </Bindings>
                 </ui:Button>
-                <ui:Button name="RightHandedButton" class="button">
+                <ui:Button name="RightHandedButton" class="button" accessibility-label="Right Handed" focusable="true" tabindex="4">
                     <Bindings>
                         <localize:LocalizedString property="text" table="MainMenu"
                                                   entry="Settings.Handedness.Right" />
@@ -68,7 +68,7 @@
                 </ui:Label>
             </ui:VisualElement>
             <ui:VisualElement class="col col-6">
-                <ui:Toggle name="MirrorMovementControlsToggle" />
+                <ui:Toggle name="MirrorMovementControlsToggle"  accessibility-label="Mirror Movement Controls Toggle" focusable="true" tabindex="5"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

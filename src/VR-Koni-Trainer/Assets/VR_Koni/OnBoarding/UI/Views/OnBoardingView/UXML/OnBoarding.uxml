@@ -43,12 +43,12 @@
                     <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
                 </Bindings>
             </ui:Button>
-            <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button">
+            <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button" accessibility-label="Continue" focusable="true" tabindex="4">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
                 </Bindings>
             </ui:Button>
-            <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button">
+            <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button" accessibility-label="End On Boarding" focusable="true" tabindex="5">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="GUID:e1a67c4edfd96fb46b6bddfeee550284" entry="Id(10202633508945920)"/>
                 </Bindings>

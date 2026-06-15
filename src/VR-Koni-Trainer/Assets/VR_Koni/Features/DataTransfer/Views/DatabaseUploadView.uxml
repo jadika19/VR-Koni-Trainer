@@ -19,7 +19,7 @@
                     </Bindings>
                 </ui:Label>
 
-                <ui:DropdownField name="ProviderDropdown" class="dropdown provider-dropdown" />
+                <ui:DropdownField name="ProviderDropdown" class="dropdown provider-dropdown"  accessibility-label="Provider Dropdown" focusable="true" tabindex="1"/>
             </ui:VisualElement>
             
             
@@ -33,7 +33,7 @@
                 <localize:LocalizedString property="text" table="Export" entry="UploadText" />
             </Bindings>
         </ui:Label>
-        <ui:Button name="UploadButton" text="Upload" class="button button-blue title row-button">
+        <ui:Button name="UploadButton" text="Upload" class="button button-blue title row-button" accessibility-label="Upload" focusable="true" tabindex="2">
             <Bindings>
                 <localize:LocalizedString property="text" table="Export" entry="UploadButtonLabel" />
             </Bindings>
