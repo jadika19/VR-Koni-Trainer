@@ -1,42 +1,10 @@
 using UnityEngine;
-using VContainer;
-using VR_Koni.OnBoarding;
 
+// This component previously repositioned the onboarding screen for the
+// post-operation Lesson_Cutout screen. That screen has been removed (onboarding
+// now completes directly on a successful operation), so this component no longer
+// does anything and can be removed from the scene GameObject.
 public class OnboardingScreenMover : MonoBehaviour
 {
     [SerializeField] private Transform targetPose;
-
-    private Transform screenTransform;
-    private OnBoardingManager onBoardingManager;
-
-    [Inject]
-    public void Construct(OnBoardingManager onBoardingManager)
-    {
-        this.onBoardingManager = onBoardingManager;
-    }
-
-    private void Awake()
-    {
-        if (screenTransform == null) screenTransform = transform;
-    }
-
-    private void OnEnable()
-    {
-        if (onBoardingManager != null)
-            onBoardingManager.OnBoardingStateChanged += HandleStateChanged;
-    }
-
-    private void OnDisable()
-    {
-        if (onBoardingManager != null)
-            onBoardingManager.OnBoardingStateChanged -= HandleStateChanged;
-    }
-
-    private void HandleStateChanged(OnboardingState newState)
-    {
-        if (newState == OnboardingState.Lesson_Cutout && targetPose != null)
-        {
-            screenTransform.SetPositionAndRotation(targetPose.position, targetPose.rotation);
-        }
-    }
 }

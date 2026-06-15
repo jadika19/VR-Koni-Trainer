@@ -92,17 +92,6 @@ MonoBehaviour:
       in der richtigen Position bist, um den Schnitt auszuf\xFChren. "
     m_Metadata:
       m_Items: []
-  - m_Id: 3235147612167
-    m_Localized: "Betrachte nun das entfernte Gewebe, welches vor dir liegt. \nNutze
-      den Controller, um das Gewebe vorsichtig zu greifen und anzuheben. Drehe und
-      betrachte es aus verschiedenen Winkeln, um die Pr\xE4zision und Qualit\xE4t
-      der Exzision sorgf\xE4ltig zu beurteilen. Auf dem Bildschirm vor dir werden
-      detaillierte Informationen zu deiner Operation angezeigt. \nZudem erh\xE4lst
-      du einen LLETZ-Score, der die Qualit\xE4t und Pr\xE4zision deines Eingriffs
-      bewertet. Ein niedrigerer Score ist erstrebenswert, da er auf eine pr\xE4zise
-      und vollst\xE4ndige Gewebeentfernung hinweist."
-    m_Metadata:
-      m_Items: []
   - m_Id: 3616473706012672
     m_Localized: "Die leuchtende Schlinge ist dein Operationsinstrument. \nUm sie
       aufzunehmen, greife intuitiv zu, wie du es im echten Leben tun w\xFCrdest;
