@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
@@ -24,7 +25,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Script
         public void Render(ReviewDataSourceSelectorState state)
         {
             sourcesList.Clear();
-            var table = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
 
             foreach (var source in state.AvailableSources)
             {
@@ -36,17 +37,21 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Script
                 }
                 else
                 {
-                    string format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "{0} ({1})";
-                    string timeStr = source.UploadedAt?.ToString("g") ?? "unknown";
+                    var format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "{0} ({1})";
+                    var timeStr = source.UploadedAt?.ToString("g") ?? "unknown";
                     item.text = string.Format(format, source.Name, timeStr);
                 }
                 
                 item.AddToClassList("review-source-item");
                 if (source.SourceType == ReviewDataSourceType.Live)
+                {
                     item.AddToClassList("review-source-item--live");
+                }
                 
                 if (source == state.ActiveSource)
+                {
                     item.AddToClassList("review-source-item--active");
+                }
 
                 sourcesList.Add(item);
             }

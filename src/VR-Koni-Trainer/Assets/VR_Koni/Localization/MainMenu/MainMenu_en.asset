@@ -528,6 +528,10 @@ MonoBehaviour:
     m_Localized: Review Sources
     m_Metadata:
       m_Items: []
+  - m_Id: 16413508626231296
+    m_Localized: 'Read-Only Mode: Data cannot be modified.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

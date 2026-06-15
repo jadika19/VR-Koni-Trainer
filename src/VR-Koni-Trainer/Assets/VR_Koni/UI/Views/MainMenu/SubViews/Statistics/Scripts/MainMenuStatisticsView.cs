@@ -88,34 +88,38 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         {
             if (statisticsReviewSourceBadge == null || currentSource == null) return;
 
-            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             if (currentSource.SourceType == ReviewDataSourceType.Live)
             {
                 statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
             }
             else
             {
-                string format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "Review source: {0}";
+                var format = table?.GetEntry("Statistics.Source.Downloaded")?.GetLocalizedString() ?? "Review source: {0}";
                 statisticsReviewSourceBadge.text = string.Format(format, currentSource.Name);
             }
 
+            statisticsReviewSourceBadge.SetIsVisible(true);
             statisticsReviewSourceBadge.EnableInClassList("review-source-badge--readonly", currentIsReadOnly);
         }
 
         public void SetReviewSourceVisible(bool visible)
         {
-            statisticsReviewSourceBadge?.SetIsVisible(visible);
+            statisticsReviewSourceBadge?.SetIsVisible(visible && currentSource != null);
         }
 
         public void SetSelectedUserInfo(string userInfo)
         {
             if (statisticsUserBadge != null)
+            {
                 statisticsUserBadge.text = userInfo;
+                statisticsUserBadge.SetIsVisible(!string.IsNullOrEmpty(userInfo));
+            }
         }
 
         public void SetSelectedUserVisible(bool visible)
         {
-            statisticsUserBadge?.SetIsVisible(visible);
+            statisticsUserBadge?.SetIsVisible(visible && !string.IsNullOrEmpty(statisticsUserBadge.text));
         }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -127,6 +131,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
             statisticsTabView = rootElement.Q<TabView>();
+
+            statisticsReviewSourceBadge?.SetIsVisible(false);
+            statisticsUserBadge?.SetIsVisible(false);
+            statisticsDetailTimestampLabel?.SetIsVisible(false);
 
             detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
             VisualElement overviewRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsOverviewSubView");
@@ -269,6 +277,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 statisticsDetailTimestampLabel.text = null;
                 statisticsDetailTimestampLabel.RemoveFromClassList("selected");
+                statisticsDetailTimestampLabel.SetIsVisible(false);
             }
         }
         
@@ -301,6 +310,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             {
                 statisticsDetailTimestampLabel.text = surgery.Timestamp.ToString("dd.MM.yyyy HH:mm");
                 statisticsDetailTimestampLabel.AddToClassList("selected");
+                statisticsDetailTimestampLabel.SetIsVisible(true);
             }
         }
 

@@ -11,6 +11,7 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.Features.DataTransfer.Data.Upload;
 using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
 using VR_Koni.GUI;
+using VR_Koni.UI.Base;
 using VR_Koni.UI.Components.ToggleFailureCriteria;
 using VR_Koni.UI.MainMenu;
 using VR_Koni.UI.MainMenu.ReviewSources;
@@ -50,6 +51,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private readonly IAdminSettingsRepository adminSettingsRepo;
         private readonly PatientSelectionPresenter patientSelectionPresenter;
         private readonly ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter;
+        private readonly IPlatformService platformService;
 
         // ─── Export / Upload ────────────────────────────────────────────
         private VisualElement dialogLayer;
@@ -82,7 +84,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             IPreferencesRepository preferencesRepository,
             IAdminSettingsRepository adminSettingsRepo,
             PatientSelectionPresenter patientSelectionPresenter,
-            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter)
+            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter,
+            IPlatformService platformService)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
@@ -90,6 +93,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             this.adminSettingsRepo = adminSettingsRepo;
             this.patientSelectionPresenter = patientSelectionPresenter;
             this.reviewDataSourceSelectorPresenter = reviewDataSourceSelectorPresenter;
+            this.platformService = platformService;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -101,7 +105,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             RootElement = rootElement;
 
             // ── Dialog layer (UIDocument root for overlay dialogs) ───────
-            UIDocument uiDoc = Object.FindFirstObjectByType<UIDocument>();
+            var uiDoc = Object.FindFirstObjectByType<UIDocument>();
             dialogLayer = uiDoc.rootVisualElement;
 
             // ── Export / Upload ─────────────────────────────────────────
@@ -120,13 +124,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
 
             // ── Failure criteria toggles ────────────────────────────────
-            ToggleFailureCriteria toggleFailureCriteria = rootElement.Q<ToggleFailureCriteria>();
+            var toggleFailureCriteria = rootElement.Q<ToggleFailureCriteria>();
             if (toggleFailureCriteria != null)
             {
-                string username = sessionService.CurrentUser?.Username;
+                var username = sessionService.CurrentUser?.Username;
                 if (username != null)
                 {
-                    AdminOperationSettings adminSettings = adminSettingsRepo.GetForUser(username);
+                    var adminSettings = adminSettingsRepo.GetForUser(username);
                     toggleFailureCriteria.Initialize(
                         adminSettings,
                         () => adminSettingsRepo.Save(username, adminSettings));
@@ -247,13 +251,27 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
         private void SetupReviewSourceTab()
         {
-            VisualElement reviewRoot =
+            var reviewRoot =
                 RootElement.Q<VisualElement>("MainMenuAdminSubViewReviewSourcesSubView");
 
             if (reviewRoot == null)
             {
                 // Note: This might happen if the template is not properly named in UXML
                 // or if it's not present for some reason.
+                return;
+            }
+
+            if (!platformService.CanSelectReviewSources)
+            {
+                // Hide the tab content
+                reviewRoot.SetIsVisible(false);
+                
+                // Also hide the tab header if we can find it
+                var tab = RootElement.Query<Tab>()
+                    .Where(t => t.Q("MainMenuAdminSubViewReviewSourcesSubView") != null)
+                    .First();
+                tab?.SetIsVisible(false);
+                
                 return;
             }
 

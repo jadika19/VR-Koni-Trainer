@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.Localization.Settings;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
@@ -13,6 +14,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
         private readonly ISessionService sessionService;
         private readonly IReviewSurgeryRepository surgeryRepository;
         private readonly IReviewDataSourceService reviewDataSource;
+        private readonly IPlatformService platformService;
         private readonly StatisticsFilterState filterState;
         
         private UserScope lastUserScope;
@@ -20,11 +22,13 @@ namespace VR_Koni.UI.MainMenu.Statistics
         public StatisticsPresenter(
             ISessionService sessionService,
             IReviewSurgeryRepository surgeryRepository,
-            IReviewDataSourceService reviewDataSource)
+            IReviewDataSourceService reviewDataSource,
+            IPlatformService platformService)
         {
             this.sessionService = sessionService;
             this.surgeryRepository = surgeryRepository;
             this.reviewDataSource = reviewDataSource;
+            this.platformService = platformService;
             this.filterState = new StatisticsFilterState();
         }
 
@@ -35,6 +39,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
 
             reviewDataSource.OnCurrentReviewSourceChanged += OnReviewSourceChanged;
             filterState.OnChanged += HandleFilterChanged;
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
 
             ApplyPermissions();
             ReloadFilterOptions();
@@ -45,6 +50,12 @@ namespace VR_Koni.UI.MainMenu.Statistics
         {
             reviewDataSource.OnCurrentReviewSourceChanged -= OnReviewSourceChanged;
             filterState.OnChanged -= HandleFilterChanged;
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+        }
+
+        private void OnLocaleChanged(UnityEngine.Localization.Locale _)
+        {
+            RefreshData();
         }
 
         private void HandleFilterChanged()
@@ -60,9 +71,9 @@ namespace VR_Koni.UI.MainMenu.Statistics
 
         private void ApplyPermissions()
         {
-            bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
+            var isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
             filterState.CanSelectUserScope = isAdmin;
-            View.SetReviewSourceVisible(isAdmin);
+            View.SetReviewSourceVisible(platformService.CanSelectReviewSources);
             if (isAdmin)
             {
                 filterState.SetUserScope(UserScope.AllUsers());
@@ -86,12 +97,12 @@ namespace VR_Koni.UI.MainMenu.Statistics
         {
             if (View == null) return;
 
-            string currentUsername = sessionService.CurrentUser?.Username;
+            var currentUsername = sessionService.CurrentUser?.Username;
             var query = filterState.ToQuery(currentUsername);
             var surgeries = surgeryRepository.GetSurgeries(query).ToList();
 
             // Check if the source is fundamentally empty for this user/admin
-            bool isSourceEmpty = false;
+            var isSourceEmpty = false;
             if (sessionService.CurrentUser?.IsAdmin() == true)
             {
                 // Admin sees an empty source if there are no distinct usernames at all
@@ -107,14 +118,14 @@ namespace VR_Koni.UI.MainMenu.Statistics
 
             View.SetReviewSourceInfo(reviewDataSource.CurrentReviewSource, reviewDataSource.IsCurrentReviewSourceReadOnly);
             
-            bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
+            var isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
             View.SetSelectedUserVisible(isAdmin);
             if (isAdmin)
             {
                 string userInfo;
                 if (filterState.UserScope.Type == UserScopeType.AllUsers)
                 {
-                    var table = UnityEngine.Localization.Settings.LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                    var table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
                     userInfo = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
                 }
                 else

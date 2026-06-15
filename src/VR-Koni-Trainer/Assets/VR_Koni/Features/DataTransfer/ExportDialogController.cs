@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.Features.DataTransfer.Data.Export;
@@ -38,7 +39,7 @@ namespace VR_Koni.Features.DataTransfer
 
         public void ShowProgress(Action onCancel)
         {
-            ProgressContent progressContent = new ProgressContent();
+            var progressContent = new ProgressContent();
             ShowDialog(ExportDialogFactory.CreateProgressDialog(progressContent, onCancel));
             currentProgressContent = progressContent;
         }
@@ -50,9 +51,11 @@ namespace VR_Koni.Features.DataTransfer
         public void UpdateProgress(ExportProgress progress)
         {
             if (currentProgressContent == null)
+            {
                 return;
+            }
 
-            string statusText = ResolveStatusMessage(progress.StatusMessageKey);
+            var statusText = ResolveStatusMessage(progress.StatusMessageKey);
             currentProgressContent.UpdateProgress(progress.Percent, statusText);
         }
 
@@ -120,13 +123,14 @@ namespace VR_Koni.Features.DataTransfer
         private static string ResolveStatusMessage(string key)
         {
             if (string.IsNullOrEmpty(key))
+            {
                 return string.Empty;
+            }
 
             try
             {
-                StringTable table = UnityEngine.Localization.Settings.LocalizationSettings
-                    .StringDatabase?.GetTable("Export");
-                StringTableEntry entry = table?.GetEntry(key);
+                var table = LocalizationSettings.StringDatabase?.GetTable("Export");
+                var entry = table?.GetEntry(key);
                 return entry?.GetLocalizedString() ?? key;
             }
             catch
@@ -138,12 +142,16 @@ namespace VR_Koni.Features.DataTransfer
         private static string ResolveErrorMessage(ExportResult result)
         {
             if (result == null)
+            {
                 return string.Empty;
+            }
 
             if (string.IsNullOrEmpty(result.ErrorMessageKey))
+            {
                 return result.ErrorMessage;
+            }
 
-            string message = ResolveStatusMessage(result.ErrorMessageKey);
+            var message = ResolveStatusMessage(result.ErrorMessageKey);
             return string.IsNullOrEmpty(result.ErrorDetailMessage)
                 ? message
                 : $"{message}: {result.ErrorDetailMessage}";

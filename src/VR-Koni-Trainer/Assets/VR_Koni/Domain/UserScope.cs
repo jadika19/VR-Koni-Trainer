@@ -35,5 +35,10 @@ namespace VR_Koni.Domain
         {
             return (Type, Username).GetHashCode();
         }
+
+        public override string ToString()
+        {
+            return Type == UserScopeType.SingleUser ? Username : Type.ToString();
+        }
     }
 }

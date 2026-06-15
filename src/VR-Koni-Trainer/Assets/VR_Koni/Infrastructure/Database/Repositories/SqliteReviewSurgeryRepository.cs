@@ -80,29 +80,27 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
         public IReadOnlyList<Surgery> GetSurgeries(StatisticsQuery query)
         {
-            using IDbConnection con = provider.OpenConnection();
-            using IDbCommand cmd = con.CreateCommand();
-            bool hasPatientId = HasColumn(con, "surgery", "patient_id");
+            using var con = provider.OpenConnection();
+            using var cmd = con.CreateCommand();
+            var hasPatientId = HasColumn(con, "surgery", "patient_id");
 
-            List<string> filters = new List<string>();
+            var filters = new List<string>();
 
             // User Scope
             if (query.UserScope.Type == UserScopeType.SingleUser)
             {
+                if (string.IsNullOrEmpty(query.UserScope.Username))
+                {
+                    return new List<Surgery>();
+                }
                 filters.Add("username = @user");
                 AddParam(cmd, "@user", query.UserScope.Username);
             }
             else if (query.UserScope.Type == UserScopeType.Self)
             {
-                // This assumes Self is handled by providing the username in the presenter
-                // but if we are here, we might need a fallback. 
-                // However, the plan says Admin sees AllUsers or SingleUser.
-                // For a Participant, we should have a SingleUser(themself) query or handle Self here.
-                // Let's assume Username is set in UserScope for Self if we want to filter it here,
-                // or the presenter must convert it. 
-                // Given the UserScope implementation, Self has no username.
-                // Let's assume for now GetSurgeries is only called with SingleUser or AllUsers for Admin,
-                // or the repository caller ensures SingleUser is used for the current user.
+                // This branch is now reached if StatisticsFilterState.ToQuery(null) was called.
+                // We must not return all users' data.
+                return new List<Surgery>();
             }
             else if (query.UserScope.Type == UserScopeType.AllUsers)
             {
@@ -126,11 +124,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                 AddParam(cmd, "@pid", query.PatientFilter.PatientId);
             }
 
-            string whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
+            var whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
             cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery {whereClause} ORDER BY Timestamp ASC;";
 
-            using IDataReader reader = cmd.ExecuteReader();
-            List<Surgery> list = new List<Surgery>();
+            using var reader = cmd.ExecuteReader();
+            var list = new List<Surgery>();
             while (reader.Read())
             {
                 list.Add(MapSurgery(reader));

@@ -131,7 +131,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 prefsRepo,
                 adminSettingsRepo,
                 patientSelectionPresenter,
-                reviewDataSourceSelectorPresenter);
+                reviewDataSourceSelectorPresenter,
+                platformService);
         }
 
 #region LocalizedStringsEnterVR

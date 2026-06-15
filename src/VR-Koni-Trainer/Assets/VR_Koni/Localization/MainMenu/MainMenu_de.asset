@@ -531,6 +531,11 @@ MonoBehaviour:
     m_Localized: Datenquellen
     m_Metadata:
       m_Items: []
+  - m_Id: 16413508626231296
+    m_Localized: "Schreibgesch\xFCtzter Modus: Daten k\xF6nnen nicht ge\xE4ndert
+      werden."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

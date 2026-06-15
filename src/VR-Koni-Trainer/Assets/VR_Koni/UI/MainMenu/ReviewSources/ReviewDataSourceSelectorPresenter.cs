@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
@@ -20,7 +22,7 @@ namespace VR_Koni.UI.MainMenu.ReviewSources
         {
             View.OnSourceSelected += OnSourceSelected;
             dataSourceService.OnCurrentReviewSourceChanged += OnDataSourceChanged;
-            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
             UpdateState();
         }
 
@@ -28,10 +30,10 @@ namespace VR_Koni.UI.MainMenu.ReviewSources
         {
             View.OnSourceSelected -= OnSourceSelected;
             dataSourceService.OnCurrentReviewSourceChanged -= OnDataSourceChanged;
-            UnityEngine.Localization.Settings.LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         }
 
-        private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
+        private void OnLocaleChanged(Locale locale)
         {
             View.Render(state);
         }
