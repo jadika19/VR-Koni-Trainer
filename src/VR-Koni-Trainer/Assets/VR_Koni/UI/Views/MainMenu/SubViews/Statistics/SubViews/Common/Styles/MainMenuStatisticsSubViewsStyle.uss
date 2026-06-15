@@ -171,7 +171,7 @@
     width: 260px;
     max-width: 260px;
     font-size: var(--font-size-xs);
-    color: var(--color-white-rgb);
+    color: var(--color-chart-note-text);
     white-space: normal;
     margin-bottom: var(--space-l);
 }
@@ -222,7 +222,7 @@
 .TrendDeviationInfo > .label,
 .DetailsInfoHover > .label {
     font-size: var(--nav-icon-size);
-    color: var(--color-white-rgb);
+    color: var(--color-text-primary);
     -unity-text-align: middle-center;
     width: var(--nav-icon-size);
     height: var(--nav-icon-size);

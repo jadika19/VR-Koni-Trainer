@@ -42,7 +42,7 @@
 }
 
 .side-panel__label {
-    color: var(--color-white-rgb);
+    color: var(--color-text-primary);
 }
 
 .bottom-panel {
