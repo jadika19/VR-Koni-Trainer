@@ -92,6 +92,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
                 actionButton.RemoveFromClassList("disabled");
                 actionButton.SetEnabled(true);
+                actionButton.style.backgroundColor = StyleKeyword.Null;
+                actionButton.style.color = StyleKeyword.Null;
                 
                 // Clear previous callbacks
                 actionButton.clicked -= () => OnDownloadClicked?.Invoke(package);
@@ -109,6 +111,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                         actionButton.text = completedLabelLocalized.GetLocalizedString() ?? "Completed";
                         actionButton.SetEnabled(false);
                         actionButton.AddToClassList("disabled");
+                        actionButton.style.backgroundColor = new StyleColor(new Color(0.2f, 0.8f, 0.2f));
+                        actionButton.style.color = new StyleColor(Color.white);
                     }
                     else
                     {

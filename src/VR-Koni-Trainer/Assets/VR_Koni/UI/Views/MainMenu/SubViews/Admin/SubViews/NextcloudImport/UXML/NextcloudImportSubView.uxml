@@ -46,7 +46,7 @@
 
         <!-- Content State -->
         <ui:VisualElement name="ContentContainer" class="content-container">
-            <ui:ListView name="PackageListView" class="package-list" item-height="50" />
+            <ui:ListView name="PackageListView" class="package-list" item-height="80" />
         </ui:VisualElement>
 
     </ui:VisualElement>
