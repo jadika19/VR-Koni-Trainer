@@ -78,7 +78,7 @@
 }
 
 .lesson-text {
-    white-space: revert-layer;
+    white-space: normal;
 }
 
 .end-onboarding-container {
@@ -114,7 +114,7 @@
     height: 80px;
     min-width: 80px;
     min-height: 80px;
-    padding: var(--space-m);
+    padding: var(--space-l);
     margin-right: var(--space-xs);
     background-color: transparent;
     border-color: var(--color-accent);
