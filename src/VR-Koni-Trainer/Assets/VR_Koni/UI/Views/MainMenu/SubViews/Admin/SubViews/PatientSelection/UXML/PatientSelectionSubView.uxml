@@ -7,7 +7,7 @@
         <ui:VisualElement class="patient-header-row">
             <ui:VisualElement class="patient-selector-col">
                 <ui:VisualElement name="DropdownContainer" class="dropdown-container">
-                    <ui:DropdownField name="PatientDropdown" class="patient-dropdown"/>
+                    <ui:DropdownField name="PatientDropdown" class="patient-dropdown" accessibility-label="Patient Dropdown" focusable="true" tabindex="1"/>
                     <ui:VisualElement name="ActivePatientChip" class="active-patient-chip">
                         <ui:Label name="ActivePatientChipLabel" class="active-chip-label">
                             <Bindings>
@@ -15,13 +15,13 @@
                             </Bindings>
                         </ui:Label>
                     </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement class="button-active-row">
-                    <ui:Button name="SetActivePatientButton" class="button set-active-button">
-                        <Bindings>
-                            <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
-                        </Bindings>
-                    </ui:Button>
+                    <ui:VisualElement class="button-active-row">
+                        <ui:Button name="SetActivePatientButton" class="button set-active-button">
+                            <Bindings>
+                                <localize:LocalizedString table="MainMenu" entry="Admin.PatientSelection.SetActive.Button" property="text"/>
+                            </Bindings>
+                        </ui:Button>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -63,7 +63,7 @@
                 <ui:VisualElement class="description-container">
                     <ui:VisualElement class="details-divider"/>
                     <ui:ScrollView name="PatientDescriptionScroll"
-                                   class="details-scroll slider" flex-grow="1"/>
+                                   class="details-scroll slider" flex-grow="1" accessibility-label="Patient Description Scroll" focusable="true" tabindex="3"/>
                 </ui:VisualElement>
             </ui:VisualElement>
 
@@ -78,7 +78,7 @@
                             class="patient-lletz-info"
                             table="MainMenu"
                             tableentry="Admin.PatientSelection.LLETZScore.Explanation"
-                            hierarchydepth="2"/>
+                            hierarchydepth="6"/>
                         <ui:Label class="parameter-title">
                             <Bindings>
                                 <localize:LocalizedString table="MainMenu"
@@ -110,7 +110,7 @@
                             <ui:Label text="mm" class="depth-unit"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Button name="SaveCutDepthButton" class="button save-cut-button">
+                    <ui:Button name="SaveCutDepthButton" class="button save-cut-button" accessibility-label="Save Cut Depth" focusable="true" tabindex="4">
                         <Bindings>
                             <localize:LocalizedString table="Common" entry="Save" property="text"/>
                         </Bindings>

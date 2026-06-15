@@ -12,16 +12,16 @@
     <ui:Template name="Lesson_Sling_Reach_Around" src="../SubViews/Lesson_Sling_Reach_Around.uxml"/>
     <ui:Template name="Lesson_Start" src="../SubViews/Lesson_Start.uxml"/>
     <Style src="../Styles/DefaultLayout.uss"/>
-    <ui:VisualElement name="ContainerElement" class="container" style="flex-grow: 1; flex-direction: column; flex-wrap: nowrap;">
+    <ui:VisualElement name="ContainerElement" class="container">
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
             <ui:VisualElement name="HeaderSpacer" class="onboarding-header-spacer"/>
             <ui:VisualElement name="StepperContainer" class="stepper-container"/>
-            <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container">
-                <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button"/>
+            <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container" accessibility-label="Skip On Boarding" focusable="true" tabindex="1" accessibility-role="Button">
+                <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button" accessibility-label="X" focusable="true" tabindex="2"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="TutorialContainer" class="tutorial-container" style="overflow: hidden;">
-            <ui:VisualElement name="SubViewElement" class="lessons-container" style="white-space: pre-wrap;">
+        <ui:VisualElement name="TutorialContainer" class="tutorial-container">
+            <ui:VisualElement name="SubViewElement" class="lessons-container">
                 <ui:Instance template="Lesson_Start"/>
                 <ui:Instance template="Lesson_Reset"/>
                 <ui:Instance template="Lesson_Menu"/>
@@ -36,18 +36,18 @@
                 <ui:Instance template="Lesson_Cutout"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="FooterElement" class="footer" style="flex-grow: 1;">
+        <ui:VisualElement name="FooterElement" class="footer">
             <ui:Button text="Back" name="PreviousLesson" class="button title main-content-big-button button-blue">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
                 </Bindings>
             </ui:Button>
-            <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button">
+            <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button" accessibility-label="Continue" focusable="true" tabindex="4">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
                 </Bindings>
             </ui:Button>
-            <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button">
+            <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button" accessibility-label="End On Boarding" focusable="true" tabindex="5">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="GUID:e1a67c4edfd96fb46b6bddfeee550284" entry="Id(10202633508945920)"/>
                 </Bindings>

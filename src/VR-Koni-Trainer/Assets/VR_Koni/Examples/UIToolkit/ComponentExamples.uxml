@@ -2,7 +2,7 @@
          xmlns:localize="UnityEngine.Localization">
     editor-extension-mode="False">
     <ui:VisualElement style="flex-grow: 1; background-color: rgb(45, 45, 48); padding: 20px;">
-        <ui:ScrollView>
+        <ui:ScrollView accessibility-label="Component Examples Scroll View" focusable="true" tabindex="1">
         <ui:Box>
             <VR_Koni.UI.Common.Scripts.Components.Charts.LineChart name="ExampleLineChart" sytle="min-height: 300px;">
                 <Bindings>
@@ -28,13 +28,13 @@
             <ui:Label text="Dialog Component Demo" />
             <ui:Label text="Click a button to open the corresponding dialog variant." />
             <ui:Label text="Basic Dialogs" />
-            <ui:Button name="BtnSimple" text="Simple (OK only)" />
-            <ui:Button name="BtnConfirm" text="Confirm (OK + Cancel)" />
-            <ui:Button name="BtnError" text="Error Notification" />
+            <ui:Button name="BtnSimple" text="Simple (OK only)"  accessibility-label="Simple (OK only)" focusable="true" tabindex="2"/>
+            <ui:Button name="BtnConfirm" text="Confirm (OK + Cancel)"  accessibility-label="Confirm (OK + Cancel)" focusable="true" tabindex="3"/>
+            <ui:Button name="BtnError" text="Error Notification"  accessibility-label="Error Notification" focusable="true" tabindex="4"/>
             <ui:Label text="Content Slot Dialogs" />
-            <ui:Button name="BtnCheckbox" text="Checkbox Content" />
-            <ui:Button name="BtnProgress" text="Progress + Cancel" />
-            <ui:Button name="BtnProgressError" text="Progress with Error" />
+            <ui:Button name="BtnCheckbox" text="Checkbox Content"  accessibility-label="Checkbox Content" focusable="true" tabindex="5"/>
+            <ui:Button name="BtnProgress" text="Progress + Cancel"  accessibility-label="Progress + Cancel" focusable="true" tabindex="6"/>
+            <ui:Button name="BtnProgressError" text="Progress with Error"  accessibility-label="Progress with Error" focusable="true" tabindex="7"/>
             <ui:Label text="Last Action" />
             <ui:Label name="LastActionLabel" text="—" />
         </ui:Box>

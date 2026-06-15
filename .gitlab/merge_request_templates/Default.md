@@ -26,7 +26,7 @@ _Link related issues below. Insert the issue link or reference after the word "C
 - [ ] Code review carried out with another person
 - [ ] ReadMe updated
 - [ ] If a change is related to the database, the change was coordinated with db architects
-- [ ] Debug OP was successfully completed without any issues
+- [ ] Debug OP (while at least using german localization once) was successfully completed without any issues
 
 ## VR's checklist
 

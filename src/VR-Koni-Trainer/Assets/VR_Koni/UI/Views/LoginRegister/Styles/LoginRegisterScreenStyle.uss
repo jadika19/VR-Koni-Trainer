@@ -16,8 +16,8 @@
     justify-content: flex-start; 
     align-items: flex-start;
     align-self: center;
-    width: 900px;
-    height: 900px;
+    width: var(--login-panel-width);
+    height: var(--login-panel-height);
     background-color: var(--neutral-900-rgb);
 }
 

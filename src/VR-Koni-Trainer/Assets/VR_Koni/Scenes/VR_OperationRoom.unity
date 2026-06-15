@@ -22481,8 +22481,8 @@ MonoBehaviour:
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 720
-  m_WorldSpaceHeight: 470
+  m_WorldSpaceWidth: 820
+  m_WorldSpaceHeight: 570
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
