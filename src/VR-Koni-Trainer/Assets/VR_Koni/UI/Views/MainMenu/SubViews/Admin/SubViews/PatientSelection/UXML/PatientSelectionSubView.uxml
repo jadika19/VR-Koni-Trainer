@@ -94,7 +94,7 @@
                             </Bindings>
                         </ui:Label>
                         <ui:VisualElement class="depth-input-row">
-                            <ui:TextField name="MinDepthField" class="depth-field" keyboard-type="NumberPad" max-length="3"/>
+                            <ui:TextField name="MinDepthField" class="depth-field" max-length="3"/>
                             <ui:Label text="mm" class="depth-unit"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
@@ -106,7 +106,7 @@
                             </Bindings>
                         </ui:Label>
                         <ui:VisualElement class="depth-input-row">
-                            <ui:TextField name="MaxDepthField" class="depth-field" keyboard-type="NumberPad" max-length="3"/>
+                            <ui:TextField name="MaxDepthField" class="depth-field" max-length="3"/>
                             <ui:Label text="mm" class="depth-unit"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
