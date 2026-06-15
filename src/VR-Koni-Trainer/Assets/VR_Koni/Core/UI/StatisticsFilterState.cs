@@ -59,7 +59,7 @@ namespace VR_Koni.Core.UI
 
         public StatisticsQuery ToQuery(string currentUsername = null)
         {
-            var scope = UserScope;
+            UserScope scope = UserScope;
             if (scope.Type == UserScopeType.Self && currentUsername != null)
             {
                 scope = UserScope.SingleUser(currentUsername);
