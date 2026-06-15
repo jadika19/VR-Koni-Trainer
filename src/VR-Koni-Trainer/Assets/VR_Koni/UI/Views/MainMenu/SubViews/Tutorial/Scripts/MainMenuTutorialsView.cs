@@ -8,6 +8,7 @@ using VR_Koni.GUI;
 using UnityEngine.XR.OpenXR.Features.Interactions;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
+using VR_Koni.Features.Study;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts
 {
@@ -252,7 +253,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Tutorial.Scripts
             {
                 string url = urlLocalized.GetLocalizedString();
                 if (!string.IsNullOrEmpty(url))
+                {
+                    StudyLogger.Log(StudyEventType.UIInteraction, $"action=tutorial_link_clicked,link={elementName}");
                     Application.OpenURL(url);
+                }
             }
         }
 

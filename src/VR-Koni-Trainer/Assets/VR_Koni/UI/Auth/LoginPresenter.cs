@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
 using VR_Koni.Domain;
+using VR_Koni.Features.Study;
 using VR_Koni.UI.Views.LoginRegister.SubViews.Login.Scripts;
 
 namespace VR_Koni.UI.Auth
@@ -54,7 +55,10 @@ namespace VR_Koni.UI.Auth
                 LoginResult result = await SubmitAsync(view.Username, view.Password);
                 state.SetLoading(false);
                 if (result.Success)
+                {
+                    StudyLogger.Enable(view.Username);
                     onLoginSuccess?.Invoke();
+                }
                 else
                 {
                     state.SetError(result.Error == "InvalidCredentials"
