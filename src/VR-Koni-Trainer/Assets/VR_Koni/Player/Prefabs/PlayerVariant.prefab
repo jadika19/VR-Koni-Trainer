@@ -7882,7 +7882,7 @@ PrefabInstance:
     - target: {fileID: 2690795497190510875, guid: aa788f58037d03649911102b0771966e,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 31.865
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2690795497190510875, guid: aa788f58037d03649911102b0771966e,
         type: 3}
@@ -9149,7 +9149,7 @@ PrefabInstance:
     - target: {fileID: 8697337694165207079, guid: 4d28f6590e91f644e9731292f51c4f2c,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 31.865
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 8697337694165207079, guid: 4d28f6590e91f644e9731292f51c4f2c,
         type: 3}

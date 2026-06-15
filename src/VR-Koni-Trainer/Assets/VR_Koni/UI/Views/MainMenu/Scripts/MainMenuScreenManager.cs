@@ -16,7 +16,6 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.OnBoarding;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
-using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Accessibility;
 using VR_Koni.UI.Components.Dialog;
@@ -458,12 +457,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
             UpdateSidebarButtonSelection(selectedView);
-            if (selectedView == statisticsView)
-                statisticsPresenter?.RefreshData();
 
             //It is important that the statistics view is always reset to the overview. That is why this is done here.
             if (selectedView is MainMenuStatisticsView statistics)
                 statistics.SwitchToOverviewSubView();
+            
+            if (selectedView == statisticsView)
+                _ = statisticsPresenter?.RefreshDataAsync();
 
             accessibility?.Refresh();
 
