@@ -61,6 +61,7 @@ namespace VR_Koni
 #endif
 
             // ── Phase 3: Entry Points ────────────────────────────────────────────
+            builder.RegisterEntryPoint<TabletDisplayConfigurator>();
             builder.RegisterEntryPoint<BootstrapEntryPoint>();
             builder.RegisterBuildCallback(resolver =>
             {
