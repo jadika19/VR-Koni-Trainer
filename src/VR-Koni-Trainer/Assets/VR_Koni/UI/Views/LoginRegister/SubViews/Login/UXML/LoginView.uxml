@@ -1,5 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
-    <Style src="project://database/Assets/VR_Koni/UI/Views/LoginRegister/SubViews/Login/Style/LoginView.uss?fileID=7433441132597879392&amp;guid=06f5b9a6142b4ec59a78afd2c694ac2a&amp;type=3#LoginView"/>
+    <Style src="../Style/LoginView.uss"/>
     <ui:VisualElement name="Content" class="Content">
         <ui:Label name="ErrorLabel"/>
         <ui:TextField label="Username" tabindex="1" name="UsernameTextField" tooltip="Benutzername eingeben" class="main-content-text-field" accessibility-label="Username" focusable="true">
