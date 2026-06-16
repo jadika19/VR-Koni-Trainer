@@ -10,9 +10,10 @@
     <ui:Template name="MainMenuStatisticsTrendSubView" src="../SubViews/Trend/UXML/MainMenuStatisticsTrendSubView.uxml" />
 
     <ui:VisualElement name="Content" class="">
-        <ui:VisualElement name="StatisticsLabelContainer">
+        <ui:VisualElement class="statistics-badges-container">
             <ui:Label name="StatisticsReviewSourceBadge" class="review-source-badge"/>
-            <ui:Label name="StatisticsDetailTimestampLabel"/>
+            <ui:Label name="StatisticsUserBadge" class="review-source-badge statistics-user-badge"/>
+            <ui:Label name="StatisticsDetailTimestampLabel" class="review-source-badge statistics-user-badge"/>
         </ui:VisualElement>
         <ui:VisualElement name="TabContainer">
             <ui:TabView>

@@ -22,6 +22,7 @@ using VR_Koni.UI.Accessibility;
 using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Components.PatientInfo;
 using VR_Koni.UI.MainMenu;
+using VR_Koni.UI.MainMenu.ReviewSources;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Guide.Scripts;
@@ -67,6 +68,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private Button switchAdminViewButton;
         private Button switchAboutViewButton;
         private Label userNameLabel;
+        private VisualElement readOnlyBanner;
         private Button startVRButton, logoutButton, quitButton, patientInfoButton;
         private TextElement viewHeader;
         
@@ -78,6 +80,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private SettingsPresenter settingsPresenter;
         private StatisticsPresenter statisticsPresenter;
+        private IReviewDataSourceService reviewDataSource;
         private INavigationService navigationService;
         private IOnboardingFlowService onboardingFlowService;
         private ApplicationManager applicationManager;
@@ -96,7 +99,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             StatisticsPresenter statisticsPresenter,
             PatientSelectionPresenter patientSelectionPresenter,
             ExportPresenter exportPresenter,
+            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter,
             ISessionService sessionService,
+            IReviewDataSourceService reviewDataSource,
             IPreferencesRepository prefsRepo,
             IAdminSettingsRepository adminSettingsRepo,
             IPatientRepository patientRepository,
@@ -110,6 +115,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
+            this.reviewDataSource = reviewDataSource;
             this.navigationService = navigationService;
             this.onboardingFlowService = onboardingFlowService;
             this.applicationManager = applicationManager;
@@ -124,7 +130,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 sessionService,
                 prefsRepo,
                 adminSettingsRepo,
-                patientSelectionPresenter);
+                patientSelectionPresenter,
+                reviewDataSourceSelectorPresenter,
+                platformService);
         }
 
 #region LocalizedStringsEnterVR
@@ -270,6 +278,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             userNameLabel = rootElement.Q<Label>("UserButtonLabel");
             userNameLabel.text = session?.CurrentUser?.Username ?? "";
 
+            readOnlyBanner = rootElement.Q<VisualElement>("ReadOnlyBanner");
+
             startVRButton = rootElement.Q<Button>("StartVRButton");
             startVRButton.SetIsVisible(platformService.CanRunOperation);
             patientInfoButton = rootElement.Q<Button>("PatientInfoButton");
@@ -302,6 +312,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             SetAdminButtonVisibility();
             SetStatisticsButtonVisibility();
+            UpdateReadOnlyBanner(reviewDataSource.CurrentReviewSource);
 
             accessibility = new ScreenReaderHierarchyController();
             RegisterAccessibilityNodes();
@@ -328,6 +339,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, versionSubView);
             switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
             
+            reviewDataSource.OnCurrentReviewSourceChanged += UpdateReadOnlyBanner;
             startVRButton.clicked += EnterVR;
             patientInfoButton.clicked += ShowPatientInfo;
             logoutButton.clicked += Logout;
@@ -352,6 +364,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAdminViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchAboutViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
 
+            if (reviewDataSource != null)
+                reviewDataSource.OnCurrentReviewSourceChanged -= UpdateReadOnlyBanner;
+
             if (startVRButton    != null) startVRButton.clicked    -= EnterVR;
             if (patientInfoButton != null) patientInfoButton.clicked -= ShowPatientInfo;
             if (logoutButton     != null) logoutButton.clicked     -= Logout;
@@ -367,6 +382,12 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             statisticsPresenter?.Unbind();
             accessibility?.Dispose();
             accessibility = null;
+        }
+
+        private void UpdateReadOnlyBanner(ReviewDataSource source)
+        {
+            if (readOnlyBanner == null) return;
+            readOnlyBanner.SetIsVisible(reviewDataSource.IsCurrentReviewSourceReadOnly);
         }
 
         public override void ResetViewSelections()

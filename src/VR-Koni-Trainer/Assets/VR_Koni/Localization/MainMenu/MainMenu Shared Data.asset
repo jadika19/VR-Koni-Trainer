@@ -491,6 +491,14 @@ MonoBehaviour:
     m_Key: Navigation.PcFallback.Message
     m_Metadata:
       m_Items: []
+  - m_Id: 14272813729243136
+    m_Key: Admin.Tab.ReviewSources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16413508626231296
+    m_Key: Banner.ReadOnly.Text
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
