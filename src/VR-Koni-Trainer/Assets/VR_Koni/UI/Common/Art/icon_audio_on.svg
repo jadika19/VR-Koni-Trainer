@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path d="M128 384 L320 384 L576 192 L576 832 L320 640 L128 640 Z" fill="#FFFFFF" />
+    <path d="M672 352 Q768 512 672 672" fill="none" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round" />
+    <path d="M784 256 Q928 512 784 768" fill="none" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round" />
+</svg>
