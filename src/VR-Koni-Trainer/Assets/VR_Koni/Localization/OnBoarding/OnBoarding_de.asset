@@ -19,97 +19,84 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 3235093086208
-    m_Localized: "Willkommen in KoniVR! \nDiese Einf\xFChrung f\xFChrt Sie durch
-      die wichtigsten Funktionen der VR-Umgebung. \nSchauen Sie sich den Controller
-      an und nutzen Sie ihn, um auf den \"Fortfahren\"-Knopf auf diesem Bildschirm
-      zu zeigen. \nKlicke darauf, um zum n\xE4chsten Schritt zu gelangen."
+    m_Localized: "Willkommen in KoniVR! \nDiese Einf\xFChrung f\xFChrt dich durch
+      die wichtigsten Funktionen der VR-Umgebung. \nSchaue dir den Controller an
+      und nutze ihn, um auf den \"Fortfahren\"-Knopf auf diesem Bildschirm zu zeigen.
+      \nKlicke darauf, um zum n\xE4chsten Schritt zu gelangen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417856
-    m_Localized: "Sollten Sie das Gef\xFChl haben, zu gro\xDF, zu klein oder falsch
-      positioniert zu sein, k\xF6nnen Sie sich neu ausrichten, indem Sie den kleinen
-      markierten Knopf auf Ihrem Controller gedr\xFCckt halten, bis Sie neu ausgerichtet
-      sind."
+    m_Localized: "Solltest du das Gef\xFChl haben, zu gro\xDF, zu klein oder falsch
+      positioniert zu sein, kannst du dich neu ausrichten, indem du den kleinen markierten
+      Knopf auf deinem Controller gedr\xFCckt h\xE4lst, bis du neu ausgerichtet bist."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417857
-    m_Localized: "Dr\xFCcken Sie den markierten Button, um das Radial-Men\xFC zu
-      \xF6ffnen. \nHier finden Sie Optionen, um zum Hauptmen\xFC oder Login-Bildschirm
-      zur\xFCckzukehren, die Absauganlage an- oder auszuschalten und die Beschriftungen
-      der Controller-Tasten ein- oder auszublenden."
+    m_Localized: "Dr\xFCcke den markierten Button, um das Radial-Men\xFC zu \xF6ffnen.
+      \nHier findest du Optionen, um zum Hauptmen\xFC oder Login-Bildschirm zur\xFCckzukehren,
+      die Absauganlage an- oder auszuschalten und die Beschriftungen der Controller-Tasten
+      ein- oder auszublenden."
     m_Metadata:
       m_Items: []
   - m_Id: 3235143417858
-    m_Localized: "Nutzen Sie den Thumbstick am linken Controller zum Laufen und den
-      rechten Thumbstick zum Drehen. \nFalls Ihnen in VR \xFCbel wird, k\xF6nnen
-      Sie sich auch teleportieren. Neigen Sie dazu den rechten Thumbstick nach vorne
-      und zeigen Sie auf den Boden an die Stelle, wo Sie hinm\xF6chten. Lassen Sie
-      dann die Taste los. \nUm sich perfekt vor dem Untersuchungsstuhl zu positionieren,
-      visieren Sie den Hocker an."
+    m_Localized: "Nutze den Thumbstick am linken Controller zum Laufen und den rechten
+      Thumbstick zum Drehen. \nFalls dir in VR \xFCbel wird, kannst du dich auch
+      teleportieren. Neige dazu den rechten Thumbstick nach vorne und zeige auf den
+      Boden an die Stelle, wo du hin m\xF6chtest. Lasse dann die Taste los. \nUm
+      sich perfekt vor dem Untersuchungsstuhl zu positionieren, visiere den Hocker
+      an."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612160
-    m_Localized: "Passen Sie nun die H\xF6he des Untersuchungsstuhls an. \nSehen
-      Sie nach rechts zum blinkenden Bedienfeld an der Wand. Dr\xFCcken Sie dort
-      auf die Pfeile nach oben oder unten, um die f\xFCr Sie angenehmste Arbeitsh\xF6he
-      einzustellen."
+    m_Localized: "Passe nun die H\xF6he des Untersuchungsstuhls an. \nSiehe nach
+      rechts zum blinkenden Bedienfeld an der Wand. Dr\xFCcke dort auf die Pfeile
+      nach oben oder unten, um die f\xFCr dir angenehmste Arbeitsh\xF6he einzustellen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612161
-    m_Localized: "Das Kolposkop vor Ihnen erm\xF6glicht eine detaillierte Sicht auf
-      das Operationsfeld. \nBewegen Sie Ihren Kopf nah an die Okulare heran, um eine
-      bessere Ansicht zu erhalten. \nNehmen Sie dann den Kopf wieder von den Okularen
-      weg."
+    m_Localized: "Das Kolposkop vor dir erm\xF6glicht eine detaillierte Sicht auf
+      das Operationsfeld. \nBewege dein Kopf nah an die Okulare heran, um eine bessere
+      Ansicht zu erhalten. \nNimm dann den Kopf wieder von den Okularen weg."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612162
-    m_Localized: "Jetzt k\xF6nnen Sie, w\xE4hrend Sie durch die Okulare schauen,
-      zwischen 3 Vergr\xF6\xDFerungsstufen w\xE4hlen. \nBenutzen Sie dazu die markierten
-      Kn\xF6pfe am Controller. Dr\xFCcken Sie den oberen Knopf, um hineinzuzoomen,
-      und den unteren Knopf, um wieder herauszuzoomen."
+    m_Localized: "Jetzt kannst du, w\xE4hrend du durch die Okulare schaust, zwischen
+      3 Vergr\xF6\xDFerungsstufen w\xE4hlen. \nBenutze dazu die markierten Kn\xF6pfe
+      am Controller. Dr\xFCcke den oberen Knopf, um hineinzuzoomen, und den unteren
+      Knopf, um wieder herauszuzoomen. Zus\xE4tzlich kannst du deinen Kopf auch beim
+      Zoomen noch leicht nach vorne bewegen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
-    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. Durch das
-      Greifen der Schlinge \xFCbernehmen Sie die Kontrolle \xFCber das Instrument.\r\n"
+    m_Localized: "Die leuchtende Schlinge ist dein Operationsinstrument. Durch das
+      Greifen der Schlinge \xFCbernimmst du die Kontrolle \xFCber das Instrument.\r\n"
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
-    m_Localized: "Sie k\xF6nnen die Schlinge f\xFCr bis zu 5 Sekunden in der Luft
-      loslassen, um sie umzupositionieren. \nIn dieser Zeit haben Sie die M\xF6glichkeit,
-      die Schlinge nach Belieben neu zu greifen, bevor sie automatisch an ihren urspr\xFCnglichen
+    m_Localized: "Du kannst die Schlinge f\xFCr bis zu 5 Sekunden in der Luft loslassen,
+      um sie umzupositionieren. \nIn dieser Zeit hast du die M\xF6glichkeit, die
+      Schlinge nach Belieben neu zu greifen, bevor sie automatisch an ihren urspr\xFCnglichen
       Platz zur\xFCckkehrt."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165
-    m_Localized: "Sehen Sie nun noch einmal auf Ihre Controller, um alle Funktionen
-      zu sehen. Sollten Sie sich sp\xE4ter unsicher sein, k\xF6nnen Sie diese im
-      Radialmen\xFC jederzeit wieder ansehen."
+    m_Localized: "Siehe nun noch einmal auf deinen Controller, um alle Funktionen
+      zu sehen. Solltest du dir sp\xE4ter unsicher sein, kannst du diese im Radialmen\xFC
+      jederzeit wieder ansehen."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612166
-    m_Localized: "Starten Sie nun den Eingriff.\nWichtig: Die Schlinge muss aktiviert
-      sein, bevor sie das Gewebe ber\xFChrt. F\xFChren Sie den Schnitt in einer einzigen,
-      flie\xDFenden Bewegung vollendet durch und deaktivieren Sie die Schlinge erst
-      nach Abschluss des Schnitts.\nHinweis: Der Controller vibriert, sobald Sie
-      nah genug in der richtigen Position sind, um den Schnitt auszuf\xFChren. "
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3235147612167
-    m_Localized: "Betrachten Sie nun das entfernte Gewebe, das vor Ihnen liegt. \nNutzen
-      Sie den Controller, um das Gewebe vorsichtig zu greifen und anzuheben. Drehen
-      und betrachten Sie es aus verschiedenen Winkeln, um die Pr\xE4zision und Qualit\xE4t
-      der Exzision sorgf\xE4ltig zu beurteilen.Auf dem Bildschirm vor Ihnen werden
-      detaillierte Informationen zu Ihrer Operation angezeigt. \nZudem erhalten Sie
-      einen LLETZ-Score, der die Qualit\xE4t und Pr\xE4zision Ihres Eingriffs bewertet.
-      Ein niedrigerer Score ist erstrebenswert, da er auf eine pr\xE4zise und vollst\xE4ndige
-      Gewebeentfernung hinweist."
+    m_Localized: "Starte nun den Eingriff.\nWichtig: Die Schlinge muss aktiviert
+      sein, bevor sie das Gewebe ber\xFChrt. F\xFChre den Schnitt in einer einzigen,
+      flie\xDFenden Bewegung vollendet durch und deaktiviere die Schlinge erst nach
+      Abschluss des Schnitts.\nHinweis: Der Controller vibriert, sobald du nah genug
+      in der richtigen Position bist, um den Schnitt auszuf\xFChren. "
     m_Metadata:
       m_Items: []
   - m_Id: 3616473706012672
-    m_Localized: "Die leuchtende Schlinge ist Ihr Operationsinstrument. \nUm sie
-      aufzunehmen, greifen Sie intuitiv zu, wie Sie es im echten Leben tun w\xFCrden;
-      eine Vibration am Controller signalisiert Ihnen den korrekten Greifpunkt"
+    m_Localized: "Die leuchtende Schlinge ist dein Operationsinstrument. \nUm sie
+      aufzunehmen, greife intuitiv zu, wie du es im echten Leben tun w\xFCrdest;
+      eine Vibration am Controller signalisiert dir den korrekten Greifpunkt."
     m_Metadata:
       m_Items: []
   - m_Id: 10202633508945920

@@ -8,5 +8,7 @@ namespace VR_Koni.Core.Repositories
         Surgery GetById(int id);
         IReadOnlyList<Surgery> GetByUsername(string username);
         IReadOnlyList<Surgery> GetAllExcludingAdmin();
+        IReadOnlyList<string> GetDistinctUsernames();
+        IReadOnlyList<Surgery> GetSurgeries(StatisticsQuery query);
     }
 }

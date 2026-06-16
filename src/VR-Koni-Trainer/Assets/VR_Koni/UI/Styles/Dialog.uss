@@ -142,6 +142,8 @@
     background-color: var(--color-slider-tracker-bg);
     border-width: var(--border-width-s);
     border-color: var(--color-slider-tracker-border);
+    margin-left: 0;
+    margin-right: 0;
 }
 
 /* ProgressBar — Fill */
@@ -152,10 +154,14 @@
 
 /* ProgressBar  */
 .progress-content__bar .unity-progress-bar__title {
-    font-size: var( --font-size-m);
+    display: none;
+}
+
+.progress-content .dialog__description {
     color: var(--color-text-primary);
-    height: 100px;
-    -unity-text-align: lower-center;
+    padding-top: var(--space-s);
+    padding-bottom: 0;
+    -unity-text-align: middle-left;
 }
 
 /* Error-Text */

@@ -18,6 +18,7 @@
 .dropdown-container {
     position: relative;
     margin-bottom: var(--space-s);
+    flex-direction: row;
 }
 
 .patient-dropdown {
@@ -42,10 +43,7 @@
 }
 
 .active-patient-chip {
-    position: absolute;
-    right: var(--space-xl);
-    top: var(--space-xs);
-    bottom: var(--space-xs);
+    margin-left: var(--space-s);
     flex-direction: row;
     align-items: center;
     background-color: var(--color-surface);
@@ -182,6 +180,7 @@
     font-size: var(--font-size-s);
     margin-left: var(--space-xs);
     flex-grow: 1;
+    white-space: normal;
 }
 
 .depth-row {

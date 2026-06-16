@@ -14,7 +14,7 @@
                     <ui:Image name="VRKoniLogo"/>
                 </ui:VisualElement>
                 <ui:VisualElement class="main-menu-toggle-button-group" >
-                    <ui:Button name="HomeButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button">
+                    <ui:Button name="HomeButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Home" focusable="true" tabindex="1">
                         <ui:VisualElement name="HomeButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Home" class="button-sidebar-label">
                             <Bindings>
@@ -22,7 +22,7 @@
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button name="StatisticsButton" display-tooltip-when-elided="true" class="button button-sidebar">
+                    <ui:Button name="StatisticsButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="Statistics" focusable="true" tabindex="2">
                         <ui:VisualElement name="StatisticsButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Statistiken" class="button-sidebar-label">
                             <Bindings>
@@ -30,7 +30,7 @@
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button name="GuideButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button">
+                    <ui:Button name="GuideButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Guide" focusable="true" tabindex="3">
                         <ui:VisualElement name="GuideIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Starthilfe" class="button-sidebar-label">
                             <Bindings>
@@ -38,7 +38,7 @@
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button name="SettingsButton" display-tooltip-when-elided="true" class="button button-sidebar">
+                    <ui:Button name="SettingsButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="Settings" focusable="true" tabindex="4">
                         <ui:VisualElement name="SettingsButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Einstellungen" class="button-sidebar-label">
                             <Bindings>
@@ -46,7 +46,7 @@
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button name="TutorialsButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button">
+                    <ui:Button name="TutorialsButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Tutorials" focusable="true" tabindex="5">
                         <ui:VisualElement name="TutorialsButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Tutorials" class="button-sidebar-label">
                             <Bindings>
@@ -54,15 +54,15 @@
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button name="AdminButton" display-tooltip-when-elided="true" class="button button-sidebar">
+                    <ui:Button name="AdminButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="Admin" focusable="true" tabindex="6">
                         <ui:VisualElement name="AdminButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Admin" class="button-sidebar-label"/>
                     </ui:Button>
-                    <ui:Button name="AboutButton" display-tooltip-when-elided="true" class="button button-sidebar">
+                    <ui:Button name="AboutButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="About" focusable="true" tabindex="7">
                         <ui:VisualElement name="AboutButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="About Notes" class="button-sidebar-label">
                             <Bindings>
-                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.About.Label"/>
+                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Version.Label"/>
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
@@ -77,6 +77,13 @@
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
                     <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title"/>
                     <ui:VisualElement name="Content">
+                        <ui:VisualElement name="ReadOnlyBanner" class="read-only-banner" style="display: none;">
+                            <ui:Label text="Read-Only Mode: Live data is protected." class="read-only-banner-label">
+                                <Bindings>
+                                    <localize:LocalizedString property="text" table="MainMenu" entry="Banner.ReadOnly.Text"/>
+                                </Bindings>
+                            </ui:Label>
+                        </ui:VisualElement>
                         <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="subview main-menu-view"/>
@@ -87,19 +94,19 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" text="Start Operation" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom"/>
-                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom">
+                    <ui:Button name="StartVRButton" text="Start Operation" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom" accessibility-label="Start Operation" focusable="true" tabindex="8"/>
+                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Patient Info" focusable="true" tabindex="9">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.PatientInfo.Label" />
                         </Bindings>
                     </ui:Button>
                     <ui:VisualElement name="Spacer" class="spacer" />
-                    <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button button-actionbar-bottom">
+                    <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Logout" focusable="true" tabindex="10">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Logout.Label"/>
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="QuitButton" text="Beenden" display-tooltip-when-elided="true" class="button button-actionbar-bottom">
+                    <ui:Button name="QuitButton" text="Beenden" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Quit" focusable="true" tabindex="11">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Quit.Label"/>
                         </Bindings>

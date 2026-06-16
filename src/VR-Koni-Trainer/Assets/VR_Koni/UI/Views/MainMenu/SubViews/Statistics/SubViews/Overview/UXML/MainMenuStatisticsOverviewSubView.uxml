@@ -5,13 +5,14 @@
         <ui:VisualElement name="SurgerySelectorLabelContainer" class="surgeryLabelContainer">
             <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label"/>
         </ui:VisualElement>
-        <ui:DropdownField name="PatientDropdownSelector" class="action"/>
-        <ui:DropdownField name="SurgeryDropdownSelector" class="action"/>
+        <ui:DropdownField name="UserDropdownSelector" class="action" accessibility-label="User Dropdown Selector" focusable="true" tabindex="0"/>
+        <ui:DropdownField name="PatientDropdownSelector" class="action" accessibility-label="Patient Dropdown Selector" focusable="true" tabindex="2"/>
+        <ui:DropdownField name="SurgeryDropdownSelector" class="action" accessibility-label="Surgery Dropdown Selector" focusable="true" tabindex="3"/>
     </ui:VisualElement>
     <ui:VisualElement name="OverviewContent">
         <ui:VisualElement name="table-footer-container"/>
         <ui:MultiColumnListView name="OverviewListView" selection-type="Single" show-border="true" sorting-enabled="true" fixed-item-height="60" allow-remove="false" virtualization-method="FixedHeight" horizontal-scrolling="false" class="overview-list-view">
-            <ui:Columns stretch-mode="GrowAndFill">
+            <ui:Columns stretch-mode="GrowAndFill" reorderable="false" resizable="false">
                 <ui:Column name="date" title="Datum" sortable="true" stretchable="true" width="auto"/>
                 <ui:Column name="time" title="Time" sortable="false" stretchable="true" width="auto"/>
                 <ui:Column name="patient" title="Patient" sortable="true" stretchable="true" width="auto"/>

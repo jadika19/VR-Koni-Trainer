@@ -10,4 +10,16 @@
     --font-size-l:  30px;  /* large – Subtitles */
     --font-size-xl: 35px;  /* very large – Subtitles */
     --font-size-2xl: 40px; /* extra large – Titles */
+
+    --font-size-tablet-body: 24px;
+
+    --font-size-vr-s: 26px;
+    --font-size-vr-m: 28px;
+    --font-size-vr-l: 35px;
+    --font-size-vr-xl: 48px;
+    --font-size-vr-2xl: 56px;
+
+    --font-size-world-body: 32px;
+    --font-size-world-section: 42px;
+    --font-size-world-title: 58px;
 }

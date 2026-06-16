@@ -149,9 +149,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32519217995776
-    m_Localized: "The main direction represents \nthe dominant movement \ndirection
-      of the instrument \nduring the procedure. \nA stable and consistent main \ndirection
-      indicates controlled \nand precise handling."
+    m_Localized: 'Plotted is the cut depth along the imaginary axis from incision
+      start to end. Target: a symmetrical cone-shaped profile with the depth maximum
+      in the centre. Asymmetries, plateaus, or dips point to irregular depth control.'
     m_Metadata:
       m_Items: []
   - m_Id: 32680317018112
@@ -192,6 +192,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3993058268930048
     m_Localized: Reference Range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272110696783872
+    m_Localized: Live local data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272233568919552
+    m_Localized: 'Review source: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16375000553435136
+    m_Localized: Alle BenutzerAll users
     m_Metadata:
       m_Items: []
   references:

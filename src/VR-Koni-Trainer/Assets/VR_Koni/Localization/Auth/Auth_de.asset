@@ -59,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1015237345280
-    m_Localized: ' Benutzername oder Passwort falsch.'
+    m_Localized: Benutzername oder Passwort falsch.
     m_Metadata:
       m_Items: []
   - m_Id: 1071428435968
@@ -75,17 +75,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358766354399232
-    m_Localized: "Mit der Registrierung eines Accounts werden die von Ihnen angegebenen
-      Daten ausschlie\xDFlich lokal gespeichert und verarbeitet. Ihre Daten dienen
+    m_Localized: "Mit der Registrierung eines Accounts werden die von dir angegebenen
+      Daten ausschlie\xDFlich lokal gespeichert und verarbeitet. Deine Daten dienen
       der medizinischen Versorgung, der Qualit\xE4tssicherung sowie der Weiterentwicklung
-      unserer Dienstleistungen.\n\nZugriff auf Ihre Daten haben ausschlie\xDFlich
+      unserer Dienstleistungen.\n\nZugriff auf deine Daten haben ausschlie\xDFlich
       behandelnde \xC4rztinnen und \xC4rzte, medizinisches Fachpersonal, Administratorinnen
       und Administratoren sowie \u2013 in bestimmten F\xE4llen \u2013 Chef\xE4rztinnen
-      und Chef\xE4rzte. Alle beteiligten Personen sind zur Verschwiegenheit verpflichtet.\n\nIhre
+      und Chef\xE4rzte. Alle beteiligten Personen sind zur Verschwiegenheit verpflichtet.\n\nDeine
       Daten werden gem\xE4\xDF den geltenden Datenschutzgesetzen verarbeitet. Eine
       Weitergabe an Dritte erfolgt nur, wenn eine gesetzliche Verpflichtung besteht
-      oder Sie ausdr\xFCcklich eingewilligt haben.\n\nDurch die Erstellung eines
-      Accounts erkl\xE4ren Sie sich mit dieser beschriebenen Datenverarbeitung einverstanden."
+      oder du ausdr\xFCcklich eingewilligt hast.\n\nDurch die Erstellung eines Accounts
+      erkl\xE4rst du dich mit dieser beschriebenen Datenverarbeitung einverstanden."
     m_Metadata:
       m_Items: []
   - m_Id: 371765555265536

@@ -20,6 +20,7 @@ namespace VR_Koni.Domain
         public float    MaxDepthInMm         { get; private set; }
         public double   VolumeInMm           { get; private set; }
         public int      PatientId            { get; private set; }
+        public int      SlingId              {get;private set;}
 
         public List<SurgeryFrame>     SurgeryFrame;
         private List<LoseCriteria> loseCriteria;
@@ -52,7 +53,8 @@ namespace VR_Koni.Domain
             int                idealDepthMin,
             int                idealDepthMax,
             Vector3            koniPosition = default,
-            Quaternion         koniRotation = default)
+            Quaternion         koniRotation = default,
+            int                slingId=1)
         {
             Username      = username;
             Id            = -1;
@@ -91,6 +93,7 @@ namespace VR_Koni.Domain
             KoniPosition         = koniPosition;
             KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
+            SlingId=slingId;
         }
         
         /// <summary>
@@ -110,7 +113,8 @@ namespace VR_Koni.Domain
             List<LoseCriteria>     loseCriteria,
             Vector3         koniPosition,
             Quaternion      koniRotation,
-            int             patientId)
+            int             patientId,
+            int             slingId=1)
         {
             Id                   = id;
             Username             = username;
@@ -126,6 +130,7 @@ namespace VR_Koni.Domain
             KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
             PatientId            = patientId;
+            SlingId=slingId;
         }
         // --- public helpers ---
 

@@ -11,9 +11,12 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.Features.DataTransfer.Data.Upload;
 using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
 using VR_Koni.GUI;
+using VR_Koni.UI.Base;
 using VR_Koni.UI.Components.ToggleFailureCriteria;
 using VR_Koni.UI.MainMenu;
+using VR_Koni.UI.MainMenu.ReviewSources;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Scripts;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
 
@@ -26,11 +29,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
     /// Delegates feature logic to:
     ///   - ExportPresenter → export/upload dialog flow
     ///   - PatientSelectionSubView → patient selection (future: PatientLifetimeScope)
+    ///   - ReviewDataSourceSelectorSubView → review source selection
     ///
     /// This class only manages:
     ///   - Upload provider selection (dropdown, fields, ready state)
     ///   - Export/Upload button wiring (delegates to ExportPresenter)
     ///   - Patient tab setup
+    ///   - Review Source selection tab setup
     ///
     /// Refactored from 704 lines → ~170 lines.
     /// </summary>
@@ -45,6 +50,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private readonly IPreferencesRepository preferencesRepository;
         private readonly IAdminSettingsRepository adminSettingsRepo;
         private readonly PatientSelectionPresenter patientSelectionPresenter;
+        private readonly ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter;
+        private readonly IPlatformService platformService;
 
         // ─── Export / Upload ────────────────────────────────────────────
         private VisualElement dialogLayer;
@@ -76,13 +83,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             ISessionService sessionService,
             IPreferencesRepository preferencesRepository,
             IAdminSettingsRepository adminSettingsRepo,
-            PatientSelectionPresenter patientSelectionPresenter)
+            PatientSelectionPresenter patientSelectionPresenter,
+            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter,
+            IPlatformService platformService)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
             this.preferencesRepository = preferencesRepository;
             this.adminSettingsRepo = adminSettingsRepo;
             this.patientSelectionPresenter = patientSelectionPresenter;
+            this.reviewDataSourceSelectorPresenter = reviewDataSourceSelectorPresenter;
+            this.platformService = platformService;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -128,6 +139,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             // ── Patient Selection ───────────────────────────────────────
             SetupPatientTab();
+
+            // ── Review Source Selection ─────────────────────────────────
+            SetupReviewSourceTab();
         }
 
         public void SubscribeToEvents()
@@ -136,11 +150,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (PatientSelectionSubView != null)
                 patientSelectionPresenter?.Bind(PatientSelectionSubView);
+
+            if (ReviewDataSourceSelectorSubView != null)
+                reviewDataSourceSelectorPresenter?.Bind(ReviewDataSourceSelectorSubView);
         }
 
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
+            reviewDataSourceSelectorPresenter?.Unbind();
             if (providerDropdown != null)
                 providerDropdown.UnregisterValueChangedCallback(OnProviderChanged);
 
@@ -210,10 +228,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         }
 
         // ═════════════════════════════════════════════════════════════════
-        //  Patient tab
+        //  Tabs setup
         // ═════════════════════════════════════════════════════════════════
 
         public PatientSelectionSubView PatientSelectionSubView { get; private set; }
+        public ReviewDataSourceSelectorSubView ReviewDataSourceSelectorSubView { get; private set; }
 
         private void SetupPatientTab()
         {
@@ -228,6 +247,36 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             PatientSelectionSubView = new PatientSelectionSubView();
             PatientSelectionSubView.SetupVisualElements(patientRoot);
+        }
+
+        private void SetupReviewSourceTab()
+        {
+            VisualElement reviewRoot =
+                RootElement.Q<VisualElement>("MainMenuAdminSubViewReviewSourcesSubView");
+
+            if (reviewRoot == null)
+            {
+                // Note: This might happen if the template is not properly named in UXML
+                // or if it's not present for some reason.
+                return;
+            }
+
+            if (!platformService.CanSelectReviewSources)
+            {
+                // Hide the tab content
+                reviewRoot.SetIsVisible(false);
+                
+                // Also hide the tab header if we can find it
+                Tab tab = RootElement.Query<Tab>()
+                    .Where(t => t.Q("MainMenuAdminSubViewReviewSourcesSubView") != null)
+                    .First();
+                tab?.SetIsVisible(false);
+                
+                return;
+            }
+
+            ReviewDataSourceSelectorSubView = new ReviewDataSourceSelectorSubView();
+            ReviewDataSourceSelectorSubView.SetupVisualElements(reviewRoot);
         }
     }
 }

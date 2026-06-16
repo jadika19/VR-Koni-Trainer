@@ -63,6 +63,78 @@ namespace VR_Koni.Infrastructure.Database.Repositories
 
             return list;
         }
+
+        public IReadOnlyList<string> GetDistinctUsernames()
+        {
+            using IDbConnection con = provider.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            cmd.CommandText = "SELECT DISTINCT username FROM surgery WHERE username != 'admin' ORDER BY username ASC;";
+            using IDataReader reader = cmd.ExecuteReader();
+            List<string> list = new List<string>();
+            while (reader.Read())
+            {
+                list.Add(reader.GetString(0));
+            }
+            return list;
+        }
+
+        public IReadOnlyList<Surgery> GetSurgeries(StatisticsQuery query)
+        {
+            using IDbConnection con = provider.OpenConnection();
+            using IDbCommand cmd = con.CreateCommand();
+            bool hasPatientId = HasColumn(con, "surgery", "patient_id");
+
+            List<string> filters = new List<string>();
+
+            // User Scope
+            if (query.UserScope.Type == UserScopeType.SingleUser)
+            {
+                if (string.IsNullOrEmpty(query.UserScope.Username))
+                {
+                    return new List<Surgery>();
+                }
+                filters.Add("username = @user");
+                AddParam(cmd, "@user", query.UserScope.Username);
+            }
+            else if (query.UserScope.Type == UserScopeType.Self)
+            {
+                // This branch is now reached if StatisticsFilterState.ToQuery(null) was called.
+                // We must not return all users' data.
+                return new List<Surgery>();
+            }
+            else if (query.UserScope.Type == UserScopeType.AllUsers)
+            {
+                filters.Add("username != 'admin'");
+            }
+
+            // Outcome Filter
+            if (query.OutcomeFilter == OutcomeFilter.Failed)
+            {
+                filters.Add("(failure_reason IS NOT NULL AND failure_reason != '' AND failure_reason != '[]')");
+            }
+            else if (query.OutcomeFilter == OutcomeFilter.Succeeded)
+            {
+                filters.Add("(failure_reason IS NULL OR failure_reason = '' OR failure_reason = '[]')");
+            }
+
+            // Patient Filter
+            if (query.PatientFilter.Type == PatientFilterType.SinglePatient)
+            {
+                filters.Add(hasPatientId ? "patient_id = @pid" : "finding_id = @pid");
+                AddParam(cmd, "@pid", query.PatientFilter.PatientId);
+            }
+
+            string whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery {whereClause} ORDER BY Timestamp ASC;";
+
+            using IDataReader reader = cmd.ExecuteReader();
+            List<Surgery> list = new List<Surgery>();
+            while (reader.Read())
+            {
+                list.Add(MapSurgery(reader));
+            }
+            return list;
+        }
         
         
         private string GetCompatibleSelectColumns(bool hasPatientId)
@@ -70,12 +142,12 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             if (hasPatientId)
             {
                 return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-                       "volume, data, failure_reason, koni_transform, patient_id";
+                       "volume, data, failure_reason, koni_transform, patient_id,sling_id";
             }
             else
             {
                 return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-                       "volume, data, failure_reason, koni_transform, finding_id";
+                       "volume, data, failure_reason, koni_transform, finding_id,sling_id";
             }
         }
         
@@ -98,10 +170,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             Vector3    koniPos   = Surgery.ParseVector3(parts[0]);
             Quaternion koniRot   = Surgery.ParseQuaternion(parts[1]);
             int      patientId   = r.GetInt16(11);
+            int      slingId=r.IsDBNull(12)?1:r.GetInt32(12);
 
             return new Surgery(id, username, timestamp, maxDepth, lletz,
                                contactTime, slingTime, volume, frames, criteria,
-                               koniPos, koniRot, patientId);
+                               koniPos, koniRot, patientId,slingId);
         }
     }
 }

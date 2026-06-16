@@ -33,10 +33,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32519217995776
-    m_Localized: "Die Haupt\xADrichtung beschreibt \ndie dominierende Bewegungsrichtung
-      \ndes Instruments w\xE4hrend \ndes Eingriffs. Eine stabile, \ngleichm\xE4\xDFige
-      Haupt\xADrichtung \nweist auf eine kontrollierte \nund pr\xE4zise F\xFChrung
-      hin."
+    m_Localized: "Aufgetragen ist die Schnitttiefe entlang der gedachten Achse von
+      Schnittbeginn bis Schnittende. Ziel: ein symmetrisch kegelf\xF6rmiger Verlauf
+      mit dem Tiefenmaximum in der Mitte. Asymmetrien, Plateaus oder Einbr\xFCche
+      weisen auf eine unregelm\xE4\xDFige Tiefenf\xFChrung hin."
     m_Metadata:
       m_Items: []
   - m_Id: 32790929203200
@@ -195,6 +195,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3993058268930048
     m_Localized: Referenzbereich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272110696783872
+    m_Localized: Lokale Live-Daten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272233568919552
+    m_Localized: 'Review-Quelle: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16375000553435136
+    m_Localized: All users
     m_Metadata:
       m_Items: []
   references:
