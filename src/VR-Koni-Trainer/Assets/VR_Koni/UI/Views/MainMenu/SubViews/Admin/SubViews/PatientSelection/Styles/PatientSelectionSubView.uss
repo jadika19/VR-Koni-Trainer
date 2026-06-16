@@ -102,12 +102,12 @@
     flex-shrink: 0;
     margin-right: var(--space-s);
     color: var(--color-text-secondary);
-    font-size: var(--font-size-m);
+    font-size: var(--font-size-s);
 }
 
 .attribute-value {
     flex-grow: 1;
-    font-size: var(--font-size-m);
+    font-size: var(--font-size-s);
     -unity-font-style: bold;
 }
 
@@ -141,7 +141,7 @@
 
 .description-text {
     white-space: normal;
-    font-size: var(--font-size-m);
+    font-size: var(--font-size-s);
 }
 
 .details-right {
@@ -189,7 +189,7 @@
 }
 
 .depth-label {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-xs);
     color: var(--color-text-secondary);
     white-space: normal;
     margin-bottom: var(--space-2xs);
@@ -219,7 +219,7 @@
 
 .depth-unit {
     flex-shrink: 0;
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-xs);
     margin-left: var(--space-xs);
     color: var(--color-text-secondary);
 }
