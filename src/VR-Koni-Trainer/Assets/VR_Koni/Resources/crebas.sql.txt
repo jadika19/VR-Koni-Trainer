@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS surgery (
     data                BLOB,
     failure_reason      BLOB            NOT NULL,
     game_over_reason    INTEGER,
-    sling_id            INTEGER         DEFAULT 1 REFERNCES sling(id),
+    sling_id            INTEGER         DEFAULT 1 REFERENCES sling(id),
     patient_id          INTEGER         DEFAULT 1,
     finding_id          INTEGER         DEFAULT 1,
     koni_transform BLOB DEFAULT '(0.7816359,0.79655,0.0);(0.3535534,-0.6123724,0.3535534,0.6123724);(5.0,5.0,5.0)',
