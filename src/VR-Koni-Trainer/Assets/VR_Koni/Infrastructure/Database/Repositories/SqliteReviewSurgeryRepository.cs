@@ -142,12 +142,12 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             if (hasPatientId)
             {
                 return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-                       "volume, data, failure_reason, koni_transform, patient_id";
+                       "volume, data, failure_reason, koni_transform, patient_id,sling_id";
             }
             else
             {
                 return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-                       "volume, data, failure_reason, koni_transform, finding_id";
+                       "volume, data, failure_reason, koni_transform, finding_id,sling_id";
             }
         }
         
@@ -170,10 +170,11 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             Vector3    koniPos   = Surgery.ParseVector3(parts[0]);
             Quaternion koniRot   = Surgery.ParseQuaternion(parts[1]);
             int      patientId   = r.GetInt16(11);
+            int      slingId=r.IsDBNull(12)?1:r.GetInt32(12);
 
             return new Surgery(id, username, timestamp, maxDepth, lletz,
                                contactTime, slingTime, volume, frames, criteria,
-                               koniPos, koniRot, patientId);
+                               koniPos, koniRot, patientId,slingId);
         }
     }
 }
