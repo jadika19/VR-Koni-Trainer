@@ -13,9 +13,7 @@ namespace VR_Koni.OnBoarding
         bool IsCompleted(int rawValue);
         bool IsResumeProgress(int rawValue);
         int FromState(OnboardingState state);
-        bool IsCompletionState(OnboardingState state);
         bool TryGetResumeState(int rawValue, out OnboardingState state);
         void SaveProgress(int progress);
-        void SaveCompletedIfCompletionState(OnboardingState state);
     }
 }
