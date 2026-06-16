@@ -3,7 +3,7 @@ using VR_Koni.QuickOutline.Scripts;
 
 public class OutlineManager : MonoBehaviour
 {
-    [SerializeField] private Outline outlineObject; //
+    [SerializeField] private Outline outlineObject;
 
     private void Awake()
     {
