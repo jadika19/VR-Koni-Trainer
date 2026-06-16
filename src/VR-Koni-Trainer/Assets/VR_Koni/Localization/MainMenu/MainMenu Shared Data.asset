@@ -479,6 +479,10 @@ MonoBehaviour:
     m_Key: Navigation.PatientInfo.Label
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078788
+    m_Key: Navigation.StartOperation.Label
+    m_Metadata:
+      m_Items: []
   - m_Id: 6570453225078786
     m_Key: MainMenu.PatientInfo.Header
     m_Metadata:
@@ -489,6 +493,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13595112880726016
     m_Key: Navigation.PcFallback.Message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000201
+    m_Key: Home.Content.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000202
+    m_Key: Home.View.Subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000203
+    m_Key: Home.Purpose.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000204
+    m_Key: Home.Info.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000205
+    m_Key: Home.Beginner.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000206
+    m_Key: Home.Beginner.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000208
+    m_Key: Home.Experienced.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000209
+    m_Key: Home.Experienced.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000212
+    m_Key: Home.Footer.Text
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136

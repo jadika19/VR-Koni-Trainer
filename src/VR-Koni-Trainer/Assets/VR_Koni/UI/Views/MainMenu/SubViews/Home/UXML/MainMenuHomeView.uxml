@@ -2,12 +2,72 @@
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
 
-    <ui:VisualElement name="Content" class="">
-        <ui:Label text="Koni-Trainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title" />
-        <ui:Label name="HomeViewDescriptionText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text">
+    <ui:VisualElement name="Content" class="home-view">
+        <ui:Label name="HomeContentTitleText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title home-title">
+            <Bindings>
+                <localize:LocalizedString property="text" table="MainMenu" entry="Home.Content.Title"/>
+            </Bindings>
+        </ui:Label>
+        <ui:VisualElement class="home-hero">
+            <ui:Label name="HomeSubtitleText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title color-accent home-subtitle">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.Description.Text"/>
+                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.View.Subtitle"/>
                 </Bindings>
+            </ui:Label>
+            <ui:Label name="HomePurposeText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text home-hero__description">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.Purpose.Text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="home-paths-row">
+            <ui:VisualElement class="home-card home-card--with-gap">
+                <ui:VisualElement class="home-card__header">
+                    <ui:VisualElement name="HomeBeginnerIcon" class="home-card__icon"/>
+                    <ui:Label name="HomeBeginnerTitleText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title home-card__title">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Home.Beginner.Title"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:Label name="HomeBeginnerDescriptionText" parse-escape-sequences="true" enable-rich-text="true" display-tooltip-when-elided="true" class="text home-card__text">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="MainMenu" entry="Home.Beginner.Text"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="home-card">
+                <ui:VisualElement class="home-card__header">
+                    <ui:VisualElement name="HomeExperiencedIcon" class="home-card__icon"/>
+                    <ui:Label name="HomeExperiencedTitleText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title home-card__title">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Home.Experienced.Title"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:Label name="HomeExperiencedDescriptionText" parse-escape-sequences="true" enable-rich-text="true" display-tooltip-when-elided="true" class="text home-card__text">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="MainMenu" entry="Home.Experienced.Text"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="home-note">
+            <ui:VisualElement name="HomeInfoIcon" class="home-note__icon"/>
+            <ui:Label name="HomeInfoText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text home-note__text">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.Info.Text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+
+        <ui:Label name="HomeFooterText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text home-footer">
+            <Bindings>
+                <localize:LocalizedString property="text" table="MainMenu" entry="Home.Footer.Text"/>
+            </Bindings>
         </ui:Label>
     </ui:VisualElement>
 </ui:UXML>

@@ -438,6 +438,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
+            viewHeader?.SetIsVisible(!ReferenceEquals(selectedView, homeView));
             UpdateSidebarButtonSelection(selectedView);
 
             //It is important that the statistics view is always reset to the overview. That is why this is done here.

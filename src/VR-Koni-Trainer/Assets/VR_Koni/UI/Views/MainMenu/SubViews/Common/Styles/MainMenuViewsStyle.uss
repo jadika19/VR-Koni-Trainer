@@ -21,15 +21,6 @@
     margin-left: var(--space-none);
 }
 
-.unity-button-group__button {
-    margin-left: var(--space-s);
-    margin-right: var(--space-s);
-}
-
-.unity-button-group__button--left {
-    margin-left: var(--space-none);
-}
-
 .unity-button-group__button--right {
     margin-right: var(--space-none);
 }
@@ -124,7 +115,6 @@
 .review-source-badge--readonly {
     -unity-font-style: italic;
 }
-
 #StatisticsLabelContainer {
     top: var(--absolute-position-top);
     left: var(--absolute-position-left);
@@ -143,4 +133,137 @@
 
 .statistics-user-badge {
     margin-left: var(--space-s);
+}
+
+/* Home view */
+
+.home-view {
+    flex-grow: 1;
+    flex-direction: column;
+    padding-bottom: var(--space-l);
+}
+
+.home-title {
+    margin-bottom: var(--space-s);
+}
+
+.home-subtitle {
+    margin-bottom: var(--space-l);
+}
+
+.home-hero {
+    flex-direction: column;
+    padding-bottom: var(--space-l);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--color-border);
+}
+
+.home-hero__description,
+.home-section__text,
+.home-note__text,
+.home-card__text {
+    white-space: normal;
+}
+
+.home-hero__description {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-s);
+}
+
+.home-hero__description--secondary {
+    margin-bottom: var(--space-none);
+}
+
+.home-paths-row {
+    flex-direction: row;
+    align-items: stretch;
+    margin-top: var(--space-m);
+}
+.home-card {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 285px;
+    flex-direction: column;
+    padding: var(--space-xl);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: var(--color-border);
+    border-right-color: var(--color-border);
+    border-bottom-color: var(--color-border);
+    border-left-color: var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-darker-grey-rgb);
+}
+
+.home-card--with-gap {
+    margin-right: var(--space-l);
+}
+.home-card__header {
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--space-4xl);
+    margin-bottom: var(--space-m);
+}
+
+.home-card__icon {
+    width: var(--space-3xl);
+    height: var(--space-3xl);
+    margin-top: var(--space-none);
+    margin-right: var(--space-m);
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.home-card__title {
+    flex-grow: 1;
+    margin-top: var(--space-none);
+    margin-bottom: var(--space-none);
+    color: var(--color-text-primary);
+}
+.home-card__text {
+    white-space: normal;
+    margin-top: var(--space-none);
+    margin-bottom: var(--space-l);
+}
+.home-note {
+    flex-direction: row;
+    align-items: center;
+    margin-top: var(--space-l);
+    padding: var(--space-m);
+    border-left-width: 4px;
+    border-left-color: var(--color-blue-rgb);
+    border-radius: var(--radius-m);
+    background-color: var(--color-darker-grey-rgb);
+}
+
+.home-note__icon {
+    width: var(--space-l);
+    height: var(--space-l);
+    margin-right: var(--space-s);
+    flex-shrink: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.home-footer {
+    margin-top: var(--space-xl);
+    color: var(--color-white-rgba-trans-08);
+}
+
+#HomeBeginnerIcon {
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_book.png?fileID=21300000&guid=78c9692af05676d44a9281b68c850d7e&type=3#icon_book");
+}
+
+#HomeExperiencedIcon {
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_person.png?fileID=21300000&guid=0f90ce238502f4243bff99397ecf6f96&type=3#icon_person");
+}
+
+#HomeInfoIcon {
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_about.png?fileID=21300000&guid=61d008375ed35fc428e801175c3982ee&type=3#icon_about");
 }

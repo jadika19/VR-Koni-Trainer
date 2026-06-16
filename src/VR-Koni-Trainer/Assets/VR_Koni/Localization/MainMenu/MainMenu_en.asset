@@ -516,12 +516,52 @@ MonoBehaviour:
     m_Localized: Clinical Scenario
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078788
+    m_Localized: "\u25B6 Start Operation"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6570453225078786
     m_Localized: Patient Information
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078787
     m_Localized: Details about the current patient for the upcoming operation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000201
+    m_Localized: Koni-Trainer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000202
+    m_Localized: Welcome to Koni-Trainer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000203
+    m_Localized: This application supports the training of medical professionals through interactive VR simulations. The goal is to introduce key steps, build practical skills, and strengthen confidence for later clinical use.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000204
+    m_Localized: Before starting the simulation, review the case and the available information.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000205
+    m_Localized: New to VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000206
+    m_Localized: If you are new to the application or to VR, start with the <b>Guide</b> first. It explains the controls and the most important interactions. The <b>Tutorials</b> section provides additional references.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000208
+    m_Localized: Ready to begin?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000209
+    m_Localized: If you are familiar with the controls, open <b>Patient Information</b> first and then use <b>\u25B6 Start Operation</b> in the bottom action bar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000212
+    m_Localized: Good luck with your training.
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136

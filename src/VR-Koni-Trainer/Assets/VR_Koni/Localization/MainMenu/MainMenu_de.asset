@@ -519,12 +519,63 @@ MonoBehaviour:
     m_Localized: Patientinnenakte
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078788
+    m_Localized: "\u25B6 Start Operation"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6570453225078786
     m_Localized: Patientinneninformation
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078787
     m_Localized: "Details zur aktuellen Patientin f\xFCr die bevorstehende Operation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000201
+    m_Localized: Koni-Trainer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000202
+    m_Localized: Willkommen beim Koni-Trainer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000203
+    m_Localized: "Diese Anwendung unterst\xFCtzt die Ausbildung medizinischer Fachkr\xE4fte
+      durch interaktive VR-Simulationen. Ziel ist es, wichtige Arbeitsschritte kennenzulernen,
+      praktische F\xE4higkeiten zu trainieren und Sicherheit f\xFCr die sp\xE4tere
+      klinische Anwendung zu gewinnen.\r\n\r\nDie Simulation f\xFChrt Schritt f\xFCr
+      Schritt durch eine LLETZ-Behandlung und bereitet Sie auf den Ablauf in einer
+      realit\xE4tsnahen Umgebung vor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000204
+    m_Localized: "Bevor Sie die Simulation starten, sollten Sie sich mit dem Fall
+      und den verf\xFCgbaren Informationen vertraut machen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000205
+    m_Localized: Neu in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000206
+    m_Localized: "Wenn Sie die Anwendung oder VR noch nicht kennen, starten Sie zuerst
+      mit der <b>Starthilfe</b>. Dort lernen Sie die Steuerung und die wichtigsten
+      Interaktionen kennen. Im Bereich <b>Tutorials</b> finden Sie zus\xE4tzliche
+      Hinweise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000208
+    m_Localized: Bereits vorbereitet?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000209
+    m_Localized: "Wenn Sie mit der Bedienung vertraut sind, \xF6ffnen Sie zuerst
+      die <b>Patienteninformation</b> und w\xE4hlen Sie anschlie\xDFend <b>\u25B6
+      Start Operation</b> in der unteren Aktionsleiste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000212
+    m_Localized: Viel Erfolg beim Training.
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136

@@ -16,7 +16,7 @@
                 <ui:VisualElement class="main-menu-toggle-button-group" >
                     <ui:Button name="HomeButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Home" tabindex="1">
                         <ui:VisualElement name="HomeButtonIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Home" class="button-sidebar-label">
+                        <ui:Label class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Home.Label"/>
                             </Bindings>
@@ -24,7 +24,7 @@
                     </ui:Button>
                     <ui:Button name="StatisticsButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="Statistics" tabindex="2">
                         <ui:VisualElement name="StatisticsButtonIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Statistiken" class="button-sidebar-label">
+                        <ui:Label class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Statistics.Label"/>
                             </Bindings>
@@ -32,7 +32,7 @@
                     </ui:Button>
                     <ui:Button name="GuideButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Guide" tabindex="3">
                         <ui:VisualElement name="GuideIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Starthilfe" class="button-sidebar-label">
+                        <ui:Label class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Guide.Label"/>
                             </Bindings>
@@ -40,7 +40,7 @@
                     </ui:Button>
                     <ui:Button name="SettingsButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="Settings" tabindex="4">
                         <ui:VisualElement name="SettingsButtonIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Einstellungen" class="button-sidebar-label">
+                        <ui:Label class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Settings.Label"/>
                             </Bindings>
@@ -48,7 +48,7 @@
                     </ui:Button>
                     <ui:Button name="TutorialsButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Tutorials" tabindex="5">
                         <ui:VisualElement name="TutorialsButtonIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Tutorials" class="button-sidebar-label">
+                        <ui:Label class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Tutorials.Label"/>
                             </Bindings>
@@ -60,7 +60,7 @@
                     </ui:Button>
                     <ui:Button name="AboutButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="About" tabindex="7">
                         <ui:VisualElement name="AboutButtonIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="About Notes" class="button-sidebar-label">
+                        <ui:Label class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Version.Label"/>
                             </Bindings>
@@ -70,12 +70,12 @@
                 <ui:VisualElement name="Spacer" class="spacer"/>
                 <ui:VisualElement display-tooltip-when-elided="true" class="button-sidebar">
                     <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar"/>
-                    <ui:Label name="UserButtonLabel" text="InsertName" class="button-sidebar-label"/>
+                    <ui:Label name="UserButtonLabel" class="button-sidebar-label"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="MainPanel" class="col col-9">
                 <ui:VisualElement name="MainContentContainer" class="panel-background">
-                    <ui:Label tabindex="-1" text="Insert Content Name" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title"/>
+                    <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ContentName" class="title"/>
                     <ui:VisualElement name="Content">
                         <ui:VisualElement name="ReadOnlyBanner" class="read-only-banner" style="display: none;">
                             <ui:Label text="Read-Only Mode: Live data is protected." class="read-only-banner-label">
@@ -94,23 +94,23 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom" tabindex="8">
+                    <ui:Button name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom" focusable="true" tabindex="8">
                         <Bindings>
-                            <localize:LocalizedString property="text" table="MainMenu" entry="EnterVR.Popup.Header" />
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.StartOperation.Label" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Patient Info" tabindex="9">
+                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" focusable="true" accessibility-label="Patient Info" tabindex="9">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.PatientInfo.Label" />
                         </Bindings>
                     </ui:Button>
                     <ui:VisualElement name="Spacer" class="spacer" />
-                    <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Logout" tabindex="10">
+                    <ui:Button name="LogoutButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" focusable="true" accessibility-label="Logout" tabindex="10">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Logout.Label"/>
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="QuitButton" text="Beenden" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Quit" tabindex="11">
+                    <ui:Button name="QuitButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" focusable="true" accessibility-label="Quit" tabindex="11">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Quit.Label"/>
                         </Bindings>
