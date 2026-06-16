@@ -239,7 +239,7 @@ namespace VR_Koni.Infrastructure.Database
                         ";
                         cmd.ExecuteNonQuery();
                         cmd.CommandText=@"
-                        IINSERT OR IGNORE INTO sling (id, name) VALUES (1, 'Default');
+                        INSERT OR IGNORE INTO sling (id, name) VALUES (1, 'Default');
                         INSERT OR IGNORE INTO sling (id, name) VALUES (2, 'Snare_10w10h');
                         INSERT OR IGNORE INTO sling (id, name) VALUES (3, 'Snare_15w12h');
                         INSERT OR IGNORE INTO sling (id, name) VALUES (4, 'Snare_15w15h');
