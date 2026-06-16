@@ -71,10 +71,10 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             return $@"
                 INSERT INTO surgery (
                     username, Timestamp, max_depth, lletz, contact_time, sling_on_time,
-                    volume, data, failure_reason, {col}, koni_transform
+                    volume, data, failure_reason, {col}, koni_transform, sling_id
                 ) VALUES (
                     @username, @Timestamp, @max_depth, @lletz, @contact_time,
-                    @sling_on_time, @volume, @data, @failure_reason, @patient_id_param, @koni_transform
+                    @sling_on_time, @volume, @data, @failure_reason, @patient_id_param, @koni_transform, @sling_id
                 );";
         }
 
@@ -93,7 +93,8 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                     data           = @data,
                     failure_reason = @failure_reason,
                     {col}          = @patient_id_param,
-                    koni_transform = @koni_transform
+                    koni_transform = @koni_transform,
+                    sling_id       = @sling_id
                 WHERE id = @id;";
         }
 
@@ -128,6 +129,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             AddParam(cmd, "@failure_reason", failureReasons);
             AddParam(cmd, "@patient_id_param", surgery.PatientId);
             AddParam(cmd, "@koni_transform", koni);
+            AddParam(cmd,"@sling_id",surgery.SlingId);
         }
     }
 }
