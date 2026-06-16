@@ -13,6 +13,7 @@ namespace VR_Koni.Infrastructure.Services
         public bool CanReviewOperations { get; }
         public bool CanUploadReviewSources { get; }
         public bool CanDownloadReviewSources { get; }
+        public bool CanSelectReviewSources { get; }
 
         public bool UsesScreenSpaceConsultationUi { get; }
         public bool UsesWorldSpaceConsultationUi { get; }
@@ -35,6 +36,9 @@ namespace VR_Koni.Infrastructure.Services
 
             CanDownloadReviewSources =
                 Scenario is RuntimeScenario.PcOnly or RuntimeScenario.PcWithVR or RuntimeScenario.TabletOnly;
+
+            CanSelectReviewSources =
+                Scenario != RuntimeScenario.QuestOnly;
 
             UsesWorldSpaceConsultationUi =
                 Scenario == RuntimeScenario.QuestOnly;
@@ -65,11 +69,15 @@ namespace VR_Koni.Infrastructure.Services
             bool xrAvailable = HasConfiguredOrAvailableXr();
             bool questLike = IsQuestDeviceModel();
 
-            if (isAndroid &&  questLike)
+            if (isAndroid && questLike)
+            {
                 return RuntimeScenario.QuestOnly;
+            }
 
             if (isTabletOs)
+            {
                 return RuntimeScenario.TabletOnly;
+            }
 
             return xrAvailable
                 ? RuntimeScenario.PcWithVR
