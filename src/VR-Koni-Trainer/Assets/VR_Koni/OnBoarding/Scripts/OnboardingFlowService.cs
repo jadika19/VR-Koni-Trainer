@@ -80,11 +80,6 @@ namespace VR_Koni.OnBoarding
             return OnboardingProgress.FromState(state);
         }
 
-        public bool IsCompletionState(OnboardingState state)
-        {
-            return OnboardingProgress.IsCompletionState(state);
-        }
-
         public bool TryGetResumeState(int rawValue, out OnboardingState state)
         {
             return OnboardingProgress.TryGetResumeState(rawValue, out state);
@@ -98,12 +93,6 @@ namespace VR_Koni.OnBoarding
 
             user.Preferences.IsOnboardingCompleted = progress;
             SaveCurrentUserPreferences();
-        }
-
-        public void SaveCompletedIfCompletionState(OnboardingState state)
-        {
-            if (IsCompletionState(state))
-                SaveProgress(OnboardingProgress.Completed);
         }
 
         private async void SaveCurrentUserPreferences()

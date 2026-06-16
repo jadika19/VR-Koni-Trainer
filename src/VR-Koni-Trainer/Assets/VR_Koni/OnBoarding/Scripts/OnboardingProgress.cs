@@ -28,10 +28,6 @@ namespace VR_Koni.OnBoarding
         public static int FromState(OnboardingState state)
             => ResumeOffset + (int)state;
 
-        public static bool IsCompletionState(OnboardingState state)
-            => state is OnboardingState.Lesson_Cutout;
-                    
-
         public static bool TryGetResumeState(int rawValue, out OnboardingState state)
         {
             state = OnboardingState.Lesson_Start;
