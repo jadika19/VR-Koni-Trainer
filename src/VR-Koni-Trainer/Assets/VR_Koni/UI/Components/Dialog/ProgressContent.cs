@@ -12,6 +12,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Dialog
         private static readonly string errorClassName = "progress-content__error";
 
         private readonly ProgressBar progressBar;
+        private readonly TextElement statusText;
         private readonly TextElement errorText;
 
         /// <summary>
@@ -33,8 +34,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.Dialog
             progressBar.lowValue = 0;
             progressBar.highValue = 100;
             progressBar.value = initialValue;
-            progressBar.title = title ?? string.Empty;
+            progressBar.title = string.Empty;
             Add(progressBar);
+
+            statusText = new TextElement();
+            statusText.AddToClassList("dialog__description");
+            statusText.text = title ?? string.Empty;
+            Add(statusText);
 
             errorText = new TextElement();
             errorText.AddToClassList(errorClassName);
@@ -48,7 +54,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.Dialog
         public void UpdateProgress(float value, string title = null)
         {
             progressBar.value = value;
-            progressBar.title = title ?? string.Empty;
+            statusText.text = title ?? string.Empty;
         }
 
         /// <summary>
