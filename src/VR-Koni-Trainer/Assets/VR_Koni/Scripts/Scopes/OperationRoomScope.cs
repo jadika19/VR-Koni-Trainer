@@ -38,7 +38,6 @@ namespace VR_Koni.Scopes
 
             builder.RegisterBuildCallback(resolver =>
             {
-                InjectAllInScene<OnboardingScreenMover>(resolver);
                 InjectAllInScene<SwitchToLoginRegister>(resolver);
                 InjectAllInScene<SwitchToMainMenu>(resolver);
                 InjectAllInScene<ToggleAffordanceCalls>(resolver);
