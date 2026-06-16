@@ -61,7 +61,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
             loadGeneration++; // invalidate any in-flight load
         }
 
-        private void OnLocaleChanged(UnityEngine.Localization.Locale _)
+        private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
         {
             _ = RefreshDataAsync();
         }
