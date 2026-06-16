@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -30,7 +29,7 @@ namespace VR_Koni.OnBoarding
         [SerializeField] private LessonAudioClips[] lessonClips;
 
         private OnBoardingManager onBoardingManager;
-        private readonly HashSet<OnboardingState> playedStates = new();
+        private bool isMuted;
 
         [Inject]
         public void Construct(OnBoardingManager onBoardingManager)
@@ -43,6 +42,7 @@ namespace VR_Koni.OnBoarding
             if (onBoardingManager == null) return;
             onBoardingManager.OnBoardingStateChanged += Play;
             onBoardingManager.OnBoardingClosed += Stop;
+            onBoardingManager.OnNarratorMuteChanged += SetMuted;
         }
 
         private void OnDisable()
@@ -51,13 +51,20 @@ namespace VR_Koni.OnBoarding
             {
                 onBoardingManager.OnBoardingStateChanged -= Play;
                 onBoardingManager.OnBoardingClosed -= Stop;
+                onBoardingManager.OnNarratorMuteChanged -= SetMuted;
             }
             Stop();
         }
 
+        private void SetMuted(bool muted)
+        {
+            isMuted = muted;
+            if (muted) Stop();
+        }
+
         private void Play(OnboardingState state)
         {
-            if (!playedStates.Add(state)) return;
+            if (isMuted) return;
 
             Stop();
 

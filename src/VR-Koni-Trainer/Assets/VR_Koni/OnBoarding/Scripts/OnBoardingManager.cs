@@ -1,5 +1,5 @@
-using UnityEngine;
 using System;
+using UnityEngine;
 using VContainer;
 using VR_Koni.Core.Services;
 using VR_Koni.Features.Study;
@@ -10,6 +10,16 @@ namespace VR_Koni.OnBoarding
     {
         public event Action<OnboardingState> OnBoardingStateChanged;
         public event Action OnBoardingClosed;
+        public event Action<bool> OnNarratorMuteChanged;
+
+        private bool isNarratorMuted;
+        public bool IsNarratorMuted => isNarratorMuted;
+
+        public void ToggleNarratorMute()
+        {
+            isNarratorMuted = !isNarratorMuted;
+            OnNarratorMuteChanged?.Invoke(isNarratorMuted);
+        }
 
         private int onboardingProgress;
         private ISessionService sessionService;

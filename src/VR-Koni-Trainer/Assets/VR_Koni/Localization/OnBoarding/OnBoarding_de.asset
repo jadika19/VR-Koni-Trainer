@@ -42,8 +42,9 @@ MonoBehaviour:
     m_Localized: "Nutze den Thumbstick am linken Controller zum Laufen und den rechten
       Thumbstick zum Drehen. \nFalls dir in VR \xFCbel wird, kannst du dich auch
       teleportieren. Neige dazu den rechten Thumbstick nach vorne und zeige auf den
-      Boden an die Stelle, wo du hinm\xF6chten. Lasse dann die Taste los. \nUm sich
-      perfekt vor dem Untersuchungsstuhl zu positionieren, visiere den Hocker an."
+      Boden an die Stelle, wo du hin m\xF6chtest. Lasse dann die Taste los. \nUm
+      sich perfekt vor dem Untersuchungsstuhl zu positionieren, visiere den Hocker
+      an."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612160

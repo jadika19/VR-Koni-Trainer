@@ -20,7 +20,9 @@ namespace VR_Koni.OperationRoom
         
         private Button nextLessonButton;
         private Button previousLessonButton;
+        private Button endOnBoardingButton;
         private Button skipOnBoardingButton;
+        private Button muteNarratorButton;
         private VisualElement skipOnBoardingButtonContainer;
         
         private Label defaultText;
@@ -49,9 +51,11 @@ namespace VR_Koni.OperationRoom
             defaultText = rootElement.Q<Label>("Default");
             indexText = rootElement.Q<Label>("Index");
             stepperContainer = rootElement.Q<VisualElement>("StepperContainer");
-            
+
             skipOnBoardingButtonContainer = rootElement.Q<VisualElement>("SkipOnBoardingButtonContainer");
             skipOnBoardingButton = rootElement.Q<Button>("SkipOnBoardingButton");
+            endOnBoardingButton = rootElement.Q<Button>("EndOnBoardingButton");
+            muteNarratorButton = rootElement.Q<Button>("MuteNarratorButton");
             SetupSkipOnBoardingHitTarget();
 
             if (nextLessonButton == null || previousLessonButton == null)
@@ -101,9 +105,17 @@ namespace VR_Koni.OperationRoom
                 skipOnBoardingButton.clicked += CloseOnboardingWindow_OnClick;
             if (skipOnBoardingButtonContainer != null)
                 skipOnBoardingButtonContainer.RegisterCallback<PointerUpEvent>(SkipOnboarding_OnPointerUp, TrickleDown.TrickleDown);
+            if (endOnBoardingButton != null)
+                endOnBoardingButton.clicked += EndOnboarding_OnClick;
+            if (muteNarratorButton != null)
+                muteNarratorButton.clicked += OnMuteNarratorButtonClicked;
 
             if (onBoardingManager != null)
+            {
                 onBoardingManager.OnBoardingStateChanged += OnBoardingStateChanged;
+                onBoardingManager.OnNarratorMuteChanged += UpdateMuteButton;
+                UpdateMuteButton(onBoardingManager.IsNarratorMuted);
+            }
 
             ReplayCurrentState();
         }
@@ -120,9 +132,16 @@ namespace VR_Koni.OperationRoom
                 skipOnBoardingButton.clicked -= CloseOnboardingWindow_OnClick;
             if (skipOnBoardingButtonContainer != null)
                 skipOnBoardingButtonContainer.UnregisterCallback<PointerUpEvent>(SkipOnboarding_OnPointerUp, TrickleDown.TrickleDown);
+            if (endOnBoardingButton != null)
+                endOnBoardingButton.clicked -= EndOnboarding_OnClick;
+            if (muteNarratorButton != null)
+                muteNarratorButton.clicked -= OnMuteNarratorButtonClicked;
 
             if (onBoardingManager != null)
+            {
                 onBoardingManager.OnBoardingStateChanged -= OnBoardingStateChanged;
+                onBoardingManager.OnNarratorMuteChanged -= UpdateMuteButton;
+            }
         }
 
         protected override void OnReinitialized()
@@ -236,16 +255,33 @@ namespace VR_Koni.OperationRoom
         {
             nextLessonButton?.SetIsVisible(true);
             previousLessonButton?.SetIsVisible(true);
-
+            endOnBoardingButton?.SetIsVisible(false);
+            
             if ((int)state >= enumCount - 1 || state == OnboardingState.Lesson_Sling_Cut)
             {
                 nextLessonButton?.SetIsVisible(false);
             }
-
-            if (state == OnboardingState.Lesson_Start)
+            
+            if (state == OnboardingState.Lesson_Start || state == OnboardingState.Lesson_Cutout) // After OperationDone there should be no back button
             {
                 previousLessonButton?.SetIsVisible(false);
             }
+
+            if (state == OnboardingState.Lesson_Cutout)
+            {
+                endOnBoardingButton?.SetIsVisible(true);
+            }
+        }
+
+        private void OnMuteNarratorButtonClicked()
+        {
+            onBoardingManager?.ToggleNarratorMute();
+        }
+
+        private void UpdateMuteButton(bool isMuted)
+        {
+            if (muteNarratorButton == null) return;
+            muteNarratorButton.EnableInClassList("muted", isMuted);
         }
 
         private void SkipOnboarding_OnPointerUp(PointerUpEvent pointerEvent)
@@ -277,6 +313,11 @@ namespace VR_Koni.OperationRoom
             rootElement?.SetIsVisible(false);
             transform.parent?.gameObject.SetActive(false);
             onBoardingManager?.CloseOnBoardingWindow();
+        }
+
+        private void EndOnboarding_OnClick()
+        {
+            onBoardingManager?.SkipOnBoarding();
         }
 
     }

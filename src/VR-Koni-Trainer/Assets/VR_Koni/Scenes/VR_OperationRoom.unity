@@ -23846,12 +23846,12 @@ MonoBehaviour:
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
   - lesson: 7
-    de: {fileID: 8300000, guid: 6ebefb294366d464c8096c6263adb031, type: 3}
+    de: {fileID: 8300000, guid: bc8d4da399880584e9525be6ac0a0142, type: 3}
     en: {fileID: 8300000, guid: 0d3d615cfd6790446ad285c63656c851, type: 3}
     deIndex: {fileID: 8300000, guid: 5b488622a4d97cb458860ab778abf8bc, type: 3}
     enIndex: {fileID: 8300000, guid: 2a0691ab0ab0ec84fa6c22b937db5146, type: 3}
   - lesson: 8
-    de: {fileID: 8300000, guid: fe04f0070bed4e940833e2d03a9b8702, type: 3}
+    de: {fileID: 8300000, guid: 0c96238bad1df46469659bec42947107, type: 3}
     en: {fileID: 8300000, guid: 8662edbd0a98eab41911b6be8eb09310, type: 3}
     deIndex: {fileID: 0}
     enIndex: {fileID: 0}
