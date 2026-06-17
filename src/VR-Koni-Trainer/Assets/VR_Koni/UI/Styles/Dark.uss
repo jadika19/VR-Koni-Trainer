@@ -89,4 +89,7 @@
     /* scrollbar */
     --color-scrollbar-tracker-bg: var(--black-36);        
     --color-scrollbar-dragger-bg: var(--neutral-0-rgb);
+    
+    /* side panel */
+    --color-side-panel-border: var(--neutral-0-rgb);
 }

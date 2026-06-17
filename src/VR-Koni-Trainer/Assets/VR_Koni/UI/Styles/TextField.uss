@@ -15,7 +15,7 @@
 }
 
 .unity-text-element--inner-input-field-component {
-    color: var(--color-dark-white-rgb);
+    color: var(--color-input-text);
 }
 
 #unity-text-input{
