@@ -10,6 +10,32 @@
 | Feedback Integration, Documentation & Cleanup | 2026-06-24 - 2026-07-15 |
 | Final Session / Project Completion            | 2026-07-22              |
 
+## 2026-06-17 - Milestone: Multiple Loops
+
+- 10:15 Arrival (5m)
+
+- 10:20 Stand-up Meeting (20m)
+- 10:40 Planning: Multiple Loops (10m)
+    - Check prioritized issues for the milestone
+    - Clarify capacity and responsibilities
+- 10:50 Merge Requests / Open Issues (60m)
+    - Which MRs are open?
+    - Which MRs need review?
+    - Which MRs can be merged?
+    - Which MRs need testing?
+    - Which issues are relevant for the current milestone?
+
+- 11:50 Break (15m)
+
+- 12:05 Free work and discussions [2D/VR] (75m)
+    - Pair programming
+    - Bug fixing
+    - Stat Testrotation (Device- / UX-Test)
+    - Work on milestone issues
+
+- 13:20 Outro (10m)
+
+---
 
 ## 2026-06-10 - Milestone: Multiple Loops
 
