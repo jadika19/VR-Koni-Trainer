@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
-using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;

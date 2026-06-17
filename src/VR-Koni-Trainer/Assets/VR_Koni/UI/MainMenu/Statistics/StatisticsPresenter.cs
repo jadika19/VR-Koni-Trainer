@@ -36,7 +36,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
             this.surgeryRepository = surgeryRepository;
             this.reviewDataSource = reviewDataSource;
             this.platformService = platformService;
-            this.filterState = new StatisticsFilterState();
+            filterState = new StatisticsFilterState();
         }
 
         protected override void OnBind()
@@ -83,13 +83,9 @@ namespace VR_Koni.UI.MainMenu.Statistics
             filterState.CanSelectUserScope = isAdmin;
             View.SetReviewSourceVisible(platformService.CanSelectReviewSources);
             if (isAdmin)
-            {
                 filterState.SetUserScope(UserScope.AllUsers());
-            }
             else
-            {
                 filterState.SetUserScope(UserScope.Self());
-            }
         }
 
         private void ReloadFilterOptions()
@@ -148,9 +144,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
                         userInfo = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
                     }
                     else
-                    {
                         userInfo = filterState.UserScope.Username ?? filterState.UserScope.ToString();
-                    }
                     View.SetSelectedUserInfo(userInfo);
                 }
             }
@@ -171,11 +165,8 @@ namespace VR_Koni.UI.MainMenu.Statistics
             ReloadFilterOptions();
 
             // Reset user scope if selected user is gone
-            if (filterState.UserScope.Type == UserScopeType.SingleUser &&
-                !filterState.UserOptions.Contains(filterState.UserScope.Username))
-            {
+            if (filterState.UserScope.Type == UserScopeType.SingleUser && !filterState.UserOptions.Contains(filterState.UserScope.Username))
                 filterState.SetUserScope(UserScope.AllUsers());
-            }
 
             _ = RefreshDataAsync();
         }

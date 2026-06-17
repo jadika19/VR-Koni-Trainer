@@ -1,6 +1,5 @@
 using System;
 using Unity.Properties;
-using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Auth;
 using VR_Koni.UI.Base;

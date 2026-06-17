@@ -13,8 +13,8 @@ namespace VR_Koni.Scopes
     /// </summary>
     public sealed class TabletDisplayConfigurator : IInitializable
     {
-        private const float TabletRenderScale = 0.8f;
-        private const int TabletTargetFrameRate = 60;
+        private const float TABLET_RENDER_SCALE = 0.8f;
+        private const int TABLET_TARGET_FRAME_RATE = 60;
 
         private readonly IPlatformService platformService;
 
@@ -36,8 +36,8 @@ namespace VR_Koni.Scopes
         {
             //vSync must be off, otherwise Unity ignores targetFrameRate and caps to refreshRate / vSyncCount.
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = TabletTargetFrameRate;
-            Debug.Log($"[TabletDisplayConfigurator] Tablet target frame rate set to {TabletTargetFrameRate}.");
+            Application.targetFrameRate = TABLET_TARGET_FRAME_RATE;
+            Debug.Log($"[TabletDisplayConfigurator] Tablet target frame rate set to {TABLET_TARGET_FRAME_RATE}.");
         }
 
         private static void ApplyRenderScale()
@@ -51,10 +51,10 @@ namespace VR_Koni.Scopes
             }
             
             var tabletAsset = Object.Instantiate(active);
-            tabletAsset.renderScale = TabletRenderScale;
+            tabletAsset.renderScale = TABLET_RENDER_SCALE;
             QualitySettings.renderPipeline = tabletAsset;
 
-            Debug.Log($"[TabletDisplayConfigurator] Tablet render scale set to {TabletRenderScale}.");
+            Debug.Log($"[TabletDisplayConfigurator] Tablet render scale set to {TABLET_RENDER_SCALE}.");
         }
     }
 }
