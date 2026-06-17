@@ -314,6 +314,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetColumnTitle("referenceRange", table, "Overview.ReferenceRange.Label");
             SetColumnTitle("patient",        table, "Overview.Name.Label");
             SetColumnTitle("success",        table, "Overview.Success.Label");
+            SetColumnTitle("lletz",          table, "Overview.LLETZ.Label");
         }
 
         

@@ -199,6 +199,10 @@ MonoBehaviour:
     m_Key: Details.ReferenceRange.Explanation
     m_Metadata:
       m_Items: []
+  - m_Id: 17028682416644096
+    m_Key: Overview.LLETZ.Label
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
