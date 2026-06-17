@@ -102,9 +102,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         {
             listView.ClearSelection();
             listView.selectedIndex = -1;
-            displayedList.Clear();
-            listView.itemsSource = displayedList;
-            listView.Rebuild();
         }
 
         public void SubscribeToEvents()
@@ -115,7 +112,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged += OnColumnSortingChanged;
-            listView.selectionChanged     += OnSelectionChanged;
+            listView.RegisterCallback<ClickEvent>(OnListViewClicked);
 
             if (FilterState != null)
             {
@@ -132,7 +129,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged -= OnColumnSortingChanged;
-            listView.selectionChanged     -= OnSelectionChanged;
+            listView.UnregisterCallback<ClickEvent>(OnListViewClicked);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
 
             if (FilterState != null)
@@ -422,9 +419,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetupLocalizedColumnTitles();
         }
 
-        private void OnSelectionChanged(IEnumerable<object> selected)
+        private void OnListViewClicked(ClickEvent evt)
         {
-            Surgery surgery = selected.OfType<Surgery>().FirstOrDefault();
+            Surgery surgery = listView.selectedItem as Surgery;
             if (surgery == null) return;
 
             // Fire first, then clear – so the subscriber receives the event
