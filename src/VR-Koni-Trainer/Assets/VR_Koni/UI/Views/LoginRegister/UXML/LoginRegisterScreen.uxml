@@ -7,7 +7,7 @@
         <ui:VisualElement name="UI" class="ui">
             <ui:VisualElement name="MainPanel" class="panel-background login__panel-background">
                 <ui:VisualElement name="HeaderContainerRight" />
-                <ui:Button name="QuitButton" text="" class="quit-button" accessibility-label="Quit" focusable="true" tabindex="1"/>
+                <ui:Button name="QuitButton" class="quit-button" accessibility-label="Quit" tabindex="1"/>
                 <ui:VisualElement name="MainPanelHeader" class="grid-container">
                     <ui:VisualElement name="HeaderContainerUp" class="grid">
                         <ui:VisualElement class="col col-6">
