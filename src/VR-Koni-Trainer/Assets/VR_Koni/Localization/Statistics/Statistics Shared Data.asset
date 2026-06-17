@@ -128,7 +128,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32296584339456
-    m_Key: Graph.LLETZScore.Explanation
+    m_Key: Details.LLETZScore.Explanation
     m_Metadata:
       m_Items: []
   - m_Id: 31880857509888
@@ -193,6 +193,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 16375000553435136
     m_Key: Overview.Filter.AllUsers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17013274426990592
+    m_Key: Details.ReferenceRange.Explanation
     m_Metadata:
       m_Items: []
   m_Metadata:

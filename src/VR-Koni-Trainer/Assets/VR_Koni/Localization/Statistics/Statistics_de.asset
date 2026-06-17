@@ -27,9 +27,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32296584339456
-    m_Localized: "Der LLETZ-Score bewertet die Qualit\xE4t des Eingriffs basierend
-      auf definierten Kriterien wie\nTiefe, Richtung und Kontrolle. \nEin niedriger
-      Score steht f\xFCr einen optimal und gleichm\xE4\xDFig durchgef\xFChrten Eingriff."
+    m_Localized: "Die Abweichung der Schnitttiefe vom Zielbereich in mm (Absolutwert,
+      aufgerundet auf die n\xE4chste ganze Zahl). Eine Tiefe innerhalb des Zielbereichs
+      ergibt 0; andernfalls entspricht der Score dem Abstand zur unteren bzw. oberen
+      Grenze. Ziel ist ein Score von 0."
     m_Metadata:
       m_Items: []
   - m_Id: 32519217995776
@@ -207,6 +208,12 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 16375000553435136
     m_Localized: All users
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17013274426990592
+    m_Localized: "Die optimale maximale Schnitttiefe (mm), festgelegt durch die \xE4rztliche
+      Aufsicht. Sie h\xE4ngt von der Patientin ab \u2014 flacher zum Erhalt der Fertilit\xE4t
+      (Kinderwunsch), ansonsten tiefer."
     m_Metadata:
       m_Items: []
   references:
