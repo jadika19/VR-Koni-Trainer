@@ -11,6 +11,7 @@ using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
+using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 using VR_Koni.Domain;
 using VR_Koni.Core.Repositories;
 using VR_Koni.UI.Base;
@@ -110,12 +111,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         public void SubscribeToEvents()
         {
             listView.ClearSelection();
-            
+
             userSelector.RegisterValueChangedCallback(OnUserFilterChanged);
             surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged += OnColumnSortingChanged;
             listView.selectionChanged     += OnSelectionChanged;
+            listView.RegisterCallback<GeometryChangedEvent>(OnListViewGeometryChanged);
 
             if (FilterState != null)
             {
@@ -127,12 +129,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         public void UnsubscribeFromEvents()
         {
             listView.ClearSelection();
-            
+
             userSelector.UnregisterValueChangedCallback(OnUserFilterChanged);
             surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged -= OnColumnSortingChanged;
             listView.selectionChanged     -= OnSelectionChanged;
+            listView.UnregisterCallback<GeometryChangedEvent>(OnListViewGeometryChanged);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
 
             if (FilterState != null)
@@ -283,6 +286,57 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             label.name  = name;
             label.AddToClassList(ussClass);
             return label;
+        }
+
+        // Adds an InfoHover "i" icon into the rendered column header of `columnName`.
+        // We bypass Column.makeHeader on purpose: in Unity 6 it triggers a NullReferenceException
+        // in MultiColumnHeaderColumn.UnbindHeaderContent when the default header content is replaced.
+        private void InjectColumnHeaderInfoHovers()
+        {
+            List<VisualElement> headerColumns = listView.Query(className: "unity-multi-column-header__column").ToList();
+            if (headerColumns.Count == 0)
+            {
+                return;
+            }
+
+            InjectInfoIntoHeader(headerColumns, "lletz", "Details.LLETZScore.Explanation");
+            InjectInfoIntoHeader(headerColumns, "referenceRange", "Details.ReferenceRange.Explanation");
+        }
+
+        private void InjectInfoIntoHeader(List<VisualElement> headerColumns, string columnName, string explanationEntry)
+        {
+            int idx = -1;
+            for (int i = 0; i < listView.columns.Count; i++)
+            {
+                if (listView.columns[i].name == columnName)
+                {
+                    idx = i;
+                    break;
+                }
+            }
+            if (idx < 0 || idx >= headerColumns.Count)
+            {
+                return;
+            }
+
+            VisualElement header = headerColumns[idx];
+            if (header.Q<InfoHover>() != null)
+            {
+                return;
+            }
+
+            InfoHover info = new();
+            info.name = $"{columnName}HeaderInfo";
+            info.AddToClassList("column-header-info");
+            info.Table = ProjectConstants.StringTableStatistics;
+            info.TableEntry = explanationEntry;
+            info.HierarchyDepth = 10;
+            header.Add(info);
+        }
+
+        private void OnListViewGeometryChanged(GeometryChangedEvent evt)
+        {
+            InjectColumnHeaderInfoHovers();
         }
 
         // ─────────────────────────────────────────────────────────────────────────
