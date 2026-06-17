@@ -30,7 +30,7 @@
     flex-grow: 0;
     flex-shrink: 0;
     height: 10%;
-    border-bottom-color: var(--color-side-panel-borderr); 
+    border-bottom-color: var(--color-side-panel-border); 
     border-top-width: 1px;
     border-right-width: 1px;
     border-bottom-width: 1px;
