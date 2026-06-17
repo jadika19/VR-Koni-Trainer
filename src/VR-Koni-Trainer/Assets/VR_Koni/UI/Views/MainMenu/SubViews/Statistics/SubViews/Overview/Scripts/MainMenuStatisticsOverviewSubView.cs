@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using UnityEngine;
@@ -17,6 +18,7 @@ using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {
+    [SuppressMessage("ReSharper", "RemoveRedundantBraces")]
     public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
         // ─── IMainMenuView ────────────────────────────────────────────────────────
@@ -153,7 +155,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 }
 
                 // Sync Surgery Selector
-                UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
                 string key = FilterState.Outcome switch
                 {
                     OutcomeFilter.Failed => "Overview.Filter.Failed",
@@ -185,7 +187,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         private void UpdateUserDropdownChoices()
         {
-            UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             string allUsersLabel = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
 
             List<string> choices = new List<string> { allUsersLabel };
@@ -294,6 +296,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             if (statsHandle.IsDone)
                 ApplyStatsTitles(statsHandle.Result);
             else
+            {
                 statsHandle.Completed += op =>
                 {
                     if (op.Status == AsyncOperationStatus.Succeeded)
@@ -301,6 +304,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                     else
                         Debug.LogError("[StatisticsOverview] Failed to load Statistics table for column titles.");
                 };
+            }
         }
         
         private void ApplyStatsTitles(StringTable table)
@@ -504,7 +508,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             List<string> choices = new() { allPatientsLabel };
             foreach (IPatientData p in patientRepository.GetAll())
+            {
                 choices.Add(p.Name);
+            }
 
             patientSelector.choices = choices;
             // Value is synced via UpdateUIFromState
