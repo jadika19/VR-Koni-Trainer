@@ -197,6 +197,18 @@ MonoBehaviour:
     m_Localized: Referenzbereich
     m_Metadata:
       m_Items: []
+  - m_Id: 14272110696783872
+    m_Localized: Lokale Live-Daten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272233568919552
+    m_Localized: 'Review-Quelle: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16375000553435136
+    m_Localized: All users
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

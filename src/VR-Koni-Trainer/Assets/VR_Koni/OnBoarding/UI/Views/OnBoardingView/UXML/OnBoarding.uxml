@@ -2,7 +2,6 @@
     <ui:Template name="Lesson_Chair" src="../SubViews/Lesson_Chair.uxml"/>
     <ui:Template name="Lesson_Colposcope" src="../SubViews/Lesson_Colposcope.uxml"/>
     <ui:Template name="Lesson_Colposcope_Zoom" src="../SubViews/Lesson_Colposcope_Zoom.uxml"/>
-    <ui:Template name="Lesson_Cutout" src="../SubViews/Lesson_Cutout.uxml"/>
     <ui:Template name="Lesson_Menu" src="../SubViews/Lesson_Menu.uxml"/>
     <ui:Template name="Lesson_Movement" src="../SubViews/Lesson_Movement.uxml"/>
     <ui:Template name="Lesson_Overview" src="../SubViews/Lesson_Overview.uxml"/>
@@ -16,8 +15,9 @@
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
             <ui:VisualElement name="HeaderSpacer" class="onboarding-header-spacer"/>
             <ui:VisualElement name="StepperContainer" class="stepper-container"/>
-            <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container" accessibility-label="Skip On Boarding" focusable="true" tabindex="1" accessibility-role="Button">
-                <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button" accessibility-label="X" focusable="true" tabindex="2"/>
+            <ui:Button name="MuteNarratorButton" class="narrator-button button"/>
+            <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container">
+                <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="TutorialContainer" class="tutorial-container">
@@ -33,7 +33,6 @@
                 <ui:Instance template="Lesson_Sling_Reach_Around"/>
                 <ui:Instance template="Lesson_Overview"/>
                 <ui:Instance template="Lesson_Sling_Cut"/>
-                <ui:Instance template="Lesson_Cutout"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="FooterElement" class="footer">
@@ -45,11 +44,6 @@
             <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button" accessibility-label="Continue" focusable="true" tabindex="4">
                 <Bindings>
                     <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
-                </Bindings>
-            </ui:Button>
-            <ui:Button text="" name="EndOnBoardingButton" class="button-blue main-content-big-button title button" accessibility-label="End On Boarding" focusable="true" tabindex="5">
-                <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="GUID:e1a67c4edfd96fb46b6bddfeee550284" entry="Id(10202633508945920)"/>
                 </Bindings>
             </ui:Button>
         </ui:VisualElement>

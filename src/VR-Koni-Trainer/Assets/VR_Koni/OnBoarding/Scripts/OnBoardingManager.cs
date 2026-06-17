@@ -1,5 +1,5 @@
-using UnityEngine;
 using System;
+using UnityEngine;
 using VContainer;
 using VR_Koni.Core.Services;
 using VR_Koni.Features.Study;
@@ -10,6 +10,16 @@ namespace VR_Koni.OnBoarding
     {
         public event Action<OnboardingState> OnBoardingStateChanged;
         public event Action OnBoardingClosed;
+        public event Action<bool> OnNarratorMuteChanged;
+
+        private bool isNarratorMuted;
+        public bool IsNarratorMuted => isNarratorMuted;
+
+        public void ToggleNarratorMute()
+        {
+            isNarratorMuted = !isNarratorMuted;
+            OnNarratorMuteChanged?.Invoke(isNarratorMuted);
+        }
 
         private int onboardingProgress;
         private ISessionService sessionService;
@@ -100,14 +110,17 @@ namespace VR_Koni.OnBoarding
 
         private void OnDestroy()
         {
-            SaveOnBoardingStatusOnLeaving();
             OnBoardingStateChanged -= HandleOnBoardingStateChanged;
         }
 
         public void ContinueAfterOperationSuccess()
         {
-            SetScreenActive(false);
-            UpdateOnbordingState(OnboardingState.Lesson_Cutout);
+            if (!isTutorialActive)
+                return;
+
+            // A successful operation completes the onboarding: mark it done and
+            // auto-close the window so the result screen can take over.
+            CloseOnBoardingWindow("tutorial_completed_after_operation");
         }
 
         public void HideForOperationResult()
@@ -182,12 +195,6 @@ namespace VR_Koni.OnBoarding
                     calloutAffordanceZoomIn.TurnOnStuff();
                     calloutAffordanceZoomOut.TurnOnStuff();
                     break;
-                
-                case OnboardingState.Lesson_Cutout:
-                    calloutAffordanceGrab.TurnOnStuff();
-                    break;
-                
-                
             }
         }
         
@@ -198,10 +205,7 @@ namespace VR_Koni.OnBoarding
                 _currentState = newState;
                 StudyLogger.Log(StudyEventType.OnboardingStep, $"state={newState}");
 
-                if (!onboardingFlowService.IsCompletionState(_currentState))
-                {
-                    SaveOnboardingProgress(onboardingFlowService.FromState(newState));
-                }
+                SaveOnboardingProgress(onboardingFlowService.FromState(newState));
 
                 OnBoardingStateChanged?.Invoke(newState);
             }
@@ -362,30 +366,21 @@ namespace VR_Koni.OnBoarding
             }
         }
 
-        public void SaveOnBoardingStatusOnLeaving()
-        {
-            if (isTutorialActive)
-            {
-                onboardingFlowService.SaveCompletedIfCompletionState(_currentState);
-            }
-        }
-
         public void PrepareForOperationExit()
         {
-            SaveOnBoardingStatusOnLeaving();
             TurnOffAllCallouts();
             DeactivateAllOutlines();
             SetScreenActive(false);
         }
 
-        public void CloseOnBoardingWindow()
+        public void CloseOnBoardingWindow(string reason = "tutorial_closed")
         {
             isTutorialActive = false;
             TurnOffAllCallouts();
             DeactivateAllOutlines();
             SetScreenActive(false);
             SaveOnboardingProgress(onboardingFlowService.CompletedProgress);
-            StudyLogger.Log(StudyEventType.UIInteraction, "action=tutorial_closed");
+            StudyLogger.Log(StudyEventType.UIInteraction, $"action={reason}");
             OnBoardingClosed?.Invoke();
         }
 

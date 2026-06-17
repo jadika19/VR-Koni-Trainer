@@ -524,6 +524,14 @@ MonoBehaviour:
     m_Localized: Details about the current patient for the upcoming operation.
     m_Metadata:
       m_Items: []
+  - m_Id: 14272813729243136
+    m_Localized: Review Sources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16413508626231296
+    m_Localized: 'Read-Only Mode: Data cannot be modified.'
+    m_Metadata:
+      m_Items: []
   - m_Id: 15938456320425984
     m_Localized: Nextcloud Import
     m_Metadata:

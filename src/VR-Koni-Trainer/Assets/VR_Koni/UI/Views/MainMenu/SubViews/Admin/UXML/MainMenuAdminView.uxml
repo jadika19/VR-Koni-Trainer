@@ -5,6 +5,7 @@
     <ui:Template name="exportSubView" src="../../../../../../Features/DataTransfer/Views/ExportView.uxml" />
     <ui:Template name="databaseUploadSubView" src="../../../../../../Features/DataTransfer/Views/DatabaseUploadView.uxml" />
     <ui:Template name="patientSelectionSubView" src="../SubViews/PatientSelection/UXML/PatientSelectionSubView.uxml" />
+    <ui:Template name="reviewSourcesSubView" src="../SubViews/ReviewSources/UXML/ReviewDataSourceSelectorSubView.uxml" />
     <ui:Template name="nextcloudImportSubView" src="../SubViews/NextcloudImport/UXML/NextcloudImportSubView.uxml" />
 
     <ui:VisualElement name="Content" class="">
@@ -14,6 +15,12 @@
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.Export"/>
                 </Bindings>
                 <ui:Instance template="exportSubView" name="MainMenuAdminSubViewExportSubView" />
+            </ui:Tab>
+            <ui:Tab label="reviewSources">
+                <Bindings>
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.ReviewSources"/>
+                </Bindings>
+                <ui:Instance template="reviewSourcesSubView" name="MainMenuAdminSubViewReviewSourcesSubView" />
             </ui:Tab>
             <ui:Tab label="Failure Criteria" accessibility-label="Failure Criteria" focusable="true" tabindex="2">
                 <Bindings>
