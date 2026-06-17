@@ -1,0 +1,54 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization">
+    <Style src="../Styles/NextcloudImportSubView.uss" />
+
+    <ui:VisualElement name="NextcloudImportRoot" class="import-root">
+        
+        <ui:VisualElement name="HeaderContainer" class="import-header">
+            <ui:Label name="HeaderLabel" class="title-label">
+                <Bindings>
+                    <localize:LocalizedString table="MainMenu" entry="Admin.Tab.NextcloudImport" property="text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+
+        <!-- Loading State -->
+        <ui:VisualElement name="LoadingContainer" class="state-container">
+            <ui:Label name="LoadingLabel" class="state-label">
+                <Bindings>
+                    <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Loading" property="text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+
+        <!-- Error State -->
+        <ui:VisualElement name="ErrorContainer" class="state-container">
+            <ui:Label name="ErrorLabel" class="state-label error-text">
+                <Bindings>
+                    <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Error" property="text"/>
+                </Bindings>
+            </ui:Label>
+            <ui:Label name="ErrorMessageLabel" class="state-sub-label error-text" />
+            <ui:Button name="RetryButton" class="button">
+                <Bindings>
+                    <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Retry" property="text"/>
+                </Bindings>
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Empty State -->
+        <ui:VisualElement name="EmptyContainer" class="state-container">
+            <ui:Label name="EmptyLabel" class="state-label">
+                <Bindings>
+                    <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Empty" property="text"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+
+        <!-- Content State -->
+        <ui:VisualElement name="ContentContainer" class="content-container">
+            <ui:ListView name="PackageListView" class="package-list" item-height="80" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>
