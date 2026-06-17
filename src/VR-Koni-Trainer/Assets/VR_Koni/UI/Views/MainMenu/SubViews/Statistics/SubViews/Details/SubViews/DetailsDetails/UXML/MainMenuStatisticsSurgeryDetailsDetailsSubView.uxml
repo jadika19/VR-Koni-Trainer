@@ -6,6 +6,7 @@
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsDetailsLletzValueLabel"/>
                 <ui:Label text="LLETZ" class="statistics-subview-surgery-details-information-box-label">
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailLletzInfo" table="Statistics" tableentry="Details.LLETZScore.Explanation" hierarchydepth="6" class="LletzInfo DetailsInfoHover"/>
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.LLETZScore.Label"/>
                     </Bindings>
@@ -22,6 +23,7 @@
             <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
                 <ui:Label text="x" name="DetailsReferenceRangeValueLabel"/>
                 <ui:Label text="Max Depth" class="statistics-subview-surgery-details-information-box-label">
+                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="DetailReferenceRangeInfo" table="Statistics" tableentry="Details.ReferenceRange.Explanation" hierarchydepth="6" class="RangeInfo DetailsInfoHover"/>
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Details.ReferenceRange.Label"/>
                     </Bindings>
