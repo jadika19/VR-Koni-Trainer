@@ -51,9 +51,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             activePatientChip = root.Q<VisualElement>("ActivePatientChip");
             saveConfirmLabel  = root.Q<Label>("SaveConfirmationLabel");
 
-            activePatientChip.pickingMode      = PickingMode.Ignore;
-            activePatientChip.style.display    = DisplayStyle.None;
-            saveConfirmLabel.style.visibility  = Visibility.Hidden;
+            activePatientChip.pickingMode   = PickingMode.Ignore;
+            activePatientChip.style.display = DisplayStyle.None;
+            saveConfirmLabel.style.display  = DisplayStyle.None;
 
             SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
             setActiveButton.clicked    += OnSetActiveClicked;
@@ -143,12 +143,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
 
         private void ShowSaveConfirmation()
         {
-            SaveCutDepthButton.style.display  = DisplayStyle.None;
-            saveConfirmLabel.style.visibility = Visibility.Visible;
+            SaveCutDepthButton.style.display = DisplayStyle.None;
+            saveConfirmLabel.style.display   = DisplayStyle.Flex;
             saveConfirmLabel.schedule.Execute(() =>
             {
-                saveConfirmLabel.style.visibility = Visibility.Hidden;
-                SaveCutDepthButton.style.display  = DisplayStyle.Flex;
+                saveConfirmLabel.style.display   = DisplayStyle.None;
+                SaveCutDepthButton.style.display = DisplayStyle.Flex;
             }).StartingIn(2000);
         }
 
