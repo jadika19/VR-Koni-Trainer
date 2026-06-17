@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using VR_Koni.Core;
 using VR_Koni.Domain;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scripts
@@ -26,9 +27,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private Dictionary<string, string> downloadErrors = new();
         
         // Caching localized strings for dynamic elements
-        private readonly LocalizedString downloadLabelLocalized = new() { TableReference = "MainMenu", TableEntryReference = "Admin.NextcloudImport.Download" };
-        private readonly LocalizedString downloadingLabelLocalized = new() { TableReference = "MainMenu", TableEntryReference = "Admin.NextcloudImport.Downloading" };
-        private readonly LocalizedString completedLabelLocalized = new() { TableReference = "MainMenu", TableEntryReference = "Admin.NextcloudImport.Completed" };
+        private readonly LocalizedString downloadLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Download" };
+        private readonly LocalizedString downloadingLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Downloading" };
+        private readonly LocalizedString completedLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Completed" };
+        private readonly LocalizedString dateLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Date" };
+        private readonly LocalizedString sizeLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Size" };
+        private readonly LocalizedString errorLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.ErrorLabel" };
 
         public void SetupVisualElements(VisualElement root)
         {
@@ -72,6 +76,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.AddToClassList("download-button");
                 actionButton.name = "ActionButton";
 
+                actionButton.clicked += () =>
+                {
+                    if (actionButton.userData is NextcloudReviewPackageEntry pkg)
+                    {
+                        OnDownloadClicked?.Invoke(pkg);
+                    }
+                };
+
                 itemRoot.Add(infoContainer);
                 itemRoot.Add(actionButton);
 
@@ -81,28 +93,31 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             packageListView.bindItem = (element, i) =>
             {
                 if (i < 0 || i >= currentPackages.Count) return;
-                var package = currentPackages[i];
+                NextcloudReviewPackageEntry package = currentPackages[i];
 
                 Label nameLabel = element.Q<Label>("NameLabel");
                 Label detailsLabel = element.Q<Label>("DetailsLabel");
                 Button actionButton = element.Q<Button>("ActionButton");
 
+                actionButton.userData = package;
+
                 nameLabel.text = string.IsNullOrEmpty(package.DeviceName) ? package.RemotePath : package.DeviceName;
-                detailsLabel.text = $"Date: {package.UploadedAt:yyyy-MM-dd HH:mm} | Size: {FormatBytes(package.FileSizeBytes)}";
+                
+                string dateStr = dateLabelLocalized.GetLocalizedString() ?? "Date";
+                string sizeStr = sizeLabelLocalized.GetLocalizedString() ?? "Size";
+                detailsLabel.text = $"{dateStr}: {package.UploadedAt:yyyy-MM-dd HH:mm} | {sizeStr}: {FormatBytes(package.FileSizeBytes)}";
 
                 actionButton.RemoveFromClassList("disabled");
+                actionButton.RemoveFromClassList("error-button");
+                actionButton.RemoveFromClassList("completed-button");
                 actionButton.SetEnabled(true);
-                actionButton.style.backgroundColor = StyleKeyword.Null;
-                actionButton.style.color = StyleKeyword.Null;
-                
-                // Clear previous callbacks
-                actionButton.clicked -= () => OnDownloadClicked?.Invoke(package);
                 
                 if (downloadErrors.TryGetValue(package.RemotePath, out string err))
                 {
-                    actionButton.text = "Error";
-                    actionButton.style.backgroundColor = new StyleColor(new Color(0.8f, 0.2f, 0.2f));
-                    detailsLabel.text += $" | Error: {err}";
+                    string errorStr = errorLabelLocalized.GetLocalizedString() ?? "Error";
+                    actionButton.text = errorStr;
+                    actionButton.AddToClassList("error-button");
+                    detailsLabel.text += $" | {errorStr}: {err}";
                 }
                 else if (downloadProgress.TryGetValue(package.RemotePath, out float prog))
                 {
@@ -111,8 +126,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                         actionButton.text = completedLabelLocalized.GetLocalizedString() ?? "Completed";
                         actionButton.SetEnabled(false);
                         actionButton.AddToClassList("disabled");
-                        actionButton.style.backgroundColor = new StyleColor(new Color(0.2f, 0.8f, 0.2f));
-                        actionButton.style.color = new StyleColor(Color.white);
+                        actionButton.AddToClassList("completed-button");
                     }
                     else
                     {
@@ -123,7 +137,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 else
                 {
                     actionButton.text = downloadLabelLocalized.GetLocalizedString() ?? "Download";
-                    actionButton.clicked += () => OnDownloadClicked?.Invoke(package);
                 }
             };
 

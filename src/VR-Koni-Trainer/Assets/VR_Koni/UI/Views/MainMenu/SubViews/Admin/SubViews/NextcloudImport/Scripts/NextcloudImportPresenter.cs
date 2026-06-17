@@ -13,7 +13,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
     {
         private readonly INextcloudReviewImportService importService;
         private CancellationTokenSource fetchCts;
-        private bool isFetching = false;
+        private bool isFetching;
 
         public NextcloudImportPresenter(INextcloudReviewImportService importService)
         {
