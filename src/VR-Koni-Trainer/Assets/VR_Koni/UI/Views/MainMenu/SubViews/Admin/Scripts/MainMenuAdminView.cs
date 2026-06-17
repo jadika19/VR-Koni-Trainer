@@ -17,6 +17,7 @@ using VR_Koni.UI.MainMenu;
 using VR_Koni.UI.MainMenu.ReviewSources;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Scripts;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scripts;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
 
@@ -52,6 +53,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private readonly PatientSelectionPresenter patientSelectionPresenter;
         private readonly ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter;
         private readonly IPlatformService platformService;
+        private readonly NextcloudImportPresenter nextcloudImportPresenter;
 
         // ─── Export / Upload ────────────────────────────────────────────
         private VisualElement dialogLayer;
@@ -85,7 +87,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             IAdminSettingsRepository adminSettingsRepo,
             PatientSelectionPresenter patientSelectionPresenter,
             ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter,
-            IPlatformService platformService)
+            IPlatformService platformService,
+            NextcloudImportPresenter nextcloudImportPresenter)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
@@ -94,6 +97,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             this.patientSelectionPresenter = patientSelectionPresenter;
             this.reviewDataSourceSelectorPresenter = reviewDataSourceSelectorPresenter;
             this.platformService = platformService;
+            this.nextcloudImportPresenter = nextcloudImportPresenter;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -142,6 +146,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             // ── Review Source Selection ─────────────────────────────────
             SetupReviewSourceTab();
+
+            // ── Nextcloud Import ────────────────────────────────────────
+            SetupNextcloudImportTab();
         }
 
         public void SubscribeToEvents()
@@ -153,12 +160,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (ReviewDataSourceSelectorSubView != null)
                 reviewDataSourceSelectorPresenter?.Bind(ReviewDataSourceSelectorSubView);
+
+            if (NextcloudImportSubView != null)
+                nextcloudImportPresenter?.Bind(NextcloudImportSubView);
         }
 
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
             reviewDataSourceSelectorPresenter?.Unbind();
+            nextcloudImportPresenter?.Unbind();
             if (providerDropdown != null)
                 providerDropdown.UnregisterValueChangedCallback(OnProviderChanged);
 
@@ -277,6 +288,27 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             ReviewDataSourceSelectorSubView = new ReviewDataSourceSelectorSubView();
             ReviewDataSourceSelectorSubView.SetupVisualElements(reviewRoot);
+        }
+
+        // ═════════════════════════════════════════════════════════════════
+        //  Nextcloud Import tab
+        // ═════════════════════════════════════════════════════════════════
+
+        public NextcloudImportSubView NextcloudImportSubView { get; private set; }
+
+        private void SetupNextcloudImportTab()
+        {
+            VisualElement importRoot =
+                RootElement.Q<VisualElement>("MainMenuAdminSubViewNextcloudImportSubView");
+
+            if (importRoot == null)
+            {
+                Debug.LogError("NextcloudImport Root not found");
+                return;
+            }
+
+            NextcloudImportSubView = new NextcloudImportSubView();
+            NextcloudImportSubView.SetupVisualElements(importRoot);
         }
     }
 }
