@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
+using VR_Koni.Core;
 using VR_Koni.Features.DataTransfer.Data.Import;
 using VR_Koni.Features.DataTransfer.Shared;
 
@@ -62,6 +63,11 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                 foreach (NextcloudRemoteFile file in listResult.Files)
                 {
                     if (!IsPackageFile(file.Name))
+                        continue;
+
+                    // Old-convention packages have no deviceId and can't be matched/deduped against
+                    // downloaded sources, so we don't offer them for download.
+                    if (!ReviewPackageFileName.TryParse(file.Name, out _, out _))
                         continue;
 
                     packages.Add(new RemotePackageInfo(file.Name, file.SizeBytes, file.LastModifiedUtc));
