@@ -182,7 +182,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2974258617491456
-    m_Localized: Ref. Bereich
+    m_Localized: Ref.-Bereich
     m_Metadata:
       m_Items: []
   - m_Id: 2994258271117312
@@ -190,7 +190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3689233515536384
-    m_Localized: Alle Patienten
+    m_Localized: Alle Patientinnen
     m_Metadata:
       m_Items: []
   - m_Id: 3993058268930048
