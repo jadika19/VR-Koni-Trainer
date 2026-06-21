@@ -1,0 +1,15 @@
+/* Loading spinner — classic ring.
+   A faint full border (the track) plus one accent-coloured side; width == height
+   and border-radius == half the size makes the box a circle. The rotation itself
+   is driven in C# by SpinnerManipulator (USS transitions cannot loop). */
+.spinner {
+    width: 40px;
+    height: 40px;
+    align-self: center;
+    margin-top: var(--space-m);
+
+    border-width: 4px;
+    border-radius: 20px;
+    border-color: rgba(0, 0, 0, 0);               /* transparent track */
+    border-top-color: var(--color-accent);        /* accent arc */
+}

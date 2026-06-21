@@ -13,5 +13,6 @@ namespace VR_Koni.Core.UI
         void SelectOverview();
         void ClearSelection();
         StatisticsFilterState FilterState { get; set; }
+        void SetLoading(bool loading);
     }
 }
