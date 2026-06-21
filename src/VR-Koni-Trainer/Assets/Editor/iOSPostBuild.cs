@@ -1,4 +1,3 @@
-#if UNITY_IOS
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.Callbacks;
@@ -27,4 +26,3 @@ namespace Editor
         }
     }
 }
-#endif
