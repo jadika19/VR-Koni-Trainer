@@ -181,7 +181,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void ResetViewSelections()
         {
             if (providerDropdown != null)
-                providerDropdown.value = null;
+                providerDropdown.SetValueWithoutNotify(null);
 
             currentProviderEntry.UiController?.Unbind();
             currentProviderEntry = default;
@@ -190,6 +190,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (statusLabel != null)
                 statusLabel.text = "";
+
+            // Show default provider UI but disable it
+            foreach (var kvp in availableProviders)
+            {
+                kvp.Value.UiController?.Bind(providerFieldsContainer);
+                providerFieldsContainer.SetEnabled(false);
+                break;
+            }
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -226,6 +234,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (string.IsNullOrEmpty(evt.newValue))
             {
+                foreach (var kvp in availableProviders)
+                {
+                    kvp.Value.UiController?.Bind(providerFieldsContainer);
+                    providerFieldsContainer.SetEnabled(false);
+                    break;
+                }
                 exportPresenter?.OnProviderChanged(null);
                 return;
             }
@@ -234,6 +248,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             {
                 currentProviderEntry = provider;
                 provider.UiController?.Bind(providerFieldsContainer);
+                providerFieldsContainer.SetEnabled(true);
                 exportPresenter?.OnProviderChanged(provider.Transport);
             }
         }

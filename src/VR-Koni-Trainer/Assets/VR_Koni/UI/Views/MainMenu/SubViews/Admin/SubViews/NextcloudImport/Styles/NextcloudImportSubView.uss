@@ -1,24 +1,138 @@
 .import-root {
     flex-grow: 1;
+    height: 100%;
     padding: 7px;
     display: flex;
     flex-direction: column;
 }
 
-.import-header {
-    flex-shrink: 0;
-    margin-bottom: 20px;
+
+
+/* Side-by-Side Column Layout */
+.transfer-body {
+    flex-direction: row;
+    
+    height: 100%;
+    align-items: stretch;
+}
+
+.upload-column {
+    width: 50%;
+    flex-grow: 1;
+    height: 100%;
+    padding-right: 15px;
+}
+
+.import-column {
+    width: 50%;
+    flex-grow: 1;
+    height: 100%;
+    padding-left: 15px;
+    border-left-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.subheader {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: white;
+    margin-bottom: 15px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+/* Database Upload Styles */
+.upload-box {
+    flex-grow: 1;
+    height: 50%;
+    flex-direction: column;
+}
+
+.upload-divider {
+    min-height: 1px;
     border-bottom-width: 1px;
     border-bottom-color: rgba(255, 255, 255, 0.2);
+    margin-top: 0;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.upload-helper-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    white-space: normal;
+}
+
+.provider-row {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.provider-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 5px;
+}
+
+.provider-dropdown {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 0;
+}
+
+.ProviderFieldsContainer {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.nextcloud-url-field {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.helper-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 15px;
+    white-space: normal;
+}
+
+.validation-message {
+    font-size: 12px;
+    color: #ff6b6b;
+    margin-top: 5px;
+    white-space: normal;
+}
+
+#validation-valid-url {
+    color: #51cf66;
+}
+
+.upload-label-button-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: auto;
     padding-bottom: 10px;
 }
 
-.title-label {
-    font-size: 24px;
-    -unity-font-style: bold;
-    color: white;
+.row-button {
+    margin-left: auto;
 }
 
+.status-label {
+    font-size: 14px;
+    color: white;
+    flex-shrink: 1;
+    margin-right: 10px;
+}
+
+/* Nextcloud Import States & List */
 .state-container {
     flex-grow: 1;
     align-items: center;
@@ -45,11 +159,6 @@
 .content-container {
     flex-grow: 1;
     display: none; /* hidden by default */
-    width: 50%;
-    align-self: flex-end;
-    border-left-width: 1px;
-    border-left-color: rgba(255, 255, 255, 0.2);
-    padding-left: 15px;
 }
 
 .package-list {
