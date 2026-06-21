@@ -151,7 +151,7 @@ PlayerSettings:
   bundleVersion: 0.1
   preloadedAssets:
   - {fileID: 11400000, guid: 1a3d9c87e3b37954f8119a0e0dcf00ce, type: 2}
-  - {fileID: -1067096880663118038, guid: 0e3bd82edf48e8343a836dec6a92f5bd, type: 2}
+  - {fileID: -5491461588809842435, guid: 0e3bd82edf48e8343a836dec6a92f5bd, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -175,7 +175,6 @@ PlayerSettings:
   applicationIdentifier:
     Android: de.h_da.fbi.konivr
     Standalone: com.DefaultCompany.com.unity.template.vr
-    iPhone: de.h-da.fbi.konivr
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -589,9 +588,6 @@ PlayerSettings:
   - serializedVersion: 3
     m_BuildTarget: Android
     m_Formats: 01000000
-  - serializedVersion: 3
-    m_BuildTarget: iOS
-    m_Formats: 03000000
   playModeTestRunnerEnabled: 0
   runPlayModeTestAsEditModeTest: 0
   actionOnDotNetUnhandledException: 1
