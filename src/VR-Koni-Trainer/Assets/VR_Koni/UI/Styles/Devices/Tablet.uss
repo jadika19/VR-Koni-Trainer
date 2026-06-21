@@ -14,7 +14,7 @@
     
     --icon-top-absolute: 50%;
     --icon-left-absolute: 85%;
-    --marker-font-size-int: 20;
+    --marker-font-size-int: 28;
 }
 
 .button,
