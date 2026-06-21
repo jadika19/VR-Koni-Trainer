@@ -22,7 +22,7 @@
 
                     <ui:VisualElement name="ProviderFieldsContainer" class="ProviderFieldsContainer" />
 
-                    <ui:Label text="Upload to Cloud Provider" class="upload-title subheader" style="margin-top: auto; border-bottom-width: 0; margin-bottom: 0;" />
+                    <ui:Label text="Upload to Cloud Provider" class="upload-title subheader" style="border-bottom-width: 0; margin-bottom: 0;" />
                 </ui:VisualElement>
 
                 <ui:VisualElement class="upload-divider" />

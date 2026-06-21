@@ -1,9 +1,9 @@
 .import-root {
-    flex-grow: 1;
-    height: 100%;
     padding: 7px;
     display: flex;
     flex-direction: column;
+    height: 100%;
+    flex-grow: 1;
 }
 
 
@@ -11,7 +11,7 @@
 /* Side-by-Side Column Layout */
 .transfer-body {
     flex-direction: row;
-    
+    flex-grow: 1;
     height: 100%;
     align-items: stretch;
 }
@@ -44,8 +44,6 @@
 
 /* Database Upload Styles */
 .upload-box {
-    flex-grow: 1;
-    height: 50%;
     flex-direction: column;
 }
 
