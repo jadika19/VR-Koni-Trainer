@@ -13,6 +13,8 @@
 
     --font-size-tablet-body: 24px;
 
+    --marker-font-size-int: 16;
+
     --font-size-vr-s: 26px;
     --font-size-vr-m: 28px;
     --font-size-vr-l: 35px;
