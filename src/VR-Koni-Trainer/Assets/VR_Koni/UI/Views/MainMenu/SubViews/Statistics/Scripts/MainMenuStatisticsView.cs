@@ -1,19 +1,17 @@
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
-using UnityEngine.Localization.Tables;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
-using VR_Koni.GUI;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts;
 using VR_Koni.UI.Base;
+using VR_Koni.UI.Components.Spinner;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 {
@@ -38,6 +36,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         private VisualElement statisticsContentRoot;
         private VisualElement statisticsEmptyState;
+        private Spinner statisticsLoadingSpinner;
         private TabView statisticsTabView;
         private Tab overviewTab;
         private VisualElement detailsRoot;
@@ -130,6 +129,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsUserBadge = rootElement.Q<Label>("StatisticsUserBadge");
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
+            statisticsLoadingSpinner = rootElement.Q<Spinner>("StatisticsLoadingSpinner");
             statisticsTabView = rootElement.Q<TabView>();
 
             statisticsReviewSourceBadge?.SetIsVisible(false);
@@ -162,6 +162,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsTabView?.SetIsVisible(false);
             statisticsContentRoot?.SetIsVisible(false);
             statisticsEmptyState?.SetIsVisible(true);
+        }
+
+        public void SetLoading(bool loading)
+        {
+            statisticsLoadingSpinner?.SetIsVisible(loading);
+
+            // While loading, hide everything else; LoadData() restores the correct
+            // visibility right after the data arrives, then SetLoading(false) hides the spinner.
+            if (loading)
+            {
+                statisticsTabView?.SetIsVisible(false);
+                statisticsContentRoot?.SetIsVisible(false);
+                statisticsEmptyState?.SetIsVisible(false);
+            }
         }
 
         public void LoadData(List<Surgery> surgeries, bool isSourceEmpty)
