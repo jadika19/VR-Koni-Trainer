@@ -102,9 +102,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         {
             listView.ClearSelection();
             listView.selectedIndex = -1;
-            displayedList.Clear();
-            listView.itemsSource = displayedList;
-            listView.Rebuild();
         }
 
         public void SubscribeToEvents()
