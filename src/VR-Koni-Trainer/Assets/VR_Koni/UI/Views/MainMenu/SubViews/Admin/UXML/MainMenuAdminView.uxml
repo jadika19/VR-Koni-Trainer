@@ -7,8 +7,8 @@
     <ui:Template name="reviewSourcesSubView" src="../SubViews/ReviewSources/UXML/ReviewDataSourceSelectorSubView.uxml" />
     <ui:Template name="nextcloudImportSubView" src="../SubViews/NextcloudImport/UXML/NextcloudImportSubView.uxml" />
 
-    <ui:VisualElement name="Content" class="">
-        <ui:TabView>
+    <ui:VisualElement name="Content" class="" style="flex-grow: 1;">
+        <ui:TabView style="flex-grow: 1;">
             <ui:Tab label="Export" accessibility-label="Export" focusable="true" tabindex="1">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.Export"/>

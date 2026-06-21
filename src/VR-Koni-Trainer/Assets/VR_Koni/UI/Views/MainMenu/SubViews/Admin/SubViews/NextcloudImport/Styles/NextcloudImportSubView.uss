@@ -88,9 +88,40 @@
     margin-bottom: 10px;
 }
 
-.nextcloud-url-field {
+.url-input-container {
+    flex-direction: row;
+    align-items: stretch;
     width: 100%;
     margin-bottom: 10px;
+}
+
+.nextcloud-url-field {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+.validation-box {
+    width: 30px;
+    margin-left: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.1);
+    border-width: 1px;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+}
+
+.validation-icon {
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.validation-icon--valid {
+    color: #51cf66;
+}
+
+.validation-icon--invalid {
+    color: #ff6b6b;
 }
 
 .helper-text {
