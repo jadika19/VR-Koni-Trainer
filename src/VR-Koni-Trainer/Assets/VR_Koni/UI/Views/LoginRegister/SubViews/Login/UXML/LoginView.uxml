@@ -18,6 +18,7 @@
                 <localize:LocalizedString property="text" table="Auth" entry="Login"/>
             </Bindings>
         </ui:Button>
+        <VR_Koni.UI.Components.Spinner.Spinner enabled="true" name="LoadingSpinner"/>
         <ui:VisualElement name="BottomContainerLogin" class="login_register__bottomcontainer">
             <ui:Label tabindex="-1" text="Not Registered yet?" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NotRegisteredLabel" class="login_register__bottomcontainer__label">
                 <Bindings>
