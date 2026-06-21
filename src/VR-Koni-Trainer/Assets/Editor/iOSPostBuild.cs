@@ -26,5 +26,5 @@ namespace Editor
             Debug.Log("Info.plist updated: File Sharing enabled.");
         }
     }
-#endif
 }
+#endif
