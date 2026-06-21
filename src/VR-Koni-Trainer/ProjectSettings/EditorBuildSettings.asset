@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/VR_Koni/Scenes/ConsultationRoom.unity
     guid: 7a67af8d9ba50b943a65f4b5874fcfaf
-  - enabled: 0
+  - enabled: 1
     path: Assets/VR_Koni/Scenes/VR_OperationRoom.unity
     guid: 6ddc624438627bbe487db1fff54ae408
   m_configObjects:
