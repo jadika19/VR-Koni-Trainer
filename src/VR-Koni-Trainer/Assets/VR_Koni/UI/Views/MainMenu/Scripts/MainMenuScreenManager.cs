@@ -16,7 +16,6 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.OnBoarding;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
-using VR_Koni.GUI;
 using VR_Koni.UI.Base;
 using VR_Koni.UI.Accessibility;
 using VR_Koni.UI.Components.Dialog;
@@ -90,7 +89,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private IPatientSelectionService patientSelectionService;
         private IReviewPatientSettingsRepository reviewPatientSettings;
         private IReviewAssetPathResolver reviewAssetPathResolver;
-        private IMainMenuView selectedView;
         private int viewSwitchVersion;
         private ScreenReaderHierarchyController accessibility;
 
@@ -151,12 +149,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             TableReference = ProjectConstants.StringTableMainMenu,
             TableEntryReference = "EnterVR.Popup.Description"
         };
-
-        private readonly LocalizedString popupLeftButtonTextEnterVRLocalized = new()
-        {
-            TableReference = ProjectConstants.StringTableMainMenu,
-            TableEntryReference = "EnterVR.Popup.CancelButton"
-        };
+        
 
         private readonly LocalizedString popupRightButtonTextEnterVRLocalized = new()
         {
@@ -168,18 +161,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             TableReference = ProjectConstants.StringTableMainMenu,
             TableEntryReference = "EnterVR.Checkbox.Label"
-        };
-
-        private readonly LocalizedString popupInfoTipEnterVRLocalized = new()
-        {
-            TableReference = ProjectConstants.StringTableMainMenu,
-            TableEntryReference = "EnterVR.InfoTip.Text"
-        };
-
-        private readonly LocalizedString popupCheckboxLabelContinueOnboardingLocalized = new()
-        {
-            TableReference = ProjectConstants.StringTableMainMenu,
-            TableEntryReference = "ContinueOnboarding.Checkbox.Label"
         };
 
 #endregion
@@ -218,12 +199,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             TableReference = ProjectConstants.StringTableMainMenu,
             TableEntryReference = "Logout.Popup.Description"
-        };
-
-        private readonly LocalizedString popupLeftButtonTextLogOutLocalized = new()
-        {
-            TableReference = ProjectConstants.StringTableMainMenu,
-            TableEntryReference = "Logout.Popup.CancelButton"
         };
 
         private readonly LocalizedString popupRightButtonTextLogOutLocalized = new()
@@ -378,7 +353,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             if (allViews != null)
             {
                 foreach (IMainMenuView view in allViews)
+                {
                     view.UnsubscribeFromEvents();
+                }
             }
 
             settingsPresenter?.Unbind();
@@ -450,23 +427,25 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private int ApplySelectedView(IMainMenuView selectedView)
         {
             if (selectedView?.RootElement == null || allViews == null) return 0;
-
-            this.selectedView = selectedView;
+            
             desiredView = ViewFor(selectedView);
             int switchVersion = ++viewSwitchVersion;
 
             foreach (IMainMenuView view in allViews)
+            {
                 view.RootElement?.SetIsVisible(false);
+            }
 
             selectedView.ResetViewSelections();
             selectedView.RootElement.SetIsVisible(true);
             UpdateSidebarButtonSelection(selectedView);
-            if (selectedView == statisticsView)
-                statisticsPresenter?.RefreshData();
 
             //It is important that the statistics view is always reset to the overview. That is why this is done here.
             if (selectedView is MainMenuStatisticsView statistics)
                 statistics.SwitchToOverviewSubView();
+            
+            if (selectedView == statisticsView)
+                _ = statisticsPresenter?.RefreshDataAsync();
 
             accessibility?.Refresh();
 

@@ -43,5 +43,6 @@
             <ui:Instance template="MainMenuStatisticsOverviewSubView" name="MainMenuStatisticsOverviewSubView" class="subview statistics-subview" style="display: none;"/>
             <ui:Instance template="MainMenuStatisticsTrendSubView" name="MainMenuStatisticsTrendSubView" class="subview statistics-subview" style="display: none;"/>
         </ui:VisualElement>
+        <VR_Koni.UI.Components.Spinner.Spinner name="StatisticsLoadingSpinner" style="display: none;"/>
     </ui:VisualElement>
 </ui:UXML>
