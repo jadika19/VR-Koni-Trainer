@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -12,12 +13,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
     public class NextcloudImportPresenter : PresenterBase<INextcloudImportView>, IDisposable
     {
         private readonly INextcloudReviewImportService importService;
+        private readonly IReviewDataSourceService dataSourceService;
         private CancellationTokenSource fetchCts;
         private bool isFetching;
 
-        public NextcloudImportPresenter(INextcloudReviewImportService importService)
+        public NextcloudImportPresenter(INextcloudReviewImportService importService, IReviewDataSourceService dataSourceService)
         {
             this.importService = importService;
+            this.dataSourceService = dataSourceService;
         }
 
         protected override void OnBind()
@@ -63,6 +66,21 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 else
                 {
                     View.ShowPackages(packages);
+    
+                    List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
+
+                    foreach (var package in packages)
+                    {
+                        bool isAlreadyDownloaded = downloadedSources.Any(source => 
+                                                                             string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
+                                                                             source.UploadedAt.HasValue && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0
+                                                                        );
+
+                        if (isAlreadyDownloaded)
+                        {
+                            View.CompleteDownload(package);
+                        }
+                    }
                 }
             }
             catch (OperationCanceledException)
