@@ -169,7 +169,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140066178668470272
-    m_Localized: 'Start with onboarding: '
+    m_Localized: 'Start with onboarding '
     m_Metadata:
       m_Items: []
   - m_Id: 140066180618821632
@@ -513,7 +513,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078785
-    m_Localized: Patient Info
+    m_Localized: Clinical Scenario
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078786
