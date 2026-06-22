@@ -143,9 +143,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32296584339456
-    m_Localized: "The LLETZ score evaluates the quality of the procedure based on
-      criteria\nsuch as depth, direction, and control. \nA lower score indicates
-      a more optimal and consistent performance."
+    m_Localized: 'LLETZ-Score: "How far the cut depth deviated from the target range,
+      in mm (absolute value, rounded up to the next whole number). A depth within
+      the target range scores 0; otherwise the score is how far it fell below the
+      lower bound or above the upper bound. The goal is a score of 0.'
     m_Metadata:
       m_Items: []
   - m_Id: 32519217995776
@@ -204,6 +205,16 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 16375000553435136
     m_Localized: All users
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17013274426990592
+    m_Localized: "The optimal maximal cut depth (mm), set by the supervising senior
+      physician. It depends on the patient \u2014 shallower to preserve fertility,
+      deeper otherwise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17028682416644096
+    m_Localized: LLETZ
     m_Metadata:
       m_Items: []
   references:
