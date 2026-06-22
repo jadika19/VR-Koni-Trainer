@@ -97,3 +97,33 @@
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
+
+/* Custom column header (localized title + info icon), built via Column.makeHeader
+   (see SetupColumnHeaderWithInfo). The icon sits next to the label in normal flow. */
+.column-header-with-info {
+    flex-direction: row;
+    align-items: center;
+}
+
+.column-header-info {
+    margin-left: var(--space-2xs);
+    flex-shrink: 0;
+}
+
+/* The shared statistics stylesheet sizes every .info-button to --nav-icon-size
+   (30px), which is too large for a column header and overflows the narrow
+   Ref. Bereich column. Size it to the header text instead, matching the compact
+   info-icon convention used by the patient list (#PatientLLETZInfo .info-button). */
+.column-header-info .info-button {
+    /* Circle slightly larger than the "i" glyph (font-size-m = 22px) for a bit
+       more breathing room; --space-l (24px) keeps it token-based and avoids the
+       30px nav-icon size that overflows the column. */
+    width: var(--space-l);
+    height: var(--space-l);
+    font-size: var(--font-size-m);
+    min-width: var(--space-l);
+    margin: var(--space-none);
+    padding: var(--space-none);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

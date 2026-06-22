@@ -78,6 +78,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
 
             SetupListViewCells();
+            SetupColumnHeadersWithInfo();
             UpdateLocalizedDropdownChoices();
             UpdatePatientDropdownChoices();
             SetupLocalizedColumnTitles();
@@ -117,7 +118,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged += OnColumnSortingChanged;
             listView.selectionChanged     += OnSelectionChanged;
-            listView.RegisterCallback<GeometryChangedEvent>(OnListViewGeometryChanged);
 
             if (FilterState != null)
             {
@@ -135,7 +135,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged -= OnColumnSortingChanged;
             listView.selectionChanged     -= OnSelectionChanged;
-            listView.UnregisterCallback<GeometryChangedEvent>(OnListViewGeometryChanged);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
 
             if (FilterState != null)
@@ -288,55 +287,53 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             return label;
         }
 
-        // Adds an InfoHover "i" icon into the rendered column header of `columnName`.
-        // We bypass Column.makeHeader on purpose: in Unity 6 it triggers a NullReferenceException
-        // in MultiColumnHeaderColumn.UnbindHeaderContent when the default header content is replaced.
-        private void InjectColumnHeaderInfoHovers()
-        {
-            List<VisualElement> headerColumns = listView.Query(className: "unity-multi-column-header__column").ToList();
-            if (headerColumns.Count == 0)
-            {
-                return;
-            }
+        // ─────────────────────────────────────────────────────────────────────────
+        // Column headers with an info icon
+        // ─────────────────────────────────────────────────────────────────────────
 
-            InjectInfoIntoHeader(headerColumns, "lletz", "Details.LLETZScore.Explanation");
-            InjectInfoIntoHeader(headerColumns, "referenceRange", "Details.ReferenceRange.Explanation");
+        private void SetupColumnHeadersWithInfo()
+        {
+            SetupColumnHeaderWithInfo("lletz",          "Overview.LLETZ.Label",          "Details.LLETZScore.Explanation");
+            SetupColumnHeaderWithInfo("referenceRange", "Overview.ReferenceRange.Label", "Details.ReferenceRange.Explanation");
         }
 
-        private void InjectInfoIntoHeader(List<VisualElement> headerColumns, string columnName, string explanationEntry)
+        // Builds a custom column header (localized title + InfoHover icon) via Unity's
+        // Column.makeHeader API, the intended extension point for header content. The
+        // icon is part of the header layout, so it needs none of the runtime injection,
+        // overflow or offset workarounds the default auto-generated header required.
+        // makeHeader/bindHeader/unbindHeader are assigned together: providing only
+        // makeHeader triggers a NullReferenceException in
+        // MultiColumnHeaderColumn.UnbindHeaderContent.
+        private void SetupColumnHeaderWithInfo(string columnName, string titleEntry, string explanationEntry)
         {
-            int idx = -1;
-            for (int i = 0; i < listView.columns.Count; i++)
+            Column col = listView.columns[columnName];
+            if (col == null)
             {
-                if (listView.columns[i].name == columnName)
-                {
-                    idx = i;
-                    break;
-                }
-            }
-            if (idx < 0 || idx >= headerColumns.Count)
-            {
+                Debug.LogWarning($"[StatisticsOverview] Column '{columnName}' not found.");
                 return;
             }
 
-            VisualElement header = headerColumns[idx];
-            if (header.Q<InfoHover>() != null)
+            col.makeHeader = () =>
             {
-                return;
-            }
+                VisualElement headerContent = new() { name = $"{columnName}Header" };
+                headerContent.AddToClassList("column-header-with-info");
 
-            InfoHover info = new();
-            info.name = $"{columnName}HeaderInfo";
-            info.AddToClassList("column-header-info");
-            info.Table = ProjectConstants.StringTableStatistics;
-            info.TableEntry = explanationEntry;
-            info.HierarchyDepth = 10;
-            header.Add(info);
-        }
+                Label label = new() { name = $"{columnName}HeaderLabel" };
+                label.AddToClassList("column-header-label");
+                label.SetBinding("text", new LocalizedString(ProjectConstants.StringTableStatistics, titleEntry));
 
-        private void OnListViewGeometryChanged(GeometryChangedEvent evt)
-        {
-            InjectColumnHeaderInfoHovers();
+                InfoHover info = new() { name = $"{columnName}HeaderInfo" };
+                info.AddToClassList("column-header-info");
+                info.Table = ProjectConstants.StringTableStatistics;
+                info.TableEntry = explanationEntry;
+                info.HierarchyDepth = 10;
+
+                headerContent.Add(label);
+                headerContent.Add(info);
+                return headerContent;
+            };
+            col.bindHeader   = _ => { };
+            col.unbindHeader = _ => { };
         }
 
         // ─────────────────────────────────────────────────────────────────────────
@@ -365,10 +362,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetColumnTitle("date",           table, "Overview.Date.Label");
             SetColumnTitle("time",           table, "Overview.Time.Label");
             SetColumnTitle("depth",          table, "Overview.MaxDepth.Label");
-            SetColumnTitle("referenceRange", table, "Overview.ReferenceRange.Label");
             SetColumnTitle("patient",        table, "Overview.Name.Label");
             SetColumnTitle("success",        table, "Overview.Success.Label");
-            SetColumnTitle("lletz",          table, "Overview.LLETZ.Label");
+            // "lletz" and "referenceRange" titles are owned by their custom makeHeader
+            // headers (localized via a binding); see SetupColumnHeaderWithInfo.
         }
 
         
