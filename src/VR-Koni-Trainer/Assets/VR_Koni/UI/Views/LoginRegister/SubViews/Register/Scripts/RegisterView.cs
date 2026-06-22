@@ -3,6 +3,7 @@ using Unity.Properties;
 using UnityEngine.UIElements;
 using VR_Koni.UI.Auth;
 using VR_Koni.UI.Base;
+using VR_Koni.UI.Components.Spinner;
 
 namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
 {
@@ -22,6 +23,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         private FormNavigationManipulator formNav;
         private Toggle dsgvoToggle;
         private Label errorLabel;
+        private Spinner loadingSpinner;
 
         private Button togglePasswordVisibilityButton, togglePasswordRepeatVisibilityButton;
 
@@ -43,6 +45,7 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
             togglePasswordRepeatVisibilityButton = rootElement.Q<Button>("TogglePasswordRepeatVisibilityButton");
             ShowPrivacyPolicyLink = rootElement.Q<Label>("ShowPrivacyPolicyLabel");
             LinkToLoginLabel      = rootElement.Q<Label>("LinkToLoginScreenLabel");
+            loadingSpinner = rootElement.Q<Spinner>("LoadingSpinner");
             ResetViewSelections();
         }
        
@@ -77,6 +80,14 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
         {
             passwordTextField.SetPasswordVisibility(togglePasswordVisibilityButton, false);
             passwordRepeatTextField.SetPasswordVisibility(togglePasswordRepeatVisibilityButton, false);
+            ApplyLoadingVisuals(false);
+        }
+        
+        // While loading the spinner replaces the register button: button hidden, spinner shown.
+        private void ApplyLoadingVisuals(bool loading)
+        {
+            loadingSpinner?.SetIsVisible(loading);
+            RegisterButton?.SetIsVisible(!loading);
         }
 
        
@@ -130,8 +141,11 @@ namespace VR_Koni.UI.Views.LoginRegister.SubViews.Register.Scripts
 
         private void OnViewModelChanged(object sender, BindablePropertyChangedEventArgs e)
         {
-            if (state != null)
-                errorLabel.SetIsVisible(state.IsErrorVisible);
+            if (state == null)
+                return;
+            
+            errorLabel.SetIsVisible(state.IsErrorVisible);
+            ApplyLoadingVisuals(state.IsLoading);
         }
         // Clear all placeholders when switching to other screen.
         public void ClearAll()

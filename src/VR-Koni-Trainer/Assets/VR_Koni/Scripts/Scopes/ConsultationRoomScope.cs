@@ -17,6 +17,7 @@ using VR_Koni.UI.MainMenu;
 using VR_Koni.UI.MainMenu.Statistics;
 using VR_Koni.UI.MainMenu.Settings;
 using VR_Koni.UI.MainMenu.ReviewSources;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scripts;
 using VR_Koni.UI.Views.LoginRegister.Scripts;
 using VR_Koni.UI.Views.MainMenu.Scripts;
 
@@ -55,6 +56,7 @@ namespace VR_Koni.Scopes
             builder.Register<SettingsPresenter>(Lifetime.Scoped);
             builder.Register<StatisticsPresenter>(Lifetime.Scoped);
             builder.Register<ReviewDataSourceSelectorPresenter>(Lifetime.Scoped);
+            builder.Register<NextcloudImportPresenter>(Lifetime.Scoped);
 
             // Export feature
             builder.Register<IExcelExportService, ExcelExportService>(Lifetime.Transient);
