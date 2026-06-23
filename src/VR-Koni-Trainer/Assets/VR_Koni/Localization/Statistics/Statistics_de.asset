@@ -209,6 +209,30 @@ MonoBehaviour:
     m_Localized: Alle Benutzer
     m_Metadata:
       m_Items: []
+  - m_Id: 18000000000000001
+    m_Localized: Standard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000002
+    m_Localized: Schlinge 10x10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000003
+    m_Localized: Schlinge 15x12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000004
+    m_Localized: Schlinge 15x15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000005
+    m_Localized: Schlinge 20x15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000006
+    m_Localized: Schlinge 25x8
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
