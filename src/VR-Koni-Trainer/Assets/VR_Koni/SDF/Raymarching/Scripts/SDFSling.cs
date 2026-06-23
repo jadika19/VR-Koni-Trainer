@@ -44,7 +44,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private float _currentDepth;
 
         public bool IsInside => _isInside;
-        public bool IsRecording => _isRecording;
+        public bool IsRecording => isRecording;
         public float CurrentDepth => _currentDepth;
         public Transform KoniTransform => koniTransform;
         public Action<bool> OnRecordingStateChanged;
