@@ -33,7 +33,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Script
                 
                 if (source.SourceType == ReviewDataSourceType.Live)
                 {
-                    item.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
+                    item.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? string.Empty;
                 }
                 else
                 {

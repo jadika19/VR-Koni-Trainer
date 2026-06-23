@@ -90,7 +90,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             if (currentSource.SourceType == ReviewDataSourceType.Live)
             {
-                statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
+                statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? string.Empty;
             }
             else
             {
