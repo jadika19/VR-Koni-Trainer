@@ -15,7 +15,9 @@ namespace VR_Koni.UI.MainMenu
         private readonly IPatientSelectionService service;
 
         private readonly LocalizedString anamneseLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
-        private readonly LocalizedString findingsLabel  = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString findingsLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString yesLabel      = L("Admin.PatientSelection.Yes.Value",            ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString noLabel       = L("Admin.PatientSelection.No.Value",             ProjectConstants.StringTableMainMenu);
 
         private IPatientData currentPatient;
 
@@ -84,7 +86,7 @@ namespace VR_Koni.UI.MainMenu
             View.ShowDetails(
                 patient,
                 formattedAge:       $"{patient.Age}",
-                formattedChildWish: patient.ChildWish ? "✓" : "✗",
+                formattedChildWish: patient.ChildWish ? yesLabel.GetLocalizedString() : noLabel.GetLocalizedString(),
                 formattedDiagnosis: $"CIN {patient.CancerDiagnosis}",
                 anamneseTitle:      anamneseLabel.GetLocalizedString(),
                 findingsTitle:      findingsLabel.GetLocalizedString(),

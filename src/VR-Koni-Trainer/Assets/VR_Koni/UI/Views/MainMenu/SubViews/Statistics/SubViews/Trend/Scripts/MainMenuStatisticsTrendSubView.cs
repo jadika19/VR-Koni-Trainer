@@ -27,10 +27,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
         private IUIView[] allSubViews;
         private DropdownField surgeryTrendSelector;
+        private readonly LocalizedString lastOperationsLabel = new(ProjectConstants.StringTableStatistics, "Overview.Filter.LastOperations")
+        {
+            Arguments = new object[] { MaxDisplayedTrendSurgeries }
+        };
 
         
         private readonly string[] surgeryDropdownKeys = {
-            "Overview.Filter.All",
+            "Overview.Filter.LastOperations",
             "Overview.Filter.Failed",
             "Overview.Filter.Succeeded"
         };
@@ -115,6 +119,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
             foreach (string key in surgeryDropdownKeys)
             {
+                if (key == "Overview.Filter.LastOperations")
+                {
+                    localizedChoices.Add(lastOperationsLabel.GetLocalizedString());
+                    continue;
+                }
+
                 StringTableEntry entry = stringTable.GetEntry(key);
                 if (entry != null)
                 {
@@ -184,13 +194,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             {
                 // Sync Surgery Selector
                 StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-                string key = FilterState.Outcome switch
+                string value = FilterState.Outcome switch
                 {
-                    OutcomeFilter.Failed => "Overview.Filter.Failed",
-                    OutcomeFilter.Succeeded => "Overview.Filter.Succeeded",
-                    _ => "Overview.Filter.All"
+                    OutcomeFilter.Failed => table?.GetEntry("Overview.Filter.Failed")?.GetLocalizedString(),
+                    OutcomeFilter.Succeeded => table?.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString(),
+                    _ => lastOperationsLabel.GetLocalizedString()
                 };
-                surgeryTrendSelector.value = table?.GetEntry(key)?.GetLocalizedString() ?? surgeryTrendSelector.value;
+                if (!string.IsNullOrEmpty(value))
+                {
+                    surgeryTrendSelector.value = value;
+                }
             }
             finally
             {
