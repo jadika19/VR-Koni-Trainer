@@ -540,12 +540,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000203
-    m_Localized: "Diese Anwendung unterst\xFCtzt dich beim Erlernen wichtiger
-      Arbeitsschritte durch interaktive VR-Simulationen. Ziel ist es, praktische
-      F\xE4higkeiten zu trainieren und Sicherheit f\xFCr die sp\xE4tere klinische
-      Anwendung zu gewinnen.\r\n\r\nDie Simulation f\xFChrt dich Schritt f\xFCr
-      Schritt durch eine LLETZ-Behandlung und bereitet dich auf den Ablauf in einer
-      realit\xE4tsnahen Umgebung vor."
+    m_Localized: "Diese VR-Simulation einer Konisation trainiert das kontrollierte
+      F\xFChren der Schlinge unter Vergr\xF6\xDFerung \u2013 den eigentlichen
+      Schneidevorgang der LLETZ (Large Loop Excision of the Transformation Zone).
+      So entwickelst du ein Gef\xFChl f\xFCr die widerstandsarme genaue Bewegung
+      und die reduzierte Tiefenwahrnehmung."
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000204
@@ -558,24 +557,24 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000206
-    m_Localized: "Wenn du die Anwendung oder VR noch nicht kennst, starte zuerst
-      mit der <b>Starthilfe</b>. Dort lernst du die Steuerung und die wichtigsten
-      Interaktionen kennen. Im Bereich <b>Tutorials</b> findest du zus\xE4tzliche
-      Hinweise."
+    m_Localized: "Wenn du VR noch nicht kennst, w\xE4hle zuerst die <b>Tutorials</b>
+      im Men\xFC links. So gew\xF6hnst du dich an die Umgebung und die Bedienung
+      deiner VR-Brille."
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000208
-    m_Localized: Bereits vorbereitet?
+    m_Localized: Routiniert in VR?
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000209
-    m_Localized: "Wenn du mit der Bedienung vertraut bist, \xF6ffne zuerst die
-      <b>Patientinnenakte</b> und w\xE4hle anschlie\xDFend <b>\u25B6 Operation starten</b>
-      in der unteren Aktionsleiste."
+    m_Localized: "Dann \xF6ffne in der unteren Aktionsleiste zuerst die <b>Patientinnenakte</b>
+      und starte anschlie\xDFend \xFCber <b>\u25B6\u00A0Operation\u00A0starten</b>
+      die Simulation."
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000212
-    m_Localized: Viel Erfolg bei deinem Training.
+    m_Localized: "Schaffst du einen sauberen Konus, der das auff\xE4llige Gewebe
+      vollst\xE4ndig entfernt \u2013 bei LLETZ-Score 0? Viel Spa\xDF beim Training!"
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136
