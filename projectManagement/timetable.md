@@ -10,6 +10,38 @@
 | Feedback Integration, Documentation & Cleanup | 2026-06-24 - 2026-07-15 |
 | Final Session / Project Completion            | 2026-07-22              |
 
+## 2026-06-03 - Milestone: Multiple Loops ends / Feedback Integration, Documentation & Cleanup starts
+
+- 10:15 Arrival (5m)
+- 10:20 Sprint Review / Milestone Review: Multiple Loops (60m)
+    - Review issues in the milestone
+    - Burndown chart
+    - Story Points / weight
+    - Demo on the running system
+        - Tablet / Android support
+        - Quest support
+        - Relevant UI / UX improvements
+        - Upload / export workflow
+    - Follow-up
+
+- 11:20 Presentations (40m)
+    - Adrian: DI (Dependency Injection): VContainer
+    - Philip: OnboardingNarrator
+    - Daner: Refactoring & Erstellung eines Responsive Designs für PC, Tablet und VR
+    - Diana: iPad Build Profile
+
+- 12:00 Break (10m)
+
+- 12:10 Device- / UX-Test on main branch (40m)
+    - Quest
+    - Tablet / Android
+    - Valve + PC
+    - Windows / PC
+
+- 12:50 Retro: Multiple Loops (40m)
+
+---
+
 ## 2026-06-17 - Milestone: Multiple Loops
 
 - 10:15 Arrival (5m)
