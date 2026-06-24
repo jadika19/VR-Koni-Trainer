@@ -24,11 +24,7 @@
         - Upload / export workflow
     - Follow-up
 
-- 11:20 Presentations (40m)
-    - Adrian: DI (Dependency Injection): VContainer
-    - Philip: OnboardingNarrator
-    - Daner: Refactoring & Erstellung eines Responsive Designs für PC, Tablet und VR
-    - Diana: iPad Build Profile
+- 11:20 Retro: Multiple Loops (40m)
 
 - 12:00 Break (10m)
 
@@ -38,7 +34,11 @@
     - Valve + PC
     - Windows / PC
 
-- 12:50 Retro: Multiple Loops (40m)
+- 12:50 Presentations (40m)
+    - Adrian: DI (Dependency Injection): VContainer
+    - Philip: OnboardingNarrator
+    - Daner: Refactoring & Erstellung eines Responsive Designs für PC, Tablet und VR
+    - Diana: iPad Build Profile 
 
 ---
 
