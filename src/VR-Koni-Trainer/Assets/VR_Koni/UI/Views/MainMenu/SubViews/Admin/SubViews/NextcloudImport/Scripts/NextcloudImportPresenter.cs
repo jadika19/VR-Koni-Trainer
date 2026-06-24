@@ -15,7 +15,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private readonly INextcloudReviewImportService importService;
         private readonly IReviewDataSourceService dataSourceService;
         private CancellationTokenSource fetchCts;
-        private bool isFetching;
+        private int fetchGeneration;
 
         public NextcloudImportPresenter(INextcloudReviewImportService importService, IReviewDataSourceService dataSourceService)
         {
@@ -44,20 +44,32 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             _ = FetchPackagesAsync();
         }
 
+        public void FetchPackages()
+        {
+            _ = FetchPackagesAsync();
+        }
+
+        public void ClearPackages()
+        {
+            CancelPendingOperations();
+            fetchGeneration++; // Invalidate any ongoing fetches
+            View.ShowEmpty();
+        }
+
         private async Task FetchPackagesAsync()
         {
-            if (isFetching) return;
-
             CancelPendingOperations();
             fetchCts = new CancellationTokenSource();
             
             View.ShowLoading();
-            isFetching = true;
+            int currentGen = ++fetchGeneration;
 
             try
             {
                 IReadOnlyList<NextcloudReviewPackageEntry> packages = 
                     await importService.ListAvailablePackagesAsync(fetchCts.Token);
+
+                if (currentGen != fetchGeneration) return;
 
                 if (packages.Count == 0)
                 {
@@ -89,12 +101,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[NextcloudImportPresenter] Failed to fetch packages: {ex.Message}");
-                View.ShowError(ex.Message);
-            }
-            finally
-            {
-                isFetching = false;
+                if (currentGen == fetchGeneration)
+                {
+                    Debug.LogError($"[NextcloudImportPresenter] Failed to fetch packages: {ex.Message}");
+                    View.ShowError(ex.Message);
+                }
             }
         }
 

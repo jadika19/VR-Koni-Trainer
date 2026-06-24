@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core.Repositories;
@@ -18,6 +19,8 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         private readonly string initialUrl;
         private TextField urlField;
         private Label validationIcon;
+
+        public event Action<bool> OnUrlValidationStateChanged;
 
         private const string UXML_PATH = "UI/Providers/UXML/NextcloudPublicShare";
 
@@ -81,8 +84,8 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 
         private void OnUrlChanged(ChangeEvent<string> evt)
         {
-            ValidateUrl(evt.newValue);
             SaveNextcloudUrl(evt.newValue);
+            ValidateUrl(evt.newValue);
         }
 
         private void ValidateUrl(string url)
@@ -104,6 +107,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                         validationIcon.text = "✓";
                         validationIcon.AddToClassList("validation-icon--valid");
                     }
+                    OnUrlValidationStateChanged?.Invoke(true);
                     break;
                 case NextcloudPublicShareUrlValidationStatus.InvalidScheme:
                 case NextcloudPublicShareUrlValidationStatus.InvalidFormat:
@@ -114,6 +118,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
                         validationIcon.text = "X";
                         validationIcon.AddToClassList("validation-icon--invalid");
                     }
+                    OnUrlValidationStateChanged?.Invoke(false);
                     break;
             }
         }

@@ -221,6 +221,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 preferencesRepository,
                 sessionService.CurrentUser);
 
+            uiController.OnUrlValidationStateChanged += isValid =>
+            {
+                if (isValid)
+                    nextcloudImportPresenter?.FetchPackages();
+                else
+                    nextcloudImportPresenter?.ClearPackages();
+            };
+
             availableProviders.Add(displayName, new ProviderEntry(nextcloudProvider, uiController));
         }
 
