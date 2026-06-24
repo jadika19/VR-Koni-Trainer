@@ -122,6 +122,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.RemoveFromClassList("disabled");
                 actionButton.RemoveFromClassList("error-button");
                 actionButton.RemoveFromClassList("completed-button");
+                actionButton.RemoveFromClassList("select-source-button");
                 actionButton.SetEnabled(true);
                 
                 if (downloadErrors.TryGetValue(package.RemotePath, out string err))
