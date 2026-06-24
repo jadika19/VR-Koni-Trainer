@@ -113,7 +113,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
                 actionButton.userData = package;
 
-                nameLabel.text = string.IsNullOrEmpty(package.DeviceName) ? package.RemotePath : package.DeviceName;
+                nameLabel.text = string.IsNullOrEmpty(package.DeviceName) ? System.IO.Path.GetFileNameWithoutExtension(package.RemotePath) : package.DeviceName;
                 
                 string dateStr = dateLabelLocalized.GetLocalizedString() ?? "Date";
                 string sizeStr = sizeLabelLocalized.GetLocalizedString() ?? "Size";

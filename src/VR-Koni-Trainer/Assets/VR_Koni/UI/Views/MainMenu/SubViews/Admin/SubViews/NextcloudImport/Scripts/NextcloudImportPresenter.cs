@@ -94,13 +94,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
                     foreach (var package in packages)
                     {
-                        bool isAlreadyDownloaded = downloadedSources.Any(source => 
+                        ReviewDataSource matchingSource = downloadedSources.FirstOrDefault(source => 
                                                                              string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
                                                                              source.UploadedAt.HasValue && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0
                                                                         );
 
-                        if (isAlreadyDownloaded)
+                        if (matchingSource != null)
                         {
+                            if (!string.IsNullOrEmpty(matchingSource.Name))
+                            {
+                                package.DeviceName = matchingSource.Name;
+                            }
                             View.CompleteDownload(package);
                         }
                     }
@@ -135,6 +139,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 
                 if (source != null)
                 {
+                    if (!string.IsNullOrEmpty(source.Name))
+                    {
+                        package.DeviceName = source.Name;
+                    }
                     View.CompleteDownload(package);
                     UpdateUIStateForCurrentSource();
                 }
