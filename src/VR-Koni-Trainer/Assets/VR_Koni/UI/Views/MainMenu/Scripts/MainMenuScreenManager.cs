@@ -98,7 +98,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             StatisticsPresenter statisticsPresenter,
             PatientSelectionPresenter patientSelectionPresenter,
             ExportPresenter exportPresenter,
-            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter,
             ISessionService sessionService,
             IReviewDataSourceService reviewDataSource,
             IPreferencesRepository prefsRepo,
@@ -131,7 +130,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 prefsRepo,
                 adminSettingsRepo,
                 patientSelectionPresenter,
-                reviewDataSourceSelectorPresenter,
                 platformService,
                 nextcloudImportPresenter);
         }

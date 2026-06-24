@@ -51,7 +51,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private readonly IPreferencesRepository preferencesRepository;
         private readonly IAdminSettingsRepository adminSettingsRepo;
         private readonly PatientSelectionPresenter patientSelectionPresenter;
-        private readonly ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter;
         private readonly IPlatformService platformService;
         private readonly NextcloudImportPresenter nextcloudImportPresenter;
 
@@ -86,7 +85,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             IPreferencesRepository preferencesRepository,
             IAdminSettingsRepository adminSettingsRepo,
             PatientSelectionPresenter patientSelectionPresenter,
-            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter,
             IPlatformService platformService,
             NextcloudImportPresenter nextcloudImportPresenter)
         {
@@ -95,7 +93,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             this.preferencesRepository = preferencesRepository;
             this.adminSettingsRepo = adminSettingsRepo;
             this.patientSelectionPresenter = patientSelectionPresenter;
-            this.reviewDataSourceSelectorPresenter = reviewDataSourceSelectorPresenter;
             this.platformService = platformService;
             this.nextcloudImportPresenter = nextcloudImportPresenter;
         }
@@ -144,9 +141,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             // ── Patient Selection ───────────────────────────────────────
             SetupPatientTab();
 
-            // ── Review Source Selection ─────────────────────────────────
-            SetupReviewSourceTab();
-
             // ── Nextcloud Import ────────────────────────────────────────
             SetupNextcloudImportTab();
         }
@@ -158,9 +152,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             if (PatientSelectionSubView != null)
                 patientSelectionPresenter?.Bind(PatientSelectionSubView);
 
-            if (ReviewDataSourceSelectorSubView != null)
-                reviewDataSourceSelectorPresenter?.Bind(ReviewDataSourceSelectorSubView);
-
             if (NextcloudImportSubView != null)
                 nextcloudImportPresenter?.Bind(NextcloudImportSubView);
         }
@@ -168,7 +159,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
-            reviewDataSourceSelectorPresenter?.Unbind();
             nextcloudImportPresenter?.Unbind();
             if (providerDropdown != null)
                 providerDropdown.UnregisterValueChangedCallback(OnProviderChanged);
@@ -266,7 +256,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         // ═════════════════════════════════════════════════════════════════
 
         public PatientSelectionSubView PatientSelectionSubView { get; private set; }
-        public ReviewDataSourceSelectorSubView ReviewDataSourceSelectorSubView { get; private set; }
 
         private void SetupPatientTab()
         {
@@ -281,36 +270,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             PatientSelectionSubView = new PatientSelectionSubView();
             PatientSelectionSubView.SetupVisualElements(patientRoot);
-        }
-
-        private void SetupReviewSourceTab()
-        {
-            VisualElement reviewRoot =
-                RootElement.Q<VisualElement>("MainMenuAdminSubViewReviewSourcesSubView");
-
-            if (reviewRoot == null)
-            {
-                // Note: This might happen if the template is not properly named in UXML
-                // or if it's not present for some reason.
-                return;
-            }
-
-            if (!platformService.CanSelectReviewSources)
-            {
-                // Hide the tab content
-                reviewRoot.SetIsVisible(false);
-                
-                // Also hide the tab header if we can find it
-                Tab tab = RootElement.Query<Tab>()
-                    .Where(t => t.Q("MainMenuAdminSubViewReviewSourcesSubView") != null)
-                    .First();
-                tab?.SetIsVisible(false);
-                
-                return;
-            }
-
-            ReviewDataSourceSelectorSubView = new ReviewDataSourceSelectorSubView();
-            ReviewDataSourceSelectorSubView.SetupVisualElements(reviewRoot);
         }
 
         // ═════════════════════════════════════════════════════════════════

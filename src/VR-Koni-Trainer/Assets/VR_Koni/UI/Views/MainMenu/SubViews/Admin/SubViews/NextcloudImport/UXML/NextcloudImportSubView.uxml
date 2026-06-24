@@ -47,11 +47,14 @@
             <!-- Right Half: Nextcloud Import -->
             <ui:VisualElement name="ImportColumn" class="import-column">
                 
-                <ui:Label name="ImportTitleLabel" class="import-title subheader">
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="MainMenu" entry="Admin.Tab.NextcloudImport" />
-                    </Bindings>
-                </ui:Label>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <ui:Label name="ImportTitleLabel" class="import-title subheader" style="margin-bottom: 0;">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Admin.Tab.NextcloudImport" />
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Button name="ResetSourceButton" text="Reset to Live Data" class="button reset-button" />
+                </ui:VisualElement>
 
                 <!-- Loading State -->
                 <ui:VisualElement name="LoadingContainer" class="state-container">

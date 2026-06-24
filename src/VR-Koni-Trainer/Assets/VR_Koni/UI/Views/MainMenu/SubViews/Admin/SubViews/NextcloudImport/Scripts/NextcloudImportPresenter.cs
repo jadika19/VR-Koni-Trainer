@@ -16,6 +16,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private readonly IReviewDataSourceService dataSourceService;
         private CancellationTokenSource fetchCts;
         private int fetchGeneration;
+        private IReadOnlyList<NextcloudReviewPackageEntry> latestPackages;
 
         public NextcloudImportPresenter(INextcloudReviewImportService importService, IReviewDataSourceService dataSourceService)
         {
@@ -27,14 +28,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         {
             View.OnRetryClicked += HandleRetryClicked;
             View.OnDownloadClicked += HandleDownloadClicked;
+            View.OnSelectSourceClicked += HandleSelectSourceClicked;
+            View.OnResetSourceClicked += HandleResetSourceClicked;
+
+            dataSourceService.OnCurrentReviewSourceChanged += OnCurrentReviewSourceChanged;
 
             _ = FetchPackagesAsync();
+            UpdateUIStateForCurrentSource();
         }
 
         protected override void OnUnbind()
         {
             View.OnRetryClicked -= HandleRetryClicked;
             View.OnDownloadClicked -= HandleDownloadClicked;
+            View.OnSelectSourceClicked -= HandleSelectSourceClicked;
+            View.OnResetSourceClicked -= HandleResetSourceClicked;
+
+            dataSourceService.OnCurrentReviewSourceChanged -= OnCurrentReviewSourceChanged;
 
             CancelPendingOperations();
         }
@@ -77,6 +87,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 }
                 else
                 {
+                    latestPackages = packages;
                     View.ShowPackages(packages);
     
                     List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
@@ -93,6 +104,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                             View.CompleteDownload(package);
                         }
                     }
+
+                    UpdateUIStateForCurrentSource();
                 }
             }
             catch (OperationCanceledException)
@@ -123,6 +136,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 if (source != null)
                 {
                     View.CompleteDownload(package);
+                    UpdateUIStateForCurrentSource();
                 }
                 else
                 {
@@ -134,6 +148,51 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 Debug.LogError($"[NextcloudImportPresenter] Download failed for {package.RemotePath}: {ex}");
                 View.FailDownload(package, ex.Message);
             }
+        }
+
+        private void HandleSelectSourceClicked(NextcloudReviewPackageEntry package)
+        {
+            List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
+            ReviewDataSource matchingSource = downloadedSources.FirstOrDefault(source => 
+                string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
+                source.UploadedAt.HasValue && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0);
+
+            if (matchingSource != null)
+            {
+                dataSourceService.SetCurrentReviewSource(matchingSource);
+            }
+        }
+
+        private void HandleResetSourceClicked()
+        {
+            ReviewDataSource liveSource = dataSourceService.AvailableReviewSources.FirstOrDefault(s => s.SourceType == ReviewDataSourceType.Live);
+            if (liveSource != null)
+            {
+                dataSourceService.SetCurrentReviewSource(liveSource);
+            }
+        }
+
+        private void OnCurrentReviewSourceChanged(ReviewDataSource source)
+        {
+            UpdateUIStateForCurrentSource();
+        }
+
+        private void UpdateUIStateForCurrentSource()
+        {
+            ReviewDataSource current = dataSourceService.CurrentReviewSource;
+            View.SetResetButtonEnabled(current != null && current.SourceType != ReviewDataSourceType.Live);
+
+            if (latestPackages == null || current == null)
+            {
+                View.SetSelectedSource(null);
+                return;
+            }
+
+            var matchingPackage = latestPackages.FirstOrDefault(package =>
+                string.Equals(current.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
+                current.UploadedAt.HasValue && Math.Abs((current.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0);
+
+            View.SetSelectedSource(matchingPackage?.RemotePath);
         }
 
         private void CancelPendingOperations()
