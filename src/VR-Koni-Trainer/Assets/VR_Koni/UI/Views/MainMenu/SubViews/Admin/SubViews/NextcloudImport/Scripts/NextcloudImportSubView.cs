@@ -37,6 +37,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private readonly LocalizedString dateLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Date" };
         private readonly LocalizedString sizeLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Size" };
         private readonly LocalizedString errorLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.ErrorLabel" };
+        private readonly LocalizedString selectedLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Selected" };
+        private readonly LocalizedString selectSourceLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.SelectSource" };
 
         public void SetupVisualElements(VisualElement root)
         {
@@ -135,14 +137,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                     {
                         if (package.RemotePath == selectedSourceRemotePath)
                         {
-                            actionButton.text = "Selected";
+                            actionButton.text = selectedLabelLocalized.GetLocalizedString() ?? "Selected";
                             actionButton.SetEnabled(false);
                             actionButton.AddToClassList("disabled");
                             actionButton.AddToClassList("completed-button");
                         }
                         else
                         {
-                            actionButton.text = "Select Source";
+                            actionButton.text = selectSourceLabelLocalized.GetLocalizedString() ?? "Select Source";
                             actionButton.SetEnabled(true);
                             actionButton.AddToClassList("select-source-button");
                         }

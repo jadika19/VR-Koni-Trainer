@@ -576,6 +576,18 @@ MonoBehaviour:
     m_Localized: Nextcloud Transfer
     m_Metadata:
       m_Items: []
+  - m_Id: 19539848712896512
+    m_Localized: Reset to Live Data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539930124337152
+    m_Localized: Selected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19540014459207680
+    m_Localized: Select Source
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

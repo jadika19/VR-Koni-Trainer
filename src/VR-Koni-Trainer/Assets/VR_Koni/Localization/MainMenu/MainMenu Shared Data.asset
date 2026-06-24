@@ -543,6 +543,18 @@ MonoBehaviour:
     m_Key: Admin.Tab.NextcloudTransfer
     m_Metadata:
       m_Items: []
+  - m_Id: 19539848712896512
+    m_Key: Admin.NextcloudImport.ResetToLiveData
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539930124337152
+    m_Key: Admin.NextcloudImport.Selected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19540014459207680
+    m_Key: Admin.NextcloudImport.SelectSource
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
