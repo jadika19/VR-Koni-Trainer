@@ -1,13 +1,13 @@
 Button {
-    background-color: var(--color-middle-blue-rgb);
-    color: var(--color-white-rgb);
+    background-color: var(--color-button-primary-bg);
+    color: var(--color-button-text);
     -unity-font-definition: url("project://database/Library/unity%20default%20resources?fileID=10102&guid=0000000000000000e000000000000000&type=0#LegacyRuntime");
     min-height: 60px;
     min-width: 180px;
-    border-left-color: var(--color-black-rgb);
-    border-right-color: var(--color-black-rgb);
-    border-top-color: var(--color-black-rgb);
-    border-bottom-color: var(--color-black-rgb);
+    border-left-color: var(--color-button-border);
+    border-right-color: var(--color-button-border);
+    border-top-color: var(--color-button-border);
+    border-bottom-color: var(--color-button-border);
     border-top-width: 1px;
     border-right-width: 1px;
     border-bottom-width: 1px;
@@ -15,18 +15,18 @@ Button {
 }
 
 Button.unity-button--with-icon {
-    background-color: var(--color-dark-grey-rgb);
+    background-color: var(--color-button-bg);
     min-width: auto;
     width: 60px;
     height: 60px;
 }
 
 Button:hover {
-    background-color: var(--color-dark-blue-rgb);
+    background-color: var(--color-button-primary-bg-hover);
 }
 
 Button:active {
-    background-color: var(--color-lighter-blue-rgb);
+    background-color: var(--color-button-primary-bg-active);
 }
 
 Slider {
@@ -34,11 +34,11 @@ Slider {
 }
 
 Slider:hover .unity-base-slider__fill {
-    background-color: var(--color-dark-blue-rgb);
+    background-color: var(--color-slider-dragger-bg-hover);
 }
 
 Slider #unity-drag-container:active .unity-base-slider__fill {
-    background-color: var(--color-lighter-blue-rgb);
+    background-color: var(--color-slider-dragger-bg-hover);
 }
 
 Slider .unity-base-slider__dragger {
@@ -46,22 +46,22 @@ Slider .unity-base-slider__dragger {
 }
 
 Slider .unity-base-slider__fill {
-    background-color: var(--color-light-blue-rgb);
+    background-color: var(--color-slider-dragger-bg);
 }
 
 Slider .unity-base-slider__tracker {
     min-height: 100%;
     position: absolute;
     top: 3px;
-    background-color: var(--color-dark-grey-rgb);
+    background-color: var(--color-slider-tracker-bg);
     border-top-width: 1px;
     border-right-width: 1px;
     border-bottom-width: 1px;
     border-left-width: 1px;
-    border-left-color: var(--color-black-rgb);
-    border-right-color: var(--color-black-rgb);
-    border-top-color: var(--color-black-rgb);
-    border-bottom-color: var(--color-black-rgb);
+    border-left-color: var(--color-slider-tracker-border);
+    border-right-color: var(--color-slider-tracker-border);
+    border-top-color: var(--color-slider-tracker-border);
+    border-bottom-color: var(--color-slider-tracker-border);
 }
 
 DropdownField {
@@ -69,7 +69,7 @@ DropdownField {
 }
 
 DropdownField .unity-base-popup-field__text {
-    color: var(--color-white-rgb);
+    color: var(--color-dropdown-text);
     -unity-font-definition: url("project://database/Library/unity%20default%20resources?fileID=10102&guid=0000000000000000e000000000000000&type=0#LegacyRuntime");
     -unity-text-align: middle-center;
 }
@@ -79,11 +79,11 @@ DropdownField .unity-base-popup-field__input {
     margin-right: 0;
     margin-bottom: 0;
     margin-left: 0;
-    background-color: var(--color-light-blue-rgb);
-    border-left-color: var(--color-black-rgb);
-    border-right-color: var(--color-black-rgb);
-    border-top-color: var(--color-black-rgb);
-    border-bottom-color: var(--color-black-rgb);
+    background-color: var(--color-dropdown-bg);
+    border-left-color: var(--color-dropdown-border);
+    border-right-color: var(--color-dropdown-border);
+    border-top-color: var(--color-dropdown-border);
+    border-bottom-color: var(--color-dropdown-border);
     border-top-width: 1px;
     border-right-width: 1px;
     border-bottom-width: 1px;
@@ -91,20 +91,20 @@ DropdownField .unity-base-popup-field__input {
 }
 
 DropdownField .unity-base-popup-field__arrow {
-    -unity-background-image-tint-color: var(--color-white-rgb);
+    -unity-background-image-tint-color: var(--color-dropdown-icon);
 }
 
 DropdownField:hover .unity-base-popup-field__input {
-    background-color: var(--color-dark-blue-rgb);
+    background-color: var(--color-button-primary-bg-hover);
 }
 
 .unity-base-dropdown .unity-scroll-view {
-    background-color: var(--color-dark-grey-rgb);
-    color: var(--color-black-rgb);
-    border-left-color: var(--color-black-rgb);
-    border-right-color: var(--color-black-rgb);
-    border-top-color: var(--color-black-rgb);
-    border-bottom-color: var(--color-black-rgb);
+    background-color: var(--color-dropdown-bg);
+    color: var(--color-dropdown-text);
+    border-left-color: var(--color-dropdown-border);
+    border-right-color: var(--color-dropdown-border);
+    border-top-color: var(--color-dropdown-border);
+    border-bottom-color: var(--color-dropdown-border);
     border-top-width: 1px;
     border-right-width: 1px;
     border-bottom-width: 1px;
@@ -117,15 +117,15 @@ DropdownField:hover .unity-base-popup-field__input {
 
 Toggle #unity-checkmark {
     background-image: none;
-    background-color: var(--color-black-rgb);
+    background-color: var(--color-toggle-bg);
     border-top-width: 1px;
     border-bottom-width: 1px;
     border-right-width: 1px;
     border-left-width: 1px;
-    border-left-color: var(--color-black-rgb);
-    border-right-color: var(--color-black-rgb);
-    border-top-color: var(--color-black-rgb);
-    border-bottom-color: var(--color-black-rgb);
+    border-left-color: var(--color-toggle-border);
+    border-right-color: var(--color-toggle-border);
+    border-top-color: var(--color-toggle-border);
+    border-bottom-color: var(--color-toggle-border);
     min-width: 180px;
     min-height: 60px;
 }
@@ -136,74 +136,74 @@ Toggle .unity-toggle__text {
     max-height: 100%;
     min-height: 100%;
     position: absolute;
-    color: var(--color-black-rgb);
+    color: var(--color-toggle-text);
     -unity-text-align: middle-center;
     -unity-font-definition: url("project://database/Library/unity%20default%20resources?fileID=10102&guid=0000000000000000e000000000000000&type=0#LegacyRuntime");
 }
 
 Toggle.IconToggle #unity-checkmark {
-    background-color: var(--color-black-rgb);
+    background-color: var(--color-toggle-bg);
     border-top-left-radius: 50%;
     border-top-right-radius: 50%;
     border-bottom-right-radius: 50%;
     border-bottom-left-radius: 50%;
-    border-left-color: var(--color-black-rgb);
-    border-right-color: var(--color-black-rgb);
-    border-top-color: var(--color-black-rgb);
-    border-bottom-color: var(--color-black-rgb);
-    -unity-background-image-tint-color: var(--color-black-rgb);
+    border-left-color: var(--color-toggle-border);
+    border-right-color: var(--color-toggle-border);
+    border-top-color: var(--color-toggle-border);
+    border-bottom-color: var(--color-toggle-border);
+    -unity-background-image-tint-color: var(--color-toggle-icon);
     min-width: 60px;
     min-height: 60px;
 }
 
 Toggle:hover #unity-checkmark {
     background-image: none;
-    background-color: var(--color-dark-blue-rgb);
+    background-color: var(	--color-button-primary-bg-hover);
 }
 
 Toggle.IconToggle:checked #unity-checkmark {
-    background-image: url("project://database/Assets/Samples/XR%20Interaction%20Toolkit/3.2.0-pre.1/Starter%20Assets/DemoSceneAssets/Sprites/Checkmark.png?fileID=2800000&guid=db3e7b7c8db355e499429545071a0321&type=3#Checkmark");
+    background-image: url("project://database/Assets/Samples/XR%20Interaction%20Toolkit/3.2.1-pre.1/Starter%20Assets/DemoSceneAssets/Sprites/Checkmark.png?fileID=2800000&guid=db3e7b7c8db355e499429545071a0321&type=3#Checkmark");
     background-size: 50% 50%;
 }
 
 Toggle:checked #unity-checkmark {
     background-image: none;
-    background-color: var(--color-light-blue-rgb);
+    background-color: var(--color-toggle-checked-bg);
 }
 
 Toggle:active #unity-checkmark {
     background-image: none;
-    background-color: var(--color-lighter-blue-rgb);
+    background-color: var(--color-toggle-active-bg);
 }
 
 ScrollView #unity-dragger {
-    background-color: var(--color-white-rgb);
+    background-color: var(--color-scrollbar-dragger-bg);
 }
 
 ScrollView #unity-tracker {
-    background-color: var(--color-black-rgba-trans-036);
-    border-left-color: var(--color-grey-rgba-trans-0);
-    border-right-color: var(--color-grey-rgba-trans-0);
-    border-top-color: var(--color-grey-rgba-trans-0);
-    border-bottom-color: var(--color-grey-rgba-trans-0);
+    background-color: var(--overlay-weak);
+    border-left-color: transparent;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
 }
 
 ScrollView #unity-low-button {
-    background-color: var(--color-black-rgba);
-    -unity-background-image-tint-color: var(--color-black-rgba);
-    border-left-color: var(--color-black-rgba);
-    border-right-color: var(--color-black-rgba);
-    border-top-color: var(--color-black-rgba);
-    border-bottom-color: var(--color-black-rgba);
+    background-color: transparent;
+    -unity-background-image-tint-color: transparent;
+    border-left-color: transparent;
+    border-right-color:transparent;
+    border-top-color:transparent;
+    border-bottom-color: transparent;
 }
 
 ScrollView #unity-high-button {
-    background-color: var(--color-black-rgba);
-    border-left-color: var(--color-black-rgba);
-    border-right-color: var(--color-black-rgba);
-    border-top-color: var(--color-black-rgba);
-    border-bottom-color: var(--color-black-rgba);
-    -unity-background-image-tint-color: var(--color-black-rgba);
+    background-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    -unity-background-image-tint-color: transparent;
 }
 
 ScrollView .unity-scroll-view__vertical-scroller #unity-drag-container {

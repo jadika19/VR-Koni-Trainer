@@ -12,18 +12,18 @@
 
 .customButtonUp {
     background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/up-arrow.png?fileID=2800000&guid=248a95819ef93ff4e938ea8d7428e6e5&type=3#up-arrow");
-    -unity-background-image-tint-color: var(--color-blue-rgb);
+    -unity-background-image-tint-color: var(--color-accent);
     width: 50%;
     height: 20%;
 }
 
 .customHover:hover {
-    -unity-background-image-tint-color: var(--color-light-blue-rgb);
+    -unity-background-image-tint-color: var(--color-accent-hover);
 }
 
 .customButtonDown {
     background-image: url("project://database/Assets/VR_Koni/UI/Common/Art/down-arrow.png?fileID=2800000&guid=271d807811cc889409fa0830b655464f&type=3#down-arrow");
-    -unity-background-image-tint-color: var(--color-blue-rgb);
+    -unity-background-image-tint-color: var(--color-accent);
     width: 50%;
     height: 20%;
 }
@@ -39,9 +39,9 @@
 }
 
 .customHover.active {
-    -unity-background-image-tint-color: var(--color-dark-blue-rgb);
+    -unity-background-image-tint-color: var(--color-accent);
 }
 
 .customHover.active:hover {
-    -unity-background-image-tint-color: var(--color-dark-blue-rgb);
+    -unity-background-image-tint-color: var(--color-accent);
 }

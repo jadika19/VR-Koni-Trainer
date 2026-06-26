@@ -1,5 +1,5 @@
 .main-menu-panel {
-    background-color: var(--color-light-black-rgb);
+    background-color: var(--color-surface);
     flex-grow: 1;
 }
 
@@ -115,8 +115,8 @@
     align-self: flex-start;
     padding: var(--space-xs) var(--space-s);
     border-radius: var(--radius-xl);
-    background-color: var(--color-light-black-rgb);
-    color: var(--color-white-rgb);
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
     font-size: var(--font-size-m);
     white-space: nowrap;
 }
