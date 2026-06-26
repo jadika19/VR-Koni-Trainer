@@ -28,7 +28,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000002
-    m_Localized: "Befund:\nZytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       ausgepr\xE4gte EW-Reaktion 12\u20136 Uhr mit Mosaikbildung. Kein Anhalt f\xFCr
       Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) geplant aufgrund bestehenden
@@ -45,7 +45,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000004
-    m_Localized: "Befund:\nZytologie: PAP IVb\nPortio: T1, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVb\nPortio: T1, major change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T1,
       atypische Gef\xE4\xDFstrukturen und Punktierung bei 3\u20139 Uhr. Kein Anhalt
       f\xFCr Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) geplant aufgrund
@@ -62,8 +62,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000006
-    m_Localized: "Befund:\nZytologie:\nPortio:\nCK:\n\nKlinische Untersuchung:\nVulva
-      und Vagina unauff\xE4llig, Fluor albus. Ad\xE4quate Kolposkopie, T2 nach Dilatation
+    m_Localized: "Zytologie:\nPortio:\nCK:\n\nKlinische Untersuchung:\nVulva und
+      Vagina unauff\xE4llig, Fluor albus. Ad\xE4quate Kolposkopie, T2 nach Dilatation
       mit Cervixspreizer, weiterhin scharfe EW-Reaktion bei 12 Uhr in den CK ziehend,
       erneute PE und ECC erfolgt, kein Anhalt f\xFCr Invasion.\n\nHistologie: XX"
     m_Metadata:
@@ -78,7 +78,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000008
-    m_Localized: "Befund:\nZytologie: PAP IIID2\nPortio: T2, minor change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IIID2\nPortio: T2, minor change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       feine Mosaikbildung bei 6\u20139 Uhr mit m\xE4\xDFiger EW-Reaktion. Kein Anhalt
       f\xFCr Invasion.\n\nHistologie: CIN II"
@@ -94,7 +94,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000010
-    m_Localized: "Befund:\nZytologie: PAP IIID1\nPortio: T1, minor change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IIID1\nPortio: T1, minor change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T1,
       fein-mosaikartiges Epithel bei 12 Uhr, scharfe EW-Reaktion. Kein Anhalt f\xFCr
       Invasion. Verlaufsbeobachtung nach 6 Monaten geplant, ggf. LLETZ bei Persistenz.\n\nHistologie:
@@ -112,7 +112,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000012
-    m_Localized: "Befund:\nZytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       dichte EW-Reaktion 9\u20133 Uhr, Mosaikbildung und Punktierung. Kein Anhalt
       f\xFCr Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) geplant aufgrund
@@ -129,7 +129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000014
-    m_Localized: "Befund:\nZytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       EW-Reaktion 11\u20132 Uhr mit Mosaikbildung. Kein Anhalt f\xFCr Invasion. Gewebeschonendes
       Vorgehen (schmales LLETZ) geplant aufgrund Kinderwunsches.\n\nHistologie: CIN
@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000018
-    m_Localized: "Befund:\nZytologie: PAP IIID2\nPortio: T3, eingeschr\xE4nkte Beurteilbarkeit\nCK:
+    m_Localized: "Zytologie: PAP IIID2\nPortio: T3, eingeschr\xE4nkte Beurteilbarkeit\nCK:
       suspekt\n\nKlinische Untersuchung:\nVulva und Vagina atrophisch. Eingeschr\xE4nkte
       Kolposkopie (TZ Typ 3). Nach Dilatation EW-Reaktion im unteren CK-Abschnitt
       sichtbar, Mosaikbildung. ECC: CIN I\u2013II. Indikation zur Konisation bei
@@ -183,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000020
-    m_Localized: "Befund:\nZytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       ausgepr\xE4gte EW-Reaktion 12\u20133 Uhr mit Mosaikbildung und Leukoplakie.
       Kein Anhalt f\xFCr Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) aufgrund

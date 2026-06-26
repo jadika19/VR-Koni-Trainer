@@ -41,6 +41,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label patientDiagnosis;
         private Label patientChildWish;
         private VisualElement patientDiagnosisText;
+        private readonly LocalizedString yesLabel = L("Admin.PatientSelection.Yes.Value", ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString noLabel  = L("Admin.PatientSelection.No.Value",  ProjectConstants.StringTableMainMenu);
         private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
         private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
 
@@ -194,7 +196,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             IPatientData patientsData = this.patientRepository.GetById(patientId);
             patientName.text      = patientsData.Name;
             patientAge.text       = patientsData.Age.ToString();
-            patientChildWish.text = patientsData.ChildWish ? "✓" : "x";
+            patientChildWish.text = patientsData.ChildWish ? yesLabel.GetLocalizedString() : noLabel.GetLocalizedString();
             patientDiagnosis.text = $"CIN {patientsData.CancerDiagnosis}";
             
             patientDiagnosisText.Clear();
