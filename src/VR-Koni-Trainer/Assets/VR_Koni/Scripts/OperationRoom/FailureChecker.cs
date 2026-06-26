@@ -106,17 +106,9 @@ namespace VR_Koni.OperationRoom
 
         private void Awake()
         {
-            AutoAssignMissingReferences();
             ResolveGameManagerFallback();
             SetLayerMasks();
         }
-
-#if UNITY_EDITOR
-        private void OnValidate()
-        {
-            AutoAssignMissingReferences();
-        }
-#endif
 
         [Inject]
         public void Construct(
@@ -389,68 +381,14 @@ namespace VR_Koni.OperationRoom
         }
         private bool HasRequiredReferences()
         {
-            if (sdfSling == null ||
-                rayCastOriginTransform == null ||
-                wirePointTransforms == null ||
-                wirePointTransforms.Count == 0 ||
-                plasticPointTransforms == null ||
-                plasticPointTransforms.Count == 0 ||
-                wirePointTransforms.Any(point => point == null) ||
-                plasticPointTransforms.Any(point => point == null))
-            {
-                AutoAssignMissingReferences();
-            }
-
             return sdfSling != null &&
                    rayCastOriginTransform != null &&
                    wirePointTransforms != null &&
-                   wirePointTransforms.Any(point => point != null) &&
+                   wirePointTransforms.Count > 0 &&
+                   wirePointTransforms.All(point => point != null) &&
                    plasticPointTransforms != null &&
-                   plasticPointTransforms.Any(point => point != null);
-        }
-
-        private void AutoAssignMissingReferences()
-        {
-            if (sdfSling == null)
-                sdfSling = GetComponent<SDFSling>();
-
-            Transform[] childTransforms = GetComponentsInChildren<Transform>(true);
-
-            if (rayCastOriginTransform == null)
-                rayCastOriginTransform = childTransforms.FirstOrDefault(child => child.name == "RayCastOrigin");
-
-            if (wirePointTransforms == null ||
-                wirePointTransforms.Count == 0 ||
-                wirePointTransforms.Any(point => point == null))
-            {
-                wirePointTransforms = childTransforms
-                    .Where(IsRayCastLineMarker)
-                    .OrderBy(point => point.name)
-                    .ToList();
-            }
-
-            if (plasticPointTransforms == null ||
-                plasticPointTransforms.Count == 0 ||
-                plasticPointTransforms.Any(point => point == null))
-            {
-                plasticPointTransforms = childTransforms
-                    .Where(IsPlasticCollisionMarker)
-                    .OrderBy(point => point.name)
-                    .ToList();
-            }
-        }
-
-        private static bool IsRayCastLineMarker(Transform transform)
-        {
-            return transform != null && transform.name.StartsWith("RayCastLine");
-        }
-
-        private static bool IsPlasticCollisionMarker(Transform transform)
-        {
-            return transform != null &&
-                   (transform.name == "RayCastSlingBottom" ||
-                    transform.name == "WireTop" ||
-                    transform.name.StartsWith("RayCastLine"));
+                   plasticPointTransforms.Count > 0 &&
+                   plasticPointTransforms.All(point => point != null);
         }
 
 
