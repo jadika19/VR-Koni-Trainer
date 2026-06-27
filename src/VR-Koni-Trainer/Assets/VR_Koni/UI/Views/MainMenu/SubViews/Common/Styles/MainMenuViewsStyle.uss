@@ -251,9 +251,27 @@
     background-size: contain;
 }
 
+.home-footer-row {
+    margin-top: var(--space-4xl);
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+}
+
 .home-footer {
-    margin-top: var(--space-xl);
     color: var(--color-white-rgba-trans-08);
+    -unity-text-align: middle-center;
+    margin-right: var(--space-m);
+    margin-left: var(--space-m);
+    flex-shrink: 0;
+}
+
+.home-footer__line {
+    flex-grow: 1;
+    min-width: var(--space-4xl);
+    height: 1px;
+    background-color: var(--color-blue-rgb);
 }
 
 #HomeBeginnerIcon {

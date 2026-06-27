@@ -64,10 +64,14 @@
             </ui:Label>
         </ui:VisualElement>
 
-        <ui:Label name="HomeFooterText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text home-footer">
-            <Bindings>
-                <localize:LocalizedString property="text" table="MainMenu" entry="Home.Footer.Text"/>
-            </Bindings>
-        </ui:Label>
+        <ui:VisualElement class="home-footer-row">
+            <ui:VisualElement class="home-footer__line"/>
+            <ui:Label name="HomeFooterText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text home-footer">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.Footer.Text"/>
+                </Bindings>
+            </ui:Label>
+            <ui:VisualElement class="home-footer__line"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

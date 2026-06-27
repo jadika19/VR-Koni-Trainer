@@ -548,8 +548,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000204
-    m_Localized: "Bevor du die Simulation startest, solltest du dich mit dem Fall
-      und den verf\xFCgbaren Informationen vertraut machen."
+    m_Localized: "Schaffst du einen sauberen Konus, der das auff\xE4llige Gewebe
+      vollst\xE4ndig entfernt \u2013 bei LLETZ-Score 0?"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000205
@@ -573,8 +573,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000212
-    m_Localized: "Schaffst du einen sauberen Konus, der das auff\xE4llige Gewebe
-      vollst\xE4ndig entfernt \u2013 bei LLETZ-Score 0? Viel Spa\xDF beim Training!"
+    m_Localized: "Viel Spa\xDF beim Training!"
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136
