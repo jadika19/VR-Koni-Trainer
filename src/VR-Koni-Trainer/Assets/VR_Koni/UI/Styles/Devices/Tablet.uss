@@ -14,6 +14,9 @@
     
     --icon-top-absolute: 50%;
     --icon-left-absolute: 85%;
+}
+
+.chart {
     --marker-font-size-int: 28;
 }
 
