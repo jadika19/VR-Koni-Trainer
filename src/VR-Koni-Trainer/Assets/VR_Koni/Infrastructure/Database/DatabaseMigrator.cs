@@ -20,6 +20,8 @@ namespace VR_Koni.Infrastructure.Database
         ///   4 → patient_settings table
         ///   5 → remove tutorial_progress from user table
         ///   6 → surgery.patient_id column migrated from finding_id
+        ///   7 → unknown
+        ///   8 → added for surgery table reference_depth_min reference_depth_max column
         /// </summary>
         public const int TargetDbVersion = 8;
 
