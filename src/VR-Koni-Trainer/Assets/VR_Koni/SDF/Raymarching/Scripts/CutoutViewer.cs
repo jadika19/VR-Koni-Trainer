@@ -8,8 +8,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     [UxmlElement]
     public partial class CutoutViewer : VisualElement
     {
-        private const string ButtonUxmlPath = "UI/CutoutViewer/CutoutViewer";
-        private const string FullscreenUxmlPath = "UI/CutoutViewer/CutoutViewerFullscreen";
+        private const string BUTTON_UXML_PATH = "UI/CutoutViewer/CutoutViewer";
+        private const string FULLSCREEN_UXML_PATH = "UI/CutoutViewer/CutoutViewerFullscreen";
 
         private VisualElement buttonContainer;
         private Button openViewerButton;
@@ -57,10 +57,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (buttonContainer != null) return;
 
-            VisualTreeAsset buttonTree = Resources.Load<VisualTreeAsset>(ButtonUxmlPath);
+            VisualTreeAsset buttonTree = Resources.Load<VisualTreeAsset>(BUTTON_UXML_PATH);
             if (buttonTree == null)
             {
-                Debug.LogError($"CutoutViewer: Failed to load UXML at Resources/{ButtonUxmlPath}.uxml");
+                Debug.LogError($"CutoutViewer: Failed to load UXML at Resources/{BUTTON_UXML_PATH}.uxml");
                 return;
             }
 
@@ -151,10 +151,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 return;
             }
 
-            VisualTreeAsset fullscreenTree = Resources.Load<VisualTreeAsset>(FullscreenUxmlPath);
+            VisualTreeAsset fullscreenTree = Resources.Load<VisualTreeAsset>(FULLSCREEN_UXML_PATH);
             if (fullscreenTree == null)
             {
-                Debug.LogError($"CutoutViewer: Failed to load UXML at Resources/{FullscreenUxmlPath}.uxml");
+                Debug.LogError($"CutoutViewer: Failed to load UXML at Resources/{FULLSCREEN_UXML_PATH}.uxml");
                 return;
             }
 
