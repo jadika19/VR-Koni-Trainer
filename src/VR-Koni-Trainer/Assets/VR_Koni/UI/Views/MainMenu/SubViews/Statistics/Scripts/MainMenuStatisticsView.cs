@@ -73,6 +73,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver assetPathResolver)
         {
+            overviewSubView.SetReviewPatientSettingsRepository(reviewPatientSettings);
             surgeryDetailsSubView.SetReviewServices(reviewPatientSettings, assetPathResolver);
         }
 
