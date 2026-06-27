@@ -21,7 +21,7 @@ namespace VR_Koni.Infrastructure.Database
         ///   5 → remove tutorial_progress from user table
         ///   6 → surgery.patient_id column migrated from finding_id
         /// </summary>
-        public const int TargetDbVersion = 7;
+        public const int TargetDbVersion = 8;
 
         private readonly DatabaseConnection db;
 
@@ -261,6 +261,35 @@ namespace VR_Koni.Infrastructure.Database
                         
                         
 
+                    }
+                    break;
+                case 8:
+                    using (IDbCommand cmd = con.CreateCommand())
+                    {
+                        bool hasReferenceDepthMin = false;
+                        bool hasReferenceDepthMax = false;
+                        cmd.CommandText = "PRAGMA table_info(surgery);";
+                        using (IDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                string columnName = reader.GetString(1);
+                                if (columnName == "reference_depth_min") hasReferenceDepthMin = true;
+                                if (columnName == "reference_depth_max") hasReferenceDepthMax = true;
+                            }
+                        }
+
+                        if (!hasReferenceDepthMin)
+                        {
+                            cmd.CommandText = "ALTER TABLE surgery ADD COLUMN reference_depth_min INTEGER NOT NULL DEFAULT 0;";
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        if (!hasReferenceDepthMax)
+                        {
+                            cmd.CommandText = "ALTER TABLE surgery ADD COLUMN reference_depth_max INTEGER NOT NULL DEFAULT 0;";
+                            cmd.ExecuteNonQuery();
+                        }
                     }
                     break;
 

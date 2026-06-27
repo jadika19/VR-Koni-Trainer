@@ -40,9 +40,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         // ─── State ────────────────────────────────────────────────────────────────
         private List<Surgery>      displayedList = new(); // bound to listView.itemsSource
-        private readonly Dictionary<int, string> referenceRangeByPatientId = new();
         private IPatientRepository patientRepository;
-        private IReviewPatientSettingsRepository reviewPatientSettings;
         private bool isSyncing;
 
         // ─── Localization ─────────────────────────────────────────────────────────
@@ -67,10 +65,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         public void SetReviewPatientSettingsRepository(IReviewPatientSettingsRepository repo)
         {
-            reviewPatientSettings = repo;
             if (RootElement != null)
             {
-                referenceRangeByPatientId.Clear();
                 RefreshView();
             }
         }
@@ -101,7 +97,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         public void LoadSurgeries(List<Surgery> surgeries)
         {
             displayedList.Clear();
-            referenceRangeByPatientId.Clear();
             if (surgeries != null)
             {
                 displayedList.AddRange(surgeries);
@@ -259,7 +254,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("ReferenceRangeField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    ((Label)el).text = FormatReferenceRange(displayedList[i].PatientId);
+                    ((Label)el).text = FormatReferenceRange(displayedList[i]);
                 });
 
             SetupColumn("success",
@@ -296,29 +291,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             return label;
         }
 
-        private string FormatReferenceRange(int patientId)
+        private string FormatReferenceRange(Surgery surgery)
         {
-            if (referenceRangeByPatientId.TryGetValue(patientId, out string cachedRange))
-            {
-                return cachedRange;
-            }
-
-            IPatientData patient = patientRepository?.GetById(patientId);
-            if (patient == null)
+            if (surgery == null)
             {
                 return "-";
             }
 
-            Vector2Int idealRange = patient.IdealCuttingDepth;
-            PatientSettings reviewSettings = reviewPatientSettings?.GetForPatient(patientId);
-            int overrideMin = reviewSettings?.IdealCutDepthMin ?? 0;
-            int overrideMax = reviewSettings?.IdealCutDepthMax ?? 0;
-            int min = overrideMin != 0 ? overrideMin : idealRange.x;
-            int max = overrideMax != 0 ? overrideMax : idealRange.y;
+            if (surgery.ReferenceDepthMin != 0 && surgery.ReferenceDepthMax != 0)
+            {
+                return "(" + surgery.ReferenceDepthMin + " - " + surgery.ReferenceDepthMax + ")";
+            }
 
-            string range = "(" + min + " - " + max + ")";
-            referenceRangeByPatientId[patientId] = range;
-            return range;
+            return "-";
         }
 
         // ─────────────────────────────────────────────────────────────────────────
