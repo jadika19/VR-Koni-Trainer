@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/VR_Koni/SDF/Raymarching/Scripts/CutoutViewer.uss?fileID=7433441132597879392&amp;guid=961b7f2eb9cc433ca4003f0488436c2f&amp;type=3#CutoutViewer"/>
+    <ui:VisualElement name="FullscreenContainer" class="cutout-viewer-fullscreen-container" focusable="true" tabindex="0">
+        <ui:Image name="fullscreenImage" class="cutout-viewer-fullscreen-image" picking-mode="Position"/>
+        <ui:Button name="fullscreenCloseButton" class="button fullscreen-close-button"/>
+    </ui:VisualElement>
+</ui:UXML>
