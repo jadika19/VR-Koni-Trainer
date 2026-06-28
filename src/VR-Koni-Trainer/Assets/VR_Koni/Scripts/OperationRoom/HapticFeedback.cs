@@ -50,6 +50,9 @@ namespace VR_Koni.OperationRoom
         private void OnTriggerStay(Collider otherCollider)
         {
             if (otherCollider.transform.name == transform.name) return;
+
+            (GetComponent<FailureChecker>() ?? GetComponentInParent<FailureChecker>() ?? GetComponentInChildren<FailureChecker>())?.RegisterToolCollision(otherCollider);
+
             if (otherCollider.isTrigger) return;
 
             TriggerHapticFeedbackOnSelectedController();
