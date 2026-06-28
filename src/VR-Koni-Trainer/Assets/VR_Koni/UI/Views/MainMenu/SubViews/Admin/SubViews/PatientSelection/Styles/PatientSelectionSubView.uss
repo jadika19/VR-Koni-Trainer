@@ -240,19 +240,6 @@
     -unity-text-align: middle-center;
 }
 
-.parameter-header {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-}
-
-css.parameter-header {
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: var(--space-xs);
-    gap: 8px;                        /* NEU */
-}
-
 .patient-lletz-info {
     overflow: visible;
     width: var(--font-size-m);
@@ -269,5 +256,5 @@ css.parameter-header {
     padding: var(--space-none);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    margin-right: 0;                 /* kein extra margin, gap reicht */
+    margin-right: 0;
 }
