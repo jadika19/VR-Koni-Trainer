@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core.Repositories;
@@ -17,10 +18,9 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         private readonly User user;
         private readonly string initialUrl;
         private TextField urlField;
-        private Label validationEmptyUrlLabel;
-        private Label validationInvalidFormatLabel;
-        private Label validationInvalidSchemeLabel;
-        private Label validationValidUrlLabel;
+        private Label validationIcon;
+
+        public event Action<bool> OnUrlValidationStateChanged;
 
         private const string UXML_PATH = "UI/Providers/UXML/NextcloudPublicShare";
 
@@ -57,25 +57,13 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             visualTree.CloneTree(container);
 
             urlField = container.Q<TextField>("nextcloud-url");
-            validationEmptyUrlLabel = container.Q<Label>("validation-empty-url");
-            validationInvalidFormatLabel = container.Q<Label>("validation-invalid-format");
-            validationInvalidSchemeLabel = container.Q<Label>("validation-invalid-scheme");
-            validationValidUrlLabel = container.Q<Label>("validation-valid-url");
+            validationIcon = container.Q<Label>("validation-icon");
 
             if (urlField == null)
             {
                 Debug.LogError("Failed to find TextField 'nextcloud-url' in UXML");
                 return;
             }
-
-            if (validationEmptyUrlLabel == null)
-                Debug.LogWarning("Failed to find Label 'validation-empty-url' in UXML");
-            if (validationInvalidFormatLabel == null)
-                Debug.LogWarning("Failed to find Label 'validation-invalid-format' in UXML");
-            if (validationInvalidSchemeLabel == null)
-                Debug.LogWarning("Failed to find Label 'validation-invalid-scheme' in UXML");
-            if (validationValidUrlLabel == null)
-                Debug.LogWarning("Failed to find Label 'validation-valid-url' in UXML");
 
             urlField.RegisterValueChangedCallback(OnUrlChanged);
             if (!string.IsNullOrEmpty(initialUrl))
@@ -91,16 +79,13 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         {
             urlField?.UnregisterValueChangedCallback(OnUrlChanged);
             urlField = null;
-            validationEmptyUrlLabel = null;
-            validationInvalidFormatLabel = null;
-            validationInvalidSchemeLabel = null;
-            validationValidUrlLabel = null;
+            validationIcon = null;
         }
 
         private void OnUrlChanged(ChangeEvent<string> evt)
         {
-            ValidateUrl(evt.newValue);
             SaveNextcloudUrl(evt.newValue);
+            ValidateUrl(evt.newValue);
         }
 
         private void ValidateUrl(string url)
@@ -108,36 +93,34 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             ParsedNextcloudUrl parsedUrl = NextcloudPublicShareUrlParser.Parse(url);
             transport.Configure(parsedUrl);
 
+            if (validationIcon != null)
+            {
+                validationIcon.RemoveFromClassList("validation-icon--valid");
+                validationIcon.RemoveFromClassList("validation-icon--invalid");
+            }
+
             switch (parsedUrl.ValidationStatus)
             {
                 case NextcloudPublicShareUrlValidationStatus.Valid:
-                    ShowValidationLabel(validationValidUrlLabel);
+                    if (validationIcon != null)
+                    {
+                        validationIcon.text = "✓";
+                        validationIcon.AddToClassList("validation-icon--valid");
+                    }
+                    OnUrlValidationStateChanged?.Invoke(true);
                     break;
                 case NextcloudPublicShareUrlValidationStatus.InvalidScheme:
-                    ShowValidationLabel(validationInvalidSchemeLabel);
-                    break;
                 case NextcloudPublicShareUrlValidationStatus.InvalidFormat:
-                    ShowValidationLabel(validationInvalidFormatLabel);
-                    break;
                 case NextcloudPublicShareUrlValidationStatus.Empty:
                 default:
-                    ShowValidationLabel(validationEmptyUrlLabel);
+                    if (validationIcon != null)
+                    {
+                        validationIcon.text = "X";
+                        validationIcon.AddToClassList("validation-icon--invalid");
+                    }
+                    OnUrlValidationStateChanged?.Invoke(false);
                     break;
             }
-        }
-
-        private void ShowValidationLabel(Label visibleLabel)
-        {
-            SetValidationLabelVisible(validationEmptyUrlLabel, visibleLabel);
-            SetValidationLabelVisible(validationInvalidFormatLabel, visibleLabel);
-            SetValidationLabelVisible(validationInvalidSchemeLabel, visibleLabel);
-            SetValidationLabelVisible(validationValidUrlLabel, visibleLabel);
-        }
-
-        private static void SetValidationLabelVisible(Label label, Label visibleLabel)
-        {
-            if (label == null) return;
-            label.style.display = label == visibleLabel ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void SaveNextcloudUrl(string url)

@@ -12,10 +12,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 {
     public class NextcloudImportPresenter : PresenterBase<INextcloudImportView>, IDisposable
     {
+        // A downloaded source and a remote package are considered the same upload when they share a
+        // device id and their upload timestamps differ by less than this tolerance.
+        private const double MATCH_TOLERANCE_SECONDS = 1.0;
+
         private readonly INextcloudReviewImportService importService;
         private readonly IReviewDataSourceService dataSourceService;
         private CancellationTokenSource fetchCts;
-        private bool isFetching;
+        private int fetchGeneration;
+        private IReadOnlyList<NextcloudReviewPackageEntry> latestPackages;
 
         public NextcloudImportPresenter(INextcloudReviewImportService importService, IReviewDataSourceService dataSourceService)
         {
@@ -27,14 +32,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         {
             View.OnRetryClicked += HandleRetryClicked;
             View.OnDownloadClicked += HandleDownloadClicked;
+            View.OnSelectSourceClicked += HandleSelectSourceClicked;
+            View.OnResetSourceClicked += HandleResetSourceClicked;
+
+            dataSourceService.OnCurrentReviewSourceChanged += OnCurrentReviewSourceChanged;
 
             _ = FetchPackagesAsync();
+            UpdateUIStateForCurrentSource();
         }
 
         protected override void OnUnbind()
         {
             View.OnRetryClicked -= HandleRetryClicked;
             View.OnDownloadClicked -= HandleDownloadClicked;
+            View.OnSelectSourceClicked -= HandleSelectSourceClicked;
+            View.OnResetSourceClicked -= HandleResetSourceClicked;
+
+            dataSourceService.OnCurrentReviewSourceChanged -= OnCurrentReviewSourceChanged;
 
             CancelPendingOperations();
         }
@@ -44,20 +58,32 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             _ = FetchPackagesAsync();
         }
 
+        public void FetchPackages()
+        {
+            _ = FetchPackagesAsync();
+        }
+
+        public void ClearPackages()
+        {
+            CancelPendingOperations();
+            fetchGeneration++; // Invalidate any ongoing fetches
+            View.ShowEmpty();
+        }
+
         private async Task FetchPackagesAsync()
         {
-            if (isFetching) return;
-
             CancelPendingOperations();
             fetchCts = new CancellationTokenSource();
             
             View.ShowLoading();
-            isFetching = true;
+            int currentGen = ++fetchGeneration;
 
             try
             {
                 IReadOnlyList<NextcloudReviewPackageEntry> packages = 
                     await importService.ListAvailablePackagesAsync(fetchCts.Token);
+
+                if (currentGen != fetchGeneration) return;
 
                 if (packages.Count == 0)
                 {
@@ -65,22 +91,27 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 }
                 else
                 {
+                    latestPackages = packages;
                     View.ShowPackages(packages);
     
                     List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
 
-                    foreach (var package in packages)
+                    foreach (NextcloudReviewPackageEntry package in packages)
                     {
-                        bool isAlreadyDownloaded = downloadedSources.Any(source => 
-                                                                             string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
-                                                                             source.UploadedAt.HasValue && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0
-                                                                        );
+                        ReviewDataSource matchingSource =
+                            downloadedSources.FirstOrDefault(source => Matches(source, package));
 
-                        if (isAlreadyDownloaded)
+                        if (matchingSource != null)
                         {
+                            if (!string.IsNullOrEmpty(matchingSource.Name))
+                            {
+                                package.DeviceName = matchingSource.Name;
+                            }
                             View.CompleteDownload(package);
                         }
                     }
+
+                    UpdateUIStateForCurrentSource();
                 }
             }
             catch (OperationCanceledException)
@@ -89,12 +120,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[NextcloudImportPresenter] Failed to fetch packages: {ex.Message}");
-                View.ShowError(ex.Message);
-            }
-            finally
-            {
-                isFetching = false;
+                if (currentGen == fetchGeneration)
+                {
+                    Debug.LogError($"[NextcloudImportPresenter] Failed to fetch packages: {ex.Message}");
+                    View.ShowError(ex.Message);
+                }
             }
         }
 
@@ -111,7 +141,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 
                 if (source != null)
                 {
+                    if (!string.IsNullOrEmpty(source.Name))
+                    {
+                        package.DeviceName = source.Name;
+                    }
                     View.CompleteDownload(package);
+                    UpdateUIStateForCurrentSource();
                 }
                 else
                 {
@@ -123,6 +158,56 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 Debug.LogError($"[NextcloudImportPresenter] Download failed for {package.RemotePath}: {ex}");
                 View.FailDownload(package, ex.Message);
             }
+        }
+
+        private void HandleSelectSourceClicked(NextcloudReviewPackageEntry package)
+        {
+            List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
+            ReviewDataSource matchingSource =
+                downloadedSources.FirstOrDefault(source => Matches(source, package));
+
+            if (matchingSource != null)
+            {
+                dataSourceService.SetCurrentReviewSource(matchingSource);
+            }
+        }
+
+        private void HandleResetSourceClicked()
+        {
+            ReviewDataSource liveSource = dataSourceService.AvailableReviewSources.FirstOrDefault(s => s.SourceType == ReviewDataSourceType.Live);
+            if (liveSource != null)
+            {
+                dataSourceService.SetCurrentReviewSource(liveSource);
+            }
+        }
+
+        private void OnCurrentReviewSourceChanged(ReviewDataSource source)
+        {
+            UpdateUIStateForCurrentSource();
+        }
+
+        private void UpdateUIStateForCurrentSource()
+        {
+            ReviewDataSource current = dataSourceService.CurrentReviewSource;
+            View.SetResetButtonEnabled(current != null && current.SourceType != ReviewDataSourceType.Live);
+
+            if (latestPackages == null || current == null)
+            {
+                View.SetSelectedSource(null);
+                return;
+            }
+
+            NextcloudReviewPackageEntry matchingPackage =
+                latestPackages.FirstOrDefault(package => Matches(current, package));
+
+            View.SetSelectedSource(matchingPackage?.RemotePath);
+        }
+
+        private static bool Matches(ReviewDataSource source, NextcloudReviewPackageEntry package)
+        {
+            return string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase)
+                && source.UploadedAt.HasValue
+                && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < MATCH_TOLERANCE_SECONDS;
         }
 
         private void CancelPendingOperations()
