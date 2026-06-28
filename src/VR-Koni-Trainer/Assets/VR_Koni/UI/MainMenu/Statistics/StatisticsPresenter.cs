@@ -18,6 +18,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
         private readonly IReviewSurgeryRepository surgeryRepository;
         private readonly IReviewDataSourceService reviewDataSource;
         private readonly IPlatformService platformService;
+        private readonly IPatientRepository patientRepository;
         private readonly StatisticsFilterState filterState;
 
         private UserScope lastUserScope;
@@ -30,12 +31,14 @@ namespace VR_Koni.UI.MainMenu.Statistics
             ISessionService sessionService,
             IReviewSurgeryRepository surgeryRepository,
             IReviewDataSourceService reviewDataSource,
-            IPlatformService platformService)
+            IPlatformService platformService,
+            IPatientRepository patientRepository)
         {
             this.sessionService = sessionService;
             this.surgeryRepository = surgeryRepository;
             this.reviewDataSource = reviewDataSource;
             this.platformService = platformService;
+            this.patientRepository = patientRepository;
             filterState = new StatisticsFilterState();
         }
 
@@ -147,6 +150,23 @@ namespace VR_Koni.UI.MainMenu.Statistics
                         userInfo = filterState.UserScope.Username ?? filterState.UserScope.ToString();
                     View.SetSelectedUserInfo(userInfo);
                 }
+
+                string patientInfo;
+                UnityEngine.Localization.Tables.StringTable statsTable = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                string format = statsTable?.GetEntry("Statistics.Patient.Format")?.GetLocalizedString() ?? "Patient: {0}";
+
+                if (filterState.Patient.Type == PatientFilterType.AllPatients)
+                {
+                    string allPatientsLabel = statsTable?.GetEntry("Overview.Filter.AllPatients")?.GetLocalizedString() ?? "All";
+                    patientInfo = string.Format(format, allPatientsLabel);
+                }
+                else
+                {
+                    IPatientData patient = patientRepository?.GetById(filterState.Patient.PatientId);
+                    patientInfo = string.Format(format, patient?.Name ?? "Unknown");
+                }
+                View.SetSelectedPatientInfo(patientInfo);
+                View.SetSelectedPatientVisible(true);
             }
             catch (Exception e)
             {
