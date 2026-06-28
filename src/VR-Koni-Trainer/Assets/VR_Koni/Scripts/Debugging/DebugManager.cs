@@ -45,6 +45,7 @@ namespace VR_Koni.Debugging
         private readonly float timeStep = 60;
         private int currentStep;
         private Vector3[] path;
+        [SerializeField]
         private SDFSling snare;
         private Quaternion[] rotations;
         private Rigidbody snareRigidbody;
@@ -394,7 +395,6 @@ namespace VR_Koni.Debugging
 
         private void SetupSnare()
         {
-            snare = FindFirstObjectByType<SDFSling>();
             snareRigidbody = GameObject.Find("Schlinge_VR").GetComponentInParent<Rigidbody>();
             GameObject.Find("Schlinge_VR").GetComponentInChildren<XRGrabInteractable>().enabled = false;
             
