@@ -232,23 +232,12 @@
 .save-confirm-label {
     color: var(--color-success);
     -unity-font-style: bold;
-    font-size: var(--font-size-s);
-    min-height: var(--space-l);
-    margin-top: var(--space-2xs);
+    font-size: var(--font-size-m);
+    min-height: var(--space-3xl);
+    margin-top: 0;
+    align-self: stretch;
+    justify-content: center;
     -unity-text-align: middle-center;
-}
-
-.parameter-header {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-}
-
-css.parameter-header {
-    flex-direction: row;
-    align-items: center;
-    margin-bottom: var(--space-xs);
-    gap: 8px;                        /* NEU */
 }
 
 .patient-lletz-info {
@@ -267,5 +256,5 @@ css.parameter-header {
     padding: var(--space-none);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    margin-right: 0;                 /* kein extra margin, gap reicht */
+    margin-right: 0;
 }

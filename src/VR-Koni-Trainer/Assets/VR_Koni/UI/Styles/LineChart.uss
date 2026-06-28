@@ -1,5 +1,5 @@
 .line-chart.chart{
-    --chart-color: var(--color-white-rgb);
+    --chart-color: var(--color-chart-primary);
     --marker-font-size-int: 16;
     min-width: 400px;
     min-height: 300px;
@@ -13,7 +13,7 @@
 .line-chart .chart__title {
     -unity-text-align: middle-center;
     font-size: var(--font-size-m);
-    color: var(--color-white-rgb);
+    color: var(--color-chart-title);
     -unity-font-style: var(--font-family-bold);
     margin-bottom: var(--space-s);
 }
@@ -23,7 +23,7 @@
     justify-content: center;
     align-items: center;
     -unity-text-align: middle-center;
-    color: var(--color-black-rgb);
+    color: var( --color-chart-legend-text-inverse);
     font-size: var(--font-size-s);
 }
 

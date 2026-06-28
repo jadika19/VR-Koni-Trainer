@@ -33,6 +33,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
         private Label statisticsDetailTimestampLabel;
         private Label statisticsReviewSourceBadge;
         private Label statisticsUserBadge;
+        private Label statisticsPatientBadge;
 
         private VisualElement statisticsContentRoot;
         private VisualElement statisticsEmptyState;
@@ -73,6 +74,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver assetPathResolver)
         {
+            overviewSubView.SetReviewPatientSettingsRepository(reviewPatientSettings);
             surgeryDetailsSubView.SetReviewServices(reviewPatientSettings, assetPathResolver);
         }
 
@@ -90,7 +92,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             if (currentSource.SourceType == ReviewDataSourceType.Live)
             {
-                statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? "Live local data";
+                statisticsReviewSourceBadge.text = table?.GetEntry("Statistics.Source.Live")?.GetLocalizedString() ?? string.Empty;
             }
             else
             {
@@ -121,12 +123,27 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             statisticsUserBadge?.SetIsVisible(visible && !string.IsNullOrEmpty(statisticsUserBadge.text));
         }
 
+        public void SetSelectedPatientInfo(string patientInfo)
+        {
+            if (statisticsPatientBadge != null)
+            {
+                statisticsPatientBadge.text = patientInfo;
+                statisticsPatientBadge.SetIsVisible(!string.IsNullOrEmpty(patientInfo));
+            }
+        }
+
+        public void SetSelectedPatientVisible(bool visible)
+        {
+            statisticsPatientBadge?.SetIsVisible(visible && !string.IsNullOrEmpty(statisticsPatientBadge.text));
+        }
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
             statisticsDetailTimestampLabel = rootElement.Q<Label>("StatisticsDetailTimestampLabel");
             statisticsReviewSourceBadge = rootElement.Q<Label>("StatisticsReviewSourceBadge");
             statisticsUserBadge = rootElement.Q<Label>("StatisticsUserBadge");
+            statisticsPatientBadge = rootElement.Q<Label>("StatisticsPatientBadge");
             statisticsEmptyState = rootElement.Q<VisualElement>("StatisticsEmptyState");
             statisticsContentRoot = rootElement.Q<VisualElement>("StatisticsContentRoot");
             statisticsLoadingSpinner = rootElement.Q<Spinner>("StatisticsLoadingSpinner");
@@ -134,6 +151,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
             statisticsReviewSourceBadge?.SetIsVisible(false);
             statisticsUserBadge?.SetIsVisible(false);
+            statisticsPatientBadge?.SetIsVisible(false);
             statisticsDetailTimestampLabel?.SetIsVisible(false);
 
             detailsRoot = statisticsContentRoot.Q<VisualElement>("MainMenuStatisticsSurgeryDetailsSubView");
@@ -333,6 +351,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             if (statisticsTabView != null && overviewTab != null)
             {
                 statisticsTabView.activeTab = overviewTab;
+                overviewTab.tabHeader.SetCheckedPseudoState(true);
+                overviewTab.SetCheckedPseudoState(true);
             }
             ShowSubView(overviewSubView);
         }
