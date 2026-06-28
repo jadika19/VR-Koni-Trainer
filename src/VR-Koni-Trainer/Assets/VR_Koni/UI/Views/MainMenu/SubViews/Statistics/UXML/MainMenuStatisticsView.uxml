@@ -13,6 +13,7 @@
         <ui:VisualElement class="statistics-badges-container">
             <ui:Label name="StatisticsReviewSourceBadge" class="review-source-badge"/>
             <ui:Label name="StatisticsUserBadge" class="review-source-badge statistics-user-badge"/>
+            <ui:Label name="StatisticsPatientBadge" class="review-source-badge statistics-user-badge"/>
             <ui:Label name="StatisticsDetailTimestampLabel" class="review-source-badge statistics-user-badge"/>
         </ui:VisualElement>
         <ui:VisualElement name="TabContainer">
