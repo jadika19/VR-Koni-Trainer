@@ -62,6 +62,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
         }
 
+        public void SetReviewPatientSettingsRepository(IReviewPatientSettingsRepository repo)
+        {
+            if (RootElement != null)
+            {
+                RefreshView();
+            }
+        }
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
@@ -249,8 +257,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("ReferenceRangeField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    IPatientData patient = patientRepository?.GetById(displayedList[i].PatientId);
-                    ((Label)el).text = "(" + patient?.IdealCuttingDepth.x.ToString() + " - " + patient?.IdealCuttingDepth.y.ToString() + ")" ;
+                    ((Label)el).text = FormatReferenceRange(displayedList[i]);
                 });
 
             SetupColumn("success",
@@ -285,6 +292,21 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             label.name  = name;
             label.AddToClassList(ussClass);
             return label;
+        }
+
+        private string FormatReferenceRange(Surgery surgery)
+        {
+            if (surgery == null)
+            {
+                return "-";
+            }
+
+            if (surgery.ReferenceDepthMin != 0 && surgery.ReferenceDepthMax != 0)
+            {
+                return "(" + surgery.ReferenceDepthMin + " - " + surgery.ReferenceDepthMax + ")";
+            }
+
+            return "-";
         }
 
         // ─────────────────────────────────────────────────────────────────────────
