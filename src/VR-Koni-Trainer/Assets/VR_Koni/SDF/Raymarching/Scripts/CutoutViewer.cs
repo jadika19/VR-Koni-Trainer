@@ -90,30 +90,22 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void SetFullscreenImage(RenderTexture texture)
         {
             if (sceneController == null)
-            {
                 sceneController = Object.FindFirstObjectByType<SimpleViewer>();
-            }
             if (sceneController != null) sceneController.SetViewActive(true);
 
             if (cutoutTarget == null)
-            {
                 cutoutTarget = GameObject.Find("CutoutViewer/CutoutParent/Cutout")?.transform;
-            }
 
             if (rayMarchHelper == null)
             {
                 GameObject rayMarchingVolumeObject = GameObject.Find("CutoutViewer/RayMarchingVolume");
                 rayMarchHelper = rayMarchingVolumeObject?.GetComponent<RayMarchHelper>();
                 if (rayMarchHelper == null)
-                {
                     Debug.LogWarning("CutoutViewer: No RayMarchHelper found in scene.");
-                }
             }
 
             if (rayMarchHelper != null)
-            {
                 rayMarchHelper.RenderOnlyObject2();
-            }
 
             SetInteractionActive(cutoutTarget, true);
             SetInteractionActive(GameObject.Find("CutoutViewer/RayMarchingVolume/Donut")?.transform, false);
@@ -124,15 +116,11 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 columnRenderer = columnObject.GetComponentInChildren<MeshRenderer>(true);
                 if (columnRenderer != null)
-                {
                     columnRenderer.enabled = true;
-                }
             }
 
             if (fullscreenContainer == null)
-            {
                 BuildFullscreenOverlay();
-            }
 
             if (fullscreenContainer == null) return;
 
@@ -188,9 +176,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void OnPointerMove(PointerMoveEvent evt)
         {
             if (isDragging && sceneController != null)
-            {
                 sceneController.OrbitCamera(evt.deltaPosition);
-            }
         }
 
         private void OnPointerUp(PointerUpEvent evt)
@@ -215,26 +201,18 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void OnFullscreenKeyDown(KeyDownEvent evt)
         {
             if (evt.keyCode == KeyCode.Escape)
-            {
                 CloseView();
-            }
         }
 
         private void CloseView()
         {
             fullscreenContainer.style.display = DisplayStyle.None;
             if (sceneController != null)
-            {
                 sceneController.SetViewActive(false);
-            }
             if (rayMarchHelper != null)
-            {
                 rayMarchHelper.RenderBoth();
-            }
             if (columnRenderer != null)
-            {
                 columnRenderer.enabled = false;
-            }
         }
 
         [UxmlAttribute]
