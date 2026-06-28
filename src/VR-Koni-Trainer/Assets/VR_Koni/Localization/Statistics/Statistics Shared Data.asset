@@ -199,6 +199,10 @@ MonoBehaviour:
     m_Key: Overview.Filter.LastOperations
     m_Metadata:
       m_Items: []
+  - m_Id: 21124677113638912
+    m_Key: Statistics.Patient.Format
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

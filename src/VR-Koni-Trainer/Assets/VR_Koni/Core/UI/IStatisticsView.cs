@@ -10,6 +10,8 @@ namespace VR_Koni.Core.UI
         void SetReviewSourceVisible(bool visible);
         void SetSelectedUserInfo(string userInfo);
         void SetSelectedUserVisible(bool visible);
+        void SetSelectedPatientInfo(string patientInfo);
+        void SetSelectedPatientVisible(bool visible);
         void SelectOverview();
         void ClearSelection();
         StatisticsFilterState FilterState { get; set; }
