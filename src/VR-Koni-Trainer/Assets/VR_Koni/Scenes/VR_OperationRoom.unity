@@ -34605,7 +34605,7 @@ PrefabInstance:
     - target: {fileID: 3373367430277199504, guid: 0f536462720ea4a4899450ca773b98b5,
         type: 3}
       propertyPath: showAABB
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3373367430277199504, guid: 0f536462720ea4a4899450ca773b98b5,
         type: 3}
@@ -34812,7 +34812,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afdf331aab28a2641b61e78782bfaf91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sdfSling: {fileID: 700548549}
+  sdfSling: {fileID: 1269229711}
   maxContactTime: 8
   wirePointTransforms:
   - {fileID: 873981040}
@@ -35304,7 +35304,7 @@ PrefabInstance:
     - target: {fileID: 7789756329426954624, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
         type: 3}
       propertyPath: showAABB
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7789756329426954624, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
         type: 3}
