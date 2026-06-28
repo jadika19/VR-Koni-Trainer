@@ -52,7 +52,7 @@
 }
 
 #OverviewListView .unity-collection-view__item:hover {
-    background-color: var(--color-darker-blue-rgb);
+    background-color: var(--color-table-header-bg);
 }
 
 #OverviewListView .unity-multi-column-header {

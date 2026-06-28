@@ -1,7 +1,5 @@
 @import url("/Assets/UI Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss");
 
-@import url("Token.uss");
-
 @import url("Palette.uss");
 @import url("Spacing.uss");
 @import url("Type.uss");
