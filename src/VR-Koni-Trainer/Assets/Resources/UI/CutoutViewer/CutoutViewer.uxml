@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+    <ui:VisualElement name="ButtonContainer" class="cutout-button-container">
+        <ui:Button name="OpenViewerButton" class="button title cutout-viewer-button">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Operation" entry="Viewer.Cutout.Label"/>
+            </Bindings>
+        </ui:Button>
+    </ui:VisualElement>
+</ui:UXML>
