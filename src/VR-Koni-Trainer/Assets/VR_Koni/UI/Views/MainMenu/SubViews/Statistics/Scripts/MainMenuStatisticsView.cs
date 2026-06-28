@@ -350,6 +350,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
             if (statisticsTabView != null && overviewTab != null)
             {
                 statisticsTabView.activeTab = overviewTab;
+                overviewTab.tabHeader.SetCheckedPseudoState(true);
+                overviewTab.SetCheckedPseudoState(true);
             }
             ShowSubView(overviewSubView);
         }
