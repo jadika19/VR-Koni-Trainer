@@ -568,6 +568,30 @@ MonoBehaviour:
     m_Localized: "Keine Pakete verf\xFCgbar."
     m_Metadata:
       m_Items: []
+  - m_Id: 17033134897840128
+    m_Localized: Datum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033137963876352
+    m_Localized: "Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033141000000000
+    m_Localized: "Nextcloud-\xDCbertragung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539848712896512
+    m_Localized: "Auf Live-Daten zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539930124337152
+    m_Localized: "Ausgew\xE4hlt\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19540014459207680
+    m_Localized: "Quelle ausw\xE4hlen"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
