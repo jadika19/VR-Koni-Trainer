@@ -18,6 +18,8 @@ namespace VR_Koni.Domain
         public float    SlingOnTimeInSeconds { get; private set; }
         public float    ContactTimeInSeconds { get; private set; }
         public float    MaxDepthInMm         { get; private set; }
+        public int      ReferenceDepthMin    { get; private set; }
+        public int      ReferenceDepthMax    { get; private set; }
         public double   VolumeInMm           { get; private set; }
         public int      PatientId            { get; private set; }
         public int      SlingId              {get;private set;}
@@ -60,6 +62,8 @@ namespace VR_Koni.Domain
             Id            = -1;
             Timestamp     = DateTime.Now;
             PatientId     = patientId;
+            ReferenceDepthMin = idealDepthMin;
+            ReferenceDepthMax = idealDepthMax;
             this.loseCriteria = loseCriteria != null
                 ? new List<LoseCriteria>(loseCriteria)
                 : new List<LoseCriteria>();
@@ -114,7 +118,9 @@ namespace VR_Koni.Domain
             Vector3         koniPosition,
             Quaternion      koniRotation,
             int             patientId,
-            int             slingId=1)
+            int             slingId=1,
+            int             referenceDepthMin = 0,
+            int             referenceDepthMax = 0)
         {
             Id                   = id;
             Username             = username;
@@ -130,6 +136,8 @@ namespace VR_Koni.Domain
             KoniRotation         = koniRotation;
             KoniScale            = new Vector3(5, 5, 5);
             PatientId            = patientId;
+            ReferenceDepthMin    = referenceDepthMin;
+            ReferenceDepthMax    = referenceDepthMax;
             SlingId=slingId;
         }
         // --- public helpers ---
