@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
-using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
@@ -174,40 +173,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientDescriptionScroll.Add(block);
         }
 
-        private void AddLastDescriptionBlock(string title, string content)
-        {
-            VisualElement block = new VisualElement();
-            block.AddToClassList("description-block");
-
-            Label titleLabel = new Label(title);
-            titleLabel.AddToClassList("description-title");
-
-            Label contentLabel = new Label(content);
-            contentLabel.AddToClassList("description-text");
-
-            var lletzLabel = new Label("LLETZ-Score");
-            lletzLabel.AddToClassList("lletz-score-label");
-
-            var infoHover = new InfoHover { Table = "Statistics", TableEntry = "Graph.LLETZScore.Explanation" };
-            infoHover.AddToClassList("patient-lletz-info");
-
-            VisualElement lletzRow = new VisualElement();
-            lletzRow.AddToClassList("lletz-score-row");
-            lletzRow.Add(lletzLabel);
-            lletzRow.Add(infoHover);
-
-            VisualElement contentRow = new VisualElement();
-            contentRow.AddToClassList("description-content-row");
-            contentRow.Add(contentLabel);
-            contentRow.Add(lletzRow);
-
-            // Nach dem Anhängen HierarchyDepth setzen damit infoBox über der ScrollView liegt
-            infoHover.schedule.Execute(() => infoHover.HierarchyDepth = 6).ExecuteLater(0);
-
-            block.Add(titleLabel);
-            block.Add(contentRow);
-            PatientDescriptionScroll.Add(block);
-        }
         private static void OnDepthFieldChanged(ChangeEvent<string> evt)
         {
             if (evt.target is not TextField field) return;

@@ -111,3 +111,24 @@
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
+
+.column-header-with-info {
+    flex-direction: row;
+    align-items: center;
+}
+
+.column-header-info {
+    margin-left: var(--space-2xs);
+    flex-shrink: 0;
+}
+
+.column-header-info .info-button {
+    width: var(--space-l);
+    height: var(--space-l);
+    font-size: var(--font-size-m);
+    min-width: var(--space-l);
+    margin: var(--space-none);
+    padding: var(--space-none);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
