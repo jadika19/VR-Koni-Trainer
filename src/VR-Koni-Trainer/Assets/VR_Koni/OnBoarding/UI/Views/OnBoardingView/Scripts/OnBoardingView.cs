@@ -61,19 +61,9 @@ namespace VR_Koni.OperationRoom
             
             if (defaultText == null || indexText == null)
                 Debug.LogError("OnBoardingView: Label 'defaultText' or 'indexText' not found in Lesson_Grab UXML!");
-            
-            indexText?.SetIsVisible(false);
-            
-            foreach (InputDevice device in InputSystem.devices)
-            {
-                if (device is ValveIndexControllerProfile.ValveIndexController)
-                {
-                    defaultText?.SetIsVisible(false);
-                    indexText?.SetIsVisible(true);
-                    break; 
-                }
-            }
-            
+
+            UpdateControllerText();
+
             foreach (OnboardingState state in Enum.GetValues(typeof(OnboardingState)))
             {
                 VisualElement view = rootElement.Q(state.ToString());
@@ -113,6 +103,8 @@ namespace VR_Koni.OperationRoom
                 UpdateMuteButton(onBoardingManager.IsNarratorMuted);
             }
 
+            InputSystem.onDeviceChange += OnInputDeviceChange;
+
             ReplayCurrentState();
         }
 
@@ -136,6 +128,8 @@ namespace VR_Koni.OperationRoom
                 onBoardingManager.OnBoardingStateChanged -= OnBoardingStateChanged;
                 onBoardingManager.OnNarratorMuteChanged -= UpdateMuteButton;
             }
+
+            InputSystem.onDeviceChange -= OnInputDeviceChange;
         }
 
         protected override void OnReinitialized()
@@ -185,8 +179,31 @@ namespace VR_Koni.OperationRoom
         {
             ResetViewSelections();
             UpdateVisibleViews(newState);
+            UpdateControllerText();
             ShowStepperForState(newState);
             UpdateButtonVisibility(newState);
+        }
+
+        private void OnInputDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            UpdateControllerText();
+        }
+
+        private void UpdateControllerText()
+        {
+            bool isValveIndex = IsValveIndexConnected();
+            defaultText?.SetIsVisible(!isValveIndex);
+            indexText?.SetIsVisible(isValveIndex);
+        }
+
+        private static bool IsValveIndexConnected()
+        {
+            foreach (InputDevice device in InputSystem.devices)
+            {
+                if (device is ValveIndexControllerProfile.ValveIndexController)
+                    return true;
+            }
+            return false;
         }
         
         private void UpdateVisibleViews(OnboardingState activeState)
