@@ -182,7 +182,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 statusLabel.text = "";
 
             // Show default provider UI but disable it
-            foreach (var kvp in availableProviders)
+            foreach (KeyValuePair<string, ProviderEntry> kvp in availableProviders)
             {
                 kvp.Value.UiController?.Bind(providerFieldsContainer);
                 providerFieldsContainer.SetEnabled(false);
@@ -232,7 +232,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (string.IsNullOrEmpty(evt.newValue))
             {
-                foreach (var kvp in availableProviders)
+                foreach (KeyValuePair<string, ProviderEntry> kvp in availableProviders)
                 {
                     kvp.Value.UiController?.Bind(providerFieldsContainer);
                     providerFieldsContainer.SetEnabled(false);

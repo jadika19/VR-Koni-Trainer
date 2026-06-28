@@ -12,6 +12,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 {
     public class NextcloudImportPresenter : PresenterBase<INextcloudImportView>, IDisposable
     {
+        // A downloaded source and a remote package are considered the same upload when they share a
+        // device id and their upload timestamps differ by less than this tolerance.
+        private const double MATCH_TOLERANCE_SECONDS = 1.0;
+
         private readonly INextcloudReviewImportService importService;
         private readonly IReviewDataSourceService dataSourceService;
         private CancellationTokenSource fetchCts;
@@ -92,12 +96,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
     
                     List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
 
-                    foreach (var package in packages)
+                    foreach (NextcloudReviewPackageEntry package in packages)
                     {
-                        ReviewDataSource matchingSource = downloadedSources.FirstOrDefault(source => 
-                                                                             string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
-                                                                             source.UploadedAt.HasValue && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0
-                                                                        );
+                        ReviewDataSource matchingSource =
+                            downloadedSources.FirstOrDefault(source => Matches(source, package));
 
                         if (matchingSource != null)
                         {
@@ -161,9 +163,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private void HandleSelectSourceClicked(NextcloudReviewPackageEntry package)
         {
             List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
-            ReviewDataSource matchingSource = downloadedSources.FirstOrDefault(source => 
-                string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
-                source.UploadedAt.HasValue && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0);
+            ReviewDataSource matchingSource =
+                downloadedSources.FirstOrDefault(source => Matches(source, package));
 
             if (matchingSource != null)
             {
@@ -196,11 +197,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 return;
             }
 
-            var matchingPackage = latestPackages.FirstOrDefault(package =>
-                string.Equals(current.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase) && 
-                current.UploadedAt.HasValue && Math.Abs((current.UploadedAt.Value - package.UploadedAt).TotalSeconds) < 1.0);
+            NextcloudReviewPackageEntry matchingPackage =
+                latestPackages.FirstOrDefault(package => Matches(current, package));
 
             View.SetSelectedSource(matchingPackage?.RemotePath);
+        }
+
+        private static bool Matches(ReviewDataSource source, NextcloudReviewPackageEntry package)
+        {
+            return string.Equals(source.DeviceId?.Trim(), package.DeviceId?.Trim(), StringComparison.OrdinalIgnoreCase)
+                && source.UploadedAt.HasValue
+                && Math.Abs((source.UploadedAt.Value - package.UploadedAt).TotalSeconds) < MATCH_TOLERANCE_SECONDS;
         }
 
         private void CancelPendingOperations()

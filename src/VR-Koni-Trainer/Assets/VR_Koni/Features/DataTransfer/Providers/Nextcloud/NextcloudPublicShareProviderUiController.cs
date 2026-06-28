@@ -92,7 +92,7 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         {
             ParsedNextcloudUrl parsedUrl = NextcloudPublicShareUrlParser.Parse(url);
             transport.Configure(parsedUrl);
-            
+
             if (validationIcon != null)
             {
                 validationIcon.RemoveFromClassList("validation-icon--valid");
