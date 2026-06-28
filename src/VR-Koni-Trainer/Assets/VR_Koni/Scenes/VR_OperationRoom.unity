@@ -280,6 +280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   typeOfCut: 0
   duration: 6
+  snare: {fileID: 700548549}
 --- !u!4 &73752644
 Transform:
   m_ObjectHideFlags: 0
