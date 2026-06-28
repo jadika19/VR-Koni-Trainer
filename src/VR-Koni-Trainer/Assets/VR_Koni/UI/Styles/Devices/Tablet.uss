@@ -16,6 +16,10 @@
     --icon-left-absolute: 85%;
 }
 
+.chart {
+    --marker-font-size-int: 28;
+}
+
 .button,
 .unity-button {
     min-width: var(--nav-icon-size);
