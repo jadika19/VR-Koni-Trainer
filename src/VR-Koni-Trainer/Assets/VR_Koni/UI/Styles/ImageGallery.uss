@@ -9,7 +9,7 @@
 
 .image-container:hover > .fullscreen-icon{
     display: flex;
-    background-color: var(--color-black-rgba-trans-036);
+    background-color: var(--color-scrollbar-tracker-bg);
     width: 30px;
     height: 30px;
 }

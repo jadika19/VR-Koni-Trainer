@@ -1,11 +1,11 @@
 .chart {
-    --chart-color: var(--color-black-rgb);
+    --chart-color: var(--color-chart-primary);
     --marker-font-size-int: 16;
     min-width: 400px;
     min-height: 300px;
     flex-direction: column;
     justify-content: center;
-    border-color: var(--color-lighter-grey-rgb);
+    border-color: var(--color-chart-border);
     border-width: 2px;
     width:100%;
     height:360px;
@@ -14,7 +14,7 @@
 .chart__title {
     -unity-text-align: middle-center;
     font-size: var(--font-size-m);
-    color: var(--color-white-rgb);
+    color: var(--color-chart-title);
     -unity-font-style: var(--font-family-bold);
     margin-bottom: var(--space-s);
 }
@@ -24,7 +24,7 @@
     align-items: center;
     flex-wrap: nowrap;
     -unity-text-align: middle-center;
-    color: var(--color-white-rgb);
+    color: var(--color-chart-legend-text);
 }
 
 .chart__legend-entry {
@@ -34,5 +34,5 @@
 }
 
 .chart__canvas {
-    background-color: var(--color-lighter-grey-rgb);
+    background-color: var(--color-chart-canvas-bg);
 }
