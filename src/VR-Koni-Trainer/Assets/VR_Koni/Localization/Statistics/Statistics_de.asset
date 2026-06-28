@@ -183,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2974258617491456
-    m_Localized: Ref. Bereich
+    m_Localized: Ref.-Bereich
     m_Metadata:
       m_Items: []
   - m_Id: 2994258271117312
@@ -191,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3689233515536384
-    m_Localized: Alle Patienten
+    m_Localized: Alle Patientinnen
     m_Metadata:
       m_Items: []
   - m_Id: 3993058268930048
@@ -208,6 +208,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 16375000553435136
     m_Localized: Alle Benutzer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16992304169418752
+    m_Localized: Letzte {0} Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21124677113638912
+    m_Localized: 'Patient: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 17013274426990592

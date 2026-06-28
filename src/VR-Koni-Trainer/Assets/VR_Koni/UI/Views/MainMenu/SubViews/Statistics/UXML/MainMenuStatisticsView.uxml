@@ -13,6 +13,7 @@
         <ui:VisualElement class="statistics-badges-container">
             <ui:Label name="StatisticsReviewSourceBadge" class="review-source-badge"/>
             <ui:Label name="StatisticsUserBadge" class="review-source-badge statistics-user-badge"/>
+            <ui:Label name="StatisticsPatientBadge" class="review-source-badge statistics-user-badge"/>
             <ui:Label name="StatisticsDetailTimestampLabel" class="review-source-badge statistics-user-badge"/>
         </ui:VisualElement>
         <ui:VisualElement name="TabContainer">
@@ -32,7 +33,7 @@
             </ui:TabView>
         </ui:VisualElement>
         <ui:VisualElement name="StatisticsEmptyState" class="emptyState" style="display: none;">
-            <ui:Label text="No operations have been performed yet.">
+            <ui:Label>
                 <Bindings>
                     <localize:LocalizedString property="text" table="Statistics" entry="Statistics.Empty.Label"/>
                 </Bindings>

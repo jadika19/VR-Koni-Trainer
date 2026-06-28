@@ -11,11 +11,11 @@
 }
 
 .unity-base-text-field__input {
-    background-color: var(--color-dark-grey-rgb);
+    background-color: var(--color-input-bg);
 }
 
 .unity-text-element--inner-input-field-component {
-    color: var(--color-dark-white-rgb);
+    color: var(--color-input-text);
 }
 
 #unity-text-input{
