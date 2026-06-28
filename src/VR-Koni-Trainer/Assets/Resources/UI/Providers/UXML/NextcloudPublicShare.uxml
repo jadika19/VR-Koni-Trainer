@@ -11,37 +11,15 @@
             </Bindings>
         </ui:Label>
         
-        <ui:TextField 
-            name="nextcloud-url" 
-            label="Share URL *"
-            class="nextcloud-url-field">
-            <Bindings>
-                <localize:LocalizedString property="label" table="Export" entry="NextcloudUrlFieldLabel" />
-            </Bindings>
-        </ui:TextField>
+        <ui:VisualElement class="url-input-container">
+            <ui:TextField 
+                name="nextcloud-url" 
+                class="nextcloud-url-field">
+            </ui:TextField>
+            <ui:VisualElement name="validation-box" class="validation-box">
+                <ui:Label name="validation-icon" class="validation-icon" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         
-        <ui:Label name="validation-empty-url" class="validation-message" style="display: none">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Export" entry="NextcloudValidationEmptyUrl" />
-            </Bindings>
-        </ui:Label>
-
-        <ui:Label name="validation-invalid-format" class="validation-message" style="display: none">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Export" entry="NextcloudValidationInvalidFormat" />
-            </Bindings>
-        </ui:Label>
-
-        <ui:Label name="validation-invalid-scheme" class="validation-message" style="display: none">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Export" entry="NextcloudValidationInvalidScheme" />
-            </Bindings>
-        </ui:Label>
-
-        <ui:Label name="validation-valid-url" class="validation-message" style="display: none">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Export" entry="NextcloudValidationValidUrl" />
-            </Bindings>
-        </ui:Label>
     </ui:VisualElement>
 </ui:UXML>

@@ -12,6 +12,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
     {
         public event Action OnRetryClicked;
         public event Action<NextcloudReviewPackageEntry> OnDownloadClicked;
+        public event Action<NextcloudReviewPackageEntry> OnSelectSourceClicked;
+        public event Action OnResetSourceClicked;
 
         private VisualElement loadingContainer;
         private VisualElement errorContainer;
@@ -20,11 +22,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         
         private Label errorMessageLabel;
         private Button retryButton;
+        private Button resetSourceButton;
         private ListView packageListView;
 
         private List<NextcloudReviewPackageEntry> currentPackages = new();
         private Dictionary<string, float> downloadProgress = new();
         private Dictionary<string, string> downloadErrors = new();
+        private string selectedSourceRemotePath;
         
         // Caching localized strings for dynamic elements
         private readonly LocalizedString downloadLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Download" };
@@ -33,6 +37,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private readonly LocalizedString dateLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Date" };
         private readonly LocalizedString sizeLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Size" };
         private readonly LocalizedString errorLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.ErrorLabel" };
+        private readonly LocalizedString selectedLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Selected" };
+        private readonly LocalizedString selectSourceLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.SelectSource" };
 
         public void SetupVisualElements(VisualElement root)
         {
@@ -43,9 +49,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
             errorMessageLabel = root.Q<Label>("ErrorMessageLabel");
             retryButton       = root.Q<Button>("RetryButton");
+            resetSourceButton = root.Q<Button>("ResetSourceButton");
             packageListView   = root.Q<ListView>("PackageListView");
 
             retryButton.clicked += () => OnRetryClicked?.Invoke();
+            if (resetSourceButton != null)
+                resetSourceButton.clicked += () => OnResetSourceClicked?.Invoke();
 
             SetupListView();
         }
@@ -80,7 +89,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 {
                     if (actionButton.userData is NextcloudReviewPackageEntry pkg)
                     {
-                        OnDownloadClicked?.Invoke(pkg);
+                        if (actionButton.ClassListContains("select-source-button"))
+                            OnSelectSourceClicked?.Invoke(pkg);
+                        else
+                            OnDownloadClicked?.Invoke(pkg);
                     }
                 };
 
@@ -101,7 +113,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
                 actionButton.userData = package;
 
-                nameLabel.text = string.IsNullOrEmpty(package.DeviceName) ? package.RemotePath : package.DeviceName;
+                nameLabel.text = string.IsNullOrEmpty(package.DeviceName) ? System.IO.Path.GetFileNameWithoutExtension(package.RemotePath) : package.DeviceName;
                 
                 string dateStr = dateLabelLocalized.GetLocalizedString() ?? "Date";
                 string sizeStr = sizeLabelLocalized.GetLocalizedString() ?? "Size";
@@ -110,6 +122,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.RemoveFromClassList("disabled");
                 actionButton.RemoveFromClassList("error-button");
                 actionButton.RemoveFromClassList("completed-button");
+                actionButton.RemoveFromClassList("select-source-button");
                 actionButton.SetEnabled(true);
                 
                 if (downloadErrors.TryGetValue(package.RemotePath, out string err))
@@ -123,10 +136,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 {
                     if (prog >= 1f)
                     {
-                        actionButton.text = completedLabelLocalized.GetLocalizedString() ?? "Completed";
-                        actionButton.SetEnabled(false);
-                        actionButton.AddToClassList("disabled");
-                        actionButton.AddToClassList("completed-button");
+                        if (package.RemotePath == selectedSourceRemotePath)
+                        {
+                            actionButton.text = selectedLabelLocalized.GetLocalizedString() ?? "Selected";
+                            actionButton.SetEnabled(false);
+                            actionButton.AddToClassList("disabled");
+                            actionButton.AddToClassList("completed-button");
+                        }
+                        else
+                        {
+                            actionButton.text = selectSourceLabelLocalized.GetLocalizedString() ?? "Select Source";
+                            actionButton.SetEnabled(true);
+                            actionButton.AddToClassList("select-source-button");
+                        }
                     }
                     else
                     {
@@ -192,6 +214,18 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             downloadProgress.Remove(package.RemotePath);
             downloadErrors[package.RemotePath] = error;
             packageListView.RefreshItems();
+        }
+
+        public void SetSelectedSource(string remotePath)
+        {
+            selectedSourceRemotePath = remotePath;
+            packageListView.RefreshItems();
+        }
+
+        public void SetResetButtonEnabled(bool isEnabled)
+        {
+            if (resetSourceButton != null)
+                resetSourceButton.SetEnabled(isEnabled);
         }
 
         private void HideAllStates()

@@ -87,5 +87,53 @@ namespace VR_Koni.Tests.Editor
                 }
             }
         }
+
+        [Test]
+        public void MigrationV8_AddsReferenceDepthColumns()
+        {
+            using (IDbConnection con = db.OpenConnection())
+            {
+                using (IDbCommand cmd = con.CreateCommand())
+                {
+                    cmd.CommandText = @"
+                        CREATE TABLE surgery (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            username VARCHAR(256),
+                            timestamp DATETIME,
+                            patient_id INTEGER,
+                            lletz INTEGER,
+                            sling_id INTEGER
+                        );";
+                    cmd.ExecuteNonQuery();
+
+                    cmd.CommandText = "PRAGMA user_version = 7;";
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            migrator.MigrateIfNeeded();
+
+            using (IDbConnection con = db.OpenConnection())
+            {
+                using (IDbCommand cmd = con.CreateCommand())
+                {
+                    cmd.CommandText = "PRAGMA table_info(surgery);";
+                    bool hasReferenceDepthMin = false;
+                    bool hasReferenceDepthMax = false;
+                    using (IDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string columnName = reader.GetString(1);
+                            if (columnName == "reference_depth_min") hasReferenceDepthMin = true;
+                            if (columnName == "reference_depth_max") hasReferenceDepthMax = true;
+                        }
+                    }
+
+                    Assert.IsTrue(hasReferenceDepthMin, "reference_depth_min column should exist after migration");
+                    Assert.IsTrue(hasReferenceDepthMax, "reference_depth_max column should exist after migration");
+                }
+            }
+        }
     }
 }

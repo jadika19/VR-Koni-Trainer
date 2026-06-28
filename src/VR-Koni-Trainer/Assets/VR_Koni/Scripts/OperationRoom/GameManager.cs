@@ -201,6 +201,7 @@ namespace VR_Koni
             Quaternion koniRotation = koniTransform != null ? koniTransform.rotation : Quaternion.identity;
             float slingOnTime = activeSling != null ? (float)activeSling.GetSlingOnTime() : 0f;
             float contactTime = activeSling != null ? (float)activeSling.GetContactTime() : 0f;
+            int slingId = activeSling != null ? activeSling.SlingId : 1;
 
             int patientId = patientService.SelectedPatient?.ID ?? -1;
             (int dbMin, int dbMax) = patientService.GetCutSettings(patientId);
@@ -218,7 +219,8 @@ namespace VR_Koni
                 idealDepthMin,
                 idealDepthMax,
                 koniPosition,
-                koniRotation
+                koniRotation,
+                slingId
             );
         }
 

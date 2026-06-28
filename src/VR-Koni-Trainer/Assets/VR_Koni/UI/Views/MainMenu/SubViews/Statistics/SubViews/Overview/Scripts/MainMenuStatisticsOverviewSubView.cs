@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using UnityEngine;
@@ -12,13 +11,13 @@ using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
+using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 using VR_Koni.Domain;
 using VR_Koni.Core.Repositories;
 using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {
-    [SuppressMessage("ReSharper", "RemoveRedundantBraces")]
     public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
         // ─── IMainMenuView ────────────────────────────────────────────────────────
@@ -63,6 +62,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
         }
 
+        public void SetReviewPatientSettingsRepository(IReviewPatientSettingsRepository repo)
+        {
+            if (RootElement != null)
+            {
+                RefreshView();
+            }
+        }
+
         public void SetupVisualElements(VisualElement rootElement)
         {
             RootElement = rootElement;
@@ -79,6 +86,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
 
             SetupListViewCells();
+            SetupColumnHeadersWithInfo();
             UpdateLocalizedDropdownChoices();
             UpdatePatientDropdownChoices();
             SetupLocalizedColumnTitles();
@@ -104,17 +112,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         {
             listView.ClearSelection();
             listView.selectedIndex = -1;
+            displayedList.Clear();
+            listView.itemsSource = displayedList;
+            listView.Rebuild();
         }
 
         public void SubscribeToEvents()
         {
             listView.ClearSelection();
-            
+
             userSelector.RegisterValueChangedCallback(OnUserFilterChanged);
             surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged += OnColumnSortingChanged;
-            listView.RegisterCallback<ClickEvent>(OnListViewClicked);
+            listView.selectionChanged     += OnSelectionChanged;
 
             if (FilterState != null)
             {
@@ -126,12 +137,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         public void UnsubscribeFromEvents()
         {
             listView.ClearSelection();
-            
+
             userSelector.UnregisterValueChangedCallback(OnUserFilterChanged);
             surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged -= OnColumnSortingChanged;
-            listView.UnregisterCallback<ClickEvent>(OnListViewClicked);
+            listView.selectionChanged     -= OnSelectionChanged;
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
 
             if (FilterState != null)
@@ -155,7 +166,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 }
 
                 // Sync Surgery Selector
-                StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
                 string key = FilterState.Outcome switch
                 {
                     OutcomeFilter.Failed => "Overview.Filter.Failed",
@@ -187,7 +198,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         private void UpdateUserDropdownChoices()
         {
-            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             string allUsersLabel = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
 
             List<string> choices = new List<string> { allUsersLabel };
@@ -246,8 +257,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 makeCell: () => MakeLabel("ReferenceRangeField", "table-entry"),
                 bindCell: (el, i) =>
                 {
-                    IPatientData patient = patientRepository?.GetById(displayedList[i].PatientId);
-                    ((Label)el).text = "(" + patient?.IdealCuttingDepth.x.ToString() + " - " + patient?.IdealCuttingDepth.y.ToString() + ")" ;
+                    ((Label)el).text = FormatReferenceRange(displayedList[i]);
                 });
 
             SetupColumn("success",
@@ -284,6 +294,70 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             return label;
         }
 
+        private string FormatReferenceRange(Surgery surgery)
+        {
+            if (surgery == null)
+            {
+                return "-";
+            }
+
+            if (surgery.ReferenceDepthMin != 0 && surgery.ReferenceDepthMax != 0)
+            {
+                return "(" + surgery.ReferenceDepthMin + " - " + surgery.ReferenceDepthMax + ")";
+            }
+
+            return "-";
+        }
+
+        // ─────────────────────────────────────────────────────────────────────────
+        // Column headers with an info icon
+        // ─────────────────────────────────────────────────────────────────────────
+
+        private void SetupColumnHeadersWithInfo()
+        {
+            SetupColumnHeaderWithInfo("lletz",          "Overview.LLETZ.Label",          "Details.LLETZScore.Explanation");
+            SetupColumnHeaderWithInfo("referenceRange", "Overview.ReferenceRange.Label", "Details.ReferenceRange.Explanation");
+        }
+
+        // Builds a custom column header (localized title + InfoHover icon) via Unity's
+        // Column.makeHeader API, the intended extension point for header content. The
+        // icon is part of the header layout, so it needs none of the runtime injection,
+        // overflow or offset workarounds the default auto-generated header required.
+        // makeHeader/bindHeader/unbindHeader are assigned together: providing only
+        // makeHeader triggers a NullReferenceException in
+        // MultiColumnHeaderColumn.UnbindHeaderContent.
+        private void SetupColumnHeaderWithInfo(string columnName, string titleEntry, string explanationEntry)
+        {
+            Column col = listView.columns[columnName];
+            if (col == null)
+            {
+                Debug.LogWarning($"[StatisticsOverview] Column '{columnName}' not found.");
+                return;
+            }
+
+            col.makeHeader = () =>
+            {
+                VisualElement headerContent = new() { name = $"{columnName}Header" };
+                headerContent.AddToClassList("column-header-with-info");
+
+                Label label = new() { name = $"{columnName}HeaderLabel" };
+                label.AddToClassList("column-header-label");
+                label.SetBinding("text", new LocalizedString(ProjectConstants.StringTableStatistics, titleEntry));
+
+                InfoHover info = new() { name = $"{columnName}HeaderInfo" };
+                info.AddToClassList("column-header-info");
+                info.Table = ProjectConstants.StringTableStatistics;
+                info.TableEntry = explanationEntry;
+                info.HierarchyDepth = 10;
+
+                headerContent.Add(label);
+                headerContent.Add(info);
+                return headerContent;
+            };
+            col.bindHeader   = _ => { };
+            col.unbindHeader = _ => { };
+        }
+
         // ─────────────────────────────────────────────────────────────────────────
         // Localized column titles
         // ─────────────────────────────────────────────────────────────────────────
@@ -296,7 +370,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             if (statsHandle.IsDone)
                 ApplyStatsTitles(statsHandle.Result);
             else
-            {
                 statsHandle.Completed += op =>
                 {
                     if (op.Status == AsyncOperationStatus.Succeeded)
@@ -304,7 +377,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                     else
                         Debug.LogError("[StatisticsOverview] Failed to load Statistics table for column titles.");
                 };
-            }
         }
         
         private void ApplyStatsTitles(StringTable table)
@@ -312,9 +384,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetColumnTitle("date",           table, "Overview.Date.Label");
             SetColumnTitle("time",           table, "Overview.Time.Label");
             SetColumnTitle("depth",          table, "Overview.MaxDepth.Label");
-            SetColumnTitle("referenceRange", table, "Overview.ReferenceRange.Label");
             SetColumnTitle("patient",        table, "Overview.Name.Label");
             SetColumnTitle("success",        table, "Overview.Success.Label");
+            // "lletz" and "referenceRange" titles are owned by their custom makeHeader
+            // headers (localized via a binding); see SetupColumnHeaderWithInfo.
         }
 
         
@@ -423,9 +496,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetupLocalizedColumnTitles();
         }
 
-        private void OnListViewClicked(ClickEvent evt)
+        private void OnSelectionChanged(IEnumerable<object> selected)
         {
-            Surgery surgery = listView.selectedItem as Surgery;
+            Surgery surgery = selected.OfType<Surgery>().FirstOrDefault();
             if (surgery == null) return;
 
             // Fire first, then clear – so the subscriber receives the event
@@ -508,9 +581,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             List<string> choices = new() { allPatientsLabel };
             foreach (IPatientData p in patientRepository.GetAll())
-            {
                 choices.Add(p.Name);
-            }
 
             patientSelector.choices = choices;
             // Value is synced via UpdateUIFromState

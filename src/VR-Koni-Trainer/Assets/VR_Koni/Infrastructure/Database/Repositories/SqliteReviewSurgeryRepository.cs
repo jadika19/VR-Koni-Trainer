@@ -25,7 +25,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbConnection con = provider.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
-            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery WHERE id = @id;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con, hasPatientId)} FROM surgery WHERE id = @id;";
             AddParam(cmd, "@id", id);
             using IDataReader reader = cmd.ExecuteReader();
             return reader.Read() ? MapSurgery(reader) : null;
@@ -36,7 +36,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbConnection con = provider.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
-            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery WHERE username != 'admin' ORDER BY username;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con, hasPatientId)} FROM surgery WHERE username != 'admin' ORDER BY username;";
             using IDataReader reader = cmd.ExecuteReader();
             List<Surgery> list = new List<Surgery>();
             while (reader.Read())
@@ -52,7 +52,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbConnection con = provider.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
-            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery WHERE username = @u ORDER BY Timestamp ASC;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con, hasPatientId)} FROM surgery WHERE username = @u ORDER BY Timestamp ASC;";
             AddParam(cmd, "@u", username);
             using IDataReader reader = cmd.ExecuteReader();
             List<Surgery> list = new List<Surgery>();
@@ -125,7 +125,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             }
 
             string whereClause = filters.Count > 0 ? " WHERE " + string.Join(" AND ", filters) : "";
-            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(hasPatientId)} FROM surgery {whereClause} ORDER BY Timestamp ASC;";
+            cmd.CommandText = $"SELECT {GetCompatibleSelectColumns(con, hasPatientId)} FROM surgery {whereClause} ORDER BY Timestamp ASC;";
 
             using IDataReader reader = cmd.ExecuteReader();
             List<Surgery> list = new List<Surgery>();
@@ -137,17 +137,29 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         }
         
         
-        private string GetCompatibleSelectColumns(bool hasPatientId)
+        private string GetCompatibleSelectColumns(IDbConnection con, bool hasPatientId)
         {
+            string slingIdColumn = HasColumn(con, "surgery", "sling_id")
+                ? "sling_id"
+                : "1 AS sling_id";
+            string referenceDepthMinColumn = HasColumn(con, "surgery", "reference_depth_min")
+                ? "reference_depth_min"
+                : "0 AS reference_depth_min";
+            string referenceDepthMaxColumn = HasColumn(con, "surgery", "reference_depth_max")
+                ? "reference_depth_max"
+                : "0 AS reference_depth_max";
+
             if (hasPatientId)
             {
                 return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-                       "volume, data, failure_reason, koni_transform, patient_id,sling_id";
+                       $"volume, data, failure_reason, koni_transform, patient_id, {slingIdColumn}, " +
+                       $"{referenceDepthMinColumn}, {referenceDepthMaxColumn}";
             }
             else
             {
                 return "id, username, Timestamp, max_depth, lletz, contact_time, sling_on_time, " +
-                       "volume, data, failure_reason, koni_transform, finding_id,sling_id";
+                       $"volume, data, failure_reason, koni_transform, finding_id, {slingIdColumn}, " +
+                       $"{referenceDepthMinColumn}, {referenceDepthMaxColumn}";
             }
         }
         
@@ -171,10 +183,13 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             Quaternion koniRot   = Surgery.ParseQuaternion(parts[1]);
             int      patientId   = r.GetInt16(11);
             int      slingId=r.IsDBNull(12)?1:r.GetInt32(12);
+            int      referenceDepthMin = r.IsDBNull(13) ? 0 : r.GetInt32(13);
+            int      referenceDepthMax = r.IsDBNull(14) ? 0 : r.GetInt32(14);
 
             return new Surgery(id, username, timestamp, maxDepth, lletz,
                                contactTime, slingTime, volume, frames, criteria,
-                               koniPos, koniRot, patientId,slingId);
+                               koniPos, koniRot, patientId, slingId,
+                               referenceDepthMin, referenceDepthMax);
         }
     }
 }

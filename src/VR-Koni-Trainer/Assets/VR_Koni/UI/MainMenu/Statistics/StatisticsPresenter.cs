@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.Localization.Settings;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
@@ -15,21 +18,28 @@ namespace VR_Koni.UI.MainMenu.Statistics
         private readonly IReviewSurgeryRepository surgeryRepository;
         private readonly IReviewDataSourceService reviewDataSource;
         private readonly IPlatformService platformService;
+        private readonly IPatientRepository patientRepository;
         private readonly StatisticsFilterState filterState;
-        
+
         private UserScope lastUserScope;
+
+        // Incremented on every refresh. An async load whose generation no longer matches
+        // is stale (a newer refresh started, or the view was unbound) and discards its result.
+        private int loadGeneration;
 
         public StatisticsPresenter(
             ISessionService sessionService,
             IReviewSurgeryRepository surgeryRepository,
             IReviewDataSourceService reviewDataSource,
-            IPlatformService platformService)
+            IPlatformService platformService,
+            IPatientRepository patientRepository)
         {
             this.sessionService = sessionService;
             this.surgeryRepository = surgeryRepository;
             this.reviewDataSource = reviewDataSource;
             this.platformService = platformService;
-            this.filterState = new StatisticsFilterState();
+            this.patientRepository = patientRepository;
+            filterState = new StatisticsFilterState();
         }
 
         protected override void OnBind()
@@ -43,7 +53,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
 
             ApplyPermissions();
             ReloadFilterOptions();
-            RefreshData();
+            _ = RefreshDataAsync();
         }
 
         protected override void OnUnbind()
@@ -51,11 +61,12 @@ namespace VR_Koni.UI.MainMenu.Statistics
             reviewDataSource.OnCurrentReviewSourceChanged -= OnReviewSourceChanged;
             filterState.OnChanged -= HandleFilterChanged;
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            loadGeneration++; // invalidate any in-flight load
         }
 
-        private void OnLocaleChanged(UnityEngine.Localization.Locale _)
+        private void OnLocaleChanged(UnityEngine.Localization.Locale locale)
         {
-            RefreshData();
+            _ = RefreshDataAsync();
         }
 
         private void HandleFilterChanged()
@@ -66,7 +77,7 @@ namespace VR_Koni.UI.MainMenu.Statistics
                 View.ClearSelection();
                 View.SelectOverview();
             }
-            RefreshData();
+            _ = RefreshDataAsync();
         }
 
         private void ApplyPermissions()
@@ -75,13 +86,9 @@ namespace VR_Koni.UI.MainMenu.Statistics
             filterState.CanSelectUserScope = isAdmin;
             View.SetReviewSourceVisible(platformService.CanSelectReviewSources);
             if (isAdmin)
-            {
                 filterState.SetUserScope(UserScope.AllUsers());
-            }
             else
-            {
                 filterState.SetUserScope(UserScope.Self());
-            }
         }
 
         private void ReloadFilterOptions()
@@ -93,46 +100,83 @@ namespace VR_Koni.UI.MainMenu.Statistics
             }
         }
 
-        public void RefreshData()
+        public async Task RefreshDataAsync()
         {
             if (View == null) return;
 
+            int generation = ++loadGeneration;
+
             string currentUsername = sessionService.CurrentUser?.Username;
-            StatisticsQuery query = filterState.ToQuery(currentUsername);
-            List<Surgery> surgeries = surgeryRepository.GetSurgeries(query).ToList();
-
-            // Check if the source is fundamentally empty for this user/admin
-            bool isSourceEmpty = false;
-            if (sessionService.CurrentUser?.IsAdmin() == true)
-            {
-                // Admin sees an empty source if there are no distinct usernames at all
-                isSourceEmpty = surgeryRepository.GetDistinctUsernames().Count == 0;
-            }
-            else if (currentUsername != null)
-            {
-                // Participant sees an empty source if they personally have no surgeries
-                isSourceEmpty = surgeryRepository.GetByUsername(currentUsername).Count == 0;
-            }
-
-            View.LoadData(surgeries, isSourceEmpty);
-
-            View.SetReviewSourceInfo(reviewDataSource.CurrentReviewSource, reviewDataSource.IsCurrentReviewSourceReadOnly);
-            
             bool isAdmin = sessionService.CurrentUser?.IsAdmin() ?? false;
-            View.SetSelectedUserVisible(isAdmin);
-            if (isAdmin)
+            StatisticsQuery query = filterState.ToQuery(currentUsername);
+
+            View.SetLoading(true);
+            try
             {
-                string userInfo;
-                if (filterState.UserScope.Type == UserScopeType.AllUsers)
+                // Heavy DB reads + per-surgery frame parsing run off the main thread.
+                // Each repository call opens/closes its own connection, so nothing is shared across threads.
+                (List<Surgery> surgeries, bool isSourceEmpty) = await Task.Run(() =>
                 {
-                    UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-                    userInfo = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
+                    List<Surgery> loaded = surgeryRepository.GetSurgeries(query).ToList();
+
+                    bool empty;
+                    if (isAdmin)
+                        empty = surgeryRepository.GetDistinctUsernames().Count == 0;
+                    else if (currentUsername != null)
+                        empty = surgeryRepository.GetByUsername(currentUsername).Count == 0;
+                    else
+                        empty = false;
+
+                    return (loaded, empty);
+                });
+
+                // Discard stale results: a newer refresh started, or the view was unbound.
+                if (View == null || generation != loadGeneration) return;
+
+                View.LoadData(surgeries, isSourceEmpty);
+                View.SetReviewSourceInfo(reviewDataSource.CurrentReviewSource, reviewDataSource.IsCurrentReviewSourceReadOnly);
+
+                bool showAdminUser = isAdmin;
+                View.SetSelectedUserVisible(showAdminUser);
+                if (showAdminUser)
+                {
+                    string userInfo;
+                    if (filterState.UserScope.Type == UserScopeType.AllUsers)
+                    {
+                        UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                        userInfo = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
+                    }
+                    else
+                        userInfo = filterState.UserScope.Username ?? filterState.UserScope.ToString();
+                    View.SetSelectedUserInfo(userInfo);
+                }
+
+                string patientInfo;
+                UnityEngine.Localization.Tables.StringTable statsTable = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                string format = statsTable?.GetEntry("Statistics.Patient.Format")?.GetLocalizedString() ?? "Patient: {0}";
+
+                if (filterState.Patient.Type == PatientFilterType.AllPatients)
+                {
+                    string allPatientsLabel = statsTable?.GetEntry("Overview.Filter.AllPatients")?.GetLocalizedString() ?? "All";
+                    patientInfo = string.Format(format, allPatientsLabel);
                 }
                 else
                 {
-                    userInfo = filterState.UserScope.Username ?? filterState.UserScope.ToString();
+                    IPatientData patient = patientRepository?.GetById(filterState.Patient.PatientId);
+                    patientInfo = string.Format(format, patient?.Name ?? "Unknown");
                 }
-                View.SetSelectedUserInfo(userInfo);
+                View.SetSelectedPatientInfo(patientInfo);
+                View.SetSelectedPatientVisible(true);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+            finally
+            {
+                // Only the most recent, still-bound load hides the spinner; a newer run owns it otherwise.
+                if (View != null && generation == loadGeneration)
+                    View.SetLoading(false);
             }
         }
 
@@ -141,13 +185,10 @@ namespace VR_Koni.UI.MainMenu.Statistics
             ReloadFilterOptions();
 
             // Reset user scope if selected user is gone
-            if (filterState.UserScope.Type == UserScopeType.SingleUser &&
-                !filterState.UserOptions.Contains(filterState.UserScope.Username))
-            {
+            if (filterState.UserScope.Type == UserScopeType.SingleUser && !filterState.UserOptions.Contains(filterState.UserScope.Username))
                 filterState.SetUserScope(UserScope.AllUsers());
-            }
 
-            RefreshData();
+            _ = RefreshDataAsync();
         }
     }
 }

@@ -41,6 +41,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label patientDiagnosis;
         private Label patientChildWish;
         private VisualElement patientDiagnosisText;
+        private readonly LocalizedString yesLabel = L("Admin.PatientSelection.Yes.Value", ProjectConstants.StringTableMainMenu);
+        private readonly LocalizedString noLabel  = L("Admin.PatientSelection.No.Value",  ProjectConstants.StringTableMainMenu);
         private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
         private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
 
@@ -50,7 +52,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
 
         private Surgery surgery;
         private IPatientRepository patientRepository;
-        private IReviewPatientSettingsRepository reviewPatientSettings;
         private IReviewAssetPathResolver assetPathResolver;
 
         public VisualElement RootElement { get; private set; }
@@ -64,7 +65,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver assetPathResolver)
         {
-            this.reviewPatientSettings = reviewPatientSettings;
             this.assetPathResolver = assetPathResolver;
         }
 
@@ -124,16 +124,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 cutoutViewer.DisableButton();
             }
             
-            IPatientData patientData = patientRepository.GetById(surgery.PatientId);
-            PatientSettings reviewSettings = reviewPatientSettings.GetForPatient(surgery.PatientId);
-            Vector2Int idealRange = patientData.IdealCuttingDepth;
-            Vector2Int refRange = new Vector2Int(
-                                                 reviewSettings.IdealCutDepthMin != 0 ? reviewSettings.IdealCutDepthMin : idealRange.x,
-                                                 reviewSettings.IdealCutDepthMax != 0 ? reviewSettings.IdealCutDepthMax : idealRange.y);
-            
             detailsDetailsLletzValueLabel.text = failureReason != "" ? "-" : surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
-            detailsDetailsReferenceRangeValueLabel.text = "(" + refRange.x + " - " + refRange.y + ")";
+            detailsDetailsReferenceRangeValueLabel.text = FormatReferenceRange(surgery);
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMm.ToString("F2") + " mm³";
             
@@ -176,6 +169,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 surgery.KoniScale
             );
         }
+
+        private static string FormatReferenceRange(Surgery surgery)
+        {
+            if (surgery == null || surgery.ReferenceDepthMin == 0 || surgery.ReferenceDepthMax == 0)
+            {
+                return "-";
+            }
+
+            return "(" + surgery.ReferenceDepthMin + " - " + surgery.ReferenceDepthMax + ")";
+        }
+
         private void PopulateFailureReasonList(IReadOnlyList<LoseCriteria> criteria)
         {
             failureReasonListContainer.Clear();
@@ -194,7 +198,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             IPatientData patientsData = this.patientRepository.GetById(patientId);
             patientName.text      = patientsData.Name;
             patientAge.text       = patientsData.Age.ToString();
-            patientChildWish.text = patientsData.ChildWish ? "✓" : "x";
+            patientChildWish.text = patientsData.ChildWish ? yesLabel.GetLocalizedString() : noLabel.GetLocalizedString();
             patientDiagnosis.text = $"CIN {patientsData.CancerDiagnosis}";
             
             patientDiagnosisText.Clear();

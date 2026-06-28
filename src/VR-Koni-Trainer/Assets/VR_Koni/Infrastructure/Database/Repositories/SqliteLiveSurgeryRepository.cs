@@ -30,7 +30,9 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbConnection con = db.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
-            cmd.CommandText = GetCompatibleInsertSql(hasPatientId);
+            bool hasReferenceDepth = HasColumn(con, "surgery", "reference_depth_min")
+                                     && HasColumn(con, "surgery", "reference_depth_max");
+            cmd.CommandText = GetCompatibleInsertSql(hasPatientId, hasReferenceDepth);
             BindSurgeryParams(cmd, surgery);
             cmd.ExecuteNonQuery();
 
@@ -46,7 +48,9 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             using IDbConnection con = db.OpenConnection();
             using IDbCommand cmd = con.CreateCommand();
             bool hasPatientId = HasColumn(con, "surgery", "patient_id");
-            cmd.CommandText = GetCompatibleUpdateSql(hasPatientId);
+            bool hasReferenceDepth = HasColumn(con, "surgery", "reference_depth_min")
+                                     && HasColumn(con, "surgery", "reference_depth_max");
+            cmd.CommandText = GetCompatibleUpdateSql(hasPatientId, hasReferenceDepth);
             BindSurgeryParams(cmd, surgery);
             AddParam(cmd, "@id", surgery.Id);
             cmd.ExecuteNonQuery();
@@ -65,22 +69,29 @@ namespace VR_Koni.Infrastructure.Database.Repositories
         // --- mapping ---
         
 
-        private string GetCompatibleInsertSql(bool hasPatientId)
+        private string GetCompatibleInsertSql(bool hasPatientId, bool hasReferenceDepth)
         {
             string col = hasPatientId ? "patient_id" : "finding_id";
+            string referenceColumns = hasReferenceDepth ? ", reference_depth_min, reference_depth_max" : "";
+            string referenceValues = hasReferenceDepth ? ", @reference_depth_min, @reference_depth_max" : "";
             return $@"
                 INSERT INTO surgery (
                     username, Timestamp, max_depth, lletz, contact_time, sling_on_time,
-                    volume, data, failure_reason, {col}, koni_transform, sling_id
+                    volume, data, failure_reason, {col}, koni_transform, sling_id{referenceColumns}
                 ) VALUES (
                     @username, @Timestamp, @max_depth, @lletz, @contact_time,
-                    @sling_on_time, @volume, @data, @failure_reason, @patient_id_param, @koni_transform, @sling_id
+                    @sling_on_time, @volume, @data, @failure_reason, @patient_id_param, @koni_transform, @sling_id{referenceValues}
                 );";
         }
 
-        private string GetCompatibleUpdateSql(bool hasPatientId)
+        private string GetCompatibleUpdateSql(bool hasPatientId, bool hasReferenceDepth)
         {
             string col = hasPatientId ? "patient_id" : "finding_id";
+            string referenceSet = hasReferenceDepth
+                ? @",
+                    reference_depth_min = @reference_depth_min,
+                    reference_depth_max = @reference_depth_max"
+                : "";
             return $@"
                 UPDATE surgery SET
                     username       = @username,
@@ -94,7 +105,7 @@ namespace VR_Koni.Infrastructure.Database.Repositories
                     failure_reason = @failure_reason,
                     {col}          = @patient_id_param,
                     koni_transform = @koni_transform,
-                    sling_id       = @sling_id
+                    sling_id       = @sling_id{referenceSet}
                 WHERE id = @id;";
         }
 
@@ -130,6 +141,8 @@ namespace VR_Koni.Infrastructure.Database.Repositories
             AddParam(cmd, "@patient_id_param", surgery.PatientId);
             AddParam(cmd, "@koni_transform", koni);
             AddParam(cmd,"@sling_id",surgery.SlingId);
+            AddParam(cmd, "@reference_depth_min", surgery.ReferenceDepthMin);
+            AddParam(cmd, "@reference_depth_max", surgery.ReferenceDepthMax);
         }
     }
 }

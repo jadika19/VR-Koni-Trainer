@@ -35,9 +35,15 @@ namespace VR_Koni.OperationRoom
         private LayerMask hitLayers;
         private LayerMask cylinderMask;
         private LayerMask speculumMask;
+        private LayerMask directContactIgnoredLayers;
 
         private void AddLoseCriteriaIfEnabled(LoseCriteria criteria)
         {
+            ResolveGameManagerFallback();
+
+            if (gameManager == null)
+                return;
+
             if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
             {
                 gameManager.AddLoseCriteria(criteria);
@@ -100,6 +106,7 @@ namespace VR_Koni.OperationRoom
 
         private void Awake()
         {
+            ResolveGameManagerFallback();
             SetLayerMasks();
         }
 
@@ -150,9 +157,55 @@ namespace VR_Koni.OperationRoom
             isFailureCheckActive = newState == GameManager.GameState.OperationOngoing;
         }
 
+        private void OnTriggerStay(Collider otherCollider)
+        {
+            RegisterToolCollision(otherCollider);
+        }
+
+        public void RegisterToolCollision(Collider otherCollider)
+        {
+            if (!isFailureCheckActive || otherCollider == null)
+                return;
+
+            if (otherCollider.transform == transform || otherCollider.transform.IsChildOf(transform))
+                return;
+
+            ResolveGameManagerFallback();
+            if (gameManager == null)
+                return;
+
+            bool isCylinder = IsInLayerHierarchy(otherCollider, cylinderMask) || IsNamedInHierarchy(otherCollider, "Cylinder");
+            bool isSpeculum = IsInLayerHierarchy(otherCollider, speculumMask) ||
+                              IsNamedInHierarchy(otherCollider, "Speculum") ||
+                              IsNamedInHierarchy(otherCollider, "Spekulum");
+
+            if (isSpeculum)
+            {
+                if (sdfSling == null || sdfSling.IsRecording)
+                    AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
+                return;
+            }
+
+            if (isCylinder)
+            {
+                if (sdfSling == null || sdfSling.IsRecording)
+                    AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
+                return;
+            }
+
+            if (otherCollider.isTrigger)
+                return;
+
+            if (IsInLayerHierarchy(otherCollider, directContactIgnoredLayers))
+                return;
+
+            AddLoseCriteriaIfEnabled(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
+        }
         private void FixedUpdate()
         {
             if (!isFailureCheckActive) return;
+            if (!HasRequiredReferences()) return;
+
             HandleContactTimer();
             CheckWireCollisions();
             CheckPlasticCollisions();
@@ -191,6 +244,9 @@ namespace VR_Koni.OperationRoom
 
         public void CheckOnDrop()
         {
+            if (sdfSling == null)
+                return;
+
             if (sdfSling.IsInside)
             {
                 sdfSling.StopRecording();
@@ -207,6 +263,9 @@ namespace VR_Koni.OperationRoom
 
         private void CheckRecordingStateChanged(bool isRecording)
         {
+            if (sdfSling == null)
+                return;
+
             float depth = sdfSling.CurrentDepth * -1000f;
             if (isRecording)
             {
@@ -264,6 +323,7 @@ namespace VR_Koni.OperationRoom
             LayerMask tableMask = LayerMask.GetMask("Table");
             LayerMask UIMask = LayerMask.GetMask("UI");
             hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | UIMask;
+            directContactIgnoredLayers = tableMask | slingMask | UIMask;
         }
 
         /// <summary>
@@ -273,6 +333,9 @@ namespace VR_Koni.OperationRoom
         {
             foreach (Transform wirePoint in wirePointTransforms)
             {
+                if (wirePoint == null)
+                    continue;
+
                 // The `~hitLayers` in the raycast inverts the mask: everything except allowed layers is counted for collisions.
 
                 if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hit,
@@ -284,17 +347,15 @@ namespace VR_Koni.OperationRoom
                 }
 
                 // Check if the wire point collides with the cylinder layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
                 {
-                    if (hitCylinder.collider.isTrigger) continue;
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
                     return;
                 }
                 
                 // Check if the wire point collides with the speculum layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
                 {
-                    if (hitSpeculum.collider.isTrigger) continue;
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
                     return;
                 }
@@ -307,6 +368,7 @@ namespace VR_Koni.OperationRoom
         private void CheckPlasticCollisions()
         {
             foreach (Transform _ in plasticPointTransforms.Where(plasticPoint =>
+                                                                     plasticPoint != null &&
                                                                      sdfSling.SampleKoni(plasticPoint.position) < 0.0f))
             {
                 AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_HANDLE_CONTACT_WITH_DONUT);
@@ -316,6 +378,49 @@ namespace VR_Koni.OperationRoom
         public static LocalizedString GetLocalizedString(LoseCriteria fc)
         {
             return loseCriteriaDict[fc];
+        }
+        private bool HasRequiredReferences()
+        {
+            return sdfSling != null &&
+                   rayCastOriginTransform != null &&
+                   wirePointTransforms != null &&
+                   wirePointTransforms.Count > 0 &&
+                   wirePointTransforms.All(point => point != null) &&
+                   plasticPointTransforms != null &&
+                   plasticPointTransforms.Count > 0 &&
+                   plasticPointTransforms.All(point => point != null);
+        }
+
+
+        private static bool IsInLayerHierarchy(Collider collider, LayerMask layerMask)
+        {
+            for (Transform current = collider.transform; current != null; current = current.parent)
+            {
+                int currentLayerMask = 1 << current.gameObject.layer;
+                if ((currentLayerMask & layerMask.value) != 0)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool IsNamedInHierarchy(Collider collider, string namePart)
+        {
+            for (Transform current = collider.transform; current != null; current = current.parent)
+            {
+                if (current.name.IndexOf(namePart, System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+
+            return false;
+        }
+        private void ResolveGameManagerFallback()
+        {
+            if (gameManager != null)
+                return;
+
+            gameManager = FindFirstObjectByType<GameManager>();
+            TrySubscribe();
         }
     }
 }
