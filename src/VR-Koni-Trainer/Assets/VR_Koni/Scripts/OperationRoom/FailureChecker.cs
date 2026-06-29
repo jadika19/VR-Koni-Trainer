@@ -198,6 +198,11 @@ namespace VR_Koni.OperationRoom
 
             if (IsInLayerHierarchy(otherCollider, directContactIgnoredLayers))
                 return;
+            
+            bool isSnare = IsNamedInHierarchy(otherCollider, "Snare") || IsNamedInHierarchy(otherCollider, "Schlinge");
+            
+            if (isSnare)
+                return;
 
             AddLoseCriteriaIfEnabled(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
         }
