@@ -208,8 +208,20 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.SpatialKeyboard
                 return;
 
             int count = 0;
-            m_UIDocument.rootVisualElement.Query<TextField>().ForEach(_ => count++);
-            if (count != m_TextFields.Count)
+            bool allTracked = true;
+            m_UIDocument.rootVisualElement.Query<TextField>().ForEach(textField =>
+            {
+                count++;
+                if (!m_TextFields.Contains(textField))
+                    allTracked = false;
+            });
+
+            // Rebind not only when the field count changes, but also when the set of
+            // fields was swapped while keeping the same count (e.g. a container is
+            // Clear()-ed and immediately re-populated with a new TextField instance,
+            // as the Nextcloud provider UI does). A pure count comparison misses that
+            // swap and leaves the live field without keyboard callbacks.
+            if (count != m_TextFields.Count || !allTracked)
                 RebindTextFields();
         }
 
