@@ -98,17 +98,22 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         public void LoadSurgeries(List<Surgery> surgeries)
         {
+            displayedList.Clear();
+            if (surgeries != null)
+            {
+                displayedList.AddRange(surgeries);
+            }
+
             listView.ClearSelection();
             listView.selectedIndex = -1;
+            
+            RefreshView();
         }
         
         public void ClearListViewSelection()
         {
             listView.ClearSelection();
             listView.selectedIndex = -1;
-            displayedList.Clear();
-            listView.itemsSource = displayedList;
-            listView.Rebuild();
         }
 
         public void SubscribeToEvents()
