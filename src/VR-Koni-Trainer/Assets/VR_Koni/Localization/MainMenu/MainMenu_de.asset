@@ -519,12 +519,61 @@ MonoBehaviour:
     m_Localized: Patientinnenakte
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078788
+    m_Localized: "\u25B6 Operation starten"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6570453225078786
     m_Localized: Patientinneninformation
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078787
     m_Localized: "Details zur aktuellen Patientin f\xFCr die bevorstehende Operation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000201
+    m_Localized: Koni-Trainer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000202
+    m_Localized: Willkommen beim Koni-Trainer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000203
+    m_Localized: "Diese VR-Simulation einer Konisation trainiert das kontrollierte
+      F\xFChren der Schlinge unter Vergr\xF6\xDFerung \u2013 den eigentlichen
+      Schneidevorgang der LLETZ (Large Loop Excision of the Transformation Zone).
+      So entwickelst du ein Gef\xFChl f\xFCr die widerstandsarme genaue Bewegung
+      und die reduzierte Tiefenwahrnehmung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000204
+    m_Localized: "Schaffst du einen sauberen Konus, der das auff\xE4llige Gewebe
+      vollst\xE4ndig entfernt \u2013 bei LLETZ-Score 0?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000205
+    m_Localized: Neu in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000206
+    m_Localized: "Wenn du VR noch nicht kennst, w\xE4hle zuerst die <b>Tutorials</b>
+      im Men\xFC links. So gew\xF6hnst du dich an die Umgebung und die Bedienung
+      deiner VR-Brille."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000208
+    m_Localized: Routiniert in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000209
+    m_Localized: "Dann \xF6ffne in der unteren Aktionsleiste zuerst die <b>Patientinnenakte</b>
+      und starte anschlie\xDFend \xFCber <b>\u25B6\u00A0Operation\u00A0starten</b>
+      die Simulation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000212
+    m_Localized: "Viel Spa\xDF beim Training!"
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136

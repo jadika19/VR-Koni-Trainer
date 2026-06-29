@@ -516,12 +516,55 @@ MonoBehaviour:
     m_Localized: Clinical Scenario
     m_Metadata:
       m_Items: []
+  - m_Id: 6570453225078788
+    m_Localized: "\u25B6 Start Operation"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6570453225078786
     m_Localized: Patient Information
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078787
     m_Localized: Details about the current patient for the upcoming operation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000201
+    m_Localized: Koni-Trainer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000202
+    m_Localized: Welcome to Koni-Trainer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000203
+    m_Localized: "This VR simulation of a conization trains the controlled guidance
+      of the loop under magnification - the actual cutting step of LLETZ (Large
+      Loop Excision of the Transformation Zone). This helps you develop a feel for
+      the low-resistance precise movement and the reduced depth perception."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000204
+    m_Localized: Can you create a clean cone that completely removes the abnormal tissue - with an LLETZ score of 0?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000205
+    m_Localized: New to VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000206
+    m_Localized: If you are new to VR, start with <b>Tutorials</b> in the menu on the left. This will help you get used to the environment and the controls of your VR headset.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000208
+    m_Localized: Experienced in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000209
+    m_Localized: Then first open <b>Patient Information</b> in the bottom action bar and then start the simulation via <b>\u25B6 Start Operation</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000212
+    m_Localized: Have fun training!
     m_Metadata:
       m_Items: []
   - m_Id: 14272813729243136
