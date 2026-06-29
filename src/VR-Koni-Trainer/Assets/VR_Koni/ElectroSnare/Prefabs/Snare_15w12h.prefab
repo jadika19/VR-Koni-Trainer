@@ -1266,7 +1266,6 @@ MonoBehaviour:
   _frameCount: 0
   _isInside: 0
   _smokeParticleSystem: {fileID: 0}
-  slingId: 1
 --- !u!1 &6325822462649845188
 GameObject:
   m_ObjectHideFlags: 0

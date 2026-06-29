@@ -745,7 +745,6 @@ MonoBehaviour:
   _frameCount: 0
   _isInside: 0
   _smokeParticleSystem: {fileID: 0}
-  slingId: 1
 --- !u!1 &4616324269964642242
 GameObject:
   m_ObjectHideFlags: 0
@@ -1320,10 +1319,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HapticFeedback
   collisionHapticDuration: 0.1
   collisionHapticAmplitude: 0.5
-  sdfSling: {fileID: 0}
-  plasticPointTransforms: []
-  ttsAttentionSoundDe: {fileID: 0}
-  ttsAttentionSoundEn: {fileID: 0}
 --- !u!1 &5224858378599610277
 GameObject:
   m_ObjectHideFlags: 0
