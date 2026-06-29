@@ -1,10 +1,7 @@
 using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using UnityEngine.XR.Management;
 using VContainer.Unity;
 using VR_Koni.Core;
@@ -163,8 +160,6 @@ namespace VR_Koni.Services
         {
             try
             {
-                yield return PrepareXrForConsultationRoom();
-
                 yield return UnloadActiveScenes();
 
                 using (LifetimeScope.EnqueueParent(rootScope))
@@ -193,87 +188,6 @@ namespace VR_Koni.Services
                 yield return SceneHelper.UnloadScene(activeMainScene);
                 activeMainScene = null;
             }
-        }
-
-        private static IEnumerator PrepareXrForConsultationRoom()
-        {
-            var xr = XRGeneralSettings.Instance?.Manager;
-            if (xr == null || !xr.isInitializationComplete)
-                yield break;
-
-            if (ShouldKeepXrRunningInConsultationRoom())
-                yield break;
-
-            ShowPcHeadsetFallbackFrame();
-            yield return new WaitForEndOfFrame();
-
-            xr.StopSubsystems();
-            xr.DeinitializeLoader();
-        }
-
-        private static bool ShouldKeepXrRunningInConsultationRoom()
-        {
-            return RuntimeDisplayMode.UseWorldSpaceConsultationRoom;
-        }
-
-        private static void ShowPcHeadsetFallbackFrame()
-        {
-            Camera camera = Camera.main ?? UnityEngine.Object.FindObjectOfType<Camera>();
-            if (camera == null)
-            {
-                Debug.LogWarning("[ApplicationNavigationService] Cannot show PC headset fallback: no camera found.");
-                return;
-            }
-
-            GameObject existing = GameObject.Find("PCHeadsetFallbackFrame");
-            if (existing != null)
-                UnityEngine.Object.Destroy(existing);
-
-            GameObject root = new("PCHeadsetFallbackFrame");
-            root.transform.position = camera.transform.position + camera.transform.forward * 2.0f;
-            root.transform.rotation = Quaternion.LookRotation(camera.transform.position - root.transform.position, camera.transform.up);
-            int uiLayer = LayerMask.NameToLayer("UI");
-            root.layer = uiLayer >= 0 ? uiLayer : 0;
-
-            Canvas canvas = root.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.WorldSpace;
-            canvas.worldCamera = camera;
-            canvas.sortingOrder = 1000;
-
-            CanvasScaler scaler = root.AddComponent<CanvasScaler>();
-            scaler.dynamicPixelsPerUnit = 10;
-
-            RectTransform canvasRect = root.GetComponent<RectTransform>();
-            canvasRect.sizeDelta = new Vector2(1600, 900);
-            canvasRect.localScale = Vector3.one * 0.0015f;
-
-            GameObject background = new("Background");
-            background.layer = root.layer;
-            background.transform.SetParent(root.transform, false);
-            RectTransform backgroundRect = background.AddComponent<RectTransform>();
-            backgroundRect.anchorMin = Vector2.zero;
-            backgroundRect.anchorMax = Vector2.one;
-            backgroundRect.offsetMin = Vector2.zero;
-            backgroundRect.offsetMax = Vector2.zero;
-
-            Image image = background.AddComponent<Image>();
-            image.color = new Color(0.02f, 0.03f, 0.04f, 1.0f);
-
-            GameObject textObject = new("Message");
-            textObject.layer = root.layer;
-            textObject.transform.SetParent(root.transform, false);
-            RectTransform textRect = textObject.AddComponent<RectTransform>();
-            textRect.anchorMin = Vector2.zero;
-            textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(80, 80);
-            textRect.offsetMax = new Vector2(-80, -80);
-
-            TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>();
-            text.text = new LocalizedString(ProjectConstants.StringTableMainMenu, "Navigation.PcFallback.Message").GetLocalizedString();
-            text.color = Color.white;
-            text.fontSize = 64;
-            text.alignment = TextAlignmentOptions.Center;
-            text.enableWordWrapping = true;
         }
 
         private IEnumerator NavigateToOperationRoutine(NavigationContext context)
@@ -306,7 +220,7 @@ namespace VR_Koni.Services
             }
         }
 
-        private static IEnumerator EnsureXrLoaderInitialized()
+        private IEnumerator EnsureXrLoaderInitialized()
         {
             var xr = XRGeneralSettings.Instance?.Manager;
             if (xr == null)
@@ -317,11 +231,12 @@ namespace VR_Koni.Services
 
             if (!xr.isInitializationComplete || xr.activeLoader == null)
             {
+                Debug.Log("[ApplicationNavigationService] XR loader not initialized; initializing now.");
                 yield return xr.InitializeLoader();
             }
             else
             {
-                Debug.LogWarning("[ApplicationNavigationService] XR loader already initialized; skipping InitializeLoader.");
+                Debug.Log("[ApplicationNavigationService] XR loader already initialized, reusing for StartSubsystems.");
             }
         }
 
