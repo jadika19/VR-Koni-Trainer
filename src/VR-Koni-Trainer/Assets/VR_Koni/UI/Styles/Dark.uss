@@ -60,7 +60,7 @@
     --color-toggle-active-bg: var(--blue-300-rgb);          
 
     /* chart */
-    --color-chart-primary: var(--neutral-900-rgb);         
+    --color-chart-primary: var(--neutral-0-rgb);         
     --color-chart-border: var(--neutral-200-rgb);           
     --color-chart-canvas-bg: var(--neutral-200-rgb);        
     --color-chart-title: var(--neutral-0-rgb);             
