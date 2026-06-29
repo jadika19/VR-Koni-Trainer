@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using UnityEngine;
@@ -18,6 +19,7 @@ using VR_Koni.UI.Base;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Scripts
 {
+    [SuppressMessage("ReSharper", "RemoveRedundantBraces")]
     public class MainMenuStatisticsOverviewSubView : IMainMenuView
     {
         // ─── IMainMenuView ────────────────────────────────────────────────────────
@@ -101,10 +103,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             {
                 displayedList.AddRange(surgeries);
             }
-            
+
             listView.ClearSelection();
             listView.selectedIndex = -1;
-
+            
             RefreshView();
         }
         
@@ -112,9 +114,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         {
             listView.ClearSelection();
             listView.selectedIndex = -1;
-            displayedList.Clear();
-            listView.itemsSource = displayedList;
-            listView.Rebuild();
         }
 
         public void SubscribeToEvents()
@@ -125,7 +124,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             surgerySelector.RegisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.RegisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged += OnColumnSortingChanged;
-            listView.selectionChanged     += OnSelectionChanged;
+            listView.RegisterCallback<ClickEvent>(OnListViewClicked);
 
             if (FilterState != null)
             {
@@ -142,7 +141,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             surgerySelector.UnregisterValueChangedCallback(OnSurgeryFilterChanged);
             patientSelector.UnregisterValueChangedCallback(OnPatientFilterChanged);
             listView.columnSortingChanged -= OnColumnSortingChanged;
-            listView.selectionChanged     -= OnSelectionChanged;
+            listView.UnregisterCallback<ClickEvent>(OnListViewClicked);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
 
             if (FilterState != null)
@@ -166,7 +165,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 }
 
                 // Sync Surgery Selector
-                UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
                 string key = FilterState.Outcome switch
                 {
                     OutcomeFilter.Failed => "Overview.Filter.Failed",
@@ -198,7 +197,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
         private void UpdateUserDropdownChoices()
         {
-            UnityEngine.Localization.Tables.StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
             string allUsersLabel = table?.GetEntry("Overview.Filter.AllUsers")?.GetLocalizedString() ?? "All users";
 
             List<string> choices = new List<string> { allUsersLabel };
@@ -370,6 +369,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             if (statsHandle.IsDone)
                 ApplyStatsTitles(statsHandle.Result);
             else
+            {
                 statsHandle.Completed += op =>
                 {
                     if (op.Status == AsyncOperationStatus.Succeeded)
@@ -377,6 +377,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                     else
                         Debug.LogError("[StatisticsOverview] Failed to load Statistics table for column titles.");
                 };
+            }
         }
         
         private void ApplyStatsTitles(StringTable table)
@@ -496,9 +497,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             SetupLocalizedColumnTitles();
         }
 
-        private void OnSelectionChanged(IEnumerable<object> selected)
+        private void OnListViewClicked(ClickEvent evt)
         {
-            Surgery surgery = selected.OfType<Surgery>().FirstOrDefault();
+            Surgery surgery = listView.selectedItem as Surgery;
             if (surgery == null) return;
 
             // Fire first, then clear – so the subscriber receives the event
@@ -581,7 +582,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
 
             List<string> choices = new() { allPatientsLabel };
             foreach (IPatientData p in patientRepository.GetAll())
+            {
                 choices.Add(p.Name);
+            }
 
             patientSelector.choices = choices;
             // Value is synced via UpdateUIFromState
