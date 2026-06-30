@@ -159,7 +159,7 @@ namespace VR_Koni.OperationRoom
 
         private void OnTriggerStay(Collider otherCollider)
         {
-            RegisterToolCollision(otherCollider);
+            //RegisterToolCollision(otherCollider);
         }
 
         public void RegisterToolCollision(Collider otherCollider)
@@ -204,7 +204,7 @@ namespace VR_Koni.OperationRoom
             if (isSnare)
                 return;
 
-            AddLoseCriteriaIfEnabled(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
+            //AddLoseCriteriaIfEnabled(LoseCriteria.WIRE_HIT_WRONG_OBJECT);
         }
         private void FixedUpdate()
         {
