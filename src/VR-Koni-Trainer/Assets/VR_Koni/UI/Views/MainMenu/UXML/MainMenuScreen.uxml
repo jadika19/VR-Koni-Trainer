@@ -94,7 +94,7 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom" tabindex="8">
+                    <ui:Button name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom button-blue" tabindex="8">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="EnterVR.Popup.Header" />
                         </Bindings>
