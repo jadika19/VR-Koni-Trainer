@@ -57,7 +57,8 @@
     --color-toggle-checkmark-bg: var(--neutral-0-rgb);     
     --color-toggle-hover-bg: var(--blue-600-rgb);          
     --color-toggle-checked-bg: var(--blue-700-rgb);         
-    --color-toggle-active-bg: var(--blue-300-rgb);          
+    --color-toggle-active-bg: var(--blue-300-rgb);
+    --color-toggle-active-text: var(--neutral-0-rgb);
 
     /* chart */
     --color-chart-primary: var(--neutral-0-rgb);         
