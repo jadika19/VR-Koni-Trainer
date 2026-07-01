@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" editor-extension-mode="False" schemaLocation="UnityEngine.UIElements file:/C:/Users/ben/Documents/unity/vr-koni-trainer/src/VR-Koni-Trainer/UIElementsSchema/UnityEngine.UIElements.xsd">
-    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Common/Styles/MainMenuStatisticsSubViewsStyle.uss?fileID=7433441132597879392&amp;guid=19f9085799cb0df428abe127d2e2455b&amp;type=3#MainMenuStatisticsSubViewsStyle"/>
-    <Style src="project://database/Assets/VR_Koni/UI/Views/MainMenu/SubViews/Statistics/SubViews/Overview/Style/MainMenuStatisticsOverviewSubView.uss?fileID=7433441132597879392&amp;guid=48c796b3519844eb91dc3abcd7c34eb5&amp;type=3#MainMenuStatisticsOverviewSubView"/>
+    <Style src="../../Common/Styles/MainMenuStatisticsSubViewsStyle.uss"/>
+    <Style src="../../Overview/Style/MainMenuStatisticsOverviewSubView.uss"/>
     <ui:VisualElement name="SurgerySelectorRow" class="surgeryRow">
         <ui:VisualElement name="SurgerySelectorLabelContainer" class="surgeryLabelContainer">
             <ui:Label name="SurgeryLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label"/>
@@ -13,13 +13,13 @@
         <ui:VisualElement name="table-footer-container"/>
         <ui:MultiColumnListView name="OverviewListView" selection-type="Single" show-border="true" sorting-enabled="true" fixed-item-height="60" allow-remove="false" virtualization-method="FixedHeight" horizontal-scrolling="false" class="overview-list-view">
             <ui:Columns stretch-mode="GrowAndFill" reorderable="false" resizable="false">
-                <ui:Column name="date" title="Datum" sortable="true" stretchable="true" width="auto"/>
-                <ui:Column name="time" title="Time" sortable="false" stretchable="true" width="auto"/>
-                <ui:Column name="patient" title="Patient" sortable="true" stretchable="true" width="auto"/>
-                <ui:Column name="lletz" title="LLETZ" sortable="false" stretchable="true" width="auto"/>
-                <ui:Column name="depth" title="Max Depth" sortable="false" stretchable="true" width="auto"/>
-                <ui:Column name="referenceRange" title="ref. Range" sortable="false" stretchable="true" width="auto"/>
-                <ui:Column name="success" title="Success" sortable="false" stretchable="true" width="auto"/>
+                <ui:Column name="date" title="Datum" sortable="true" stretchable="true" width="auto" min-width="12%"/>
+                <ui:Column name="time" title="Time" sortable="false" stretchable="false" width="auto" min-width="10%"/>
+                <ui:Column name="patient" title="Patient" sortable="true" stretchable="true" width="auto" min-width="10%"/>
+                <ui:Column name="lletz" title="LLETZ" sortable="false" stretchable="true" width="auto" min-width="12%"/>
+                <ui:Column name="depth" title="Max Depth" sortable="false" stretchable="false" width="auto" min-width="15%"/>
+                <ui:Column name="referenceRange" title="ref. Range" sortable="false" stretchable="true" width="auto" min-width="20%"/>
+                <ui:Column name="success" title="Success" sortable="false" stretchable="false" width="auto" min-width="10%"/>
             </ui:Columns>
         </ui:MultiColumnListView>
         <ui:Label name="TableFooterDisclaimerLabel" text="This is a simulation tool and not designed as an operational tool.">

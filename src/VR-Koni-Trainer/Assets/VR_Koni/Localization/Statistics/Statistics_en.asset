@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30429137592320
-    m_Localized: Max Depth
+    m_Localized: Max Depth (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 30576269582336
@@ -93,7 +93,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 31442263334912
-    m_Localized: Max Depth
+    m_Localized: Max Depth (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 31542645612544
@@ -180,7 +180,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2974258617491456
-    m_Localized: Ref. Range
+    m_Localized: Ref. Range (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 2994258271117312
@@ -192,7 +192,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3993058268930048
-    m_Localized: Reference Range
+    m_Localized: Ref. Range (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 14272110696783872
@@ -214,7 +214,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17028682416644096
-    m_Localized: LLETZ
+    m_Localized: LLETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 16992304169418752
