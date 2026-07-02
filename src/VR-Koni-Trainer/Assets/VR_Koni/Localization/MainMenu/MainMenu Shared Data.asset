@@ -32,7 +32,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 73995241889021952
-    m_Key: Navigation.Tutorials.Label
+    m_Key: Navigation.VRTutorial.Label
     m_Metadata:
       m_Items: []
   - m_Id: 48624477877952512

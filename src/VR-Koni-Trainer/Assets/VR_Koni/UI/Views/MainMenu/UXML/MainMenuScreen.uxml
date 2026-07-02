@@ -41,7 +41,7 @@
                         <ui:VisualElement name="TutorialsButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Tutorials" class="button-sidebar-label">
                             <Bindings>
-                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Tutorials.Label"/>
+                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.VRTutorial.Label"/>
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
