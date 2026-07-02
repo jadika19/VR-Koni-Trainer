@@ -18,6 +18,7 @@
 
 .unity-toggle:checked .unity-toggle__checkmark {
     background-color: var(--color-toggle-checked-bg);
+    -unity-background-image-tint-color: var(--color-toggle-active-text);
 }
 
 .unity-toggle__input {
