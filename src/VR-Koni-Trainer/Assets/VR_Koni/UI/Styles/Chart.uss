@@ -22,7 +22,7 @@
 .chart__legend {
     justify-content: center;
     align-items: center;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     -unity-text-align: middle-center;
     color: var(--color-chart-legend-text);
 }
