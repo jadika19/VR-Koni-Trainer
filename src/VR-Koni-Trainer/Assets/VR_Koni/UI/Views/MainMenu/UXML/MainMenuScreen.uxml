@@ -94,12 +94,12 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom button-blue" tabindex="8">
+                    <ui:Button icon-image="../Art/vr.png" name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom button-blue" tabindex="8">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="EnterVR.Popup.Header" />
                         </Bindings>
                     </ui:Button>
-                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Patient Info" tabindex="9">
+                    <ui:Button icon-image="../Art/patient-data.png" name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Patient Info" tabindex="9">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.PatientInfo.Label" />
                         </Bindings>
