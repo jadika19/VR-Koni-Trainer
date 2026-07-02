@@ -18,6 +18,7 @@ public class SuccessView : IUIView
     private Label coneReminderLabel;
 
     private LocalizedString coneReminderLocalized;
+    private LocalizedString referenceRangeStringTemplate; 
 
     private const int ReminderDailyLimit = 2;
 
@@ -39,6 +40,12 @@ public class SuccessView : IUIView
         {
             TableReference = ProjectConstants.StringTableOperation,
             TableEntryReference = "Result.ConeReminder"
+        };
+        
+        referenceRangeStringTemplate = new LocalizedString
+        {
+            TableReference = ProjectConstants.StringTableOperation,
+            TableEntryReference = "ReferenceRangeStringTemplate"
         };
     }
 
@@ -63,7 +70,7 @@ public class SuccessView : IUIView
         int successfulSurgeriesToday)
     {
         lletzScoreLabel.text = lletz.ToString();
-        maximumDepthLabel.text = $"{Math.Ceiling(maxDepth)} mm ({refMin}–{refMax} mm)";
+        maximumDepthLabel.text = $"{Math.Ceiling(maxDepth)} mm ({GetReferenceRangeText(refMin, refMax)})";
         contactTimeLabel.text = contactTime.ToString("F2") + " s";
         SetLLETZFeedback(feedbackCategory);
         UpdateConeReminder(successfulSurgeriesToday);
@@ -125,5 +132,10 @@ public class SuccessView : IUIView
             default:
                 return "LLETZFeedback.Result.NotAcceptable";
         }
+    }
+    
+    private string GetReferenceRangeText(int min, int max)
+    {
+        return referenceRangeStringTemplate.GetLocalizedString(min, max);
     }
 }
