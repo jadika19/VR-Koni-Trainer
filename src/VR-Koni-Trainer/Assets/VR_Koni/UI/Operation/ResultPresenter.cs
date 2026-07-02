@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core.UI;
 using VR_Koni.Domain;
@@ -8,6 +8,7 @@ using VR_Koni.OperationRoom;
 
 namespace VR_Koni.UI.Operation
 {
+    // ReSharper disable once ClassNeverInstantiated.Global is instantiated with vContainer
     public class ResultPresenter : PresenterBase<IResultView>
     {
         private readonly GameManager gameManager;
@@ -49,7 +50,7 @@ namespace VR_Koni.UI.Operation
             if (string.IsNullOrWhiteSpace(username)) return 0;
 
             DateTime today = DateTime.Today;
-            var surgeries = surgeryRepository.GetByUsername(username);
+            IReadOnlyList<Surgery> surgeries = surgeryRepository.GetByUsername(username);
             int successful = surgeries.Count(s => s.Timestamp.Date == today && string.IsNullOrEmpty(s.GetFailureReasons()));
             return successful;
         }

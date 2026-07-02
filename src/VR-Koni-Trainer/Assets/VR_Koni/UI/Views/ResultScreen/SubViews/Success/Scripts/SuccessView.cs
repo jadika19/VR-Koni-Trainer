@@ -20,7 +20,7 @@ public class SuccessView : IUIView
     private LocalizedString coneReminderLocalized;
     private LocalizedString referenceRangeStringTemplate; 
 
-    private const int ReminderDailyLimit = 2;
+    private const int REMINDER_DAILY_LIMIT = 2;
 
     public void SetupVisualElements(VisualElement rootElement)
     {
@@ -81,7 +81,7 @@ public class SuccessView : IUIView
 
         // Show at most twice per day per user based on current day's successful surgeries.
         // Because the surgery counter is requested after the operation, we have to compare if the value is above the limit, not if it is equal or above
-        if (successfulSurgeriesToday > ReminderDailyLimit)
+        if (successfulSurgeriesToday > REMINDER_DAILY_LIMIT)
         {
             coneReminderLabel.SetIsVisible(false);
             return;
@@ -119,19 +119,13 @@ public class SuccessView : IUIView
 
     private static string GetLLETZFeedbackKey(LLETZScoreFeedbackCategory feedbackCategory)
     {
-        switch (feedbackCategory)
+        return feedbackCategory switch
         {
-            case LLETZScoreFeedbackCategory.Perfect:
-                return "LLETZFeedback.Result.Perfect";
-            case LLETZScoreFeedbackCategory.VeryGood:
-                return "LLETZFeedback.Result.VeryGood";
-            case LLETZScoreFeedbackCategory.Acceptable:
-                return "LLETZFeedback.Result.Acceptable";
-            case LLETZScoreFeedbackCategory.NotAcceptable:
-                return "LLETZFeedback.Result.NotAcceptable";
-            default:
-                return "LLETZFeedback.Result.NotAcceptable";
-        }
+            LLETZScoreFeedbackCategory.Perfect => "LLETZFeedback.Result.Perfect",
+            LLETZScoreFeedbackCategory.VeryGood => "LLETZFeedback.Result.VeryGood",
+            LLETZScoreFeedbackCategory.Acceptable => "LLETZFeedback.Result.Acceptable",
+            _ => "LLETZFeedback.Result.NotAcceptable"
+        };
     }
     
     private string GetReferenceRangeText(int min, int max)
