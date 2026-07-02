@@ -249,6 +249,10 @@ MonoBehaviour:
     m_Localized: Snare 25x8
     m_Metadata:
       m_Items: []
+  - m_Id: 18000000000000007
+    m_Localized: Loop
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

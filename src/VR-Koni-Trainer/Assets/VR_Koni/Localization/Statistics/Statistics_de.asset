@@ -252,6 +252,10 @@ MonoBehaviour:
     m_Localized: Schlinge 25x8
     m_Metadata:
       m_Items: []
+  - m_Id: 18000000000000007
+    m_Localized: Schlinge
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
