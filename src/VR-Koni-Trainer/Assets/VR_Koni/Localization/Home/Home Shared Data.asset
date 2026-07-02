@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Home Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Home
+  m_TableCollectionNameGuidString: 7df92c7419e0243f88a787765048030e
+  m_Entries:
+  - m_Id: 18386771968
+    m_Key: Subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73399263232
+    m_Key: Introduction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90809819136
+    m_Key: Beginner.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144937312256
+    m_Key: Beginner.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 162880544768
+    m_Key: Expert.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219923079168
+    m_Key: Expert.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 242576515072
+    m_Key: Motivation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 278433619968
+    m_Key: Footer
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 9142515107034562560
+  references:
+    version: 2
+    RefIds:
+    - rid: 9142515107034562560
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables,
+        asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1782990364349
