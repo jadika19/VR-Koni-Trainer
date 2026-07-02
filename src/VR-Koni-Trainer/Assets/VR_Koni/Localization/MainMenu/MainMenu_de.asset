@@ -82,14 +82,6 @@ MonoBehaviour:
     m_Localized: Tutorials
     m_Metadata:
       m_Items: []
-  - m_Id: 7425135911018496
-    m_Localized: "Bei dieser VR-Simulation handelt es sich um ein Serious Game, das
-      f\xFCr die Ausbildung k\xFCnftiger \xC4rzte konzipiert wurde. Aus technischer
-      Sicht dient sie als Simulator zum \xDCben von diagnostischen Verfahren (Pap-Abstrich,
-      Kolposkopie mit Essig- und Jodtest, k\xF6rperliche Untersuchung, endozervikale
-      K\xFCrettage) und therapeutischen Man\xF6vern (LLETZ)."
-    m_Metadata:
-      m_Items: []
   - m_Id: 13595112880726016
     m_Localized: "Bitte nehmen Sie das Headset ab. \nDie Anwendung wird auf dem PC-Bildschirm
       gezeigt"

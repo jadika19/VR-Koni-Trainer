@@ -79,10 +79,6 @@ MonoBehaviour:
     m_Key: Tutorials.View.Title
     m_Metadata:
       m_Items: []
-  - m_Id: 7425135911018496
-    m_Key: Home.Description.Text
-    m_Metadata:
-      m_Items: []
   - m_Id: 5638871408640
     m_Key: Settings.VolumeSlider.Explanation
     m_Metadata:
