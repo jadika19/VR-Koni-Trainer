@@ -84,13 +84,14 @@ public class SuccessView : IUIView
     private void SetLLETZFeedback(LLETZScoreFeedbackCategory feedbackCategory)
     {
         ClearLLETZFeedback();
-
+        /* ToDo: Discuss, if we should delete this part permanently.
         currentLLETZFeedback = new LocalizedString(
             ProjectConstants.StringTableOperation,
             GetLLETZFeedbackKey(feedbackCategory));
 
         lletzFeedbackLabel.text = currentLLETZFeedback.GetLocalizedString();
         currentLLETZFeedback.StringChanged += UpdateLLETZFeedback;
+        */
     }
 
     private void ClearLLETZFeedback()
