@@ -37,6 +37,8 @@ namespace VR_Koni.UI.Operation
             View.ShowSuccess(
                 surgery.LLETZ,
                 surgery.MaxDepthInMm,
+                surgery.ReferenceDepthMin,
+                surgery.ReferenceDepthMax,
                 surgery.ContactTimeInSeconds,
                 LLETZScoreFeedback.GetCategory(surgery.LLETZ),
                 successfulToday);

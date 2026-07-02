@@ -1,6 +1,7 @@
 
 using UnityEngine.Localization;
 using UnityEngine.UIElements;
+using System;
 using VR_Koni.Core;
 using VR_Koni.Domain;
 using VR_Koni.UI.Base;
@@ -55,12 +56,14 @@ public class SuccessView : IUIView
     public void ShowResults(
         int lletz,
         float maxDepth,
+        int refMin,
+        int refMax,
         float contactTime, 
         LLETZScoreFeedbackCategory feedbackCategory,
         int successfulSurgeriesToday)
     {
         lletzScoreLabel.text = lletz.ToString();
-        maximumDepthLabel.text = maxDepth.ToString("F1") + " mm";
+        maximumDepthLabel.text = $"{Math.Ceiling(maxDepth)} mm ({refMin}–{refMax} mm)";
         contactTimeLabel.text = contactTime.ToString("F2") + " s";
         SetLLETZFeedback(feedbackCategory);
         UpdateConeReminder(successfulSurgeriesToday);
