@@ -1,13 +1,47 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements"  xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
 
     <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
 
-    <ui:VisualElement name="Content" class="">
-        <ui:Label text="Koni-Trainer" parse-escape-sequences="true" display-tooltip-when-elided="true" class="sub-title" />
-        <ui:Label name="HomeViewDescriptionText" parse-escape-sequences="true" display-tooltip-when-elided="true" class="text">
+    <ui:VisualElement name="Content">
+        <ui:Label  parse-escape-sequences="true" class="sub-title">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Subtitle"/>
+            </Bindings>
+        </ui:Label> 
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="MainMenu" entry="Home.Description.Text"/>
+                    <localize:LocalizedString property="text" table="Home" entry="Introduction"/>
                 </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Beginner.Title"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Beginner.Text"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Expert.Title"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Expert.Text"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Motivation"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Footer"/>
+            </Bindings>
         </ui:Label>
     </ui:VisualElement>
 </ui:UXML>
