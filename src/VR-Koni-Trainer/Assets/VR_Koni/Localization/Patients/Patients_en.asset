@@ -19,72 +19,73 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2000000000001
-    m_Localized: "History:\n2022 PAP I\n06/25 PAP IVa, HPV 16 positive\n07/25 Colposcopy:
-      abnormal TZ, biopsy \u2192 CIN III\n\nCurrently: no complaints.\n\nAnamnesis:\nG0P0,
-      existing desire for children\nContraception: none\nVaccination: none\nNicotine:
-      no\nLMP: 15/03/2026\nPre-existing conditions: Autoimmune thyroiditis (Hashimoto)\nOperations:
-      none\nAllergies: none\nMedication: Euthyrox\xAE 12.5 \xB5g 1-0-0, Novothyral\xAE
-      75 \xB5g 1-0-0\nFamily history: none"
+    m_Localized: "History:\n{3y} PAP I\n{6y2m} PAP IVap, HPV 16 positive\n{0y1m}
+      Colposcopy: abnormal TZ, biopsy \u2192 CIN III\n\nCurrently: no complaints.\n\nAnamnesis:\nG0P0,
+      existing desire for children\nContraception: none\nHPV Vaccination: none\nNicotine:
+      no\nLast Menstrual Period: {2w2d}\nPre-existing conditions: Autoimmune thyroiditis
+      (Hashimoto)\nPrior Operations: none\nAllergies: none\nMedication: Euthyrox\xAE
+      12.5 \xB5g 1-0-0, Novothyral\xAE 75 \xB5g 1-0-0\nFamily history: none"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000002
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
+    m_Localized: "Cytology: PAP IVa\nPortio: T2, major change\nCervical Canal: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, pronounced
       acetowhite reaction 12\u20136 o'clock with mosaic pattern. No evidence of invasion.
       Tissue-sparing approach (narrow LLETZ) planned due to existing desire for children.\n\nHistology:
-      CIN III, R0"
+      CIN (HSIL) III"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000003
-    m_Localized: "History:\n2021 PAP I\n04/25 PAP IVb, HPV 18 positive\n05/25 Colposcopy:
+    m_Localized: "History:\n{5y} PAP I\n{1y4m} PAP IVb, HPV 18 positive\n{0y1m} Colposcopy:
       suspicious findings, biopsy \u2192 CIN III\n\nCurrently: no complaints.\n\nAnamnesis:\nG2P2
-      (2018 SVD, 2021 SVD), desire for further child\nContraception: oral contraception
-      until 2017\nVaccination: none\nNicotine: no\nLMP: 10/02/2026\nPre-existing
-      conditions: none\nOperations: none\nAllergies: none\nMedication: none\nFamily
+      ({7y} SVD, {5y} SVD), desire for further child\nContraception: oral contraception
+      until {8y}\nHPV Vaccination: none\nNicotine: no\nLast Menstrual Period: {2w2d}\nPre-existing
+      conditions: none\nPrior Operations: none\nAllergies: none\nMedication: none\nFamily
       history: none"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000004
-    m_Localized: "Findings:\nCytology: PAP IVb\nPortio: T1, major change\nEC: unremarkable\n\nClinical
-      examination:\nVulva and vagina unremarkable. Adequate colposcopy T1, atypical
-      vessel structures and punctation at 3\u20139 o'clock. No evidence of invasion.
-      Tissue-sparing approach (narrow LLETZ) planned due to existing desire for children.\n\nHistology:
-      CIN III, R0"
+    m_Localized: "Findings:\nCytology: PAP IVb\nPortio: T1, major change\nCervical
+      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
+      Adequate colposcopy T1, atypical vessel structures and punctation at 3\u20139
+      o'clock. No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned
+      due to existing desire for children.\n\nHistology: CIN (HSIL) III"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000005
     m_Localized: 'History:
 
-      Previous finding 2019 PAP I
+      Previous finding {6y} PAP I
 
-      10/25 external
+      {5y4m} external
       PAP IIID1 and HPV hr others
 
-      01/26 PAP II-p, T2, major change at 12 o''clock,
-      biopsy HSIL ultimately not conclusively excludable
+      {0y1m} PAP II-p, T2, major change at 12
+      o''clock, biopsy HSIL ultimately not conclusively excludable
 
 
-      Currently: no complaints.
+      Currently:
+      no complaints.
 
 
       Anamnesis:
 
-      G6/P5,
-      s/p 4x SVD, 1x caesarean section (breech)
+      G6/P5, s/p 4x SVD, 1x caesarean section
+      (breech)
 
       Contraception: none
 
-      Vaccination:
-      none
+      HPV Vaccination: none
 
-      Nicotine: yes, 10 cigarettes/day
+      Nicotine:
+      yes, 10 cigarettes/day
 
-      LMP: 07/04/2026
+      Last Menstrual Period: {2w2d}
 
       Pre-existing
       conditions: none
 
-      Operations: s/p caesarean section
+      Prior Operations: s/p caesarean section
 
       Allergies:
       none
@@ -101,7 +102,7 @@ MonoBehaviour:
 
       Portio:
 
-      EC:
+      Cervical Canal:
 
 
       Clinical
@@ -117,29 +118,29 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000007
-    m_Localized: "History:\n2023 PAP I\n09/25 PAP IIID2, HPV 31 positive\n11/25 Colposcopy:
-      abnormal (TZ type 2), biopsy \u2192 CIN II\n\nCurrently: no complaints, post-menopause
-      since 2022.\n\nAnamnesis:\nG3P3 (1999, 2001, 2005 SVD), no desire for children\nContraception:
-      none\nVaccination: none\nNicotine: no\nLMP: 12/01/2026\nPre-existing conditions:
-      Arterial hypertension, dyslipidaemia\nOperations: none\nAllergies: none\nMedication:
-      Ramipril 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1\nFamily history: Mother: breast
-      cancer"
+    m_Localized: "History:\n{3y} PAP I\n{1y4m} PAP IIID2, HPV 31 positive\n{0y1m}
+      Colposcopy: abnormal (TZ type 2), biopsy \u2192 CIN II\n\nCurrently: no complaints,
+      post-menopause since 2022.\n\nAnamnesis:\nG3P3 ({25y}, {23y}, {21y} SVD), no
+      desire for children\nContraception: none\nHPV Vaccination: none\nNicotine:
+      no\nLast Menstrual Period: {2w2d}\nPre-existing conditions: Arterial hypertension,
+      dyslipidaemia\nPrior Operations: none\nAllergies: none\nMedication: Ramipril
+      5 mg 1-0-0, Atorvastatin 20 mg 0-0-1\nFamily history: Mother: breast cancer"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000008
-    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T2, minor change\nEC: unremarkable\n\nClinical
-      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, fine mosaic
-      pattern at 6\u20139 o'clock with moderate acetowhite reaction. No evidence
-      of invasion.\n\nHistology: CIN II"
+    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T2, minor change\nCervical
+      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
+      Adequate colposcopy T2, fine mosaic pattern at 6\u20139 o'clock with moderate
+      acetowhite reaction. No evidence of invasion.\n\nHistology: CIN (HSIL) II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000009
-    m_Localized: "History:\n01/26 first gynaecological check-up, PAP IIID1, HPV 16
-      positive\n\nCurrently: no complaints.\n\nAnamnesis:\nG0P0, desire for children\nContraception:
-      combined pill (Microgynon\xAE 20) since 2021\nVaccination: HPV vaccination
-      incomplete (1 dose 2018)\nNicotine: no\nLMP: 20/03/2026\nPre-existing conditions:
-      none\nOperations: none\nAllergies: Penicillin\nMedication: Microgynon\xAE 20
-      1-0-0\nFamily history: none"
+    m_Localized: "History:\n{0y1m} first gynaecological check-up, PAP IIID1, HPV
+      16 positive\n\nCurrently: no complaints.\n\nAnamnesis:\nG0P0, desire for children\nContraception:
+      combined pill (Microgynon\xAE 20) since {3y}\nHPV Vaccination: HPV vaccination
+      incomplete (1 dose {2y})\nNicotine: no\nLast Menstrual Period: {2w2d}\nPre-existing
+      conditions: none\nPrior Operations: none\nAllergies: Penicillin\nMedication:
+      Microgynon\xAE 20 1-0-0\nFamily history: none"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000010
@@ -161,53 +162,47 @@ MonoBehaviour:
       persistent.
 
 
-      Histology: CIN I'
+      Histology: CIN (HSIL) I'
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000011
-    m_Localized: "History:\n2022 PAP I\n03/25 PAP IVa, HPV 33 positive\n04/25 Colposcopy:
+    m_Localized: "History:\n{3y} PAP I\n{1y1m} PAP IVa, HPV 33 positive\n{0y1m} Colposcopy:
       major change, biopsy \u2192 CIN II\u2013III\n\nCurrently: occasional post-coital
       bleeding.\n\nAnamnesis:\nG1P1 (2015 SVD), desire for further child\nContraception:
-      hormonal IUD (Mirena\xAE) removed 01/26\nVaccination: none\nNicotine: yes,
-      5 cigarettes/day\nLMP: 05/02/2026\nPre-existing conditions: thyroid nodule
-      (euthyroid)\nOperations: none\nAllergies: none\nMedication: none\nFamily history:
-      none"
+      hormonal IUD (Mirena\xAE) removed {0y2m}\nHPV Vaccination: none\nNicotine:
+      yes, 5 cigarettes/day\nLast Menstrual Period: {2w2d}\nPre-existing conditions:
+      thyroid nodule (euthyroid)\nPrior Operations: none\nAllergies: none\nMedication:
+      none\nFamily history: none"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000012
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
-      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, dense
-      acetowhite reaction 9\u20133 o'clock, mosaic pattern and punctation. No evidence
-      of invasion. Tissue-sparing approach (narrow LLETZ) planned due to existing
-      desire for children.\n\nHistology: CIN II"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2000000000013
-    m_Localized: "History:\n2023 PAP I\n08/25 PAP IVa, HPV 52 positive\n10/25 Colposcopy:
-      major change, biopsy \u2192 CIN II\n\nCurrently: no complaints.\n\nAnamnesis:\nG1P0
-      (1x miscarriage 2022), desire for children\nContraception: none\nVaccination:
-      none\nNicotine: no\nLMP: 01/03/2026\nPre-existing conditions: none\nOperations:
-      none\nAllergies: Ibuprofen\nMedication: Folic acid 400 \xB5g 1-0-0\nFamily
-      history: Grandmother: ovarian cancer"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2000000000014
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
-      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, acetowhite
-      reaction 11\u20132 o'clock with mosaic pattern. No evidence of invasion. Tissue-sparing
-      approach (narrow LLETZ) planned due to desire for children.\n\nHistology: CIN
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nCervical
+      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
+      Adequate colposcopy T2, dense acetowhite reaction 9\u20133 o'clock, mosaic
+      pattern and punctation. No evidence of invasion. Tissue-sparing approach (narrow
+      LLETZ) planned due to existing desire for children.\n\nHistology: CIN (HSIL)
       II"
     m_Metadata:
       m_Items: []
+  - m_Id: 2000000000013
+    m_Localized: "History:\n{3y} PAP I\n{1y3m} PAP IVa, HPV 52 positive\n{0y1m} Colposcopy:
+      major change, biopsy \u2192 CIN II\n\nCurrently: no complaints.\n\nAnamnesis:\nG1P0
+      (1x miscarriage {3y}), desire for children\nContraception: none\nHPV Vaccination:
+      none\nNicotine: no\nLast Menstrual Period: {2w2d}\nPre-existing conditions:
+      none\nPrior Operations: none\nAllergies: Ibuprofen\nMedication: Folic acid
+      400 \xB5g 1-0-0\nFamily history: Grandmother: ovarian cancer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2000000000014
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nCervical
+      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
+      Adequate colposcopy T2, acetowhite reaction 11\u20132 o'clock with mosaic pattern.
+      No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned due
+      to desire for children.\n\nHistology: CIN (HSIL) II"
+    m_Metadata:
+      m_Items: []
   - m_Id: 2000000000015
-    m_Localized: "History:\n2022 PAP I\n11/25 PAP IIID2, HPV 45 positive\n01/26 Colposcopy:
-      TZ type 3 (limited assessment), ECC \u2192 CIN II\n\nCurrently: no complaints,
-      post-menopause since 2010.\n\nAnamnesis:\nG2P2 (1985, 1988 SVD), no desire
-      for children\nContraception: none\nVaccination: none\nNicotine: ex-smoker (stopped
-      2000, approx. 20 pack-years)\nLMP: 20/12/2025\nPre-existing conditions: type
-      2 diabetes mellitus, arterial hypertension, osteoporosis\nOperations: cholecystectomy
-      2015\nAllergies: none\nMedication: Metformin 850 mg 1-0-1, Ramipril 10 mg 1-0-0,
-      Alendronate 70 mg once/week\nFamily history: Sister: endometrial cancer"
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000016
@@ -229,42 +224,32 @@ MonoBehaviour:
       clarification.
 
 
-      Histology: CIN II'
+      Histology: CIN (HSIL) II'
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000017
-    m_Localized: "History:\n2021 PAP I\n07/25 PAP IIID1, HPV hr others\n11/25 PAP
-      IIID2 (persistence)\n01/26 Colposcopy: abnormal (TZ type 3), ECC \u2192 CIN
-      I\u2013II\n\nCurrently: no complaints, post-menopause since 2015.\n\nAnamnesis:\nG3P3
-      (1990, 1993, 1997 SVD), no desire for children\nContraception: none\nVaccination:
-      none\nNicotine: yes, 15 cigarettes/day\nLMP: 05/01/2026\nPre-existing conditions:
-      arterial hypertension\nOperations: appendectomy 1981\nAllergies: none\nMedication:
-      Bisoprolol 5 mg 1-0-0, Hydrochlorothiazide 25 mg 1-0-0\nFamily history: none"
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000018
-    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T3, limited assessment\nEC:
-      suspicious\n\nClinical examination:\nVulva and vagina atrophic. Limited colposcopy
-      (TZ type 3). After dilation, acetowhite reaction visible in lower EC section,
-      mosaic pattern. ECC: CIN I\u2013II. Indication for conisation due to persistent
-      dysplasia.\n\nHistology: CIN II"
+    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T3, limited assessment\nCervical
+      Canal: suspicious\n\nClinical examination:\nVulva and vagina atrophic. Limited
+      colposcopy (TZ type 3). After dilation, acetowhite reaction visible in lower
+      EC section, mosaic pattern. ECC: CIN I\u2013II. Indication for conisation due
+      to persistent dysplasia.\n\nHistology: CIN (HSIL) II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000019
-    m_Localized: "History:\n2023 PAP I\n05/25 PAP IVa, HPV 16 positive\n06/25 Colposcopy:
-      major change, biopsy \u2192 CIN III\n\nCurrently: no complaints.\n\nAnamnesis:\nG1P1
-      (2023 SVD), desire for further child\nContraception: none\nVaccination: HPV
-      vaccination 2008 (incomplete, 1 dose)\nNicotine: no\nLMP: 28/02/2026\nPre-existing
-      conditions: none\nOperations: none\nAllergies: none\nMedication: none\nFamily
-      history: none"
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000020
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nEC: unremarkable\n\nClinical
-      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, pronounced
-      acetowhite reaction 12\u20133 o'clock with mosaic pattern and leukoplakia.
-      No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned due
-      to desire for children.\n\nHistology: CIN III, R0"
+    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nCervical
+      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
+      Adequate colposcopy T2, pronounced acetowhite reaction 12\u20133 o'clock with
+      mosaic pattern and leukoplakia. No evidence of invasion. Tissue-sparing approach
+      (narrow LLETZ) planned due to desire for children.\n\nHistology: CIN (HSIL)
+      III"
     m_Metadata:
       m_Items: []
   - m_Id: 24228614924828672
