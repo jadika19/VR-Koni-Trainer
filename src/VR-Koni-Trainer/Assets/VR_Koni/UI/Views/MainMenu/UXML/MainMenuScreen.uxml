@@ -1,7 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="MainMenuAboutView" src="../SubViews/Version/UXML/AboutSubView.uxml"/>
     <ui:Template name="MainMenuAdminView" src="../SubViews/Admin/UXML/MainMenuAdminView.uxml"/>
-    <ui:Template name="MainMenuGuideView" src="../SubViews/Guide/UXML/MainMenuGuideView.uxml"/>
     <ui:Template name="MainMenuHomeView" src="../SubViews/Home/UXML/MainMenuHomeView.uxml"/>
     <ui:Template name="MainMenuSettingsView" src="../SubViews/Settings/UXML/MainMenuSettingsView.uxml"/>
     <ui:Template name="MainMenuStatisticsView" src="../SubViews/Statistics/UXML/MainMenuStatisticsView.uxml"/>
@@ -27,14 +26,6 @@
                         <ui:Label text="Statistiken" class="button-sidebar-label">
                             <Bindings>
                                 <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Statistics.Label"/>
-                            </Bindings>
-                        </ui:Label>
-                    </ui:Button>
-                    <ui:Button name="GuideButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Guide" tabindex="3">
-                        <ui:VisualElement name="GuideIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Starthilfe" class="button-sidebar-label">
-                            <Bindings>
-                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Guide.Label"/>
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
