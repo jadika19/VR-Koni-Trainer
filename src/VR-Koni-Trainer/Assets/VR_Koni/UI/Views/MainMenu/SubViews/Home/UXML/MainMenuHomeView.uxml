@@ -1,52 +1,80 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements"  xmlns:localize="UnityEngine.Localization" editor-extension-mode="False">
 
-    <Style src="../../Common/Styles/MainMenuViewsStyle.uss" />
+    <Style src="../Styles/Home.uss" />
 
-    <ui:VisualElement name="Content">
-        <ui:Label  parse-escape-sequences="true" class="sub-title">
+   <ui:VisualElement name="Content" class="home-content">
+
+        <ui:Label parse-escape-sequences="true" class="sub-title">
             <Bindings>
                 <localize:LocalizedString property="text" table="Home" entry="Subtitle"/>
             </Bindings>
-        </ui:Label> 
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+        </ui:Label>
+
+        <ui:Label parse-escape-sequences="true" class="word-wrap home-intro">
+            <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="Introduction"/>
+            </Bindings>
+        </ui:Label>
+
+        <ui:VisualElement name="LeftHandedHintBanner" class="home-tip-banner">
+            <ui:VisualElement name="LeftHandedHintIcon" class="home-tip-banner__icon"/>
+            <ui:Label parse-escape-sequences="true" class="word-wrap">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="Home" entry="Introduction"/>
+                    <localize:LocalizedString property="text" table="Home" entry="LeftHandedHint"/>
                 </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Home" entry="Beginner.Title"/>
-            </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Home" entry="Beginner.Text"/>
-            </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Home" entry="Expert.Title"/>
-            </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Home" entry="Expert.Text"/>
-            </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Home" entry="LeftHandedHint"/>
-            </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
-            <Bindings>
-                <localize:LocalizedString property="text" table="Home" entry="Motivation"/>
-            </Bindings>
-        </ui:Label>
-        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            </ui:Label>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="PathCards" class="home-path-cards">
+
+            <ui:VisualElement name="BeginnerCard" class="col col-6 home-path-card">
+                <ui:VisualElement name="BeginnerCardHeader" class="home-path-card__header">
+                    <ui:VisualElement name="BeginnerCardIcon" class="home-path-card__icon home-path-card__icon--beginner"/>
+                    <ui:Label parse-escape-sequences="true" class="home-path-card__title">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Home" entry="Beginner.Title"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:Label parse-escape-sequences="true" class="word-wrap">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Home" entry="Beginner.Text"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="ExpertCard" class="col col-6 home-path-card">
+                <ui:VisualElement name="ExpertCardHeader" class="home-path-card__header">
+                    <ui:VisualElement name="ExpertCardIcon" class="home-path-card__icon home-path-card__icon--expert"/>
+                    <ui:Label parse-escape-sequences="true" class="home-path-card__title">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="Home" entry="Expert.Title"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:Label parse-escape-sequences="true" class="word-wrap">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Home" entry="Expert.Text"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <ui:VisualElement name="MotivationBox" class="home-motivation-box">
+            <ui:VisualElement name="MotivationIcon" class="home-motivation-box__icon"/>
+            <ui:Label parse-escape-sequences="true" class="word-wrap home-motivation-box__label">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="Home" entry="Motivation"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+
+        <ui:Label parse-escape-sequences="true" class="word-wrap home-footer">
             <Bindings>
                 <localize:LocalizedString property="text" table="Home" entry="Footer"/>
             </Bindings>
         </ui:Label>
+
     </ui:VisualElement>
 </ui:UXML>
