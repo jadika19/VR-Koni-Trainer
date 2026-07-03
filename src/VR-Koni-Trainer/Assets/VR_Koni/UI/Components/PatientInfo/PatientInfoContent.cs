@@ -8,7 +8,7 @@ namespace VR_Koni.UI.Components.PatientInfo
     {
         public static readonly string ussClassName = "patient-info-content";
 
-        public PatientInfoContent(IPatientData patient, int minDepth, int maxDepth)
+        public PatientInfoContent(IPatientData patient, int minDepth, int maxDepth, bool showImage=true, bool hasScrollBar=true)
         {
             AddToClassList(ussClassName);
 
@@ -44,7 +44,7 @@ namespace VR_Koni.UI.Components.PatientInfo
             rightCol.AddToClassList("patient-info-content__right");
             Add(rightCol);
 
-            if (patient.CervixUIScreenshot != null)
+            if (patient.CervixUIScreenshot != null && showImage)
             {
                 Image screenshot = new Image();
                 screenshot.AddToClassList("patient-info-content__screenshot");
@@ -52,25 +52,38 @@ namespace VR_Koni.UI.Components.PatientInfo
                 rightCol.Add(screenshot);
             }
 
-            ScrollView textScroll = new ScrollView(ScrollViewMode.Vertical);
-            textScroll.AddToClassList("patient-info-content__text-scroll");
-            rightCol.Add(textScroll);
+            
+            
+            VisualElement text = hasScrollBar
+                ? new ScrollView(ScrollViewMode.Vertical)
+                : new VisualElement();
+
+            if (hasScrollBar)
+            {
+                text.AddToClassList("patient-info-content__text-scroll");
+            }
+            else
+            {
+                text.AddToClassList("patient-info-content__text-flat");
+            }
+            rightCol.Add(text);
 
             if (!string.IsNullOrEmpty(patient.Anamnese))
             {
-                AddLabel(textScroll, anamneseTitle, "patient-info-content__section-title");
+                AddLabel(text, anamneseTitle, "patient-info-content__section-title");
                 Label anamneseText = new Label(patient.Anamnese);
                 anamneseText.AddToClassList("patient-info-content__text-body");
-                textScroll.Add(anamneseText);
+                text.Add(anamneseText);
             }
 
             if (!string.IsNullOrEmpty(patient.Findings))
             {
-                AddLabel(textScroll, findingsTitle, "patient-info-content__section-title");
+                AddLabel(text, findingsTitle, "patient-info-content__section-title");
                 Label findingsText = new Label(patient.Findings);
                 findingsText.AddToClassList("patient-info-content__text-body");
-                textScroll.Add(findingsText);
+                text.Add(findingsText);
             }
+            
         }
 
         private static void AddLabel(VisualElement parent, string text, string className)
