@@ -47,6 +47,10 @@ MonoBehaviour:
     m_Key: Footer
     m_Metadata:
       m_Items: []
+  - m_Id: 385656441266176
+    m_Key: LeftHandedHint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

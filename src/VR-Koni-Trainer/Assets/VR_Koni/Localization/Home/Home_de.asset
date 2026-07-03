@@ -58,6 +58,11 @@ MonoBehaviour:
     m_Localized: "Viel Spa\xDF beim Training!"
     m_Metadata:
       m_Items: []
+  - m_Id: 385656441266176
+    m_Localized: "Linksh\xE4nder*in? In den Einstellungen kannst du die Steuerung
+      auf deine dominante Hand umstellen."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

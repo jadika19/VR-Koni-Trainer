@@ -35,6 +35,11 @@
         </ui:Label>
         <ui:Label  parse-escape-sequences="true" class="word-wrap">
             <Bindings>
+                <localize:LocalizedString property="text" table="Home" entry="LeftHandedHint"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label  parse-escape-sequences="true" class="word-wrap">
+            <Bindings>
                 <localize:LocalizedString property="text" table="Home" entry="Motivation"/>
             </Bindings>
         </ui:Label>

@@ -58,6 +58,11 @@ MonoBehaviour:
     m_Localized: Enjoy your training!
     m_Metadata:
       m_Items: []
+  - m_Id: 385656441266176
+    m_Localized: Left-handed? Head to Settings to switch the controller layout to
+      your dominant hand.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
