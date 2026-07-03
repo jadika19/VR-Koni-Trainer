@@ -25,7 +25,7 @@ namespace VR_Koni.UI.Components.PatientInfo
             string findingsTitle = L("Admin.PatientSelection.Medication.Title",       ProjectConstants.StringTableMainMenu).GetLocalizedString();
 
             // ── Left column: patient basics + cut parameters ─────────────────
-            VisualElement leftCol = new VisualElement();
+            VisualElement leftCol = new();
             leftCol.AddToClassList("patient-info-content__left");
             Add(leftCol);
 
@@ -40,7 +40,7 @@ namespace VR_Koni.UI.Components.PatientInfo
             AddLabel(leftCol, $"{maxCut}: {maxDepth} mm", "patient-info-content__detail--nowrap");
 
             // ── Right column: Anamnese + Befund in one shared ScrollView ─────
-            VisualElement rightCol = new VisualElement();
+            VisualElement rightCol = new();
             rightCol.AddToClassList("patient-info-content__right");
             Add(rightCol);
 
@@ -58,14 +58,7 @@ namespace VR_Koni.UI.Components.PatientInfo
                 ? new ScrollView(ScrollViewMode.Vertical)
                 : new VisualElement();
 
-            if (hasScrollBar)
-            {
-                text.AddToClassList("patient-info-content__text-scroll");
-            }
-            else
-            {
-                text.AddToClassList("patient-info-content__text-flat");
-            }
+            text.AddToClassList(hasScrollBar ? "patient-info-content__text-scroll" : "patient-info-content__text-flat");
             rightCol.Add(text);
 
             if (!string.IsNullOrEmpty(patient.Anamnese))
@@ -88,7 +81,7 @@ namespace VR_Koni.UI.Components.PatientInfo
 
         private static void AddLabel(VisualElement parent, string text, string className)
         {
-            Label label = new Label(text);
+            Label label = new(text);
             label.AddToClassList(className);
             parent.Add(label);
         }
