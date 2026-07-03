@@ -16,7 +16,8 @@
                 name="nextcloud-url" 
                 class="nextcloud-url-field">
             </ui:TextField>
-            <ui:VisualElement name="validation-box" class="validation-box">
+            <ui:Button name="validation-button" text="OK" class="validation-button button" />
+            <ui:VisualElement name="validation-box" class="validation-box button">
                 <ui:Label name="validation-icon" class="validation-icon" />
             </ui:VisualElement>
         </ui:VisualElement>

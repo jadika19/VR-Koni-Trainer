@@ -101,14 +101,18 @@
 }
 
 .validation-box {
-    width: 30px;
+    width: 40px;
     margin-left: 10px;
-    background-color: rgba(0, 0, 0, 0.2);
-    border-color: rgba(255, 255, 255, 0.1);
-    border-width: 1px;
-    border-radius: 4px;
+    padding: 0;
     align-items: center;
     justify-content: center;
+}
+
+.validation-button {
+    width: 40px;
+    margin-left: 10px;
+    padding: 0;
+    font-size: 14px;
 }
 
 .validation-icon {
