@@ -119,6 +119,10 @@ MonoBehaviour:
     m_Key: Result.ConeReminder
     m_Metadata:
       m_Items: []
+  - m_Id: 317070037836881920
+    m_Key: ReferenceRangeStringTemplate
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

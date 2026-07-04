@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Home_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 7df92c7419e0243f88a787765048030e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 18386771968
+    m_Localized: Welcome at KoniVR :)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73399263232
+    m_Localized: "This VR simulation of a conization trains the controlled guiding
+      of the loop under magnification \u2013 the actual cutting step of the LLETZ
+      (Large Loop Excision of the Transformation Zone), also known as LEEP (Loop
+      Electrosurgical Excision Procedure) in the US. You'll develop a feel for the
+      precise, low-resistance movement and for working with reduced depth perception."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90809819136
+    m_Localized: New to VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 162880544768
+    m_Localized: Experienced in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144937312256
+    m_Localized: If you're new to VR, start with the VR-Tutorial in the menu on the
+      left. They'll help you get comfortable with the environment and the controls
+      of your VR headset.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219923079168
+    m_Localized: "Then open the patient history in the action bar at the bottom and
+      start the simulation via \u25B6 Start Operation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 242576515072
+    m_Localized: "Can you cut a clean cone that fully removes the suspicious tissue
+      \u2013 with a LLETZ score of 0?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 278433619968
+    m_Localized: Enjoy your training!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 385656441266176
+    m_Localized: Left-handed? Head to Settings to switch the controller layout to
+      your dominant hand.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

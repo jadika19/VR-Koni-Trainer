@@ -17,6 +17,16 @@
     margin-bottom: var(--space-s);
 }
 
+.button-actionbar-bottom {
+    height: 60px;
+    flex-direction: row;
+    -unity-font: var(--font-family-medium);
+    -unity-font-style: bold;
+    padding-left: var(--space-m);
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-s);
+}
+
 .button-icon-sidebar {
     width: var(--nav-icon-size);
     height: var(--nav-icon-size);
@@ -112,4 +122,12 @@
 #UserButtonIcon {
     margin-top: var(--space-m);
     background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_person.png?fileID=21300000&guid=0f90ce238502f4243bff99397ecf6f96&type=3#icon_person");
+}
+
+#VRButtonIcon {
+    background-image: url("../Art/vr.png");
+}
+
+#PatientInfoIcon {
+    background-image: url("../Art/patient-data.png");
 }

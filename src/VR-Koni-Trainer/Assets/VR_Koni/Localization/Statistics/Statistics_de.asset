@@ -41,15 +41,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32790929203200
-    m_Localized: LLETZ Score 0-3
+    m_Localized: LLETZ-Score 0-3
     m_Metadata:
       m_Items: []
   - m_Id: 32828451446784
-    m_Localized: LLETZ Score 4-8
+    m_Localized: LLETZ-Score 4-8
     m_Metadata:
       m_Items: []
   - m_Id: 32864132390912
-    m_Localized: LLETZ Score >8
+    m_Localized: LLETZ-Score >8
     m_Metadata:
       m_Items: []
   - m_Id: 32755067904000
@@ -68,7 +68,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32050244476928
-    m_Localized: LLETZ Score
+    m_Localized: LLETZ-Score
     m_Metadata:
       m_Items: []
   - m_Id: 31994011443200
@@ -225,7 +225,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 17028682416644096
-    m_Localized: LLETZ Score
+    m_Localized: LLETZ-Score
     m_Metadata:
       m_Items: []
   - m_Id: 18000000000000001

@@ -1,7 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:localize="UnityEngine.Localization" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="MainMenuAboutView" src="../SubViews/Version/UXML/AboutSubView.uxml"/>
     <ui:Template name="MainMenuAdminView" src="../SubViews/Admin/UXML/MainMenuAdminView.uxml"/>
-    <ui:Template name="MainMenuGuideView" src="../SubViews/Guide/UXML/MainMenuGuideView.uxml"/>
     <ui:Template name="MainMenuHomeView" src="../SubViews/Home/UXML/MainMenuHomeView.uxml"/>
     <ui:Template name="MainMenuSettingsView" src="../SubViews/Settings/UXML/MainMenuSettingsView.uxml"/>
     <ui:Template name="MainMenuStatisticsView" src="../SubViews/Statistics/UXML/MainMenuStatisticsView.uxml"/>
@@ -30,14 +29,6 @@
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button name="GuideButton" display-tooltip-when-elided="true" class="button button-sidebar tablet-hide-unneeded-button" accessibility-label="Guide" tabindex="3">
-                        <ui:VisualElement name="GuideIcon" class="button-icon-sidebar"/>
-                        <ui:Label text="Starthilfe" class="button-sidebar-label">
-                            <Bindings>
-                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Guide.Label"/>
-                            </Bindings>
-                        </ui:Label>
-                    </ui:Button>
                     <ui:Button name="SettingsButton" display-tooltip-when-elided="true" class="button button-sidebar" accessibility-label="Settings" tabindex="4">
                         <ui:VisualElement name="SettingsButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Einstellungen" class="button-sidebar-label">
@@ -50,7 +41,7 @@
                         <ui:VisualElement name="TutorialsButtonIcon" class="button-icon-sidebar"/>
                         <ui:Label text="Tutorials" class="button-sidebar-label">
                             <Bindings>
-                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Tutorials.Label"/>
+                                <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.VRTutorial.Label"/>
                             </Bindings>
                         </ui:Label>
                     </ui:Button>
@@ -86,7 +77,6 @@
                         </ui:VisualElement>
                         <ui:Instance template="MainMenuHomeView" name="MainMenuHomeView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuStatisticsView" name="MainMenuStatisticsView" class="subview main-menu-view"/>
-                        <ui:Instance template="MainMenuGuideView" name="MainMenuGuideView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuSettingsView" name="MainMenuSettingsView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuTutorialsView" name="MainMenuTutorialsView" class="subview main-menu-view"/>
                         <ui:Instance template="MainMenuAdminView" name="MainMenuAdminView" class="subview main-menu-view"/>
@@ -94,15 +84,21 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomActionBar" class="panel-background actionbar">
-                    <ui:Button name="StartVRButton" display-tooltip-when-elided="true" class="button tablet-hide-unneeded-button button-actionbar-bottom button-blue" tabindex="8">
+                    <ui:Button  name="StartVRButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom tablet-hide-unneeded-button button-blue" tabindex="8">
+                         <ui:VisualElement name="VRButtonIcon" class="button-icon-sidebar"/>
+                         <ui:Label class="button-sidebar-label">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="EnterVR.Popup.Header" />
                         </Bindings>
+                        </ui:Label>
                     </ui:Button>
-                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Patient Info" tabindex="9">
+                    <ui:Button  name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom tablet-hide-unneeded-button" tabindex="9">
+                         <ui:VisualElement name="PatientInfoIcon" class="button-icon-sidebar"/>
+                         <ui:Label class="button-sidebar-label">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.PatientInfo.Label" />
                         </Bindings>
+                        </ui:Label>
                     </ui:Button>
                     <ui:VisualElement name="Spacer" class="spacer" />
                     <ui:Button name="LogoutButton" text="Abmelden" display-tooltip-when-elided="true" class="button button-actionbar-bottom" accessibility-label="Logout" tabindex="10">
