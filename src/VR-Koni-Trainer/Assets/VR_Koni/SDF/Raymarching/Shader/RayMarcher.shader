@@ -150,7 +150,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             };
 
             // Debug buffer declarations
-            #if defined(SHADER_API_D3D11)
+            #if defined(SHADER_API_D3D11) || defined(SHADER_API_METAL)
             StructuredBuffer<uint> _DebugShapeTypeIDsAmount;
             StructuredBuffer<float3> _DebugPositions;
             StructuredBuffer<float4> _DebugRotations;
@@ -425,7 +425,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                             : d2;
                 }
                 
-                #if defined(SHADER_API_D3D11)
+                #if defined(SHADER_API_D3D11) || defined(SHADER_API_METAL)
                 // Debug shape rendering
                 if (_DebugEnabled > 0.5) {
                     uint counter = 0;

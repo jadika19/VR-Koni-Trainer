@@ -119,9 +119,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             // Update shape data
             shape = newShape;
             matID = materialID;
-        
-            // Re-register if needed
-            if (wasRegistered && debugEnabled)
+
+            // Re-register, or register for the first time if the shape arrived
+            // after this debugger was already initialized (load order)
+            if (debugEnabled && (wasRegistered || isInitialized))
             {
                 RegisterShape();
             }

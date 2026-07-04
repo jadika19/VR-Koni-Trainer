@@ -62,11 +62,8 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (isInitialized == false)
             {
-                if (OnInitialize != null)
-                {
-                    OnInitialize();
-                    isInitialized = true;
-                }
+                isInitialized = true;
+                OnInitialize?.Invoke();
             }
         }
         
@@ -278,6 +275,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 debugBoxParamsBuffer.Release();
                 debugBoxParamsBuffer = null;
+            }
+
+            if (debugSlingParamsBuffer != null)
+            {
+                debugSlingParamsBuffer.Release();
+                debugSlingParamsBuffer = null;
             }
         }
     }
