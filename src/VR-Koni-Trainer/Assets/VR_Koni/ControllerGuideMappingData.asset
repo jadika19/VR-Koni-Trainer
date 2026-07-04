@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16434daacabb4674baf2a868172b5810, type: 3}
+  m_Name: ControllerGuideMappingData
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.UI.ControllerGuide.ControllerGuideMapping
+  mappings:
+  - actionReference: {fileID: 6972639530819350904, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11991812491415552
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: -6493913391331992944, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11994537140654080
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: 2683726359072817871, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11990399627530240
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: -5626541141634018535, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11991010028785664
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: 2303418144821378803, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11993137073590272
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: -7253060500190673234, guid: f5648e4d53a48c9408543fe1fc5dd0fb,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11994385982132224
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: 7904272356298805229, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11993061265739776
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: -4289430672226363583, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11993061265739776
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - actionReference: {fileID: 236819374497489795, guid: c348712bda248c246b8c49b3db54643f,
+      type: 3}
+    label:
+      m_TableReference:
+        m_TableCollectionName: GUID:e1a67c4edfd96fb46b6bddfeee550284
+      m_TableEntryReference:
+        m_KeyId: 11992603289686016
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
