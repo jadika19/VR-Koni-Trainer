@@ -52,6 +52,8 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
         
         private void OnDetach(DetachFromPanelEvent evt)
         {
+            root?.UnregisterCallback<PointerDownEvent>(HandleRootPointerDown, TrickleDown.TrickleDown);
+            root = null;
         }
 
         private void AddVisualElements()
@@ -79,6 +81,13 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             {
                 hideToken++;
                 ShowInfo();
+            });
+
+            info.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                hideToken++;
+                ShowInfo();
+                evt.StopPropagation();
             });
             
             info.RegisterCallback<PointerLeaveEvent>(_ =>
@@ -115,6 +124,9 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             }
             top.Add(infoBox);
             Add(info);
+
+            root?.UnregisterCallback<PointerDownEvent>(HandleRootPointerDown, TrickleDown.TrickleDown);
+            root?.RegisterCallback<PointerDownEvent>(HandleRootPointerDown, TrickleDown.TrickleDown);
         }
         
         private void HandleHideOnLeave()
@@ -168,8 +180,39 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
 
         private void HideInfo()
         {
+            hideToken++;
             infoBox.style.display = DisplayStyle.None;
             info.RemoveFromClassList("hidden");
+        }
+
+        private void HandleRootPointerDown(PointerDownEvent evt)
+        {
+            if (!IsInfoVisible())
+                return;
+
+            if (evt.target is VisualElement target &&
+                (IsElementOrDescendant(target, infoBox) || IsElementOrDescendant(target, info)))
+                return;
+
+            HideInfo();
+        }
+
+        private bool IsInfoVisible()
+        {
+            return infoBox != null && infoBox.resolvedStyle.display != DisplayStyle.None;
+        }
+
+        private static bool IsElementOrDescendant(VisualElement target, VisualElement parent)
+        {
+            while (target != null)
+            {
+                if (target == parent)
+                    return true;
+
+                target = target.parent;
+            }
+
+            return false;
         }
         
         [UxmlAttribute]
