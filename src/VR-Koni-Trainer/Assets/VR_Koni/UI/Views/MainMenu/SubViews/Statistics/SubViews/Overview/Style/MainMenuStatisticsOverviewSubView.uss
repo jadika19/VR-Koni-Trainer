@@ -39,6 +39,8 @@
     margin-left: auto;
 }
 
+
+
 #OverviewListView {
     border-top-width: var(--border-width-m);
     border-right-width: var(--border-width-m);
@@ -131,4 +133,8 @@
     padding: var(--space-none);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+}
+
+.info-button {
+    min-height: var(--space-l);
 }
