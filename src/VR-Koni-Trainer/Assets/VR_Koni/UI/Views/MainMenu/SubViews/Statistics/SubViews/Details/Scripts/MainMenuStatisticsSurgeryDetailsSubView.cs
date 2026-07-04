@@ -130,7 +130,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.Scripts
             surgery = surgeryPara;
             
             detailsSubView.DisplaySurgeryDetails(surgery);
-            detailsSubView.ShowDetails(surgery.PatientId);
+            detailsSubView.ShowDetails(surgery.PatientId, surgery.ReferenceDepthMin, surgery.ReferenceDepthMax);
 
             depthSubView.DisplaySelectedSurgery(surgery);
             deviationSubView.DisplaySelectedSurgery(surgery);

@@ -235,6 +235,10 @@ MonoBehaviour:
       at the center - not uniform throughout?'
     m_Metadata:
       m_Items: []
+  - m_Id: 317070037836881920
+    m_Localized: 'Reference Range: {0}-{1} mm'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

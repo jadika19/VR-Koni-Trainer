@@ -18,7 +18,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 {
     public class MainMenuStatisticsTrendSubView : IMainMenuView
     {
-        private const int MaxDisplayedTrendSurgeries = 5;
+        private const int MaxDisplayedTrendSurgeries = 10;
 
         public LocalizedString ViewName => new LocalizedString();
         public VisualElement RootElement { get; private set; }
