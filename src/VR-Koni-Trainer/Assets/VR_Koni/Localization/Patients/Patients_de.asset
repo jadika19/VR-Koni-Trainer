@@ -19,82 +19,84 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 2000000000001
-    m_Localized: "Vorgeschichte:\n2022 PAP I\n06/25 PAP IVa, HPV 16 positiv\n07/25
+    m_Localized: "Vorgeschichte:\n{3y} PAP I\n{6y2m} PAP IVap, HPV 16 positiv\n{0y1m} 
       Kolposkopie: auff\xE4llige TZ, PE \u2192 CIN III\n\nAktuell: keine Beschwerden.\n\nAnamnese:\nG0P0,
-      bestehender Kinderwunsch\nKontrazeption: keine\nImpfung: keine\nNikotin: nein\nLP:
-      15.03.2026\nVorerkrankung: Autoimmunthyreopathie (Hashimoto)\nOperationen:
-      keine\nAllergien: keine\nMedikation: Euthyrox\xAE 12,5 \xB5g 1-0-0, Novothyral\xAE
-      75 \xB5g 1-0-0\nFamilienanamnese: leer"
+      bestehender Kinderwunsch\nKontrazeption: keine\nHPV-Impfung: keine\nNikotin:
+      nein\nLetzte Menstruation: {2w2d}\nVorerkrankung: Autoimmunthyreopathie (Hashimoto)\nFr\xFChere
+      Operationen: keine\nAllergien: keine\nMedikation: Euthyrox\xAE 12,5 \xB5g 1-0-0,
+      Novothyral\xAE 75 \xB5g 1-0-0\nFamilienanamnese: leer"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000002
-    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       ausgepr\xE4gte EW-Reaktion 12\u20136 Uhr mit Mosaikbildung. Kein Anhalt f\xFCr
       Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) geplant aufgrund bestehenden
-      Kinderwunsches.\n\nHistologie: CIN III, R0"
+      Kinderwunsches.\n\nHistologie: CIN III "
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000003
-    m_Localized: "Vorgeschichte:\n2021 PAP I\n04/25 PAP IVb, HPV 18 positiv\n05/25
+    m_Localized: "Vorgeschichte:\n{5y} PAP I\n{1y4m} PAP IVb, HPV 18 positiv\n{0y1m}
       Kolposkopie: suspekter Befund, PE \u2192 CIN III\n\nAktuell: keine Beschwerden.\n\nAnamnese:\nG2P2
-      (2018 spP, 2021 spP), Kinderwunsch f\xFCr weiteres Kind\nKontrazeption: orale
-      Kontrazeption bis 2017\nImpfung: keine\nNikotin: nein\nLP: 10.02.2026\nVorerkrankung:
-      keine\nOperationen: keine\nAllergien: keine\nMedikation: keine\nFamilienanamnese:
-      leer"
+      ({7y} spP, {5y} spP), Kinderwunsch f\xFCr weiteres Kind\nKontrazeption: orale
+      Kontrazeption bis {8y}\nHPV-Impfung: keine\nNikotin: nein\nLetzte Menstruation:
+      {2w2d}\nVorerkrankung: keine\nFr\xFChere Operationen: keine\nAllergien: keine\nMedikation:
+      keine\nFamilienanamnese: leer"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000004
-    m_Localized: "Zytologie: PAP IVb\nPortio: T1, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVb\nPortio: T1, major change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T1,
       atypische Gef\xE4\xDFstrukturen und Punktierung bei 3\u20139 Uhr. Kein Anhalt
       f\xFCr Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) geplant aufgrund
-      bestehenden Kinderwunsches.\n\nHistologie: CIN III, R0"
+      bestehenden Kinderwunsches.\n\nHistologie: CIN III"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000005
-    m_Localized: "Vorgeschichte:\nVorbefund 2019 PAP I\n10/25 extern PAP IIID1 und
-      HPV hr others\n01/26 PAP II-p, T2, major change bei 12 Uhr, PE HSIL letztendlich
+    m_Localized: "Vorgeschichte:\nVorbefund {6y} PAP I\n{5y4m} extern PAP IIID1 und
+      HPV hr others\n{0y1m} PAP II-p, T2, major change bei 12 Uhr, PE HSIL letztendlich
       nicht abschlie\xDFend auszuschlie\xDFen\n\nAktuell: keine Beschwerden.\n\nAnamnese:\nG6/P5
-      Z.n. 4x spP, 1x Sectio BEL\nKontrazeption: keine\nImpfung: keine\nNikotin:
-      ja, 10 Zig/d\nLP: 07.04.2026\nVorerkrankung: keine\nOperationen: Z.n. Sectio\nAllergien:
-      keine\nMedikation: L-Thyroxin 50 1-0-0\nFamilienanamnese: leer"
+      Z.n. 4x spP, 1x Sectio BEL\nKontrazeption: keine\nHPV-Impfung: keine\nNikotin:
+      ja, 10 Zig/d\nLetzte Menstruation: {2w2d}\nVorerkrankung: keine\nFr\xFChere
+      Operationen: Z.n. Sectio\nAllergien: keine\nMedikation: L-Thyroxin 50 1-0-0\nFamilienanamnese:
+      leer"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000006
-    m_Localized: "Zytologie:\nPortio:\nCK:\n\nKlinische Untersuchung:\nVulva und
-      Vagina unauff\xE4llig, Fluor albus. Ad\xE4quate Kolposkopie, T2 nach Dilatation
+    m_Localized: "Zytologie:\nPortio:\nCervix:\n\nKlinische Untersuchung:\nVulva
+      und Vagina unauff\xE4llig, Fluor albus. Ad\xE4quate Kolposkopie, T2 nach Dilatation
       mit Cervixspreizer, weiterhin scharfe EW-Reaktion bei 12 Uhr in den CK ziehend,
       erneute PE und ECC erfolgt, kein Anhalt f\xFCr Invasion.\n\nHistologie: XX"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000007
-    m_Localized: "Vorgeschichte:\n2023 PAP I\n09/25 PAP IIID2, HPV 31 positiv\n11/25
+    m_Localized: "Vorgeschichte:\n{3y} PAP I\n{1y4m} PAP IIID2, HPV 31 positiv\n{0y1m}
       Kolposkopie: auff\xE4llig (TZ Typ 2), PE \u2192 CIN II\n\nAktuell: keine Beschwerden,
-      Z.n. Menopause 2022.\n\nAnamnese:\nG3P3 (1999, 2001, 2005 spP), kein Kinderwunsch\nKontrazeption:
-      keine\nImpfung: keine\nNikotin: nein\nLP: 12.01.2026\nVorerkrankung: Arterielle
-      Hypertonie, Dyslipid\xE4mie\nOperationen: keine\nAllergien: keine\nMedikation:
-      Ramipril 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1\nFamilienanamnese: Mutter: Mammakarzinom"
+      Z.n. Menopause 2022.\n\nAnamnese:\nG3P3 ({25y}, {23y}, {21y} spP), kein Kinderwunsch\nKontrazeption:
+      keine\nHPV-Impfung: keine\nNikotin: nein\nLetzte Menstruation: {2w2d}\nVorerkrankung:
+      Arterielle Hypertonie, Dyslipid\xE4mie\nFr\xFChere Operationen: keine\nAllergien:
+      keine\nMedikation: Ramipril 5 mg 1-0-0, Atorvastatin 20 mg 0-0-1\nFamilienanamnese:
+      Mutter: Mammakarzinom"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000008
-    m_Localized: "Zytologie: PAP IIID2\nPortio: T2, minor change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IIID2\nPortio: T2, minor change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       feine Mosaikbildung bei 6\u20139 Uhr mit m\xE4\xDFiger EW-Reaktion. Kein Anhalt
       f\xFCr Invasion.\n\nHistologie: CIN II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000009
-    m_Localized: "Vorgeschichte:\n01/26 erster Vorsorgetermin, PAP IIID1, HPV 16
+    m_Localized: "Vorgeschichte:\n{0y1m} erster Vorsorgetermin, PAP IIID1, HPV 16
       positiv\n\nAktuell: keine Beschwerden.\n\nAnamnese:\nG0P0, Kinderwunsch\nKontrazeption:
-      Kombipille (Microgynon\xAE 20) seit 2021\nImpfung: HPV-Impfung unvollst\xE4ndig
-      (1 Dosis 2018)\nNikotin: nein\nLP: 20.03.2026\nVorerkrankung: keine\nOperationen:
-      keine\nAllergien: Penicillin\nMedikation: Microgynon\xAE 20 1-0-0\nFamilienanamnese:
-      leer"
+      Kombipille (Microgynon\xAE 20) seit {3y}\nHPV-Impfung: HPV-Impfung unvollst\xE4ndig
+      (1 Dosis {1y})\nNikotin: nein\nLetzte Menstruation: {2w2d}\nVorerkrankung:
+      keine\nFr\xFChere Operationen: keine\nAllergien: Penicillin\nMedikation: Microgynon\xAE
+      20 1-0-0\nFamilienanamnese: leer"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000010
-    m_Localized: "Zytologie: PAP IIID1\nPortio: T1, minor change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IIID1\nPortio: T1, minor change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T1,
       fein-mosaikartiges Epithel bei 12 Uhr, scharfe EW-Reaktion. Kein Anhalt f\xFCr
       Invasion. Verlaufsbeobachtung nach 6 Monaten geplant, ggf. LLETZ bei Persistenz.\n\nHistologie:
@@ -102,17 +104,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000011
-    m_Localized: "Vorgeschichte:\n2022 PAP I\n03/25 PAP IVa, HPV 33 positiv\n04/25
+    m_Localized: "Vorgeschichte:\n{3y} PAP I\n{1y1m} PAP IVa, HPV 33 positiv\n{0y1m}
       Kolposkopie: major change, PE \u2192 CIN II\u2013III\n\nAktuell: gelegentlich
       postkoitale Blutung.\n\nAnamnese:\nG1P1 (2015 spP), Kinderwunsch f\xFCr weiteres
-      Kind\nKontrazeption: Hormonspirale (Mirena\xAE) bis 01/26 explantiert\nImpfung:
-      keine\nNikotin: ja, 5 Zig/d\nLP: 05.02.2026\nVorerkrankung: Schilddr\xFCsenknoten
-      (euthyreot)\nOperationen: keine\nAllergien: keine\nMedikation: keine\nFamilienanamnese:
+      Kind\nKontrazeption: Hormonspirale (Mirena\xAE) bis {0y2m} explantiert\nHPV-Impfung:
+      keine\nNikotin: ja, 5 Zig/d\nLetzte Menstruation: {2w2d}\nVorerkrankung: Schilddr\xFCsenknoten
+      (euthyreot)\nFr\xFChere Operationen: keine\nAllergien: keine\nMedikation: keine\nFamilienanamnese:
       leer"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000012
-    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       dichte EW-Reaktion 9\u20133 Uhr, Mosaikbildung und Punktierung. Kein Anhalt
       f\xFCr Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) geplant aufgrund
@@ -120,16 +122,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000013
-    m_Localized: "Vorgeschichte:\n2023 PAP I\n08/25 PAP IVa, HPV 52 positiv\n10/25
+    m_Localized: "Vorgeschichte:\n{3y} PAP I\n{1y3m} PAP IVa, HPV 52 positiv\n{0y1m}
       Kolposkopie: major change, PE \u2192 CIN II\n\nAktuell: keine Beschwerden.\n\nAnamnese:\nG1P0
-      (1x Abortus 2022), Kinderwunsch\nKontrazeption: keine\nImpfung: keine\nNikotin:
-      nein\nLP: 01.03.2026\nVorerkrankung: keine\nOperationen: keine\nAllergien:
-      Ibuprofen\nMedikation: Fols\xE4ure 400 \xB5g 1-0-0\nFamilienanamnese: Gro\xDFmutter:
-      Ovarialkarzinom"
+      (1x Abortus {3y}), Kinderwunsch\nKontrazeption: keine\nHPV-Impfung: keine\nNikotin:
+      nein\nLetzte Menstruation: {2w2d}\nVorerkrankung: keine\nFr\xFChere Operationen:
+      keine\nAllergien: Ibuprofen\nMedikation: Fols\xE4ure 400 \xB5g 1-0-0\nFamilienanamnese:
+      Gro\xDFmutter: Ovarialkarzinom"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000014
-    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       EW-Reaktion 11\u20132 Uhr mit Mosaikbildung. Kein Anhalt f\xFCr Invasion. Gewebeschonendes
       Vorgehen (schmales LLETZ) geplant aufgrund Kinderwunsches.\n\nHistologie: CIN
@@ -137,14 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000015
-    m_Localized: "Vorgeschichte:\n2022 PAP I\n11/25 PAP IIID2, HPV 45 positiv\n01/26
-      Kolposkopie: TZ Typ 3 (eingeschr\xE4nkt), ECC \u2192 CIN II\n\nAktuell: keine
-      Beschwerden, postmenopausal seit 2010.\n\nAnamnese:\nG2P2 (1985, 1988 spP),
-      kein Kinderwunsch\nKontrazeption: keine\nImpfung: keine\nNikotin: Ex-Raucherin
-      (aufgeh\xF6rt 2000, ca. 20 Packungsjahre)\nLP: 20.12.2025\nVorerkrankung: Diabetes
-      mellitus Typ 2, Arterielle Hypertonie, Osteoporose\nOperationen: Cholezystektomie
-      2015\nAllergien: keine\nMedikation: Metformin 850 mg 1-0-1, Ramipril 10 mg
-      1-0-0, Alendronat 70 mg 1x/Woche\nFamilienanamnese: Schwester: Endometriumkarzinom"
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000016
@@ -156,17 +151,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000017
-    m_Localized: "Vorgeschichte:\n2021 PAP I\n07/25 PAP IIID1, HPV hr others\n11/25
-      PAP IIID2 (Persistenz)\n01/26 Kolposkopie: auff\xE4llig (TZ Typ 3), ECC \u2192
-      CIN I\u2013II\n\nAktuell: keine Beschwerden, postmenopausal seit 2015.\n\nAnamnese:\nG3P3
-      (1990, 1993, 1997 spP), kein Kinderwunsch\nKontrazeption: keine\nImpfung: keine\nNikotin:
-      ja, 15 Zig/d\nLP: 05.01.2026\nVorerkrankung: Arterielle Hypertonie\nOperationen:
-      Appendektomie 1981\nAllergien: keine\nMedikation: Bisoprolol 5 mg 1-0-0, Hydrochlorothiazid
-      25 mg 1-0-0\nFamilienanamnese: leer"
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000018
-    m_Localized: "Zytologie: PAP IIID2\nPortio: T3, eingeschr\xE4nkte Beurteilbarkeit\nCK:
+    m_Localized: "Zytologie: PAP IIID2\nPortio: T3, eingeschr\xE4nkte Beurteilbarkeit\nCervix:
       suspekt\n\nKlinische Untersuchung:\nVulva und Vagina atrophisch. Eingeschr\xE4nkte
       Kolposkopie (TZ Typ 3). Nach Dilatation EW-Reaktion im unteren CK-Abschnitt
       sichtbar, Mosaikbildung. ECC: CIN I\u2013II. Indikation zur Konisation bei
@@ -174,20 +163,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000019
-    m_Localized: "Vorgeschichte:\n2023 PAP I\n05/25 PAP IVa, HPV 16 positiv\n06/25
-      Kolposkopie: major change, PE \u2192 CIN III\n\nAktuell: keine Beschwerden.\n\nAnamnese:\nG1P1
-      (2023 spP), Kinderwunsch f\xFCr weiteres Kind\nKontrazeption: keine\nImpfung:
-      HPV-Impfung 2008 (unvollst\xE4ndig, 1 Dosis)\nNikotin: nein\nLP: 28.02.2026\nVorerkrankung:
-      keine\nOperationen: keine\nAllergien: keine\nMedikation: keine\nFamilienanamnese:
-      leer"
+    m_Localized: ???
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000020
-    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCK: unauff\xE4llig\n\nKlinische
+    m_Localized: "Zytologie: PAP IVa\nPortio: T2, major change\nCervix: unauff\xE4llig\n\nKlinische
       Untersuchung:\nVulva und Vagina unauff\xE4llig. Ad\xE4quate Kolposkopie T2,
       ausgepr\xE4gte EW-Reaktion 12\u20133 Uhr mit Mosaikbildung und Leukoplakie.
       Kein Anhalt f\xFCr Invasion. Gewebeschonendes Vorgehen (schmales LLETZ) aufgrund
-      Kinderwunsches geplant.\n\nHistologie: CIN III, R0"
+      Kinderwunsches geplant.\n\nHistologie: CIN III"
     m_Metadata:
       m_Items: []
   - m_Id: 24228614924828672

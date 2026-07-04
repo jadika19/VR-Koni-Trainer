@@ -1,0 +1,80 @@
+.home-content {
+    padding: var(--space-l);
+}
+
+.home-intro {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-l);
+}
+
+/* Tip banner + motivation box share the same "callout" shape */
+
+.home-tip-banner,
+.home-motivation-box {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-m);
+    padding: var(--space-s) var(--space-m);
+    margin-bottom: var(--space-l);
+}
+
+.home-tip-banner {
+    border-left-width: var(--border-width-l);
+    border-left-color: var(--color-accent);
+}
+
+.home-motivation-box__label,
+.home-path-card__title {
+    -unity-font-style: bold;
+}
+
+.home-tip-banner__icon,
+.home-motivation-box__icon {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    flex-shrink: 0;
+    margin-right: var(--space-s);
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--color-accent);
+}
+
+.home-tip-banner__icon      { background-image: url("../Art/hand.svg"); }
+.home-motivation-box__icon  { background-image: url("../Art/target.svg"); }
+
+/* Path cards (Beginner / Expert) */
+
+.home-path-cards {
+    width: 100%;
+    flex-direction: row;
+    margin-bottom: var(--space-l);
+}
+
+.home-path-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-m);
+    padding: var(--space-m);
+}
+
+.home-path-card__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: var(--space-s);
+}
+
+.home-path-card__icon {
+    width: var(--sidebar-button-size-vr);
+    height: var(--sidebar-button-size-vr);
+    flex-shrink: 0;
+    margin-right: var(--space-m);
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--color-accent);
+}
+
+.home-path-card__icon--beginner { background-image: url("../Art/vr.svg"); }
+.home-path-card__icon--expert   { background-image: url("../Art/play.svg"); }
+
+.home-footer {
+    -unity-text-align: middle-center;
+    color: var(--color-text-secondary);
+}

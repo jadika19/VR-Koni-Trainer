@@ -32,3 +32,7 @@ Label {
 .color-warning {
     color : var(--color-warning);
 }
+
+.word-wrap {
+    white-space: normal;
+}
