@@ -12,6 +12,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
     {
         public event Action OnRetryClicked;
         public event Action<NextcloudReviewPackageEntry> OnDownloadClicked;
+        public event Action<NextcloudReviewPackageEntry> OnCancelDownloadClicked;
         public event Action<NextcloudReviewPackageEntry> OnSelectSourceClicked;
         public event Action OnResetSourceClicked;
 
@@ -39,6 +40,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private readonly LocalizedString errorLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.ErrorLabel" };
         private readonly LocalizedString selectedLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Selected" };
         private readonly LocalizedString selectSourceLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.SelectSource" };
+        private readonly LocalizedString unknownDeviceLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.UnknownDevice" };
 
         public void SetupVisualElements(VisualElement root)
         {
@@ -89,7 +91,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 {
                     if (actionButton.userData is NextcloudReviewPackageEntry pkg)
                     {
-                        if (actionButton.ClassListContains("select-source-button"))
+                        if (actionButton.ClassListContains("cancel-button"))
+                            OnCancelDownloadClicked?.Invoke(pkg);
+                        else if (actionButton.ClassListContains("select-source-button"))
                             OnSelectSourceClicked?.Invoke(pkg);
                         else
                             OnDownloadClicked?.Invoke(pkg);
@@ -113,7 +117,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
                 actionButton.userData = package;
 
-                nameLabel.text = string.IsNullOrEmpty(package.DeviceName) ? System.IO.Path.GetFileNameWithoutExtension(package.RemotePath) : package.DeviceName;
+                // The remote file name contains the device-id hash, so never show it directly.
+                // The human device name is only known once the package's manifest has been read
+                // (i.e. after download); until then, show a neutral placeholder.
+                nameLabel.text = string.IsNullOrEmpty(package.DeviceName)
+                    ? (unknownDeviceLabelLocalized.GetLocalizedString() ?? "Unknown device")
+                    : package.DeviceName;
                 
                 string dateStr = dateLabelLocalized.GetLocalizedString() ?? "Date";
                 string sizeStr = sizeLabelLocalized.GetLocalizedString() ?? "Size";
@@ -123,6 +132,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.RemoveFromClassList("error-button");
                 actionButton.RemoveFromClassList("completed-button");
                 actionButton.RemoveFromClassList("select-source-button");
+                actionButton.RemoveFromClassList("cancel-button");
                 actionButton.SetEnabled(true);
                 
                 if (downloadErrors.TryGetValue(package.RemotePath, out string err))
@@ -152,8 +162,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                     }
                     else
                     {
+                        // While downloading, the action button doubles as a cancel control so a
+                        // running download can be aborted. Final styling is left to the UXML/USS pass.
                         actionButton.text = $"{Mathf.FloorToInt(prog * 100)}%";
-                        actionButton.SetEnabled(false);
+                        actionButton.AddToClassList("cancel-button");
+                        actionButton.SetEnabled(true);
                     }
                 }
                 else
@@ -214,6 +227,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             downloadProgress.Remove(package.RemotePath);
             downloadErrors[package.RemotePath] = error;
             packageListView.RefreshItems();
+        }
+
+        public void ResetDownload(NextcloudReviewPackageEntry package)
+        {
+            downloadProgress.Remove(package.RemotePath);
+            downloadErrors.Remove(package.RemotePath);
+            packageListView.RefreshItems();
+        }
+
+        public void ShowErrorPopup(string message)
+        {
+            // TODO frontend
+            
+            Debug.LogError($"[NextcloudImport] {message}");
         }
 
         public void SetSelectedSource(string remotePath)

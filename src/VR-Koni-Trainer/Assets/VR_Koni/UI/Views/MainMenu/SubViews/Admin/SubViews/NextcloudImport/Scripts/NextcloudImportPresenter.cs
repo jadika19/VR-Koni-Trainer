@@ -21,6 +21,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private CancellationTokenSource fetchCts;
         private int fetchGeneration;
         private IReadOnlyList<NextcloudReviewPackageEntry> latestPackages;
+        private readonly Dictionary<string, CancellationTokenSource> downloadCts = new();
 
         public NextcloudImportPresenter(INextcloudReviewImportService importService, IReviewDataSourceService dataSourceService)
         {
@@ -32,6 +33,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         {
             View.OnRetryClicked += HandleRetryClicked;
             View.OnDownloadClicked += HandleDownloadClicked;
+            View.OnCancelDownloadClicked += HandleCancelDownloadClicked;
             View.OnSelectSourceClicked += HandleSelectSourceClicked;
             View.OnResetSourceClicked += HandleResetSourceClicked;
 
@@ -45,6 +47,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         {
             View.OnRetryClicked -= HandleRetryClicked;
             View.OnDownloadClicked -= HandleDownloadClicked;
+            View.OnCancelDownloadClicked -= HandleCancelDownloadClicked;
             View.OnSelectSourceClicked -= HandleSelectSourceClicked;
             View.OnResetSourceClicked -= HandleResetSourceClicked;
 
@@ -124,21 +127,25 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 {
                     Debug.LogError($"[NextcloudImportPresenter] Failed to fetch packages: {ex.Message}");
                     View.ShowError(ex.Message);
+                    View.ShowErrorPopup(ex.Message);
                 }
             }
         }
 
         private async void HandleDownloadClicked(NextcloudReviewPackageEntry package)
         {
+            CancellationTokenSource cts = new();
+            downloadCts[package.RemotePath] = cts;
+
             try
             {
-                Progress<float> progress = new Progress<float>(p => 
+                Progress<float> progress = new Progress<float>(p =>
                 {
                     View.SetDownloadProgress(package, p);
                 });
 
-                ReviewDataSource source = await importService.DownloadPackageAsync(package, progress, CancellationToken.None);
-                
+                ReviewDataSource source = await importService.DownloadPackageAsync(package, progress, cts.Token);
+
                 if (source != null)
                 {
                     if (!string.IsNullOrEmpty(source.Name))
@@ -150,14 +157,32 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 }
                 else
                 {
-                    View.FailDownload(package, "Download cancelled or failed.");
+                    // Null result means the import was cancelled: reset the row to its idle state
+                    View.ResetDownload(package);
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                View.ResetDownload(package);
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[NextcloudImportPresenter] Download failed for {package.RemotePath}: {ex}");
                 View.FailDownload(package, ex.Message);
+                View.ShowErrorPopup(ex.Message);
             }
+            finally
+            {
+                if (downloadCts.TryGetValue(package.RemotePath, out CancellationTokenSource stored) && stored == cts)
+                    downloadCts.Remove(package.RemotePath);
+                cts.Dispose();
+            }
+        }
+
+        private void HandleCancelDownloadClicked(NextcloudReviewPackageEntry package)
+        {
+            if (downloadCts.TryGetValue(package.RemotePath, out CancellationTokenSource cts))
+                cts.Cancel();
         }
 
         private void HandleSelectSourceClicked(NextcloudReviewPackageEntry package)
@@ -218,6 +243,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 fetchCts.Dispose();
                 fetchCts = null;
             }
+            
+            foreach (CancellationTokenSource cts in downloadCts.Values)
+                cts.Cancel();
         }
 
         public void Dispose()
