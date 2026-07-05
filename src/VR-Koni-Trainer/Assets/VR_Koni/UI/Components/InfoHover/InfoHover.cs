@@ -151,8 +151,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             Vector2 worldPos = info.worldBound.position;
             Vector2 localPs = infoBox.parent.WorldToLocal(worldPos);
             
-            info.AddToClassList("hidden");
-
             infoBox.style.position = Position.Absolute;
             infoBox.style.display = DisplayStyle.Flex;
             infoBox.BringToFront();
@@ -174,7 +172,15 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
                 preferredY = Mathf.Clamp(preferredY, 0f, Mathf.Max(0f, parentHeight - boxHeight - 4f));
             }
 
-            infoBox.style.left = localPs.x;
+            float preferredX = localPs.x;
+            float parentWidth = infoBox.parent.resolvedStyle.width;
+            float boxWidth = infoBox.resolvedStyle.width;
+            if (parentWidth > 0f && boxWidth > 0f)
+            {
+                preferredX = Mathf.Clamp(preferredX, 0f, Mathf.Max(0f, parentWidth - boxWidth - 4f));
+            }
+
+            infoBox.style.left = preferredX;
             infoBox.style.top = preferredY;
         }
 

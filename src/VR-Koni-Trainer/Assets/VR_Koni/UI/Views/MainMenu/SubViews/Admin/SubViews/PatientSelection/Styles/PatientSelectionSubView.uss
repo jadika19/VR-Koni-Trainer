@@ -249,12 +249,18 @@
 }
 
 #PatientLLETZInfo .info-button {
-    width: var(--font-size-m); 
-    height: var(--font-size-m);
+    width: var(--space-l); 
+    height: var(--space-l);
     font-size: var(--font-size-m);
     margin: var(--space-none);
     padding: var(--space-none);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
     margin-right: 0;
+}
+
+.info-button {
+    min-height: var(--space-l);
+    min-width: var(--space-l);
+    font-size: var(--font-size-m);
 }
