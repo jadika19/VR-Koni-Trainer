@@ -120,7 +120,7 @@
 }
 
 .column-header-info {
-    margin-left: var(--space-2xs);
+    margin-right: var(--space-2xs);
     flex-shrink: 0;
 }
 

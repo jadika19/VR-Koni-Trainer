@@ -349,8 +349,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 info.TableEntry = explanationEntry;
                 info.HierarchyDepth = 10;
 
-                headerContent.Add(label);
                 headerContent.Add(info);
+                headerContent.Add(label);
                 return headerContent;
             };
             col.bindHeader   = _ => { };
