@@ -169,18 +169,21 @@
     overflow: visible;
 }
 
+.parameter-title {
+    -unity-font-style: bold;
+    font-size: var(--font-size-s);
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+}
+
 .parameter-header {
     flex-direction: row;
     align-items: center;
     margin-bottom: var(--space-xs);
-}
-
-.parameter-title {
-    -unity-font-style: bold;
-    font-size: var(--font-size-s);
-    margin-left: var(--space-xs);
-    flex-grow: 1;
     white-space: normal;
+    min-width: 0;
 }
 
 .depth-row {
@@ -240,27 +243,15 @@
     -unity-text-align: middle-center;
 }
 
-.patient-lletz-info {
-    overflow: visible;
-    width: var(--font-size-m);
-    height: var(--font-size-m);           
-    min-width: var(--font-size-m);                
-    flex-shrink: 0;   
-}
-
-#PatientLLETZInfo .info-button {
-    width: var(--space-l); 
-    height: var(--space-l);
+#PatientLLETZInfo, .info-button {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    min-height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
     font-size: var(--font-size-m);
     margin: var(--space-none);
     padding: var(--space-none);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    margin-right: 0;
-}
-
-.info-button {
-    min-height: var(--space-l);
-    min-width: var(--space-l);
-    font-size: var(--font-size-m);
+    margin-right: var(--space-xs);
 }

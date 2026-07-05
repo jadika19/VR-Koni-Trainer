@@ -128,7 +128,7 @@
     width: var(--space-l);
     height: var(--space-l);
     font-size: var(--font-size-m);
-    min-width: var(--space-l);
+    min-width: var(--nav-icon-size);
     margin: var(--space-none);
     padding: var(--space-none);
     -unity-font-style: bold;
@@ -136,5 +136,9 @@
 }
 
 .info-button {
-    min-height: var(--space-l);
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
+    min-height: var(--nav-icon-size);
+    font-size: var(--font-size-m);
 }

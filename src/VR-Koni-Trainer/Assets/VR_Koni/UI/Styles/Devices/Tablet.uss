@@ -5,8 +5,6 @@
     --font-size-m: var(--font-size-tablet-body);
     --font-size-xl: var(--font-size-2xl);
     
-    --space-l: var(--space-3xl); /* 48px */
-
     --target-size-min: var(--space-3xl);
     --input-min-height: var(--target-size-comfortable);
     --close-button-size: var(--target-size-comfortable);
@@ -114,11 +112,4 @@
 #VRKoniLogo {
     width: 70px;
     height: 70px;
-}
-
-.info-button {
-    width: var(--space-xl);
-    height: var(--space-xl);
-    min-width: var(--space-xl);
-    min-height: var(--space-xl);
 }
