@@ -36,6 +36,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void Start()
         {
             ApplyPatientTextureIfNeeded();
+
+            if (rayMarchMaterial == null)
+            {
+                Debug.LogError("[RayMarchHelper] Kein rayMarchMaterial zugewiesen – Koni kann nicht gerendert werden.", this);
+            }
+            if (object1 == null)
+            {
+                Debug.LogWarning("[RayMarchHelper] object1 (Koni-Transform) fehlt – _ObjectOnePos wird nie aktualisiert.", this);
+            }
+            if (object2 == null)
+            {
+                Debug.LogWarning("[RayMarchHelper] object2 (Cutout-Transform) fehlt – _ObjectTwoPos wird nie aktualisiert.", this);
+            }
         }
 
         private void Update()
@@ -59,6 +72,24 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             rayMarchMaterial.SetVector(renderFlagsUniform, renderFlags);
 
             ApplyPatientTextureIfNeeded();
+
+            // Throttled diagnostics while the SDF debug overlay is active: koni position
+            // and camera distance (the raymarcher culls everything beyond 3 m)
+            if (Application.isPlaying && SDFDebugDrawer.DebugRenderingActive && Time.frameCount % 300 == 0)
+            {
+                Camera cam = Camera.main;
+                string camInfo = "Kamera: unbekannt (Camera.main fehlt)";
+                if (cam != null && object1 != null)
+                {
+                    float camDist = Vector3.Distance(cam.transform.position, object1.position);
+                    camInfo = $"Kamera-Abstand zur Koni: {camDist:F2} m";
+                    if (camDist > 3f)
+                    {
+                        camInfo += "  (>3 m: Raymarcher rendert hier NICHTS!)";
+                    }
+                }
+                Debug.Log($"[RayMarchHelper] Koni-Pos: {(object1 != null ? object1.position.ToString() : "n/a")}, {camInfo}", this);
+            }
         }
 
         public void ApplyPatientTextureIfNeeded()

@@ -108,6 +108,20 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (isInitialized && isRegistered)
             {
                 debugDrawer.UpdatePosition(shapeID, transform.position, GetRotationAsFloat4());
+
+                // Throttled diagnostics: correlate this shape's world position with the
+                // koni so a missing overlay can be attributed (wrong position vs. shader)
+                if (Application.isPlaying && Time.frameCount % 300 == 0)
+                {
+                    string koniInfo = "";
+                    if (TryGetComponent(out SDFSling sling) && sling.KoniTransform != null)
+                    {
+                        float cm = Vector3.Distance(transform.position, sling.KoniTransform.position) * 100f;
+                        koniInfo = $", Abstand zur Koni: {cm:F1} cm";
+                    }
+                    Debug.Log($"[SDFDebugger] '{name}' registriert (ID {shapeID}), " +
+                              $"Welt-Pos: {transform.position}{koniInfo}", this);
+                }
             }
         }
     

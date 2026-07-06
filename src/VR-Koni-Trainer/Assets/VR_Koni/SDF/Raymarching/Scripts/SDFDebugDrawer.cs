@@ -32,6 +32,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private uint nextId;
         private List<DebugShape> debugShapes = new List<DebugShape>();
+
+        /// <summary>
+        /// True while debug shapes are being rendered. Other components (e.g.
+        /// RayMarchHelper) use this to gate their diagnostic logging.
+        /// </summary>
+        public static bool DebugRenderingActive { get; private set; }
         
         [Header("References")]
         [SerializeField] private Material rayMarchingMaterial;
@@ -92,6 +98,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             // Global instead of a material property: reaches the shader regardless of
             // which material instance the renderer actually draws with, and is immune
             // to SRP-batcher per-material binding quirks
+            DebugRenderingActive = enable;
             Shader.SetGlobalFloat("_SDFDebugActive", enable ? 1f : 0f);
         }
 
