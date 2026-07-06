@@ -74,7 +74,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             ApplyPatientTextureIfNeeded();
 
             // Throttled diagnostics while the SDF debug overlay is active: koni position
-            // and camera distance (the raymarcher culls everything beyond 3 m)
+            // and camera distance (the raymarcher culls everything beyond 3 m).
+            // Editor-only and only while debug shapes are registered
+#if UNITY_EDITOR
             if (Application.isPlaying && SDFDebugDrawer.DebugRenderingActive && Time.frameCount % 300 == 0)
             {
                 Camera cam = Camera.main;
@@ -90,6 +92,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 }
                 Debug.Log($"[RayMarchHelper] Koni-Pos: {(object1 != null ? object1.position.ToString() : "n/a")}, {camInfo}", this);
             }
+#endif
         }
 
         public void ApplyPatientTextureIfNeeded()

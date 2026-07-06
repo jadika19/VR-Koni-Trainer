@@ -110,7 +110,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 debugDrawer.UpdatePosition(shapeID, transform.position, GetRotationAsFloat4());
 
                 // Throttled diagnostics: correlate this shape's world position with the
-                // koni so a missing overlay can be attributed (wrong position vs. shader)
+                // koni so a missing overlay can be attributed (wrong position vs. shader).
+                // Editor-only and only while a shape is registered (= Debug Enabled)
+#if UNITY_EDITOR
                 if (Application.isPlaying && Time.frameCount % 300 == 0)
                 {
                     string koniInfo = "";
@@ -122,6 +124,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     Debug.Log($"[SDFDebugger] '{name}' registriert (ID {shapeID}), " +
                               $"Welt-Pos: {transform.position}{koniInfo}", this);
                 }
+#endif
             }
         }
     
