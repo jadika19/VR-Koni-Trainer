@@ -72,17 +72,32 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             RegenerateDebugSDFs();
         }
         
-        private void OnDestroy()
+        private void OnDisable()
         {
+            // Never leave _DebugEnabled=1 behind with released buffers — on Metal the
+            // whole raymarch draw call dies on unbound buffer reads (koni disappears)
+            if (rayMarchingMaterial != null)
+            {
+                rayMarchingMaterial.SetInt("_DebugEnabled", 0);
+            }
             CleanupDebugBuffers();
         }
-        
+
+        private void OnDestroy()
+        {
+            if (rayMarchingMaterial != null)
+            {
+                rayMarchingMaterial.SetInt("_DebugEnabled", 0);
+            }
+            CleanupDebugBuffers();
+        }
+
         private void RegenerateDebugSDFs()
         {
             // Clear previous buffers
             CleanupDebugBuffers();
 
-            if (debugShapes.Count == 0)
+            if (debugShapes.Count == 0 || !isActiveAndEnabled)
             {
                 // No shapes to render, disable debug rendering
                 rayMarchingMaterial.SetInt("_DebugEnabled", 0);
