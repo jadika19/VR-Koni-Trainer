@@ -238,9 +238,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             // Enable debug rendering
             SetDebugRenderingEnabled(true);
 #if UNITY_EDITOR
-            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN – {totalShapes} Shape(s) " +
+            Debug.Log($"[SDFDebugDrawer] Debug rendering ON – {totalShapes} shape(s) " +
                       $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}) " +
-                      $"auf Material '{rayMarchingMaterial.name}'.", this);
+                      $"on material '{rayMarchingMaterial.name}'.", this);
 #endif
         }
         

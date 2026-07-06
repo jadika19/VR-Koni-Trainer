@@ -71,9 +71,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
             else if (debugEnabled)
             {
-                Debug.LogWarning($"[SDFDebugger] '{name}': Debug angehakt, aber nicht bereit – " +
-                                 $"initialized={isInitialized}, shape={(shape != null ? "ok" : "FEHLT")}, " +
-                                 $"drawer={(debugDrawer != null ? "ok" : "FEHLT")}.", this);
+                Debug.LogWarning($"[SDFDebugger] '{name}': debug enabled but not ready – " +
+                                 $"initialized={isInitialized}, shape={(shape != null ? "ok" : "MISSING")}, " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "MISSING")}.", this);
             }
         }
     
@@ -119,10 +119,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     if (TryGetComponent(out SDFSling sling) && sling.KoniTransform != null)
                     {
                         float cm = Vector3.Distance(transform.position, sling.KoniTransform.position) * 100f;
-                        koniInfo = $", Abstand zur Koni: {cm:F1} cm";
+                        koniInfo = $", distance to koni: {cm:F1} cm";
                     }
-                    Debug.Log($"[SDFDebugger] '{name}' registriert (ID {shapeID}), " +
-                              $"Welt-Pos: {transform.position}{koniInfo}", this);
+                    Debug.Log($"[SDFDebugger] '{name}' registered (ID {shapeID}), " +
+                              $"world pos: {transform.position}{koniInfo}", this);
                 }
 #endif
             }
@@ -157,9 +157,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (debugDrawer == null || shape == null)
             {
-                Debug.LogWarning($"[SDFDebugger] '{name}': Registrierung fehlgeschlagen – " +
-                                 $"drawer={(debugDrawer != null ? "ok" : "FEHLT (Referenz im Inspector setzen!)")}, " +
-                                 $"shape={(shape != null ? "ok" : "FEHLT")}.", this);
+                Debug.LogWarning($"[SDFDebugger] '{name}': registration failed – " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "MISSING (set the reference in the inspector!)")}, " +
+                                 $"shape={(shape != null ? "ok" : "MISSING")}.", this);
                 return;
             }
 
