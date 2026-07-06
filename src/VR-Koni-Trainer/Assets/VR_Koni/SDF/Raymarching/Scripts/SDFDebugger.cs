@@ -69,6 +69,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     UnregisterShape();
                 }
             }
+            else if (debugEnabled)
+            {
+                Debug.LogWarning($"[SDFDebugger] '{name}': Debug angehakt, aber nicht bereit – " +
+                                 $"initialized={isInitialized}, shape={(shape != null ? "ok" : "FEHLT")}, " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "FEHLT")}.", this);
+            }
         }
     
         private void OnEnable()
@@ -130,8 +136,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
         private void RegisterShape()
         {
-            if (debugDrawer == null || shape == null) return;
-        
+            if (debugDrawer == null || shape == null)
+            {
+                Debug.LogWarning($"[SDFDebugger] '{name}': Registrierung fehlgeschlagen – " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "FEHLT (Referenz im Inspector setzen!)")}, " +
+                                 $"shape={(shape != null ? "ok" : "FEHLT")}.", this);
+                return;
+            }
+
             shapeID = debugDrawer.AddDebugShape(shape, transform.position, GetRotationAsFloat4(), matID);
             isRegistered = true;
         }

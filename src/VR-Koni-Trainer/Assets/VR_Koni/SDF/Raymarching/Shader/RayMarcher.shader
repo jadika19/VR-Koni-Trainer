@@ -18,6 +18,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
         _TriplanarBlend("Blend Sharpness", Float) = 1
 
         _RenderFlags("Render Flags (useIndividual, obj1, obj2)", Vector) = (0, 1, 1, 0)
+        _DebugEnabled("SDF Debug Overlay", Float) = 0
         
         // Space Warp
         [HideInInspector] _XRMotionVectorsPass("_XRMotionVectorsPass", Float) = 1.0
@@ -105,6 +106,11 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float4 _SDFCaptureRotQuat;  // ObjectOne's rotation when SDF was captured
 
                 float3 _RenderFlags;
+
+                // Debug overlay toggle. Must live inside UnityPerMaterial: with the SRP
+                // Batcher, loose uniforms outside this cbuffer are not uploaded per
+                // material and silently read 0
+                float _DebugEnabled;
             CBUFFER_END
 
             // Texture declarations
@@ -158,7 +164,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             StructuredBuffer<SphereParams> _DebugSphereParams;
             StructuredBuffer<BoxParams> _DebugBoxParams;
             StructuredBuffer<SlingParams> _DebugSlingParams;
-            bool _DebugEnabled = false;
             #endif
 
             // Pre-computed Koni parameters for optimization

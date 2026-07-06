@@ -91,7 +91,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (rayMarchingMaterial != null)
             {
-                rayMarchingMaterial.SetInt("_DebugEnabled", enable ? 1 : 0);
+                rayMarchingMaterial.SetFloat("_DebugEnabled", enable ? 1f : 0f);
             }
         }
 
@@ -212,6 +212,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
             // Enable debug rendering
             SetDebugRenderingEnabled(true);
+            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN – {totalShapes} Shape(s) " +
+                      $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}) " +
+                      $"auf Material '{rayMarchingMaterial.name}'.", this);
         }
         
         public void UpdatePosition(uint id, float3 position, float4 rotation)
