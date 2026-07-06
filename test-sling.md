@@ -50,6 +50,62 @@ Daraus ergeben sich die Außenmaße der SDF:
   Komponente selbst.
 - Die Debug-Ansicht funktioniert im **Edit-Modus und im Play-Modus** (`ExecuteInEditMode`).
 
+## Editor-Grundlagen: Schlinge zur Koni bewegen (Windows, 3-Tasten-Maus)
+
+Die Koni (Zervix-Modell) findest du in der Hierarchie unter **`SnapPositionKoni → Dounut`**.
+Dorthin muss die Schlinge für den Test (näher als 3,5 cm).
+
+### Scene-View-Navigation
+
+| Aktion | Bedienung |
+|---|---|
+| Auf Objekt zoomen (wichtigster Griff!) | Objekt in Hierarchie anklicken, Maus über die Scene View, **F** drücken (oder Doppelklick in der Hierarchie) |
+| Umkreisen (Orbit) | **Alt + linke Maustaste** ziehen |
+| Verschieben (Pan) | **mittlere Maustaste** (Mausrad drücken) ziehen |
+| Zoomen | **Mausrad** drehen |
+| Front-/Seitenansicht | Achsen-Gizmo **oben rechts** in der Scene View: auf einen Achsenkegel klicken (z. B. Z = Frontansicht); Klick auf den Würfel in der Mitte schaltet **Iso ↔ Persp** um |
+
+Alles an der Koni ist millimeterklein — nach dem Auswählen immer erst **F** drücken, sonst
+sieht man nichts. Wird der Zoom nahe am Objekt „zäh", hilft erneutes F.
+
+### Schlinge bewegen
+
+1. **Das Wurzel-Objekt auswählen** (z. B. `Snare_15w15h`), **nicht** das Kind
+   `ElectroSnareSDF` — dann bewegen sich Mesh und SDF-Overlay gemeinsam (das Overlay folgt
+   dem Kind automatisch mit).
+2. **W** drücken → Move-Tool. Am Objekt erscheinen drei farbige Pfeile:
+   - **Pfeil ziehen** = Bewegung nur entlang dieser Achse (rot=X, grün=Y, blau=Z)
+   - **farbiges Quadrat** zwischen zwei Pfeilen ziehen = Bewegung in dieser Ebene
+   - das weiße Zentrum besser meiden (freies Ziehen in Bildschirmebene, schwer kontrollierbar)
+3. **E** = Rotieren (farbige Kreise = je eine Achse), **R** = Skalieren (nicht verwenden!).
+4. Oben links in der Toolbar ggf. **Local/Global** umschalten — „Local" richtet die Pfeile
+   an der Schlinge aus, praktisch um sie „geradeaus" auf die Koni zuzuschieben.
+
+**Empfohlener Ablauf:**
+
+1. `Dounut` in der Hierarchie anklicken → **F** (Kamera springt zur Koni).
+2. Jetzt in der Hierarchie die Schlinge (z. B. `Snare_15w15h`) anklicken — die Kamera
+   bleibt bei der Koni stehen, aber das Move-Gizmo erscheint an der (weit entfernten)
+   Schlinge. Einfacher: Schlinge anklicken → **F** → grob per Pfeil in Richtung Koni
+   ziehen → wieder `Dounut` → F → Feinjustage.
+3. Alternativ numerisch: `Dounut` auswählen, im Inspector die **Transform-Position ablesen**
+   (Achtung: Weltposition siehst du unten in der Statusleiste bzw. wenn kein Parent
+   verschoben ist), dann bei der Schlingen-Wurzel ähnliche Werte eintragen und von dort
+   feinjustieren. Grobe Nähe reicht — das Overlay erscheint, sobald die Schlinge im
+   3,5-cm-Radius ist.
+4. Für den Deckungsvergleich: Frontansicht über das Achsen-Gizmo + **Iso**-Modus — so
+   siehst du Overlay und Draht unverzerrt übereinander.
+
+### Bewegungen wieder loswerden
+
+- **Edit-Modus:** Jede Bewegung mit **Strg+Z** rückgängig machen. Beim Speichern der Szene
+  aufpassen: verschobene Schlingen nicht mit einchecken (im Overrides-Dropdown der Instanz
+  die `Position`-Einträge per **Revert** zurücksetzen, oder git diff der `.unity` prüfen).
+- **Play-Modus:** Alle Bewegungen werden beim Stoppen automatisch verworfen — gefahrlos zum
+  Ausprobieren. Aber: beim Stoppen sind auch Parameteränderungen weg, und die Spiellogik
+  (GameManager, Sounds) läuft mit. Für den reinen Sichtvergleich ist der **Edit-Modus**
+  meist angenehmer.
+
 ## Test pro Schlinge (für alle 5 wiederholen)
 
 1. In der Hierarchie die Schlingen-Instanz aufklappen und das **Kind-Objekt
@@ -78,6 +134,36 @@ Daraus ergeben sich die Außenmaße der SDF:
    - **Dicke**: Von der Seite prüfen — das Overlay sollte etwa drahtdick sein (~1 mm bei
      `extrusionHeight` 0.0005).
 6. Ergebnis pro Schlinge notieren (passt / zu breit / zu hoch / …).
+
+### Variante: Test im Play-Modus mit VR-Headset (empfohlen für den Realitätscheck)
+
+Das Overlay funktioniert auch im laufenden Spiel — du kannst die Schlinge also **wirklich
+greifen** und zur Koni führen, statt sie im Editor zu verschieben:
+
+1. `Debug Enabled` ☑ setzen — **Achtung beim Start über die Bootstrap-Szene:** Die
+   OP-Szene wird zur Laufzeit von der Festplatte nachgeladen, ungespeicherte Häkchen kommen
+   nicht an. Zwei Wege:
+   - **Vorher:** in `VR_OperationRoom` setzen und die Szene **speichern (Strg+S)**, dann
+     `Bootstrap` starten. (Häkchen nach dem Test wieder entfernen + speichern.)
+   - **Live (empfohlen):** `Bootstrap` starten, im Spiel ins OP-Zimmer navigieren; die
+     nachgeladene Szene erscheint in der Hierarchie als eigener Abschnitt → dort
+     `ElectroSnareSDF` suchen und das Häkchen **während des Play-Modus** setzen. Wirkt
+     sofort, und beim Stoppen ist automatisch alles zurückgesetzt.
+2. Play drücken (mit Headset über Quest Link o. ä. — Editor rendert über D3D11, das Overlay
+   erscheint auch im Headset, da es Teil des normalen Shaders ist).
+3. Schlinge greifen und vor die Koni halten — das bunte Overlay folgt der Schlinge
+   **jeden Frame** (`SDFDebugger.Update()` aktualisiert die GPU-Buffer laufend) und du
+   siehst direkt, ob die SDF-Hülle beim echten Führen auf dem Draht liegt.
+
+Hinweise:
+
+- Die **grüne AABB-Box** (`Show AABB`) ist ein Editor-Gizmo — sie erscheint nur in der
+  Scene View (bzw. Game View mit aktiviertem Gizmos-Button), **nie im Headset**. Die
+  Prüf-Markierung im Headset ist das regenbogenbunte Normalen-Overlay.
+- Im **Standalone-Quest-Build (APK)** ist das Debug-Rendering bewusst wegkompiliert
+  (Shader-Guard nur D3D11/Metal) — der Test funktioniert nur im Editor-Play-Modus.
+- Parameteränderungen während des Play-Modus gehen beim Stoppen verloren (siehe oben) —
+  im Play-Modus nur **beobachten**, Werte im Edit-Modus eintragen.
 
 ### Funktionaler Gegencheck (Play-Modus, optional)
 
