@@ -457,14 +457,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         float dist = sdSling(pos, _DebugSlingParams[k]);
                         float matID = _DebugMatIDs[counter];
                         d = opUnion(float2(dist, matID), d);
-
-                        // TEMP-DIAGNOSE: unübersehbare Markierungskugel (1,5 cm) an jeder
-                        // Debug-Position, unabhängig von den Sling-Parametern. Wieder
-                        // entfernen, sobald das Overlay verifiziert ist.
-                        SphereParams marker;
-                        marker.radius = 0.015;
-                        d = opUnion(float2(sdSphere(pos, marker), matID), d);
-
                         counter++;
                     }
                 }
@@ -715,13 +707,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         else if(d.y == MAT_CUT_SECONDARY) {
                             float4 albedo = float4(triplanarMap(TEXTURE2D_ARGS(_CutTex, sampler_CutTex), _CutTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
                             result.color = float4(basicPhong(p, N, L, albedo) * ao, 1.0);
-                        }
-
-                        // TEMP-DIAGNOSE: solange Debug aktiv ist, ALLES leicht grün tönen.
-                        // Sieht man die Tönung auf der Koni, kommt das Flag im Shader an;
-                        // sieht man sie nicht, bricht die Kette davor ab.
-                        if (_SDFDebugActive > 0.5) {
-                            result.color.rgb = lerp(result.color.rgb, float3(0.0, 1.0, 0.0), 0.35);
                         }
 
                         result.depth = t;
