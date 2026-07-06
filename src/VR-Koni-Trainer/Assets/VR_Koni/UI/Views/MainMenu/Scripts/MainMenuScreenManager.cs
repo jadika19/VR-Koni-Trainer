@@ -230,6 +230,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
+            statisticsView.SetPlatformService(platformService);
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
             statisticsView.SetPatientRepository(patientRepository);
             statisticsView.SetReviewServices(reviewPatientSettings, reviewAssetPathResolver);

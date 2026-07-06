@@ -79,6 +79,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             
             info.RegisterCallback<PointerEnterEvent>(_ =>
             {
+                if (UseTabletDelay) return;
                 hideToken++;
                 ShowInfo();
             });
@@ -92,28 +93,33 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             
             info.RegisterCallback<PointerLeaveEvent>(_ =>
             {
-                HandleHideOnLeave();
+                if (UseTabletDelay) return; // Tablet: nicht auf Leave hin verstecken
+                HideInfo();
             });
 
             info.RegisterCallback<FocusInEvent>(_ =>
             {
+                if (UseTabletDelay) return;
                 hideToken++;
                 ShowInfo();
             });
 
             info.RegisterCallback<FocusOutEvent>(_ =>
             {
-                HandleHideOnLeave();
+                if (UseTabletDelay) return;
+                HideInfo();
             });
             
             infoBox.RegisterCallback<PointerEnterEvent>(_ =>
             {
+                if (UseTabletDelay) return;
                 hideToken++;
             });
 
             infoBox.RegisterCallback<PointerLeaveEvent>(_ =>
             {
-                HandleHideOnLeave();
+                if (UseTabletDelay) return;
+                HideInfo();
             });
 
             VisualElement top = this;
@@ -128,23 +134,6 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             root?.UnregisterCallback<PointerDownEvent>(HandleRootPointerDown, TrickleDown.TrickleDown);
             root?.RegisterCallback<PointerDownEvent>(HandleRootPointerDown, TrickleDown.TrickleDown);
         }
-        
-        private void HandleHideOnLeave()
-        {
-            if (UseTabletDelay)
-            {
-                int token = ++hideToken;
-                schedule.Execute(() =>
-                {
-                    if (token == hideToken)
-                        HideInfo();
-                }).ExecuteLater(HIDE_DELAY_MS);
-            }
-            else
-            {
-                HideInfo();
-            }
-        }
 
         private void ShowInfo()
         {
@@ -158,6 +147,21 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             const float OFFSET = 8f;
             
             PositionInfoBox(localPs, OFFSET);
+            
+            if (UseTabletDelay)
+            {
+                ScheduleAutoHide();
+            }
+        }
+
+        private void ScheduleAutoHide()
+        {
+            int token = hideToken;
+            schedule.Execute(() =>
+            {
+                if (token == hideToken)
+                    HideInfo();
+            }).ExecuteLater(HIDE_DELAY_MS);
         }
 
         private void PositionInfoBox(Vector2 localPs, float offset)
@@ -205,7 +209,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
 
         private bool IsInfoVisible()
         {
-            return infoBox != null && infoBox.resolvedStyle.display != DisplayStyle.None;
+            return infoBox != null && infoBox.style.display == DisplayStyle.Flex;
         }
 
         private static bool IsElementOrDescendant(VisualElement target, VisualElement parent)
