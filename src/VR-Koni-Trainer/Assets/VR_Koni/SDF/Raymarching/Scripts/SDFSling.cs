@@ -180,6 +180,35 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             }
         }
 
+#if UNITY_EDITOR
+        [ContextMenu("Debug: Schlinge zur Koni bewegen")]
+        private void MoveToKoniForDebugging()
+        {
+            if (koniTransform == null)
+            {
+                Debug.LogWarning("Keine Koni-Referenz (koniTransform) gesetzt.");
+                return;
+            }
+
+            // Move the whole snare instance, not just this child, so mesh and SDF stay aligned
+            GameObject instanceRoot = UnityEditor.PrefabUtility.GetNearestPrefabInstanceRoot(gameObject);
+            Transform root = instanceRoot != null ? instanceRoot.transform : transform;
+
+            if (koniTransform.IsChildOf(root))
+            {
+                Debug.LogWarning("Abbruch: Die Koni hängt unter dem zu bewegenden Objekt und würde mitverschoben.");
+                return;
+            }
+
+            UnityEditor.Undo.RecordObject(root, "Schlinge zur Koni bewegen");
+            // Target just above the koni dome (dome top ≈ 2.1 cm above its origin),
+            // so the loop dips into the dome without burying the koni in the instrument
+            Vector3 target = koniTransform.position + (koniTransform.up * 0.02f);
+            root.position += target - transform.position;
+            Debug.Log($"'{root.name}' zur Koni bewegt. Rückgängig mit Strg+Z.");
+        }
+#endif
+
         public long GetContactTime()
         {
             return _contactStopwatch.ElapsedMilliseconds;

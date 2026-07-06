@@ -81,11 +81,20 @@ sieht man nichts. Wird der Zoom nahe am Objekt „zäh", hilft erneutes F.
 4. Oben links in der Toolbar ggf. **Local/Global** umschalten — „Local" richtet die Pfeile
    an der Schlinge aus, praktisch um sie „geradeaus" auf die Koni zuzuschieben.
 
-**Abkürzung — Menü-Werkzeug (empfohlen):** Schlingen-Wurzel (z. B. `Snare_15w15h`) in der
-Hierarchie auswählen, dann Menü **VR_Koni → SDF-Debug → Schlinge zur Koni bewegen**. Das
-verschiebt die Schlinge so, dass ihr SDF-Ursprung exakt auf der Koni liegt — das grüne
-Overlay ist sofort sichtbar (sofern `Debug Enabled` ☑). Rückgängig mit **Strg+Z**. Danach
-mit dem Move-Tool (W) millimeterweise ziehen, um verschiedene Eintauchtiefen zu prüfen.
+**Abkürzung — per Klick zur Koni (empfohlen):** Es gibt zwei gleichwertige Wege
+(beide erscheinen erst, nachdem Unity die Skripte kompiliert hat):
+
+- **Am Skript:** Das Kind `ElectroSnareSDF` auswählen → im Inspector **Rechtsklick auf die
+  Titelzeile der `SDFSling`-Komponente** (oder das ⋮-Symbol rechts oben in der Komponente)
+  → **„Debug: Schlinge zur Koni bewegen"**.
+- **In der Menüleiste:** Schlingen-Wurzel (z. B. `Snare_15w15h`) in der Hierarchie
+  auswählen, dann ganz oben in der **Hauptmenüleiste** (neben File/Edit/Assets/…) das Menü
+  **VR_Koni → SDF-Debug → Schlinge zur Koni bewegen**.
+
+Beides verschiebt die ganze Schlinge so, dass ihre Schlingenöffnung **knapp über der
+Koni-Kuppel** schwebt und leicht eintaucht — das grüne Overlay ist sofort sichtbar (sofern
+`Debug Enabled` ☑) und die Koni bleibt neben dem Instrument erkennbar. Rückgängig mit **Strg+Z**.
+Danach mit dem Move-Tool (W) millimeterweise ziehen, um verschiedene Eintauchtiefen zu prüfen.
 
 **Manueller Ablauf:**
 
@@ -267,7 +276,17 @@ Checkliste in dieser Reihenfolge:
    Im Play-Modus: am Objekt der **tatsächlich gegriffenen** Schlinge prüfen — in der
    Hierarchie während des Spiels `ElectroSnareSDF` suchen und das Häkchen live setzen.
 2. `Debug Drawer`-Feld zugewiesen? Ohne Referenz deaktiviert sich der `SDFDebugger` in `Awake`.
-3. Schlinge nah genug an der Koni (< 3,5 cm)? Sicht auf die Koni-Region (Proxy-Mesh) frei?
+3. Schlinge nah genug an der Koni (< 3,5 cm)? Sicht auf die Koni-Region frei?
+   **Und: Kamera nah genug?** Der Raymarcher rendert nur bis **3 m Abstand** zur
+   (Scene-)Kamera — aus der Raumübersicht ist die Koni grundsätzlich unsichtbar.
+   `Dounut` auswählen und **F** drücken, dann stimmt der Abstand.
+4. **Koni komplett verschwunden (auch ohne Schlinge in der Nähe)?** Dann hängt vermutlich
+   `_DebugEnabled=1` mit toten GPU-Buffern im Material fest (passiert nach Skript-Neukompilierung;
+   auf Metal/Mac stirbt dann der ganze Draw-Call). Abhilfe: Menü
+   **VR_Koni → SDF-Debug → Debug-Overlay zurücksetzen (Material-Reset)** — danach `Debug
+   Enabled` an der gewünschten Schlinge aus- und wieder anhaken. (Seit dem Fix setzt der
+   `SDFDebugDrawer` das Flag bei Disable/Destroy selbst zurück; der Menüpunkt ist die
+   manuelle Rettung für hängengebliebene Zustände.)
 4. Grafik-API prüfen: Editor unter *Project Settings → Player → Graphics APIs* — Windows: D3D11,
    Mac: Metal. (Vulkan/GLES im Editor → Overlay bleibt aus.)
 5. Nach Skript-/Shader-Änderungen: Domain Reload abwarten bzw. Szene neu laden — die
