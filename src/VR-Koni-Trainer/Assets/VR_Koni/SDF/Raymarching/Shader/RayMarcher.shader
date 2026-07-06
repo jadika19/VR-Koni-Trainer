@@ -18,7 +18,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
         _TriplanarBlend("Blend Sharpness", Float) = 1
 
         _RenderFlags("Render Flags (useIndividual, obj1, obj2)", Vector) = (0, 1, 1, 0)
-        _DebugEnabled("SDF Debug Overlay", Float) = 0
         
         // Space Warp
         [HideInInspector] _XRMotionVectorsPass("_XRMotionVectorsPass", Float) = 1.0
@@ -106,11 +105,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float4 _SDFCaptureRotQuat;  // ObjectOne's rotation when SDF was captured
 
                 float3 _RenderFlags;
-
-                // Debug overlay toggle. Must live inside UnityPerMaterial: with the SRP
-                // Batcher, loose uniforms outside this cbuffer are not uploaded per
-                // material and silently read 0
-                float _DebugEnabled;
             CBUFFER_END
 
             // Texture declarations
@@ -164,6 +158,10 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             StructuredBuffer<SphereParams> _DebugSphereParams;
             StructuredBuffer<BoxParams> _DebugBoxParams;
             StructuredBuffer<SlingParams> _DebugSlingParams;
+            // Set via Shader.SetGlobalFloat — deliberately global, not a material
+            // property: globals are independent of material instances and reach the
+            // shader regardless of SRP batching
+            float _SDFDebugActive;
             #endif
 
             // Pre-computed Koni parameters for optimization
@@ -432,7 +430,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 
                 #if defined(SHADER_API_D3D11) || defined(SHADER_API_METAL)
                 // Debug shape rendering
-                if (_DebugEnabled > 0.5) {
+                if (_SDFDebugActive > 0.5) {
                     uint counter = 0;
 
                     for (uint i = 0; i < _DebugShapeTypeIDsAmount[SHAPE_TYPE_SPHERE]; i++) {
@@ -459,6 +457,14 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         float dist = sdSling(pos, _DebugSlingParams[k]);
                         float matID = _DebugMatIDs[counter];
                         d = opUnion(float2(dist, matID), d);
+
+                        // TEMP-DIAGNOSE: unübersehbare Markierungskugel (1,5 cm) an jeder
+                        // Debug-Position, unabhängig von den Sling-Parametern. Wieder
+                        // entfernen, sobald das Overlay verifiziert ist.
+                        SphereParams marker;
+                        marker.radius = 0.015;
+                        d = opUnion(float2(sdSphere(pos, marker), matID), d);
+
                         counter++;
                     }
                 }
@@ -614,7 +620,7 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float tEnd = max(hit1.y, hit2.y);
 
                 #if defined(SHADER_API_D3D11) || defined(SHADER_API_METAL)
-                if (_DebugEnabled > 0.5) {
+                if (_SDFDebugActive > 0.5) {
                     // Debug shapes can be anywhere (e.g. slings on the table), not just
                     // inside the koni bounding spheres — march the full visible range
                     tStart = 0.0;
@@ -713,6 +719,15 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                             float4 albedo = float4(triplanarMap(TEXTURE2D_ARGS(_CutTex, sampler_CutTex), _CutTex_ST, p, _ObjectTwoPos, _ObjectTwoRotQuat, N), 1.);
                             result.color = float4(basicPhong(p, N, L, albedo) * ao, 1.0);
                         }
+
+                        #if defined(SHADER_API_D3D11) || defined(SHADER_API_METAL)
+                        // TEMP-DIAGNOSE: solange Debug aktiv ist, ALLES leicht grün tönen.
+                        // Sieht man die Tönung auf der Koni, kommt das Flag im Shader an;
+                        // sieht man sie nicht, bricht die Kette davor ab.
+                        if (_SDFDebugActive > 0.5) {
+                            result.color.rgb = lerp(result.color.rgb, float3(0.0, 1.0, 0.0), 0.35);
+                        }
+                        #endif
 
                         result.depth = t;
                         result.worldPos = p;

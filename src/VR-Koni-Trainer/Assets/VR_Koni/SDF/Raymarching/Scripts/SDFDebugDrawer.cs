@@ -87,23 +87,18 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             CleanupDebugBuffers();
         }
 
-        private void SetDebugRenderingEnabled(bool enable)
+        private static void SetDebugRenderingEnabled(bool enable)
         {
-            if (rayMarchingMaterial != null)
-            {
-                rayMarchingMaterial.SetFloat("_DebugEnabled", enable ? 1f : 0f);
-            }
+            // Global instead of a material property: reaches the shader regardless of
+            // which material instance the renderer actually draws with, and is immune
+            // to SRP-batcher per-material binding quirks
+            Shader.SetGlobalFloat("_SDFDebugActive", enable ? 1f : 0f);
         }
 
         private void RegenerateDebugSDFs()
         {
             // Clear previous buffers
             CleanupDebugBuffers();
-
-            if (rayMarchingMaterial == null)
-            {
-                return;
-            }
 
             if (debugShapes.Count == 0 || !isActiveAndEnabled)
             {
@@ -201,20 +196,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 debugSlingParamsBuffer.SetData(slingParams);
             }
 
-            // Set buffers to shader
-            rayMarchingMaterial.SetBuffer("_DebugShapeTypeIDsAmount", debugShapeTypeIDsAmountBuffer);
-            rayMarchingMaterial.SetBuffer("_DebugPositions", debugPositionsBuffer);
-            rayMarchingMaterial.SetBuffer("_DebugRotations", debugRotationsBuffer);
-            rayMarchingMaterial.SetBuffer("_DebugMatIDs", debugMatIDsBuffer);
-            rayMarchingMaterial.SetBuffer("_DebugSphereParams", debugSphereParamsBuffer);
-            rayMarchingMaterial.SetBuffer("_DebugBoxParams", debugBoxParamsBuffer);
-            rayMarchingMaterial.SetBuffer("_DebugSlingParams", debugSlingParamsBuffer);
+            // Bind buffers globally (see SetDebugRenderingEnabled for why global)
+            Shader.SetGlobalBuffer("_DebugShapeTypeIDsAmount", debugShapeTypeIDsAmountBuffer);
+            Shader.SetGlobalBuffer("_DebugPositions", debugPositionsBuffer);
+            Shader.SetGlobalBuffer("_DebugRotations", debugRotationsBuffer);
+            Shader.SetGlobalBuffer("_DebugMatIDs", debugMatIDsBuffer);
+            Shader.SetGlobalBuffer("_DebugSphereParams", debugSphereParamsBuffer);
+            Shader.SetGlobalBuffer("_DebugBoxParams", debugBoxParamsBuffer);
+            Shader.SetGlobalBuffer("_DebugSlingParams", debugSlingParamsBuffer);
 
             // Enable debug rendering
             SetDebugRenderingEnabled(true);
-            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN – {totalShapes} Shape(s) " +
-                      $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}) " +
-                      $"auf Material '{rayMarchingMaterial.name}'.", this);
+            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN (global) – {totalShapes} Shape(s) " +
+                      $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}).", this);
         }
         
         public void UpdatePosition(uint id, float3 position, float4 rotation)
