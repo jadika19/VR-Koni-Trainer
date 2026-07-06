@@ -80,9 +80,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         private void OnDisable()
         {
-            // Never leave _DebugEnabled=1 behind with released buffers (e.g. across a
-            // domain reload) — on Metal the whole raymarch draw call fails on unbound
-            // buffer reads and the koni disappears
+            // Never leave _SDFDebugActive=1 behind with released buffers (e.g. across a
+            // domain reload) — on Metal/Vulkan the whole raymarch draw call fails on
+            // unbound buffer reads and the koni disappears
             SetDebugRenderingEnabled(false);
             CleanupDebugBuffers();
         }
@@ -93,19 +93,29 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             CleanupDebugBuffers();
         }
 
-        private static void SetDebugRenderingEnabled(bool enable)
+        private void SetDebugRenderingEnabled(bool enable)
         {
-            // Global instead of a material property: reaches the shader regardless of
-            // which material instance the renderer actually draws with, and is immune
-            // to SRP-batcher per-material binding quirks
+            // Scoped to this drawer's own material. A global (Shader.SetGlobalFloat)
+            // was tried during investigation but leaks into every other material using
+            // this shader (e.g. the 2D surgery-result preview in the statistics view)
+            // and Unity never auto-resets globals when exiting play mode — the overlay
+            // got stuck on and bled into unrelated views
             DebugRenderingActive = enable;
-            Shader.SetGlobalFloat("_SDFDebugActive", enable ? 1f : 0f);
+            if (rayMarchingMaterial != null)
+            {
+                rayMarchingMaterial.SetFloat("_SDFDebugActive", enable ? 1f : 0f);
+            }
         }
 
         private void RegenerateDebugSDFs()
         {
             // Clear previous buffers
             CleanupDebugBuffers();
+
+            if (rayMarchingMaterial == null)
+            {
+                return;
+            }
 
             if (debugShapes.Count == 0 || !isActiveAndEnabled)
             {
@@ -203,19 +213,22 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                 debugSlingParamsBuffer.SetData(slingParams);
             }
 
-            // Bind buffers globally (see SetDebugRenderingEnabled for why global)
-            Shader.SetGlobalBuffer("_DebugShapeTypeIDsAmount", debugShapeTypeIDsAmountBuffer);
-            Shader.SetGlobalBuffer("_DebugPositions", debugPositionsBuffer);
-            Shader.SetGlobalBuffer("_DebugRotations", debugRotationsBuffer);
-            Shader.SetGlobalBuffer("_DebugMatIDs", debugMatIDsBuffer);
-            Shader.SetGlobalBuffer("_DebugSphereParams", debugSphereParamsBuffer);
-            Shader.SetGlobalBuffer("_DebugBoxParams", debugBoxParamsBuffer);
-            Shader.SetGlobalBuffer("_DebugSlingParams", debugSlingParamsBuffer);
+            // Bind buffers to this drawer's own material only (see SetDebugRenderingEnabled)
+            rayMarchingMaterial.SetBuffer("_DebugShapeTypeIDsAmount", debugShapeTypeIDsAmountBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugPositions", debugPositionsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugRotations", debugRotationsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugMatIDs", debugMatIDsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugSphereParams", debugSphereParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugBoxParams", debugBoxParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugSlingParams", debugSlingParamsBuffer);
 
             // Enable debug rendering
             SetDebugRenderingEnabled(true);
-            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN (global) – {totalShapes} Shape(s) " +
-                      $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}).", this);
+#if UNITY_EDITOR
+            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN – {totalShapes} Shape(s) " +
+                      $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}) " +
+                      $"auf Material '{rayMarchingMaterial.name}'.", this);
+#endif
         }
         
         public void UpdatePosition(uint id, float3 position, float4 rotation)

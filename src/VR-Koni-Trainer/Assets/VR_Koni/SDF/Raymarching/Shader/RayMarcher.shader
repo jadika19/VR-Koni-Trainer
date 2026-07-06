@@ -105,6 +105,11 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float4 _SDFCaptureRotQuat;  // ObjectOne's rotation when SDF was captured
 
                 float3 _RenderFlags;
+
+                // SDF debug overlay toggle, scoped per-material like everything else in
+                // this cbuffer (set via Material.SetFloat from SDFDebugDrawer). Defaults
+                // to 0, so builds/other materials using this shader are unaffected.
+                float _SDFDebugActive;
             CBUFFER_END
 
             // Texture declarations
@@ -160,10 +165,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             StructuredBuffer<SphereParams> _DebugSphereParams;
             StructuredBuffer<BoxParams> _DebugBoxParams;
             StructuredBuffer<SlingParams> _DebugSlingParams;
-            // Set via Shader.SetGlobalFloat — deliberately global, not a material
-            // property: globals are independent of material instances and reach the
-            // shader regardless of SRP batching. Defaults to 0 in builds
-            float _SDFDebugActive;
 
             // Pre-computed Koni parameters for optimization
             KoniParams precomputeKoniParams(float radius, float ySquish, float holeRadius, float blend) {
