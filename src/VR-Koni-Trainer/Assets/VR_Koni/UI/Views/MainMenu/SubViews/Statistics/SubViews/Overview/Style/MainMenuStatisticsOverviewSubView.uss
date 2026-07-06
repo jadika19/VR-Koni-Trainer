@@ -116,3 +116,23 @@
     flex-direction: row;
     align-items: center;
 }
+
+.column-header-info {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
+    margin: var(--space-xs);
+    padding: var(--space-none);
+    font-size: var(--nav-icon-size);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-button {
+    font-size: var(--nav-icon-size);
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
+}
