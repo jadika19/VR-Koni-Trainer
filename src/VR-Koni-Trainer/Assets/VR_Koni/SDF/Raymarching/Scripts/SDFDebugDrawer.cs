@@ -62,33 +62,53 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (isInitialized == false)
             {
-                if (OnInitialize != null)
-                {
-                    OnInitialize();
-                    isInitialized = true;
-                }
+                isInitialized = true;
+                OnInitialize?.Invoke();
             }
         }
-        
+
         private void Start()
         {
             RegenerateDebugSDFs();
         }
-        
-        private void OnDestroy()
+
+        private void OnDisable()
         {
+            // Never leave _DebugEnabled=1 behind with released buffers (e.g. across a
+            // domain reload) — on Metal the whole raymarch draw call fails on unbound
+            // buffer reads and the koni disappears
+            SetDebugRenderingEnabled(false);
             CleanupDebugBuffers();
         }
-        
+
+        private void OnDestroy()
+        {
+            SetDebugRenderingEnabled(false);
+            CleanupDebugBuffers();
+        }
+
+        private void SetDebugRenderingEnabled(bool enable)
+        {
+            if (rayMarchingMaterial != null)
+            {
+                rayMarchingMaterial.SetInt("_DebugEnabled", enable ? 1 : 0);
+            }
+        }
+
         private void RegenerateDebugSDFs()
         {
             // Clear previous buffers
             CleanupDebugBuffers();
 
-            if (debugShapes.Count == 0)
+            if (rayMarchingMaterial == null)
+            {
+                return;
+            }
+
+            if (debugShapes.Count == 0 || !isActiveAndEnabled)
             {
                 // No shapes to render, disable debug rendering
-                rayMarchingMaterial.SetInt("_DebugEnabled", 0);
+                SetDebugRenderingEnabled(false);
                 return;
             }
 
@@ -160,22 +180,24 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             debugMatIDsBuffer = new ComputeBuffer(matIDs.Length, sizeof(float));
             debugMatIDsBuffer.SetData(matIDs);
 
-            // Create type-specific parameter buffers (only if there are shapes of that type)
+            // Create type-specific parameter buffers. Always create and bind all of them —
+            // Metal fails the whole draw call when a declared buffer is left unbound
+            // (D3D11 tolerates it), so empty types get a 1-element dummy buffer
+            debugSphereParamsBuffer = new ComputeBuffer(Mathf.Max(1, sphereParams.Length), sizeof(float)); // Only contains radius
             if (sphereParams.Length > 0)
             {
-                debugSphereParamsBuffer = new ComputeBuffer(sphereParams.Length, sizeof(float)); // Only contains radius
                 debugSphereParamsBuffer.SetData(sphereParams);
             }
-            
+
+            debugBoxParamsBuffer = new ComputeBuffer(Mathf.Max(1, boxParams.Length), sizeof(float) * 3); // Contains halfDimensions (float3)
             if (boxParams.Length > 0)
             {
-                debugBoxParamsBuffer = new ComputeBuffer(boxParams.Length, sizeof(float) * 3); // Contains halfDimensions (float3)
                 debugBoxParamsBuffer.SetData(boxParams);
             }
-            
+
+            debugSlingParamsBuffer = new ComputeBuffer(Mathf.Max(1, slingParams.Length), sizeof(float) * 4); // Contains radius, xScale, boxHeight, extrusionHeight
             if (slingParams.Length > 0)
             {
-                debugSlingParamsBuffer = new ComputeBuffer(slingParams.Length, sizeof(float) * 4); // Contains radius, xScale, boxHeight, extrusionHeight
                 debugSlingParamsBuffer.SetData(slingParams);
             }
 
@@ -184,13 +206,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             rayMarchingMaterial.SetBuffer("_DebugPositions", debugPositionsBuffer);
             rayMarchingMaterial.SetBuffer("_DebugRotations", debugRotationsBuffer);
             rayMarchingMaterial.SetBuffer("_DebugMatIDs", debugMatIDsBuffer);
-            
-            if (sphereParams.Length > 0) rayMarchingMaterial.SetBuffer("_DebugSphereParams", debugSphereParamsBuffer);
-            if (boxParams.Length > 0) rayMarchingMaterial.SetBuffer("_DebugBoxParams", debugBoxParamsBuffer);
-            if (slingParams.Length > 0) rayMarchingMaterial.SetBuffer("_DebugSlingParams", debugSlingParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugSphereParams", debugSphereParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugBoxParams", debugBoxParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugSlingParams", debugSlingParamsBuffer);
 
             // Enable debug rendering
-            rayMarchingMaterial.SetInt("_DebugEnabled", 1);
+            SetDebugRenderingEnabled(true);
         }
         
         public void UpdatePosition(uint id, float3 position, float4 rotation)
@@ -278,6 +299,12 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             {
                 debugBoxParamsBuffer.Release();
                 debugBoxParamsBuffer = null;
+            }
+
+            if (debugSlingParamsBuffer != null)
+            {
+                debugSlingParamsBuffer.Release();
+                debugSlingParamsBuffer = null;
             }
         }
     }
