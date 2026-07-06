@@ -7,27 +7,35 @@
     <ui:VisualElement name="Content" class="trend-container">
         <ui:VisualElement class="statistics-subview-toggle-button-group-container">
             <ui:ToggleButtonGroup class="statistics-subview-toggle-button-group">
-                <ui:Button text="Outcome" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendOutcomeButton" class="button statistics-subview-toggle-button">
+                <ui:Button text="Outcome" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendOutcomeButton" class="button statistics-subview-toggle-button" accessibility-label="Outcome" focusable="true" tabindex="1">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Trend.Outcome.Label" />
                     </Bindings>
                 </ui:Button>
-                <ui:Button text="Depth" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDepthButton" class="button statistics-subview-toggle-button">
-                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDepthInfo" class="DepthInfo" table="Statistics" tableentry="Graph.Depth.Explanation" hierarchydepth="4"/>
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="Statistics" entry="Trend.Depth.Label" />
-                    </Bindings>
+                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDepthButton" class="button statistics-subview-toggle-button">
+                    <ui:VisualElement class="button-content">
+                        <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDepthInfo" class="DepthInfo" table="Statistics" tableentry="Graph.Depth.Explanation" hierarchydepth="6"/>
+                        <ui:Label name="TrendDepthLabel" class="button-label">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Statistics" entry="Trend.Depth.Label" />
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
                 </ui:Button>
-                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendVelocityButton" class="button statistics-subview-toggle-button">
+                <ui:Button text="Velocity" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendVelocityButton" class="button statistics-subview-toggle-button" accessibility-label="Velocity" focusable="true" tabindex="3">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Statistics" entry="Trend.Velocity.Label" />
                     </Bindings>
                 </ui:Button>
-                <ui:Button text="Deviation" parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDeviationButton" class="button statistics-subview-toggle-button">
-                    <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDeviationInfo" class="DeviationInfo" table="Statistics" tableentry="Graph.Deviation.Explanation" hierarchydepth="4"/>
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="Statistics" entry="Trend.Deviation.Label" />
-                    </Bindings>
+                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="TrendDeviationButton" class="button statistics-subview-toggle-button">
+                    <ui:VisualElement class="button-content">
+                        <VR_Koni.UI.Common.Scripts.Components.InfoHover.InfoHover name="TrendDeviationInfo" class="DeviationInfo" table="Statistics" tableentry="Graph.Deviation.Explanation" hierarchydepth="6"/>
+                        <ui:Label name="TrendDeviationLabel" class="button-label">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Statistics" entry="Trend.Deviation.Label" />
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
                 </ui:Button>
             </ui:ToggleButtonGroup>
         </ui:VisualElement>
@@ -36,7 +44,7 @@
                 <ui:VisualElement name="SurgeryTrendSelectorLabelContainer " class="surgeryTrendLabelContainer">
                     <ui:Label name="SurgeryTrendLabel" parse-escape-sequences="true" display-tooltip-when-elided="true" class="title label" />
                 </ui:VisualElement>
-                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action" />
+                <ui:DropdownField name="SurgeryTrendDropdownSelector" class="action"  accessibility-label="Surgery Trend Dropdown Selector" focusable="true" tabindex="5"/>
             </ui:VisualElement>
             <ui:Instance template="MainMenuStatisticsTrendOutcomeSubView" name="MainMenuStatisticsTrendOutcomeSubView" class="subview statistics-subview"/>
             <ui:Instance template="MainMenuStatisticsDepthSubView" name="MainMenuStatisticsDepthSubView" class="subview statistics-subview"/>

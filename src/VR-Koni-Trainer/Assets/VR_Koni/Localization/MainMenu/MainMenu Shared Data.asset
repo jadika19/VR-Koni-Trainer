@@ -32,11 +32,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 73995241889021952
-    m_Key: Navigation.Tutorials.Label
+    m_Key: Navigation.VRTutorial.Label
     m_Metadata:
       m_Items: []
   - m_Id: 48624477877952512
-    m_Key: Navigation.About.Label
+    m_Key: Navigation.Version.Label
     m_Metadata:
       m_Items: []
   - m_Id: 8463111940513792
@@ -68,7 +68,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 48624707625148416
-    m_Key: About.View.Title
+    m_Key: Version.View.Title
     m_Metadata:
       m_Items: []
   - m_Id: 11016678815604736
@@ -77,14 +77,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10909254377054208
     m_Key: Tutorials.View.Title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7425135911018496
-    m_Key: Home.Description.Text
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4737662279680
-    m_Key: Settings.VolumeSlider.Label
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
@@ -245,18 +237,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 140076228942274560
     m_Key: Admin.PatientSelection.No.Value
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138978855860768768
-    m_Key: Tutorial.Generic.Title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138978999628926976
-    m_Key: Tutorial.Generic.Description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138979100409663488
-    m_Key: Tutorial.Generic.Link
     m_Metadata:
       m_Items: []
   - m_Id: 138981470296281088
@@ -501,6 +481,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6570453225078787
     m_Key: MainMenu.PatientInfo.Description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13595112880726016
+    m_Key: Navigation.PcFallback.Message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272813729243136
+    m_Key: Admin.Tab.ReviewSources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16413508626231296
+    m_Key: Banner.ReadOnly.Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938456320425984
+    m_Key: Admin.Tab.NextcloudImport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938465757609984
+    m_Key: Admin.NextcloudImport.Loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938468274192384
+    m_Key: Admin.NextcloudImport.Error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938469926748160
+    m_Key: Admin.NextcloudImport.Retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938928309649408
+    m_Key: Admin.NextcloudImport.Download
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938943715328000
+    m_Key: Admin.NextcloudImport.Downloading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938946122858496
+    m_Key: Admin.NextcloudImport.Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938947993518080
+    m_Key: Admin.NextcloudImport.Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033134897840128
+    m_Key: Admin.NextcloudImport.Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033137963876352
+    m_Key: Admin.NextcloudImport.Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033141000000000
+    m_Key: Admin.Tab.NextcloudTransfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539848712896512
+    m_Key: Admin.NextcloudImport.ResetToLiveData
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539930124337152
+    m_Key: Admin.NextcloudImport.Selected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19540014459207680
+    m_Key: Admin.NextcloudImport.SelectSource
     m_Metadata:
       m_Items: []
   m_Metadata:

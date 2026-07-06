@@ -183,11 +183,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294577468993429504
-    m_Localized: "OP Pr\xE4parat wechseln"
+    m_Localized: "OP-Pr\xE4parat wechseln"
     m_Metadata:
       m_Items: []
   - m_Id: 294577375615639552
-    m_Localized: "3D Ansicht des OP Pr\xE4parats"
+    m_Localized: 3D-Viewer
     m_Metadata:
       m_Items: []
   - m_Id: 294577507862044672
@@ -232,29 +232,33 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 306276575439855616
-    m_Localized: "Gro\xDFartige Arbeit! Sie sind unglaublich nah dran am perfekten
+    m_Localized: "Gro\xDFartige Arbeit! Du bist unglaublich nah dran am perfekten
       Ergebnis. Absolute Spitzenkontrolle!"
     m_Metadata:
       m_Items: []
   - m_Id: 306276576983359488
-    m_Localized: Guter Fortschritt! Sie liegen sicher im Zielbereich. Mit etwas mehr
-      Feinschliff erreichen Sie die Perfektion!
+    m_Localized: Guter Fortschritt! Du liegst sicher im Zielbereich. Mit etwas mehr
+      Feinschliff erreichst du die Perfektion!
     m_Metadata:
       m_Items: []
   - m_Id: 306276578543640576
     m_Localized: "Dieser Versuch lag noch au\xDFerhalb des Zielbereichs, aber jeder
-      Durchgang sch\xE4rft Ihre Technik. Versuchen Sie es noch einmal!"
+      Durchgang sch\xE4rft deine Technik. Versuche es noch einmal!"
     m_Metadata:
       m_Items: []
   - m_Id: 306276573602750464
-    m_Localized: "Herausragende P\xE4zision! Sie haben das perfekte Ergebnis erzielt.
-      Perfekte Ausf\xFChrung!"
+    m_Localized: "Herausragende Pr\xE4zision! Du hast das perfekte Ergebnis erzielt.
+      Perfekte maximale Tiefe!"
     m_Metadata:
       m_Items: []
   - m_Id: 307220497753763840
     m_Localized: "Nimm das Konisat in die Hand und untersuche es genau: Hat es die
       typische Kegelform? Sind die R\xE4nder vollst\xE4ndig frei? Ist die Tiefe in
       der Mitte am gr\xF6\xDFten - und nicht \xFCberall gleich?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 317070037836881920
+    m_Localized: 'Referenzbereich: {0}-{1} mm'
     m_Metadata:
       m_Items: []
   references:

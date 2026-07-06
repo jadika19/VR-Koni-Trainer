@@ -8,7 +8,12 @@ namespace VR_Koni.Core.Services
         QuestOnly
     }
 
-    public interface IPlatformService
+    public interface IPlatformCapabilities
+    {
+        bool CanSelectReviewSources { get; }
+    }
+
+    public interface IPlatformService : IPlatformCapabilities
     {
         RuntimeScenario Scenario { get; }
 

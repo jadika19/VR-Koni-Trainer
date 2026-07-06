@@ -12,16 +12,17 @@
 .unity-toggle__checkmark {
     padding: 13px;
     border-radius: 20%;
-    background-color: var(--color-white-rgb);
+    background-color: var(--color-toggle-checkmark-bg);
     border-color: transparent;
 }
 
 .unity-toggle:checked .unity-toggle__checkmark {
-    background-color: var(--color-darker-blue-rgb);
+    background-color: var(--color-toggle-checked-bg);
+    -unity-background-image-tint-color: var(--color-toggle-active-text);
 }
 
 .unity-toggle__input {
-    background-color: var(--color-darker-grey-rgb);
+    background-color: var(--color-toggle-bg);
     border-radius: var(--radius-s);
     padding: 16px;
 }

@@ -1,0 +1,251 @@
+.import-root {
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex-grow: 1;
+}
+
+
+
+/* Side-by-Side Column Layout */
+.transfer-body {
+    flex-direction: row;
+    flex-grow: 1;
+    height: 100%;
+    align-items: stretch;
+}
+
+.upload-column {
+    width: 50%;
+    flex-grow: 1;
+    height: 100%;
+    padding-right: 15px;
+}
+
+.import-column {
+    width: 50%;
+    flex-grow: 1;
+    height: 100%;
+    padding-left: 15px;
+    border-left-width: 1px;
+    border-left-color: rgba(255, 255, 255, 0.2);
+}
+
+.subheader {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: white;
+    margin-bottom: 15px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+/* Database Upload Styles */
+.upload-box {
+    flex-direction: column;
+}
+
+.upload-divider {
+    min-height: 1px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+    margin-top: 0;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.upload-helper-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    white-space: normal;
+}
+
+.provider-row {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.provider-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 5px;
+}
+
+.provider-dropdown {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 0;
+}
+
+.ProviderFieldsContainer {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.url-input-container {
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.nextcloud-url-field {
+    flex-grow: 1;
+    margin-bottom: 0;
+}
+
+.validation-box {
+    width: 30px;
+    margin-left: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.1);
+    border-width: 1px;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+}
+
+.validation-icon {
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.validation-icon--valid {
+    color: #51cf66;
+}
+
+.validation-icon--invalid {
+    color: #ff6b6b;
+}
+
+.helper-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 15px;
+    white-space: normal;
+}
+
+.validation-message {
+    font-size: 12px;
+    color: #ff6b6b;
+    margin-top: 5px;
+    white-space: normal;
+}
+
+#validation-valid-url {
+    color: #51cf66;
+}
+
+.upload-label-button-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-bottom: 10px;
+}
+
+.row-button {
+    margin-left: auto;
+}
+
+.status-label {
+    font-size: 14px;
+    color: white;
+    flex-shrink: 1;
+    margin-right: 10px;
+}
+
+/* Nextcloud Import States & List */
+.state-container {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    display: none; /* hidden by default */
+}
+
+.state-label {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.state-sub-label {
+    font-size: 14px;
+    margin-bottom: 20px;
+    white-space: normal;
+}
+
+.error-text {
+    color: #ff6b6b;
+}
+
+.content-container {
+    flex-grow: 1;
+    display: none; /* hidden by default */
+}
+
+.package-list {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Package List Item Styles */
+.package-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    height: 100%;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.package-info-container {
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 15px;
+}
+
+.package-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: white;
+    white-space: normal;
+}
+
+.package-details {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 4px;
+    white-space: normal;
+}
+
+.download-button {
+    width: 160px;
+    height: 45px;
+    font-size: 16px;
+    align-self: center;
+}
+
+.error-button {
+    background-color: rgba(204, 51, 51, 1);
+}
+
+.completed-button {
+    background-color: rgba(51, 204, 51, 1);
+    color: white;
+}
+
+.reset-button {
+    font-size: 14px;
+    height: 30px;
+    padding: 5px 10px;
+}

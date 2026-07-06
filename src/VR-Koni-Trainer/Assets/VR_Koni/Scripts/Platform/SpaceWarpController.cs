@@ -1,8 +1,9 @@
 using UnityEngine;
+using UnityEngine.XR.Management;
 using UnityEngine.XR.OpenXR;
 using UnityEngine.XR.OpenXR.Features;
 
-namespace VR_Koni.Misc
+namespace VR_Koni.PLatform
 {
     [RequireComponent(typeof(Camera))]
     public class SpaceWarpController : MonoBehaviour
@@ -10,25 +11,33 @@ namespace VR_Koni.Misc
         // The SpaceWarpFeature object that corresponds to the
         // feature "Application SpaceWarp" in:
         // "Project Settings -> XR Plug-in Management -> OpenXR"
-        private SpaceWarpFeature m_SpaceWarpFeature = null;
+        private SpaceWarpFeature m_SpaceWarpFeature;
 
         // true if "Application SpaceWarp" feature is enabled
         // in Project Settings
-        private bool m_SpaceWarpFeatureEnabled = false;
+        private bool m_SpaceWarpFeatureEnabled;
 
         // the camera attached to this GameObject
         private Camera m_Camera;
         
-        void Awake()
+        private void Awake()
         {
             m_Camera = GetComponent<Camera>();
             if (m_Camera == null)
-            {
                 Debug.LogError("SpaceWarpController requires a Camera component.");
-            }
         }
-        void Start()
+        private void Start()
         {
+            // SpaceWarp is an OpenXR-only feature. If tablet we dont need this
+            XRManagerSettings xrManager = XRGeneralSettings.Instance != null
+                ? XRGeneralSettings.Instance.Manager
+                : null;
+            if (xrManager == null || xrManager.activeLoader == null)
+            {
+                enabled = false;
+                return;
+            }
+
             // Turn on SpaceWarp when scene loads if it is
             // enabled in Project Settings
             m_SpaceWarpFeature =
@@ -39,7 +48,7 @@ namespace VR_Koni.Misc
             SpaceWarpFeature.SetSpaceWarp(m_SpaceWarpFeatureEnabled);
         }
 
-        void Update()
+        private void Update()
         {
             // Update SpaceWarp with camera Position and Rotation
             // if it is enabled in Project Settings.
@@ -52,7 +61,7 @@ namespace VR_Koni.Misc
             // following code.
             if (m_SpaceWarpFeatureEnabled)
             {
-                if (m_Camera.enabled == true)
+                if (m_Camera.enabled)
                 {
                     SpaceWarpFeature.SetAppSpacePosition(transform.position);
                     SpaceWarpFeature.SetAppSpaceRotation(transform.rotation);

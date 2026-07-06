@@ -10,6 +10,94 @@
 | Feedback Integration, Documentation & Cleanup | 2026-06-24 - 2026-07-15 |
 | Final Session / Project Completion            | 2026-07-22              |
 
+## 2026-06-03 - Milestone: Multiple Loops ends / Feedback Integration, Documentation & Cleanup starts
+
+- 10:15 Arrival (5m)
+- 10:20 Sprint Review / Milestone Review: Multiple Loops (60m)
+    - Review issues in the milestone
+    - Burndown chart
+    - Story Points / weight
+    - Demo on the running system
+        - Tablet / Android support
+        - Quest support
+        - Relevant UI / UX improvements
+        - Upload / export workflow
+    - Follow-up
+
+- 11:20 Retro: Multiple Loops (40m)
+
+- 12:00 Break (10m)
+
+- 12:10 Device- / UX-Test on main branch (40m)
+    - Quest
+    - Tablet / Android
+    - Valve + PC
+    - Windows / PC
+
+- 12:50 Presentations (40m)
+    - Adrian: DI (Dependency Injection): VContainer
+    - Philip: OnboardingNarrator
+    - Daner: Refactoring & Erstellung eines Responsive Designs für PC, Tablet und VR
+    - Diana: iPad Build Profile 
+
+---
+
+## 2026-06-17 - Milestone: Multiple Loops
+
+- 10:15 Arrival (5m)
+
+- 10:20 Stand-up Meeting (20m)
+- 10:40 Planning: Multiple Loops (10m)
+    - Check prioritized issues for the milestone
+    - Clarify capacity and responsibilities
+- 10:50 Merge Requests / Open Issues (60m)
+    - Which MRs are open?
+    - Which MRs need review?
+    - Which MRs can be merged?
+    - Which MRs need testing?
+    - Which issues are relevant for the current milestone?
+
+- 11:50 Break (15m)
+
+- 12:05 Free work and discussions [2D/VR] (75m)
+    - Pair programming
+    - Bug fixing
+    - Stat Testrotation (Device- / UX-Test)
+    - Work on milestone issues
+
+- 13:20 Outro (10m)
+
+---
+
+## 2026-06-10 - Milestone: Multiple Loops
+
+- 10:15 Arrival (5m)
+
+- 10:20 Stand-up Meeting (20m)
+- 10:40 Planning: Multiple Loops (25m)
+    - Check prioritized issues for the milestone
+    - Clarify which issues are ready to start
+    - Identify pairing opportunities
+    - Clarify capacity and responsibilities
+- 11:05 Short Announcement (5m)
+- 11:10 Merge Requests / Open Issues (40m)
+    - Which MRs are open?
+    - Which MRs need review?
+    - Which MRs can be merged?
+    - Which MRs need testing?
+    - Which issues are relevant for the current milestone?
+
+- 11:50 Break (15m)
+
+- 12:05 Free work and discussions [2D/VR] (75m)
+    - Pair programming
+    - Bug fixing
+    - Stat Testrotation (Device- / UX-Test)
+    - Work on milestone issues
+- 12:05 Individual development talks with Ute
+
+- 13:20 Outro (10m)
+
 ---
 
 ## 2026-06-03 - Milestone: Tablet & Quest Support ends / Self-Learning Mode & Multiple Loops starts

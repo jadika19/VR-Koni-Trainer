@@ -35,6 +35,19 @@ CREATE TABLE IF NOT EXISTS user_preferences (
     nextcloud_url  TEXT            DEFAULT '', 
     CONSTRAINT fk_user_preferences FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );
+-- ==========================================
+-- Sling
+-- ==========================================
+ CREATE TABLE IF NOT EXISTS sling(
+    id integer PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+ );
+INSERT INTO sling (id, name)VALUES(1,'Default');
+INSERT INTO sling (id,name)VALUES(2,'Snare_10w10h');
+INSERT INTO sling(id,name) VALUES(3,'Snare_15w12h');
+INSERT INTO sling(id,name) VALUES(4,'Snare_15w15h');
+INSERT INTO sling(id,name) VALUES(5,'Snare_20w15h');
+INSERT INTO sling(id,name) VALUES(6,'Snare_25w8h');
 
 -- ==========================================
 -- Surgery
@@ -51,9 +64,11 @@ CREATE TABLE IF NOT EXISTS surgery (
     data                BLOB,
     failure_reason      BLOB            NOT NULL,
     game_over_reason    INTEGER,
-    sling_id            INTEGER         DEFAULT 1,
+    sling_id            INTEGER         DEFAULT 1 REFERENCES sling(id),
     patient_id          INTEGER         DEFAULT 1,
     finding_id          INTEGER         DEFAULT 1,
+    reference_depth_min INTEGER         NOT NULL DEFAULT 0,
+    reference_depth_max INTEGER         NOT NULL DEFAULT 0,
     koni_transform BLOB DEFAULT '(0.7816359,0.79655,0.0);(0.3535534,-0.6123724,0.3535534,0.6123724);(5.0,5.0,5.0)',
     CONSTRAINT fk_user  FOREIGN KEY(username) REFERENCES user(username) ON DELETE CASCADE
 );

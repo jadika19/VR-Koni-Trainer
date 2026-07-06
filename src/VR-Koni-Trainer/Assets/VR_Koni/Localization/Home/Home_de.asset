@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Home_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 7df92c7419e0243f88a787765048030e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 18386771968
+    m_Localized: Willkommen bei KoniVR :)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73399263232
+    m_Localized: "Diese VR-Simulation einer Konisation trainiert das kontrollierte
+      F\xFChren der Schlinge unter Vergr\xF6\xDFerung \u2013 den eigentlichen Schneidevorgang
+      der LLETZ (Large Loop Excision of the Transformation Zone). So entwickelst
+      du ein Gef\xFChl f\xFCr die widerstandsarme genaue Bewegung und die reduzierte
+      Tiefenwahrnehmung."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 90809819136
+    m_Localized: Neu in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 162880544768
+    m_Localized: Routiniert in VR?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144937312256
+    m_Localized: "Wenn du VR noch nicht kennst, w\xE4hle zuerst das VR-Tutorial im
+      Men\xFC links. So gew\xF6hnst du dich an die Umgebung und die Bedienung deiner
+      VR-Brille."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 219923079168
+    m_Localized: "Dann \xF6ffne in der unteren Aktionsleiste zuerst die Patientinnenakte
+      und starte anschlie\xDFend \xFCber \u25B6 Operation starten die Simulation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 242576515072
+    m_Localized: "Schaffst du einen sauberen Konus, der das auff\xE4llige Gewebe
+      vollst\xE4ndig entfernt \u2013 bei LLETZ-Score 0?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 278433619968
+    m_Localized: "Viel Spa\xDF beim Training!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 385656441266176
+    m_Localized: "Linksh\xE4nder*in? In den Einstellungen kannst du die Steuerung
+      auf deine dominante Hand umstellen."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -18,17 +18,23 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 {
     public class MainMenuStatisticsTrendSubView : IMainMenuView
     {
-        private const int MaxDisplayedTrendSurgeries = 5;
+        private const int MaxDisplayedTrendSurgeries = 10;
 
         public LocalizedString ViewName => new LocalizedString();
         public VisualElement RootElement { get; private set; }
         
+        public StatisticsFilterState FilterState { get; set; }
+
         private IUIView[] allSubViews;
         private DropdownField surgeryTrendSelector;
+        private readonly LocalizedString lastOperationsLabel = new(ProjectConstants.StringTableStatistics, "Overview.Filter.LastOperations")
+        {
+            Arguments = new object[] { MaxDisplayedTrendSurgeries }
+        };
 
         
         private readonly string[] surgeryDropdownKeys = {
-            "Overview.Filter.All",
+            "Overview.Filter.LastOperations",
             "Overview.Filter.Failed",
             "Overview.Filter.Succeeded"
         };
@@ -43,6 +49,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
         private Button trendVelocityButton;
         private Button trendDeviationButton;
         private List<Surgery> allSurgeries = new List<Surgery>();
+        private bool isSyncing;
 
         public void SetupVisualElements(VisualElement rootElement)
         {
@@ -112,6 +119,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
             foreach (string key in surgeryDropdownKeys)
             {
+                if (key == "Overview.Filter.LastOperations")
+                {
+                    localizedChoices.Add(lastOperationsLabel.GetLocalizedString());
+                    continue;
+                }
+
                 StringTableEntry entry = stringTable.GetEntry(key);
                 if (entry != null)
                 {
@@ -145,6 +158,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             {
                 view.SubscribeToEvents();
             }
+
+            if (FilterState != null)
+            {
+                FilterState.OnChanged += UpdateUIFromState;
+                UpdateUIFromState();
+            }
         }
 
         public void UnsubscribeFromEvents()
@@ -160,12 +179,50 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
             {
                 view.UnsubscribeFromEvents();
             }
+
+            if (FilterState != null)
+            {
+                FilterState.OnChanged -= UpdateUIFromState;
+            }
+        }
+
+        private void UpdateUIFromState()
+        {
+            if (FilterState == null || isSyncing) return;
+            isSyncing = true;
+            try
+            {
+                // Sync Surgery Selector
+                StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+                string value = FilterState.Outcome switch
+                {
+                    OutcomeFilter.Failed => table?.GetEntry("Overview.Filter.Failed")?.GetLocalizedString(),
+                    OutcomeFilter.Succeeded => table?.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString(),
+                    _ => lastOperationsLabel.GetLocalizedString()
+                };
+                if (!string.IsNullOrEmpty(value))
+                {
+                    surgeryTrendSelector.value = value;
+                }
+            }
+            finally
+            {
+                isSyncing = false;
+            }
         }
         
         //Surgery dropdown filter logic        
         private void SurgeryTrendSelectorChanged(ChangeEvent<string> evt)
         {
-            ApplyCurrentFilterAndLoadCharts();
+            if (FilterState == null || isSyncing) return;
+            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
+            
+            if (evt.newValue == table?.GetEntry("Overview.Filter.Failed")?.GetLocalizedString())
+                FilterState.SetOutcome(OutcomeFilter.Failed);
+            else if (evt.newValue == table?.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString())
+                FilterState.SetOutcome(OutcomeFilter.Succeeded);
+            else
+                FilterState.SetOutcome(OutcomeFilter.All);
         }
 
 
@@ -228,29 +285,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Trend.Scripts
 
         private void ApplyCurrentFilterAndLoadCharts()
         {
-            if (allSurgeries == null || allSurgeries.Count == 0)
-            {
-                LoadTrendCharts(new List<Surgery>());
-                return;
-            }
-
-            List<Surgery> filtered = allSurgeries;
-            string selected = surgeryTrendSelector?.value ?? "";
-            StringTable table = LocalizationSettings.StringDatabase.GetTable(ProjectConstants.StringTableStatistics);
-
-            string failedKey = table.GetEntry("Overview.Filter.Failed")?.GetLocalizedString() ?? "Failed";
-            string succeededKey = table.GetEntry("Overview.Filter.Succeeded")?.GetLocalizedString() ?? "Succeeded";
-
-            if (selected == failedKey)
-            {
-                filtered = allSurgeries.Where(s => !string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-            }
-            else if (selected == succeededKey)
-            {
-                filtered = allSurgeries.Where(s => string.IsNullOrEmpty(s.GetFailureReasons())).ToList();
-            }
-
-            LoadTrendCharts(filtered);
+            LoadTrendCharts(allSurgeries);
         }
 
     }

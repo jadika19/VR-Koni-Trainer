@@ -61,7 +61,8 @@ MonoBehaviour:
     m_Localized: "Now, while you are looking through the eyepieces, you can choose
       between 3 magnification levels. \nTo do this, use the marked buttons on the
       controller. Press the top button to zoom in, and the bottom button to zoom
-      out again."
+      out again. Additionally, you can also still move your head slightly forward
+      while zooming."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612163
@@ -92,16 +93,6 @@ MonoBehaviour:
       to make the cut. '
     m_Metadata:
       m_Items: []
-  - m_Id: 3235147612167
-    m_Localized: "Now examine the removed tissue lying in front of you. \nUse the
-      controller to gently pick up and lift the tissue. \nTurn and examine it from
-      various angles to carefully evaluate the precision and quality of the excision.Detailed
-      information about your operation will be displayed on the screen in front of
-      you. \nYou will also receive a LLETZ score, which evaluates the quality and
-      precision of your procedure. A lower score is desirable, as it indicates a
-      precise and complete removal of tissue."
-    m_Metadata:
-      m_Items: []
   - m_Id: 3616473706012672
     m_Localized: "The glowing sling serves as your surgical instrument. \nTo pick
       it up, reach out and grab it intuitively, just as you would in real life; a
@@ -109,7 +100,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10202633508945920
-    m_Localized: Complete Onboarding
+    m_Localized: Complete Tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 11990399627530240

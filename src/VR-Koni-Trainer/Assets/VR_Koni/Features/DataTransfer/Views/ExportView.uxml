@@ -20,7 +20,7 @@
                             </ui:Label>
                         </ui:VisualElement>
                         <ui:VisualElement class="col col-6">
-                            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue row-button">
+                            <ui:Button text="Exportieren" name="ExportStatisticsButton" class="button button-blue row-button" accessibility-label="Export" focusable="true" tabindex="1">
                                 <Bindings>
                                     <localize:LocalizedString property="text" table="Export" entry="ExportButtonLabel"/>
                                 </Bindings>

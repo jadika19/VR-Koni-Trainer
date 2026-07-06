@@ -27,28 +27,29 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32296584339456
-    m_Localized: "Der LLETZ-Score bewertet die Qualit\xE4t des Eingriffs basierend
-      auf definierten Kriterien wie\nTiefe, Richtung und Kontrolle. \nEin niedriger
-      Score steht f\xFCr einen optimal und gleichm\xE4\xDFig durchgef\xFChrten Eingriff."
+    m_Localized: "Die Abweichung der Schnitttiefe vom Zielbereich in mm (Absolutwert,
+      aufgerundet auf die n\xE4chste ganze Zahl). Eine Tiefe innerhalb des Zielbereichs
+      ergibt 0; andernfalls entspricht der Score dem Abstand zur unteren bzw. oberen
+      Grenze. Ziel ist ein Score von 0."
     m_Metadata:
       m_Items: []
   - m_Id: 32519217995776
-    m_Localized: "Die Haupt\xADrichtung beschreibt \ndie dominierende Bewegungsrichtung
-      \ndes Instruments w\xE4hrend \ndes Eingriffs. Eine stabile, \ngleichm\xE4\xDFige
-      Haupt\xADrichtung \nweist auf eine kontrollierte \nund pr\xE4zise F\xFChrung
-      hin."
+    m_Localized: "Aufgetragen ist die Schnitttiefe entlang der gedachten Achse von
+      Schnittbeginn bis Schnittende. Ziel: ein symmetrisch kegelf\xF6rmiger Verlauf
+      mit dem Tiefenmaximum in der Mitte. Asymmetrien, Plateaus oder Einbr\xFCche
+      weisen auf eine unregelm\xE4\xDFige Tiefenf\xFChrung hin."
     m_Metadata:
       m_Items: []
   - m_Id: 32790929203200
-    m_Localized: LLETZ Score 0-3
+    m_Localized: LLETZ-Score 0-3
     m_Metadata:
       m_Items: []
   - m_Id: 32828451446784
-    m_Localized: LLETZ Score 4-8
+    m_Localized: LLETZ-Score 4-8
     m_Metadata:
       m_Items: []
   - m_Id: 32864132390912
-    m_Localized: LLETZ Score >8
+    m_Localized: LLETZ-Score >8
     m_Metadata:
       m_Items: []
   - m_Id: 32755067904000
@@ -67,7 +68,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32050244476928
-    m_Localized: LLETZ Score
+    m_Localized: LLETZ-Score
     m_Metadata:
       m_Items: []
   - m_Id: 31994011443200
@@ -111,7 +112,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 31442263334912
-    m_Localized: Maximale Tiefe
+    m_Localized: Maximale Tiefe (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 31213585686528
@@ -138,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30429137592320
-    m_Localized: Max Tiefe
+    m_Localized: Max Tiefe (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 30355963764736
@@ -182,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2974258617491456
-    m_Localized: Ref. Bereich
+    m_Localized: Ref.-Bereich (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 2994258271117312
@@ -190,11 +191,65 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3689233515536384
-    m_Localized: Alle Patienten
+    m_Localized: Alle Patientinnen
     m_Metadata:
       m_Items: []
   - m_Id: 3993058268930048
-    m_Localized: Referenzbereich
+    m_Localized: Ref.-Bereich (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272110696783872
+    m_Localized: Lokale Live-Daten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272233568919552
+    m_Localized: 'Review-Quelle: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16375000553435136
+    m_Localized: Alle Benutzer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16992304169418752
+    m_Localized: Letzte {0} Operationen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21124677113638912
+    m_Localized: 'Patient: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17013274426990592
+    m_Localized: "Die optimale maximale Schnitttiefe (mm), festgelegt durch die \xE4rztliche
+      Aufsicht. Sie h\xE4ngt von der Patientin ab \u2014 flacher zum Erhalt der Fertilit\xE4t
+      (Kinderwunsch), ansonsten tiefer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17028682416644096
+    m_Localized: LLETZ-Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000001
+    m_Localized: Standard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000002
+    m_Localized: Schlinge 10x10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000003
+    m_Localized: Schlinge 15x12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000004
+    m_Localized: Schlinge 15x15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000005
+    m_Localized: Schlinge 20x15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000006
+    m_Localized: Schlinge 25x8
     m_Metadata:
       m_Items: []
   references:

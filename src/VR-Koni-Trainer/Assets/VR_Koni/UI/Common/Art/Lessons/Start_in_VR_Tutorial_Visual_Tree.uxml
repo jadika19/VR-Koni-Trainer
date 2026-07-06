@@ -20,31 +20,31 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="BottomPanel" class="bottom-panel" >
                     <ui:Button text="Vorherige Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" 
-                               name="PrevLessonButton" class="button-bottombar lesson__bottom-panel__prev">
+                               name="PrevLessonButton" class="button-bottombar lesson__bottom-panel__prev" accessibility-label="Previous Lesson" focusable="true" tabindex="1">
                         <Bindings>
                             <localize:LocalizedString property="text" table="Tutorials" entry="PrevLessonButton"/>
                         </Bindings>
                     </ui:Button>
                     <ui:Button text="Vorherige Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" 
-                               name="PrevTaskButton" class="button-bottombar lesson__bottom-panel__prev">
+                               name="PrevTaskButton" class="button-bottombar lesson__bottom-panel__prev" accessibility-label="Previous Task" focusable="true" tabindex="2">
                         <Bindings>
                             <localize:LocalizedString property="text" table="Tutorials" entry="PrevTaskButton"/>
                         </Bindings>
                     </ui:Button>
                     <ui:Button text="Nächste Lektion" parse-escape-sequences="true" display-tooltip-when-elided="true" 
-                               name="NextLessonButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next">
+                               name="NextLessonButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next" accessibility-label="Next Lesson" focusable="true" tabindex="3">
                         <Bindings>
                             <localize:LocalizedString property="text" table="Tutorials" entry="NextLessonButton"/>
                         </Bindings>
                     </ui:Button>
                     <ui:Button text="Nächste Aufgabe" parse-escape-sequences="true" display-tooltip-when-elided="true" 
-                               name="NextTaskButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next">
+                               name="NextTaskButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next" accessibility-label="Next Task" focusable="true" tabindex="4">
                         <Bindings>
                             <localize:LocalizedString property="text" table="Tutorials" entry="NextTaskButton"/>
                         </Bindings>
                     </ui:Button>
                     <ui:Button text="Tutorial abschließen" parse-escape-sequences="true" display-tooltip-when-elided="true" 
-                               name="EndTutorialButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next">
+                               name="EndTutorialButton" class="button button-bottom-panel button-bottombar lesson_bottom-panel__next" accessibility-label="Finish Tutorial" focusable="true" tabindex="5">
                         <Bindings>
                             <localize:LocalizedString property="text" table="Tutorials" entry="EndTutorialButton"/>
                         </Bindings>
@@ -66,7 +66,7 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:Button text="Zur Lektionsübersicht" parse-escape-sequences="true" display-tooltip-when-elided="true"
-                           name="LessonsOverviewButton" class="button button-bottom-panel">
+                           name="LessonsOverviewButton" class="button button-bottom-panel" accessibility-label="Lessons Overview" focusable="true" tabindex="6">
                     <Bindings>
                         <localize:LocalizedString property="text" table="Tutorials" entry="LessonsOverviewButton"/>
                     </Bindings>

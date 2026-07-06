@@ -35,8 +35,13 @@ namespace VR_Koni.Infrastructure.Services
         /// <inheritdoc/>
         public void RescanAndRegisterAll()
         {
-            if (string.IsNullOrEmpty(reviewSourcesRoot) || !Directory.Exists(reviewSourcesRoot))
+            if (string.IsNullOrEmpty(reviewSourcesRoot))
                 return;
+
+            if (!Directory.Exists(reviewSourcesRoot))
+            {
+                Directory.CreateDirectory(reviewSourcesRoot);
+            }
 
             foreach (string packageDirectory in Directory.GetDirectories(reviewSourcesRoot))
             {

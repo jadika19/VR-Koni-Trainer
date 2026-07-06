@@ -32,18 +32,17 @@ namespace VR_Koni.Scopes
             builder.RegisterComponentInHierarchy<OnBoardingView>();
             builder.RegisterComponentInHierarchy<ResultScreenManager>();
             builder.RegisterComponentInHierarchy<HeightAdjustment>();
-            builder.RegisterComponentInHierarchy<FailureChecker>();
             builder.RegisterComponentInHierarchy<PatientScreenManager>();
             builder.RegisterComponentInHierarchy<UserPreferenceLoader>();
 
             builder.RegisterBuildCallback(resolver =>
             {
-                InjectAllInScene<OnboardingScreenMover>(resolver);
                 InjectAllInScene<SwitchToLoginRegister>(resolver);
                 InjectAllInScene<SwitchToMainMenu>(resolver);
                 InjectAllInScene<ToggleAffordanceCalls>(resolver);
                 InjectAllInScene<SDFSling>(resolver);
                 InjectAllInScene<SDFTextureGenerator>(resolver);
+                InjectAllInScene<FailureChecker>(resolver);
                 InjectAllInScene<HapticFeedback>(resolver);
                 InjectAllInScene<OnBoardingNarrator>(resolver);
                 InjectAllInScene<SmokeExhaustSound>(resolver);

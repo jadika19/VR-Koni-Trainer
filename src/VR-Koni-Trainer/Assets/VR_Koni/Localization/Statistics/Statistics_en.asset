@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 30429137592320
-    m_Localized: Max Depth
+    m_Localized: Max Depth (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 30576269582336
@@ -89,11 +89,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 31317600231424
-    m_Localized: LLETZ-Score
+    m_Localized: LLETZ Score
     m_Metadata:
       m_Items: []
   - m_Id: 31442263334912
-    m_Localized: Max Depth
+    m_Localized: Max Depth (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 31542645612544
@@ -143,15 +143,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 32296584339456
-    m_Localized: "The LLETZ score evaluates the quality of the procedure based on
-      criteria\nsuch as depth, direction, and control. \nA lower score indicates
-      a more optimal and consistent performance."
+    m_Localized: 'LLETZ Score: "How far the cut depth deviated from the target range,
+      in mm (absolute value, rounded up to the next whole number). A depth within
+      the target range scores 0; otherwise the score is how far it fell below the
+      lower bound or above the upper bound. The goal is a score of 0.'
     m_Metadata:
       m_Items: []
   - m_Id: 32519217995776
-    m_Localized: "The main direction represents \nthe dominant movement \ndirection
-      of the instrument \nduring the procedure. \nA stable and consistent main \ndirection
-      indicates controlled \nand precise handling."
+    m_Localized: 'Plotted is the cut depth along the imaginary axis from incision
+      start to end. Target: a symmetrical cone-shaped profile with the depth maximum
+      in the centre. Asymmetries, plateaus, or dips point to irregular depth control.'
     m_Metadata:
       m_Items: []
   - m_Id: 32680317018112
@@ -179,7 +180,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2974258617491456
-    m_Localized: Ref. Range
+    m_Localized: Ref. Range (mm)
     m_Metadata:
       m_Items: []
   - m_Id: 2994258271117312
@@ -191,7 +192,61 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3993058268930048
-    m_Localized: Reference Range
+    m_Localized: Ref. Range (mm)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272110696783872
+    m_Localized: Live local data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272233568919552
+    m_Localized: 'Review source: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16375000553435136
+    m_Localized: All users
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17013274426990592
+    m_Localized: "The optimal maximal cut depth (mm), set by the supervising senior
+      physician. It depends on the patient \u2014 shallower to preserve fertility,
+      deeper otherwise."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17028682416644096
+    m_Localized: LLETZ Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16992304169418752
+    m_Localized: Last {0} operations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21124677113638912
+    m_Localized: 'Patient: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000001
+    m_Localized: Default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000002
+    m_Localized: Snare 10x10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000003
+    m_Localized: Snare 15x12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000004
+    m_Localized: Snare 15x15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000005
+    m_Localized: Snare 20x15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18000000000000006
+    m_Localized: Snare 25x8
     m_Metadata:
       m_Items: []
   references:

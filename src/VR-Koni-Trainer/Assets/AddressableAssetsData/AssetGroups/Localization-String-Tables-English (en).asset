@@ -38,7 +38,6 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ef9cbf3fe3591240aaf4f085fc78aa1
     m_Address: Common_en
@@ -54,6 +53,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8510daa4efeb5e34287f3820825043d1
     m_Address: UIAboutStringTable_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94e5b4cb7db6f4e329d35f734b3d292b
+    m_Address: Home_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

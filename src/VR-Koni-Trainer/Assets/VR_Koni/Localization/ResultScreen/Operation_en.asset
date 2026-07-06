@@ -162,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 294577375615639552
-    m_Localized: Show Cone Specimen
+    m_Localized: 3D-Viewer
     m_Metadata:
       m_Items: []
   - m_Id: 294577468993429504
@@ -233,6 +233,10 @@ MonoBehaviour:
     m_Localized: 'Pick up the cone specimen and examine it carefully: Does it have
       the typical cone shape? Are all margins fully clear? Is the depth greatest
       at the center - not uniform throughout?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 317070037836881920
+    m_Localized: 'Reference Range: {0}-{1} mm'
     m_Metadata:
       m_Items: []
   references:

@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.UI;
-using VR_Koni.UI.Common.Scripts.Components.InfoHover;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts
 {
@@ -21,8 +20,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
         public Label        PatientChildWishLabel    { get; private set; }
         public Label        PatientDiagnosisLabel    { get; private set; }
         public Image        PatientImage             { get; private set; }
-        public IntegerField MinDepthField            { get; private set; }
-        public IntegerField MaxDepthField            { get; private set; }
+        public TextField    MinDepthField            { get; private set; }
+        public TextField    MaxDepthField            { get; private set; }
         public Button       SaveCutDepthButton       { get; private set; }
 
         private DropdownField      patientDropdown;
@@ -41,17 +40,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientChildWishLabel    = root.Q<Label>("PatientChildWish");
             PatientDiagnosisLabel    = root.Q<Label>("PatientDiagnosis");
             PatientImage             = root.Q<Image>("PatientImage");
-            MinDepthField            = root.Q<IntegerField>("MinDepthField");
-            MaxDepthField            = root.Q<IntegerField>("MaxDepthField");
+            MinDepthField            = root.Q<TextField>("MinDepthField");
+            MaxDepthField            = root.Q<TextField>("MaxDepthField");
             SaveCutDepthButton       = root.Q<Button>("SaveCutDepthButton");
+            MinDepthField.RegisterValueChangedCallback(OnDepthFieldChanged);
+            MaxDepthField.RegisterValueChangedCallback(OnDepthFieldChanged);
             patientDropdown   = root.Q<DropdownField>("PatientDropdown");
             setActiveButton   = root.Q<Button>("SetActivePatientButton");
             activePatientChip = root.Q<VisualElement>("ActivePatientChip");
             saveConfirmLabel  = root.Q<Label>("SaveConfirmationLabel");
 
-            activePatientChip.pickingMode      = PickingMode.Ignore;
-            activePatientChip.style.display    = DisplayStyle.None;
-            saveConfirmLabel.style.visibility  = Visibility.Hidden;
+            activePatientChip.pickingMode   = PickingMode.Ignore;
+            activePatientChip.style.display = DisplayStyle.None;
+            saveConfirmLabel.style.display  = DisplayStyle.None;
 
             SaveCutDepthButton.clicked += OnSaveCutDepthClicked;
             setActiveButton.clicked    += OnSetActiveClicked;
@@ -117,8 +118,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             Texture2D tex = patient.CervixUIScreenshot ?? Resources.Load<Texture2D>("UI/Patients/testCancer");
             if (tex != null) PatientImage.image = tex;
 
-            MinDepthField.value = minDepth;
-            MaxDepthField.value = maxDepth;
+            MinDepthField.value = minDepth.ToString();
+            MaxDepthField.value = maxDepth.ToString();
         }
 
         public void ResetViewSelections() { }
@@ -133,18 +134,20 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
         private void OnSaveCutDepthClicked()
         {
             if (previewedPatientId <= 0) return;
-            OnCutDepthSaveRequested?.Invoke(previewedPatientId, MinDepthField.value, MaxDepthField.value);
+            int minDepth = ParseDepth(MinDepthField.value);
+            int maxDepth = ParseDepth(MaxDepthField.value);
+            OnCutDepthSaveRequested?.Invoke(previewedPatientId, minDepth, maxDepth);
             ShowSaveConfirmation();
         }
 
         private void ShowSaveConfirmation()
         {
-            SaveCutDepthButton.style.display  = DisplayStyle.None;
-            saveConfirmLabel.style.visibility = Visibility.Visible;
+            SaveCutDepthButton.style.display = DisplayStyle.None;
+            saveConfirmLabel.style.display   = DisplayStyle.Flex;
             saveConfirmLabel.schedule.Execute(() =>
             {
-                saveConfirmLabel.style.visibility = Visibility.Hidden;
-                SaveCutDepthButton.style.display  = DisplayStyle.Flex;
+                saveConfirmLabel.style.display   = DisplayStyle.None;
+                SaveCutDepthButton.style.display = DisplayStyle.Flex;
             }).StartingIn(2000);
         }
 
@@ -170,40 +173,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scr
             PatientDescriptionScroll.Add(block);
         }
 
-        private void AddLastDescriptionBlock(string title, string content)
+        private static void OnDepthFieldChanged(ChangeEvent<string> evt)
         {
-            VisualElement block = new VisualElement();
-            block.AddToClassList("description-block");
+            if (evt.target is not TextField field) return;
 
-            Label titleLabel = new Label(title);
-            titleLabel.AddToClassList("description-title");
-
-            Label contentLabel = new Label(content);
-            contentLabel.AddToClassList("description-text");
-
-            var lletzLabel = new Label("LLETZ-Score");
-            lletzLabel.AddToClassList("lletz-score-label");
-
-            var infoHover = new InfoHover { Table = "Statistics", TableEntry = "Graph.LLETZScore.Explanation" };
-            infoHover.AddToClassList("patient-lletz-info");
-
-            VisualElement lletzRow = new VisualElement();
-            lletzRow.AddToClassList("lletz-score-row");
-            lletzRow.Add(lletzLabel);
-            lletzRow.Add(infoHover);
-
-            VisualElement contentRow = new VisualElement();
-            contentRow.AddToClassList("description-content-row");
-            contentRow.Add(contentLabel);
-            contentRow.Add(lletzRow);
-
-            // Nach dem Anhängen HierarchyDepth setzen damit infoBox über der ScrollView liegt
-            infoHover.schedule.Execute(() => infoHover.HierarchyDepth = 6).ExecuteLater(0);
-
-            block.Add(titleLabel);
-            block.Add(contentRow);
-            PatientDescriptionScroll.Add(block);
+            string digitsOnly = new string(evt.newValue.Where(char.IsDigit).ToArray());
+            if (digitsOnly != evt.newValue)
+                field.SetValueWithoutNotify(digitsOnly);
         }
+
+        private static int ParseDepth(string text) =>
+            int.TryParse(text, out int value) ? value : 0;
 
         private List<string> BuildChoices() =>
             patients.Select(p => p.ID == activePatientId

@@ -1,5 +1,5 @@
 .main-menu-panel {
-    background-color: var(--color-light-black-rgb);
+    background-color: var(--color-surface);
     flex-grow: 1;
 }
 
@@ -32,15 +32,6 @@
 
 .unity-button-group__button--right {
     margin-right: var(--space-none);
-}
-
-#StatisticsDetailTimestampLabel {
-    top: -59px;
-    position: absolute;
-    padding: var(--space-xs);
-    border-radius: var(--radius-xl);
-    left: 250px;
-    -unity-font-style: bold;
 }
 
 #TabContainer {
@@ -114,15 +105,42 @@
     justify-content: center;
 }
 
+#StatisticsDetailTimestampLabel {
+    padding: var(--space-xs);
+    border-radius: var(--radius-xl);
+    -unity-font-style: bold;
+}
+
 .review-source-badge {
     align-self: flex-start;
     padding: var(--space-xs) var(--space-s);
     border-radius: var(--radius-xl);
-    background-color: var(--color-light-black-rgb);
-    color: var(--color-white-rgb);
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
     font-size: var(--font-size-m);
+    white-space: nowrap;
 }
 
 .review-source-badge--readonly {
     -unity-font-style: italic;
+}
+
+#StatisticsLabelContainer {
+    top: var(--absolute-position-top);
+    left: var(--absolute-position-left);
+    position: absolute;
+    flex-direction: row;
+}
+
+.statistics-badges-container {
+    flex-direction: row;
+    margin-bottom: var(--space-s);
+    padding-top: var(--space-xs);
+    flex-shrink: 0;
+    width: auto;
+    flex-grow: 0;
+}
+
+.statistics-user-badge {
+    margin-left: var(--space-s);
 }

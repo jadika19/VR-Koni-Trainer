@@ -59,10 +59,6 @@ MonoBehaviour:
     m_Key: Lesson_Sling_Cut
     m_Metadata:
       m_Items: []
-  - m_Id: 3235147612167
-    m_Key: Lesson_Cutout
-    m_Metadata:
-      m_Items: []
   - m_Id: 3616473706012672
     m_Key: Lesson_Sling_Grab_Index
     m_Metadata:

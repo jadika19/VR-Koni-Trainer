@@ -1,0 +1,107 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization">
+    <Style src="../Styles/NextcloudImportSubView.uss" />
+
+    <ui:VisualElement name="NextcloudImportRoot" class="import-root">
+        
+        <!-- Main Body Wrapper -->
+        <ui:VisualElement name="TransferBody" class="transfer-body">
+
+            <!-- Left Half: Database Upload -->
+            <ui:VisualElement name="UploadColumn" class="upload-column">
+                <ui:VisualElement name="ProviderBox" class="upload-box">
+                    <ui:Label text="Select Cloud Provider" class="upload-title subheader" />
+
+                    <ui:VisualElement class="provider-row">
+                        <ui:Label text="Provider" class="upload-subtitle provider-label">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Export" entry="UploadSubtitle" />
+                            </Bindings>
+                        </ui:Label>
+                        <ui:DropdownField name="ProviderDropdown" class="dropdown provider-dropdown" accessibility-label="Provider Dropdown" focusable="true" tabindex="1"/>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="ProviderFieldsContainer" class="ProviderFieldsContainer" />
+
+                    <ui:Label text="Upload to Cloud Provider" class="upload-title subheader" style="border-bottom-width: 0; margin-bottom: 0;" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="upload-divider" />
+
+                <ui:VisualElement name="UploadBox" class="upload-box">
+                    
+                    <ui:VisualElement name="UploadLabelButtonContainer" class="upload-label-button-container">
+                        <ui:Label name="StatusLabel" text="" class="status-label">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Export" entry="UploadText" />
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Button name="UploadButton" text="Upload" class="button button-blue title row-button" accessibility-label="Upload" focusable="true" tabindex="2">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Export" entry="UploadButtonLabel" />
+                            </Bindings>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Right Half: Nextcloud Import -->
+            <ui:VisualElement name="ImportColumn" class="import-column">
+                
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <ui:Label name="ImportTitleLabel" class="import-title subheader" style="margin-bottom: 0;">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Admin.Tab.NextcloudImport" />
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Button name="ResetSourceButton" class="button reset-button">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Admin.NextcloudImport.ResetToLiveData" />
+                        </Bindings>
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- Loading State -->
+                <ui:VisualElement name="LoadingContainer" class="state-container">
+                    <ui:Label name="LoadingLabel" class="state-label">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Loading" property="text"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+
+                <!-- Error State -->
+                <ui:VisualElement name="ErrorContainer" class="state-container">
+                    <ui:Label name="ErrorLabel" class="state-label error-text">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Error" property="text"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label name="ErrorMessageLabel" class="state-sub-label error-text" />
+                    <ui:Button name="RetryButton" class="button">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Retry" property="text"/>
+                        </Bindings>
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- Empty State -->
+                <ui:VisualElement name="EmptyContainer" class="state-container">
+                    <ui:Label name="EmptyLabel" class="state-label">
+                        <Bindings>
+                            <localize:LocalizedString table="MainMenu" entry="Admin.NextcloudImport.Empty" property="text"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+
+                <!-- Content State -->
+                <ui:VisualElement name="ContentContainer" class="content-container">
+                    <ui:ListView name="PackageListView" class="package-list" item-height="80" />
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

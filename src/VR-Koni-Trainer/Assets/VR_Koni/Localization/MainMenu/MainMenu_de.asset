@@ -35,7 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 73995241889021952
-    m_Localized: Tutorials
+    m_Localized: VR-Tutorial
     m_Metadata:
       m_Items: []
   - m_Id: 48624477877952512
@@ -82,16 +82,9 @@ MonoBehaviour:
     m_Localized: Tutorials
     m_Metadata:
       m_Items: []
-  - m_Id: 7425135911018496
-    m_Localized: "Bei dieser VR-Simulation handelt es sich um ein Serious Game, das
-      f\xFCr die Ausbildung k\xFCnftiger \xC4rzte konzipiert wurde. Aus technischer
-      Sicht dient sie als Simulator zum \xDCben von diagnostischen Verfahren (Pap-Abstrich,
-      Kolposkopie mit Essig- und Jodtest, k\xF6rperliche Untersuchung, endozervikale
-      K\xFCrettage) und therapeutischen Man\xF6vern (LLETZ)."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4737662279680
-    m_Localized: "Lautst\xE4rke"
+  - m_Id: 13595112880726016
+    m_Localized: "Bitte nehmen Sie das Headset ab. \nDie Anwendung wird auf dem PC-Bildschirm
+      gezeigt"
     m_Metadata:
       m_Items: []
   - m_Id: 5638871408640
@@ -123,7 +116,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14327511019311104
-    m_Localized: "Sie k\xF6nnen sich nun von Ihrem Account abmelden."
+    m_Localized: Du kannst dich nun von deinem Account abmelden.
     m_Metadata:
       m_Items: []
   - m_Id: 14327629797806080
@@ -139,8 +132,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14682820258713600
-    m_Localized: "Sie k\xF6nnen nun den VR KoniTrainer beenden. Vielen Dank f\xFCr
-      die Nutzung des VR KoniTrainers!"
+    m_Localized: "Du kannst nun den VR KoniTrainer beenden. Vielen Dank f\xFCr die
+      Nutzung des VR KoniTrainers!"
     m_Metadata:
       m_Items: []
   - m_Id: 14682985988247552
@@ -156,8 +149,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 14325895444713472
-    m_Localized: "Sie k\xF6nnen nun die Operation starten. Stellen Sie sicher, dass
-      Ihr VR-Headset eingeschaltet und bereit ist, bevor Sie fortfahren."
+    m_Localized: "Du kannst nun die Operation starten. Stelle sicher, dass dein VR-Headset
+      eingeschaltet und bereit ist, bevor du fortf\xE4hrst."
     m_Metadata:
       m_Items: []
   - m_Id: 14325960347373568
@@ -169,11 +162,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 140066178668470272
-    m_Localized: "Mit Einf\xFChrung starten:"
+    m_Localized: "Mit Einf\xFChrung starten "
     m_Metadata:
       m_Items: []
   - m_Id: 140066180618821632
-    m_Localized: "Einf\xFChrung fortsetzen:"
+    m_Localized: "Einf\xFChrung fortsetzen"
     m_Metadata:
       m_Items: []
   - m_Id: 140066173677248512
@@ -190,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 129894204589322240
-    m_Localized: Patientenwahl
+    m_Localized: "Patientin ausw\xE4hlen"
     m_Metadata:
       m_Items: []
   - m_Id: 126610568543248384
@@ -198,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 136330747450097664
-    m_Localized: Patienten
+    m_Localized: Patientinnen
     m_Metadata:
       m_Items: []
   - m_Id: 140075911123083264
@@ -257,18 +250,6 @@ MonoBehaviour:
     m_Localized: Nein
     m_Metadata:
       m_Items: []
-  - m_Id: 138978855860768768
-    m_Localized: "Einrichtung & Einstieg f\xFCr alle Ger\xE4te"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138978999628926976
-    m_Localized: Beschreibung
-    m_Metadata:
-      m_Items: []
-  - m_Id: 138979100409663488
-    m_Localized: link
-    m_Metadata:
-      m_Items: []
   - m_Id: 138981470296281088
     m_Localized: "Meta Quest \u2013 Einrichtung & Einstieg"
     m_Metadata:
@@ -278,21 +259,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138981514953035776
-    m_Localized: "Dieses Tutorial unterst\xFCtzt Sie dabei, Ihre Meta Quest strukturiert
+    m_Localized: "Dieses Tutorial unterst\xFCtzt dich dabei, deine Meta Quest strukturiert
       einzurichten und sicher in Betrieb zu nehmen. \xDCber die unten verlinkten
-      Ressourcen erhalten Sie Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
-      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen Sie
-      die Steuerung und typische Interaktionen in VR in Ruhe ausprobieren k\xF6nnen."
+      Ressourcen erh\xE4lst du Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
+      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen du die
+      Steuerung und typische Interaktionen in VR in Ruhe ausprobieren kannst."
     m_Metadata:
       m_Items: []
   - m_Id: 141808847746490368
-    m_Localized: "F\xFCr die erste Einrichtung Ihrer Meta Quest finden Sie das offizielle
+    m_Localized: "F\xFCr die erste Einrichtung deiner Meta Quest findest du das offizielle
       Setup-Video hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141809350500933632
     m_Localized: "Ausf\xFChrliche Hilfe zu Einrichtung, Kontoeinstellungen und grundlegenden
-      Funktionen erhalten Sie hier:"
+      Funktionen erh\xE4lst du hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141809198176395264
@@ -316,12 +297,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 141809755133829120
-    m_Localized: "Wenn Sie VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
-      m\xF6chten, sind diese Inhalte ein guter Startpunkt:"
+    m_Localized: "Wenn du VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
+      m\xF6chtest, sind diese Inhalte ein guter Startpunkt:"
     m_Metadata:
       m_Items: []
   - m_Id: 141809802458161152
-    m_Localized: First Encounters (kostenloses Mixed-Reality-Onboarding)
+    m_Localized: First Encounters (kostenloses Mixed-Reality-Tutorial)
     m_Metadata:
       m_Items: []
   - m_Id: 141809933878288384
@@ -345,21 +326,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138981728992563200
-    m_Localized: "Dieses Tutorial unterst\xFCtzt Sie dabei, Ihre Meta Quest strukturiert
+    m_Localized: "Dieses Tutorial unterst\xFCtzt dich dabei, deine Meta Quest strukturiert
       einzurichten und sicher in Betrieb zu nehmen. \xDCber die unten verlinkten
-      Ressourcen erhalten Sie Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
-      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen Sie
-      die Steuerung und typische Interaktionen in VR in Ruhe ausprobieren k\xF6nnen."
+      Ressourcen erh\xE4lst du Schritt-f\xFCr-Schritt-Anleitungen zur Einrichtung,
+      zu den wichtigsten Grundeinstellungen sowie erste Beispiele, mit denen du die
+      Steuerung und typische Interaktionen in VR in Ruhe ausprobieren kannst."
     m_Metadata:
       m_Items: []
   - m_Id: 141826541354999808
-    m_Localized: "F\xFCr die erste Einrichtung Ihrer Oculus finden Sie das offizielle
+    m_Localized: "F\xFCr die erste Einrichtung deiner Oculus findest du das offizielle
       Setup-Video hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141827430862020608
     m_Localized: "Ausf\xFChrliche Hilfe zu Einrichtung, Kontoeinstellungen und grundlegenden
-      Funktionen erhalten Sie hier:"
+      Funktionen erh\xE4lst du hier:"
     m_Metadata:
       m_Items: []
   - m_Id: 141826792077910016
@@ -383,12 +364,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 141828060146032640
-    m_Localized: "Wenn Sie VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
+    m_Localized: "Wenn du VR in Ruhe ausprobieren oder erste Erfahrungen sammeln
       m\xF6chten, sind diese Inhalte ein guter Startpunkt:"
     m_Metadata:
       m_Items: []
   - m_Id: 141828220443942912
-    m_Localized: First Encounters (kostenloses Mixed-Reality-Onboarding)
+    m_Localized: First Encounters (kostenloses Mixed-Reality-Tutorial)
     m_Metadata:
       m_Items: []
   - m_Id: 141828589072932864
@@ -412,22 +393,22 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 138981329879371776
-    m_Localized: "Dieses Tutorial bietet Ihnen einen kompakten Einstieg in die Einrichtung
-      und Nutzung der Valve Index. Die unten aufgef\xFChrten Ressourcen f\xFChren
-      Sie durch die Einrichtung von Headset, Basisstationen und Controllern und zeigen
-      Ihnen anhand ausgew\xE4hlter Beispiele, wie Sie Ihr System testen, den Sitz
-      des Headsets optimieren und sich mit Bewegung und Interaktion in VR vertraut
-      machen k\xF6nnen."
+    m_Localized: "Dieses Tutorial bietet dir einen kompakten Einstieg in die Einrichtung
+      und Nutzung der Valve Index. Die unten aufgef\xFChrten Ressourcen f\xFChrt
+      dich durch die Einrichtung von Headset, Basisstationen und Controllern und
+      zeigt dir anhand ausgew\xE4hlter Beispiele, wie du dein System testen, den
+      Sitz des Headsets optimieren und sich mit Bewegung und Interaktion in VR vertraut
+      machen kannst."
     m_Metadata:
       m_Items: []
   - m_Id: 141804470856048640
-    m_Localized: "F\xFCr die erste Einrichtung der Valve Index und von SteamVR finden
-      Sie hier die offizielle Anleitung von Valve:"
+    m_Localized: "F\xFCr die erste Einrichtung der Valve Index und von SteamVR findest
+      du hier die offizielle Anleitung von Valve:"
     m_Metadata:
       m_Items: []
   - m_Id: 141804835445923840
-    m_Localized: "Eine kompakte \xDCbersicht zur Inbetriebnahme des Headsets erhalten
-      Sie im Quick-Start-Handbuch:"
+    m_Localized: "Eine kompakte \xDCbersicht zur Inbetriebnahme des Headsets erh\xE4lst
+      du im Quick-Start-Handbuch:"
     m_Metadata:
       m_Items: []
   - m_Id: 141804588988620800
@@ -451,8 +432,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 141805580677275648
-    m_Localized: "Wenn Sie erste praktische Erfahrungen in VR sammeln oder Ihre Einrichtung
-      testen m\xF6chten, bieten sich diese Titel an:"
+    m_Localized: "Wenn du erste praktische Erfahrungen in VR sammeln oder deine Einrichtung
+      testen m\xF6chtest, bieten sich diese Titel an:"
     m_Metadata:
       m_Items: []
   - m_Id: 141805659328864256
@@ -465,7 +446,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 141861654717521920
     m_Localized: 'Hinweise zum optimalen Sitz, Komfort und zur Anpassung des Headsets
-      finden Sie hier:'
+      findest du hier:'
     m_Metadata:
       m_Items: []
   - m_Id: 141860728409677824
@@ -505,7 +486,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3635007347220480
-    m_Localized: Patient aktiv setzen
+    m_Localized: Patientin aktiv setzen
     m_Metadata:
       m_Items: []
   - m_Id: 3635359832334336
@@ -527,15 +508,80 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078785
-    m_Localized: Patient Info
+    m_Localized: Patientinnenakte
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078786
-    m_Localized: Patienteninformation
+    m_Localized: Patientinneninformation
     m_Metadata:
       m_Items: []
   - m_Id: 6570453225078787
     m_Localized: "Details zur aktuellen Patientin f\xFCr die bevorstehende Operation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14272813729243136
+    m_Localized: Datenquellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16413508626231296
+    m_Localized: "Schreibgesch\xFCtzter Modus: Daten k\xF6nnen nicht ge\xE4ndert
+      werden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938456320425984
+    m_Localized: Nextcloud Import
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938465757609984
+    m_Localized: Pakete werden geladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938468274192384
+    m_Localized: Pakete konnten nicht geladen werden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938469926748160
+    m_Localized: Erneut versuchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938928309649408
+    m_Localized: Herunterladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938943715328000
+    m_Localized: Wird heruntergeladen...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938946122858496
+    m_Localized: Abgeschlossen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15938947993518080
+    m_Localized: "Keine Pakete verf\xFCgbar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033134897840128
+    m_Localized: Datum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033137963876352
+    m_Localized: "Gr\xF6\xDFe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17033141000000000
+    m_Localized: "Nextcloud-\xDCbertragung"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539848712896512
+    m_Localized: "Auf Live-Daten zur\xFCcksetzen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19539930124337152
+    m_Localized: "Ausgew\xE4hlt\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19540014459207680
+    m_Localized: "Quelle ausw\xE4hlen"
     m_Metadata:
       m_Items: []
   references:

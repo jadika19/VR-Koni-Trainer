@@ -11,9 +11,13 @@ using VR_Koni.Features.DataTransfer;
 using VR_Koni.Features.DataTransfer.Data.Upload;
 using VR_Koni.Features.DataTransfer.Providers.Nextcloud;
 using VR_Koni.GUI;
+using VR_Koni.UI.Base;
 using VR_Koni.UI.Components.ToggleFailureCriteria;
 using VR_Koni.UI.MainMenu;
+using VR_Koni.UI.MainMenu.ReviewSources;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.PatientSelection.Scripts;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.ReviewSources.Scripts;
+using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scripts;
 using static VR_Koni.UI.Base.LocalizationHelper;
 
 
@@ -26,11 +30,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
     /// Delegates feature logic to:
     ///   - ExportPresenter → export/upload dialog flow
     ///   - PatientSelectionSubView → patient selection (future: PatientLifetimeScope)
+    ///   - ReviewDataSourceSelectorSubView → review source selection
     ///
     /// This class only manages:
     ///   - Upload provider selection (dropdown, fields, ready state)
     ///   - Export/Upload button wiring (delegates to ExportPresenter)
     ///   - Patient tab setup
+    ///   - Review Source selection tab setup
     ///
     /// Refactored from 704 lines → ~170 lines.
     /// </summary>
@@ -45,6 +51,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         private readonly IPreferencesRepository preferencesRepository;
         private readonly IAdminSettingsRepository adminSettingsRepo;
         private readonly PatientSelectionPresenter patientSelectionPresenter;
+        private readonly IPlatformService platformService;
+        private readonly NextcloudImportPresenter nextcloudImportPresenter;
 
         // ─── Export / Upload ────────────────────────────────────────────
         private VisualElement dialogLayer;
@@ -76,13 +84,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             ISessionService sessionService,
             IPreferencesRepository preferencesRepository,
             IAdminSettingsRepository adminSettingsRepo,
-            PatientSelectionPresenter patientSelectionPresenter)
+            PatientSelectionPresenter patientSelectionPresenter,
+            IPlatformService platformService,
+            NextcloudImportPresenter nextcloudImportPresenter)
         {
             this.exportPresenter = exportPresenter;
             this.sessionService = sessionService;
             this.preferencesRepository = preferencesRepository;
             this.adminSettingsRepo = adminSettingsRepo;
             this.patientSelectionPresenter = patientSelectionPresenter;
+            this.platformService = platformService;
+            this.nextcloudImportPresenter = nextcloudImportPresenter;
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -128,6 +140,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             // ── Patient Selection ───────────────────────────────────────
             SetupPatientTab();
+
+            // ── Nextcloud Import ────────────────────────────────────────
+            SetupNextcloudImportTab();
         }
 
         public void SubscribeToEvents()
@@ -136,11 +151,15 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (PatientSelectionSubView != null)
                 patientSelectionPresenter?.Bind(PatientSelectionSubView);
+
+            if (NextcloudImportSubView != null)
+                nextcloudImportPresenter?.Bind(NextcloudImportSubView);
         }
 
         public void UnsubscribeFromEvents()
         {
             patientSelectionPresenter?.Unbind();
+            nextcloudImportPresenter?.Unbind();
             if (providerDropdown != null)
                 providerDropdown.UnregisterValueChangedCallback(OnProviderChanged);
 
@@ -152,7 +171,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         public void ResetViewSelections()
         {
             if (providerDropdown != null)
-                providerDropdown.value = null;
+                providerDropdown.SetValueWithoutNotify(null);
 
             currentProviderEntry.UiController?.Unbind();
             currentProviderEntry = default;
@@ -161,6 +180,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (statusLabel != null)
                 statusLabel.text = "";
+
+            // Show default provider UI but disable it
+            foreach (KeyValuePair<string, ProviderEntry> kvp in availableProviders)
+            {
+                kvp.Value.UiController?.Bind(providerFieldsContainer);
+                providerFieldsContainer.SetEnabled(false);
+                break;
+            }
         }
 
         // ═════════════════════════════════════════════════════════════════
@@ -184,6 +211,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
                 preferencesRepository,
                 sessionService.CurrentUser);
 
+            uiController.OnUrlValidationStateChanged += isValid =>
+            {
+                if (isValid)
+                    nextcloudImportPresenter?.FetchPackages();
+                else
+                    nextcloudImportPresenter?.ClearPackages();
+            };
+
             availableProviders.Add(displayName, new ProviderEntry(nextcloudProvider, uiController));
         }
 
@@ -197,6 +232,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             if (string.IsNullOrEmpty(evt.newValue))
             {
+                foreach (KeyValuePair<string, ProviderEntry> kvp in availableProviders)
+                {
+                    kvp.Value.UiController?.Bind(providerFieldsContainer);
+                    providerFieldsContainer.SetEnabled(false);
+                    break;
+                }
                 exportPresenter?.OnProviderChanged(null);
                 return;
             }
@@ -205,12 +246,13 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             {
                 currentProviderEntry = provider;
                 provider.UiController?.Bind(providerFieldsContainer);
+                providerFieldsContainer.SetEnabled(true);
                 exportPresenter?.OnProviderChanged(provider.Transport);
             }
         }
 
         // ═════════════════════════════════════════════════════════════════
-        //  Patient tab
+        //  Tabs setup
         // ═════════════════════════════════════════════════════════════════
 
         public PatientSelectionSubView PatientSelectionSubView { get; private set; }
@@ -228,6 +270,27 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             PatientSelectionSubView = new PatientSelectionSubView();
             PatientSelectionSubView.SetupVisualElements(patientRoot);
+        }
+
+        // ═════════════════════════════════════════════════════════════════
+        //  Nextcloud Import tab
+        // ═════════════════════════════════════════════════════════════════
+
+        public NextcloudImportSubView NextcloudImportSubView { get; private set; }
+
+        private void SetupNextcloudImportTab()
+        {
+            VisualElement importRoot =
+                RootElement.Q<VisualElement>("MainMenuAdminSubViewNextcloudImportSubView");
+
+            if (importRoot == null)
+            {
+                Debug.LogError("NextcloudImport Root not found");
+                return;
+            }
+
+            NextcloudImportSubView = new NextcloudImportSubView();
+            NextcloudImportSubView.SetupVisualElements(importRoot);
         }
     }
 }

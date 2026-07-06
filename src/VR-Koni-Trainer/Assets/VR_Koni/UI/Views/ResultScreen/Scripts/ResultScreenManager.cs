@@ -92,9 +92,9 @@ public class ResultScreenManager : UIManager, IResultView
             OperationFlowContext.ResultScreenBackToMainMenu);
     }
 
-    public void ShowSuccess(int lletz, float maxDepth, float contactTime, LLETZScoreFeedbackCategory feedbackCategory, int successfulSurgeriesToday)
+    public void ShowSuccess(int lletz, float maxDepth, int refMin, int refMax, float contactTime, LLETZScoreFeedbackCategory feedbackCategory, int successfulSurgeriesToday)
     {
-        successView.ShowResults(lletz, maxDepth, contactTime, feedbackCategory, successfulSurgeriesToday);
+        successView.ShowResults(lletz, maxDepth, refMin, refMax, contactTime, feedbackCategory, successfulSurgeriesToday);
     }
 
     public void ShowFailure(string description)

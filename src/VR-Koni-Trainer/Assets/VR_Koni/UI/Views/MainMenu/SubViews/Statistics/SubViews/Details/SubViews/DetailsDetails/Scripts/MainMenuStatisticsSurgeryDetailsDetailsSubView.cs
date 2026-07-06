@@ -16,6 +16,7 @@ using CutoutViewer = VR_Koni.SDF.Raymarching.Scripts.CutoutViewer;
 using ImageGallery = VR_Koni.UI.Common.Scripts.Components.Gallery.ImageGallery;
 using Surgery = VR_Koni.Domain.Surgery;
 using static VR_Koni.UI.Base.LocalizationHelper;
+using VR_Koni.UI.Components.PatientInfo;
 
 namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubViews.DetailsDetails.Scripts
 {
@@ -25,6 +26,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         
         private Button outcomeButton;
 
+        private VisualElement patientInfoContainer;
         private Label detailsDetailsLletzValueLabel;
         private Label detailsDetailsMaxDepthValueLabel;
         private Label detailsDetailsReferenceRangeValueLabel;
@@ -34,23 +36,12 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label detailsDetailsFailureReasonDescriptionLabel;
         private VisualElement failureReasonListContainer;
         private ImageGallery imageGallery;
-
-        // Information about the Patient
-        private Label patientName;
-        private Label patientAge;
-        private Label patientDiagnosis;
-        private Label patientChildWish;
-        private VisualElement patientDiagnosisText;
-        private readonly LocalizedString medHistoryLabel = L("Admin.PatientSelection.MedicalHistory.Title", ProjectConstants.StringTableMainMenu);
-        private readonly LocalizedString medicationLabel = L("Admin.PatientSelection.Medication.Title",     ProjectConstants.StringTableMainMenu);
-
         private VisualElement imageGalleryParent;
         private VisualElement galleryGridContainer;
         private CutoutViewer cutoutViewer;
 
         private Surgery surgery;
         private IPatientRepository patientRepository;
-        private IReviewPatientSettingsRepository reviewPatientSettings;
         private IReviewAssetPathResolver assetPathResolver;
 
         public VisualElement RootElement { get; private set; }
@@ -64,7 +55,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver assetPathResolver)
         {
-            this.reviewPatientSettings = reviewPatientSettings;
             this.assetPathResolver = assetPathResolver;
         }
 
@@ -82,13 +72,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             failureReasonListContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonListContainer");
             imageGallery = rootElement.Q<ImageGallery>("ImageGallery");
             
-            // Information about Patient:
-            patientName = rootElement.Q<Label>("PatientName");
-            patientAge = rootElement.Q<Label>("PatientAge");
-            patientChildWish = rootElement.Q<Label>("PatientChildWish");
-            patientDiagnosis = rootElement.Q<Label>("PatientDiagnosis");
-            patientDiagnosisText = rootElement.Q<VisualElement>("PatientDiagnosisText");
-            
+            patientInfoContainer = rootElement.Q<VisualElement>("PatientInfoContainer");
             imageGalleryParent = imageGallery.parent;
             galleryGridContainer = imageGalleryParent.Q<VisualElement>("GalleryGridContainer");
             cutoutViewer = imageGalleryParent.Q<CutoutViewer>("CutoutViewer");
@@ -124,16 +108,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 cutoutViewer.DisableButton();
             }
             
-            IPatientData patientData = patientRepository.GetById(surgery.PatientId);
-            PatientSettings reviewSettings = reviewPatientSettings.GetForPatient(surgery.PatientId);
-            Vector2Int idealRange = patientData.IdealCuttingDepth;
-            Vector2Int refRange = new Vector2Int(
-                                                 reviewSettings.IdealCutDepthMin != 0 ? reviewSettings.IdealCutDepthMin : idealRange.x,
-                                                 reviewSettings.IdealCutDepthMax != 0 ? reviewSettings.IdealCutDepthMax : idealRange.y);
-            
-            detailsDetailsLletzValueLabel.text = surgery.LLETZ.ToString();
+            detailsDetailsLletzValueLabel.text = failureReason != "" ? "-" : surgery.LLETZ.ToString();
             detailsDetailsMaxDepthValueLabel.text = surgery.MaxDepthInMm.ToString("F1") + " mm";
-            detailsDetailsReferenceRangeValueLabel.text = "(" + refRange.x + " - " + refRange.y + ")";
+            detailsDetailsReferenceRangeValueLabel.text = FormatReferenceRange(surgery);
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMm.ToString("F2") + " mm³";
             
@@ -176,6 +153,17 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
                 surgery.KoniScale
             );
         }
+
+        private static string FormatReferenceRange(Surgery surgery)
+        {
+            if (surgery == null || surgery.ReferenceDepthMin == 0 || surgery.ReferenceDepthMax == 0)
+            {
+                return "-";
+            }
+
+            return "(" + surgery.ReferenceDepthMin + " - " + surgery.ReferenceDepthMax + ")";
+        }
+
         private void PopulateFailureReasonList(IReadOnlyList<LoseCriteria> criteria)
         {
             failureReasonListContainer.Clear();
@@ -189,35 +177,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             }
         }
 
-        public void ShowDetails(int patientId)
+        public void ShowDetails(int patientId, int minDepth, int maxDepth)
         {
-            IPatientData patientsData = this.patientRepository.GetById(patientId);
-            patientName.text      = patientsData.Name;
-            patientAge.text       = patientsData.Age.ToString();
-            patientChildWish.text = patientsData.ChildWish ? "✓" : "x";
-            patientDiagnosis.text = $"CIN {patientsData.CancerDiagnosis}";
-            
-            patientDiagnosisText.Clear();
-            AddDescriptionBlock(medHistoryLabel.GetLocalizedString(), patientsData.Anamnese);
-            AddDescriptionBlock(medicationLabel.GetLocalizedString(), patientsData.Findings);
-        }
-
-
-        private void AddDescriptionBlock(string title, string content)
-        {
-            VisualElement block = new VisualElement();
-            block.AddToClassList("description-block");
-
-            Label titleLabel = new Label(title);
-            titleLabel.AddToClassList("description-title");
-
-            Label contentLabel = new Label(content);
-            contentLabel.AddToClassList("description-text");
-
-            block.Add(titleLabel);
-            block.Add(contentLabel);
-
-            patientDiagnosisText.Add(block);
+            if (patientInfoContainer == null) return;
+            patientInfoContainer.Clear();
+            IPatientData patient = patientRepository.GetById(patientId);
+            if (patient == null) return;
+            PatientInfoContent content = new PatientInfoContent(patient, minDepth, maxDepth, false, false);
+            patientInfoContainer.Add(content);
         }
     }
 }

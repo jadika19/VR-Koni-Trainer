@@ -109,7 +109,7 @@ namespace VR_Koni.Features.DataTransfer.Data.Import
             {
                 RemotePath = package.FileName,
                 DeviceId = parsed ? deviceId : "",
-                DeviceName = parsed ? deviceId : "",
+                DeviceName = "",
                 UploadedAt = parsed ? uploadedAt : package.LastModifiedUtc,
                 FileSizeBytes = package.SizeBytes
             };

@@ -8,7 +8,6 @@
 
 .parameter-container {
     width: 100%;
-    flex-direction: row;
     align-items: center;
     padding-left: var(--grid-gutter);
     padding-right: var(--grid-gutter);
@@ -41,7 +40,7 @@
 }
 
 .label {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-l);
     color: var(--neutral-900-rgb);
     background-color: var(--blue-200-rgb);
     white-space: normal;
