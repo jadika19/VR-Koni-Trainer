@@ -52,9 +52,16 @@ Daraus ergeben sich die Außenmaße der SDF:
 
 ## Test pro Schlinge (für alle 5 wiederholen)
 
-1. In der Hierarchie die Schlingen-Instanz auswählen
-   (`Schlinge_VR`, `Snare_10w10h`, `Snare_15w15h`, `Snare_15w12h`, `Snare_20w15h`, `Snare_25w8h`).
-2. In der Komponente **SDFDebugger** prüfen/setzen:
+1. In der Hierarchie die Schlingen-Instanz aufklappen und das **Kind-Objekt
+   `ElectroSnareSDF`** auswählen — die Komponenten `SDFSling` und `SDFDebugger` sitzen
+   **nicht auf der Wurzel**, sondern auf diesem Kind direkt darunter
+   (z. B. `Snare_15w15h → ElectroSnareSDF`). Die 6 Instanzen in der Szene heißen
+   `Schlinge_VR`, `Snare_10w10h`, `Snare_15w15h`, `Snare_15w12h`, `Snare_20w15h`,
+   `Snare_25w8h`.
+
+   > 💡 Am schnellsten: oben im Hierarchie-Suchfeld `ElectroSnareSDF` eintippen — das
+   > listet genau diese Kind-Objekte aller Schlingen auf.
+2. In der Komponente **SDFDebugger** (auf `ElectroSnareSDF`) prüfen/setzen:
    - `Debug Drawer` muss zugewiesen sein (Szenen-Override; bei den vorhandenen Instanzen bereits gesetzt).
    - **`Debug Enabled` ☑ aktivieren.** (Stand heute nur bei `Snare_25w8h` und `Snare_20w15h` an.)
    - Optional `Show AABB` ☑ — zeichnet die Bounding-Box als grünes Gizmo (nur Scene View).
@@ -83,8 +90,8 @@ wird dabei negativ. Zusätzlich hörbar/sichtbar: Kontakt-Sound und Rauchpartike
 
 ### 1. Werte live tunen
 
-Bei ausgewählter Szenen-Instanz in `SDFSling → slingParams` die Werte direkt im Inspector
-ändern — `OnValidate` aktualisiert das Debug-Overlay **sofort**, du siehst die Änderung live.
+Beim ausgewählten `ElectroSnareSDF`-Kind der Szenen-Instanz in `SDFSling → slingParams`
+die Werte direkt im Inspector ändern — `OnValidate` aktualisiert das Debug-Overlay **sofort**, du siehst die Änderung live.
 
 Faustregeln (Zielmaße der Schlinge in mm aus dem Prefab-Namen, z. B. 15w12h = 15 mm breit, 12 mm hoch):
 
