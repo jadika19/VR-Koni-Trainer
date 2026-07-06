@@ -69,11 +69,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
                     UnregisterShape();
                 }
             }
+            else if (debugEnabled)
+            {
+                Debug.LogWarning($"[SDFDebugger] '{name}': Debug angehakt, aber nicht bereit – " +
+                                 $"initialized={isInitialized}, shape={(shape != null ? "ok" : "FEHLT")}, " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "FEHLT")}.", this);
+            }
         }
     
         private void OnEnable()
         {
-            if (isInitialized && debugEnabled && shape != null)
+            // isRegistered check prevents duplicate registrations (each one would add
+            // a stale shape to the drawer that can never be removed again)
+            if (isInitialized && debugEnabled && shape != null && !isRegistered)
             {
                 RegisterShape();
             }
@@ -100,6 +108,23 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (isInitialized && isRegistered)
             {
                 debugDrawer.UpdatePosition(shapeID, transform.position, GetRotationAsFloat4());
+
+                // Throttled diagnostics: correlate this shape's world position with the
+                // koni so a missing overlay can be attributed (wrong position vs. shader).
+                // Editor-only and only while a shape is registered (= Debug Enabled)
+#if UNITY_EDITOR
+                if (Application.isPlaying && Time.frameCount % 300 == 0)
+                {
+                    string koniInfo = "";
+                    if (TryGetComponent(out SDFSling sling) && sling.KoniTransform != null)
+                    {
+                        float cm = Vector3.Distance(transform.position, sling.KoniTransform.position) * 100f;
+                        koniInfo = $", Abstand zur Koni: {cm:F1} cm";
+                    }
+                    Debug.Log($"[SDFDebugger] '{name}' registriert (ID {shapeID}), " +
+                              $"Welt-Pos: {transform.position}{koniInfo}", this);
+                }
+#endif
             }
         }
     
@@ -119,9 +144,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             // Update shape data
             shape = newShape;
             matID = materialID;
-        
-            // Re-register if needed
-            if (wasRegistered && debugEnabled)
+
+            // Register (again). Also handles the first assignment arriving after this
+            // debugger was already initialized — the normal order during scene load
+            if (debugEnabled && (wasRegistered || isInitialized))
             {
                 RegisterShape();
             }
@@ -129,8 +155,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
         private void RegisterShape()
         {
-            if (debugDrawer == null || shape == null) return;
-        
+            if (debugDrawer == null || shape == null)
+            {
+                Debug.LogWarning($"[SDFDebugger] '{name}': Registrierung fehlgeschlagen – " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "FEHLT (Referenz im Inspector setzen!)")}, " +
+                                 $"shape={(shape != null ? "ok" : "FEHLT")}.", this);
+                return;
+            }
+
             shapeID = debugDrawer.AddDebugShape(shape, transform.position, GetRotationAsFloat4(), matID);
             isRegistered = true;
         }

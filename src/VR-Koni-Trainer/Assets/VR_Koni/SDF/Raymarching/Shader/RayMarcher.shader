@@ -149,8 +149,10 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float scaleFactor;
             };
 
-            // Debug buffer declarations
-            #if defined(SHADER_API_D3D11)
+            // Debug buffer declarations. No platform guard: #pragma target 4.5 already
+            // restricts this pass to APIs with fragment StructuredBuffer support
+            // (D3D11/12, Metal, Vulkan). The old SHADER_API_D3D11-only guard silently
+            // compiled the debug path out of Vulkan/Metal editors.
             StructuredBuffer<uint> _DebugShapeTypeIDsAmount;
             StructuredBuffer<float3> _DebugPositions;
             StructuredBuffer<float4> _DebugRotations;
@@ -158,8 +160,10 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
             StructuredBuffer<SphereParams> _DebugSphereParams;
             StructuredBuffer<BoxParams> _DebugBoxParams;
             StructuredBuffer<SlingParams> _DebugSlingParams;
-            bool _DebugEnabled = false;
-            #endif
+            // Set via Shader.SetGlobalFloat — deliberately global, not a material
+            // property: globals are independent of material instances and reach the
+            // shader regardless of SRP batching. Defaults to 0 in builds
+            float _SDFDebugActive;
 
             // Pre-computed Koni parameters for optimization
             KoniParams precomputeKoniParams(float radius, float ySquish, float holeRadius, float blend) {
@@ -425,9 +429,8 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                             : d2;
                 }
                 
-                #if defined(SHADER_API_D3D11)
                 // Debug shape rendering
-                if (_DebugEnabled > 0.5) {
+                if (_SDFDebugActive > 0.5) {
                     uint counter = 0;
 
                     for (uint i = 0; i < _DebugShapeTypeIDsAmount[SHAPE_TYPE_SPHERE]; i++) {
@@ -457,7 +460,6 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         counter++;
                     }
                 }
-                #endif
 
                 return d;
             }
@@ -608,6 +610,13 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float tStart = min(hit1.x, hit2.x);
                 float tEnd = max(hit1.y, hit2.y);
 
+                if (_SDFDebugActive > 0.5) {
+                    // Debug shapes can be anywhere (e.g. slings on the table), not just
+                    // inside the koni bounding spheres — march the full visible range
+                    tStart = 0.0;
+                    tEnd = 3.0;
+                }
+
                 // If tStart is huge, we hit nothing.
                 // Also ensure tStart is not behind the camera (0.0)
                 tStart = max(0.0, tStart);
@@ -641,7 +650,10 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         
                         // Material-based shading
                         if (d.y == MAT_DEBUG) {
-                            result.color = float4(N, 1.0);
+                            // Bright green, view-angle shaded. Raw normals as color
+                            // (float4(N,1)) rendered near-black from most angles.
+                            float debugShade = 0.4 + 0.6 * abs(dot(N, rd));
+                            result.color = float4(0.05 * debugShade, 1.0 * debugShade, 0.15 * debugShade, 1.0);
                         }
                         else if(d.y == MAT_DEFAULT) {
                             result.color = float4(basicPhong(p, N, L, _Albedo_1) * ao, 1.0);
