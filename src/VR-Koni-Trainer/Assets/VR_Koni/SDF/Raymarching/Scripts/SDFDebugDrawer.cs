@@ -95,9 +95,13 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         private void OnDestroy()
         {
+            // Do NOT rebind dummy buffers here (unlike OnDisable): the object is being
+            // destroyed for good, so any buffer created now would never be released again
+            // — a guaranteed GPU memory leak. If the renderer sharing this material lives
+            // on the same GameObject (the normal setup), it is destroyed together with us
+            // and stops drawing, so no dangling binding is ever observed.
             SetDebugRenderingEnabled(false);
             CleanupDebugBuffers();
-            BindDummyDebugBuffers();
         }
 
         private void SetDebugRenderingEnabled(bool enable)
