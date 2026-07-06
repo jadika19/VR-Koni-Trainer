@@ -255,3 +255,8 @@
     -unity-text-align: middle-center;
     margin-right: var(--space-xs);
 }
+
+.info-button {
+    font-size: var(--nav-icon-size);
+    -unity-font-style: normal;
+}
