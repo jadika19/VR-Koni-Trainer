@@ -1,0 +1,315 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.Mathematics;
+using UnityEngine;
+
+namespace VR_Koni.SDF.Raymarching.Scripts
+{
+    [ExecuteInEditMode]
+    public class SDFDebugDrawer : MonoBehaviour
+    {
+        [HideInInspector] public bool isInitialized;
+        public event Action OnInitialize;
+        
+        private struct DebugShape
+        {
+            public uint ID;
+            public ISDFShape Shape;
+            public float3 Position;
+            public float4 Rotation;
+            public float MatID;
+
+            public DebugShape(uint id, ISDFShape shape, float3 position, float4 rotation, float matID)
+            {
+                ID = id;
+                Shape = shape;
+                Position = position;
+                Rotation = rotation;
+                MatID = matID;
+            }
+        }
+        
+        private uint nextId;
+        private List<DebugShape> debugShapes = new List<DebugShape>();
+
+        /// <summary>
+        /// True while debug shapes are being rendered. Other components (e.g.
+        /// RayMarchHelper) use this to gate their diagnostic logging.
+        /// </summary>
+        public static bool DebugRenderingActive { get; private set; }
+        
+        [Header("References")]
+        [SerializeField] private Material rayMarchingMaterial;
+        
+        private ComputeBuffer debugShapeTypeIDsAmountBuffer;
+        private ComputeBuffer debugPositionsBuffer;
+        private ComputeBuffer debugRotationsBuffer;
+        private ComputeBuffer debugMatIDsBuffer;
+        private ComputeBuffer debugSphereParamsBuffer;
+        private ComputeBuffer debugBoxParamsBuffer;
+        private ComputeBuffer debugSlingParamsBuffer;
+        
+        public uint AddDebugShape(ISDFShape shape, float3 position, float4 rotation, float matID)
+        {
+            DebugShape debugShape = new DebugShape(nextId, shape, position, rotation, matID);
+            debugShapes.Add(debugShape);
+            RegenerateDebugSDFs();
+            return nextId++;
+        }
+
+        public void RemoveDebugShape(uint id)
+        {
+            debugShapes.RemoveAll(s => s.ID == id);
+            RegenerateDebugSDFs();
+        }
+
+        private void Awake()
+        {
+            if (isInitialized == false)
+            {
+                isInitialized = true;
+                OnInitialize?.Invoke();
+            }
+        }
+
+        private void Start()
+        {
+            RegenerateDebugSDFs();
+        }
+
+        private void OnDisable()
+        {
+            // Never leave _DebugEnabled=1 behind with released buffers (e.g. across a
+            // domain reload) — on Metal the whole raymarch draw call fails on unbound
+            // buffer reads and the koni disappears
+            SetDebugRenderingEnabled(false);
+            CleanupDebugBuffers();
+        }
+
+        private void OnDestroy()
+        {
+            SetDebugRenderingEnabled(false);
+            CleanupDebugBuffers();
+        }
+
+        private static void SetDebugRenderingEnabled(bool enable)
+        {
+            // Global instead of a material property: reaches the shader regardless of
+            // which material instance the renderer actually draws with, and is immune
+            // to SRP-batcher per-material binding quirks
+            DebugRenderingActive = enable;
+            Shader.SetGlobalFloat("_SDFDebugActive", enable ? 1f : 0f);
+        }
+
+        private void RegenerateDebugSDFs()
+        {
+            // Clear previous buffers
+            CleanupDebugBuffers();
+
+            if (debugShapes.Count == 0 || !isActiveAndEnabled)
+            {
+                // No shapes to render, disable debug rendering
+                SetDebugRenderingEnabled(false);
+                return;
+            }
+
+            // Count shapes of each type
+            uint[] shapeTypeAmounts = new uint[3]; // One count for each shape type (sphere, box, sling)
+            
+            foreach (DebugShape shape in debugShapes)
+            {
+                int typeIndex = (int)shape.Shape.ShapeType;
+                shapeTypeAmounts[typeIndex]++;
+            }
+
+            // Create arrays for each type of shape parameters
+            SDFShapes.SphereParams[] sphereParams = new SDFShapes.SphereParams[shapeTypeAmounts[(int)SDFShapes.ShapeType.Sphere]];
+            SDFShapes.BoxParams[] boxParams = new SDFShapes.BoxParams[shapeTypeAmounts[(int)SDFShapes.ShapeType.Box]];
+            SDFShapes.SlingParams[] slingParams = new SDFShapes.SlingParams[shapeTypeAmounts[(int)SDFShapes.ShapeType.Sling]];
+
+            // Create arrays for positions, rotations, and material IDs (all shapes combined)
+            int totalShapes = debugShapes.Count;
+            float3[] positions = new float3[totalShapes];
+            float4[] rotations = new float4[totalShapes];
+            float[] matIDs = new float[totalShapes];
+
+            // Fill parameter arrays by shape type
+            // This must follow the SAME ORDER as in the shader: Sphere -> Box -> CutDisk -> Ring -> Sling
+            int sphereIndex = 0, boxIndex = 0, slingIndex = 0;
+            int globalIndex = 0;
+
+            // First, add all spheres
+            foreach (DebugShape shape in debugShapes.Where(s => s.Shape.ShapeType == SDFShapes.ShapeType.Sphere))
+            {
+                sphereParams[sphereIndex++] = (SDFShapes.SphereParams)shape.Shape;
+                positions[globalIndex] = shape.Position;
+                rotations[globalIndex] = shape.Rotation;
+                matIDs[globalIndex] = shape.MatID;
+                globalIndex++;
+            }
+
+            // Then add all boxes
+            foreach (DebugShape shape in debugShapes.Where(s => s.Shape.ShapeType == SDFShapes.ShapeType.Box))
+            {
+                boxParams[boxIndex++] = (SDFShapes.BoxParams)shape.Shape;
+                positions[globalIndex] = shape.Position;
+                rotations[globalIndex] = shape.Rotation;
+                matIDs[globalIndex] = shape.MatID;
+                globalIndex++;
+            }
+
+            // Finally add all slings
+            foreach (DebugShape shape in debugShapes.Where(s => s.Shape.ShapeType == SDFShapes.ShapeType.Sling))
+            {
+                slingParams[slingIndex++] = (SDFShapes.SlingParams)shape.Shape;
+                positions[globalIndex] = shape.Position;
+                rotations[globalIndex] = shape.Rotation;
+                matIDs[globalIndex] = shape.MatID;
+                globalIndex++;
+            }
+
+            // Create and set compute buffers
+            debugShapeTypeIDsAmountBuffer = new ComputeBuffer(shapeTypeAmounts.Length, sizeof(uint));
+            debugShapeTypeIDsAmountBuffer.SetData(shapeTypeAmounts);
+            
+            debugPositionsBuffer = new ComputeBuffer(positions.Length, sizeof(float) * 3);
+            debugPositionsBuffer.SetData(positions);
+            
+            debugRotationsBuffer = new ComputeBuffer(rotations.Length, sizeof(float) * 4);
+            debugRotationsBuffer.SetData(rotations);
+            
+            debugMatIDsBuffer = new ComputeBuffer(matIDs.Length, sizeof(float));
+            debugMatIDsBuffer.SetData(matIDs);
+
+            // Create type-specific parameter buffers. Always create and bind all of them —
+            // Metal fails the whole draw call when a declared buffer is left unbound
+            // (D3D11 tolerates it), so empty types get a 1-element dummy buffer
+            debugSphereParamsBuffer = new ComputeBuffer(Mathf.Max(1, sphereParams.Length), sizeof(float)); // Only contains radius
+            if (sphereParams.Length > 0)
+            {
+                debugSphereParamsBuffer.SetData(sphereParams);
+            }
+
+            debugBoxParamsBuffer = new ComputeBuffer(Mathf.Max(1, boxParams.Length), sizeof(float) * 3); // Contains halfDimensions (float3)
+            if (boxParams.Length > 0)
+            {
+                debugBoxParamsBuffer.SetData(boxParams);
+            }
+
+            debugSlingParamsBuffer = new ComputeBuffer(Mathf.Max(1, slingParams.Length), sizeof(float) * 4); // Contains radius, xScale, boxHeight, extrusionHeight
+            if (slingParams.Length > 0)
+            {
+                debugSlingParamsBuffer.SetData(slingParams);
+            }
+
+            // Bind buffers globally (see SetDebugRenderingEnabled for why global)
+            Shader.SetGlobalBuffer("_DebugShapeTypeIDsAmount", debugShapeTypeIDsAmountBuffer);
+            Shader.SetGlobalBuffer("_DebugPositions", debugPositionsBuffer);
+            Shader.SetGlobalBuffer("_DebugRotations", debugRotationsBuffer);
+            Shader.SetGlobalBuffer("_DebugMatIDs", debugMatIDsBuffer);
+            Shader.SetGlobalBuffer("_DebugSphereParams", debugSphereParamsBuffer);
+            Shader.SetGlobalBuffer("_DebugBoxParams", debugBoxParamsBuffer);
+            Shader.SetGlobalBuffer("_DebugSlingParams", debugSlingParamsBuffer);
+
+            // Enable debug rendering
+            SetDebugRenderingEnabled(true);
+            Debug.Log($"[SDFDebugDrawer] Debug-Rendering AN (global) – {totalShapes} Shape(s) " +
+                      $"(Sphere: {shapeTypeAmounts[0]}, Box: {shapeTypeAmounts[1]}, Sling: {shapeTypeAmounts[2]}).", this);
+        }
+        
+        public void UpdatePosition(uint id, float3 position, float4 rotation)
+        {
+            // Find the shape with the given ID
+            int listIndex = debugShapes.FindIndex(s => s.ID == id);
+            if (listIndex == -1)
+            {
+                Debug.LogWarning($"No debug shape found with ID: {id}");
+                return;
+            }
+
+            // Update the shape data in our list
+            DebugShape shape = debugShapes[listIndex];
+            shape.Position = position;
+            shape.Rotation = rotation;
+            debugShapes[listIndex] = shape;
+
+            // If buffers aren't initialized, run full regeneration
+            if (debugPositionsBuffer == null || debugRotationsBuffer == null)
+            {
+                RegenerateDebugSDFs();
+                return;
+            }
+
+            // Calculate the correct buffer index based on shape type and order in shader
+            // This must match the same ordering used in RegenerateDebugSDFs
+            int bufferIndex = 0;
+    
+            // For each shape type that comes before this shape's type in the shader order,
+            // add the count of shapes of that type
+            for (int i = 0; i < (int)shape.Shape.ShapeType; i++)
+            {
+                bufferIndex += debugShapes.Count(s => s.Shape.ShapeType == (SDFShapes.ShapeType)i);
+            }
+    
+            // Add the index within shapes of its type
+            bufferIndex += debugShapes
+                           .Where(s => s.Shape.ShapeType == shape.Shape.ShapeType)
+                           .TakeWhile(s => s.ID != id)
+                           .Count();
+
+            // Create temporary arrays for the data update
+            float3[] positionData = { position };
+            float4[] rotationData = { rotation };
+
+            // Update just the specific Position in the buffers
+            debugPositionsBuffer.SetData(positionData, 0, bufferIndex, 1);
+            debugRotationsBuffer.SetData(rotationData, 0, bufferIndex, 1);
+        }
+    
+        private void CleanupDebugBuffers()
+        {
+            if (debugShapeTypeIDsAmountBuffer != null)
+            {
+                debugShapeTypeIDsAmountBuffer.Release();
+                debugShapeTypeIDsAmountBuffer = null;
+            }
+    
+            if (debugPositionsBuffer != null)
+            {
+                debugPositionsBuffer.Release();
+                debugPositionsBuffer = null;
+            }
+    
+            if (debugRotationsBuffer != null)
+            {
+                debugRotationsBuffer.Release();
+                debugRotationsBuffer = null;
+            }
+    
+            if (debugMatIDsBuffer != null)
+            {
+                debugMatIDsBuffer.Release();
+                debugMatIDsBuffer = null;
+            }
+    
+            if (debugSphereParamsBuffer != null)
+            {
+                debugSphereParamsBuffer.Release();
+                debugSphereParamsBuffer = null;
+            }
+    
+            if (debugBoxParamsBuffer != null)
+            {
+                debugBoxParamsBuffer.Release();
+                debugBoxParamsBuffer = null;
+            }
+
+            if (debugSlingParamsBuffer != null)
+            {
+                debugSlingParamsBuffer.Release();
+                debugSlingParamsBuffer = null;
+            }
+        }
+    }
+}
