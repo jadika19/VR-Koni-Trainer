@@ -66,6 +66,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         private void Awake()
         {
+            // Bind valid placeholder buffers before the first frame is drawn — see
+            // BindDummyDebugBuffers for why this must never be left unbound on Vulkan
+            BindDummyDebugBuffers();
+
             if (isInitialized == false)
             {
                 isInitialized = true;
@@ -80,17 +84,20 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
         private void OnDisable()
         {
-            // Never leave _SDFDebugActive=1 behind with released buffers (e.g. across a
-            // domain reload) — on Metal/Vulkan the whole raymarch draw call fails on
-            // unbound buffer reads and the koni disappears
+            // Never leave the material with released/unbound debug buffers: on Vulkan,
+            // EVERY StructuredBuffer declared in the shader must have something bound or
+            // the entire draw call for that material is skipped — including the koni's
+            // normal rendering and the cutout pass, which share this material
             SetDebugRenderingEnabled(false);
             CleanupDebugBuffers();
+            BindDummyDebugBuffers();
         }
 
         private void OnDestroy()
         {
             SetDebugRenderingEnabled(false);
             CleanupDebugBuffers();
+            BindDummyDebugBuffers();
         }
 
         private void SetDebugRenderingEnabled(bool enable)
@@ -119,8 +126,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
             if (debugShapes.Count == 0 || !isActiveAndEnabled)
             {
-                // No shapes to render, disable debug rendering
+                // No shapes to render: keep the material's buffer bindings valid (dummy
+                // 1-element buffers) and just flip the flag off — see BindDummyDebugBuffers
                 SetDebugRenderingEnabled(false);
+                BindDummyDebugBuffers();
                 return;
             }
 
@@ -280,6 +289,38 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             debugRotationsBuffer.SetData(rotationData, 0, bufferIndex, 1);
         }
     
+        /// <summary>
+        /// Binds minimal (1-element) placeholder buffers to the material for all 7 debug
+        /// slots. Vulkan requires every StructuredBuffer declared in the shader to have a
+        /// valid binding at all times, regardless of whether the debug branch is actually
+        /// taken at runtime (unlike D3D11, which tolerates an unbound SRV read). Without
+        /// this, disabling the last debug shape leaves the material's declared buffers
+        /// unbound and Vulkan silently skips every draw call using it — including the
+        /// koni's normal rendering and the cutout pass, which share this material.
+        /// </summary>
+        private void BindDummyDebugBuffers()
+        {
+            if (rayMarchingMaterial == null) return;
+
+            debugShapeTypeIDsAmountBuffer = new ComputeBuffer(3, sizeof(uint));
+            debugShapeTypeIDsAmountBuffer.SetData(new uint[3]);
+
+            debugPositionsBuffer = new ComputeBuffer(1, sizeof(float) * 3);
+            debugRotationsBuffer = new ComputeBuffer(1, sizeof(float) * 4);
+            debugMatIDsBuffer = new ComputeBuffer(1, sizeof(float));
+            debugSphereParamsBuffer = new ComputeBuffer(1, sizeof(float));
+            debugBoxParamsBuffer = new ComputeBuffer(1, sizeof(float) * 3);
+            debugSlingParamsBuffer = new ComputeBuffer(1, sizeof(float) * 4);
+
+            rayMarchingMaterial.SetBuffer("_DebugShapeTypeIDsAmount", debugShapeTypeIDsAmountBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugPositions", debugPositionsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugRotations", debugRotationsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugMatIDs", debugMatIDsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugSphereParams", debugSphereParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugBoxParams", debugBoxParamsBuffer);
+            rayMarchingMaterial.SetBuffer("_DebugSlingParams", debugSlingParamsBuffer);
+        }
+
         private void CleanupDebugBuffers()
         {
             if (debugShapeTypeIDsAmountBuffer != null)
