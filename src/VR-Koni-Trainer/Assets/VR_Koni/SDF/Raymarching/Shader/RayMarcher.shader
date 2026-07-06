@@ -613,6 +613,15 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                 float tStart = min(hit1.x, hit2.x);
                 float tEnd = max(hit1.y, hit2.y);
 
+                #if defined(SHADER_API_D3D11) || defined(SHADER_API_METAL)
+                if (_DebugEnabled > 0.5) {
+                    // Debug shapes can be anywhere (e.g. slings on the table), not just
+                    // inside the koni bounding spheres — march the full visible range
+                    tStart = 0.0;
+                    tEnd = 3.0;
+                }
+                #endif
+
                 // If tStart is huge, we hit nothing.
                 // Also ensure tStart is not behind the camera (0.0)
                 tStart = max(0.0, tStart);

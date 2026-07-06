@@ -79,7 +79,9 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
         private void OnEnable()
         {
-            if (isInitialized && debugEnabled && shape != null)
+            // isRegistered check prevents duplicate registrations (each one would add
+            // a stale shape to the drawer that can never be removed again)
+            if (isInitialized && debugEnabled && shape != null && !isRegistered)
             {
                 RegisterShape();
             }
