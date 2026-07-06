@@ -641,7 +641,10 @@ Shader "Universal Render Pipeline/RayMarcher_WorldSpace" {
                         
                         // Material-based shading
                         if (d.y == MAT_DEBUG) {
-                            result.color = float4(N, 1.0);
+                            // Bright green, view-angle shaded. Raw normals as color
+                            // (float4(N,1)) rendered near-black from most angles.
+                            float debugShade = 0.4 + 0.6 * abs(dot(N, rd));
+                            result.color = float4(0.05 * debugShade, 1.0 * debugShade, 0.15 * debugShade, 1.0);
                         }
                         else if(d.y == MAT_DEFAULT) {
                             result.color = float4(basicPhong(p, N, L, _Albedo_1) * ao, 1.0);

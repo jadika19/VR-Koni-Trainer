@@ -12,7 +12,7 @@ Die SDF der Schlinge wird an zwei Stellen verwendet:
    den Abstand zur Koni-Oberfläche. Daraus entstehen `_isInside`, `_currentDepth` und die
    aufgezeichneten `SurgeryFrames`, die der `SDFTextureGenerator` in die Schnitt-Textur bäckt.
 2. **Debug-Ansicht** — der `RayMarcher.shader` kann dieselbe SDF-Form als farbiges Overlay
-   (Normalen-Farben, regenbogenbunt) direkt über der Koni rendern. Damit vergleichst du
+   (**leuchtend grün**) direkt über der Koni rendern. Damit vergleichst du
    visuell, ob die SDF-Hülle mit der Drahtschlinge des 3D-Modells deckungsgleich ist.
 
 **Stimmen die Parameter nicht, schneidet die Simulation mit einer falschen Schlingenform** —
@@ -81,7 +81,13 @@ sieht man nichts. Wird der Zoom nahe am Objekt „zäh", hilft erneutes F.
 4. Oben links in der Toolbar ggf. **Local/Global** umschalten — „Local" richtet die Pfeile
    an der Schlinge aus, praktisch um sie „geradeaus" auf die Koni zuzuschieben.
 
-**Empfohlener Ablauf:**
+**Abkürzung — Menü-Werkzeug (empfohlen):** Schlingen-Wurzel (z. B. `Snare_15w15h`) in der
+Hierarchie auswählen, dann Menü **VR_Koni → SDF-Debug → Schlinge zur Koni bewegen**. Das
+verschiebt die Schlinge so, dass ihr SDF-Ursprung exakt auf der Koni liegt — das grüne
+Overlay ist sofort sichtbar (sofern `Debug Enabled` ☑). Rückgängig mit **Strg+Z**. Danach
+mit dem Move-Tool (W) millimeterweise ziehen, um verschiedene Eintauchtiefen zu prüfen.
+
+**Manueller Ablauf:**
 
 1. `Dounut` in der Hierarchie anklicken → **F** (Kamera springt zur Koni).
 2. Jetzt in der Hierarchie die Schlinge (z. B. `Snare_15w15h`) anklicken — die Kamera
@@ -125,8 +131,11 @@ sieht man nichts. Wird der Zoom nahe am Objekt „zäh", hilft erneutes F.
    Bounding-Spheres (Radius **3,5 cm** um die beiden Koni-Positionen) und nur dort, wo das
    Proxy-Mesh des Raymarchers den Bildschirm bedeckt. Eine Schlinge weit weg von der Koni
    zeigt **kein** oder ein abgeschnittenes Overlay — das ist kein Fehler.
-4. **Erwartetes Bild:** eine regenbogenbunte, flache Bogen-Form (Normalen-Farben), die exakt
-   auf der Drahtschlinge des Meshes liegen sollte.
+4. **Erwartetes Bild:** eine **leuchtend grüne**, flache Bogen-Form, die exakt auf der
+   Drahtschlinge des Meshes liegen sollte. (Bis Juli 2026 wurde die rohe Normale als Farbe
+   gerendert — das war aus vielen Blickwinkeln fast schwarz und damit unsichtbar; nicht mit
+   der ebenfalls grünen, halbtransparenten **AABB-Gizmo-Box** verwechseln, die nur in der
+   Scene View erscheint.)
 5. Vergleichen (am besten Scene View, orthographisch von vorn auf die Schlingenebene):
    - **Breite**: Deckt der Bogen die volle Öffnungsbreite der Drahtschlinge ab?
    - **Höhe**: Endet der Bogen am Scheitelpunkt des Drahts?
@@ -151,7 +160,7 @@ greifen** und zur Koni führen, statt sie im Editor zu verschieben:
      sofort, und beim Stoppen ist automatisch alles zurückgesetzt.
 2. Play drücken (mit Headset über Quest Link o. ä. — Editor rendert über D3D11, das Overlay
    erscheint auch im Headset, da es Teil des normalen Shaders ist).
-3. Schlinge greifen und vor die Koni halten — das bunte Overlay folgt der Schlinge
+3. Schlinge greifen und vor die Koni halten — das grüne Overlay folgt der Schlinge
    **jeden Frame** (`SDFDebugger.Update()` aktualisiert die GPU-Buffer laufend) und du
    siehst direkt, ob die SDF-Hülle beim echten Führen auf dem Draht liegt.
 
@@ -159,7 +168,7 @@ Hinweise:
 
 - Die **grüne AABB-Box** (`Show AABB`) ist ein Editor-Gizmo — sie erscheint nur in der
   Scene View (bzw. Game View mit aktiviertem Gizmos-Button), **nie im Headset**. Die
-  Prüf-Markierung im Headset ist das regenbogenbunte Normalen-Overlay.
+  Prüf-Markierung im Headset ist das leuchtend grüne Shader-Overlay.
 - Im **Standalone-Quest-Build (APK)** ist das Debug-Rendering bewusst wegkompiliert
   (Shader-Guard nur D3D11/Metal) — der Test funktioniert nur im Editor-Play-Modus.
 - Parameteränderungen während des Play-Modus gehen beim Stoppen verloren (siehe oben) —
@@ -249,7 +258,14 @@ Editor Raymarching-Schritte). Falls Unity das `RayMarcherMat`-Material als geän
 
 Checkliste in dieser Reihenfolge:
 
+0. **Sind die Code-Fixes auf diesem Rechner vorhanden?** Auf dem Testrechner (z. B. dem
+   Windows-System) muss der Branch mit den Juli-2026-Fixes ausgecheckt sein — ohne sie
+   schlägt die Registrierung beim Szenenladen fehl (betraf auch Windows!) und die
+   Debug-Farbe war fast schwarz. Schnellcheck: In `RayMarcher.shader` muss bei `MAT_DEBUG`
+   „Bright green" stehen, nicht `float4(N, 1.0)`.
 1. `Debug Enabled` ☑ am `SDFDebugger` der **Szenen-Instanz**? (Nicht am Prefab-Asset.)
+   Im Play-Modus: am Objekt der **tatsächlich gegriffenen** Schlinge prüfen — in der
+   Hierarchie während des Spiels `ElectroSnareSDF` suchen und das Häkchen live setzen.
 2. `Debug Drawer`-Feld zugewiesen? Ohne Referenz deaktiviert sich der `SDFDebugger` in `Awake`.
 3. Schlinge nah genug an der Koni (< 3,5 cm)? Sicht auf die Koni-Region (Proxy-Mesh) frei?
 4. Grafik-API prüfen: Editor unter *Project Settings → Player → Graphics APIs* — Windows: D3D11,
@@ -299,6 +315,8 @@ also automatisch auf Darstellung, Schnitttiefe **und** Volumenberechnung. Zwei R
 | `SDFDebugDrawer.cs` → `Awake()` | initialisiert sich immer, statt nur wenn schon ein Abonnent wartet | Vorher Henne-Ei-Race je nach Ladereihenfolge: Drawer wurde nie „initialized", Debugger warteten ewig → Debug-Ansicht blieb auch unter Windows zufällig leer. |
 | `SDFDebugger.cs` → `UpdateShape()` | registriert die Form auch bei **Erst**-Zuweisung, nicht nur bei Re-Registrierung | Beim Szenenladen kommt die Shape von `SDFSling.Awake` erst *nach* der Debugger-Initialisierung an — vorher wurde sie dann nie beim Drawer angemeldet. |
 | `SDFDebugDrawer.cs` → `CleanupDebugBuffers()` | gibt `debugSlingParamsBuffer` frei | Der Sling-Buffer wurde als einziger nie released → GPU-Speicherleck und GC-Warnungen bei jedem Neuaufbau. |
+| `RayMarcher.shader` → `MAT_DEBUG`-Farbe | leuchtendes Grün statt roher Normale (`float4(N,1)`) | Negative Normalenkomponenten wurden schwarz geclampt — das Overlay war aus den meisten Blickwinkeln fast unsichtbar, obwohl es korrekt gerendert wurde. |
+| `Editor/SlingDebugTools.cs` (neu) | Menü **VR_Koni → SDF-Debug → Schlinge zur Koni bewegen** | Positioniert die ausgewählte Schlinge per Klick an der Koni (Undo-fähig) — erspart das manuelle Millimeter-Geschiebe im Edit-Modus. |
 
 **Nicht geändert:** die `slingParams`-Werte selbst. Es werden weiterhin exakt die Werte der
 jeweiligen Instanz verwendet (Prefab-Default + Szenen-Override). Ob diese Werte pro Schlinge
