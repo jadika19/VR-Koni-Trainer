@@ -31,6 +31,9 @@ namespace VR_Koni.OnBoarding
         private OnBoardingManager onBoardingManager;
         private bool isMuted;
 
+        private OnboardingState currentState;
+        private bool hasCurrentState;
+
         [Inject]
         public void Construct(OnBoardingManager onBoardingManager)
         {
@@ -41,8 +44,10 @@ namespace VR_Koni.OnBoarding
         {
             if (onBoardingManager == null) return;
             onBoardingManager.OnBoardingStateChanged += Play;
-            onBoardingManager.OnBoardingClosed += Stop;
+            onBoardingManager.OnBoardingClosed += HandleClosed;
             onBoardingManager.OnNarratorMuteChanged += SetMuted;
+
+            isMuted = onBoardingManager.IsNarratorMuted;
         }
 
         private void OnDisable()
@@ -50,21 +55,37 @@ namespace VR_Koni.OnBoarding
             if (onBoardingManager != null)
             {
                 onBoardingManager.OnBoardingStateChanged -= Play;
-                onBoardingManager.OnBoardingClosed -= Stop;
+                onBoardingManager.OnBoardingClosed -= HandleClosed;
                 onBoardingManager.OnNarratorMuteChanged -= SetMuted;
             }
             Stop();
+            hasCurrentState = false;
+        }
+
+        private void HandleClosed()
+        {
+            Stop();
+            hasCurrentState = false;
         }
 
         private void SetMuted(bool muted)
         {
             isMuted = muted;
-            if (muted) Stop();
+            if (muted)
+            {
+                Stop();
+                hasCurrentState = false;
+            }
         }
 
         private void Play(OnboardingState state)
         {
             if (isMuted) return;
+
+            if (hasCurrentState && state == currentState) return;
+
+            currentState = state;
+            hasCurrentState = true;
 
             Stop();
 
