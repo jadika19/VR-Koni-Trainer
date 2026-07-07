@@ -87,6 +87,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.AddToClassList("download-button");
                 actionButton.name = "ActionButton";
 
+                VisualElement buttonIcon = new VisualElement();
+                buttonIcon.name = "ButtonIcon";
+                buttonIcon.AddToClassList("button-icon");
+                actionButton.Add(buttonIcon);
+
+                Label buttonText = new Label();
+                buttonText.name = "ButtonText";
+                buttonText.AddToClassList("button-text");
+                actionButton.Add(buttonText);
+
                 actionButton.clicked += () =>
                 {
                     if (actionButton.userData is NextcloudReviewPackageEntry pkg)
@@ -114,8 +124,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 Label nameLabel = element.Q<Label>("NameLabel");
                 Label detailsLabel = element.Q<Label>("DetailsLabel");
                 Button actionButton = element.Q<Button>("ActionButton");
+                Label buttonText = element.Q<Label>("ButtonText");
 
                 actionButton.userData = package;
+                actionButton.text = "";
 
                 // The remote file name contains the device-id hash, so never show it directly.
                 // The human device name is only known once the package's manifest has been read
@@ -132,13 +144,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.RemoveFromClassList("error-button");
                 actionButton.RemoveFromClassList("completed-button");
                 actionButton.RemoveFromClassList("select-source-button");
+                actionButton.RemoveFromClassList("selected-source-button");
                 actionButton.RemoveFromClassList("cancel-button");
                 actionButton.SetEnabled(true);
                 
                 if (downloadErrors.TryGetValue(package.RemotePath, out string err))
                 {
                     string errorStr = errorLabelLocalized.GetLocalizedString() ?? "Error";
-                    actionButton.text = errorStr;
+                    buttonText.text = "";
                     actionButton.AddToClassList("error-button");
                     detailsLabel.text += $" | {errorStr}: {err}";
                 }
@@ -148,14 +161,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                     {
                         if (package.RemotePath == selectedSourceRemotePath)
                         {
-                            actionButton.text = selectedLabelLocalized.GetLocalizedString() ?? "Selected";
+                            buttonText.text = "";
                             actionButton.SetEnabled(false);
                             actionButton.AddToClassList("disabled");
-                            actionButton.AddToClassList("completed-button");
+                            actionButton.AddToClassList("selected-source-button");
                         }
                         else
                         {
-                            actionButton.text = selectSourceLabelLocalized.GetLocalizedString() ?? "Select Source";
+                            buttonText.text = "";
                             actionButton.SetEnabled(true);
                             actionButton.AddToClassList("select-source-button");
                         }
@@ -164,14 +177,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                     {
                         // While downloading, the action button doubles as a cancel control so a
                         // running download can be aborted. Final styling is left to the UXML/USS pass.
-                        actionButton.text = $"{Mathf.FloorToInt(prog * 100)}%";
+                        buttonText.text = $"{Mathf.FloorToInt(prog * 100)}%";
                         actionButton.AddToClassList("cancel-button");
                         actionButton.SetEnabled(true);
                     }
                 }
                 else
                 {
-                    actionButton.text = downloadLabelLocalized.GetLocalizedString() ?? "Download";
+                    buttonText.text = "";
                 }
             };
 

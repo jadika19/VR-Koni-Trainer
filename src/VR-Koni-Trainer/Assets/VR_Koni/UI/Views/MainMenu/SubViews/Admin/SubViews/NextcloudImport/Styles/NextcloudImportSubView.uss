@@ -229,19 +229,64 @@
 }
 
 .download-button {
-    width: 160px;
+    width: 45px;
     height: 45px;
+    border-radius: 25px;
     font-size: 16px;
     align-self: center;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition-property: width;
+    transition-duration: 0.2s;
+}
+
+.button-icon {
+    width: 20px;
+    height: 20px;
+    background-image: url("../../../../../../../Common/Art/icon_download.svg");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: white;
+}
+
+.cancel-button {
+    width: 120px;
+}
+
+.cancel-button .button-icon {
+    background-image: url("../../../../../../../Common/Art/icon_cancel.svg");
+    margin-right: 8px;
+}
+
+.button-text {
+    color: white;
+    font-size: 16px;
+    -unity-text-align: middle-center;
 }
 
 .error-button {
     background-color: rgba(204, 51, 51, 1);
 }
 
-.completed-button {
+.error-button .button-icon {
+    background-image: url("../../../../../../../Common/Art/icon_retry.svg");
+}
+
+.select-source-button {
     background-color: rgba(51, 204, 51, 1);
-    color: white;
+}
+
+.select-source-button .button-icon {
+    background-image: url("../../../../../../../Common/Art/icon_download.svg");
+}
+
+.selected-source-button {
+    background-color: rgba(51, 204, 51, 1);
+}
+
+.selected-source-button .button-icon {
+    background-image: url("../../../../../../../Common/Art/icon_check.svg");
 }
 
 .reset-button {

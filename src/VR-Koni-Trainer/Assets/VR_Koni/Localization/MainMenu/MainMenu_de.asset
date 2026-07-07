@@ -584,6 +584,10 @@ MonoBehaviour:
     m_Localized: "Quelle ausw\xE4hlen"
     m_Metadata:
       m_Items: []
+  - m_Id: 24271914644459520
+    m_Localized: "Unbekanntes Ger\xE4t"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
