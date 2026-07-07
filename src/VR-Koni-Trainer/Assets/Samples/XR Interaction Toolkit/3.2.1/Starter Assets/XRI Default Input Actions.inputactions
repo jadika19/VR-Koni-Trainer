@@ -1339,7 +1339,7 @@
                 {
                     "name": "",
                     "id": "7697404a-10be-4e18-be71-9a63295cbf8b",
-                    "path": "<XRController>{LeftHand}/{PrimaryButton}",
+                    "path": "<XRController>{LeftHand}/{MenuButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -2492,7 +2492,7 @@
                 {
                     "name": "",
                     "id": "df71382c-671c-4eee-9936-c82d83c02915",
-                    "path": "<XRController>{RightHand}/{PrimaryButton}",
+                    "path": "<XRController>{RightHand}/{MenuButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

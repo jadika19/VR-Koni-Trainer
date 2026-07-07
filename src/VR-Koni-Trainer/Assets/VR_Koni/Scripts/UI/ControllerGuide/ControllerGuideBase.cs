@@ -123,8 +123,37 @@ namespace VR_Koni.UI.ControllerGuide
 
                 if (isDeviceMatch)
                 {
+                    // Determine hand from device usage or device name
+                    bool isLeft = false;
+                    var device = control.device;
+                    if (device != null)
+                    {
+                        bool usageFound = false;
+                        foreach (var usage in device.usages)
+                        {
+                            string usageStr = usage.ToString().ToLower();
+                            if (usageStr.Contains("left"))
+                            {
+                                isLeft = true;
+                                usageFound = true;
+                                break;
+                            }
+                            if (usageStr.Contains("right"))
+                            {
+                                isLeft = false;
+                                usageFound = true;
+                                break;
+                            }
+                        }
+
+                        if (!usageFound)
+                        {
+                            // Fallback to name/path if usage is not set
+                            isLeft = deviceName.Contains("left") || control.path.ToLower().Contains("left");
+                        }
+                    }
+
                     string path = control.path.ToLower();
-                    bool isLeft = path.Contains("left");
                     ControllerButton? btn = null;
 
                     if (path.Contains("trigger")) btn = isLeft ? ControllerButton.LeftTrigger : ControllerButton.RightTrigger;
