@@ -43,6 +43,14 @@
                     </Bindings>
                 </ui:Label>
             </ui:VisualElement>
+            <ui:VisualElement class="statistics-subview-surgery-details-information-box col col-3">
+                <ui:Label text="x" name="DetailsDetailsSlingNameValueLabel"/>
+                <ui:Label text="Loop" class="statistics-subview-surgery-details-information-box-label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="Statistics" entry="Details.Loop.Label"/>
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="DetailsDetailsFailureReasonContainer">
             <ui:Label text="Failure Reason:" name="DetailsDetailsFailureReasonDescriptionLabel" class="statistics-subview-surgery-details-failure-reason">
