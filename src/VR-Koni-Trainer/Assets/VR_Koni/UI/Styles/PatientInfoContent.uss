@@ -68,6 +68,11 @@
     flex-grow:1;
 }
 
+.patient-info-content__text-flat {
+    height: auto;
+    flex-grow: 0;
+}
+
 .patient-info-content__text-body {
     font-size: var(--font-size-m);
     color: var(--color-text-secondary);

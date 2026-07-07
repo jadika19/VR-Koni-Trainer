@@ -25,7 +25,6 @@ using VR_Koni.UI.MainMenu.ReviewSources;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scripts;
-using VR_Koni.UI.Views.MainMenu.SubViews.Guide.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Home.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Settings.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts;
@@ -40,7 +39,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         private IMainMenuView[] allViews;
         private readonly MainMenuHomeView homeView = new();
         private readonly MainMenuStatisticsView statisticsView = new();
-        private readonly MainMenuGuideView guideView = new();
         private readonly MainMenuSettingsView settingsView = new();
         private MainMenuAdminView adminView;
         public MainMenuAdminView AdminView => adminView;
@@ -51,7 +49,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             Home,
             Statistics,
-            Guide,
             Settings,
             Tutorials,
             Admin,
@@ -62,7 +59,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
         private Button switchHomeViewButton;
         private Button switchStatisticsViewButton;
-        private Button switchGuideViewButton;
         private Button switchSettingsViewButton;
         private Button switchTutorialsViewButton;
         private Button switchAdminViewButton;
@@ -230,14 +226,13 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             allViews = new IMainMenuView[]
             {
-                homeView, statisticsView, guideView, settingsView, adminView, versionSubView, tutorialSubView
+                homeView, statisticsView, settingsView, adminView, versionSubView, tutorialSubView
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
             statisticsView.SetPatientRepository(patientRepository);
             statisticsView.SetReviewServices(reviewPatientSettings, reviewAssetPathResolver);
-            guideView.SetupVisualElements(rootElement.Q("MainMenuGuideView"));
             settingsView.SetupVisualElements(rootElement.Q("MainMenuSettingsView"));
             adminView.SetupVisualElements(rootElement.Q("MainMenuAdminView"));
             versionSubView.SetupVisualElements(rootElement.Q("MainMenuAboutView"));
@@ -245,7 +240,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             
             switchHomeViewButton = rootElement.Q<Button>("HomeButton");
             switchStatisticsViewButton = rootElement.Q<Button>("StatisticsButton");
-            switchGuideViewButton = rootElement.Q<Button>("GuideButton");
             switchSettingsViewButton = rootElement.Q<Button>("SettingsButton");
             switchTutorialsViewButton = rootElement.Q<Button>("TutorialsButton");
             switchAdminViewButton = rootElement.Q<Button>("AdminButton");
@@ -268,7 +262,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             {
                 { homeView, switchHomeViewButton },
                 { statisticsView, switchStatisticsViewButton },
-                { guideView, switchGuideViewButton },
                 { settingsView, switchSettingsViewButton },
                 { adminView, switchAdminViewButton },
                 { versionSubView, switchAboutViewButton },
@@ -279,7 +272,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             {
                 { MainMenuView.Home, homeView },
                 { MainMenuView.Statistics, statisticsView },
-                { MainMenuView.Guide, guideView },
                 { MainMenuView.Settings, settingsView },
                 { MainMenuView.Admin, adminView },
                 { MainMenuView.About, versionSubView },
@@ -309,7 +301,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             switchHomeViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, homeView);
             switchStatisticsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, statisticsView);
-            switchGuideViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, guideView);
             switchSettingsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
             switchAdminViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, adminView);
             switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, versionSubView);
@@ -334,7 +325,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             switchHomeViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchStatisticsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
-            switchGuideViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchSettingsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchTutorialsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchAdminViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
@@ -632,7 +622,6 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
 
             RegisterSidebarButton(switchHomeViewButton);
             RegisterSidebarButton(switchStatisticsViewButton);
-            RegisterSidebarButton(switchGuideViewButton);
             RegisterSidebarButton(switchSettingsViewButton);
             RegisterSidebarButton(switchTutorialsViewButton);
             RegisterSidebarButton(switchAdminViewButton);
@@ -678,16 +667,9 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             RegisterSubviewRoot(homeView.RootElement);
             RegisterSubviewRoot(statisticsView.RootElement);
-            RegisterSubviewRoot(guideView.RootElement);
             RegisterSubviewRoot(settingsView.RootElement);
             RegisterSubviewRoot(tutorialSubView.RootElement);
             RegisterSubviewRoot(adminView.RootElement);
-
-            VisualElement guideImage = guideView.RootElement?.Q("GuideImageContainer");
-            accessibility.RegisterElement(
-                guideImage,
-                AccessibilityRole.Image,
-                labelProvider: () => "Controller guide image");
         }
 
         private void RegisterSubviewRoot(VisualElement root)

@@ -185,7 +185,6 @@ namespace VR_Koni.Scopes
             {
                 MainMenuTarget.Home => MainMenuScreenManager.MainMenuView.Home,
                 MainMenuTarget.Statistics => MainMenuScreenManager.MainMenuView.Statistics,
-                MainMenuTarget.Guide => MainMenuScreenManager.MainMenuView.Guide,
                 MainMenuTarget.Settings => MainMenuScreenManager.MainMenuView.Settings,
                 MainMenuTarget.Tutorials => MainMenuScreenManager.MainMenuView.Tutorials,
                 MainMenuTarget.Admin => MainMenuScreenManager.MainMenuView.Admin,

@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 6943508953341741766}
   - component: {fileID: 7663025087918004524}
   - component: {fileID: 898728581876677713}
-  - component: {fileID: 2165342815689336325}
   - component: {fileID: 9061482115795470033}
   - component: {fileID: 2884644695310898641}
   - component: {fileID: 6848167853922716115}
@@ -81,6 +80,7 @@ MonoBehaviour:
     type: 2}
   worldSpacePanelSettings: {fileID: 11400000, guid: 133f32ff9abc58c4887db5020b22140f,
     type: 2}
+  tabletPanelSettings: {fileID: 0}
 --- !u!114 &6943508953341741766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,22 +205,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2165342815689336325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6210667363769801747}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8619ece85f7247dfb50fc18baddc31a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DynamicGuideImage
-  guideDocument: {fileID: 4044265111583302242}
-  valveIndexTexture: {fileID: 2800000, guid: b54b1c3d5bb4c2546b1af6fe01350a40, type: 3}
-  metaQuestTexture: {fileID: 2800000, guid: 76ba2face51aa8d4cb7ac86816a90af2, type: 3}
-  defaultTexture: {fileID: 2800000, guid: c8acb32c0de40384bbe9840b7ba31883, type: 3}
 --- !u!65 &9061482115795470033
 BoxCollider:
   m_ObjectHideFlags: 0
