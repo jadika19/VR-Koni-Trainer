@@ -19,6 +19,8 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         private readonly string initialUrl;
         private TextField urlField;
         private Label validationIcon;
+        private Button validationButton;
+        private VisualElement validationBox;
 
         public event Action<bool> OnUrlValidationStateChanged;
 
@@ -58,6 +60,8 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
 
             urlField = container.Q<TextField>("nextcloud-url");
             validationIcon = container.Q<Label>("validation-icon");
+            validationButton = container.Q<Button>("validation-button");
+            validationBox = container.Q<VisualElement>("validation-box");
 
             if (urlField == null)
             {
@@ -66,10 +70,23 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
             }
 
             urlField.RegisterValueChangedCallback(OnUrlChanged);
-            if (!string.IsNullOrEmpty(initialUrl))
-                urlField.value = initialUrl;
+            urlField.RegisterCallback<KeyDownEvent>(OnKeyDown);
+            if (validationButton != null)
+            {
+                validationButton.clicked += OnValidationTriggered;
+            }
 
-            ValidateUrl(urlField.value);
+            if (!string.IsNullOrEmpty(initialUrl))
+            {
+                urlField.SetValueWithoutNotify(initialUrl);
+                ValidateUrl(initialUrl);
+            }
+            else
+            {
+                // Ensure initial visual state is correct
+                validationButton.style.display = DisplayStyle.Flex;
+                validationBox.style.display = DisplayStyle.None;
+            }
         }
 
         /// <summary>
@@ -78,18 +95,51 @@ namespace VR_Koni.Features.DataTransfer.Providers.Nextcloud
         public void Unbind()
         {
             urlField?.UnregisterValueChangedCallback(OnUrlChanged);
+            urlField?.UnregisterCallback<KeyDownEvent>(OnKeyDown);
+            if (validationButton != null)
+            {
+                validationButton.clicked -= OnValidationTriggered;
+            }
             urlField = null;
             validationIcon = null;
+            validationButton = null;
+            validationBox = null;
         }
 
         private void OnUrlChanged(ChangeEvent<string> evt)
         {
-            SaveNextcloudUrl(evt.newValue);
-            ValidateUrl(evt.newValue);
+            if (validationButton != null)
+                validationButton.style.display = DisplayStyle.Flex;
+            if (validationBox != null)
+                validationBox.style.display = DisplayStyle.None;
+
+            OnUrlValidationStateChanged?.Invoke(false);
+        }
+
+        private void OnKeyDown(KeyDownEvent evt)
+        {
+            if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
+            {
+                OnValidationTriggered();
+            }
+        }
+
+        private void OnValidationTriggered()
+        {
+            if (urlField != null)
+            {
+                SaveNextcloudUrl(urlField.value);
+                ValidateUrl(urlField.value);
+            }
         }
 
         private void ValidateUrl(string url)
         {
+            if (validationButton != null)
+                validationButton.style.display = DisplayStyle.None;
+            if (validationBox != null)
+                validationBox.style.display = DisplayStyle.Flex;
+
             ParsedNextcloudUrl parsedUrl = NextcloudPublicShareUrlParser.Parse(url);
             transport.Configure(parsedUrl);
 
