@@ -46,6 +46,8 @@ namespace VR_Koni.OnBoarding
             onBoardingManager.OnBoardingStateChanged += Play;
             onBoardingManager.OnBoardingClosed += HandleClosed;
             onBoardingManager.OnNarratorMuteChanged += SetMuted;
+            onBoardingManager.OnNarrationPauseRequested += PauseNarration;
+            onBoardingManager.OnNarrationResumeRequested += ResumeNarration;
 
             isMuted = onBoardingManager.IsNarratorMuted;
         }
@@ -57,6 +59,8 @@ namespace VR_Koni.OnBoarding
                 onBoardingManager.OnBoardingStateChanged -= Play;
                 onBoardingManager.OnBoardingClosed -= HandleClosed;
                 onBoardingManager.OnNarratorMuteChanged -= SetMuted;
+                onBoardingManager.OnNarrationPauseRequested -= PauseNarration;
+                onBoardingManager.OnNarrationResumeRequested -= ResumeNarration;
             }
             Stop();
             hasCurrentState = false;
@@ -115,6 +119,19 @@ namespace VR_Koni.OnBoarding
         {
             narratorDe?.Stop();
             narratorEn?.Stop();
+        }
+
+        private void PauseNarration()
+        {
+            narratorDe?.Pause();
+            narratorEn?.Pause();
+        }
+
+        private void ResumeNarration()
+        {
+            if (isMuted) return;
+            narratorDe?.UnPause();
+            narratorEn?.UnPause();
         }
 
         private static bool IsValveIndexConnected()
