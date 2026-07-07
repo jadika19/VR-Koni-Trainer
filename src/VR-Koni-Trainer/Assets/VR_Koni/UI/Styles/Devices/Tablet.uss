@@ -64,9 +64,21 @@
     justify-content: flex-start;
     align-items: flex-start;
     align-self: center;
-    width: 72%;
-    height: 86%;
+    width: 96%;
+    height: 92%;
     background-color: var(--neutral-900-rgb);
+}
+
+#MainPanelHeader {
+    width: 100%;
+}
+
+#HeaderContainerDown {
+    width: 100%;
+}
+
+#ProgramTitle {
+    width: 60%;
 }
 
 .tablet-text-hide,

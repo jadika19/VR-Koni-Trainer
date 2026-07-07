@@ -1,6 +1,7 @@
 .screen{
-    justify-content: center; 
+    justify-content: center;
     background-color: var(--platform-bg);
+    overflow: hidden;
 }
 
 .ui {
@@ -9,7 +10,8 @@
     margin-bottom: 0;
     width: auto;
     height: 100%;
-    max-width: var(--layout-grid-max-width)
+    max-width: var(--layout-grid-max-width);
+    overflow: hidden;
 }
 
 .login__panel-background {
