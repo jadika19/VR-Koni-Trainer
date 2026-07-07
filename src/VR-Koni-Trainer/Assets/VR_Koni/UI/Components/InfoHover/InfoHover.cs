@@ -93,7 +93,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             
             info.RegisterCallback<PointerLeaveEvent>(_ =>
             {
-                if (UseTabletDelay) return; // Tablet: nicht auf Leave hin verstecken
+                if (UseTabletDelay) return;
                 HideInfo();
             });
 
