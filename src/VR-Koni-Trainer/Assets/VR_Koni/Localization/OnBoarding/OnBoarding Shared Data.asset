@@ -115,6 +115,62 @@ MonoBehaviour:
     m_Key: Navigation.Continue.Label
     m_Metadata:
       m_Items: []
+  - m_Id: 73532098318520320
+    m_Key: Onboarding.Eyebrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532265331511296
+    m_Key: Onboarding.Mute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532335019872256
+    m_Key: Onboarding.Skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532409087086592
+    m_Key: ' Lesson_Start.Title'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532450338066432
+    m_Key: Lesson_Reset.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532537336320000
+    m_Key: Lesson_Menu.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532600997466112
+    m_Key: Lesson_Movement.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532640205819904
+    m_Key: Lesson_Chair.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532719239090176
+    m_Key: Lesson_Colposcope.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532785483927552
+    m_Key: Lesson_Colposcope_Zoom.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532849463840768
+    m_Key: Lesson_Sling_Grab.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532915075338240
+    m_Key: Lesson_Sling_Reach_Around.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73533105131835392
+    m_Key: Lesson_Overview.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73533169094971392
+    m_Key: Lesson_Sling_Cut.Title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
