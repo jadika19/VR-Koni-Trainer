@@ -112,7 +112,7 @@
 }
 
 #AdminButtonIcon {
-    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_star.png?fileID=21300000&guid=9324be5912803874da81ad15716e0690&type=3#icon_star");
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_admin.png");
 }
 
 #AboutButtonIcon {

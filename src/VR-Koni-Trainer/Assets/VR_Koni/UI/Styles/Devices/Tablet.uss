@@ -113,3 +113,15 @@
     width: 70px;
     height: 70px;
 }
+
+#VolumeSliderRow {
+    display: none;
+}
+
+#HandednessSelectorRow {
+    display: none;
+}
+
+#MirrorMovementControlsRow {
+    display: none;
+}
