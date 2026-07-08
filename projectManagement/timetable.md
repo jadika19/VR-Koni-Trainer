@@ -10,6 +10,40 @@
 | Feedback Integration, Documentation & Cleanup | 2026-06-24 - 2026-07-15 |
 | Final Session / Project Completion            | 2026-07-22              |
 
+## 2026-07-08 - Milestone: Feedback Integration, Documentation & Cleanup starts
+
+- 10:15 Arrival (5m)
+- 10:20 Stand-up (20m)
+- 10:40 Current Plan (20m)
+    - Issues
+    - Bugs
+    - Feedback
+
+- 11:00 MRs (60)
+
+- 12:00 Break (10m)
+
+- 12:10 Presentations (50m)
+    - Anna: Startscreen
+    - Youssef: Patient UI
+    - Daniel: Token.uss
+    - Marwin: Gesamtprozess der Tabletentwicklung (Android only)
+    - Chris: Performance profiler
+
+- 13:00 Device- / UX-Test on main branch (30m)
+    - Quest
+    - Tablet / Android
+    - Valve + PC
+    - Windows / PC
+
+
+---
+
+## 2026-07-01 - Milestone: Feedback Integration, Documentation & Cleanup starts
+- Würzburg excursion
+
+---
+
 ## 2026-06-03 - Milestone: Multiple Loops ends / Feedback Integration, Documentation & Cleanup starts
 
 - 10:15 Arrival (5m)
