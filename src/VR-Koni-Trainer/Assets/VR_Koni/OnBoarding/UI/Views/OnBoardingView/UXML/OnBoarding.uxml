@@ -1,15 +1,15 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="../Styles/DefaultLayout.uss"/>
     <ui:VisualElement name="ContainerElement" class="onboarding-panel">
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
             <ui:Label text="Tutorial" name="Eyebrow" class="onboarding-eyebrow">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Onboarding.Eyebrow"/>
+                    <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Eyebrow"/>
                 </Bindings>
             </ui:Label>
             <ui:Button text="Mute" name="MuteNarratorButton" class="button narrator-button">
                 <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Onboarding.Mute"/>
+                    <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Mute"/>
                 </Bindings>
             </ui:Button>
         </ui:VisualElement>
@@ -19,137 +19,137 @@
                 <ui:VisualElement name="Lesson_Start" class="lesson">
                     <ui:Label text="Welcome" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Start.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Start.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Start"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Start"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Reset" class="lesson">
                     <ui:Label text="Recenter your view" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Menu" class="lesson">
                     <ui:Label text="Open the menu" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Movement" class="lesson">
                     <ui:Label text="Move around" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Chair" class="lesson">
                     <ui:Label text="Adjust the chair height" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Colposcope" class="lesson">
                     <ui:Label text="Look through the colposcope" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Colposcope_Zoom" class="lesson">
                     <ui:Label text="Zoom in and out" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Sling_Grab" class="lesson">
                     <ui:Label text="Grab the sling" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" name="Default" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Default"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Default"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" name="Index" enabled="true" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Index"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Index"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Sling_Reach_Around" class="lesson">
                     <ui:Label text="Reposition the sling" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Overview" class="lesson">
                     <ui:Label text="Controls overview" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Sling_Cut" class="lesson">
                     <ui:Label text="Final step" class="lesson-title">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut.Title"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut.Title"/>
                         </Bindings>
                     </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut"/>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut"/>
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
@@ -160,7 +160,7 @@
                 <ui:VisualElement name="PreviousArrow" picking-mode="Ignore" class="footer-arrow footer-arrow--left"/>
                 <ui:Label class="footer-button__label">
                     <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
+                        <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
                     </Bindings>
                 </ui:Label>
             </ui:Button>
@@ -168,13 +168,13 @@
             <ui:VisualElement name="FooterActions" class="footer-actions">
                 <ui:Button text="Skip" name="SkipOnBoardingButton" class="button footer-skip">
                     <Bindings>
-                        <UnityEngine.Localization.LocalizedString property="text" table="OnBoarding" entry="Onboarding.Skip"/>
+                        <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Skip"/>
                     </Bindings>
                 </ui:Button>
                 <ui:Button name="NextLesson" class="button button-blue footer-button" accessibility-label="Continue" focusable="true" tabindex="4">
                     <ui:Label class="footer-button__label">
                         <Bindings>
-                            <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
                         </Bindings>
                     </ui:Label>
                     <ui:VisualElement name="NextArrow" picking-mode="Ignore" class="footer-arrow footer-arrow--right"/>
