@@ -1,4 +1,5 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="../Styles/DefaultLayout.uss"/>
     <ui:VisualElement name="ContainerElement" class="onboarding-panel">
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
@@ -7,11 +8,7 @@
                     <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Eyebrow"/>
                 </Bindings>
             </ui:Label>
-            <ui:Button text="Mute" name="MuteNarratorButton" class="button narrator-button">
-                <Bindings>
-                    <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Mute"/>
-                </Bindings>
-            </ui:Button>
+            <ui:Button name="MuteNarratorButton" class="button narrator-button" icon-image="../../../../../UI/Common/Art/icon_audio_on.svg"/>
         </ui:VisualElement>
         <ui:VisualElement name="HeaderDivider" class="onboarding-divider"/>
         <ui:VisualElement name="TutorialContainer" class="onboarding-content">
@@ -171,7 +168,7 @@
                         <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Skip"/>
                     </Bindings>
                 </ui:Button>
-                <ui:Button name="NextLesson" class="button button-blue footer-button" accessibility-label="Continue" focusable="true" tabindex="4">
+                <ui:Button name="NextLesson" class="button button-blue footer-button" accessibility-label="Continue" tabindex="4">
                     <ui:Label class="footer-button__label">
                         <Bindings>
                             <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>

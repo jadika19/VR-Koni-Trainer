@@ -149,8 +149,11 @@
 .button.narrator-button {
     flex-direction: row;
     align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    padding: var(--space-xs) var(--space-m);
+    width: var(--target-size-world-min);
+    height: var(--target-size-world-min);
+    padding: var(--space-xs);
     background-color: var(--color-surface);
     color: var(--color-text-primary);
     border-color: var(--color-border);
@@ -158,6 +161,7 @@
     border-radius: var(--radius-m);
     font-size: var(--font-size-s);
     -unity-background-image-tint-color: var(--color-accent);
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .button.narrator-button:hover:enabled {
