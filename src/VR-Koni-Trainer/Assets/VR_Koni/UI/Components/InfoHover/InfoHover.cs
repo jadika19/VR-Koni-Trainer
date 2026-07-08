@@ -11,7 +11,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
         private Label info;
         private Label infoBox;
         private int hideToken;
-        private const int HIDE_DELAY_MS = 3000;
+        private const int HIDE_DELAY_MS = 10000;
 
         private bool useTabletDelay;
 
