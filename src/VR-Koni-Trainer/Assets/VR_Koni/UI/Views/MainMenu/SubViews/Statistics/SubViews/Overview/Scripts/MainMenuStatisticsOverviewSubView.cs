@@ -10,6 +10,7 @@ using UnityEngine.Localization.Tables;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
+using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Common.Scripts.Components.InfoHover;
@@ -42,6 +43,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         // ─── State ────────────────────────────────────────────────────────────────
         private List<Surgery>      displayedList = new(); // bound to listView.itemsSource
         private IPatientRepository patientRepository;
+        private IPlatformService   platformService;
         private bool isSyncing;
 
         // ─── Localization ─────────────────────────────────────────────────────────
@@ -70,6 +72,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             {
                 RefreshView();
             }
+        }
+
+        public void SetPlatformService(IPlatformService service)
+        {
+            platformService = service;
         }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -348,9 +355,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 info.Table = ProjectConstants.StringTableStatistics;
                 info.TableEntry = explanationEntry;
                 info.HierarchyDepth = 10;
+                info.SetPlatformService(platformService);
 
-                headerContent.Add(label);
                 headerContent.Add(info);
+                headerContent.Add(label);
                 return headerContent;
             };
             col.bindHeader   = _ => { };
