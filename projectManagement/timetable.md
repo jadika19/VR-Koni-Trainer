@@ -24,7 +24,7 @@
 - 12:00 Break (10m)
 
 - 12:10 Presentations (50m)
-    - Anna: Startscreen
+    - Anna: Cutout Viewer Refactoring
     - Youssef: Patient UI
     - Daniel: Token.uss
     - Marwin: Gesamtprozess der Tabletentwicklung (Android only)
