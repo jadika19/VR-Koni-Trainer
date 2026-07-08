@@ -240,11 +240,11 @@ namespace VR_Koni.UI.ControllerGuide
 
                 string buttonDisplayName = GetButtonDisplayName(buttonType);
 
-                // Stack all action names vertically
+                // Stack all action names vertically as bullet points
                 string actionsText = "";
                 for (int i = 0; i < actions.Count; i++)
                 {
-                    actionsText += $"<b>{actions[i]}</b>";
+                    actionsText += $"• <b>{actions[i]}</b>";
                     if (i < actions.Count - 1)
                     {
                         actionsText += "\n";

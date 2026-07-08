@@ -77,26 +77,26 @@ MonoBehaviour:
     thickness: 2
   anchors:
   - button: 0
-    normalizedPosition: {x: 0.45439604, y: 0.4270073}
+    normalizedPosition: {x: 0.41614908, y: 0.44088882}
   - button: 1
     normalizedPosition: {x: 0.37397632, y: 0.13000003}
   - button: 2
-    normalizedPosition: {x: 0.11191992, y: 0.87909096}
+    normalizedPosition: {x: 0.13398403, y: 0.8604445}
   - button: 3
-    normalizedPosition: {x: 0.09372157, y: 0.69}
+    normalizedPosition: {x: 0.107364684, y: 0.6933333}
   - button: 6
     normalizedPosition: {x: 0.10464058, y: 0.4390908}
   - button: 7
     normalizedPosition: {x: 0.37397632, y: 0.9409091}
   - button: 8
-    normalizedPosition: {x: 0.53985214, y: 0.2810219}
+    normalizedPosition: {x: 0.52262646, y: 0.2951111}
   - button: 9
     normalizedPosition: {x: 0.6251138, y: 0.13363647}
   - button: 10
-    normalizedPosition: {x: 0.87625116, y: 0.87909096}
+    normalizedPosition: {x: 0.85093164, y: 0.8711111}
   - button: 11
-    normalizedPosition: {x: 0.8962694, y: 0.69}
+    normalizedPosition: {x: 0.877551, y: 0.6826666}
   - button: 12
-    normalizedPosition: {x: 0.87989086, y: 0.46090913}
+    normalizedPosition: {x: 0.8651287, y: 0.45155546}
   - button: 13
     normalizedPosition: {x: 0.6087352, y: 0.94454545}
