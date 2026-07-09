@@ -11,8 +11,8 @@ namespace VR_Koni.OnBoarding
         public event Action<OnboardingState> OnBoardingStateChanged;
         public event Action OnBoardingClosed;
         public event Action<bool> OnNarratorMuteChanged;
-        public event Action OnNarrationPauseRequested;
-        public event Action OnNarrationResumeRequested;
+        // public event Action OnNarrationPauseRequested;
+        // public event Action OnNarrationResumeRequested;
 
         private bool isNarratorMuted;
         public bool IsNarratorMuted => isNarratorMuted;
@@ -23,15 +23,15 @@ namespace VR_Koni.OnBoarding
             OnNarratorMuteChanged?.Invoke(isNarratorMuted);
         }
 
-        public void PauseNarration()
-        {
-            OnNarrationPauseRequested?.Invoke();
-        }
-
-        public void ResumeNarration()
-        {
-            OnNarrationResumeRequested?.Invoke();
-        }
+        // public void PauseNarration()
+        // {
+        //     OnNarrationPauseRequested?.Invoke();
+        // }
+        //
+        // public void ResumeNarration()
+        // {
+        //     OnNarrationResumeRequested?.Invoke();
+        // }
 
         private int onboardingProgress;
         private ISessionService sessionService;

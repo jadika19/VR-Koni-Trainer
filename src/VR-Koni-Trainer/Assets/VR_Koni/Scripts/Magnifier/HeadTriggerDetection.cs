@@ -156,7 +156,7 @@ namespace VR_Koni.Magnifier
             colposcopeCamera.enabled = true;
             playerCamera.enabled = false;
             onBoardingManager?.TurnOffAllCallouts();
-            onBoardingManager?.PauseNarration();
+            // onBoardingManager?.PauseNarration();
         }
 
         private void SwitchToMainView()
@@ -169,7 +169,7 @@ namespace VR_Koni.Magnifier
             if (onBoardingManager != null)
             {
                 onBoardingManager.UpdateOnbordingState(onBoardingManager.CurrentState);
-                onBoardingManager.ResumeNarration();
+                // onBoardingManager.ResumeNarration();
             }
         }
         
