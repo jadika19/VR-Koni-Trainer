@@ -7,6 +7,7 @@ using VContainer;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
+using VR_Koni.OnBoarding;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.Domain;
 using AdminOperationSettings = VR_Koni.Domain.AdminOperationSettings;
@@ -16,10 +17,18 @@ namespace VR_Koni.OperationRoom
     public class FailureChecker : MonoBehaviour
     {
         private GameManager gameManager;
+        private OnBoardingManager onBoardingManager;
         private IPatientSelectionService patientService;
         private AdminOperationSettings adminSettings;
         private bool isFailureCheckActive = true;
         private bool subscribed;
+
+        private static readonly HashSet<LoseCriteria> tutorialEnforcedCriteria = new()
+        {
+            LoseCriteria.TOOL_TOO_DEEP,
+            LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
+            LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE
+        };
         
         // in millimeters
         private readonly float depthBuffer = 1f;
@@ -44,10 +53,23 @@ namespace VR_Koni.OperationRoom
             if (gameManager == null)
                 return;
 
-            if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
+            if (IsTutorialOperationActive())
             {
-                gameManager.AddLoseCriteria(criteria);
+                if (tutorialEnforcedCriteria.Contains(criteria))
+                    gameManager.AddLoseCriteria(criteria);
+                return;
             }
+
+            if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
+                gameManager.AddLoseCriteria(criteria);
+        }
+
+        private bool IsTutorialOperationActive()
+        {
+            if (onBoardingManager == null)
+                onBoardingManager = FindFirstObjectByType<OnBoardingManager>();
+
+            return onBoardingManager != null && onBoardingManager.IsTutorialActive;
         }
 
         public static List<LoseCriteria> ParseLoseCriteria(string input)
@@ -326,9 +348,9 @@ namespace VR_Koni.OperationRoom
             speculumMask = LayerMask.GetMask("Speculum");
             LayerMask slingMask = LayerMask.GetMask("Sling");
             LayerMask tableMask = LayerMask.GetMask("Table");
-            LayerMask UIMask = LayerMask.GetMask("UI");
-            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | UIMask;
-            directContactIgnoredLayers = tableMask | slingMask | UIMask;
+            LayerMask uiMask = LayerMask.GetMask("UI");
+            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | uiMask;
+            directContactIgnoredLayers = tableMask | slingMask | uiMask;
         }
 
         /// <summary>
@@ -352,14 +374,14 @@ namespace VR_Koni.OperationRoom
                 }
 
                 // Check if the wire point collides with the cylinder layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit _, cylinderMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
                 {
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
                     return;
                 }
                 
                 // Check if the wire point collides with the speculum layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit _, speculumMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
                 {
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
                     return;

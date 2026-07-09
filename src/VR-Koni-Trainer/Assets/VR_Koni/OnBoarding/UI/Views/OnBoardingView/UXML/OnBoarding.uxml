@@ -3,22 +3,24 @@
     <Style src="../Styles/DefaultLayout.uss"/>
     <ui:VisualElement name="ContainerElement" class="onboarding-panel">
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
-            <ui:Label text="Tutorial" name="Eyebrow" class="onboarding-eyebrow">
+            <ui:VisualElement name="HeaderTitles" class="onboarding-header__titles">
+                <ui:Label text="Tutorial" name="Eyebrow" class="onboarding-eyebrow">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Eyebrow"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="Title" name="LessonTitle" class="onboarding-title"/>
+            </ui:VisualElement>
+            <ui:Button text="Mute" name="MuteNarratorButton" class="button narrator-button" icon-image="../../../../../UI/Common/Art/icon_audio_on.svg">
                 <Bindings>
-                    <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Eyebrow"/>
+                    <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Mute"/>
                 </Bindings>
-            </ui:Label>
-            <ui:Button name="MuteNarratorButton" class="button narrator-button" icon-image="../../../../../UI/Common/Art/icon_audio_on.svg"/>
+            </ui:Button>
         </ui:VisualElement>
         <ui:VisualElement name="HeaderDivider" class="onboarding-divider"/>
         <ui:VisualElement name="TutorialContainer" class="onboarding-content">
             <ui:VisualElement name="SubViewElement" class="lessons-container">
                 <ui:VisualElement name="Lesson_Start" class="lesson">
-                    <ui:Label text="Welcome" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Start.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Start"/>
@@ -26,11 +28,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Reset" class="lesson">
-                    <ui:Label text="Recenter your view" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset"/>
@@ -38,11 +35,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Menu" class="lesson">
-                    <ui:Label text="Open the menu" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu"/>
@@ -50,11 +42,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Movement" class="lesson">
-                    <ui:Label text="Move around" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement"/>
@@ -62,11 +49,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Chair" class="lesson">
-                    <ui:Label text="Adjust the chair height" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair"/>
@@ -74,11 +56,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Colposcope" class="lesson">
-                    <ui:Label text="Look through the colposcope" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope"/>
@@ -86,11 +63,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Colposcope_Zoom" class="lesson">
-                    <ui:Label text="Zoom in and out" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom"/>
@@ -98,11 +70,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Sling_Grab" class="lesson">
-                    <ui:Label text="Grab the sling" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" name="Default" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Default"/>
@@ -115,11 +82,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Sling_Reach_Around" class="lesson">
-                    <ui:Label text="Reposition the sling" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around"/>
@@ -127,11 +89,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Overview" class="lesson">
-                    <ui:Label text="Controls overview" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview"/>
@@ -139,11 +96,6 @@
                     </ui:Label>
                 </ui:VisualElement>
                 <ui:VisualElement name="Lesson_Sling_Cut" class="lesson">
-                    <ui:Label text="Final step" class="lesson-title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut.Title"/>
-                        </Bindings>
-                    </ui:Label>
                     <ui:Label text="Label" class="lesson-text">
                         <Bindings>
                             <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut"/>

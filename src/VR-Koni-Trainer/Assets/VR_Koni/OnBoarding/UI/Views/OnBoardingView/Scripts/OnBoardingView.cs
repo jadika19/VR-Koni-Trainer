@@ -2,20 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UIElements;
-using VR_Koni.OnBoarding;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization.Settings;
+using UnityEngine.UIElements;
 using UnityEngine.XR.OpenXR.Features.Interactions;
 using VContainer;
 using VR_Koni.UI.Base;
 
-namespace VR_Koni.OperationRoom
+namespace VR_Koni.OnBoarding.UI.Views.OnBoardingView.Scripts
 {
     public class OnBoardingView : UIManager
     {
         protected override bool RequiresExplicitInitialize => true;
 
-        public VisualElement rootElement { get; private set; }
+        public new VisualElement RootElement { get; private set; }
         public VisualTreeAsset stepperElementAsset;
 
         [SerializeField] private VectorImage audioOnIcon;
@@ -28,6 +28,7 @@ namespace VR_Koni.OperationRoom
 
         private Label defaultText;
         private Label indexText;
+        private Label lessonTitle;
 
         private readonly Dictionary<OnboardingState, VisualElement> lessonViews = new();
         private VisualElement stepperContainer;
@@ -43,7 +44,7 @@ namespace VR_Koni.OperationRoom
 
         public override void SetupVisualElements(VisualElement rootElement)
         {
-            this.rootElement = rootElement;
+            RootElement = rootElement;
             lessonViews.Clear();
             enumCount = Enum.GetValues(typeof(OnboardingState)).Length;
 
@@ -51,6 +52,7 @@ namespace VR_Koni.OperationRoom
             previousLessonButton = rootElement.Q<Button>("PreviousLesson");
             defaultText = rootElement.Q<Label>("Default");
             indexText = rootElement.Q<Label>("Index");
+            lessonTitle = rootElement.Q<Label>("LessonTitle");
             stepperContainer = rootElement.Q<VisualElement>("StepperContainer");
 
             skipOnBoardingButton = rootElement.Q<Button>("SkipOnBoardingButton");
@@ -73,9 +75,7 @@ namespace VR_Koni.OperationRoom
                     view.SetIsVisible(false);
                 }
                 else
-                {
                     Debug.LogWarning($"OnBoardingView: SubView für {state} im UXML nicht gefunden.");
-                }
             }
 
             BuildStepper();
@@ -171,9 +171,18 @@ namespace VR_Koni.OperationRoom
         {
             ResetViewSelections();
             UpdateVisibleViews(newState);
+            UpdateLessonTitle(newState);
             UpdateControllerText();
             ShowStepperForState(newState);
             UpdateButtonVisibility(newState);
+        }
+
+        private void UpdateLessonTitle(OnboardingState state)
+        {
+            if (lessonTitle == null)
+                return;
+
+            lessonTitle.text = LocalizationSettings.StringDatabase.GetLocalizedString("OnBoarding", $"{state}.Title");
         }
 
         private void OnInputDeviceChange(InputDevice device, InputDeviceChange change)
@@ -249,14 +258,10 @@ namespace VR_Koni.OperationRoom
             previousLessonButton?.SetIsVisible(true);
 
             if ((int)state >= enumCount - 1 || state == OnboardingState.Lesson_Sling_Cut)
-            {
                 nextLessonButton?.SetIsVisible(false);
-            }
 
             if (state == OnboardingState.Lesson_Start) // After OperationDone there should be no back button
-            {
                 previousLessonButton?.SetIsVisible(false);
-            }
         }
 
         private void OnMuteNarratorButtonClicked()
@@ -277,7 +282,7 @@ namespace VR_Koni.OperationRoom
 
         private void CloseOnboardingWindow_OnClick()
         {
-            rootElement?.SetIsVisible(false);
+            RootElement?.SetIsVisible(false);
             transform.parent?.gameObject.SetActive(false);
             onBoardingManager?.CloseOnBoardingWindow();
         }
