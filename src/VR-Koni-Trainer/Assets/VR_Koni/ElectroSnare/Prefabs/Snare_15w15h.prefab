@@ -190,6 +190,7 @@ MonoBehaviour:
   _frameCount: 0
   _isInside: 0
   _smokeParticleSystem: {fileID: 0}
+  slingId: 4
 --- !u!1 &1928512290926335814
 GameObject:
   m_ObjectHideFlags: 0

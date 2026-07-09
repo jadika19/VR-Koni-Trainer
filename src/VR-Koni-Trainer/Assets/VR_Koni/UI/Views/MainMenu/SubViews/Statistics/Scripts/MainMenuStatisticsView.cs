@@ -70,6 +70,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.Scripts
 
         }
 
+        public void SetPlatformService(IPlatformService platformService)
+        {
+            overviewSubView.SetPlatformService(platformService);
+        }
+
         public void SetReviewServices(
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver assetPathResolver)

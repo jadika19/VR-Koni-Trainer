@@ -159,7 +159,7 @@ namespace VR_Koni.OperationRoom
 
         private void OnTriggerStay(Collider otherCollider)
         {
-            RegisterToolCollision(otherCollider);
+            //RegisterToolCollision(otherCollider);
         }
 
         public void RegisterToolCollision(Collider otherCollider)
@@ -209,7 +209,7 @@ namespace VR_Koni.OperationRoom
         private void FixedUpdate()
         {
             if (!isFailureCheckActive) return;
-            if (!HasRequiredReferences()) return;
+            //if (!HasRequiredReferences()) return;
 
             HandleContactTimer();
             CheckWireCollisions();
@@ -352,14 +352,14 @@ namespace VR_Koni.OperationRoom
                 }
 
                 // Check if the wire point collides with the cylinder layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask/*, QueryTriggerInteraction.Collide*/) && sdfSling.IsRecording)
                 {
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
                     return;
                 }
                 
                 // Check if the wire point collides with the speculum layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask/*, QueryTriggerInteraction.Collide*/) && sdfSling.IsRecording)
                 {
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
                     return;

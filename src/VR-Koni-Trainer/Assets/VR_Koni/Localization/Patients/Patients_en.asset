@@ -28,7 +28,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000002
-    m_Localized: "Cytology: PAP IVa\nPortio: T2, major change\nCervical Canal: unremarkable\n\nClinical
+    m_Localized: "Cytology: PAP IVap\nPortio: T2, major change\nCervical Canal: unremarkable\n\nClinical
       examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, pronounced
       acetowhite reaction 12\u20136 o'clock with mosaic pattern. No evidence of invasion.
       Tissue-sparing approach (narrow LLETZ) planned due to existing desire for children.\n\nHistology:
@@ -45,11 +45,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000004
-    m_Localized: "Findings:\nCytology: PAP IVb\nPortio: T1, major change\nCervical
-      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
-      Adequate colposcopy T1, atypical vessel structures and punctation at 3\u20139
-      o'clock. No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned
-      due to existing desire for children.\n\nHistology: CIN (HSIL) III"
+    m_Localized: "Cytology: PAP IVb\nPortio: T1, major change\nCervical Canal: unremarkable\n\nClinical
+      examination:\nVulva and vagina unremarkable. Adequate colposcopy T1, atypical
+      vessel structures and punctation at 3\u20139 o'clock. No evidence of invasion.
+      Tissue-sparing approach (narrow LLETZ) planned due to existing desire for children.\n\nHistology:
+      CIN (HSIL) III"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000005
@@ -96,9 +96,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000006
-    m_Localized: 'Findings:
-
-      Cytology:
+    m_Localized: 'Cytology:
 
       Portio:
 
@@ -128,10 +126,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000008
-    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T2, minor change\nCervical
-      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
-      Adequate colposcopy T2, fine mosaic pattern at 6\u20139 o'clock with moderate
-      acetowhite reaction. No evidence of invasion.\n\nHistology: CIN (HSIL) II"
+    m_Localized: "Cytology: PAP IIID2\nPortio: T2, minor change\nCervical Canal:
+      unremarkable\n\nClinical examination:\nVulva and vagina unremarkable. Adequate
+      colposcopy T2, fine mosaic pattern at 6\u20139 o'clock with moderate acetowhite
+      reaction. No evidence of invasion.\n\nHistology: CIN (HSIL) II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000009
@@ -144,9 +142,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000010
-    m_Localized: 'Findings:
-
-      Cytology: PAP IIID1
+    m_Localized: 'Cytology: PAP IIID1
 
       Portio: T1, minor change
 
@@ -166,9 +162,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000011
-    m_Localized: "History:\n{3y} PAP I\n{1y1m} PAP IVa, HPV 33 positive\n{0y1m} Colposcopy:
-      major change, biopsy \u2192 CIN II\u2013III\n\nCurrently: occasional post-coital
-      bleeding.\n\nAnamnesis:\nG1P1 (2015 SVD), desire for further child\nContraception:
+    m_Localized: "History:\n{3y} PAP I\n{1y1m} PAP IVap, HPV 33 positive\n{0y1m}
+      Colposcopy: major change, biopsy \u2192 CIN II\u2013III\n\nCurrently: occasional
+      post-coital bleeding.\n\nAnamnesis:\nG1P1 (2015 SVD), desire for further child\nContraception:
       hormonal IUD (Mirena\xAE) removed {0y2m}\nHPV Vaccination: none\nNicotine:
       yes, 5 cigarettes/day\nLast Menstrual Period: {2w2d}\nPre-existing conditions:
       thyroid nodule (euthyroid)\nPrior Operations: none\nAllergies: none\nMedication:
@@ -176,17 +172,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000012
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nCervical
-      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
-      Adequate colposcopy T2, dense acetowhite reaction 9\u20133 o'clock, mosaic
-      pattern and punctation. No evidence of invasion. Tissue-sparing approach (narrow
-      LLETZ) planned due to existing desire for children.\n\nHistology: CIN (HSIL)
-      II"
+    m_Localized: "Cytology: PAP IVap\nPortio: T2, major change\nCervical Canal: unremarkable\n\nClinical
+      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, dense
+      acetowhite reaction 9\u20133 o'clock, mosaic pattern and punctation. No evidence
+      of invasion. Tissue-sparing approach (narrow LLETZ) planned due to existing
+      desire for children.\n\nHistology: CIN (HSIL) II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000013
-    m_Localized: "History:\n{3y} PAP I\n{1y3m} PAP IVa, HPV 52 positive\n{0y1m} Colposcopy:
-      major change, biopsy \u2192 CIN II\n\nCurrently: no complaints.\n\nAnamnesis:\nG1P0
+    m_Localized: "History:\n{3y} PAP I\n{1y3m} PAP IVap, HPV 52 positive\n{0y1m}
+      Colposcopy: major change, biopsy \u2192 CIN II\n\nCurrently: no complaints.\n\nAnamnesis:\nG1P0
       (1x miscarriage {3y}), desire for children\nContraception: none\nHPV Vaccination:
       none\nNicotine: no\nLast Menstrual Period: {2w2d}\nPre-existing conditions:
       none\nPrior Operations: none\nAllergies: Ibuprofen\nMedication: Folic acid
@@ -194,11 +189,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000014
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nCervical
-      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
-      Adequate colposcopy T2, acetowhite reaction 11\u20132 o'clock with mosaic pattern.
-      No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned due
-      to desire for children.\n\nHistology: CIN (HSIL) II"
+    m_Localized: "Cytology: PAP IVap\nPortio: T2, major change\nCervical Canal: unremarkable\n\nClinical
+      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, acetowhite
+      reaction 11\u20132 o'clock with mosaic pattern. No evidence of invasion. Tissue-sparing
+      approach (narrow LLETZ) planned due to desire for children.\n\nHistology: CIN
+      (HSIL) II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000015
@@ -206,25 +201,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000016
-    m_Localized: 'Findings:
+    m_Localized: 'Cytology: PAP IIID2
 
-      Cytology: PAP IIID2
-
-      Portio: T3, atrophic
-      post-menopausal appearance
+      Portio: T3, atrophic post-menopausal
+      appearance
 
       EC: abnormal (dysplastic cells)
 
 
-      Clinical
-      examination:
+      Clinical examination:
 
-      Vulva and vagina atrophic. Limited colposcopy (TZ type
-      3). ECC: dysplastic material. Indication for conisation for definitive histological
-      clarification.
+      Vulva
+      and vagina atrophic. Limited colposcopy (TZ type 3). ECC: dysplastic material.
+      Indication for conisation for definitive histological clarification.
 
 
-      Histology: CIN (HSIL) II'
+      Histology:
+      CIN (HSIL) II'
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000017
@@ -232,11 +225,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000018
-    m_Localized: "Findings:\nCytology: PAP IIID2\nPortio: T3, limited assessment\nCervical
-      Canal: suspicious\n\nClinical examination:\nVulva and vagina atrophic. Limited
-      colposcopy (TZ type 3). After dilation, acetowhite reaction visible in lower
-      EC section, mosaic pattern. ECC: CIN I\u2013II. Indication for conisation due
-      to persistent dysplasia.\n\nHistology: CIN (HSIL) II"
+    m_Localized: "Cytology: PAP IIID2\nPortio: T3, limited assessment\nCervical Canal:
+      suspicious\n\nClinical examination:\nVulva and vagina atrophic. Limited colposcopy
+      (TZ type 3). After dilation, acetowhite reaction visible in lower EC section,
+      mosaic pattern. ECC: CIN I\u2013II. Indication for conisation due to persistent
+      dysplasia.\n\nHistology: CIN (HSIL) II"
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000019
@@ -244,12 +237,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2000000000020
-    m_Localized: "Findings:\nCytology: PAP IVa\nPortio: T2, major change\nCervical
-      Canal: unremarkable\n\nClinical examination:\nVulva and vagina unremarkable.
-      Adequate colposcopy T2, pronounced acetowhite reaction 12\u20133 o'clock with
-      mosaic pattern and leukoplakia. No evidence of invasion. Tissue-sparing approach
-      (narrow LLETZ) planned due to desire for children.\n\nHistology: CIN (HSIL)
-      III"
+    m_Localized: "Cytology: PAP IVap\nPortio: T2, major change\nCervical Canal: unremarkable\n\nClinical
+      examination:\nVulva and vagina unremarkable. Adequate colposcopy T2, pronounced
+      acetowhite reaction 12\u20133 o'clock with mosaic pattern and leukoplakia.
+      No evidence of invasion. Tissue-sparing approach (narrow LLETZ) planned due
+      to desire for children.\n\nHistology: CIN (HSIL) III"
     m_Metadata:
       m_Items: []
   - m_Id: 24228614924828672
