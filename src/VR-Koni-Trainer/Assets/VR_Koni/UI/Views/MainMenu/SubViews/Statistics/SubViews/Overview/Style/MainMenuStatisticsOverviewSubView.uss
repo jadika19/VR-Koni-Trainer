@@ -130,6 +130,15 @@
     justify-content: center;
 }
 
+.column-sort-icon {
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
+    margin-right: var(--space-xs);
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--color-text-primary);
+}
+
 .info-button {
     font-size: var(--nav-icon-size);
     width: var(--nav-icon-size);
