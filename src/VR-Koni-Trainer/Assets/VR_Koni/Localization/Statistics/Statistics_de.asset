@@ -116,15 +116,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 31213585686528
-    m_Localized: Erfolgreiche Operationen
+    m_Localized: Erfolgreiche OPs
     m_Metadata:
       m_Items: []
   - m_Id: 31113064996864
-    m_Localized: Gescheiterte Operationen
+    m_Localized: Gescheiterte OPs
     m_Metadata:
       m_Items: []
   - m_Id: 31024695205888
-    m_Localized: Alle Operationen
+    m_Localized: Alle OPs
     m_Metadata:
       m_Items: []
   - m_Id: 30629453357056
@@ -211,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 16992304169418752
-    m_Localized: Letzte {0} Operationen
+    m_Localized: Letzte {0} OPs
     m_Metadata:
       m_Items: []
   - m_Id: 21124677113638912
