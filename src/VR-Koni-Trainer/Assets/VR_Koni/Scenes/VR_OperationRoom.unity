@@ -24928,9 +24928,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7454945589776635186, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7454945589776635186, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
       propertyPath: debugDrawer
       value: 
       objectReference: {fileID: 309975334}
+    - target: {fileID: 7454945589776635186, guid: 7728ea29d447224419a2347d714b4f5e,
+        type: 3}
+      propertyPath: debugEnabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7585166018204164596, guid: 7728ea29d447224419a2347d714b4f5e,
         type: 3}
       propertyPath: m_Layer
@@ -33949,9 +33959,24 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1046251053}
     m_Modifications:
+    - target: {fileID: 25943173274477737, guid: f1f6a0c18936c74499505aa3eadd153c,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 25943173274477737, guid: f1f6a0c18936c74499505aa3eadd153c,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.23992
+      objectReference: {fileID: 0}
     - target: {fileID: 478932726778846265, guid: f1f6a0c18936c74499505aa3eadd153c,
         type: 3}
       propertyPath: showAABB
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 478932726778846265, guid: f1f6a0c18936c74499505aa3eadd153c,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 478932726778846265, guid: f1f6a0c18936c74499505aa3eadd153c,
@@ -34001,6 +34026,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7715258839945842862, guid: f1f6a0c18936c74499505aa3eadd153c,
         type: 3}
+      propertyPath: slingParams.xScale
+      value: 0.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715258839945842862, guid: f1f6a0c18936c74499505aa3eadd153c,
+        type: 3}
       propertyPath: sdfTextureGenerator
       value: 
       objectReference: {fileID: 309975333}
@@ -34012,7 +34042,7 @@ PrefabInstance:
     - target: {fileID: 7715258839945842862, guid: f1f6a0c18936c74499505aa3eadd153c,
         type: 3}
       propertyPath: slingParams.boxHeight
-      value: 0.0075
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 8100027980806243172, guid: f1f6a0c18936c74499505aa3eadd153c,
         type: 3}
@@ -34590,6 +34620,16 @@ PrefabInstance:
       objectReference: {fileID: 1267913122}
     - target: {fileID: 2177921904420058348, guid: 0f536462720ea4a4899450ca773b98b5,
         type: 3}
+      propertyPath: slingParams.radius
+      value: 0.0124
+      objectReference: {fileID: 0}
+    - target: {fileID: 2177921904420058348, guid: 0f536462720ea4a4899450ca773b98b5,
+        type: 3}
+      propertyPath: slingParams.xScale
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 2177921904420058348, guid: 0f536462720ea4a4899450ca773b98b5,
+        type: 3}
       propertyPath: sdfTextureGenerator
       value: 
       objectReference: {fileID: 309975333}
@@ -34606,6 +34646,11 @@ PrefabInstance:
     - target: {fileID: 3373367430277199504, guid: 0f536462720ea4a4899450ca773b98b5,
         type: 3}
       propertyPath: showAABB
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3373367430277199504, guid: 0f536462720ea4a4899450ca773b98b5,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3373367430277199504, guid: 0f536462720ea4a4899450ca773b98b5,
@@ -35204,6 +35249,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1058232901196437957, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
         type: 3}
+      propertyPath: slingParams.xScale
+      value: 0.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 1058232901196437957, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+        type: 3}
       propertyPath: sdfTextureGenerator
       value: 
       objectReference: {fileID: 309975333}
@@ -35215,7 +35265,17 @@ PrefabInstance:
     - target: {fileID: 1058232901196437957, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
         type: 3}
       propertyPath: slingParams.boxHeight
-      value: 0.005
+      value: 0.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 1063647351881637027, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1063647351881637027, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.23243
       objectReference: {fileID: 0}
     - target: {fileID: 2030168405512356220, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
         type: 3}
@@ -35305,6 +35365,11 @@ PrefabInstance:
     - target: {fileID: 7789756329426954624, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
         type: 3}
       propertyPath: showAABB
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7789756329426954624, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7789756329426954624, guid: 8abe43df38cacfb4f9f4e658f5b86f7c,
@@ -35831,7 +35896,7 @@ PrefabInstance:
     - target: {fileID: 1467862802308812917, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.23486
+      value: -0.23395
       objectReference: {fileID: 0}
     - target: {fileID: 1467862802308812917, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
@@ -35866,7 +35931,7 @@ PrefabInstance:
     - target: {fileID: 1874680706700672230, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
       propertyPath: slingParams.xScale
-      value: 0.8
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 1874680706700672230, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
@@ -35881,7 +35946,7 @@ PrefabInstance:
     - target: {fileID: 1874680706700672230, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
       propertyPath: slingParams.boxHeight
-      value: 0.005
+      value: 0.0025
       objectReference: {fileID: 0}
     - target: {fileID: 2322362709156256566, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
@@ -35946,6 +36011,11 @@ PrefabInstance:
     - target: {fileID: 4587504882144125701, guid: 6a4b643ac51ed174886d51f8ab105ee3,
         type: 3}
       propertyPath: showAABB
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587504882144125701, guid: 6a4b643ac51ed174886d51f8ab105ee3,
+        type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4587504882144125701, guid: 6a4b643ac51ed174886d51f8ab105ee3,
@@ -36444,6 +36514,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1047101852054550806, guid: e763fd43d1c568b4aa56befd2e3e155a,
         type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1047101852054550806, guid: e763fd43d1c568b4aa56befd2e3e155a,
+        type: 3}
       propertyPath: debugDrawer
       value: 
       objectReference: {fileID: 309975334}
@@ -36479,6 +36554,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4705022438387994616, guid: e763fd43d1c568b4aa56befd2e3e155a,
         type: 3}
+      propertyPath: slingParams.xScale
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 4705022438387994616, guid: e763fd43d1c568b4aa56befd2e3e155a,
+        type: 3}
       propertyPath: sdfTextureGenerator
       value: 
       objectReference: {fileID: 309975333}
@@ -36490,7 +36570,7 @@ PrefabInstance:
     - target: {fileID: 4705022438387994616, guid: e763fd43d1c568b4aa56befd2e3e155a,
         type: 3}
       propertyPath: slingParams.boxHeight
-      value: 0.0045
+      value: 0.002
       objectReference: {fileID: 0}
     - target: {fileID: 4803395279987796925, guid: e763fd43d1c568b4aa56befd2e3e155a,
         type: 3}
