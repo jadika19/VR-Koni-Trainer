@@ -16,7 +16,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private SDFDebugDrawer debugDrawer;
     
         // Toggle for enabling/disabling this shape's debug visualization
-        [SerializeField] private bool debugEnabled = true;
+        [SerializeField] private bool debugEnabled;
         [SerializeField] private bool showAABB;
     
         // Shape parameters
@@ -35,7 +35,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public void Initialize()
         {
             isInitialized = true;
-            RegisterShape();
+            if (enabled && debugEnabled)
+            {
+                RegisterShape();
+            }
         }
 
         private void Awake()
@@ -60,16 +63,16 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (isInitialized && shape != null)
             {
-                if (debugEnabled && !isRegistered)
+                if (enabled && debugEnabled && !isRegistered)
                 {
                     RegisterShape();
                 }
-                else if (!debugEnabled && isRegistered)
+                else if ((!enabled || !debugEnabled) && isRegistered)
                 {
                     UnregisterShape();
                 }
             }
-            else if (debugEnabled)
+            else if (enabled && debugEnabled)
             {
                 Debug.LogWarning($"[SDFDebugger] '{name}': debug enabled but not ready – " +
                                  $"initialized={isInitialized}, shape={(shape != null ? "ok" : "MISSING")}, " +
@@ -147,7 +150,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
 
             // Register (again). Also handles the first assignment arriving after this
             // debugger was already initialized — the normal order during scene load
-            if (debugEnabled && (wasRegistered || isInitialized))
+            if (enabled && debugEnabled && (wasRegistered || isInitialized))
             {
                 RegisterShape();
             }
@@ -184,7 +187,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnDrawGizmos()
         {
-            if (!showAABB || shape == null)
+            if (!enabled || !showAABB || shape == null)
             {
                 return;
             }
