@@ -109,6 +109,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             UIDocument uiDoc = Object.FindFirstObjectByType<UIDocument>();
             dialogLayer = uiDoc.rootVisualElement;
 
+            FilterTabsBasedOnDevice();
+
             // ── Export / Upload ─────────────────────────────────────────
             exportPresenter.Setup(rootElement, dialogLayer);
 
@@ -291,6 +293,30 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             NextcloudImportSubView = new NextcloudImportSubView();
             NextcloudImportSubView.SetupVisualElements(importRoot);
+        }
+
+        private void FilterTabsBasedOnDevice()
+        {
+            bool isTablet = (platformService != null && platformService.ThemeClass == "platform-tablet");
+
+            if (isTablet)
+            {
+                TabView tabView = RootElement.Q<TabView>();
+                if (tabView != null)
+                {
+                    Tab failureTab = tabView.Q<Tab>("export");
+                    Tab nextcloudTab = tabView.Q<Tab>("failure");
+                    Tab patientTab = tabView.Q<Tab>("patient");
+                    
+                    if (failureTab != null) 
+                        tabView.Remove(failureTab);
+                    if (nextcloudTab != null)
+                        tabView.Remove(nextcloudTab);
+                    if (patientTab != null)
+                        tabView.Remove(patientTab);
+                    
+                }
+            }
         }
     }
 }
