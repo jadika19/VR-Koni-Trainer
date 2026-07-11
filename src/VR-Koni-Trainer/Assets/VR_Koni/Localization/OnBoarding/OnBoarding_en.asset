@@ -71,9 +71,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
-    m_Localized: "You can release the loop in the air for up to 5 seconds to reposition
-      it. \nDuring this time, you have the opportunity to grab the loop again as
-      you wish before it automatically returns to its original place."
+    m_Localized: "When you let go of the sling, it stays right where it is, as long
+      as you keep your hand close to it. This lets you change your grip or reposition
+      it at your own pace. \nOnly once your hand stays out of reach of the sling
+      for more than 5 seconds does it automatically return to its original place."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165

@@ -23,13 +23,6 @@ namespace VR_Koni.OperationRoom
         private bool isFailureCheckActive = true;
         private bool subscribed;
 
-        private static readonly HashSet<LoseCriteria> tutorialEnforcedCriteria = new()
-        {
-            LoseCriteria.TOOL_TOO_DEEP,
-            LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE,
-            LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE
-        };
-        
         // in millimeters
         private readonly float depthBuffer = 1f;
         
@@ -53,12 +46,9 @@ namespace VR_Koni.OperationRoom
             if (gameManager == null)
                 return;
 
+            // In the tutorial (practice mode) no failure criteria apply at all.
             if (IsTutorialOperationActive())
-            {
-                if (tutorialEnforcedCriteria.Contains(criteria))
-                    gameManager.AddLoseCriteria(criteria);
                 return;
-            }
 
             if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
                 gameManager.AddLoseCriteria(criteria);

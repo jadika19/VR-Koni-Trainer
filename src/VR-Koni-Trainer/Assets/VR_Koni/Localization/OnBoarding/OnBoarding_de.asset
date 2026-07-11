@@ -73,10 +73,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
-    m_Localized: "Du kannst die Schlinge f\xFCr bis zu 5 Sekunden in der Luft loslassen,
-      um sie umzupositionieren. \nIn dieser Zeit hast du die M\xF6glichkeit, die
-      Schlinge nach Belieben neu zu greifen, bevor sie automatisch an ihren urspr\xFCnglichen
-      Platz zur\xFCckkehrt."
+    m_Localized: "Wenn du die Schlinge losl\xE4sst, bleibt sie dort, wo sie ist,
+      solange du deine Hand in der N\xE4he h\xE4ltst. So kannst du in Ruhe umgreifen
+      oder sie neu positionieren. \nErst wenn deine Hand l\xE4nger als 5 Sekunden
+      au\xDFer Reichweite der Schlinge ist, kehrt sie automatisch an ihren urspr\xFCnglichen
+      Platz zur\xFCck."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165
