@@ -18,7 +18,7 @@
     position: absolute;
     display: none;
     align-self: flex-start;
-    padding: var(--space-2xs);
+    padding: var(--space-xs);
     background-color: var(--neutral-900-rgb);
     color: var(--neutral-0-rgb);
     font-size: var(--font-size-m);
