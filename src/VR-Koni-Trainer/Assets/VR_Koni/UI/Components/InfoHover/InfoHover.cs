@@ -8,7 +8,7 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
     [UxmlElement]
     public partial class InfoHover : VisualElement
     {
-        private Label info;
+        private VisualElement info;
         private Label infoBox;
         private int hideToken;
         private const int HIDE_DELAY_MS = 10000;
@@ -68,9 +68,8 @@ namespace VR_Koni.UI.Common.Scripts.Components.InfoHover
             };
             infoBox.AddToClassList("info-box");
 
-            info = new Label
+            info = new VisualElement
             {
-                text = "i",
                 focusable = true,
                 tabIndex = 0,
             };
