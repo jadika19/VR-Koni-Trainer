@@ -598,6 +598,15 @@ Rules:
 - `OnBoardingManager` should not subscribe directly to `GameManager` for result-state
   mapping; keep that in `OnboardingOperationStateController`.
 
+## Controller Guide System
+The dynamic VR Controller Guide system displays context-aware button mappings on a controller image, automatically adapting to the currently connected headset (e.g., Meta Quest vs. Valve Index).
+Architecture rules and separation of concerns:
+- **Layout Data (`ControllerLayoutData` ScriptableObject)**: Owns the physical properties of a controller type. It stores the background image, font size, button anchors (relative coordinates), and leader lines. Layouts are purely visual data and have no logic.
+- **Mapping Data (`ControllerGuideMapping` ScriptableObject)**: Owns the relationship between the Unity Input System (`InputActionReference`) and the localized display name. This allows changing bindings without touching the layout data.
+- **Base Logic (`ControllerGuideBase`)**: Owns controller detection (via `InputSystem.devices`) and mapping retrieval. If `LocalizationSettings` fails or keys are missing, it provides safe hardcoded fallback names.
+- **3D Implementation (`WorldSpaceControllerGuide`)**: Owns the projection of layout data onto a 3D poster using `TextMeshPro`. Calculates relative anchor positions and rotates UI lines dynamically.
+- **Editor Tooling (`ControllerLayoutDataEditor`)**: A custom inspector allows developers to visually click on the controller image to define line coordinates and anchor points, avoiding manual coordinate entry.
+
 ## Coding Conventions
 
 Use the repository's `.editorconfig` and Rider/ReSharper `.DotSettings` files as the
