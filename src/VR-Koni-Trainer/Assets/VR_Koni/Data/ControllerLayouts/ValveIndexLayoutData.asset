@@ -15,88 +15,88 @@ MonoBehaviour:
   controllerType: 2
   cleanTexture: {fileID: 2800000, guid: a522f0609d0d991479a24e841d9dd00f, type: 3}
   leaderLines:
-  - name: Linie 1
+  - name: Line 1
     startPosition: {x: 0.24227092, y: 0.6839506}
     length: 0.115
     rotation: 129
     thickness: 2
-  - name: Linie 2
+  - name: Line 2
     startPosition: {x: 0.2951096, y: 0.60493827}
     length: 0.14
     rotation: 71
     thickness: 2
-  - name: Linie 3
+  - name: Line 3
     startPosition: {x: 0.26700392, y: 0.5693827}
-    length: 0.123
+    length: 0.102
     rotation: 19
     thickness: 2
-  - name: Linie 4
+  - name: Line 4
     startPosition: {x: 0.24564362, y: 0.5614815}
     length: 0.132
-    rotation: 353
+    rotation: 346.8
     thickness: 2
-  - name: Linie 5
+  - name: Line 5
     startPosition: {x: 0.30972454, y: 0.4785185}
     length: 0.1
     rotation: 314
     thickness: 2
-  - name: Linie 6
+  - name: Line 6
     startPosition: {x: 0.21866217, y: 0.3402469}
     length: 0.1
     rotation: 308
     thickness: 2
-  - name: Linie 7
+  - name: Line 7
     startPosition: {x: 0.7338355, y: 0.68176794}
     length: 0.122
     rotation: 51
     thickness: 2
-  - name: Linie 8
+  - name: Line 8
     startPosition: {x: 0.6780083, y: 0.6167883}
     length: 0.137
     rotation: 109
     thickness: 2
-  - name: Linie 9
+  - name: Line 9
     startPosition: {x: 0.6970838, y: 0.5793389}
-    length: 0.111
+    length: 0.09
     rotation: 163
     thickness: 2
-  - name: Linie 10
+  - name: Line 10
     startPosition: {x: 0.7309502, y: 0.5628099}
     length: 0.143
-    rotation: 187
+    rotation: 193.2
     thickness: 2
-  - name: Linie 11
+  - name: Line 11
     startPosition: {x: 0.6594544, y: 0.47355375}
     length: 0.1
     rotation: 227
     thickness: 2
-  - name: Linie 12
+  - name: Line 12
     startPosition: {x: 0.7516463, y: 0.32148755}
     length: 0.1
     rotation: 227
     thickness: 2
   anchors:
   - button: 0
-    normalizedPosition: {x: 0.38852304, y: 0.32148755}
+    normalizedPosition: {x: 0.37742782, y: 0.28498852}
   - button: 1
-    normalizedPosition: {x: 0.2812794, y: 0.17272723}
+    normalizedPosition: {x: 0.28293964, y: 0.15565826}
   - button: 2
     normalizedPosition: {x: 0.08748824, y: 0.87685955}
   - button: 3
-    normalizedPosition: {x: 0.4035748, y: 0.5066116}
+    normalizedPosition: {x: 0.40157485, y: 0.48822176}
   - button: 4
-    normalizedPosition: {x: 0.43311733, y: 0.6476684}
+    normalizedPosition: {x: 0.41207352, y: 0.6360277}
   - button: 5
-    normalizedPosition: {x: 0.35277516, y: 0.8735537}
+    normalizedPosition: {x: 0.34068242, y: 0.90946877}
   - button: 8
-    normalizedPosition: {x: 0.5672625, y: 0.32148755}
+    normalizedPosition: {x: 0.5853019, y: 0.28129327}
   - button: 9
-    normalizedPosition: {x: 0.6782691, y: 0.1628099}
+    normalizedPosition: {x: 0.68083996, y: 0.15011548}
   - button: 10
-    normalizedPosition: {x: 0.90404516, y: 0.8801652}
+    normalizedPosition: {x: 0.86351705, y: 0.8872979}
   - button: 11
-    normalizedPosition: {x: 0.52622277, y: 0.53989637}
+    normalizedPosition: {x: 0.55905515, y: 0.48452654}
   - button: 12
-    normalizedPosition: {x: 0.53682977, y: 0.6393782}
+    normalizedPosition: {x: 0.5401575, y: 0.6378753}
   - button: 13
-    normalizedPosition: {x: 0.625588, y: 0.8801652}
+    normalizedPosition: {x: 0.624147, y: 0.90577364}

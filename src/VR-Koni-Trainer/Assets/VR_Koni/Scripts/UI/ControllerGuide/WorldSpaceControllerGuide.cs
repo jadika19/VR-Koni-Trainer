@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using TMPro;
 
 namespace VR_Koni.UI.ControllerGuide
@@ -122,7 +121,8 @@ namespace VR_Koni.UI.ControllerGuide
                 string actionsText = "";
                 for (int i = 0; i < actions.Count; i++)
                 {
-                    actionsText += $"• <b>{actions[i]}</b>";
+                    // Use <mspace> to force the bullet area to be EXACTLY 1.2em wide, matching the indent perfectly!
+                    actionsText += $"<indent=1.2em><space=-1.2em><mspace=1.2em>•</mspace><b>{actions[i]}</b></indent>";
                     if (i < actions.Count - 1)
                     {
                         actionsText += "\n";
@@ -130,7 +130,7 @@ namespace VR_Koni.UI.ControllerGuide
                 }
 
                 TextMeshProUGUI labelInstance = Instantiate(labelPrefab, labelContainer);
-                labelInstance.text = $"{actionsText}\n<size=80%>({buttonDisplayName})</size>";
+                labelInstance.text = $"{actionsText}\n<indent=1.2em><size=80%>({buttonDisplayName})</size></indent>";
                 labelInstance.fontSize = labelFontSize;
                 
                 RectTransform rectTransform = labelInstance.rectTransform;

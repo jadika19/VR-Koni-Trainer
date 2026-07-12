@@ -15,62 +15,62 @@ MonoBehaviour:
   controllerType: 1
   cleanTexture: {fileID: 2800000, guid: 123fbc4545fb7154e9ec2725141dcfbb, type: 3}
   leaderLines:
-  - name: Linie 1
+  - name: Line 1
     startPosition: {x: 0.31462088, y: 0.78826}
     length: 0.11
     rotation: 163
     thickness: 2
-  - name: Linie 2
+  - name: Line 2
     startPosition: {x: 0.37579617, y: 0.75090915}
     length: 0.065
     rotation: 90
     thickness: 2
-  - name: Linie 3
+  - name: Line 3
     startPosition: {x: 0.27024567, y: 0.6818182}
     length: 0.081
     rotation: 180
     thickness: 2
-  - name: Linie 4
+  - name: Line 4
     startPosition: {x: 0.30846226, y: 0.6454545}
     length: 0.155
     rotation: 216
     thickness: 2
-  - name: Linie 5
+  - name: Line 5
     startPosition: {x: 0.3375796, y: 0.38727272}
     length: 0.117
     rotation: 289
     thickness: 2
-  - name: Linie 6
+  - name: Line 6
     startPosition: {x: 0.6105551, y: 0.7509091}
     length: 0.065
     rotation: 90
     thickness: 2
-  - name: Linie 7
+  - name: Line 7
     startPosition: {x: 0.67060965, y: 0.7945454}
     length: 0.11
     rotation: 17
     thickness: 2
-  - name: Linie 8
+  - name: Line 8
     startPosition: {x: 0.7197453, y: 0.6818182}
     length: 0.073
     rotation: 0
     thickness: 2
-  - name: Linie 9
+  - name: Line 9
     startPosition: {x: 0.68334854, y: 0.65272725}
     length: 0.146
     rotation: 322
     thickness: 2
-  - name: Linie 10
+  - name: Line 10
     startPosition: {x: 0.6578708, y: 0.3909091}
     length: 0.117
     rotation: 253
     thickness: 2
-  - name: Linie 11
+  - name: Line 11
     startPosition: {x: 0.45950863, y: 0.57636374}
     length: 0.05
     rotation: 260
     thickness: 2
-  - name: Linie 12
+  - name: Line 12
     startPosition: {x: 0.5286624, y: 0.57272726}
     length: 0.123
     rotation: 290

@@ -16,7 +16,7 @@ namespace VR_Koni.UI.ControllerGuide
         [Serializable]
         public struct LeaderLine
         {
-            public string name;                 // Name of the line (e.g. "Linie 1")
+            public string name;                 // Name of the line (e.g. "Line 1")
             public Vector2 startPosition;       // Start position of the line on the controller (0 to 1)
             public float length;                // Normalized length (relative to texture width)
             public float rotation;              // Angle in degrees (0 = right, 90 = up, etc.)

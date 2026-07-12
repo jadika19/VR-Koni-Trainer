@@ -1,7 +1,8 @@
 using UnityEditor;
 using UnityEngine;
+using VR_Koni.UI.ControllerGuide;
 
-namespace VR_Koni.UI.ControllerGuide
+namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
 {
     [CustomEditor(typeof(ControllerLayoutData))]
     public class ControllerLayoutDataEditor : UnityEditor.Editor
@@ -29,24 +30,24 @@ namespace VR_Koni.UI.ControllerGuide
             {
                 EditorGUILayout.Space(10);
                 EditorGUILayout.HelpBox(
-                    "Schritt 1: Wähle unten eine Linie (Liste 1) oder einen Tasten-Anker (Liste 2) aus.\n" +
-                    "Schritt 2: Klicke oben in der Bild-Vorschau, um die Startposition (für Linien) bzw. die Textposition (für Tasten-Anker) festzulegen.\n" +
-                    "Schritt 3: Passe unten im Detailbereich die Eigenschaften nach Wunsch an.", 
+                    "Step 1: Select a line (List 1) or a button anchor (List 2) below.\n" +
+                    "Step 2: Click in the image preview above to set the start position (for lines) or text position (for button anchors).\n" +
+                    "Step 3: Adjust the properties in the detail section below as desired.", 
                     MessageType.Info);
 
                 // Slider for editor preview font size
                 int anchorFontSize = EditorPrefs.GetInt("ControllerLayoutEditor_AnchorFontSize", 12);
-                anchorFontSize = EditorGUILayout.IntSlider("Schriftgröße der Anker-Texte", anchorFontSize, 8, 30);
+                anchorFontSize = EditorGUILayout.IntSlider("Anchor Text Font Size", anchorFontSize, 8, 30);
                 EditorPrefs.SetInt("ControllerLayoutEditor_AnchorFontSize", anchorFontSize);
 
                 EditorGUILayout.Space(5);
 
                 // Reserve rect for image preview matching texture aspect ratio
                 float aspect = (float)tex.width / tex.height;
-                Rect rect = UnityEngine.GUILayoutUtility.GetAspectRect(aspect);
+                Rect rect = GUILayoutUtility.GetAspectRect(aspect);
 
                 // Draw the texture
-                UnityEngine.GUI.DrawTexture(rect, tex, UnityEngine.ScaleMode.ScaleToFit);
+                UnityEngine.GUI.DrawTexture(rect, tex, ScaleMode.ScaleToFit);
 
                 float texAspect = (float)tex.width / tex.height;
 
@@ -57,8 +58,8 @@ namespace VR_Koni.UI.ControllerGuide
                     float startX = rect.x + line.startPosition.x * rect.width;
                     float startY = rect.y + (1.0f - line.startPosition.y) * rect.height;
 
-                    float endX = startX;
-                    float endY = startY;
+                    float endX;
+                    float endY;
 
                     if (line.length > 0f)
                     {
@@ -73,11 +74,11 @@ namespace VR_Koni.UI.ControllerGuide
                         
                         // Highlight selected line in green, others in black
                         bool isLineSelected = (selectedLineIndex == i);
-                        UnityEditor.Handles.color = isLineSelected ? Color.green : Color.black;
-                        UnityEditor.Handles.DrawAAPolyLine(thickness, new Vector3(startX, startY, 0f), new Vector3(endX, endY, 0f));
+                        Handles.color = isLineSelected ? Color.green : Color.black;
+                        Handles.DrawAAPolyLine(thickness, new Vector3(startX, startY, 0f), new Vector3(endX, endY, 0f));
                         
                         // Draw line name at start point of line (subtle identifier in editor)
-                        UnityEngine.GUIStyle lineNameStyle = new UnityEngine.GUIStyle();
+                        GUIStyle lineNameStyle = new GUIStyle();
                         lineNameStyle.normal.textColor = isLineSelected ? Color.green : Color.gray;
                         lineNameStyle.fontSize = 9;
                         lineNameStyle.alignment = TextAnchor.MiddleCenter;
@@ -94,7 +95,7 @@ namespace VR_Koni.UI.ControllerGuide
 
                     bool isAnchorSelected = (selectedAnchorIndex == i);
 
-                    UnityEngine.GUIStyle labelStyle = new UnityEngine.GUIStyle();
+                    GUIStyle labelStyle = new GUIStyle();
                     labelStyle.normal.textColor = isAnchorSelected ? Color.green : Color.black;
                     labelStyle.alignment = TextAnchor.MiddleCenter;
                     labelStyle.fontStyle = FontStyle.Bold;
@@ -104,8 +105,8 @@ namespace VR_Koni.UI.ControllerGuide
                 }
 
                 // Handle mouse click on preview image
-                UnityEngine.Event e = UnityEngine.Event.current;
-                if (e.type == UnityEngine.EventType.MouseDown && rect.Contains(e.mousePosition))
+                Event e = Event.current;
+                if (e.type == EventType.MouseDown && rect.Contains(e.mousePosition))
                 {
                     float rx = Mathf.Clamp01((e.mousePosition.x - rect.x) / rect.width);
                     float ry = Mathf.Clamp01(1.0f - ((e.mousePosition.y - rect.y) / rect.height));
@@ -130,7 +131,7 @@ namespace VR_Koni.UI.ControllerGuide
             EditorGUILayout.Space(10);
 
             // ==================== LIST 1: LEADER LINES ====================
-            EditorGUILayout.LabelField("1. Linien Liste (Klicke auf Namen zum Auswählen/Platzieren):", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("1. Leader Lines List (Click on name to select/place):", EditorStyles.boldLabel);
             for (int i = 0; i < leaderLinesProp.arraySize; i++)
             {
                 SerializedProperty lineProp = leaderLinesProp.GetArrayElementAtIndex(i);
@@ -139,26 +140,26 @@ namespace VR_Koni.UI.ControllerGuide
                 EditorGUILayout.BeginHorizontal();
 
                 // Selection button
-                UnityEngine.GUIStyle selectStyle = new UnityEngine.GUIStyle(UnityEngine.GUI.skin.button);
+                GUIStyle selectStyle = new GUIStyle(UnityEngine.GUI.skin.button);
                 if (selectedLineIndex == i)
                 {
                     selectStyle.normal.textColor = Color.green;
                     selectStyle.fontStyle = FontStyle.Bold;
                 }
 
-                string lineLabel = string.IsNullOrEmpty(nameProp.stringValue) ? $"Linie {i + 1}" : nameProp.stringValue;
-                if (UnityEngine.GUILayout.Button(lineLabel, selectStyle, UnityEngine.GUILayout.Width(150)))
+                string lineLabel = string.IsNullOrEmpty(nameProp.stringValue) ? $"Line {i + 1}" : nameProp.stringValue;
+                if (GUILayout.Button(lineLabel, selectStyle, GUILayout.Width(150)))
                 {
                     selectedLineIndex = i;
                     selectedAnchorIndex = -1; // Deselect anchor
                 }
 
                 // Name field
-                EditorGUILayout.PropertyField(nameProp, UnityEngine.GUIContent.none, UnityEngine.GUILayout.Width(150));
+                EditorGUILayout.PropertyField(nameProp, GUIContent.none, GUILayout.Width(150));
 
-                UnityEngine.GUILayout.FlexibleSpace();
+                GUILayout.FlexibleSpace();
 
-                if (UnityEngine.GUILayout.Button("Entfernen", UnityEngine.GUILayout.Width(75)))
+                if (GUILayout.Button("Remove", GUILayout.Width(75)))
                 {
                     leaderLinesProp.DeleteArrayElementAtIndex(i);
                     selectedLineIndex = -1;
@@ -170,14 +171,14 @@ namespace VR_Koni.UI.ControllerGuide
                 EditorGUILayout.EndHorizontal();
             }
 
-            if (UnityEngine.GUILayout.Button("Neue Linie hinzufügen"))
+            if (GUILayout.Button("Add New Line"))
             {
                 leaderLinesProp.arraySize++;
                 selectedLineIndex = leaderLinesProp.arraySize - 1;
                 selectedAnchorIndex = -1;
 
                 SerializedProperty newLine = leaderLinesProp.GetArrayElementAtIndex(selectedLineIndex);
-                newLine.FindPropertyRelative("name").stringValue = $"Linie {leaderLinesProp.arraySize}";
+                newLine.FindPropertyRelative("name").stringValue = $"Line {leaderLinesProp.arraySize}";
                 newLine.FindPropertyRelative("thickness").floatValue = 2f;
                 newLine.FindPropertyRelative("length").floatValue = 0.1f;
                 newLine.FindPropertyRelative("startPosition").vector2Value = new Vector2(0.5f, 0.5f);
@@ -187,7 +188,7 @@ namespace VR_Koni.UI.ControllerGuide
             EditorGUILayout.Space(10);
 
             // ==================== LIST 2: BUTTON ANCHORS ====================
-            EditorGUILayout.LabelField("2. Tasten-Anker Liste (Klicke auf Namen zum Auswählen/Platzieren):", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("2. Button Anchors List (Click on name to select/place):", EditorStyles.boldLabel);
 
             for (int i = 0; i < anchorsProp.arraySize; i++)
             {
@@ -198,7 +199,7 @@ namespace VR_Koni.UI.ControllerGuide
                 EditorGUILayout.BeginHorizontal();
 
                 // Highlight selected button
-                UnityEngine.GUIStyle selectStyle = new UnityEngine.GUIStyle(UnityEngine.GUI.skin.button);
+                GUIStyle selectStyle = new GUIStyle(UnityEngine.GUI.skin.button);
                 if (selectedAnchorIndex == i)
                 {
                     selectStyle.normal.textColor = Color.green;
@@ -206,21 +207,21 @@ namespace VR_Koni.UI.ControllerGuide
                 }
 
                 string btnLabel = buttonProp.enumDisplayNames[buttonProp.enumValueIndex];
-                if (UnityEngine.GUILayout.Button(btnLabel, selectStyle, UnityEngine.GUILayout.Width(180)))
+                if (GUILayout.Button(btnLabel, selectStyle, GUILayout.Width(180)))
                 {
                     selectedAnchorIndex = i;
                     selectedLineIndex = -1; // Deselect line
                 }
 
                 // Dropdown to choose the button type
-                EditorGUILayout.PropertyField(buttonProp, UnityEngine.GUIContent.none, UnityEngine.GUILayout.Width(150));
+                EditorGUILayout.PropertyField(buttonProp, GUIContent.none, GUILayout.Width(150));
 
                 // Position coordinate view
-                EditorGUILayout.PropertyField(posProp, UnityEngine.GUIContent.none, UnityEngine.GUILayout.Width(150));
+                EditorGUILayout.PropertyField(posProp, GUIContent.none, GUILayout.Width(150));
 
-                UnityEngine.GUILayout.FlexibleSpace();
+                GUILayout.FlexibleSpace();
 
-                if (UnityEngine.GUILayout.Button("Entfernen", UnityEngine.GUILayout.Width(75)))
+                if (GUILayout.Button("Remove", GUILayout.Width(75)))
                 {
                     anchorsProp.DeleteArrayElementAtIndex(i);
                     selectedAnchorIndex = -1;
@@ -232,7 +233,7 @@ namespace VR_Koni.UI.ControllerGuide
                 EditorGUILayout.EndHorizontal();
             }
 
-            if (UnityEngine.GUILayout.Button("Neuen Tasten-Anker hinzufügen"))
+            if (GUILayout.Button("Add New Button Anchor"))
             {
                 anchorsProp.arraySize++;
                 selectedAnchorIndex = anchorsProp.arraySize - 1;
@@ -247,7 +248,7 @@ namespace VR_Koni.UI.ControllerGuide
             if (selectedLineIndex >= 0 && selectedLineIndex < leaderLinesProp.arraySize)
             {
                 EditorGUILayout.Space(15);
-                EditorGUILayout.LabelField($"Details für {data.leaderLines[selectedLineIndex].name}:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Details for {data.leaderLines[selectedLineIndex].name}:", EditorStyles.boldLabel);
                 EditorGUILayout.BeginVertical("box");
 
                 SerializedProperty lineProp = leaderLinesProp.GetArrayElementAtIndex(selectedLineIndex);
@@ -257,27 +258,27 @@ namespace VR_Koni.UI.ControllerGuide
                 SerializedProperty rotProp = lineProp.FindPropertyRelative("rotation");
                 SerializedProperty thicknessProp = lineProp.FindPropertyRelative("thickness");
 
-                EditorGUILayout.PropertyField(nameProp, new GUIContent("Name der Linie"));
-                EditorGUILayout.PropertyField(posProp, new GUIContent("Start-Koordinate (X/Y)"));
+                EditorGUILayout.PropertyField(nameProp, new GUIContent("Line Name"));
+                EditorGUILayout.PropertyField(posProp, new GUIContent("Start Coordinate (X/Y)"));
                 
-                lengthProp.floatValue = EditorGUILayout.Slider("Linien-Länge", lengthProp.floatValue, 0f, 0.5f);
-                rotProp.floatValue = EditorGUILayout.Slider("Linien-Winkel (Grad)", rotProp.floatValue, 0f, 360f);
-                thicknessProp.floatValue = EditorGUILayout.Slider("Linien-Breite (px)", thicknessProp.floatValue, 1f, 10f);
+                lengthProp.floatValue = EditorGUILayout.Slider("Line Length", lengthProp.floatValue, 0f, 0.5f);
+                rotProp.floatValue = EditorGUILayout.Slider("Line Angle (Degrees)", rotProp.floatValue, 0f, 360f);
+                thicknessProp.floatValue = EditorGUILayout.Slider("Line Thickness (px)", thicknessProp.floatValue, 1f, 10f);
 
                 EditorGUILayout.EndVertical();
             }
             else if (selectedAnchorIndex >= 0 && selectedAnchorIndex < anchorsProp.arraySize)
             {
                 EditorGUILayout.Space(15);
-                EditorGUILayout.LabelField($"Details für Tasten-Anker {data.anchors[selectedAnchorIndex].button}:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Details for Button Anchor {data.anchors[selectedAnchorIndex].button}:", EditorStyles.boldLabel);
                 EditorGUILayout.BeginVertical("box");
 
                 SerializedProperty anchorProp = anchorsProp.GetArrayElementAtIndex(selectedAnchorIndex);
                 SerializedProperty buttonProp = anchorProp.FindPropertyRelative("button");
                 SerializedProperty posProp = anchorProp.FindPropertyRelative("normalizedPosition");
 
-                EditorGUILayout.PropertyField(buttonProp, new GUIContent("Taste"));
-                EditorGUILayout.PropertyField(posProp, new GUIContent("Text-Koordinate (X/Y)"));
+                EditorGUILayout.PropertyField(buttonProp, new GUIContent("Button"));
+                EditorGUILayout.PropertyField(posProp, new GUIContent("Text Coordinate (X/Y)"));
 
                 EditorGUILayout.EndVertical();
             }

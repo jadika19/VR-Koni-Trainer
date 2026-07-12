@@ -1,10 +1,7 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
-using UnityEngine.XR.OpenXR.Features.Interactions;
 
 namespace VR_Koni.UI.ControllerGuide
 {
@@ -15,7 +12,7 @@ namespace VR_Koni.UI.ControllerGuide
         [SerializeField] protected ControllerType defaultControllerType = ControllerType.MetaQuest;
         [SerializeField, Range(8f, 36f)] protected float labelFontSize = 14f;
 
-        protected ControllerType currentControllerType = ControllerType.None;
+        protected ControllerType CurrentControllerType = ControllerType.None;
 
         protected virtual void Start()
         {
@@ -49,7 +46,7 @@ namespace VR_Koni.UI.ControllerGuide
 
         protected void DetectController()
         {
-            currentControllerType = ControllerType.None;
+            CurrentControllerType = ControllerType.None;
 
             foreach (InputDevice device in InputSystem.devices)
             {
@@ -57,12 +54,12 @@ namespace VR_Koni.UI.ControllerGuide
                 string deviceName = device.name.ToLower();
                 if (deviceName.Contains("valve index"))
                 {
-                    currentControllerType = ControllerType.ValveIndex;
+                    CurrentControllerType = ControllerType.ValveIndex;
                     return;
                 }
                 if (deviceName.Contains("oculus") || deviceName.Contains("quest"))
                 {
-                    currentControllerType = ControllerType.MetaQuest;
+                    CurrentControllerType = ControllerType.MetaQuest;
                     return;
                 }
             }
@@ -74,20 +71,20 @@ namespace VR_Koni.UI.ControllerGuide
             {
                 if (device.name.ToLower().Contains("index"))
                 {
-                    currentControllerType = ControllerType.ValveIndex;
+                    CurrentControllerType = ControllerType.ValveIndex;
                     return;
                 }
                 if (device.name.ToLower().Contains("oculus") || device.name.ToLower().Contains("quest"))
                 {
-                    currentControllerType = ControllerType.MetaQuest;
+                    CurrentControllerType = ControllerType.MetaQuest;
                     return;
                 }
             }
 
             // Use default fallback if no VR controller detected
-            if (currentControllerType == ControllerType.None)
+            if (CurrentControllerType == ControllerType.None)
             {
-                currentControllerType = defaultControllerType;
+                CurrentControllerType = defaultControllerType;
             }
         }
 
@@ -95,7 +92,7 @@ namespace VR_Koni.UI.ControllerGuide
 
         protected ControllerLayoutData GetCurrentLayout()
         {
-            return layouts.Find(l => l.controllerType == currentControllerType);
+            return layouts.Find(l => l.controllerType == CurrentControllerType);
         }
 
         protected List<ControllerButton> GetButtonsForAction(InputAction action)
@@ -111,11 +108,11 @@ namespace VR_Koni.UI.ControllerGuide
                 string deviceName = control.device.name.ToLower();
                 bool isDeviceMatch = false;
 
-                if (currentControllerType == ControllerType.ValveIndex && deviceName.Contains("index"))
+                if (CurrentControllerType == ControllerType.ValveIndex && deviceName.Contains("index"))
                 {
                     isDeviceMatch = true;
                 }
-                else if (currentControllerType == ControllerType.MetaQuest && 
+                else if (CurrentControllerType == ControllerType.MetaQuest && 
                          (deviceName.Contains("oculus") || deviceName.Contains("quest") || deviceName.Contains("touch")))
                 {
                     isDeviceMatch = true;
@@ -140,7 +137,6 @@ namespace VR_Koni.UI.ControllerGuide
                             }
                             if (usageStr.Contains("right"))
                             {
-                                isLeft = false;
                                 usageFound = true;
                                 break;
                             }
@@ -162,13 +158,13 @@ namespace VR_Koni.UI.ControllerGuide
                     else if (path.Contains("primarybutton") || path.Contains("buttonsouth") || path.Contains("buttonwest"))
                     {
                         btn = isLeft ? 
-                            (currentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonA : ControllerButton.LeftButtonX) : 
+                            (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonA : ControllerButton.LeftButtonX) : 
                             ControllerButton.RightButtonA;
                     }
                     else if (path.Contains("secondarybutton") || path.Contains("buttonnorth") || path.Contains("buttoneast"))
                     {
                         btn = isLeft ? 
-                            (currentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonB : ControllerButton.LeftButtonY) : 
+                            (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonB : ControllerButton.LeftButtonY) : 
                             ControllerButton.RightButtonB;
                     }
                     else if (path.Contains("menubutton") || path.Contains("menu")) btn = isLeft ? ControllerButton.LeftMenuButton : ControllerButton.RightMenuButton;
@@ -193,12 +189,12 @@ namespace VR_Koni.UI.ControllerGuide
                 }
                 
                 // Skip bindings that explicitly belong to the other controller type
-                if (currentControllerType == ControllerType.ValveIndex)
+                if (CurrentControllerType == ControllerType.ValveIndex)
                 {
                     if (path.Contains("oculus") || path.Contains("quest") || path.Contains("touch"))
                         continue;
                 }
-                else if (currentControllerType == ControllerType.MetaQuest)
+                else if (CurrentControllerType == ControllerType.MetaQuest)
                 {
                     if (path.Contains("valve") || path.Contains("index") || path.Contains("knuckles"))
                         continue;
@@ -213,13 +209,13 @@ namespace VR_Koni.UI.ControllerGuide
                 else if (path.Contains("primarybutton") || path.Contains("buttonsouth") || path.Contains("buttonwest"))
                 {
                     btn = isLeft ? 
-                        (currentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonA : ControllerButton.LeftButtonX) : 
+                        (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonA : ControllerButton.LeftButtonX) : 
                         ControllerButton.RightButtonA;
                 }
                 else if (path.Contains("secondarybutton") || path.Contains("buttonnorth") || path.Contains("buttoneast"))
                 {
                     btn = isLeft ? 
-                        (currentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonB : ControllerButton.LeftButtonY) : 
+                        (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonB : ControllerButton.LeftButtonY) : 
                         ControllerButton.RightButtonB;
                 }
                 else if (path.Contains("menubutton") || path.Contains("menu")) btn = isLeft ? ControllerButton.LeftMenuButton : ControllerButton.RightMenuButton;
@@ -277,17 +273,17 @@ namespace VR_Koni.UI.ControllerGuide
                     return "Thumbstick";
                 case ControllerButton.LeftMenuButton:
                 case ControllerButton.RightMenuButton:
-                    return "Menü-Taste";
+                    return "Menu Button";
                 case ControllerButton.LeftButtonA:
                 case ControllerButton.RightButtonA:
-                    return "Taste A";
+                    return "Button A";
                 case ControllerButton.LeftButtonB:
                 case ControllerButton.RightButtonB:
-                    return "Taste B";
+                    return "Button B";
                 case ControllerButton.LeftButtonX:
-                    return "Taste X";
+                    return "Button X";
                 case ControllerButton.LeftButtonY:
-                    return "Taste Y";
+                    return "Button Y";
                 default:
                     return button.ToString();
             }
