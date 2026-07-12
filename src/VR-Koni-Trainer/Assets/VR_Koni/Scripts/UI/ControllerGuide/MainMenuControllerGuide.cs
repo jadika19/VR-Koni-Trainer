@@ -158,7 +158,6 @@ namespace VR_Koni.UI.ControllerGuide
             }
 
             // 1. Draw all configured leader lines
-            Debug.Log($"[ControllerGuide] Drawing {layout.leaderLines.Count} leader lines for {layout.name}. Container size: {containerWidth:F1}x{containerHeight:F1}");
             for (int i = 0; i < layout.leaderLines.Count; i++)
             {
                 var line = layout.leaderLines[i];
@@ -180,12 +179,10 @@ namespace VR_Koni.UI.ControllerGuide
                 lineEl.pickingMode = PickingMode.Ignore;
                 labelsOverlay.Add(lineEl);
 
-                Debug.Log($"[ControllerGuide] Drew line {i + 1} ('{line.name}'): Start = ({startX:F1}, {startY:F1}) -> top = {lineEl.style.top.value.value:F1}, Length = {pixelLength:F1}, Rot = {line.rotation:F1}");
             }
 
             // 2. Draw all active labels at their direct anchor positions
             var mappings = GetMappings();
-            Debug.Log($"[ControllerGuide] Found {mappings.Count} mapping entries in mappingData.");
 
             // Group actions by their target physical button to prevent overlaps
             Dictionary<ControllerButton, List<string>> buttonActions = new Dictionary<ControllerButton, List<string>>();
@@ -194,20 +191,17 @@ namespace VR_Koni.UI.ControllerGuide
             {
                 if (mapping.actionReference == null)
                 {
-                    Debug.Log("[ControllerGuide] Mapping has null actionReference. Skipping.");
                     continue;
                 }
 
                 var action = mapping.actionReference.action;
                 var buttons = GetButtonsForAction(action);
-                Debug.Log($"[ControllerGuide] Action '{action?.name}' mapped to {buttons.Count} buttons.");
                 
                 foreach (var buttonType in buttons)
                 {
                     int anchorIndex = layout.anchors.FindIndex(a => a.button == buttonType);
                     if (anchorIndex < 0)
                     {
-                        Debug.Log($"[ControllerGuide] No anchor found for button '{buttonType}' in layout '{layout.name}'. Skipping.");
                         continue;
                     }
 
@@ -251,7 +245,6 @@ namespace VR_Koni.UI.ControllerGuide
                     }
                 }
 
-                Debug.Log($"[ControllerGuide] Drawing label for button '{buttonType}': Actions count = {actions.Count} at pos ({labelX:F1}, {labelY:F1})");
 
                 Label label = new Label();
                 label.text = $"{actionsText}\n({buttonDisplayName})";
