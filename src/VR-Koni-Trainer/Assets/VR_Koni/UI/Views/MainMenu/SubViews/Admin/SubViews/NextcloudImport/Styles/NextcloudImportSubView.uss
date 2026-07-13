@@ -273,24 +273,10 @@
     background-image: url("../../../../../../../Common/Art/icon_retry.svg");
 }
 
-.select-source-button {
+.completed-checkmark {
     background-color: rgba(51, 204, 51, 1);
 }
 
-.select-source-button .button-icon {
-    background-image: url("../../../../../../../Common/Art/icon_download.svg");
-}
-
-.selected-source-button {
-    background-color: rgba(51, 204, 51, 1);
-}
-
-.selected-source-button .button-icon {
+.completed-checkmark .button-icon {
     background-image: url("../../../../../../../Common/Art/icon_check.svg");
-}
-
-.reset-button {
-    font-size: 14px;
-    height: 30px;
-    padding: 5px 10px;
 }

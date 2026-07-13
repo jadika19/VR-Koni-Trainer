@@ -10,11 +10,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         event Action OnRetryClicked;
         event Action<NextcloudReviewPackageEntry> OnDownloadClicked;
         event Action<NextcloudReviewPackageEntry> OnCancelDownloadClicked;
-        event Action<NextcloudReviewPackageEntry> OnSelectSourceClicked;
-        event Action OnResetSourceClicked;
-
-        void SetResetButtonEnabled(bool isEnabled);
-        void SetSelectedSource(string remotePath);
 
         void ShowLoading();
         void ShowError(string errorMessage);

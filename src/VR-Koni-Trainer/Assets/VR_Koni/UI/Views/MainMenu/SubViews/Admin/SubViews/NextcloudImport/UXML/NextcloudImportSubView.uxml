@@ -53,11 +53,6 @@
                             <localize:LocalizedString property="text" table="MainMenu" entry="Admin.Tab.NextcloudImport" />
                         </Bindings>
                     </ui:Label>
-                    <ui:Button name="ResetSourceButton" class="button reset-button">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="MainMenu" entry="Admin.NextcloudImport.ResetToLiveData" />
-                        </Bindings>
-                    </ui:Button>
                 </ui:VisualElement>
 
                 <!-- Loading State -->

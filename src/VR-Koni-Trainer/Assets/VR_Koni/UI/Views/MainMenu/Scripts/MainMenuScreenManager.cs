@@ -106,7 +106,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IPatientSelectionService patientSelectionService,
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver reviewAssetPathResolver,
-            NextcloudImportPresenter nextcloudImportPresenter)
+            NextcloudImportPresenter nextcloudImportPresenter,
+            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -127,7 +128,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 adminSettingsRepo,
                 patientSelectionPresenter,
                 platformService,
-                nextcloudImportPresenter);
+                nextcloudImportPresenter,
+                reviewDataSourceSelectorPresenter);
         }
 
 #region LocalizedStringsEnterVR

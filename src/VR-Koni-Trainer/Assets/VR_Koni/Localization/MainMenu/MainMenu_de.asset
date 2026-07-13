@@ -588,6 +588,14 @@ MonoBehaviour:
     m_Localized: "Unbekanntes Ger\xE4t"
     m_Metadata:
       m_Items: []
+  - m_Id: 24634520278323200
+    m_Localized: Datenquellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24643733536821248
+    m_Localized: Fehler
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

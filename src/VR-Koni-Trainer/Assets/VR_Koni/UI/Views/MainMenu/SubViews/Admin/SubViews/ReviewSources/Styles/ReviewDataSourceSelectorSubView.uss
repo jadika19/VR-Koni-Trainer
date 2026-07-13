@@ -1,0 +1,36 @@
+.admin-subview-container {
+    flex-grow: 1;
+    padding: 10px;
+}
+
+.sources-list {
+    flex-grow: 1;
+}
+
+.unity-button.review-source-item {
+    font-size: 16px;
+    padding: 15px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    -unity-text-align: middle-left;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.review-source-item:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.review-source-item--live {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.unity-button.review-source-item--active {
+    background-color: rgba(51, 153, 255, 1); /* Solid Blue highlight */
+    border-color: rgba(51, 153, 255, 1);
+    color: rgb(0, 0, 0); /* Black text for readability */
+    -unity-font-style: bold;
+}
