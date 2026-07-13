@@ -10,6 +10,7 @@ using UnityEngine.Localization.Tables;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
+using VR_Koni.Core.Services;
 using VR_Koni.Core.UI;
 using VR_Koni.UI.Common.Scripts.Components.Charts;
 using VR_Koni.UI.Common.Scripts.Components.InfoHover;
@@ -42,6 +43,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         // ─── State ────────────────────────────────────────────────────────────────
         private List<Surgery>      displayedList = new(); // bound to listView.itemsSource
         private IPatientRepository patientRepository;
+        private IPlatformService   platformService;
         private bool isSyncing;
 
         // ─── Localization ─────────────────────────────────────────────────────────
@@ -70,6 +72,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             {
                 RefreshView();
             }
+        }
+
+        public void SetPlatformService(IPlatformService service)
+        {
+            platformService = service;
         }
 
         public void SetupVisualElements(VisualElement rootElement)
@@ -312,10 +319,67 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         // Column headers with an info icon
         // ─────────────────────────────────────────────────────────────────────────
 
+        private static Sprite sortUpIcon;
+        private static Sprite sortDownIcon;
+        private static Sprite SortUpIcon   => sortUpIcon   ??= Resources.Load<Sprite>("UI/Icons/sort_up");
+        private static Sprite SortDownIcon => sortDownIcon ??= Resources.Load<Sprite>("UI/Icons/sort_down");
+
+        private VisualElement dateSortIcon;
+
         private void SetupColumnHeadersWithInfo()
         {
             SetupColumnHeaderWithInfo("lletz",          "Overview.LLETZ.Label",          "Details.LLETZScore.Explanation");
             SetupColumnHeaderWithInfo("referenceRange", "Overview.ReferenceRange.Label", "Details.ReferenceRange.Explanation");
+            SetupDateColumnHeader();
+        }
+
+        private void SetupDateColumnHeader()
+        {
+            Column col = listView.columns["date"];
+            if (col == null)
+            {
+                Debug.LogWarning("[StatisticsOverview] Column 'date' not found.");
+                return;
+            }
+
+            col.makeHeader = () =>
+            {
+                VisualElement headerContent = new() { name = "dateHeader" };
+                headerContent.AddToClassList("column-header-with-info");
+
+                Label label = new() { name = "dateHeaderLabel" };
+                label.AddToClassList("column-header-label");
+                label.SetBinding("text", new LocalizedString(ProjectConstants.StringTableStatistics, "Overview.Date.Label"));
+
+                dateSortIcon = new VisualElement { name = "dateSortIcon" };
+                dateSortIcon.AddToClassList("column-sort-icon");
+
+                headerContent.Add(dateSortIcon);
+                headerContent.Add(label);
+
+                UpdateDateSortIcon();
+                return headerContent;
+            };
+            col.bindHeader   = _ => { };
+            col.unbindHeader = _ => { };
+        }
+
+        private void UpdateDateSortIcon()
+        {
+            if (dateSortIcon == null) return;
+
+            SortColumnDescriptions sortDescs = listView.sortColumnDescriptions;
+            bool isDatePrimary = sortDescs != null && sortDescs.Count > 0 && sortDescs[0].columnName == "date";
+            bool ascending     = isDatePrimary && sortDescs[0].direction == SortDirection.Ascending;
+
+            Sprite icon = ascending ? SortUpIcon : SortDownIcon;
+            if (icon == null)
+            {
+                Debug.LogWarning("[StatisticsOverview] Sort icon sprite not found under Resources/UI/Icons.");
+                return;
+            }
+
+            dateSortIcon.style.backgroundImage = new StyleBackground(icon);
         }
 
         // Builds a custom column header (localized title + InfoHover icon) via Unity's
@@ -348,9 +412,10 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
                 info.Table = ProjectConstants.StringTableStatistics;
                 info.TableEntry = explanationEntry;
                 info.HierarchyDepth = 10;
+                info.SetPlatformService(platformService);
 
-                headerContent.Add(label);
                 headerContent.Add(info);
+                headerContent.Add(label);
                 return headerContent;
             };
             col.bindHeader   = _ => { };
@@ -382,7 +447,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
         
         private void ApplyStatsTitles(StringTable table)
         {
-            SetColumnTitle("date",           table, "Overview.Date.Label");
             SetColumnTitle("time",           table, "Overview.Time.Label");
             SetColumnTitle("depth",          table, "Overview.MaxDepth.Label");
             SetColumnTitle("patient",        table, "Overview.Name.Label");
@@ -487,7 +551,11 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Overview.Script
             }
         }
 
-        private void OnColumnSortingChanged()                       => RefreshView();
+        private void OnColumnSortingChanged()
+        {
+            RefreshView();
+            UpdateDateSortIcon();
+        }
 
         private void OnLocaleChanged(Locale _)
         {

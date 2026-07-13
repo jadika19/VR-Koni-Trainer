@@ -1,6 +1,8 @@
 .info-button {
-    width: 20px;
-    height: 20px;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
+    min-width: var(--nav-icon-size);
+    min-height: var(--nav-icon-size);
     -unity-text-align: middle-center;
     border-radius: var(--radius-round);
     border-width: var(--border-width-s);

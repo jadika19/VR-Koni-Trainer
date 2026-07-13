@@ -1,5 +1,5 @@
 .import-root {
-    padding: 7px;
+    padding: var(--space-xs);
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -20,26 +20,26 @@
     width: 50%;
     flex-grow: 1;
     height: 100%;
-    padding-right: 15px;
+    padding-right: var(--space-m);
 }
 
 .import-column {
     width: 50%;
     flex-grow: 1;
     height: 100%;
-    padding-left: 15px;
-    border-left-width: 1px;
+    padding-left: var(--space-m);
+    border-left-width: var(--border-width-s);
     border-left-color: rgba(255, 255, 255, 0.2);
 }
 
 .subheader {
-    font-size: 18px;
+    font-size: var(--font-size-s);
     -unity-font-style: bold;
     color: white;
-    margin-bottom: 15px;
-    border-bottom-width: 1px;
+    margin-bottom: var(--space-m);
+    border-bottom-width: var(--border-width-s);
     border-bottom-color: rgba(255, 255, 255, 0.1);
-    padding-bottom: 5px;
+    padding-bottom: var(--space-2xs);
 }
 
 /* Database Upload Styles */
@@ -49,50 +49,50 @@
 
 .upload-divider {
     min-height: 1px;
-    border-bottom-width: 1px;
+    border-bottom-width: var(--border-width-s);
     border-bottom-color: rgba(255, 255, 255, 0.2);
     margin-top: 0;
-    margin-bottom: 15px;
+    margin-bottom: var(--space-m);
     flex-shrink: 0;
     width: 100%;
 }
 
 .upload-helper-text {
-    font-size: 14px;
+    font-size: var(--font-size-xs);
     color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 15px;
+    margin-bottom: var(--space-m);
     white-space: normal;
 }
 
 .provider-row {
     flex-direction: column;
     align-items: stretch;
-    margin-top: 10px;
-    margin-bottom: 15px;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-m);
 }
 
 .provider-label {
-    font-size: 14px;
+    font-size: var(--font-size-xs);
     color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 5px;
+    margin-bottom: var(--space-2xs);
 }
 
 .provider-dropdown {
     width: 100%;
-    height: 40px;
+    height: var(--space-2xl);
     margin-bottom: 0;
 }
 
 .ProviderFieldsContainer {
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xs);
 }
 
 .url-input-container {
     flex-direction: row;
     align-items: stretch;
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: var(--space-xs);
 }
 
 .nextcloud-url-field {
@@ -101,45 +101,49 @@
 }
 
 .validation-box {
-    width: 30px;
-    margin-left: 10px;
-    background-color: rgba(0, 0, 0, 0.2);
-    border-color: rgba(255, 255, 255, 0.1);
-    border-width: 1px;
-    border-radius: 4px;
+    width: var(--space-2xl);
+    margin-left: var(--space-xs);
+    padding: 0;
     align-items: center;
     justify-content: center;
 }
 
+.validation-button {
+    width: var(--space-2xl);
+    margin-left: var(--space-xs);
+    padding: 0;
+    font-size: var(--font-size-xs);
+}
+
 .validation-icon {
-    font-size: 18px;
+    font-size: var(--font-size-s);
     -unity-font-style: bold;
 }
 
 .validation-icon--valid {
-    color: #51cf66;
+    color: var(--color-success);
 }
 
 .validation-icon--invalid {
-    color: #ff6b6b;
+    color: var(--color-error);
 }
 
 .helper-text {
-    font-size: 13px;
+    font-size: var(--font-size-xs);
     color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 15px;
+    margin-bottom: var(--space-m);
     white-space: normal;
 }
 
 .validation-message {
-    font-size: 12px;
-    color: #ff6b6b;
-    margin-top: 5px;
+    font-size: var(--font-size-xs);
+    color: var(--color-error);
+    margin-top: var(--space-2xs);
     white-space: normal;
 }
 
 #validation-valid-url {
-    color: #51cf66;
+    color: var(--color-success);
 }
 
 .upload-label-button-container {
@@ -147,7 +151,7 @@
     align-items: center;
     justify-content: flex-start;
     margin-top: auto;
-    padding-bottom: 10px;
+    padding-bottom: var(--space-xs);
 }
 
 .row-button {
@@ -155,10 +159,10 @@
 }
 
 .status-label {
-    font-size: 14px;
+    font-size: var(--font-size-xs);
     color: white;
     flex-shrink: 1;
-    margin-right: 10px;
+    margin-right: var(--space-xs);
 }
 
 /* Nextcloud Import States & List */
@@ -170,19 +174,19 @@
 }
 
 .state-label {
-    font-size: 18px;
+    font-size: var(--font-size-s);
     color: white;
-    margin-bottom: 15px;
+    margin-bottom: var(--space-m);
 }
 
 .state-sub-label {
-    font-size: 14px;
-    margin-bottom: 20px;
+    font-size: var(--font-size-xs);
+    margin-bottom: var(--space-l);
     white-space: normal;
 }
 
 .error-text {
-    color: #ff6b6b;
+    color: var(--color-error);
 }
 
 .content-container {
@@ -193,7 +197,7 @@
 .package-list {
     flex-grow: 1;
     background-color: rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+    border-radius: var(--radius-m);
 }
 
 /* Package List Item Styles */
@@ -201,9 +205,9 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px;
+    padding: 0 var(--space-xs);
     height: 100%;
-    border-bottom-width: 1px;
+    border-bottom-width: var(--border-width-s);
     border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -211,28 +215,27 @@
     flex-direction: column;
     flex-grow: 1;
     flex-shrink: 1;
-    margin-right: 15px;
+    margin-right: var(--space-m);
 }
 
 .package-name {
-    font-size: 16px;
+    font-size: var(--font-size-xs);
     -unity-font-style: bold;
     color: white;
     white-space: normal;
 }
 
 .package-details {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: rgba(255, 255, 255, 0.7);
-    margin-top: 4px;
+    margin-top: var(--space-2xs);
     white-space: normal;
 }
 
 .download-button {
-    width: 45px;
-    height: 45px;
-    border-radius: 25px;
-    font-size: 16px;
+    width: var(--size-button-width, 160px);
+    height: var(--size-button-height, 45px);
+    font-size: var(--font-size-m, 16px);
     align-self: center;
     flex-direction: row;
     align-items: center;
@@ -243,30 +246,30 @@
 }
 
 .button-icon {
-    width: 20px;
-    height: 20px;
+    width: var(--size-icon-m, 20px);
+    height: var(--size-icon-m, 20px);
     background-image: url("../../../../../../../Common/Art/icon_download.svg");
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: white;
 }
 
 .cancel-button {
-    width: 120px;
+    width: var(--size-button-width-small, 120px);
 }
 
 .cancel-button .button-icon {
     background-image: url("../../../../../../../Common/Art/icon_cancel.svg");
-    margin-right: 8px;
+    margin-right: var(--space-xs);
 }
 
 .button-text {
     color: white;
-    font-size: 16px;
+    font-size: var(--font-size-m, 16px);
     -unity-text-align: middle-center;
 }
 
 .error-button {
-    background-color: rgba(204, 51, 51, 1);
+    background-color: var(--color-error);
 }
 
 .error-button .button-icon {
@@ -274,9 +277,11 @@
 }
 
 .completed-checkmark {
-    background-color: rgba(51, 204, 51, 1);
+    background-color: var(--color-success);
 }
 
-.completed-checkmark .button-icon {
-    background-image: url("../../../../../../../Common/Art/icon_check.svg");
+.reset-button {
+    font-size: var(--font-size-s);
+    height: var(--size-button-height-small, 30px);
+    padding: var(--space-2xs) var(--space-xs);
 }

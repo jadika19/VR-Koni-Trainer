@@ -123,8 +123,14 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
         private async void HandleDownloadClicked(NextcloudReviewPackageEntry package)
         {
+            if (downloadCts.ContainsKey(package.RemotePath))
+                return;
+
             CancellationTokenSource cts = new();
             downloadCts[package.RemotePath] = cts;
+
+            // Immediately set progress to 0 so the UI switches to the 'cancel' state
+            View.SetDownloadProgress(package, 0f);
 
             try
             {

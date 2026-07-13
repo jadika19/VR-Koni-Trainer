@@ -27,36 +27,40 @@
 
         <ui:VisualElement name="PathCards" class="home-path-cards">
 
-            <ui:VisualElement name="BeginnerCard" class="col col-6 home-path-card">
+            <ui:VisualElement name="BeginnerCard" class="home-path-card">
                 <ui:VisualElement name="BeginnerCardHeader" class="home-path-card__header">
                     <ui:VisualElement name="BeginnerCardIcon" class="home-path-card__icon home-path-card__icon--beginner"/>
-                    <ui:Label parse-escape-sequences="true" class="home-path-card__title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="Home" entry="Beginner.Title"/>
-                        </Bindings>
-                    </ui:Label>
+                    <ui:VisualElement class="home-path-card__text">
+                        <ui:Label parse-escape-sequences="true" class="home-path-card__title">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Home" entry="Beginner.Title"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label parse-escape-sequences="true" class="word-wrap">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Home" entry="Beginner.Text"/>
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label parse-escape-sequences="true" class="word-wrap">
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="Home" entry="Beginner.Text"/>
-                    </Bindings>
-                </ui:Label>
             </ui:VisualElement>
 
-            <ui:VisualElement name="ExpertCard" class="col col-6 home-path-card">
+            <ui:VisualElement name="ExpertCard" class="home-path-card">
                 <ui:VisualElement name="ExpertCardHeader" class="home-path-card__header">
                     <ui:VisualElement name="ExpertCardIcon" class="home-path-card__icon home-path-card__icon--expert"/>
-                    <ui:Label parse-escape-sequences="true" class="home-path-card__title">
-                        <Bindings>
-                            <localize:LocalizedString property="text" table="Home" entry="Expert.Title"/>
-                        </Bindings>
-                    </ui:Label>
+                    <ui:VisualElement class="home-path-card__text">
+                        <ui:Label parse-escape-sequences="true" class="home-path-card__title">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Home" entry="Expert.Title"/>
+                            </Bindings>
+                        </ui:Label>
+                        <ui:Label parse-escape-sequences="true" class="word-wrap">
+                            <Bindings>
+                                <localize:LocalizedString property="text" table="Home" entry="Expert.Text"/>
+                            </Bindings>
+                        </ui:Label>
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label parse-escape-sequences="true" class="word-wrap">
-                    <Bindings>
-                        <localize:LocalizedString property="text" table="Home" entry="Expert.Text"/>
-                    </Bindings>
-                </ui:Label>
             </ui:VisualElement>
 
         </ui:VisualElement>

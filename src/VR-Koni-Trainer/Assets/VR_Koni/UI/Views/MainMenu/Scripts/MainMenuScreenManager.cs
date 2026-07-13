@@ -232,6 +232,7 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             };
 
             homeView.SetupVisualElements(rootElement.Q("MainMenuHomeView"));
+            statisticsView.SetPlatformService(platformService);
             statisticsView.SetupVisualElements(rootElement.Q("MainMenuStatisticsView"));
             statisticsView.SetPatientRepository(patientRepository);
             statisticsView.SetReviewServices(reviewPatientSettings, reviewAssetPathResolver);
@@ -308,6 +309,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchAboutViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, versionSubView);
             switchTutorialsViewButton.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
             
+            homeView.RootElement?.Q("LeftHandedHintBanner")?.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, settingsView);
+            homeView.RootElement?.Q("BeginnerCard")?.RegisterCallback<ClickEvent, IMainMenuView>(SwitchToView, tutorialSubView);
+            homeView.RootElement?.Q("ExpertCard")?.RegisterCallback<ClickEvent>(OnExpertCardClicked);
+
             reviewDataSource.OnCurrentReviewSourceChanged += UpdateReadOnlyBanner;
             startVRButton.clicked += EnterVR;
             patientInfoButton.clicked += ShowPatientInfo;
@@ -331,6 +336,10 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             switchTutorialsViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchAdminViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
             switchAboutViewButton?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+
+            homeView.RootElement?.Q("LeftHandedHintBanner")?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            homeView.RootElement?.Q("BeginnerCard")?.UnregisterCallback<ClickEvent, IMainMenuView>(SwitchToView);
+            homeView.RootElement?.Q("ExpertCard")?.UnregisterCallback<ClickEvent>(OnExpertCardClicked);
 
             if (reviewDataSource != null)
                 reviewDataSource.OnCurrentReviewSourceChanged -= UpdateReadOnlyBanner;
@@ -505,6 +514,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             
             RootElement.Add(dialog.Build());  
         }
+
+        private void OnExpertCardClicked(ClickEvent evt) => EnterVR();
 
         private NavigationContext GetOperationNavigationContext(
             int persistedProgress,
