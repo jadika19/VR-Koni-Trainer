@@ -1,7 +1,9 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using VR_Koni.Core;
+using VR_Koni.Core.Formatting;
 
 namespace VR_Koni.ScriptableObjects
 {
@@ -70,6 +72,14 @@ namespace VR_Koni.ScriptableObjects
             DateTime baseDate = refDate.AddYears(-Age);
             return baseDate.AddDays(dayOffset);
         }
+        private static string FormatPatientText(string text)
+        {
+            CultureInfo culture =
+                LocalizationSettings.SelectedLocale?.Identifier.CultureInfo
+                ?? CultureInfo.CurrentCulture;
+
+            return RelativeDateFormatter.ReplaceRelativeDates(text, culture);
+        }
         
         public override string ToString()
         {
@@ -84,9 +94,33 @@ namespace VR_Koni.ScriptableObjects
         int               IPatientData.Age                => Age;
         bool              IPatientData.ChildWish          => ChildWish;
         int               IPatientData.CancerDiagnosis    => CancerDiagnosis;
-        string            IPatientData.PreexistingCondition => LocalizationSettings.StringDatabase.GetLocalizedString("Patients", string.IsNullOrEmpty(preexistingConditionKey) ? $"{Name}_condition" : preexistingConditionKey);
-        string            IPatientData.Anamnese           => string.IsNullOrEmpty(anamneseKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", anamneseKey);
-        string            IPatientData.Findings           => string.IsNullOrEmpty(findingsKey) ? string.Empty : LocalizationSettings.StringDatabase.GetLocalizedString("Patients", findingsKey);
+        string IPatientData.PreexistingCondition =>
+            FormatPatientText(
+                              LocalizationSettings.StringDatabase.GetLocalizedString(
+                                                                                     "Patients",
+                                                                                     string.IsNullOrEmpty(preexistingConditionKey)
+                                                                                         ? $"{Name}_condition"
+                                                                                         : preexistingConditionKey
+                                                                                    )
+                             );
+        string IPatientData.Anamnese =>
+            string.IsNullOrEmpty(anamneseKey)
+                ? string.Empty
+                : FormatPatientText(
+                                    LocalizationSettings.StringDatabase.GetLocalizedString(
+                                                                                           "Patients",
+                                                                                           anamneseKey
+                                                                                          )
+                                   );
+        string IPatientData.Findings =>
+            string.IsNullOrEmpty(findingsKey)
+                ? string.Empty
+                : FormatPatientText(
+                                    LocalizationSettings.StringDatabase.GetLocalizedString(
+                                                                                           "Patients",
+                                                                                           findingsKey
+                                                                                          )
+                                   );
         Texture2D  IPatientData.CervixUIScreenshot  => CervixUIScreenshot;
         Texture2D  IPatientData.CervixCancerTexture => CervixCancerTexture;
         Vector2Int IPatientData.IdealCuttingDepth   => IdealCuttingDepth;
