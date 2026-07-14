@@ -235,6 +235,10 @@ MonoBehaviour:
     m_Key: Sling.Name.6
     m_Metadata:
       m_Items: []
+  - m_Id: 18000000000000007
+    m_Key: Details.Loop.Label
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

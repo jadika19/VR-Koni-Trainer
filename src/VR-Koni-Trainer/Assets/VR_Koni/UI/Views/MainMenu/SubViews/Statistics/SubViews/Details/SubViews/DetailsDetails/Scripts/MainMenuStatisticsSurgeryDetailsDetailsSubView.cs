@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 using VR_Koni.Core;
 using VR_Koni.Core.Repositories;
@@ -32,6 +33,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
         private Label detailsDetailsReferenceRangeValueLabel;
         private Label detailsDetailContactValueLabel;
         private Label detailsDetailsVolumeValueLabel;
+        private Label detailsDetailsSlingNameValueLabel;
         private VisualElement detailDetailsFailureReasonContainer;
         private Label detailsDetailsFailureReasonDescriptionLabel;
         private VisualElement failureReasonListContainer;
@@ -67,6 +69,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             detailsDetailsReferenceRangeValueLabel = rootElement.Q<Label>("DetailsReferenceRangeValueLabel");
             detailsDetailContactValueLabel = rootElement.Q<Label>("DetailsDetailContactValueLabel");
             detailsDetailsVolumeValueLabel = rootElement.Q<Label>("DetailsDetailsVolumeValueLabel");
+            detailsDetailsSlingNameValueLabel = rootElement.Q<Label>("DetailsDetailsSlingNameValueLabel");
             detailDetailsFailureReasonContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonContainer");
             detailsDetailsFailureReasonDescriptionLabel = rootElement.Q<Label>("DetailsDetailsFailureReasonDescriptionLabel");
             failureReasonListContainer = rootElement.Q<VisualElement>("DetailsDetailsFailureReasonListContainer");
@@ -113,7 +116,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Statistics.SubViews.Details.SubView
             detailsDetailsReferenceRangeValueLabel.text = FormatReferenceRange(surgery);
             detailsDetailContactValueLabel.text = surgery.ContactTimeInSeconds.ToString("F2") + " s";
             detailsDetailsVolumeValueLabel.text = surgery.VolumeInMm.ToString("F2") + " mm³";
-            
+            detailsDetailsSlingNameValueLabel.text = LocalizationSettings.StringDatabase.GetLocalizedString("Statistics", $"Sling.Name.{surgery.SlingId}");
+
             detailDetailsFailureReasonContainer.style.display = failureReason != "" ? DisplayStyle.Flex : DisplayStyle.None;
             detailsDetailsFailureReasonDescriptionLabel.style.color = ChartColors.Orange;
             PopulateFailureReasonList(surgery.GetFailureCriteriaList());

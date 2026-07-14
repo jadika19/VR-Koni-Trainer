@@ -1,5 +1,5 @@
 .screen{
-    justify-content: center;
+    justify-content: center; 
     background-color: var(--platform-bg);
     overflow: hidden;
 }
@@ -238,12 +238,21 @@
     padding-left: var(--space-2xs);
 }
 
-#RegisterView #BottomContainerRegister {
+.login_register__bottomcontainer {
+    flex-grow: 1;
     flex-direction: row;
     justify-content: space-around;
+    align-self: auto;
     align-items: center;
+    margin-top: var(--space-m);
 }
 
-#RegisterView .login_register__bottomcontainer__link {
+.login_register__bottomcontainer__label {
+    height: auto;
+}
+
+.login_register__bottomcontainer__link {
+    height: auto;
+    width: auto;
     color: var(--color-accent);
 }
