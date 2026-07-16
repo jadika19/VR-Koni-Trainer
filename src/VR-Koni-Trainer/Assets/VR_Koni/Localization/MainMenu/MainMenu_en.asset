@@ -580,6 +580,11 @@ MonoBehaviour:
     m_Localized: Select Source
     m_Metadata:
       m_Items: []
+  - m_Id: 25052954647941120
+    m_Localized: 'Practice mode: all fail conditions are disabled in this tutorial
+      operation.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
