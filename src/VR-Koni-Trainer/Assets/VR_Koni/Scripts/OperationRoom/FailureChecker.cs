@@ -47,19 +47,11 @@ namespace VR_Koni.OperationRoom
                 return;
 
             // In the tutorial (practice mode) no failure criteria apply at all.
-            if (IsTutorialOperationActive())
+            if (onBoardingManager != null && onBoardingManager.IsTutorialActive)
                 return;
 
             if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
                 gameManager.AddLoseCriteria(criteria);
-        }
-
-        private bool IsTutorialOperationActive()
-        {
-            if (onBoardingManager == null)
-                onBoardingManager = FindFirstObjectByType<OnBoardingManager>();
-
-            return onBoardingManager != null && onBoardingManager.IsTutorialActive;
         }
 
         public static List<LoseCriteria> ParseLoseCriteria(string input)
@@ -125,10 +117,12 @@ namespace VR_Koni.OperationRoom
         [Inject]
         public void Construct(
             GameManager gameManager,
+            OnBoardingManager onBoardingManager,
             IPatientSelectionService patientService,
             IAdminSettingsRepository adminRepo)
         {
             this.gameManager = gameManager;
+            this.onBoardingManager = onBoardingManager;
             this.patientService = patientService;
             adminSettings = adminRepo.GetForUser(null);
             TrySubscribe();
