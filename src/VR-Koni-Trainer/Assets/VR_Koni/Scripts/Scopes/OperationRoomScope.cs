@@ -5,6 +5,7 @@ using VR_Koni.Core.Services;
 using VR_Koni.CancerScreenshot;
 using VR_Koni.Magnifier;
 using VR_Koni.OnBoarding;
+using VR_Koni.OnBoarding.UI.Views.OnBoardingView.Scripts;
 using VR_Koni.OperationRoom;
 using VR_Koni.OperationRoom.RadialMenu.Actions;
 using VR_Koni.Services;
