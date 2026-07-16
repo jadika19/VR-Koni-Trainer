@@ -15171,6 +15171,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4053579577978487484, guid: 7138dd309bec341489bb9b0217278824, type: 3}
+      propertyPath: m_PhysicsLayerMask.m_Bits
+      value: 16641
+      objectReference: {fileID: 0}
     - target: {fileID: 4277071971586818012, guid: 7138dd309bec341489bb9b0217278824, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -15402,6 +15406,10 @@ PrefabInstance:
     - target: {fileID: 6004446302925546841, guid: 7138dd309bec341489bb9b0217278824, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -23
+      objectReference: {fileID: 0}
+    - target: {fileID: 6436123941575367715, guid: 7138dd309bec341489bb9b0217278824, type: 3}
+      propertyPath: m_PhysicsLayerMask.m_Bits
+      value: 16641
       objectReference: {fileID: 0}
     - target: {fileID: 6681337230390752221, guid: 7138dd309bec341489bb9b0217278824, type: 3}
       propertyPath: m_AnchorMax.y
@@ -22261,6 +22269,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Clipboard
       objectReference: {fileID: 0}
+    - target: {fileID: 3140558481388131202, guid: 92910c10bbfa26a4c9f501631ba64083, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 4787715464960725350, guid: 92910c10bbfa26a4c9f501631ba64083, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -24690,14 +24702,6 @@ PrefabInstance:
       propertyPath: _smokeParticleSystem
       value: 
       objectReference: {fileID: 1743080606}
-    - target: {fileID: 4172080950858539012, guid: 6a4b643ac51ed174886d51f8ab105ee3, type: 3}
-      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1447811050}
-    - target: {fileID: 4172080950858539012, guid: 6a4b643ac51ed174886d51f8ab105ee3, type: 3}
-      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 1447811050}
     - target: {fileID: 2540942286081705557, guid: 6a4b643ac51ed174886d51f8ab105ee3, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0.6
@@ -24714,6 +24718,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0.0125
       objectReference: {fileID: 0}
+    - target: {fileID: 4172080950858539012, guid: 6a4b643ac51ed174886d51f8ab105ee3, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1447811050}
+    - target: {fileID: 4172080950858539012, guid: 6a4b643ac51ed174886d51f8ab105ee3, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1447811050}
     - target: {fileID: 4327843642285590528, guid: 6a4b643ac51ed174886d51f8ab105ee3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

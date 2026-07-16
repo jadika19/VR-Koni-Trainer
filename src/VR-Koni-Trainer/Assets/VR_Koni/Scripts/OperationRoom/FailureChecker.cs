@@ -37,6 +37,7 @@ namespace VR_Koni.OperationRoom
         private LayerMask hitLayers;
         private LayerMask cylinderMask;
         private LayerMask speculumMask;
+        private LayerMask clipboardMask;
         private LayerMask directContactIgnoredLayers;
 
         private void AddLoseCriteriaIfEnabled(LoseCriteria criteria)
@@ -330,10 +331,11 @@ namespace VR_Koni.OperationRoom
             LayerMask koniObjectMask = LayerMask.GetMask("KoniObject");
             cylinderMask = LayerMask.GetMask("Cylinder");
             speculumMask = LayerMask.GetMask("Speculum");
+            clipboardMask= LayerMask.GetMask("Clipboard");
             LayerMask slingMask = LayerMask.GetMask("Sling");
             LayerMask tableMask = LayerMask.GetMask("Table");
             LayerMask uiMask = LayerMask.GetMask("UI");
-            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | uiMask;
+            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | uiMask | clipboardMask;
             directContactIgnoredLayers = tableMask | slingMask | uiMask;
         }
 
