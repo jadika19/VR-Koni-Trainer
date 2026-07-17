@@ -23,11 +23,11 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:ScrollView name="MainPanelContent">
+                <ui:VisualElement name="MainPanelContent">
                     <ui:Instance template="LoginView" name="LoginView" class="subview"/>
                     <ui:Instance template="RegisterView" name="RegisterView" class="subview"/>
                     <ui:Instance template="DsgvoView" name="DsgvoView" class="subview"/>
-                </ui:ScrollView>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

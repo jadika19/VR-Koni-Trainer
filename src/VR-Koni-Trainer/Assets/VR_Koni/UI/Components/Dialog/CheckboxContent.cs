@@ -8,9 +8,9 @@ namespace VR_Koni.UI.Components.Dialog
     /// </summary>
     public class CheckboxContent : VisualElement
     {
-        public static readonly string ussClassName = "checkbox-content";
-        public static readonly string labelClassName = "checkbox-content__label";
-        public static readonly string toggleClassName = "checkbox-content__toggle";
+        public static readonly string USSClassName = "checkbox-content";
+        public static readonly string LabelClassName = "checkbox-content__label";
+        public static readonly string ToggleClassName = "checkbox-content__toggle";
 
         private readonly Toggle toggle;
 
@@ -21,20 +21,18 @@ namespace VR_Koni.UI.Components.Dialog
 
         public CheckboxContent(LocalizedString label, bool defaultValue = false, bool interactable = true)
         {
-            AddToClassList(ussClassName);
+            AddToClassList(USSClassName);
 
             toggle = new Toggle();
-            toggle.AddToClassList(toggleClassName);
+            toggle.AddToClassList(ToggleClassName);
             toggle.value = defaultValue;
             toggle.SetEnabled(interactable);
             Add(toggle);
             
             var labelElement = new Label();
-            labelElement.AddToClassList(labelClassName);
+            labelElement.AddToClassList(LabelClassName);
             if (label != null)
-            {
                 labelElement.text = label.GetLocalizedString();
-            }
             Add(labelElement);
 
             
@@ -46,6 +44,11 @@ namespace VR_Koni.UI.Components.Dialog
         public void SetValue(bool value)
         {
             toggle.value = value;
+        }
+
+        public void RegisterValueChangedCallback(EventCallback<ChangeEvent<bool>> callback)
+        {
+            toggle.RegisterValueChangedCallback(callback);
         }
 
         /// <summary>

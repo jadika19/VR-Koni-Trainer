@@ -1,51 +1,134 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:Template name="Lesson_Chair" src="../SubViews/Lesson_Chair.uxml"/>
-    <ui:Template name="Lesson_Colposcope" src="../SubViews/Lesson_Colposcope.uxml"/>
-    <ui:Template name="Lesson_Colposcope_Zoom" src="../SubViews/Lesson_Colposcope_Zoom.uxml"/>
-    <ui:Template name="Lesson_Menu" src="../SubViews/Lesson_Menu.uxml"/>
-    <ui:Template name="Lesson_Movement" src="../SubViews/Lesson_Movement.uxml"/>
-    <ui:Template name="Lesson_Overview" src="../SubViews/Lesson_Overview.uxml"/>
-    <ui:Template name="Lesson_Reset" src="../SubViews/Lesson_Reset.uxml"/>
-    <ui:Template name="Lesson_Sling_Cut" src="../SubViews/Lesson_Sling_Cut.uxml"/>
-    <ui:Template name="Lesson_Sling_Grab" src="../SubViews/Lesson_Sling_Grab.uxml"/>
-    <ui:Template name="Lesson_Sling_Reach_Around" src="../SubViews/Lesson_Sling_Reach_Around.uxml"/>
-    <ui:Template name="Lesson_Start" src="../SubViews/Lesson_Start.uxml"/>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:localize="UnityEngine.Localization"
+         editor-extension-mode="False">
     <Style src="../Styles/DefaultLayout.uss"/>
-    <ui:VisualElement name="ContainerElement" class="container">
+    <ui:VisualElement name="ContainerElement" class="onboarding-panel">
         <ui:VisualElement name="HeaderElement" class="onboarding-header">
-            <ui:VisualElement name="HeaderSpacer" class="onboarding-header-spacer"/>
-            <ui:VisualElement name="StepperContainer" class="stepper-container"/>
-            <ui:Button name="MuteNarratorButton" class="narrator-button button"/>
-            <ui:VisualElement name="SkipOnBoardingButtonContainer" class="end-onboarding-container">
-                <ui:Button text="X" name="SkipOnBoardingButton" class="end-onboarding-button button"/>
+            <ui:VisualElement name="HeaderTitles" class="onboarding-header__titles">
+                <ui:Label text="Tutorial" name="Eyebrow" class="onboarding-eyebrow">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Eyebrow"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="Title" name="LessonTitle" class="onboarding-title"/>
             </ui:VisualElement>
+            <ui:Button text="Mute" name="MuteNarratorButton" class="button narrator-button" icon-image="../../../../../UI/Common/Art/icon_audio_on.svg">
+                <Bindings>
+                    <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Mute"/>
+                </Bindings>
+            </ui:Button>
         </ui:VisualElement>
-        <ui:VisualElement name="TutorialContainer" class="tutorial-container">
+        <ui:VisualElement name="HeaderDivider" class="onboarding-divider"/>
+        <ui:VisualElement name="TutorialContainer" class="onboarding-content">
             <ui:VisualElement name="SubViewElement" class="lessons-container">
-                <ui:Instance template="Lesson_Start"/>
-                <ui:Instance template="Lesson_Reset"/>
-                <ui:Instance template="Lesson_Menu"/>
-                <ui:Instance template="Lesson_Movement"/>
-                <ui:Instance template="Lesson_Chair"/>
-                <ui:Instance template="Lesson_Colposcope"/>
-                <ui:Instance template="Lesson_Colposcope_Zoom"/>
-                <ui:Instance template="Lesson_Sling_Grab"/>
-                <ui:Instance template="Lesson_Sling_Reach_Around"/>
-                <ui:Instance template="Lesson_Overview"/>
-                <ui:Instance template="Lesson_Sling_Cut"/>
+                <ui:VisualElement name="Lesson_Start" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Start"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Reset" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Reset"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Menu" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Menu"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Movement" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Movement"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Chair" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Chair"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Colposcope" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Colposcope_Zoom" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Colposcope_Zoom"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Sling_Grab" class="lesson">
+                    <ui:Label text="Label" name="Default" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Default"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:Label text="Label" name="Index" enabled="true" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Grab_Index"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Sling_Reach_Around" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Reach_Around"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Overview" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Overview"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+                <ui:VisualElement name="Lesson_Sling_Cut" class="lesson">
+                    <ui:Label text="Label" class="lesson-text">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="OnBoarding" entry="Lesson_Sling_Cut"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="FooterElement" class="footer">
-            <ui:Button text="Back" name="PreviousLesson" class="button title main-content-big-button button-blue">
-                <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
-                </Bindings>
+        <ui:VisualElement name="FooterElement" class="onboarding-footer">
+            <ui:Button name="PreviousLesson" class="button footer-button">
+                <ui:VisualElement name="PreviousArrow" picking-mode="Ignore" class="footer-arrow footer-arrow--left"/>
+                <ui:Label class="footer-button__label">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Back.Label"/>
+                    </Bindings>
+                </ui:Label>
             </ui:Button>
-            <ui:Button text="Continue" name="NextLesson" class="button-blue title main-content-big-button button" accessibility-label="Continue" focusable="true" tabindex="4">
-                <Bindings>
-                    <UnityEngine.Localization.LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
-                </Bindings>
-            </ui:Button>
+            <ui:VisualElement name="StepperContainer" class="stepper-container"/>
+            <ui:VisualElement name="FooterActions" class="footer-actions">
+                <ui:Button text="Skip" name="SkipOnBoardingButton" class="button footer-skip">
+                    <Bindings>
+                        <localize:LocalizedString property="text" table="OnBoarding" entry="Onboarding.Skip"/>
+                    </Bindings>
+                </ui:Button>
+                <ui:Button name="NextLesson" class="button button-blue footer-button" accessibility-label="Continue" tabindex="4">
+                    <ui:Label class="footer-button__label">
+                        <Bindings>
+                            <localize:LocalizedString property="text" table="MainMenu" entry="Navigation.Continue.Label"/>
+                        </Bindings>
+                    </ui:Label>
+                    <ui:VisualElement name="NextArrow" picking-mode="Ignore" class="footer-arrow footer-arrow--right"/>
+                </ui:Button>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

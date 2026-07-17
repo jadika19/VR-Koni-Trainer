@@ -25,7 +25,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
         private List<NextcloudReviewPackageEntry> currentPackages = new();
         private Dictionary<string, float> downloadProgress = new();
-        private Dictionary<string, string> downloadErrors = new();
         
         // Caching localized strings for dynamic elements
         private readonly LocalizedString downloadLabelLocalized = new() { TableReference = ProjectConstants.StringTableMainMenu, TableEntryReference = "Admin.NextcloudImport.Download" };
@@ -136,14 +135,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 actionButton.RemoveFromClassList("cancel-button");
                 actionButton.SetEnabled(true);
                 
-                if (downloadErrors.TryGetValue(package.RemotePath, out string err))
-                {
-                    string errorStr = errorLabelLocalized.GetLocalizedString() ?? "Error";
-                    buttonText.text = "";
-                    actionButton.AddToClassList("error-button");
-                    detailsLabel.text += $" | {errorStr}: {err}";
-                }
-                else if (downloadProgress.TryGetValue(package.RemotePath, out float prog))
+                if (downloadProgress.TryGetValue(package.RemotePath, out float prog))
                 {
                     if (prog >= 1f)
                     {
@@ -196,7 +188,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             currentPackages.AddRange(packages);
             
             downloadProgress.Clear();
-            downloadErrors.Clear();
 
             packageListView.RefreshItems();
             contentContainer.style.display = DisplayStyle.Flex;
@@ -217,30 +208,35 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         public void FailDownload(NextcloudReviewPackageEntry package, string error)
         {
             downloadProgress.Remove(package.RemotePath);
-            downloadErrors[package.RemotePath] = error;
             packageListView.RefreshItems();
         }
 
         public void ResetDownload(NextcloudReviewPackageEntry package)
         {
             downloadProgress.Remove(package.RemotePath);
-            downloadErrors.Remove(package.RemotePath);
             packageListView.RefreshItems();
         }
 
-        public void ShowErrorPopup(string message)
+        public void ShowErrorPopup(string message, NextcloudReviewPackageEntry package = null)
         {
-            // TODO frontend
-            
-            Debug.LogError($"[NextcloudImport] {message}");
-        }
+            string finalMessage = message;
+            if (package != null)
+            {
+                string deviceName = string.IsNullOrEmpty(package.DeviceName)
+                    ? (unknownDeviceLabelLocalized.GetLocalizedString() ?? "Unknown device")
+                    : package.DeviceName;
+                string size = FormatBytes(package.FileSizeBytes);
+                finalMessage = $"Failed to download {deviceName} ({size}):\n{message}";
+            }
 
-        public void SetSelectedSource(string remotePath)
-        {
-        }
+            var dialog = new VR_Koni.UI.Components.Dialog.DialogBuilder()
+                .WithHeader(errorLabelLocalized)
+                .WithRawDescription(finalMessage)
+                .WithPrimaryButton(null)
+                .AsError()
+                .Build();
 
-        public void SetResetButtonEnabled(bool isEnabled)
-        {
+            contentContainer.panel.visualTree.Add(dialog);
         }
 
         private void HideAllStates()

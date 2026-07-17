@@ -163,7 +163,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
             {
                 Debug.LogError($"[NextcloudImportPresenter] Download failed for {package.RemotePath}: {ex}");
                 View.FailDownload(package, ex.Message);
-                View.ShowErrorPopup(ex.Message);
+                View.ShowErrorPopup(ex.Message, package);
             }
             finally
             {

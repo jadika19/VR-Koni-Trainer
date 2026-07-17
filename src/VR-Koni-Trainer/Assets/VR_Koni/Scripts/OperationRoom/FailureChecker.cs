@@ -7,6 +7,7 @@ using VContainer;
 using VR_Koni.Core.Repositories;
 using VR_Koni.Core;
 using VR_Koni.Core.Services;
+using VR_Koni.OnBoarding;
 using VR_Koni.SDF.Raymarching.Scripts;
 using VR_Koni.Domain;
 using AdminOperationSettings = VR_Koni.Domain.AdminOperationSettings;
@@ -16,11 +17,12 @@ namespace VR_Koni.OperationRoom
     public class FailureChecker : MonoBehaviour
     {
         private GameManager gameManager;
+        private OnBoardingManager onBoardingManager;
         private IPatientSelectionService patientService;
         private AdminOperationSettings adminSettings;
         private bool isFailureCheckActive = true;
         private bool subscribed;
-        
+
         // in millimeters
         private readonly float depthBuffer = 1f;
         
@@ -35,6 +37,7 @@ namespace VR_Koni.OperationRoom
         private LayerMask hitLayers;
         private LayerMask cylinderMask;
         private LayerMask speculumMask;
+        private LayerMask clipboardMask;
         private LayerMask directContactIgnoredLayers;
 
         private void AddLoseCriteriaIfEnabled(LoseCriteria criteria)
@@ -44,10 +47,12 @@ namespace VR_Koni.OperationRoom
             if (gameManager == null)
                 return;
 
+            // In the tutorial (practice mode) no failure criteria apply at all.
+            if (onBoardingManager != null && onBoardingManager.IsTutorialActive)
+                return;
+
             if (adminSettings == null || adminSettings.IsLoseCriteriaEnabled(criteria))
-            {
                 gameManager.AddLoseCriteria(criteria);
-            }
         }
 
         public static List<LoseCriteria> ParseLoseCriteria(string input)
@@ -113,10 +118,12 @@ namespace VR_Koni.OperationRoom
         [Inject]
         public void Construct(
             GameManager gameManager,
+            OnBoardingManager onBoardingManager,
             IPatientSelectionService patientService,
             IAdminSettingsRepository adminRepo)
         {
             this.gameManager = gameManager;
+            this.onBoardingManager = onBoardingManager;
             this.patientService = patientService;
             adminSettings = adminRepo.GetForUser(null);
             TrySubscribe();
@@ -159,7 +166,7 @@ namespace VR_Koni.OperationRoom
 
         private void OnTriggerStay(Collider otherCollider)
         {
-            //RegisterToolCollision(otherCollider);
+            RegisterToolCollision(otherCollider);
         }
 
         public void RegisterToolCollision(Collider otherCollider)
@@ -209,7 +216,7 @@ namespace VR_Koni.OperationRoom
         private void FixedUpdate()
         {
             if (!isFailureCheckActive) return;
-            //if (!HasRequiredReferences()) return;
+            if (!HasRequiredReferences()) return;
 
             HandleContactTimer();
             CheckWireCollisions();
@@ -324,11 +331,12 @@ namespace VR_Koni.OperationRoom
             LayerMask koniObjectMask = LayerMask.GetMask("KoniObject");
             cylinderMask = LayerMask.GetMask("Cylinder");
             speculumMask = LayerMask.GetMask("Speculum");
+            clipboardMask= LayerMask.GetMask("Clipboard");
             LayerMask slingMask = LayerMask.GetMask("Sling");
             LayerMask tableMask = LayerMask.GetMask("Table");
-            LayerMask UIMask = LayerMask.GetMask("UI");
-            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | UIMask;
-            directContactIgnoredLayers = tableMask | slingMask | UIMask;
+            LayerMask uiMask = LayerMask.GetMask("UI");
+            hitLayers = koniObjectMask | cylinderMask |speculumMask | tableMask | slingMask | uiMask | clipboardMask;
+            directContactIgnoredLayers = tableMask | slingMask | uiMask;
         }
 
         /// <summary>
@@ -352,14 +360,14 @@ namespace VR_Koni.OperationRoom
                 }
 
                 // Check if the wire point collides with the cylinder layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitCylinder, cylinderMask/*, QueryTriggerInteraction.Collide*/) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit _, cylinderMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
                 {
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_CYLINDER_WHILE_ACTIVE);
                     return;
                 }
                 
                 // Check if the wire point collides with the speculum layer mask while the tool is in active state.
-                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit hitSpeculum, speculumMask/*, QueryTriggerInteraction.Collide*/) && sdfSling.IsRecording)
+                if (Physics.Linecast(rayCastOriginTransform.position, wirePoint.position, out RaycastHit _, speculumMask, QueryTriggerInteraction.Collide) && sdfSling.IsRecording)
                 {
                     AddLoseCriteriaIfEnabled(LoseCriteria.TOOL_CONTACT_WITH_SPECULUM_WHILE_ACTIVE);
                     return;

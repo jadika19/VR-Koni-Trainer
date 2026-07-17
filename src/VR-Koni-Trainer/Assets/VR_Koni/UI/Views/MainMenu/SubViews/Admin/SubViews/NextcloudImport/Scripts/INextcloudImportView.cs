@@ -13,7 +13,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
 
         void ShowLoading();
         void ShowError(string errorMessage);
-        void ShowErrorPopup(string message);
+        void ShowErrorPopup(string message, NextcloudReviewPackageEntry package = null);
         void ShowEmpty();
         void ShowPackages(IReadOnlyList<NextcloudReviewPackageEntry> packages);
         void SetDownloadProgress(NextcloudReviewPackageEntry package, float progress);
