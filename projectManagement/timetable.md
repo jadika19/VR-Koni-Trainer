@@ -10,6 +10,34 @@
 | Feedback Integration, Documentation & Cleanup | 2026-06-24 - 2026-07-15 |
 | Final Session / Project Completion            | 2026-07-22              |
 
+## 2026-07-15 - Milestone: Feedback Integration, Documentation & Cleanup (ends)
+
+- 10:15 Arrival (5m)
+- 10:20 Sprint Review / Milestone Review: Feedback Integration, Documentation & Cleanup (60m)
+    - Review issues in the milestone
+    - Burndown chart
+    - Story Points / weight
+    - Demo on the running system
+    - Follow-up
+- 11:20 Retro: Feedback Integration, Documentation & Cleanup (40m)
+
+- 12:00 Break (10m)
+
+- 12:10 Presentations (50m)
+    - Yannik: Dynamic render system
+    - Sven: Probleme beim Erstellen einer neuen Datenbank
+    - Lukas: SDF shapes generation & Compute shaders
+    - Tobias: Implementierung der Nutzbarkeit mehrerer Schlingen (Teil 1)
+    - Taja: Implementierung der Nutzbarkeit mehrerer Schlingen (Teil 2)
+- 13:00 Evaluation: Wiki usage
+- 13:10 Device- / UX-Test on main branch (20m)
+    - Quest
+    - Tablet / Android
+    - Valve + PC
+    - Windows / PC
+
+---
+
 ## 2026-07-08 - Milestone: Feedback Integration, Documentation & Cleanup starts
 
 - 10:15 Arrival (5m)
