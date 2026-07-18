@@ -21,6 +21,7 @@ using VR_Koni.UI.Accessibility;
 using VR_Koni.UI.Components.Dialog;
 using VR_Koni.UI.Components.PatientInfo;
 using VR_Koni.UI.MainMenu;
+using VR_Koni.UI.MainMenu.ReviewSources;
 using VR_Koni.UI.Views.MainMenu.SubViews.About.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts;
 using VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scripts;
@@ -105,7 +106,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IPatientSelectionService patientSelectionService,
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver reviewAssetPathResolver,
-            NextcloudImportPresenter nextcloudImportPresenter)
+            NextcloudImportPresenter nextcloudImportPresenter,
+            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -126,7 +128,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 adminSettingsRepo,
                 patientSelectionPresenter,
                 platformService,
-                nextcloudImportPresenter);
+                nextcloudImportPresenter,
+                reviewDataSourceSelectorPresenter);
         }
 
 #region LocalizedStringsEnterVR
