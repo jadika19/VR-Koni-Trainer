@@ -38,6 +38,7 @@ namespace VR_Koni.UI.Components.Dialog
         private Action<bool> onClose;
         private VisualElement content;
         private bool isError;
+        private string rawDescription;
 
         public DialogBuilder WithHeader(LocalizedString value)
         {
@@ -59,6 +60,12 @@ namespace VR_Koni.UI.Components.Dialog
         public DialogBuilder WithDescription(LocalizedString value)
         {
             description = value;
+            return this;
+        }
+
+        public DialogBuilder WithRawDescription(string value)
+        {
+            rawDescription = value;
             return this;
         }
 
@@ -110,8 +117,8 @@ namespace VR_Koni.UI.Components.Dialog
         {
             if (header == null)
                 throw new ArgumentException("Dialog header is required.");
-            if (description == null)
-                throw new ArgumentException("Dialog description is required.");
+            if (description == null && string.IsNullOrEmpty(rawDescription))
+                throw new ArgumentException("Dialog description or raw description is required.");
 
             primaryButtonText ??= L("Ok","Common");
 
@@ -119,6 +126,7 @@ namespace VR_Koni.UI.Components.Dialog
             {
                 Header = header,
                 Description = description,
+                RawDescription = rawDescription,
                 PrimaryButtonText = primaryButtonText,
                 SecondaryButtonText = secondaryButtonText,
                 OnClose = onClose,

@@ -584,6 +584,18 @@ MonoBehaviour:
     m_Localized: "Quelle ausw\xE4hlen"
     m_Metadata:
       m_Items: []
+  - m_Id: 24271914644459520
+    m_Localized: "Unbekanntes Ger\xE4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24634520278323200
+    m_Localized: Datenquellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24643733536821248
+    m_Localized: Fehler
+    m_Metadata:
+      m_Items: []
   - m_Id: 25052954647941120
     m_Localized: "\xDCbungsmodus: In dieser Tutorial-OP sind alle Fehlerbedingungen
       deaktiviert."
