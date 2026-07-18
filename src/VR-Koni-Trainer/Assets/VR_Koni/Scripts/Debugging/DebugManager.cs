@@ -48,9 +48,9 @@ namespace VR_Koni.Debugging
         [SerializeField]
         private SDFSling snare;
         [SerializeField]
-        private Vector3 snareOffset = new Vector3(-0.17f, 0.1f, 0f);
+        private Vector3 snareOffset = new Vector3(-0.217f, 0.13f, 0f);
         [SerializeField]
-        private Vector3 snareRotationOffset = new Vector3(0, 0, 180f);
+        private Vector3 snareRotationOffset = new Vector3(0, 180f, 90f);
         private Quaternion[] rotations;
         private Rigidbody snareRigidbody;
         private Vector3 startPoint;
