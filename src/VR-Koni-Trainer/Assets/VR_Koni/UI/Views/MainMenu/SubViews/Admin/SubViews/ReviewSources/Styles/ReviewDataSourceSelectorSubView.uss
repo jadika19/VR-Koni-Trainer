@@ -1,6 +1,6 @@
 .admin-subview-container {
     flex-grow: 1;
-    padding: 10px;
+    padding: var(--space-s);
 }
 
 .sources-list {
@@ -8,29 +8,29 @@
 }
 
 .unity-button.review-source-item {
-    font-size: 16px;
-    padding: 15px;
-    margin-bottom: 5px;
-    border-radius: 5px;
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
+    font-size: var(--font-size-xs);
+    padding: var(--space-m);
+    margin-bottom: var(--space-2xs);
+    border-radius: var(--radius-s);
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
     -unity-text-align: middle-left;
-    border-width: 1px;
-    border-color: rgba(255, 255, 255, 0.2);
+    border-width: var(--border-width-s);
+    border-color: var(--color-button-border);
 }
 
 .review-source-item:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: var(--color-button-bg-hover);
 }
 
 .review-source-item--live {
     font-style: italic;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--color-text-secondary);
 }
 
 .unity-button.review-source-item--active {
-    background-color: rgba(51, 153, 255, 1); /* Solid Blue highlight */
-    border-color: rgba(51, 153, 255, 1);
-    color: rgb(0, 0, 0); /* Black text for readability */
+    background-color: var(--color-button-bg-selected);
+    border-color: var(--color-button-bg-selected);
+    color: var(--color-button-text-selected);
     -unity-font-style: bold;
 }
