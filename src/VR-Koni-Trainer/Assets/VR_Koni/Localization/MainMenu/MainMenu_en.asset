@@ -580,6 +580,18 @@ MonoBehaviour:
     m_Localized: Select Source
     m_Metadata:
       m_Items: []
+  - m_Id: 24271914644459520
+    m_Localized: Unknown device
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24634520278323200
+    m_Localized: Data Sources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24643733536821248
+    m_Localized: Error
+    m_Metadata:
+      m_Items: []
   - m_Id: 25052954647941120
     m_Localized: 'Practice mode: all fail conditions are disabled in this tutorial
       operation.'
