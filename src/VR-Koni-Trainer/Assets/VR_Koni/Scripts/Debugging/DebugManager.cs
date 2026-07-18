@@ -47,6 +47,10 @@ namespace VR_Koni.Debugging
         private Vector3[] path;
         [SerializeField]
         private SDFSling snare;
+        [SerializeField]
+        private Vector3 snareOffset = new Vector3(-0.17f, 0.1f, 0f);
+        [SerializeField]
+        private Vector3 snareRotationOffset = new Vector3(0, 0, 180f);
         private Quaternion[] rotations;
         private Rigidbody snareRigidbody;
         private Vector3 startPoint;
@@ -176,7 +180,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.VERTICAL_DOWN:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -189,7 +192,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.VERTICAL_UP:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -214,7 +216,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.DIAGONAL_TOP_RIGHT_DOWN_LEFT:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 45);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -228,7 +229,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.DIAGONAL_DOWN_RIGHT_TOP_LEFT:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -45);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -242,7 +242,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.DIAGONAL_TOP_LEFT_DOWN_RIGHT:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -45);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -256,7 +255,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.DIAGONAL_DOWN_LEFT_TOP_RIGHT:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 45);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -270,7 +268,6 @@ namespace VR_Koni.Debugging
                     break;
 
                 case TypeOfCut.CURVED:
-                    snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, -90);
                     startrotation = snareRigidbody.transform.rotation;
                     returnPath = new[]
                     {
@@ -395,18 +392,18 @@ namespace VR_Koni.Debugging
 
         private void SetupSnare()
         {
-            snareRigidbody = GameObject.Find("Schlinge_VR").GetComponentInParent<Rigidbody>();
-            GameObject.Find("Schlinge_VR").GetComponentInChildren<XRGrabInteractable>().enabled = false;
+            snareRigidbody = GameObject.Find("Snare_15w15h").GetComponentInParent<Rigidbody>();
+            GameObject.Find("Snare_15w15h").GetComponentInChildren<XRGrabInteractable>().enabled = false;
             
             GameObject snapPositionSnareOp = GameObject.Find("SnapPositionKoni");
-            Vector3 offset = new Vector3(-0.17f, 0.1f, 0f);
-            snareSnapStartPosition = snapPositionSnareOp.transform.position + offset;
+
+            snareSnapStartPosition = snapPositionSnareOp.transform.position + snareOffset;
             
             snareRigidbody.transform.rotation = Quaternion.Euler(-snapPositionSnareOp.transform.rotation.eulerAngles.x, 
-                                                                 -snapPositionSnareOp.transform.rotation.eulerAngles.y, 
+                                                                 -snapPositionSnareOp.transform.rotation.eulerAngles.y,
                                                                  snapPositionSnareOp.transform.rotation.eulerAngles.z);
             snareRigidbody.transform.position = snareSnapStartPosition;
-            snareRigidbody.transform.rotation *= Quaternion.Euler(0, 0, 90);
+            snareRigidbody.transform.rotation *= Quaternion.Euler(snareRotationOffset);
 
             startrotation = snareRigidbody.transform.rotation;
             startPoint = snareSnapStartPosition;
