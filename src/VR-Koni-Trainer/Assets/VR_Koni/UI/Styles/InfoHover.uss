@@ -3,23 +3,22 @@
     height: var(--nav-icon-size);
     min-width: var(--nav-icon-size);
     min-height: var(--nav-icon-size);
-    -unity-text-align: middle-center;
-    border-radius: var(--radius-round);
-    border-width: var(--border-width-s);
-    border-color: var(--neutral-0-rgb);
     align-self: flex-start;
-    font-size: var(--font-size-xs);
+    background-image: url("project://database/Assets/VR_Koni/UI/Views/MainMenu/Art/icon_about.png");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--neutral-0-rgb);
 }
 
+.info-button:hover,
 .info-button:focus {
-    color: var(--neutral-0-rgb);
+    -unity-background-image-tint-color: var(--blue-500-rgb);
 }
 
 .info-box {
     position: absolute;
     display: none;
     align-self: flex-start;
-    padding: var(--space-2xs);
+    padding: var(--space-xs);
     background-color: var(--neutral-900-rgb);
     color: var(--neutral-0-rgb);
     font-size: var(--font-size-m);
