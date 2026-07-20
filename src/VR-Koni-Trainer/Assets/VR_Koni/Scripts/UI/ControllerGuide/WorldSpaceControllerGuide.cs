@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace VR_Koni.UI.ControllerGuide
 {
@@ -22,7 +23,7 @@ namespace VR_Koni.UI.ControllerGuide
                 return;
             }
 
-            var layout = GetCurrentLayout();
+            ControllerLayoutData layout = GetCurrentLayout();
             if (layout == null && layouts != null && layouts.Count > 0)
             {
                 layout = layouts[0]; // Final fallback to first available layout
@@ -30,127 +31,86 @@ namespace VR_Koni.UI.ControllerGuide
 
             if (layout == null)
             {
-                // Deactivate the image if no layout is found/detected
                 backgroundImage.enabled = false;
                 ClearLabels();
                 return;
             }
 
-            // Set background texture
-            backgroundImage.texture = layout.cleanTexture;
-            backgroundImage.enabled = layout.cleanTexture != null;
+            backgroundImage.texture = layout.CleanTexture;
+            backgroundImage.enabled = layout.CleanTexture != null;
 
-            // Clear old labels
             ClearLabels();
 
-            // Spawn new labels
-            // 1. Draw all configured leader lines
-            if (layout.cleanTexture != null)
+            if (layout.CleanTexture != null)
             {
-                foreach (var line in layout.leaderLines)
-                {
-                    float thickness = line.thickness <= 0f ? 2f : line.thickness;
-                    float containerWidth = labelContainer.rect.width;
-                    float pixelLength = line.length * containerWidth;
-
-                    // Create line GameObject with Image component
-                    GameObject lineGo = new GameObject("LeaderLine_" + line.name, typeof(Image));
-                    lineGo.transform.SetParent(labelContainer, false);
-                    Image lineImage = lineGo.GetComponent<Image>();
-                    lineImage.color = Color.black;
-
-                    RectTransform lineRect = lineImage.rectTransform;
-                    lineRect.anchorMin = line.startPosition;
-                    lineRect.anchorMax = line.startPosition;
-                    lineRect.pivot = new Vector2(0f, 0.5f);
-                    lineRect.sizeDelta = new Vector2(pixelLength, thickness);
-                    lineRect.anchoredPosition = Vector2.zero;
-                    lineRect.localEulerAngles = new Vector3(0f, 0f, line.rotation);
-
-                    spawnedLabels.Add(lineGo);
-                }
+                DrawLeaderLines(layout);
             }
 
-            // 2. Draw all active labels at their direct anchor positions
-            Dictionary<ControllerButton, List<string>> buttonActions = new Dictionary<ControllerButton, List<string>>();
+            DrawButtonLabels(layout);
+        }
 
-            foreach (var mapping in GetMappings())
+        private void DrawLeaderLines(ControllerLayoutData layout)
+        {
+            foreach (ControllerLayoutData.LeaderLine line in layout.LeaderLines)
             {
-                if (mapping.actionReference == null)
+                float thickness = line.Thickness <= 0f ? 2f : line.Thickness;
+                float pixelLength = line.Length * labelContainer.rect.width;
+
+                GameObject lineGo = new GameObject("LeaderLine_" + line.Name, typeof(Image));
+                lineGo.transform.SetParent(labelContainer, false);
+                Image lineImage = lineGo.GetComponent<Image>();
+                lineImage.color = Color.black;
+
+                RectTransform lineRect = lineImage.rectTransform;
+                lineRect.anchorMin = line.StartPosition;
+                lineRect.anchorMax = line.StartPosition;
+                lineRect.pivot = new Vector2(0f, 0.5f);
+                lineRect.sizeDelta = new Vector2(pixelLength, thickness);
+                lineRect.anchoredPosition = Vector2.zero;
+                lineRect.localEulerAngles = new Vector3(0f, 0f, line.Rotation);
+
+                spawnedLabels.Add(lineGo);
+            }
+        }
+
+        private void DrawButtonLabels(ControllerLayoutData layout)
+        {
+            foreach (KeyValuePair<ControllerButton, List<string>> buttonActions in CollectActionsByButton(layout))
+            {
+                if (!layout.TryGetAnchor(buttonActions.Key, out ControllerLayoutData.ButtonAnchor anchor))
                 {
                     continue;
                 }
 
-                var action = mapping.actionReference.action;
-                var buttons = GetButtonsForAction(action);
-                foreach (var buttonType in buttons)
-                {
-                    int anchorIndex = layout.anchors.FindIndex(a => a.button == buttonType);
-                    if (anchorIndex < 0)
-                    {
-                        continue;
-                    }
+                string buttonDisplayName = GetButtonDisplayName(buttonActions.Key);
 
-                    string actionName = mapping.label.GetLocalizedString();
-                    if (string.IsNullOrEmpty(actionName)) continue;
-
-                    if (!buttonActions.ContainsKey(buttonType))
-                    {
-                        buttonActions[buttonType] = new List<string>();
-                    }
-
-                    if (!buttonActions[buttonType].Contains(actionName))
-                    {
-                        buttonActions[buttonType].Add(actionName);
-                    }
-                }
-            }
-
-            // Render grouped labels on WorldSpace Canvas
-            foreach (var kvp in buttonActions)
-            {
-                ControllerButton buttonType = kvp.Key;
-                List<string> actions = kvp.Value;
-
-                int anchorIndex = layout.anchors.FindIndex(a => a.button == buttonType);
-                var anchor = layout.anchors[anchorIndex];
-
-                string buttonDisplayName = GetButtonDisplayName(buttonType);
-
-                // Stack all action names vertically as bullet points
-                string actionsText = "";
-                for (int i = 0; i < actions.Count; i++)
-                {
-                    // Use <mspace> to force the bullet area to be EXACTLY 1.2em wide, matching the indent perfectly!
-                    actionsText += $"<indent=1.2em><space=-1.2em><mspace=1.2em>•</mspace><b>{actions[i]}</b></indent>";
-                    if (i < actions.Count - 1)
-                    {
-                        actionsText += "\n";
-                    }
-                }
+                // Use <mspace> to force the bullet area to be exactly 1.2em wide, matching the indent
+                string actionsText = string.Join("\n", buttonActions.Value.Select(action =>
+                    $"<indent=1.2em><space=-1.2em><mspace=1.2em>•</mspace><b>{action}</b></indent>"));
 
                 TextMeshProUGUI labelInstance = Instantiate(labelPrefab, labelContainer);
                 labelInstance.text = $"{actionsText}\n<indent=1.2em><size=80%>({buttonDisplayName})</size></indent>";
                 labelInstance.fontSize = labelFontSize;
-                
+
                 RectTransform rectTransform = labelInstance.rectTransform;
-                rectTransform.anchorMin = anchor.normalizedPosition;
-                rectTransform.anchorMax = anchor.normalizedPosition;
+                rectTransform.anchorMin = anchor.NormalizedPosition;
+                rectTransform.anchorMax = anchor.NormalizedPosition;
                 rectTransform.anchoredPosition = Vector2.zero;
-                
+
                 spawnedLabels.Add(labelInstance.gameObject);
             }
         }
 
         private void ClearLabels()
         {
-            foreach (var label in spawnedLabels)
+            foreach (GameObject label in spawnedLabels)
             {
                 if (label != null)
                 {
                     Destroy(label);
                 }
             }
+
             spawnedLabels.Clear();
         }
     }

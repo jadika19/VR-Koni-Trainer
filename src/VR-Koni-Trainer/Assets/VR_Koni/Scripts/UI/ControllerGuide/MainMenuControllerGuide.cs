@@ -8,7 +8,7 @@ namespace VR_Koni.UI.ControllerGuide
     {
         [SerializeField] private UIDocument uiDocument;
         [SerializeField] private string containerName = "GuideImageContainer";
-        
+
         private VisualElement container;
         private VisualElement labelsOverlay;
         private float lastWidth;
@@ -16,40 +16,51 @@ namespace VR_Koni.UI.ControllerGuide
 
         protected override void Start()
         {
-            if (uiDocument == null)
-                uiDocument = GetComponent<UIDocument>();
-            
-            if (uiDocument != null && uiDocument.rootVisualElement != null)
-            {
-                container = uiDocument.rootVisualElement.Q<VisualElement>(containerName);
-            }
-            
-            if (container != null)
-            {
-                container.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
-                container.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
-            }
-            
+            ResolveContainer();
             base.Start();
         }
 
         protected override void OnEnable()
         {
             base.OnEnable();
-            if (container != null)
-            {
-                container.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
-                container.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
-            }
+            RegisterGeometryCallback();
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
+            container?.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+        }
+
+        private void ResolveContainer()
+        {
             if (container != null)
             {
-                container.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+                return;
             }
+
+            if (uiDocument == null)
+            {
+                uiDocument = GetComponent<UIDocument>();
+            }
+
+            if (uiDocument != null && uiDocument.rootVisualElement != null)
+            {
+                container = uiDocument.rootVisualElement.Q<VisualElement>(containerName);
+            }
+
+            RegisterGeometryCallback();
+        }
+
+        private void RegisterGeometryCallback()
+        {
+            if (container == null)
+            {
+                return;
+            }
+
+            container.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+            container.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
         }
 
         private void OnGeometryChanged(GeometryChangedEvent evt)
@@ -65,46 +76,33 @@ namespace VR_Koni.UI.ControllerGuide
 
         protected override void UpdateGuide()
         {
+            ResolveContainer();
             if (container == null)
             {
-                if (uiDocument == null)
-                    uiDocument = GetComponent<UIDocument>();
-                
-                if (uiDocument != null && uiDocument.rootVisualElement != null)
-                {
-                    container = uiDocument.rootVisualElement.Q<VisualElement>(containerName);
-                    if (container != null)
-                    {
-                        container.UnregisterCallback<GeometryChangedEvent>(OnGeometryChanged);
-                        container.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
-                    }
-                }
+                return;
             }
 
-            if (container == null) return;
+            ControllerLayoutData layout = GetCurrentLayout();
+            if (layout == null)
+            {
+                return;
+            }
 
-            var layout = GetCurrentLayout();
-            if (layout == null) return;
-
-            // Set background texture
-            container.style.backgroundImage = new StyleBackground(layout.cleanTexture);
+            container.style.backgroundImage = new StyleBackground(layout.CleanTexture);
             container.style.backgroundSize = new StyleBackgroundSize(new BackgroundSize(BackgroundSizeType.Contain));
             container.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
             container.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
             container.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
 
-            // Apply responsive width and aspect ratio based on cleanTexture
-            if (layout.cleanTexture != null)
+            // Apply responsive width and aspect ratio based on the clean texture
+            if (layout.CleanTexture != null)
             {
-                float texWidth = layout.cleanTexture.width;
-                float texHeight = layout.cleanTexture.height;
-                float texAspect = texWidth / texHeight;
+                float texAspect = (float)layout.CleanTexture.width / layout.CleanTexture.height;
                 container.style.aspectRatio = texAspect;
                 container.style.width = Length.Percent(100);
                 container.style.height = StyleKeyword.Auto;
             }
 
-            // Ensure overlay exists
             if (labelsOverlay == null)
             {
                 labelsOverlay = new VisualElement();
@@ -123,22 +121,29 @@ namespace VR_Koni.UI.ControllerGuide
 
         private void CreateLabels(ControllerLayoutData layout)
         {
-            if (labelsOverlay == null) return;
+            if (labelsOverlay == null)
+            {
+                return;
+            }
+
             labelsOverlay.Clear();
 
             float containerWidth = container.resolvedStyle.width;
             float containerHeight = container.resolvedStyle.height;
 
-            if (containerWidth <= 0 || containerHeight <= 0 || layout.cleanTexture == null) return;
+            if (containerWidth <= 0 || containerHeight <= 0 || layout.CleanTexture == null)
+            {
+                return;
+            }
 
             // Calculate actual drawn texture rectangle inside the container (contain behavior)
-            float texWidth = layout.cleanTexture.width;
-            float texHeight = layout.cleanTexture.height;
-            float texAspect = texWidth / texHeight;
+            float texAspect = (float)layout.CleanTexture.width / layout.CleanTexture.height;
             float containerAspect = containerWidth / containerHeight;
 
-            float drawnWidth, drawnHeight;
-            float leftOffset, bottomOffset;
+            float drawnWidth;
+            float drawnHeight;
+            float leftOffset;
+            float bottomOffset;
 
             if (containerAspect > texAspect)
             {
@@ -157,17 +162,28 @@ namespace VR_Koni.UI.ControllerGuide
                 bottomOffset = (containerHeight - drawnHeight) / 2f;
             }
 
-            // 1. Draw all configured leader lines
-            for (int i = 0; i < layout.leaderLines.Count; i++)
+            DrawLeaderLines(layout, drawnWidth, drawnHeight, leftOffset, bottomOffset, containerHeight);
+            DrawButtonLabels(layout, drawnWidth, drawnHeight, leftOffset, bottomOffset, containerHeight);
+        }
+
+        private void DrawLeaderLines(
+            ControllerLayoutData layout,
+            float drawnWidth,
+            float drawnHeight,
+            float leftOffset,
+            float bottomOffset,
+            float containerHeight)
+        {
+            for (int i = 0; i < layout.LeaderLines.Count; i++)
             {
-                var line = layout.leaderLines[i];
-                float startX = leftOffset + line.startPosition.x * drawnWidth;
-                float startY = bottomOffset + line.startPosition.y * drawnHeight;
-                float thickness = line.thickness <= 0f ? 2f : line.thickness;
-                float pixelLength = line.length * drawnWidth;
+                ControllerLayoutData.LeaderLine line = layout.LeaderLines[i];
+                float startX = leftOffset + line.StartPosition.x * drawnWidth;
+                float startY = bottomOffset + line.StartPosition.y * drawnHeight;
+                float thickness = line.Thickness <= 0f ? 2f : line.Thickness;
+                float pixelLength = line.Length * drawnWidth;
 
                 VisualElement lineEl = new VisualElement();
-                lineEl.name = string.IsNullOrEmpty(line.name) ? $"LeaderLine_{i + 1}" : $"LeaderLine_{line.name}";
+                lineEl.name = string.IsNullOrEmpty(line.Name) ? $"LeaderLine_{i + 1}" : $"LeaderLine_{line.Name}";
                 lineEl.style.position = Position.Absolute;
                 lineEl.style.left = startX;
                 lineEl.style.top = containerHeight - startY - thickness / 2f; // Convert Y to top-origin
@@ -175,76 +191,32 @@ namespace VR_Koni.UI.ControllerGuide
                 lineEl.style.height = thickness;
                 lineEl.style.backgroundColor = Color.black;
                 lineEl.style.transformOrigin = new StyleTransformOrigin(new TransformOrigin(Length.Percent(0), Length.Percent(50)));
-                lineEl.style.rotate = new StyleRotate(new Rotate(Angle.Degrees(-line.rotation)));
+                lineEl.style.rotate = new StyleRotate(new Rotate(Angle.Degrees(-line.Rotation)));
                 lineEl.pickingMode = PickingMode.Ignore;
                 labelsOverlay.Add(lineEl);
-
             }
+        }
 
-            // 2. Draw all active labels at their direct anchor positions
-            var mappings = GetMappings();
-
-            // Group actions by their target physical button to prevent overlaps
-            Dictionary<ControllerButton, List<string>> buttonActions = new Dictionary<ControllerButton, List<string>>();
-
-            foreach (var mapping in mappings)
+        private void DrawButtonLabels(
+            ControllerLayoutData layout,
+            float drawnWidth,
+            float drawnHeight,
+            float leftOffset,
+            float bottomOffset,
+            float containerHeight)
+        {
+            foreach (KeyValuePair<ControllerButton, List<string>> buttonActions in CollectActionsByButton(layout))
             {
-                if (mapping.actionReference == null)
+                if (!layout.TryGetAnchor(buttonActions.Key, out ControllerLayoutData.ButtonAnchor anchor))
                 {
                     continue;
                 }
 
-                var action = mapping.actionReference.action;
-                var buttons = GetButtonsForAction(action);
-                
-                foreach (var buttonType in buttons)
-                {
-                    int anchorIndex = layout.anchors.FindIndex(a => a.button == buttonType);
-                    if (anchorIndex < 0)
-                    {
-                        continue;
-                    }
+                float labelX = leftOffset + anchor.NormalizedPosition.x * drawnWidth;
+                float labelY = bottomOffset + anchor.NormalizedPosition.y * drawnHeight;
 
-                    string actionName = mapping.label.GetLocalizedString();
-                    if (string.IsNullOrEmpty(actionName)) continue;
-
-                    if (!buttonActions.ContainsKey(buttonType))
-                    {
-                        buttonActions[buttonType] = new List<string>();
-                    }
-                    
-                    if (!buttonActions[buttonType].Contains(actionName))
-                    {
-                        buttonActions[buttonType].Add(actionName);
-                    }
-                }
-            }
-
-            // Render grouped labels
-            foreach (var kvp in buttonActions)
-            {
-                ControllerButton buttonType = kvp.Key;
-                List<string> actions = kvp.Value;
-
-                int anchorIndex = layout.anchors.FindIndex(a => a.button == buttonType);
-                var anchor = layout.anchors[anchorIndex];
-
-                float labelX = leftOffset + anchor.normalizedPosition.x * drawnWidth;
-                float labelY = bottomOffset + anchor.normalizedPosition.y * drawnHeight;
-
-                string buttonDisplayName = GetButtonDisplayName(buttonType);
-
-                // Stack all action names vertically as bullet points
-                string actionsText = "";
-                for (int i = 0; i < actions.Count; i++)
-                {
-                    actionsText += $"• <b>{actions[i]}</b>";
-                    if (i < actions.Count - 1)
-                    {
-                        actionsText += "\n";
-                    }
-                }
-
+                string buttonDisplayName = GetButtonDisplayName(buttonActions.Key);
+                string actionsText = string.Join("\n", buttonActions.Value.ConvertAll(action => $"• <b>{action}</b>"));
 
                 Label label = new Label();
                 label.text = $"{actionsText}\n({buttonDisplayName})";

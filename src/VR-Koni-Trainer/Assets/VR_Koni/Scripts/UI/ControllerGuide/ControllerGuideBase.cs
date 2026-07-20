@@ -1,7 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
+using UnityEngine.XR.OpenXR.Features.Interactions;
 
 namespace VR_Koni.UI.ControllerGuide
 {
@@ -12,7 +15,7 @@ namespace VR_Koni.UI.ControllerGuide
         [SerializeField] protected ControllerType defaultControllerType = ControllerType.MetaQuest;
         [SerializeField, Range(8f, 36f)] protected float labelFontSize = 14f;
 
-        protected ControllerType CurrentControllerType = ControllerType.None;
+        protected ControllerType CurrentControllerType { get; private set; } = ControllerType.None;
 
         protected virtual void Start()
         {
@@ -39,52 +42,28 @@ namespace VR_Koni.UI.ControllerGuide
             }
         }
 
-        protected List<ControllerGuideMapping.ActionMapping> GetMappings()
+        protected IReadOnlyList<ControllerGuideMapping.ActionMapping> GetMappings()
         {
-            return mappingData != null ? mappingData.mappings : new List<ControllerGuideMapping.ActionMapping>();
+            return mappingData != null ? mappingData.Mappings : Array.Empty<ControllerGuideMapping.ActionMapping>();
         }
 
         protected void DetectController()
         {
-            CurrentControllerType = ControllerType.None;
+            CurrentControllerType = defaultControllerType;
 
             foreach (InputDevice device in InputSystem.devices)
             {
-                // Use the same logic as DynamicTexture.cs
-                string deviceName = device.name.ToLower();
-                if (deviceName.Contains("valve index"))
+                switch (device)
                 {
-                    CurrentControllerType = ControllerType.ValveIndex;
-                    return;
+                    case ValveIndexControllerProfile.ValveIndexController:
+                        CurrentControllerType = ControllerType.ValveIndex;
+                        return;
+                    case MetaQuestTouchPlusControllerProfile.QuestTouchPlusController:
+                    case MetaQuestTouchProControllerProfile.QuestProTouchController:
+                    case OculusTouchControllerProfile.OculusTouchController:
+                        CurrentControllerType = ControllerType.MetaQuest;
+                        return;
                 }
-                if (deviceName.Contains("oculus") || deviceName.Contains("quest"))
-                {
-                    CurrentControllerType = ControllerType.MetaQuest;
-                    return;
-                }
-            }
-            
-            // Fallback: check characteristics
-            var devices = new List<UnityEngine.XR.InputDevice>();
-            UnityEngine.XR.InputDevices.GetDevicesWithCharacteristics(UnityEngine.XR.InputDeviceCharacteristics.Controller, devices);
-            foreach (var device in devices)
-            {
-                if (device.name.ToLower().Contains("index"))
-                {
-                    CurrentControllerType = ControllerType.ValveIndex;
-                    return;
-                }
-                if (device.name.ToLower().Contains("oculus") || device.name.ToLower().Contains("quest"))
-                {
-                    CurrentControllerType = ControllerType.MetaQuest;
-                    return;
-                }
-            }
-
-            // Use default fallback if no VR controller detected
-            if (CurrentControllerType == ControllerType.None)
-            {
-                CurrentControllerType = defaultControllerType;
             }
         }
 
@@ -92,141 +71,56 @@ namespace VR_Koni.UI.ControllerGuide
 
         protected ControllerLayoutData GetCurrentLayout()
         {
-            return layouts.Find(l => l.controllerType == CurrentControllerType);
+            return layouts?.Find(layout => layout.ControllerType == CurrentControllerType);
         }
 
         protected List<ControllerButton> GetButtonsForAction(InputAction action)
         {
-            List<ControllerButton> results = new List<ControllerButton>();
-            if (action == null) return results;
+            return ControllerBindingResolver.ResolveButtons(action, CurrentControllerType);
+        }
 
-            // 1. Try to find the button using active controls of connected/enabled devices (runtime)
-            foreach (var control in action.controls)
+        /// <summary>
+        /// Groups the localized action labels of all mappings by the physical button they resolve to,
+        /// limited to buttons that have an anchor on the given layout.
+        /// </summary>
+        protected Dictionary<ControllerButton, List<string>> CollectActionsByButton(ControllerLayoutData layout)
+        {
+            Dictionary<ControllerButton, List<string>> actionsByButton = new Dictionary<ControllerButton, List<string>>();
+
+            foreach (ControllerGuideMapping.ActionMapping mapping in GetMappings())
             {
-                if (control.device == null || !control.device.enabled) continue;
-
-                string deviceName = control.device.name.ToLower();
-                bool isDeviceMatch = false;
-
-                if (CurrentControllerType == ControllerType.ValveIndex && deviceName.Contains("index"))
+                if (mapping.ActionReference == null)
                 {
-                    isDeviceMatch = true;
-                }
-                else if (CurrentControllerType == ControllerType.MetaQuest && 
-                         (deviceName.Contains("oculus") || deviceName.Contains("quest") || deviceName.Contains("touch")))
-                {
-                    isDeviceMatch = true;
+                    continue;
                 }
 
-                if (isDeviceMatch)
+                string actionName = mapping.Label.GetLocalizedString();
+                if (string.IsNullOrEmpty(actionName))
                 {
-                    // Determine hand from device usage or device name
-                    bool isLeft = false;
-                    var device = control.device;
-                    if (device != null)
-                    {
-                        bool usageFound = false;
-                        foreach (var usage in device.usages)
-                        {
-                            string usageStr = usage.ToString().ToLower();
-                            if (usageStr.Contains("left"))
-                            {
-                                isLeft = true;
-                                usageFound = true;
-                                break;
-                            }
-                            if (usageStr.Contains("right"))
-                            {
-                                usageFound = true;
-                                break;
-                            }
-                        }
+                    continue;
+                }
 
-                        if (!usageFound)
-                        {
-                            // Fallback to name/path if usage is not set
-                            isLeft = deviceName.Contains("left") || control.path.ToLower().Contains("left");
-                        }
+                foreach (ControllerButton button in GetButtonsForAction(mapping.ActionReference.action))
+                {
+                    if (!layout.TryGetAnchor(button, out _))
+                    {
+                        continue;
                     }
 
-                    string path = control.path.ToLower();
-                    ControllerButton? btn = null;
-
-                    if (path.Contains("trigger")) btn = isLeft ? ControllerButton.LeftTrigger : ControllerButton.RightTrigger;
-                    else if (path.Contains("grip")) btn = isLeft ? ControllerButton.LeftGrip : ControllerButton.RightGrip;
-                    else if (path.Contains("thumbstick") || path.Contains("primary2daxis")) btn = isLeft ? ControllerButton.LeftThumbstick : ControllerButton.RightThumbstick;
-                    else if (path.Contains("primarybutton") || path.Contains("buttonsouth") || path.Contains("buttonwest"))
+                    if (!actionsByButton.TryGetValue(button, out List<string> actions))
                     {
-                        btn = isLeft ? 
-                            (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonA : ControllerButton.LeftButtonX) : 
-                            ControllerButton.RightButtonA;
+                        actions = new List<string>();
+                        actionsByButton[button] = actions;
                     }
-                    else if (path.Contains("secondarybutton") || path.Contains("buttonnorth") || path.Contains("buttoneast"))
-                    {
-                        btn = isLeft ? 
-                            (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonB : ControllerButton.LeftButtonY) : 
-                            ControllerButton.RightButtonB;
-                    }
-                    else if (path.Contains("menubutton") || path.Contains("menu")) btn = isLeft ? ControllerButton.LeftMenuButton : ControllerButton.RightMenuButton;
 
-                    if (btn.HasValue && !results.Contains(btn.Value))
+                    if (!actions.Contains(actionName))
                     {
-                        results.Add(btn.Value);
+                        actions.Add(actionName);
                     }
                 }
             }
 
-            // If we found controls at runtime, return them
-            if (results.Count > 0) return results;
-
-            // 2. Fallback to scanning bindings (offline/editor/fallback)
-            foreach (var binding in action.bindings)
-            {
-                string path = binding.effectivePath.ToLower();
-                if (string.IsNullOrEmpty(path))
-                {
-                    path = binding.path.ToLower(); // Check raw binding path if effectivePath is not resolved yet
-                }
-                
-                // Skip bindings that explicitly belong to the other controller type
-                if (CurrentControllerType == ControllerType.ValveIndex)
-                {
-                    if (path.Contains("oculus") || path.Contains("quest") || path.Contains("touch"))
-                        continue;
-                }
-                else if (CurrentControllerType == ControllerType.MetaQuest)
-                {
-                    if (path.Contains("valve") || path.Contains("index") || path.Contains("knuckles"))
-                        continue;
-                }
-
-                bool isLeft = path.Contains("left");
-                ControllerButton? btn = null;
-
-                if (path.Contains("trigger")) btn = isLeft ? ControllerButton.LeftTrigger : ControllerButton.RightTrigger;
-                else if (path.Contains("grip")) btn = isLeft ? ControllerButton.LeftGrip : ControllerButton.RightGrip;
-                else if (path.Contains("thumbstick") || path.Contains("primary2daxis")) btn = isLeft ? ControllerButton.LeftThumbstick : ControllerButton.RightThumbstick;
-                else if (path.Contains("primarybutton") || path.Contains("buttonsouth") || path.Contains("buttonwest"))
-                {
-                    btn = isLeft ? 
-                        (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonA : ControllerButton.LeftButtonX) : 
-                        ControllerButton.RightButtonA;
-                }
-                else if (path.Contains("secondarybutton") || path.Contains("buttonnorth") || path.Contains("buttoneast"))
-                {
-                    btn = isLeft ? 
-                        (CurrentControllerType == ControllerType.ValveIndex ? ControllerButton.LeftButtonB : ControllerButton.LeftButtonY) : 
-                        ControllerButton.RightButtonB;
-                }
-                else if (path.Contains("menubutton") || path.Contains("menu")) btn = isLeft ? ControllerButton.LeftMenuButton : ControllerButton.RightMenuButton;
-
-                if (btn.HasValue && !results.Contains(btn.Value))
-                {
-                    results.Add(btn.Value);
-                }
-            }
-
-            return results;
+            return actionsByButton;
         }
 
         protected string GetButtonDisplayName(ControllerButton button)
@@ -236,28 +130,25 @@ namespace VR_Koni.UI.ControllerGuide
             {
                 if (LocalizationSettings.StringDatabase != null)
                 {
-                    // Try OnBoarding first (user preference), then fallback to ControllerBindings
-                    var table = LocalizationSettings.StringDatabase.GetTable("OnBoarding");
-                    var entry = table?.GetEntry(key);
+                    StringTable table = LocalizationSettings.StringDatabase.GetTable("OnBoarding");
+                    StringTableEntry entry = table?.GetEntry(key);
                     if (entry == null)
                     {
                         table = LocalizationSettings.StringDatabase.GetTable("ControllerBindings");
                         entry = table?.GetEntry(key);
                     }
 
-                    if (entry != null)
+                    string localized = entry?.GetLocalizedString();
+                    if (!string.IsNullOrEmpty(localized))
                     {
-                        string localized = entry.GetLocalizedString();
-                        if (!string.IsNullOrEmpty(localized))
-                        {
-                            return localized;
-                        }
+                        return localized;
                     }
                 }
             }
-            catch
+            catch (Exception)
             {
-                // Fallback to hardcoded defaults
+                // The localization system may not be initialized yet (e.g. in Editor or tests);
+                // in that case the hardcoded defaults below are used.
             }
 
             switch (button)
@@ -285,7 +176,7 @@ namespace VR_Koni.UI.ControllerGuide
                 case ControllerButton.LeftButtonY:
                     return "Button Y";
                 default:
-                    return button.ToString();
+                    return key;
             }
         }
     }

@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using VR_Koni.UI.ControllerGuide;
 
-namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
+namespace VR_Koni.UI.ControllerGuide.Editor
 {
     [CustomEditor(typeof(ControllerLayoutData))]
     public class ControllerLayoutDataEditor : UnityEditor.Editor
@@ -52,25 +52,25 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
                 float texAspect = (float)tex.width / tex.height;
 
                 // 1. Draw all leader lines
-                for (int i = 0; i < data.leaderLines.Count; i++)
+                for (int i = 0; i < data.LeaderLines.Count; i++)
                 {
-                    var line = data.leaderLines[i];
-                    float startX = rect.x + line.startPosition.x * rect.width;
-                    float startY = rect.y + (1.0f - line.startPosition.y) * rect.height;
+                    ControllerLayoutData.LeaderLine line = data.LeaderLines[i];
+                    float startX = rect.x + line.StartPosition.x * rect.width;
+                    float startY = rect.y + (1.0f - line.StartPosition.y) * rect.height;
 
                     float endX;
                     float endY;
 
-                    if (line.length > 0f)
+                    if (line.Length > 0f)
                     {
-                        float angleRad = line.rotation * Mathf.Deg2Rad;
-                        float endNormalizedX = line.startPosition.x + Mathf.Cos(angleRad) * line.length;
-                        float endNormalizedY = line.startPosition.y + Mathf.Sin(angleRad) * line.length * texAspect;
+                        float angleRad = line.Rotation * Mathf.Deg2Rad;
+                        float endNormalizedX = line.StartPosition.x + Mathf.Cos(angleRad) * line.Length;
+                        float endNormalizedY = line.StartPosition.y + Mathf.Sin(angleRad) * line.Length * texAspect;
 
                         endX = rect.x + endNormalizedX * rect.width;
                         endY = rect.y + (1.0f - endNormalizedY) * rect.height;
 
-                        float thickness = line.thickness <= 0f ? 2f : line.thickness;
+                        float thickness = line.Thickness <= 0f ? 2f : line.Thickness;
                         
                         // Highlight selected line in green, others in black
                         bool isLineSelected = (selectedLineIndex == i);
@@ -82,16 +82,16 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
                         lineNameStyle.normal.textColor = isLineSelected ? Color.green : Color.gray;
                         lineNameStyle.fontSize = 9;
                         lineNameStyle.alignment = TextAnchor.MiddleCenter;
-                        UnityEngine.GUI.Label(new Rect(startX - 50, startY - 15, 100, 15), line.name, lineNameStyle);
+                        UnityEngine.GUI.Label(new Rect(startX - 50, startY - 15, 100, 15), line.Name, lineNameStyle);
                     }
                 }
 
                 // 2. Draw all mapped labels
-                for (int i = 0; i < data.anchors.Count; i++)
+                for (int i = 0; i < data.Anchors.Count; i++)
                 {
-                    var anchor = data.anchors[i];
-                    float labelX = rect.x + anchor.normalizedPosition.x * rect.width;
-                    float labelY = rect.y + (1.0f - anchor.normalizedPosition.y) * rect.height;
+                    ControllerLayoutData.ButtonAnchor anchor = data.Anchors[i];
+                    float labelX = rect.x + anchor.NormalizedPosition.x * rect.width;
+                    float labelY = rect.y + (1.0f - anchor.NormalizedPosition.y) * rect.height;
 
                     bool isAnchorSelected = (selectedAnchorIndex == i);
 
@@ -101,7 +101,7 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
                     labelStyle.fontStyle = FontStyle.Bold;
                     labelStyle.fontSize = anchorFontSize;
 
-                    UnityEngine.GUI.Label(new Rect(labelX - 100, labelY - 10, 200, 20), anchor.button.ToString(), labelStyle);
+                    UnityEngine.GUI.Label(new Rect(labelX - 100, labelY - 10, 200, 20), anchor.Button.ToString(), labelStyle);
                 }
 
                 // Handle mouse click on preview image
@@ -111,17 +111,17 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
                     float rx = Mathf.Clamp01((e.mousePosition.x - rect.x) / rect.width);
                     float ry = Mathf.Clamp01(1.0f - ((e.mousePosition.y - rect.y) / rect.height));
 
-                    if (selectedLineIndex >= 0 && selectedLineIndex < data.leaderLines.Count)
+                    if (selectedLineIndex >= 0 && selectedLineIndex < data.LeaderLines.Count)
                     {
                         SerializedProperty lineProp = leaderLinesProp.GetArrayElementAtIndex(selectedLineIndex);
-                        lineProp.FindPropertyRelative("startPosition").vector2Value = new Vector2(rx, ry);
+                        lineProp.FindPropertyRelative("StartPosition").vector2Value = new Vector2(rx, ry);
                         serializedObject.ApplyModifiedProperties();
                         e.Use();
                     }
-                    else if (selectedAnchorIndex >= 0 && selectedAnchorIndex < data.anchors.Count)
+                    else if (selectedAnchorIndex >= 0 && selectedAnchorIndex < data.Anchors.Count)
                     {
                         SerializedProperty anchorProp = anchorsProp.GetArrayElementAtIndex(selectedAnchorIndex);
-                        anchorProp.FindPropertyRelative("normalizedPosition").vector2Value = new Vector2(rx, ry);
+                        anchorProp.FindPropertyRelative("NormalizedPosition").vector2Value = new Vector2(rx, ry);
                         serializedObject.ApplyModifiedProperties();
                         e.Use();
                     }
@@ -135,7 +135,7 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
             for (int i = 0; i < leaderLinesProp.arraySize; i++)
             {
                 SerializedProperty lineProp = leaderLinesProp.GetArrayElementAtIndex(i);
-                SerializedProperty nameProp = lineProp.FindPropertyRelative("name");
+                SerializedProperty nameProp = lineProp.FindPropertyRelative("Name");
 
                 EditorGUILayout.BeginHorizontal();
 
@@ -178,10 +178,10 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
                 selectedAnchorIndex = -1;
 
                 SerializedProperty newLine = leaderLinesProp.GetArrayElementAtIndex(selectedLineIndex);
-                newLine.FindPropertyRelative("name").stringValue = $"Line {leaderLinesProp.arraySize}";
-                newLine.FindPropertyRelative("thickness").floatValue = 2f;
-                newLine.FindPropertyRelative("length").floatValue = 0.1f;
-                newLine.FindPropertyRelative("startPosition").vector2Value = new Vector2(0.5f, 0.5f);
+                newLine.FindPropertyRelative("Name").stringValue = $"Line {leaderLinesProp.arraySize}";
+                newLine.FindPropertyRelative("Thickness").floatValue = 2f;
+                newLine.FindPropertyRelative("Length").floatValue = 0.1f;
+                newLine.FindPropertyRelative("StartPosition").vector2Value = new Vector2(0.5f, 0.5f);
                 serializedObject.ApplyModifiedProperties();
             }
 
@@ -193,8 +193,8 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
             for (int i = 0; i < anchorsProp.arraySize; i++)
             {
                 SerializedProperty anchorProp = anchorsProp.GetArrayElementAtIndex(i);
-                SerializedProperty buttonProp = anchorProp.FindPropertyRelative("button");
-                SerializedProperty posProp = anchorProp.FindPropertyRelative("normalizedPosition");
+                SerializedProperty buttonProp = anchorProp.FindPropertyRelative("Button");
+                SerializedProperty posProp = anchorProp.FindPropertyRelative("NormalizedPosition");
 
                 EditorGUILayout.BeginHorizontal();
 
@@ -240,7 +240,7 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
                 selectedLineIndex = -1;
                 
                 SerializedProperty newAnchor = anchorsProp.GetArrayElementAtIndex(selectedAnchorIndex);
-                newAnchor.FindPropertyRelative("normalizedPosition").vector2Value = new Vector2(0.5f, 0.5f);
+                newAnchor.FindPropertyRelative("NormalizedPosition").vector2Value = new Vector2(0.5f, 0.5f);
                 serializedObject.ApplyModifiedProperties();
             }
 
@@ -248,15 +248,15 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
             if (selectedLineIndex >= 0 && selectedLineIndex < leaderLinesProp.arraySize)
             {
                 EditorGUILayout.Space(15);
-                EditorGUILayout.LabelField($"Details for {data.leaderLines[selectedLineIndex].name}:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Details for {data.LeaderLines[selectedLineIndex].Name}:", EditorStyles.boldLabel);
                 EditorGUILayout.BeginVertical("box");
 
                 SerializedProperty lineProp = leaderLinesProp.GetArrayElementAtIndex(selectedLineIndex);
-                SerializedProperty nameProp = lineProp.FindPropertyRelative("name");
-                SerializedProperty posProp = lineProp.FindPropertyRelative("startPosition");
-                SerializedProperty lengthProp = lineProp.FindPropertyRelative("length");
-                SerializedProperty rotProp = lineProp.FindPropertyRelative("rotation");
-                SerializedProperty thicknessProp = lineProp.FindPropertyRelative("thickness");
+                SerializedProperty nameProp = lineProp.FindPropertyRelative("Name");
+                SerializedProperty posProp = lineProp.FindPropertyRelative("StartPosition");
+                SerializedProperty lengthProp = lineProp.FindPropertyRelative("Length");
+                SerializedProperty rotProp = lineProp.FindPropertyRelative("Rotation");
+                SerializedProperty thicknessProp = lineProp.FindPropertyRelative("Thickness");
 
                 EditorGUILayout.PropertyField(nameProp, new GUIContent("Line Name"));
                 EditorGUILayout.PropertyField(posProp, new GUIContent("Start Coordinate (X/Y)"));
@@ -270,12 +270,12 @@ namespace VR_Koni.Scripts.UI.ControllerGuide.Editor
             else if (selectedAnchorIndex >= 0 && selectedAnchorIndex < anchorsProp.arraySize)
             {
                 EditorGUILayout.Space(15);
-                EditorGUILayout.LabelField($"Details for Button Anchor {data.anchors[selectedAnchorIndex].button}:", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField($"Details for Button Anchor {data.Anchors[selectedAnchorIndex].Button}:", EditorStyles.boldLabel);
                 EditorGUILayout.BeginVertical("box");
 
                 SerializedProperty anchorProp = anchorsProp.GetArrayElementAtIndex(selectedAnchorIndex);
-                SerializedProperty buttonProp = anchorProp.FindPropertyRelative("button");
-                SerializedProperty posProp = anchorProp.FindPropertyRelative("normalizedPosition");
+                SerializedProperty buttonProp = anchorProp.FindPropertyRelative("Button");
+                SerializedProperty posProp = anchorProp.FindPropertyRelative("NormalizedPosition");
 
                 EditorGUILayout.PropertyField(buttonProp, new GUIContent("Button"));
                 EditorGUILayout.PropertyField(posProp, new GUIContent("Text Coordinate (X/Y)"));
