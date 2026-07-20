@@ -330,19 +330,19 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             bool isTablet = (platformService != null && platformService.ThemeClass == "platform-tablet");
 
-            if (isTablet)
+            if (isTablet || true)
             {
                 TabView tabView = RootElement.Q<TabView>();
                 if (tabView != null)
                 {
-                    Tab failureTab = tabView.Q<Tab>("export");
-                    Tab nextcloudTab = tabView.Q<Tab>("failure");
+                    Tab exportTab = tabView.Q<Tab>("export");
+                    Tab failureTab = tabView.Q<Tab>("failure");
                     Tab patientTab = tabView.Q<Tab>("patient");
                     
-                    if (failureTab != null) 
+                    if (exportTab != null) 
+                        tabView.Remove(exportTab);
+                    if (failureTab != null)
                         tabView.Remove(failureTab);
-                    if (nextcloudTab != null)
-                        tabView.Remove(nextcloudTab);
                     if (patientTab != null)
                         tabView.Remove(patientTab);
                     
