@@ -4,7 +4,7 @@
     --font-size-s: var(--font-size-m);
     --font-size-m: var(--font-size-tablet-body);
     --font-size-xl: var(--font-size-2xl);
-
+    
     --target-size-min: var(--space-3xl);
     --input-min-height: var(--target-size-comfortable);
     --close-button-size: var(--target-size-comfortable);
@@ -66,9 +66,28 @@
     justify-content: flex-start;
     align-items: flex-start;
     align-self: center;
-    width: 72%;
-    height: 86%;
+    width: var(--login-panel-width);
+    height: var(--login-panel-height);
     background-color: var(--neutral-900-rgb);
+}
+
+#MainPanelHeader {
+    width: 100%;
+    height: auto;
+}
+
+#HeaderContainerUp {
+    height: 90px;
+}
+
+#HeaderContainerDown {
+    width: 100%;
+    height: 50px;
+}
+
+#ProgramTitle {
+    width: 60%;
+    height: 45px;
 }
 
 .tablet-text-hide,

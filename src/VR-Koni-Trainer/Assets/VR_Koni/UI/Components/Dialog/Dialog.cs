@@ -72,7 +72,10 @@ namespace VR_Koni.UI.Components.Dialog
 
             TextElement description = new ();
             description.AddToClassList(descriptionClassName);
-            SetLocalizedText(description, options.Description);
+            if (options.Description != null)
+                SetLocalizedText(description, options.Description);
+            else if (!string.IsNullOrEmpty(options.RawDescription))
+                description.text = options.RawDescription;
             contentContainer1.Add(description);
 
             if (content != null)

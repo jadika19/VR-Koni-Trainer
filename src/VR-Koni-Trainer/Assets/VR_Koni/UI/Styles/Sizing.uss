@@ -18,7 +18,7 @@
     --textfield-input-size: 72px;
     
     /*--- Navigation Icon Size ---*/
-    --nav-icon-size: 30px;
+    --nav-icon-size: 35px;
     --nav-icon-size-tablet: 48px;
     --nav-icon-size-pc: 30px;
     --nav-icon-size-vr: 48px;

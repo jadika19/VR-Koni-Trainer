@@ -197,8 +197,8 @@ float calculateSDFDistance(float3 p, uint shape)
         // Apply rotation
         localP = rotateWithQuaternion(localP, rot);
 
-        float shapeDist;
-        
+        float shapeDist = 1e10;
+
         switch(shape)
         {
         case SHAPE_TYPE_SPHERE:

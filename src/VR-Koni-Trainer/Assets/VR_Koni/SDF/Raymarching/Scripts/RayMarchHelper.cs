@@ -36,6 +36,19 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         private void Start()
         {
             ApplyPatientTextureIfNeeded();
+
+            if (rayMarchMaterial == null)
+            {
+                Debug.LogError("[RayMarchHelper] No rayMarchMaterial assigned – koni cannot be rendered.", this);
+            }
+            if (object1 == null)
+            {
+                Debug.LogWarning("[RayMarchHelper] object1 (koni transform) missing – _ObjectOnePos will never be updated.", this);
+            }
+            if (object2 == null)
+            {
+                Debug.LogWarning("[RayMarchHelper] object2 (cutout transform) missing – _ObjectTwoPos will never be updated.", this);
+            }
         }
 
         private void Update()
@@ -59,6 +72,27 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             rayMarchMaterial.SetVector(renderFlagsUniform, renderFlags);
 
             ApplyPatientTextureIfNeeded();
+
+            // Throttled diagnostics while the SDF debug overlay is active: koni position
+            // and camera distance (the raymarcher culls everything beyond 3 m).
+            // Editor-only and only while debug shapes are registered
+#if UNITY_EDITOR
+            if (Application.isPlaying && SDFDebugDrawer.DebugRenderingActive && Time.frameCount % 300 == 0)
+            {
+                Camera cam = Camera.main;
+                string camInfo = "camera: unknown (Camera.main missing)";
+                if (cam != null && object1 != null)
+                {
+                    float camDist = Vector3.Distance(cam.transform.position, object1.position);
+                    camInfo = $"camera distance to koni: {camDist:F2} m";
+                    if (camDist > 3f)
+                    {
+                        camInfo += "  (>3 m: raymarcher renders NOTHING here!)";
+                    }
+                }
+                Debug.Log($"[RayMarchHelper] koni pos: {(object1 != null ? object1.position.ToString() : "n/a")}, {camInfo}", this);
+            }
+#endif
         }
 
         public void ApplyPatientTextureIfNeeded()

@@ -21,6 +21,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         private CancellationTokenSource fetchCts;
         private int fetchGeneration;
         private IReadOnlyList<NextcloudReviewPackageEntry> latestPackages;
+        private readonly Dictionary<string, CancellationTokenSource> downloadCts = new();
 
         public NextcloudImportPresenter(INextcloudReviewImportService importService, IReviewDataSourceService dataSourceService)
         {
@@ -32,23 +33,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
         {
             View.OnRetryClicked += HandleRetryClicked;
             View.OnDownloadClicked += HandleDownloadClicked;
-            View.OnSelectSourceClicked += HandleSelectSourceClicked;
-            View.OnResetSourceClicked += HandleResetSourceClicked;
-
-            dataSourceService.OnCurrentReviewSourceChanged += OnCurrentReviewSourceChanged;
+            View.OnCancelDownloadClicked += HandleCancelDownloadClicked;
 
             _ = FetchPackagesAsync();
-            UpdateUIStateForCurrentSource();
         }
 
         protected override void OnUnbind()
         {
             View.OnRetryClicked -= HandleRetryClicked;
             View.OnDownloadClicked -= HandleDownloadClicked;
-            View.OnSelectSourceClicked -= HandleSelectSourceClicked;
-            View.OnResetSourceClicked -= HandleResetSourceClicked;
-
-            dataSourceService.OnCurrentReviewSourceChanged -= OnCurrentReviewSourceChanged;
+            View.OnCancelDownloadClicked -= HandleCancelDownloadClicked;
 
             CancelPendingOperations();
         }
@@ -110,8 +104,6 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                             View.CompleteDownload(package);
                         }
                     }
-
-                    UpdateUIStateForCurrentSource();
                 }
             }
             catch (OperationCanceledException)
@@ -124,21 +116,31 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 {
                     Debug.LogError($"[NextcloudImportPresenter] Failed to fetch packages: {ex.Message}");
                     View.ShowError(ex.Message);
+                    View.ShowErrorPopup(ex.Message);
                 }
             }
         }
 
         private async void HandleDownloadClicked(NextcloudReviewPackageEntry package)
         {
+            if (downloadCts.ContainsKey(package.RemotePath))
+                return;
+
+            CancellationTokenSource cts = new();
+            downloadCts[package.RemotePath] = cts;
+
+            // Immediately set progress to 0 so the UI switches to the 'cancel' state
+            View.SetDownloadProgress(package, 0f);
+
             try
             {
-                Progress<float> progress = new Progress<float>(p => 
+                Progress<float> progress = new Progress<float>(p =>
                 {
                     View.SetDownloadProgress(package, p);
                 });
 
-                ReviewDataSource source = await importService.DownloadPackageAsync(package, progress, CancellationToken.None);
-                
+                ReviewDataSource source = await importService.DownloadPackageAsync(package, progress, cts.Token);
+
                 if (source != null)
                 {
                     if (!string.IsNullOrEmpty(source.Name))
@@ -146,61 +148,35 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                         package.DeviceName = source.Name;
                     }
                     View.CompleteDownload(package);
-                    UpdateUIStateForCurrentSource();
                 }
                 else
                 {
-                    View.FailDownload(package, "Download cancelled or failed.");
+                    // Null result means the import was cancelled: reset the row to its idle state
+                    View.ResetDownload(package);
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                View.ResetDownload(package);
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[NextcloudImportPresenter] Download failed for {package.RemotePath}: {ex}");
                 View.FailDownload(package, ex.Message);
+                View.ShowErrorPopup(ex.Message, package);
             }
-        }
-
-        private void HandleSelectSourceClicked(NextcloudReviewPackageEntry package)
-        {
-            List<ReviewDataSource> downloadedSources = dataSourceService.AvailableReviewSources.ToList();
-            ReviewDataSource matchingSource =
-                downloadedSources.FirstOrDefault(source => Matches(source, package));
-
-            if (matchingSource != null)
+            finally
             {
-                dataSourceService.SetCurrentReviewSource(matchingSource);
+                if (downloadCts.TryGetValue(package.RemotePath, out CancellationTokenSource stored) && stored == cts)
+                    downloadCts.Remove(package.RemotePath);
+                cts.Dispose();
             }
         }
 
-        private void HandleResetSourceClicked()
+        private void HandleCancelDownloadClicked(NextcloudReviewPackageEntry package)
         {
-            ReviewDataSource liveSource = dataSourceService.AvailableReviewSources.FirstOrDefault(s => s.SourceType == ReviewDataSourceType.Live);
-            if (liveSource != null)
-            {
-                dataSourceService.SetCurrentReviewSource(liveSource);
-            }
-        }
-
-        private void OnCurrentReviewSourceChanged(ReviewDataSource source)
-        {
-            UpdateUIStateForCurrentSource();
-        }
-
-        private void UpdateUIStateForCurrentSource()
-        {
-            ReviewDataSource current = dataSourceService.CurrentReviewSource;
-            View.SetResetButtonEnabled(current != null && current.SourceType != ReviewDataSourceType.Live);
-
-            if (latestPackages == null || current == null)
-            {
-                View.SetSelectedSource(null);
-                return;
-            }
-
-            NextcloudReviewPackageEntry matchingPackage =
-                latestPackages.FirstOrDefault(package => Matches(current, package));
-
-            View.SetSelectedSource(matchingPackage?.RemotePath);
+            if (downloadCts.TryGetValue(package.RemotePath, out CancellationTokenSource cts))
+                cts.Cancel();
         }
 
         private static bool Matches(ReviewDataSource source, NextcloudReviewPackageEntry package)
@@ -218,6 +194,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
                 fetchCts.Dispose();
                 fetchCts = null;
             }
+            
+            foreach (CancellationTokenSource cts in downloadCts.Values)
+                cts.Cancel();
         }
 
         public void Dispose()

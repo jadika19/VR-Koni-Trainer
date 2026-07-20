@@ -16,7 +16,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         [SerializeField] private SDFDebugDrawer debugDrawer;
     
         // Toggle for enabling/disabling this shape's debug visualization
-        [SerializeField] private bool debugEnabled = true;
+        [SerializeField] private bool debugEnabled;
         [SerializeField] private bool showAABB;
     
         // Shape parameters
@@ -35,7 +35,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         public void Initialize()
         {
             isInitialized = true;
-            RegisterShape();
+            if (enabled && debugEnabled)
+            {
+                RegisterShape();
+            }
         }
 
         private void Awake()
@@ -60,20 +63,28 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         {
             if (isInitialized && shape != null)
             {
-                if (debugEnabled && !isRegistered)
+                if (enabled && debugEnabled && !isRegistered)
                 {
                     RegisterShape();
                 }
-                else if (!debugEnabled && isRegistered)
+                else if ((!enabled || !debugEnabled) && isRegistered)
                 {
                     UnregisterShape();
                 }
+            }
+            else if (enabled && debugEnabled)
+            {
+                Debug.LogWarning($"[SDFDebugger] '{name}': debug enabled but not ready – " +
+                                 $"initialized={isInitialized}, shape={(shape != null ? "ok" : "MISSING")}, " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "MISSING")}.", this);
             }
         }
     
         private void OnEnable()
         {
-            if (isInitialized && debugEnabled && shape != null)
+            // isRegistered check prevents duplicate registrations (each one would add
+            // a stale shape to the drawer that can never be removed again)
+            if (isInitialized && debugEnabled && shape != null && !isRegistered)
             {
                 RegisterShape();
             }
@@ -100,6 +111,23 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             if (isInitialized && isRegistered)
             {
                 debugDrawer.UpdatePosition(shapeID, transform.position, GetRotationAsFloat4());
+
+                // Throttled diagnostics: correlate this shape's world position with the
+                // koni so a missing overlay can be attributed (wrong position vs. shader).
+                // Editor-only and only while a shape is registered (= Debug Enabled)
+#if UNITY_EDITOR
+                if (Application.isPlaying && Time.frameCount % 300 == 0)
+                {
+                    string koniInfo = "";
+                    if (TryGetComponent(out SDFSling sling) && sling.KoniTransform != null)
+                    {
+                        float cm = Vector3.Distance(transform.position, sling.KoniTransform.position) * 100f;
+                        koniInfo = $", distance to koni: {cm:F1} cm";
+                    }
+                    Debug.Log($"[SDFDebugger] '{name}' registered (ID {shapeID}), " +
+                              $"world pos: {transform.position}{koniInfo}", this);
+                }
+#endif
             }
         }
     
@@ -119,9 +147,10 @@ namespace VR_Koni.SDF.Raymarching.Scripts
             // Update shape data
             shape = newShape;
             matID = materialID;
-        
-            // Re-register if needed
-            if (wasRegistered && debugEnabled)
+
+            // Register (again). Also handles the first assignment arriving after this
+            // debugger was already initialized — the normal order during scene load
+            if (enabled && debugEnabled && (wasRegistered || isInitialized))
             {
                 RegisterShape();
             }
@@ -129,8 +158,14 @@ namespace VR_Koni.SDF.Raymarching.Scripts
     
         private void RegisterShape()
         {
-            if (debugDrawer == null || shape == null) return;
-        
+            if (debugDrawer == null || shape == null)
+            {
+                Debug.LogWarning($"[SDFDebugger] '{name}': registration failed – " +
+                                 $"drawer={(debugDrawer != null ? "ok" : "MISSING (set the reference in the inspector!)")}, " +
+                                 $"shape={(shape != null ? "ok" : "MISSING")}.", this);
+                return;
+            }
+
             shapeID = debugDrawer.AddDebugShape(shape, transform.position, GetRotationAsFloat4(), matID);
             isRegistered = true;
         }
@@ -152,7 +187,7 @@ namespace VR_Koni.SDF.Raymarching.Scripts
         
         private void OnDrawGizmos()
         {
-            if (!showAABB || shape == null)
+            if (!enabled || !showAABB || shape == null)
             {
                 return;
             }

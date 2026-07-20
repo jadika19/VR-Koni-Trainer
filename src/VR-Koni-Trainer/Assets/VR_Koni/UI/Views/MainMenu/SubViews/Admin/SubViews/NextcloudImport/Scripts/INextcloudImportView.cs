@@ -9,18 +9,16 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.SubViews.NextcloudImport.Scri
     {
         event Action OnRetryClicked;
         event Action<NextcloudReviewPackageEntry> OnDownloadClicked;
-        event Action<NextcloudReviewPackageEntry> OnSelectSourceClicked;
-        event Action OnResetSourceClicked;
-
-        void SetResetButtonEnabled(bool isEnabled);
-        void SetSelectedSource(string remotePath);
+        event Action<NextcloudReviewPackageEntry> OnCancelDownloadClicked;
 
         void ShowLoading();
         void ShowError(string errorMessage);
+        void ShowErrorPopup(string message, NextcloudReviewPackageEntry package = null);
         void ShowEmpty();
         void ShowPackages(IReadOnlyList<NextcloudReviewPackageEntry> packages);
         void SetDownloadProgress(NextcloudReviewPackageEntry package, float progress);
         void CompleteDownload(NextcloudReviewPackageEntry package);
         void FailDownload(NextcloudReviewPackageEntry package, string error);
+        void ResetDownload(NextcloudReviewPackageEntry package);
     }
 }
