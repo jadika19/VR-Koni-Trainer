@@ -59,9 +59,9 @@
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="Spacer" class="spacer"/>
-                <ui:VisualElement display-tooltip-when-elided="true" class="button-sidebar">
-                    <ui:VisualElement name="UserButtonIcon" class="button-icon-sidebar"/>
-                    <ui:Label name="UserButtonLabel" text="InsertName" class="button-sidebar-label"/>
+                <ui:VisualElement display-tooltip-when-elided="true" class="username">
+                    <ui:VisualElement name="UserButtonIcon" class="username-icon-sidebar"/>
+                    <ui:Label name="UserButtonLabel" text="InsertName" class="username-label-sidebar"/>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="MainPanel" class="col col-9">
@@ -92,7 +92,7 @@
                         </Bindings>
                         </ui:Label>
                     </ui:Button>
-                    <ui:Button  name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom tablet-hide-unneeded-button" tabindex="9">
+                    <ui:Button name="PatientInfoButton" display-tooltip-when-elided="true" class="button button-actionbar-bottom tablet-hide-unneeded-button" tabindex="9">
                          <ui:VisualElement name="PatientInfoIcon" class="button-icon-sidebar"/>
                          <ui:Label class="button-sidebar-label">
                         <Bindings>
