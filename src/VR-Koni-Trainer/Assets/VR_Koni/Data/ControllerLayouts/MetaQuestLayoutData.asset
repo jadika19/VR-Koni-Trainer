@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bb9d09c57ea6bc41ba2e7754dce45ee, type: 3}
+  m_Name: MetaQuestLayoutData
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.UI.ControllerGuide.ControllerLayoutData
+  controllerType: 1
+  cleanTexture: {fileID: 2800000, guid: 123fbc4545fb7154e9ec2725141dcfbb, type: 3}
+  leaderLines:
+  - name: Line 1
+    startPosition: {x: 0.31462088, y: 0.78826}
+    length: 0.11
+    rotation: 163
+    thickness: 2
+  - name: Line 2
+    startPosition: {x: 0.37579617, y: 0.75090915}
+    length: 0.065
+    rotation: 90
+    thickness: 2
+  - name: Line 3
+    startPosition: {x: 0.27024567, y: 0.6818182}
+    length: 0.081
+    rotation: 180
+    thickness: 2
+  - name: Line 4
+    startPosition: {x: 0.30846226, y: 0.6454545}
+    length: 0.155
+    rotation: 216
+    thickness: 2
+  - name: Line 5
+    startPosition: {x: 0.3375796, y: 0.38727272}
+    length: 0.117
+    rotation: 289
+    thickness: 2
+  - name: Line 6
+    startPosition: {x: 0.6105551, y: 0.7509091}
+    length: 0.065
+    rotation: 90
+    thickness: 2
+  - name: Line 7
+    startPosition: {x: 0.67060965, y: 0.7945454}
+    length: 0.11
+    rotation: 17
+    thickness: 2
+  - name: Line 8
+    startPosition: {x: 0.7197453, y: 0.6818182}
+    length: 0.073
+    rotation: 0
+    thickness: 2
+  - name: Line 9
+    startPosition: {x: 0.68334854, y: 0.65272725}
+    length: 0.146
+    rotation: 322
+    thickness: 2
+  - name: Line 10
+    startPosition: {x: 0.6578708, y: 0.3909091}
+    length: 0.117
+    rotation: 253
+    thickness: 2
+  - name: Line 11
+    startPosition: {x: 0.45950863, y: 0.57636374}
+    length: 0.05
+    rotation: 260
+    thickness: 2
+  - name: Line 12
+    startPosition: {x: 0.5286624, y: 0.57272726}
+    length: 0.123
+    rotation: 290
+    thickness: 2
+  anchors:
+  - button: 0
+    normalizedPosition: {x: 0.41614908, y: 0.44088882}
+  - button: 1
+    normalizedPosition: {x: 0.37397632, y: 0.13000003}
+  - button: 2
+    normalizedPosition: {x: 0.13398403, y: 0.8604445}
+  - button: 3
+    normalizedPosition: {x: 0.107364684, y: 0.6933333}
+  - button: 6
+    normalizedPosition: {x: 0.10464058, y: 0.4390908}
+  - button: 7
+    normalizedPosition: {x: 0.37397632, y: 0.9409091}
+  - button: 8
+    normalizedPosition: {x: 0.52262646, y: 0.2951111}
+  - button: 9
+    normalizedPosition: {x: 0.6251138, y: 0.13363647}
+  - button: 10
+    normalizedPosition: {x: 0.85093164, y: 0.8711111}
+  - button: 11
+    normalizedPosition: {x: 0.877551, y: 0.6826666}
+  - button: 12
+    normalizedPosition: {x: 0.8651287, y: 0.45155546}
+  - button: 13
+    normalizedPosition: {x: 0.6087352, y: 0.94454545}

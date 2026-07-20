@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 2884644695310898641}
   - component: {fileID: 6848167853922716115}
   - component: {fileID: 5840033651703101539}
+  - component: {fileID: 301531970511435931}
   m_Layer: 5
   m_Name: MainMenuUIDocument
   m_TagString: Untagged
@@ -347,3 +348,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5f3936ea94754f4f8804a5de694989c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.GUI.KeyboardPresenceManager
+--- !u!114 &301531970511435931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6210667363769801747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e42f0f2508611f4294073ddb55801cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VR_Koni.UI.ControllerGuide.MainMenuControllerGuide
+  layouts:
+  - {fileID: 11400000, guid: de5258c464bf00249aa31e33b5897df3, type: 2}
+  - {fileID: 11400000, guid: 99a6007169eb61441a09f2d96a03ee7b, type: 2}
+  mappingData: {fileID: 11400000, guid: d1b57d7949295a046aae0f8d68e021d0, type: 2}
+  defaultControllerType: 1
+  labelFontSize: 23
+  uiDocument: {fileID: 4044265111583302242}
+  containerName: GuideImageContainer
