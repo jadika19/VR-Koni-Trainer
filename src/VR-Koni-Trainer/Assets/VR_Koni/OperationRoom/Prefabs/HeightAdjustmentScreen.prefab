@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8840208840346563181}
   - component: {fileID: 2249738929987285398}
   - component: {fileID: 1169650641570462719}
+  - component: {fileID: 4496316281640850711}
   m_Layer: 0
   m_Name: Display
   m_TagString: Untagged
@@ -90,6 +91,51 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4496316281640850711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3958541294519786871}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6844c5fb0e94d52893e759db247d311, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: QuickOutline::VR_Koni.QuickOutline.Scripts.Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 1
+  uploadMeshDataAfterCalculation: 1
+  bakeKeys:
+  - {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  bakeValues:
+  - data:
+    - {x: 0.33333334, y: -0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: -0.33333334, z: 0.33333334}
+    - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: 0.33333334, z: 0.33333334}
+    - {x: 0.33333334, y: 0.33333334, z: -0.33333334}
+    - {x: -0.33333334, y: 0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: -0.33333334, z: -0.33333334}
+    - {x: -0.33333334, y: -0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: 0.33333334, z: 0.33333334}
+    - {x: 0.33333334, y: 0.33333334, z: -0.33333334}
+    - {x: -0.33333334, y: 0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: -0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: -0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: -0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: -0.33333334, z: -0.33333334}
+    - {x: -0.33333334, y: -0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: 0.33333334, z: 0.33333334}
+    - {x: -0.33333334, y: 0.33333334, z: -0.33333334}
+    - {x: -0.33333334, y: -0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: -0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: 0.33333334, z: -0.33333334}
+    - {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+    - {x: 0.33333334, y: -0.33333334, z: 0.33333334}
 --- !u!1 &4477675621841706308
 GameObject:
   m_ObjectHideFlags: 0
