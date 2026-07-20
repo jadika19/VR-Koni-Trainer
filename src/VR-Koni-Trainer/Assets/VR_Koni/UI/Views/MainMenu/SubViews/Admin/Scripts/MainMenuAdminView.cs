@@ -111,7 +111,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             // ── Dialog layer (UIDocument root for overlay dialogs) ───────
             UIDocument uiDoc = Object.FindFirstObjectByType<UIDocument>();
             dialogLayer = uiDoc.rootVisualElement;
-
+            
+            bool isTablet = (platformService != null && platformService.ThemeClass == "platform-tablet");
             FilterTabsBasedOnDevice();
 
             // ── Export / Upload ─────────────────────────────────────────
@@ -144,7 +145,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
 
             // ── Patient Selection ───────────────────────────────────────
-            SetupPatientTab();
+            if (isTablet == false) 
+                SetupPatientTab();
 
             // ── Nextcloud Import ────────────────────────────────────────
             SetupNextcloudImportTab();
@@ -330,7 +332,7 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
         {
             bool isTablet = (platformService != null && platformService.ThemeClass == "platform-tablet");
 
-            if (isTablet || true)
+            if (isTablet)
             {
                 TabView tabView = RootElement.Q<TabView>();
                 if (tabView != null)
