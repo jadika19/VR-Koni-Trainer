@@ -41,5 +41,8 @@
     --absolute-position-left: 250px;
     --absolute-position-top-vr: -69px;
     --absolute-position-left-vr: 350px;
+    
+    /*** Direction ---*/
+    --row-direction: row;
 }
 

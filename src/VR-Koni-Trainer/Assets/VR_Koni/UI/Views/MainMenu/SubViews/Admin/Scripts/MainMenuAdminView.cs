@@ -111,6 +111,9 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             // ── Dialog layer (UIDocument root for overlay dialogs) ───────
             UIDocument uiDoc = Object.FindFirstObjectByType<UIDocument>();
             dialogLayer = uiDoc.rootVisualElement;
+            
+            bool isTablet = (platformService != null && platformService.ThemeClass == "platform-tablet");
+            FilterTabsBasedOnDevice();
 
             // ── Export / Upload ─────────────────────────────────────────
             exportPresenter.Setup(rootElement, dialogLayer);
@@ -142,7 +145,8 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
             }
 
             // ── Patient Selection ───────────────────────────────────────
-            SetupPatientTab();
+            if (isTablet == false) 
+                SetupPatientTab();
 
             // ── Nextcloud Import ────────────────────────────────────────
             SetupNextcloudImportTab();
@@ -322,6 +326,30 @@ namespace VR_Koni.UI.Views.MainMenu.SubViews.Admin.Scripts
 
             ReviewDataSourceSelectorSubView = new ReviewDataSourceSelectorSubView();
             ReviewDataSourceSelectorSubView.SetupVisualElements(dataSourcesRoot);
+        }
+
+        private void FilterTabsBasedOnDevice()
+        {
+            bool isTablet = (platformService != null && platformService.ThemeClass == "platform-tablet");
+
+            if (isTablet)
+            {
+                TabView tabView = RootElement.Q<TabView>();
+                if (tabView != null)
+                {
+                    Tab exportTab = tabView.Q<Tab>("export");
+                    Tab failureTab = tabView.Q<Tab>("failure");
+                    Tab patientTab = tabView.Q<Tab>("patient");
+                    
+                    if (exportTab != null) 
+                        tabView.Remove(exportTab);
+                    if (failureTab != null)
+                        tabView.Remove(failureTab);
+                    if (patientTab != null)
+                        tabView.Remove(patientTab);
+                    
+                }
+            }
         }
     }
 }
