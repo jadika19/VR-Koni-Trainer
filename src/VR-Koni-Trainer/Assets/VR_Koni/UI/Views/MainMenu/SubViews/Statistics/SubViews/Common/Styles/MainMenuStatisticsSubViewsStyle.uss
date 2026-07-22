@@ -35,9 +35,7 @@
 
 .statistics-subview-surgery-details-information-box > .statistics-subview-surgery-details-information-box-label {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
     font-size: var(--font-size-m);
     color: var(--color-accent);
 }
