@@ -4,6 +4,9 @@ using VR_Koni.QuickOutline.Scripts;
 public class OutlineManager : MonoBehaviour
 {
     [SerializeField] private Outline outlineObject;
+    [SerializeField] private float minOutlineWidth = 5f;
+    [SerializeField] private float maxOutlineWidth = 30f;
+    [SerializeField] private float pulseDuration = 1f;
 
     private void Awake()
     {
@@ -34,7 +37,7 @@ public class OutlineManager : MonoBehaviour
         if (outlineObject)
         {
             //Pulse Effect
-            outlineObject.OutlineWidth = (int)Mathf.Lerp(5, 30, Mathf.PingPong(Time.time, 1));
+            outlineObject.OutlineWidth = Mathf.Lerp(minOutlineWidth, maxOutlineWidth, Mathf.PingPong(Time.time / Mathf.Max(0.01f, pulseDuration), 1f));
         }
         
     }
