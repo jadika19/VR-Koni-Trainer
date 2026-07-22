@@ -101,7 +101,7 @@
     max-width: var(--nav-sidebar-width);
 }
 
-.col-3 {
+#SideBar.col-3 {
     min-width: var(--nav-sidebar-width-compact);
     width: var(--nav-sidebar-width);
     flex-grow: 0;
