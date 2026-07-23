@@ -106,7 +106,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
             IPatientSelectionService patientSelectionService,
             IReviewPatientSettingsRepository reviewPatientSettings,
             IReviewAssetPathResolver reviewAssetPathResolver,
-            NextcloudImportPresenter nextcloudImportPresenter)
+            NextcloudImportPresenter nextcloudImportPresenter,
+            ReviewDataSourceSelectorPresenter reviewDataSourceSelectorPresenter)
         {
             this.settingsPresenter = settingsPresenter;
             this.statisticsPresenter = statisticsPresenter;
@@ -127,7 +128,8 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                 adminSettingsRepo,
                 patientSelectionPresenter,
                 platformService,
-                nextcloudImportPresenter);
+                nextcloudImportPresenter,
+                reviewDataSourceSelectorPresenter);
         }
 
 #region LocalizedStringsEnterVR
@@ -155,6 +157,12 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
         {
             TableReference = ProjectConstants.StringTableMainMenu,
             TableEntryReference = "EnterVR.Checkbox.Label"
+        };
+
+        private readonly LocalizedString popupPracticeNoticeEnterVRLocalized = new()
+        {
+            TableReference = ProjectConstants.StringTableMainMenu,
+            TableEntryReference = "MainMenu.EnterVR.PracticeNotice"
         };
 
 #endregion
@@ -493,24 +501,51 @@ namespace VR_Koni.UI.Views.MainMenu.Scripts
                                    .WithDescription(popupDescriptionEnterVRLocalized)
                                    .WithPrimaryButton(popupRightButtonTextEnterVRLocalized)
                                    .WithSecondaryButton();
-            if (showCheckbox)
-                dialog.WithContent(checkBoxContent);
+
+            VisualElement dialogContent = BuildEnterVRContent(onboardingProgress, showCheckbox, checkBoxContent);
+            if (dialogContent != null)
+                dialog.WithContent(dialogContent);
 
             dialog.OnClose(confirmed =>
             {
                 if (!confirmed) return;
                 int launchProgress = onboardingProgress;
                 if (showCheckbox && user != null)
-                {
                     launchProgress = onboardingFlowService.GetLaunchProgressFromMenuChoice(onboardingProgress, checkBoxContent.Value);
-                }
 
                 onboardingFlowService.SetPendingLaunchProgress(launchProgress);
                 navigationService.NavigateToOperation(
                     GetOperationNavigationContext(onboardingProgress, launchProgress));
             });
             
-            RootElement.Add(dialog.Build());  
+            RootElement.Add(dialog.Build());
+        }
+
+        private VisualElement BuildEnterVRContent(int onboardingProgress, bool showCheckbox, CheckboxContent checkBoxContent)
+        {
+            bool willBeTutorial = showCheckbox
+                ? checkBoxContent.Value
+                : !onboardingFlowService.IsCompleted(onboardingProgress);
+
+            if (!showCheckbox && !willBeTutorial)
+                return null;
+
+            VisualElement container = new VisualElement();
+
+            Label practiceNotice = new Label(popupPracticeNoticeEnterVRLocalized.GetLocalizedString());
+            practiceNotice.AddToClassList("dialog__description");
+            practiceNotice.style.whiteSpace = WhiteSpace.Normal;
+            practiceNotice.style.display = willBeTutorial ? DisplayStyle.Flex : DisplayStyle.None;
+            container.Add(practiceNotice);
+
+            if (showCheckbox)
+            {
+                checkBoxContent.RegisterValueChangedCallback(evt =>
+                    practiceNotice.style.display = evt.newValue ? DisplayStyle.Flex : DisplayStyle.None);
+                container.Add(checkBoxContent);
+            }
+
+            return container;
         }
 
         private void OnExpertCardClicked(ClickEvent evt) => EnterVR();

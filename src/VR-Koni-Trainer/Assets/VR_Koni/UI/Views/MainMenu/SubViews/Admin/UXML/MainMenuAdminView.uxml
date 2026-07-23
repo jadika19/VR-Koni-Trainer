@@ -5,23 +5,24 @@
     <ui:Template name="exportSubView" src="../../../../../../Features/DataTransfer/Views/ExportView.uxml" />
     <ui:Template name="patientSelectionSubView" src="../SubViews/PatientSelection/UXML/PatientSelectionSubView.uxml" />
     <ui:Template name="nextcloudImportSubView" src="../SubViews/NextcloudImport/UXML/NextcloudImportSubView.uxml" />
+    <ui:Template name="reviewDataSourceSelectorSubView" src="../SubViews/ReviewSources/UXML/ReviewDataSourceSelectorSubView.uxml" />
 
     <ui:VisualElement name="Content" class="" style="flex-grow: 1;">
         <ui:TabView style="flex-grow: 1;">
-            <ui:Tab label="Export" accessibility-label="Export" focusable="true" tabindex="1">
+            <ui:Tab name="export" label="Export" accessibility-label="Export" focusable="true" tabindex="1">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.Export"/>
                 </Bindings>
                 <ui:Instance template="exportSubView" name="MainMenuAdminSubViewExportSubView" />
             </ui:Tab>
 
-            <ui:Tab label="Failure Criteria" accessibility-label="Failure Criteria" focusable="true" tabindex="2">
+            <ui:Tab name="failure" label="Failure Criteria" accessibility-label="Failure Criteria" focusable="true" tabindex="2">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.FailureCriteria"/>
                 </Bindings>
                 <VR_Koni.UI.Components.ToggleFailureCriteria.ToggleFailureCriteria name="MainMenuAdminSubViewFailureCriteriaSubView"/>
             </ui:Tab>
-            <ui:Tab label="Patient Selection" accessibility-label="Patient Selection" focusable="true" tabindex="4">
+            <ui:Tab name="patient" label="Patient Selection" accessibility-label="Patient Selection" focusable="true" tabindex="4">
                 <Bindings>
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.PatientSelection" />
                 </Bindings>
@@ -32,6 +33,12 @@
                     <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.NextcloudTransfer" />
                 </Bindings>
                 <ui:Instance template="nextcloudImportSubView" name="MainMenuAdminSubViewNextcloudImportSubView" style="flex-grow: 1;" />
+            </ui:Tab>
+            <ui:Tab label="Data Sources" accessibility-label="Data Sources" focusable="true" tabindex="5">
+                <Bindings>
+                    <localize:LocalizedString property="label" table="MainMenu" entry="Admin.Tab.DataSources" />
+                </Bindings>
+                <ui:Instance template="reviewDataSourceSelectorSubView" name="MainMenuAdminSubViewReviewDataSourceSelectorSubView" style="flex-grow: 1;" />
             </ui:Tab>
         </ui:TabView>
     </ui:VisualElement>

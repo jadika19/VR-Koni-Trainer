@@ -21,5 +21,10 @@ namespace VR_Koni.UI.Components.Dialog
         /// red accent border on the card, warning icon in the header.
         /// </summary>
         public bool IsError { get;  set; }
+        
+        /// <summary>
+        /// A non-localized description to display if Description is null.
+        /// </summary>
+        public string RawDescription { get; set; }
     }
 }

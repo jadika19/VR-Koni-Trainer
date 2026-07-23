@@ -1,0 +1,36 @@
+.admin-subview-container {
+    flex-grow: 1;
+    padding: var(--space-s);
+}
+
+.sources-list {
+    flex-grow: 1;
+}
+
+.unity-button.review-source-item {
+    font-size: var(--font-size-xs);
+    padding: var(--space-m);
+    margin-bottom: var(--space-2xs);
+    border-radius: var(--radius-s);
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    -unity-text-align: middle-left;
+    border-width: var(--border-width-s);
+    border-color: var(--color-button-border);
+}
+
+.review-source-item:hover {
+    background-color: var(--color-button-bg-hover);
+}
+
+.review-source-item--live {
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
+.unity-button.review-source-item--active {
+    background-color: var(--color-button-bg-selected);
+    border-color: var(--color-button-bg-selected);
+    color: var(--color-button-text-selected);
+    -unity-font-style: bold;
+}

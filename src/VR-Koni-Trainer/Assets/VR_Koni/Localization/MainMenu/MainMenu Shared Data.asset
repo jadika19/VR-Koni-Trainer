@@ -551,6 +551,22 @@ MonoBehaviour:
     m_Key: Admin.NextcloudImport.SelectSource
     m_Metadata:
       m_Items: []
+  - m_Id: 24271914644459520
+    m_Key: Admin.NextcloudImport.UnknownDevice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24634520278323200
+    m_Key: Admin.Tab.DataSources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24643733536821248
+    m_Key: Admin.NextcloudImport.ErrorLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25052954647941120
+    m_Key: MainMenu.EnterVR.PracticeNotice
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

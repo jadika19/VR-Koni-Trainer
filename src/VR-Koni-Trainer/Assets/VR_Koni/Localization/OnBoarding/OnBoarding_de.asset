@@ -73,10 +73,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612164
-    m_Localized: "Du kannst die Schlinge f\xFCr bis zu 5 Sekunden in der Luft loslassen,
-      um sie umzupositionieren. \nIn dieser Zeit hast du die M\xF6glichkeit, die
-      Schlinge nach Belieben neu zu greifen, bevor sie automatisch an ihren urspr\xFCnglichen
-      Platz zur\xFCckkehrt."
+    m_Localized: "Wenn du die Schlinge losl\xE4sst, bleibt sie dort, wo sie ist,
+      solange du deine Hand in der N\xE4he h\xE4ltst. So kannst du in Ruhe umgreifen
+      oder sie neu positionieren. \nErst wenn deine Hand l\xE4nger als 5 Sekunden
+      au\xDFer Reichweite der Schlinge ist, kehrt sie automatisch an ihren urspr\xFCnglichen
+      Platz zur\xFCck."
     m_Metadata:
       m_Items: []
   - m_Id: 3235147612165
@@ -149,6 +150,62 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 49249418585563136
     m_Localized: Fortfahren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532098318520320
+    m_Localized: Tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532265331511296
+    m_Localized: Stumm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532335019872256
+    m_Localized: "\xDCberspringen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532409087086592
+    m_Localized: Willkommen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532450338066432
+    m_Localized: Ansicht zentrieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532537336320000
+    m_Localized: "Men\xFC \xF6ffnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532600997466112
+    m_Localized: Fortbewegung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532640205819904
+    m_Localized: "Stuhlh\xF6he anpassen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532719239090176
+    m_Localized: Durch das Kolposkop schauen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532785483927552
+    m_Localized: "Vergr\xF6\xDFern und verkleinern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532849463840768
+    m_Localized: Schlinge greifen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73532915075338240
+    m_Localized: Schlinge neu positionieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73533105131835392
+    m_Localized: "Steuerung im \xDCberblick"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73533169094971392
+    m_Localized: Letzter Schritt
     m_Metadata:
       m_Items: []
   references:

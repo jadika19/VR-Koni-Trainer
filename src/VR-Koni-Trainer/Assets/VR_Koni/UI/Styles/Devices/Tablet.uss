@@ -14,6 +14,8 @@
     
     --icon-top-absolute: 50%;
     --icon-left-absolute: 85%;
+    
+    --row-direction: column;
 }
 
 .chart {
@@ -64,14 +66,36 @@
     justify-content: flex-start;
     align-items: flex-start;
     align-self: center;
-    width: 72%;
-    height: 86%;
+    width: var(--login-panel-width);
+    height: var(--login-panel-height);
     background-color: var(--neutral-900-rgb);
+}
+
+#MainPanelHeader {
+    width: 100%;
+    height: auto;
+}
+
+#HeaderContainerUp {
+    height: 90px;
+}
+
+#HeaderContainerDown {
+    width: 100%;
+    height: 50px;
+}
+
+#ProgramTitle {
+    width: 60%;
+    height: 45px;
 }
 
 .tablet-text-hide,
 .button-sidebar-label,
-.tablet-hide-unneeded-button {
+.tablet-hide-unneeded-button,
+#VolumeSliderRow,
+#HandednessSelectorRow,
+#MirrorMovementControlsRow {
     display: none !important;
 }
 /* Tablet.uss */
@@ -82,7 +106,7 @@
     max-width: var(--nav-sidebar-width);
 }
 
-.col-3 {
+#SideBar.col-3 {
     min-width: var(--nav-sidebar-width-compact);
     width: var(--nav-sidebar-width);
     flex-grow: 0;
@@ -112,4 +136,15 @@
 #VRKoniLogo {
     width: 70px;
     height: 70px;
+}
+
+.username {
+    display: flex;
+    flex-direction: var(--row-direction);
+    width: 100%;
+    height: 100px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
 }
