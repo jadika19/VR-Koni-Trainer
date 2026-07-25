@@ -4,6 +4,14 @@
 
 Demonstration-Video: https://youtu.be/vLACWRS79vs
 
+**Visit our [website](https://vr-projects.h-da.io/konivr/) for more information.**
+
+## Releases
+
+Not all builds are currently included in the CI/CD pipeline. For all platform downloads, see [releases](https://cloud.h-da.de/s/dkxRjYxKbbtGcKE).
+
+## Introduction
+
 Our vision is to develop a high-quality, low-cost, resource-saving and easy-to-use simulator for training the basic surgical skills of a [dysplasia](https://en.wikipedia.org/wiki/Dysplasia) consultation. The project was initiated by Anne Cathrine Quenzer and Matthias Kiesel of the [University Women's Hospital](https://www.ukw.de/startseite/) in Würzburg , Germany.
 
 **For prospective gynecologists who want to practice [conization](https://www.konisation.at/), VR-Coni-Trainer is a virtual training opportunity with gamification elements.**
