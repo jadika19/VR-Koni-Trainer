@@ -1,5 +1,11 @@
 # VR-Coni-Trainer
 
+> **Note on this repository:** This is a copy of the original repository maintained by 
+> [Hochschule Darmstadt / University Hospital Würzburg](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer) 
+> (MIT licensed), hosted on GitLab. As a team member, I contributed to, 
+> among other things, cross-platform UI development (UI Toolkit, USS/UXML) and the iOS/iPad port. 
+> For the current, actively maintained version, see the [original repository](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer).
+
 ![Build Status](https://gitlab.com/darmstadt-university-of-applied-sciences-trapp/vr-koni-trainer/badges/main/pipeline.svg)
 
 Demonstration-Video: https://youtu.be/vLACWRS79vs
